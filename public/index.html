@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idowu Joshua | Data Analyst & Power BI Developer</title>
+  <meta name="description" content="Explore Idowu Joshua’s data analytics and Power BI projects, skills, and an interactive portfolio assistant.">
+  <meta name="theme-color" content="#160F16">
+  <script>if ((new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'||new URLSearchParams(location.search).get('type')==='recovery')&&location.pathname!='/reset-password.html')location.replace('/reset-password.html'+location.search+location.hash);</script>
+  <script>try {const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Idowu Joshua — Data Analytics & Power BI">
+  <meta property="og:description" content="Explore data analytics, Power BI dashboards, and business intelligence projects by Idowu Joshua.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root{
+      --bg:#faf5f8;
+      --bg-soft:#f9eff5;
+      --navy:#1d0b17;
+      --navy-2:#291121;
+      --navy-3:#3a192e;
+      --white:#ffffff;
+      --text:#26131f;
+      --text-2:#56324a;
+      --muted:#985781;
+      --line:#eedfe9;
+      --primary:#da7bb9;
+      --primary-2:#d979b7;
+      --cyan:#d23e61;
+      --teal:#a52744;
+      --green:#b53266;
+      --card:#ffffff;
+      --shadow:0 24px 70px rgba(38,19,31,.12);
+      --shadow-soft:0 14px 40px rgba(38,19,31,.08);
+      --radius-xl:34px;
+      --radius-lg:24px;
+      --radius-md:18px;
+      --container:1200px;
+    }
+
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      position:relative;
+      isolation:isolate;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#fdf9fc 0%,#faf3f7 100%);
+      overflow-x:hidden;
+    }
+
+    main{
+      position:relative;
+      z-index:2;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+
+    .container{width:min(var(--container),calc(100% - 28px));margin:0 auto}
+
+    .progress-bar{
+      position:fixed;top:0;left:0;height:3px;width:0%;
+      background:linear-gradient(90deg,var(--cyan),var(--primary),var(--primary-2));
+      z-index:1000;
+    }
+
+    .top-bg{
+      position:absolute;inset:0 0 auto 0;height:860px;z-index:0;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(218,123,185,.24), transparent 24rem),
+        radial-gradient(circle at 10% 20%, rgba(210,62,97,.14), transparent 18rem),
+        linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);
+    }
+
+    .bg-grid{
+      position:absolute;inset:0 0 auto 0;height:860px;z-index:1;opacity:.18;pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size:44px 44px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), transparent 85%);
+    }
+
+    .site-header{
+      position:sticky;top:0;z-index:200;
+      padding:16px 0;
+      background:rgba(29,11,23,.72);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-shell{
+      min-height:72px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:12px 16px;border-radius:24px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 12px 34px rgba(0,0,0,.18);
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-width:0;color:var(--white);
+    }
+    .brand-mark{
+      width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+      font-weight:900;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      box-shadow:0 12px 28px rgba(218,123,185,.35);
+      flex-shrink:0;
+    }
+    .brand-copy strong,.brand-copy small{display:block}
+    .brand-copy strong{font-size:.95rem}
+    .brand-copy small{font-size:.74rem;color:#ceaac1;margin-top:2px}
+
+    .nav-links{display:flex;align-items:center;gap:24px}
+    .nav-links a{
+      color:#e6d3df;font-size:.9rem;font-weight:700;position:relative;
+    }
+    .nav-links a:hover{color:#fff}
+    .nav-links a::after{
+      content:"";position:absolute;left:0;bottom:-7px;height:2px;width:0;
+      background:linear-gradient(90deg,var(--cyan),var(--primary));
+      transition:width .2s ease;
+    }
+    .nav-links a:hover::after{width:100%}
+
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .menu-btn{
+      display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);color:#fff
+    }
+    .btn{
+      min-height:48px;padding:0 18px;border-radius:14px;border:1px solid transparent;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      font-weight:800;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      box-shadow:0 14px 28px rgba(218,123,185,.28);
+    }
+    .btn-secondary{background:#fff;color:var(--text);border-color:var(--line)}
+    .btn-outline{
+      color:#fff;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)
+    }
+    .btn-small{min-height:42px;padding:0 14px;border-radius:12px;font-size:.88rem}
+    .btn-ghost{
+      color:var(--text);
+      background:#fdfafc;border-color:var(--line)
+    }
+
+    .mobile-panel{
+      display:none;margin-top:12px;padding:12px;border-radius:18px;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)
+    }
+    .mobile-panel a{
+      display:block;padding:12px 10px;border-radius:12px;color:#f5e8f0;font-weight:700
+    }
+    .mobile-panel a:hover{background:rgba(255,255,255,.06)}
+
+    .hero{
+      position:relative;
+      z-index:3;
+      color:var(--white);
+      padding:72px 0 92px;
+    }
+    .hero-grid{
+      position:relative;
+      z-index:4;
+      min-height:690px;
+      display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center
+    }
+    .eyebrow{
+      display:inline-block;font-size:.78rem;font-weight:900;letter-spacing:.18em;color:var(--cyan)
+    }
+    h1,h2,h3,h4{margin-top:0;letter-spacing:-.04em;line-height:1.08}
+    .hero h1{
+      margin:18px 0 20px;font-size:clamp(3.2rem,7vw,6.3rem);max-width:780px;line-height:.96
+    }
+    .gradient{
+      display:block;
+      background:linear-gradient(90deg,#fff 0%,#e6c1d9 34%,#e58fa3 68%,#eacbdf 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .hero p{
+      margin:0;max-width:760px;color:#e1ccda;font-size:1.05rem;line-height:1.9
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .hero-links{
+      margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+      color:#c9a0bb;font-size:.92rem
+    }
+    .hero-links a:hover{color:#fff}
+
+    .hero-metrics{
+      margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px
+    }
+    .metric{
+      padding:18px;border-radius:20px;
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)
+    }
+    .metric strong,.metric span{display:block}
+    .metric strong{font-size:1.2rem}
+    .metric span{margin-top:7px;color:#c9a0bb;font-size:.82rem}
+
+    .hero-right{
+      position:relative;
+      z-index:5;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      min-width:0;
+    }
+    .profile-card{
+      position:relative;
+      z-index:6;
+      width:100%;
+      padding:20px;
+      border-radius:30px;
+      background:linear-gradient(180deg,#ffffff 0%,#fcf9fb 100%);
+      border:1px solid rgba(238,223,233,.95);
+      box-shadow:0 28px 80px rgba(38,19,31,.18);
+      overflow:hidden;
+    }
+    .photo{
+      position:relative;min-height:450px;border-radius:24px;overflow:hidden;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+      background:
+        radial-gradient(circle at 25% 18%, rgba(255,255,255,.11), transparent 22%),
+        radial-gradient(circle at 82% 22%, rgba(210,62,97,.18), transparent 24%),
+        linear-gradient(145deg, rgba(218,123,185,.42), rgba(217,121,183,.34));
+      text-align:center;padding:28px 22px;
+      isolation:isolate;
+    }
+    .photo::before,
+    .photo::after{
+      content:"";position:absolute;border-radius:50%;filter:blur(4px);opacity:.9;z-index:0;
+    }
+    .photo::before{
+      width:120px;height:120px;left:-20px;bottom:36px;
+      background:radial-gradient(circle, rgba(255,255,255,.20), transparent 70%);
+    }
+    .photo::after{
+      width:180px;height:180px;right:-36px;top:-36px;
+      background:radial-gradient(circle, rgba(210,62,97,.22), transparent 68%);
+    }
+    .photo-label{
+      position:absolute;left:18px;top:18px;z-index:1;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(29,11,23,.22);border:1px solid rgba(255,255,255,.16);
+      color:#fcf7fa;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+      backdrop-filter:blur(8px);
+    }
+    .photo-badge{
+      position:absolute;right:18px;top:18px;z-index:1;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);
+      color:#ffffff;font-size:.74rem;font-weight:800;
+    }
+    .avatar-shell{
+      position:relative;z-index:1;width:100%;display:flex;justify-content:center;align-items:center;
+      margin-top:22px;
+    }
+    .avatar-shell::before{
+      content:"";position:absolute;width:320px;height:320px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.18), transparent 65%);
+      z-index:-1;
+    }
+    .avatar-ring{
+      width:260px;height:260px;border-radius:50%;padding:10px;
+      background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(244,229,232,.72));
+      box-shadow:0 24px 50px rgba(16,5,12,.25), inset 0 0 0 1px rgba(255,255,255,.42);
+    }
+    .avatar-frame{
+      width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+      background:linear-gradient(180deg, rgba(29,11,23,.10), rgba(29,11,23,.18));
+      border:1px solid rgba(255,255,255,.40);
+      position:relative;
+    }
+    #publicProfileImage{
+      width:100%;height:100%;object-fit:cover;display:none;border-radius:50%
+    }
+    #publicProfilePlaceholder{padding:24px 20px;display:grid;place-items:center;gap:10px}
+    #publicProfilePlaceholder strong{
+      display:block;font-size:5.2rem;line-height:1;font-weight:900;letter-spacing:-.08em;color:#ffffff
+    }
+    #publicProfilePlaceholder span{
+      display:block;max-width:188px;color:#faf3f8;font-size:.82rem;line-height:1.62
+    }
+    .photo-note{
+      position:relative;z-index:1;max-width:300px;padding:14px 16px;border-radius:18px;
+      background:rgba(29,11,23,.18);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);
+    }
+    .photo-note strong,.photo-note span{display:block}
+    .photo-note strong{font-size:.9rem;color:#fff}
+    .photo-note span{margin-top:5px;color:#f2e0ec;font-size:.8rem;line-height:1.55}
+    .profile-meta{
+      margin-top:18px;padding:4px 4px 2px;display:grid;gap:14px
+    }
+    .profile-main{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .profile-main h2{margin:0;font-size:1.28rem;color:var(--text)}
+    .profile-main p{margin:6px 0 0;color:var(--text-2);font-size:.92rem}
+    .meta-pills{display:flex;flex-wrap:wrap;gap:8px}
+    .status-pill,
+    .mini-pill{
+      padding:9px 12px;border-radius:999px;white-space:nowrap;font-size:.78rem;font-weight:800;
+      border:1px solid rgba(255,255,255,.12)
+    }
+    .status-pill{background:#f8eff1;color:#801e35;border-color:#eacdd4}
+    .mini-pill{background:#faf3f8;color:#56324a;border-color:#f4e3ee}
+    .profile-highlights{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:10px
+    }
+
+    .profile-main > div:first-child{min-width:0}
+    .profile-main h2,.profile-main p{overflow-wrap:anywhere}
+    .meta-pills{min-width:0}
+    .meta-pills .mini-pill{white-space:normal;text-align:center}
+    .profile-highlights{align-items:stretch}
+    .highlight-chip{min-width:0}
+    .highlight-chip strong,.highlight-chip span{overflow-wrap:anywhere}
+    .photo-note{width:min(100%,320px)}
+    .highlight-chip{
+      padding:12px;border-radius:16px;background:#fcf8fb;
+      border:1px solid #f0e0ea
+    }
+    .highlight-chip strong,.highlight-chip span{display:block}
+    .highlight-chip strong{font-size:.9rem;color:var(--text)}
+    .highlight-chip span{margin-top:4px;color:var(--muted);font-size:.77rem;line-height:1.45}
+    .summary-float{
+      position:relative;
+      z-index:4;
+      width:100%;
+      padding:22px;
+      border-radius:22px;
+      background:linear-gradient(180deg,#ffffff 0%,#fdf9fc 100%);
+      border:1px solid var(--line);
+      box-shadow:0 18px 46px rgba(38,19,31,.12);
+    }
+    .summary-float small{color:var(--primary);font-weight:800}
+    .summary-float h3{margin:10px 0 14px;font-size:1.15rem;color:var(--text)}
+    .tag-row{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{
+      padding:8px 10px;border-radius:999px;font-size:.78rem;font-weight:800;
+      background:#faf3f8;color:#56324a;border:1px solid #f4e3ee
+    }
+
+    .section{padding:92px 0}
+    .section-head{
+      margin-bottom:38px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end
+    }
+    .section-head h2{margin:12px 0 0;font-size:clamp(2rem,4vw,4rem)}
+    .section-head p{margin:0;color:var(--text-2);line-height:1.9}
+    .section-head.light h2,.section-head.light p{color:#fff}
+    .section-head.light p{color:#dfc8d7}
+
+
+    .quick-card,.card,.skill-card,.project,.why-card,.process,.profile-item{min-width:0}
+    .project h3,.project p,.project-tools{overflow-wrap:anywhere}
+    .quick-strip{
+      margin-top:0;
+      padding-top:28px;
+      position:relative;
+      z-index:5;
+    }
+    .quick-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px
+    }
+    .quick-card{
+      padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);
+      box-shadow:var(--shadow-soft)
+    }
+    .quick-card .icon{
+      width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(218,123,185,.12), rgba(217,121,183,.10));
+      color:var(--primary);font-weight:900
+    }
+    .quick-card h3{margin:16px 0 10px;font-size:1.05rem}
+    .quick-card p{margin:0;color:var(--text-2);font-size:.92rem;line-height:1.75}
+
+    .about-grid{
+      display:grid;grid-template-columns:1.06fr .94fr;gap:20px
+    }
+    .card{
+      padding:30px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
+    }
+    .card.large{
+      min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;
+      background:
+        radial-gradient(circle at 86% 14%, rgba(218,123,185,.10), transparent 20rem),
+        #fff
+    }
+    .card-no{
+      width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+      background:rgba(218,123,185,.09);color:var(--primary);font-weight:900
+    }
+    .card.large .card-no{margin-bottom:auto}
+    .card h3{margin:22px 0 12px;font-size:1.36rem}
+    .card p{margin:0;color:var(--text-2);line-height:1.9}
+    .card ul{margin:12px 0 0;padding-left:18px;color:var(--text-2);line-height:1.8}
+    .stack{display:grid;gap:20px}
+
+    .skills-layout{
+      display:grid;grid-template-columns:1.06fr .94fr;gap:20px
+    }
+    .skills-grid{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:16px
+    }
+    .skill-card{
+      min-height:150px;padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
+    }
+    .skill-card span{color:var(--primary);font-weight:900;font-size:.78rem;letter-spacing:.08em}
+    .skill-card h3{margin:18px 0 8px;font-size:1.05rem}
+    .skill-card p{margin:0;color:var(--text-2);font-size:.9rem;line-height:1.7}
+    .tool-bubble-grid{
+      display:flex;flex-wrap:wrap;gap:10px;margin-top:18px
+    }
+    .bubble{
+      padding:10px 12px;border-radius:999px;background:#fcf7fa;border:1px solid #f4e4ee;
+      color:var(--navy-3);font-size:.84rem;font-weight:800
+    }
+
+    .projects-zone{
+      background:
+        radial-gradient(circle at 88% 12%, rgba(218,123,185,.18), transparent 26rem),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+      color:#fff
+    }
+    .project-toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-start;
+      align-items:center;
+      margin-bottom:22px;
+    }
+    .filters{display:flex;flex-wrap:wrap;gap:10px}
+    .filter-btn{
+      min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+      color:#f0dce9;background:rgba(255,255,255,.05);font-weight:800
+    }
+    .filter-btn.active{
+      color:#1d0b17;background:#fff;border-color:#fff
+    }
+    .projects-grid{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:22px
+    }
+    .project{
+      overflow:hidden;border-radius:26px;background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 56px rgba(0,0,0,.18)
+    }
+    .project-cover{
+      height:215px;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(210,62,97,.16), transparent 28%),
+        linear-gradient(135deg, rgba(218,123,185,.50), rgba(217,121,183,.40))
+    }
+    .project-cover strong{
+      font-size:2rem;line-height:1.1;max-width:340px;color:#fff
+    }
+    .project-cover img{width:100%;height:100%;object-fit:cover}
+    .project-body{padding:24px}
+    .project-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .chip{
+      display:inline-flex;padding:7px 10px;border-radius:999px;
+      background:rgba(255,255,255,.09);color:#f6e8eb;border:1px solid rgba(255,255,255,.08);
+      font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em
+    }
+    .uploaded-badge{
+      display:inline-flex;padding:7px 10px;border-radius:999px;
+      background:rgba(165,39,68,.14);color:#eba8b8;border:1px solid rgba(165,39,68,.18);
+      font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase
+    }
+    .project h3{margin:16px 0 10px;font-size:1.34rem}
+    .project p{margin:0;color:#e1ccda;line-height:1.8}
+    .project-tools{margin-top:16px;color:#c499b5;font-size:.82rem}
+    .project-actions{
+      margin-top:18px;display:flex;flex-wrap:wrap;gap:10px
+    }
+    .project-btn{
+      min-height:42px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+      font-size:.82rem;font-weight:800;border:1px solid rgba(255,255,255,.09)
+    }
+    .project-btn.primary{background:#fff;color:var(--navy)}
+    .project-btn.secondary{background:rgba(255,255,255,.06);color:#faf3f8}
+
+    .why-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:16px
+    }
+    .why-card{
+      padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
+    }
+    .why-card .num{
+      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(218,123,185,.12), rgba(210,62,97,.12));
+      color:var(--primary);font-weight:900
+    }
+    .why-card h3{margin:16px 0 10px;font-size:1.06rem}
+    .why-card p{margin:0;color:var(--text-2);line-height:1.8}
+
+    .process-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px
+    }
+    .process{
+      padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
+    }
+    .step{
+      display:inline-flex;padding:8px 10px;border-radius:999px;background:#faf3f8;color:var(--primary);font-size:.76rem;font-weight:900
+    }
+    .process h3{margin:16px 0 10px;font-size:1.05rem}
+    .process p{margin:0;color:var(--text-2);line-height:1.8}
+
+    .profile-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px
+    }
+    .profile-item{
+      padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
+    }
+    .profile-item span,.profile-item strong{display:block}
+    .profile-item span{font-size:.84rem;color:var(--muted)}
+    .profile-item strong{margin-top:8px;line-height:1.55}
+
+    .industries{margin-top:30px}
+    .industry-tags{display:flex;flex-wrap:wrap;gap:10px}
+    .industry-tags span{
+      padding:10px 13px;border-radius:999px;background:#faf3f8;color:var(--navy-3);border:1px solid #f3e3ee;font-size:.84rem;font-weight:800
+    }
+
+    .cta-card{
+      padding:42px;border-radius:30px;
+      background:
+        radial-gradient(circle at 88% 16%, rgba(210,62,97,.16), transparent 18rem),
+        linear-gradient(135deg, var(--navy), var(--navy-3));
+      color:#fff;box-shadow:0 24px 70px rgba(38,19,31,.18);
+      display:grid;grid-template-columns:1.18fr .82fr;gap:32px;align-items:center
+    }
+    .cta-card h2{margin:12px 0;font-size:clamp(2rem,4vw,3.7rem)}
+    .cta-card p{margin:0;color:#e7d4e0;line-height:1.85}
+    .cta-actions{display:flex;flex-direction:column;gap:12px}
+
+    footer{padding:30px 0 42px}
+    .footer{
+      display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center
+    }
+    .footer-brand strong,.footer-brand span{display:block}
+    .footer-brand span{color:var(--muted);margin-top:4px}
+    .footer-links{display:flex;flex-wrap:wrap;gap:14px;color:var(--text-2);font-size:.9rem}
+    .footer-copy{color:var(--muted);font-size:.88rem}
+
+    .to-top{
+      position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:16px;
+      border:1px solid #f0dce9;background:#fff;color:var(--navy);box-shadow:var(--shadow-soft);
+      display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);
+      transition:all .2s ease;z-index:100
+    }
+    .to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease, transform .65s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    @media (max-width: 1100px){
+      .nav-links{display:none}
+      .menu-btn{display:grid}
+      .hero-grid,.section-head,.about-grid,.skills-layout,.cta-card{grid-template-columns:1fr}
+      .hero-right{max-width:760px;width:100%;margin:0 auto}
+      .quick-grid,.why-grid,.process-grid{grid-template-columns:repeat(2,1fr)}
+      .projects-grid{grid-template-columns:1fr}
+      .profile-grid{grid-template-columns:repeat(2,1fr)}
+      .cta-actions{flex-direction:row;flex-wrap:wrap}
+    }
+
+    @media (max-width: 760px){
+      .container{width:calc(100% - 22px)}
+      .hero{padding-top:52px}
+      .hero h1{font-size:clamp(2.9rem,13vw,4.8rem)}
+      .hero-grid{min-height:auto}
+      .hero-metrics,.quick-grid,.process-grid,.why-grid,.profile-grid{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr}
+      .footer{grid-template-columns:1fr}
+      .footer-links{order:3}
+      .hero-right{min-height:0}
+      .profile-card{width:100%}
+      .summary-float{width:100%}
+      .project-toolbar{align-items:flex-start}
+      .profile-highlights{grid-template-columns:1fr}
+
+      .profile-main{display:grid;grid-template-columns:1fr;gap:12px}
+      .meta-pills{justify-content:flex-start}
+    }
+
+    @media (max-width: 520px){
+      .brand-copy small{display:none}
+      .nav-actions .btn-primary{display:none}
+      .profile-card{width:100%}
+      .summary-float{width:100%}
+      .photo{min-height:380px;padding:24px 18px}
+      .avatar-ring{width:220px;height:220px}
+      .photo-label,.photo-badge{font-size:.68rem;padding:7px 10px}
+      .cta-card{padding:30px 22px}
+      .card,.quick-card,.skill-card,.why-card,.process,.profile-item{padding:22px}
+    }
+  
+    /* --- SECTION LAYERING FIX --- */
+    .top-bg,
+    .bg-grid{
+      display:none !important;
+    }
+
+    .hero{
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(218,123,185,.23), transparent 24rem),
+        radial-gradient(circle at 10% 20%, rgba(210,62,97,.13), transparent 18rem),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%) !important;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      opacity:.16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size:44px 44px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), transparent 90%);
+    }
+
+    .hero > .container{
+      position:relative;
+      z-index:2;
+    }
+
+    .quick-strip{
+      position:relative;
+      z-index:10 !important;
+      background:var(--bg);
+      padding:34px 0 18px;
+      margin-top:0 !important;
+    }
+
+    .quick-grid{
+      position:relative;
+      z-index:11;
+    }
+
+    .quick-card{
+      position:relative;
+      z-index:12;
+      background:#ffffff !important;
+      border:1px solid var(--line) !important;
+      box-shadow:0 18px 46px rgba(38,19,31,.08) !important;
+      overflow:hidden;
+    }
+
+    /* Featured portfolio area: clean light section, solid cards */
+    .projects-zone{
+      position:relative;
+      isolation:isolate;
+      background:#f8eff5 !important;
+      color:var(--text) !important;
+      overflow:hidden;
+    }
+
+    .projects-zone::before{
+      content:"";
+      position:absolute;
+      width:440px;
+      height:440px;
+      border-radius:50%;
+      top:-180px;
+      right:-120px;
+      z-index:0;
+      pointer-events:none;
+      background:radial-gradient(circle, rgba(218,123,185,.12), transparent 68%);
+    }
+
+    .projects-zone > .container{
+      position:relative;
+      z-index:2;
+    }
+
+    .projects-zone .section-head.light h2{
+      color:var(--text) !important;
+    }
+
+    .projects-zone .section-head.light p{
+      color:var(--text-2) !important;
+    }
+
+    .projects-zone .section-head.light .eyebrow{
+      color:var(--primary) !important;
+    }
+
+    .projects-zone .filters{
+      padding:7px;
+      border-radius:999px;
+      background:#ffffff;
+      border:1px solid var(--line);
+      box-shadow:0 10px 30px rgba(38,19,31,.05);
+    }
+
+    .projects-zone .filter-btn{
+      color:var(--text-2) !important;
+      background:transparent !important;
+      border-color:transparent !important;
+    }
+
+    .projects-zone .filter-btn.active{
+      color:#ffffff !important;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2)) !important;
+      border-color:transparent !important;
+    }
+
+    .projects-grid{
+      position:relative;
+      z-index:3;
+      grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+      gap:20px !important;
+    }
+
+    .project{
+      position:relative;
+      z-index:4;
+      min-width:0;
+      background:#ffffff !important;
+      color:var(--text) !important;
+      border:1px solid var(--line) !important;
+      box-shadow:0 18px 46px rgba(38,19,31,.08) !important;
+      overflow:hidden;
+    }
+
+    .project-cover{
+      background:
+        radial-gradient(circle at 82% 18%, rgba(210,62,97,.15), transparent 25%),
+        linear-gradient(135deg,#da7bb9,#d36fb0) !important;
+    }
+
+    .project-body{
+      background:#ffffff !important;
+    }
+
+    .project h3{
+      color:var(--text) !important;
+    }
+
+    .project p{
+      color:var(--text-2) !important;
+    }
+
+    .project-tools{
+      color:var(--muted) !important;
+    }
+
+    .project .chip{
+      color:#b55694 !important;
+      background:#faf3f8 !important;
+      border-color:#f5e5ef !important;
+    }
+
+    .project .uploaded-badge{
+      color:#6c192d !important;
+      background:#f9f0f4 !important;
+      border-color:#efd8dd !important;
+    }
+
+    .project-btn.primary{
+      color:#ffffff !important;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2)) !important;
+      border-color:transparent !important;
+    }
+
+    .project-btn.secondary{
+      color:var(--text) !important;
+      background:#fbf9fa !important;
+      border-color:var(--line) !important;
+    }
+
+    @media (max-width:1100px){
+      .projects-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      }
+    }
+
+    @media (max-width:720px){
+      .projects-zone .filters{
+        border-radius:18px;
+      }
+      .projects-grid{
+        grid-template-columns:1fr !important;
+      }
+    }
+    /* --- END SECTION LAYERING FIX --- */
+    
+</style>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="contact.css">
+  <link rel="stylesheet" href="design-refresh.css?v=2">
+  <link rel="stylesheet" href="enhancements.css?v=3" />
+  <link rel="stylesheet" href="color-audit.css?v=1" />
+  <link rel="stylesheet" href="skills-bio.css?v=2" />
+  <link rel="stylesheet" href="about-editor.css?v=1" />
+  <link rel="stylesheet" href="youtube-carousel.css?v=1" />
+  <link rel="stylesheet" href="wine-modern.css?v=1" />
+</head>
+<body>
+  <svg aria-hidden="true" class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="social-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M9 19c-4.2 1.3-4.8-2-6.6-2.4M15 22v-3.9a3.4 3.4 0 0 0-.95-2.68c3.15-.35 6.45-1.56 6.45-6.95A5.4 5.4 0 0 0 19 4.8 5 5 0 0 0 18.91 1S17.72.64 15 3a13.6 13.6 0 0 0-7 0C5.28.64 4.09 1 4.09 1A5 5 0 0 0 4 4.8a5.4 5.4 0 0 0-1.5 3.67c0 5.36 3.27 6.6 6.41 6.95A3.4 3.4 0 0 0 8 18.1V22"/></symbol><symbol id="social-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-7h3v1a3 3 0 0 1 5 2.4V17M11 13v-3"/></symbol><symbol id="social-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 17.4 2.5 22l5-1.4A9.3 9.3 0 1 0 4 17.4Z"/><path d="M9 8c.4-.6.9-.3 1.1.1l.7 1.7-.7 1.1a8 8 0 0 0 3.1 3.1l1.1-.7 1.7.7c.5.2.7.8.2 1.2-.7.6-1.7 1.1-2.6.8C10 15 8 13 7.5 10c-.1-.8.7-1.6 1.5-2Z"/></symbol><symbol id="social-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><rect x="2.7" y="5" width="18.6" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="social-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M7.5 2.8H5.1a2 2 0 0 0-2 2C3.1 14 10 21 19.2 21a2 2 0 0 0 2-2v-2.4l-5.1-2-2.3 2.2a15 15 0 0 1-6.5-6.5l2.2-2.3Z"/></symbol><symbol id="social-resume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h9l4 4v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M14 2v5h5M8 12h8M8 16h8"/></symbol><symbol id="social-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol></defs></svg>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="top-bg"></div>
+  <div class="bg-grid"></div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-shell">
+        <a class="brand" href="#home">
+          <span class="brand-mark">IJ</span>
+          <span class="brand-copy">
+            <strong data-profile-name>Idowu Joshua</strong>
+            <small data-site-copy="branding.tagline">Data Analysis Portfolio</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about" data-site-copy="navigation.about">About</a>
+          <a href="#services" data-site-copy="navigation.services">Services</a>
+          <a href="#projects" data-site-copy="navigation.projects">Projects</a>
+          <a href="#youtube" data-site-copy="navigation.youtube">YouTube</a>
+          <a href="#ai" data-site-copy="navigation.ai">AI chat</a>
+          <a href="#process" data-site-copy="navigation.process">Process</a>
+          <a href="#profile" data-site-copy="navigation.profile">Profile</a>
+          <a href="#contact" data-site-copy="navigation.contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="nav-ai" href="#ai" data-site-copy="navigation.aiButton">✳ Ask AI</a>
+          <button class="quick-nav-trigger" id="wineQuickNav" type="button" aria-label="Open quick navigation" aria-haspopup="dialog" aria-controls="wineCommand" title="Find a page or section (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+          <button class="theme-switch" type="button" data-theme-switch aria-label="Switch color mode" aria-pressed="false" title="Switch color mode"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light mode</span></button>
+          <a class="btn btn-primary btn-small" data-site-copy="branding.navButton" href="#contact">Let's Talk</a>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="mobilePanel" aria-expanded="false">☰</button>
+        </div>
+      </div>
+
+      <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">
+        <a href="#about" data-site-copy="navigation.about">About</a>
+        <a href="#services" data-site-copy="navigation.services">Services</a>
+        <a href="#projects" data-site-copy="navigation.projects">Projects</a>
+        <a href="#youtube" data-site-copy="navigation.youtube">YouTube</a>
+        <a href="#ai" data-site-copy="navigation.ai">AI chat</a>
+        <a href="#process" data-site-copy="navigation.process">Process</a>
+        <a href="#profile" data-site-copy="navigation.profile">Profile</a>
+        <a href="#contact" data-site-copy="navigation.contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow" data-site-copy="hero.label">HI, I’M IDOWU JOSHUA · DATA ANALYST</span>
+          <h1>
+            <span data-site-copy="hero.title">Making data make sense.</span>
+            <span class="gradient" data-site-copy="hero.highlight">Building better decisions.</span>
+          </h1>
+          <p id="heroBio" data-site-copy="hero.subtitle">
+            I am <strong>Idowu Joshua</strong>, a Data Analyst and Power BI Developer, and a co-lead/facilitator at Zen Analytics Hub Ltd. I build semantic models, engineer DAX measures, design dashboards, and transform complex business data into clear, actionable insights.
+          </p>
+
+          <a id="fullBioLink" class="full-bio-link" href="#about" data-site-copy="navigation.fullBio" hidden>Read my full professional bio ↓</a>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects" data-site-copy="hero.workButton">Explore my work ↗</a>
+            <a class="btn btn-outline" href="#ai" data-site-copy="hero.aiButton">✳ Ask my AI</a>
+            <a class="btn btn-secondary" data-site-copy="hero.resumeButton" data-profile-link="resume" href="https://drive.google.com/file/d/1iNX_P4rN_y7LkGHTSArCKOixjQhARd3J/view?usp=drivesdk" target="_blank" rel="noopener">View Resume</a>
+          </div>
+
+          <div class="hero-links social-links" aria-label="Professional links"><a class="social-link" data-profile-link="email" href="mailto:esoterikjoshua@gmail.com" aria-label="Send email" title="Send email"><svg class="social-icon" aria-hidden="true"><use href="#social-mail"></use></svg></a><a class="social-link" data-profile-link="linkedin" href="https://www.linkedin.com/in/idowu-joshua-data" aria-label="View LinkedIn profile" title="View LinkedIn profile" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-linkedin"></use></svg></a><a class="social-link" data-profile-link="github" href="https://github.com/IDjosh-Git/Josh" aria-label="View GitHub projects" title="View GitHub projects" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-github"></use></svg></a><a class="social-link" data-profile-link="whatsapp" href="https://wa.me/2347058551628" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-whatsapp"></use></svg></a><a class="social-link" data-profile-link="phone" href="tel:+2347058551628" aria-label="Call by phone" title="Call by phone"><svg class="social-icon" aria-hidden="true"><use href="#social-phone"></use></svg></a><a class="social-link" data-profile-link="resume" href="https://drive.google.com/file/d/1iNX_P4rN_y7LkGHTSArCKOixjQhARd3J/view?usp=drivesdk" aria-label="View résumé" title="View résumé" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-resume"></use></svg></a></div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>6+</strong>
+              <span data-site-copy="hero.projectMetric">Featured Portfolio Projects</span>
+            </div>
+            <div class="metric">
+              <strong id="heroExperience">2025–Date</strong>
+              <span data-site-copy="hero.experienceMetric">Professional Experience</span>
+            </div>
+            <div class="metric">
+              <strong id="heroIndustryCount">8</strong>
+              <span data-site-copy="hero.industryMetric">Industry Areas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right reveal">
+          <div class="profile-card">
+            <div class="photo">
+              <div class="avatar-shell">
+                <div class="avatar-ring">
+                  <div class="avatar-frame">
+                    <img id="publicProfileImage" alt="Idowu Joshua profile picture">
+                    <div id="publicProfilePlaceholder">
+                      <strong>IJ</strong>
+                      <span>Data analytics & business intelligence.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="profile-meta">
+              <div class="profile-main">
+                <div>
+                  <h2 data-profile-name>Idowu Joshua</h2>
+                  <p data-profile-title>Data Analyst | Power BI Developer</p>
+                </div>
+                <div class="meta-pills">
+                  <span class="status-pill" id="profileLocationPill">Available • Nigeria</span>
+                  <span class="mini-pill" data-site-copy="hero.profilePill">Power BI • DAX • Storytelling</span>
+                </div>
+              </div>
+
+              <div class="profile-highlights">
+                <div class="highlight-chip">
+                  <strong data-site-copy="hero.highlight1Title">Dashboard Design</strong>
+                  <span data-site-copy="hero.highlight1Text">Clean reports built for action.</span>
+                </div>
+                <div class="highlight-chip">
+                  <strong data-site-copy="hero.highlight2Title">Semantic Models</strong>
+                  <span data-site-copy="hero.highlight2Text">Structured and reusable analytics.</span>
+                </div>
+                <div class="highlight-chip">
+                  <strong data-site-copy="hero.highlight3Title">DAX Logic</strong>
+                  <span data-site-copy="hero.highlight3Text">Insightful KPIs and calculations.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-float">
+            <small data-site-copy="hero.focusLabel">Core Focus</small>
+            <h3 data-site-copy="hero.focusTitle">Semantic Models, Power BI Dashboards, Advanced DAX & Insight Communication</h3>
+            <div class="tag-row" id="coreSkillTags">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Power Query</span>
+              <span class="tag">TMDL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-section" id="ai" aria-labelledby="aiSectionHeading">
+      <div class="container ai-showcase">
+        <div class="ai-copy reveal">
+          <span class="eyebrow" data-site-copy="ai.label">YOUR QUESTIONS, MY WORK</span>
+          <h2 id="aiSectionHeading" data-site-copy="ai.title">Let's talk about <em>what I build.</em></h2>
+          <p data-site-copy="ai.subtitle">Not sure which dashboard, project or skill to explore? Ask the portfolio assistant about my work, experience, tools and how to get in touch.</p>
+          <div class="ai-prompt-list" aria-label="Suggested questions">
+            <button type="button" class="ai-question" data-ai-prompt="What projects have you built?" data-site-copy="ai.question1">↗ What projects have you built?</button>
+            <button type="button" class="ai-question" data-ai-prompt="Which Power BI skills do you use?" data-site-copy="ai.question2">↗ Which Power BI skills do you use?</button>
+            <button type="button" class="ai-question" data-ai-prompt="How can I contact Idowu?" data-site-copy="ai.question3">↗ How can I contact you?</button>
+          </div>
+          <button class="btn btn-primary" type="button" id="aiOpenSection" data-site-copy="ai.startButton">Start a conversation ↗</button>
+        </div>
+        <div class="ai-visual ai-interactive reveal" aria-label="Ask the portfolio assistant a question">
+          <div class="ai-visual-top">
+            <span><span class="ai-inline-spark" aria-hidden="true">✳</span> Portfolio assistant</span>
+            <span class="ai-live" id="aiInlineStatus" role="status">Portfolio guide ready</span>
+          </div>
+          <div class="ai-inline-intro">
+            <span class="ai-inline-overline">ASK A QUESTION</span>
+            <h3>Curious about my work?</h3>
+            <p>Type a question about my projects, Power BI, DAX, data analysis, or how we could work together.</p>
+          </div>
+          <form class="ai-inline-form" id="aiInlineForm">
+            <label for="aiInlineInput">Your question</label>
+            <textarea id="aiInlineInput" name="question" maxlength="500" rows="3" placeholder="Ask anything about the portfolio…" autocomplete="off" required></textarea>
+            <div class="ai-inline-actions">
+              <span>Enter to send · Shift + Enter for a new line</span>
+              <button class="btn btn-primary ai-inline-send" id="aiInlineSend" type="submit">Send question <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-strip">
+      <div class="container quick-grid">
+        <article class="quick-card reveal">
+          <div class="icon">01</div>
+          <h3 data-site-copy="quick.card1Title">Dashboard Development</h3>
+          <p data-site-copy="quick.card1Text">Clean, polished, business-focused Power BI dashboards that are easy for decision-makers to use.</p>
+        </article>
+        <article class="quick-card reveal">
+          <div class="icon">02</div>
+          <h3 data-site-copy="quick.card2Title">DAX Engineering</h3>
+          <p data-site-copy="quick.card2Text">Thoughtful measure design for KPIs, trends, variance analysis, and advanced SVG-based report elements.</p>
+        </article>
+        <article class="quick-card reveal">
+          <div class="icon">03</div>
+          <h3 data-site-copy="quick.card3Title">Semantic Modeling</h3>
+          <p data-site-copy="quick.card3Text">Well-structured data models built to improve performance, clarity, and long-term reusability.</p>
+        </article>
+        <article class="quick-card reveal">
+          <div class="icon">04</div>
+          <h3 data-site-copy="quick.card4Title">Data Storytelling</h3>
+          <p data-site-copy="quick.card4Text">Reports that do more than show numbers—they explain what is happening and what should happen next.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-site-copy="about.label">ABOUT ME</span>
+            <h2 id="publicAboutTitle" data-site-copy="about.title">Modern analytics work with structure, clarity, and business value.</h2>
+          </div>
+          <p id="publicAboutIntro" data-site-copy="about.subtitle">
+            My work spans semantic model development, DAX measure engineering, advanced SVG-based visuals, dashboard design, and data storytelling across multiple industries and client engagements.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card large reveal">
+            <span class="card-no">01</span>
+            <h3 data-site-copy="about.bioHeading">Professional Bio</h3>
+            <p id="aboutBio">
+              I am a Data Analyst and Power BI Developer, and a co-lead/facilitator at Zen Analytics Hub Ltd, where I support bootcamps and upskilling programs for data professionals. My work focuses on turning business requirements into practical analytical solutions that combine strong data structure, reliable calculations, and clear presentation.
+            </p>
+          </article>
+
+          <div class="stack">
+            <article class="card reveal" id="services">
+              <span class="card-no">02</span>
+              <h3 data-site-copy="about.servicesHeading">Services I Offer</h3>
+              <ul id="publicAboutServices">
+                <li>Power BI dashboard design and development</li>
+                <li>DAX measure creation and optimization</li>
+                <li>Semantic model design</li>
+                <li>Executive and operational reporting</li>
+                <li>Analytics project support and portfolio reporting</li>
+                <li>Data storytelling and presentation structuring</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <span class="card-no">03</span>
+              <h3 data-site-copy="about.valueHeading">Why My Work Stands Out</h3>
+              <p id="publicAboutValue">
+                I focus not only on how a report looks, but also on how well it performs, how clearly it tells the story, and how easy it is for users to understand and navigate.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div id="publicAboutDetails" class="about-details-grid" aria-label="More about my professional experience" hidden></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-site-copy="skills.label">TOOLS & CAPABILITIES</span>
+            <h2 data-site-copy="skills.title">The skills behind the work.</h2>
+          </div>
+          <p data-site-copy="skills.subtitle">
+            A good portfolio should show both technical depth and business usefulness. These are the core tools and strengths that shape my analytics work.
+          </p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="skills-grid" id="publicSkillsGrid">
+            <article class="skill-card reveal">
+              <span>01</span>
+              <h3>Power BI</h3>
+              <p>Interactive reports, executive dashboards, and business-focused visual analytics.</p>
+            </article>
+            <article class="skill-card reveal">
+              <span>02</span>
+              <h3>DAX</h3>
+              <p>Measures, KPIs, custom logic, variance analysis, and reusable analytical calculations.</p>
+            </article>
+            <article class="skill-card reveal">
+              <span>03</span>
+              <h3>Power Query (M)</h3>
+              <p>Data shaping, transformation, cleaning, and preparation for quality reporting.</p>
+            </article>
+            <article class="skill-card reveal">
+              <span>04</span>
+              <h3>Excel</h3>
+              <p>Data support, structured analysis, validation, and reporting preparation workflows.</p>
+            </article>
+            <article class="skill-card reveal">
+              <span>05</span>
+              <h3>TMDL</h3>
+              <p>Model definition and structure management for robust Power BI development.</p>
+            </article>
+            <article class="skill-card reveal">
+              <span>06</span>
+              <h3>Data Storytelling</h3>
+              <p>Making business insights easy to understand, communicate, and act on.</p>
+            </article>
+          </div>
+</div>
+      </div>
+    </section>
+
+    <section class="section projects-zone" id="projects">
+      <div class="container">
+        <div class="section-head light reveal">
+          <div>
+            <span class="eyebrow" data-site-copy="projects.label">FEATURED PROJECTS</span>
+            <h2 data-site-copy="projects.title">Selected portfolio work across multiple industries.</h2>
+          </div>
+          <p data-site-copy="projects.subtitle">
+            Explore selected dashboards, models, and analytical work. Search by project, tool, or industry to find what interests you.
+          </p>
+        </div>
+
+        <div class="project-toolbar reveal">
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all" data-site-copy="projectTools.all">All</button>
+            <button class="filter-btn" data-filter="dashboard" data-site-copy="projectTools.dashboards">Dashboards</button>
+            <button class="filter-btn" data-filter="analysis" data-site-copy="projectTools.analysis">Analysis</button>
+            <button class="filter-btn" data-filter="report" data-site-copy="projectTools.reports">Reports</button>
+          </div>
+          <label class="project-search" for="projectSearch">
+            <span class="search-glyph" aria-hidden="true">⌕</span>
+            <input type="search" id="projectSearch" placeholder="Search projects or tools…" autocomplete="off" aria-label="Search portfolio projects">
+          </label>
+        </div>
+        <p id="projectResultCount" class="project-result-count" role="status" aria-live="polite"></p>
+        <div class="project-empty" id="projectEmpty" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3 data-site-copy="projectTools.emptyTitle">No projects found</h3><p data-site-copy="projectTools.emptyText">Try a different term or category.</p>
+          <button type="button" id="clearProjectSearch" class="btn btn-secondary" data-site-copy="projectTools.reset">Show all projects</button>
+        </div>
+
+        <div class="projects-grid" id="publicProjectsGrid">
+          <article class="project reveal" data-static-title="Spark Pixel Order Report" data-project-id="e80638f6-e739-4a74-a29a-7966a99c11cb" data-category="dashboard">
+            <div class="project-cover"><strong>Spark Pixel Order Report</strong></div>
+            <div class="project-body">
+              <div class="project-top"><span class="chip">Dashboard</span></div>
+              <h3>Spark Pixel Order Report</h3>
+              <p>E-commerce/order analytics Power BI model with a full star schema, custom SVG icon library, and light/dark theme switching.</p>
+              <div class="project-tools">Power BI • DAX • SVG • Semantic Modeling</div>
+              <div class="project-actions"></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-static-title="Dashboard CIP Tracking" data-project-id="61e9ec72-6c74-458a-8f6e-df1ae3d51355" data-category="dashboard">
+            <div class="project-cover"><strong>Dashboard CIP Tracking</strong></div>
+            <div class="project-body">
+              <div class="project-top"><span class="chip">Dashboard</span></div>
+              <h3>Dashboard CIP Tracking</h3>
+              <p>Bilingual Clean-In-Place compliance dashboard tracking water usage, duration, and chemical concentration against standards.</p>
+              <div class="project-tools">Power BI • DAX • Manufacturing Analytics</div>
+              <div class="project-actions"></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-static-title="Transportation Analysis" data-project-id="91a08927-a3df-4be4-82a1-f4e65a596898" data-category="analysis">
+            <div class="project-cover"><strong>Transportation Analysis</strong></div>
+            <div class="project-body">
+              <div class="project-top"><span class="chip">Analysis</span></div>
+              <h3>Transportation Analysis</h3>
+              <p>Executive-facing transportation report covering delays, weather scenarios, EV charging equity, and network reliability.</p>
+              <div class="project-tools">Power BI • DAX • Scenario Analysis • SVG</div>
+              <div class="project-actions"></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-static-title="Project Portfolio Report" data-project-id="c8a70fd6-91fb-4a71-94e2-77a97b7950f9" data-category="dashboard">
+            <div class="project-cover"><strong>Project Portfolio Report</strong></div>
+            <div class="project-body">
+              <div class="project-top"><span class="chip">Dashboard</span></div>
+              <h3>Project Portfolio Report</h3>
+              <p>Multi-page project management dashboard covering overview, timeline, and detailed delivery views.</p>
+              <div class="project-tools">Power BI • DAX • SVG • Project Analytics</div>
+              <div class="project-actions"></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-static-title="Main_St.Electric" data-project-id="9f3b2336-9b72-4ec8-899a-9bf6b2a079c3" data-category="dashboard">
+            <div class="project-cover"><strong>Main_St.Electric</strong></div>
+            <div class="project-body">
+              <div class="project-top"><span class="chip">Dashboard</span></div>
+              <h3>Main_St.Electric</h3>
+              <p>Energy analytics model with a comprehensive DAX measure library and custom KPI icon set for utility performance tracking.</p>
+              <div class="project-tools">Power BI • DAX • Energy Analytics • SVG</div>
+              <div class="project-actions"></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-static-title="Sales Analytics" data-project-id="020fb9c2-8885-491a-abe6-6000d2c6968a" data-category="analysis">
+            <div class="project-cover"><strong>Sales Analytics</strong></div>
+            <div class="project-body">
+              <div class="project-top"><span class="chip">Analysis</span></div>
+              <h3>Sales Analytics</h3>
+              <p>Star-schema sales model with approximately 25,000 orders from 2024–2026 and a two-page executive report.</p>
+              <div class="project-tools">Power BI • DAX • Semantic Modeling • Sales Analytics</div>
+              <div class="project-actions"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-site-copy="why.label">WHY WORK WITH ME</span>
+            <h2 data-site-copy="why.title">What a strong portfolio should communicate.</h2>
+          </div>
+          <p data-site-copy="why.subtitle">
+            Beyond visuals, a portfolio should help people quickly understand capability, value, and working style. These are the qualities I aim to bring into every analytics project.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="num">01</div>
+            <h3 data-site-copy="why.card1Title">Business-Focused Thinking</h3>
+            <p data-site-copy="why.card1Text">I focus on the questions decision-makers care about, not just the charts.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="num">02</div>
+            <h3 data-site-copy="why.card2Title">Clean Report Experience</h3>
+            <p data-site-copy="why.card2Text">My reports are structured to be easy to navigate, clear to read, and polished in presentation.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="num">03</div>
+            <h3 data-site-copy="why.card3Title">Solid Technical Foundation</h3>
+            <p data-site-copy="why.card3Text">I pay attention to model structure, DAX logic, visual consistency, and analytical quality.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-site-copy="process.label">WORK PROCESS</span>
+            <h2 data-site-copy="process.title">How I approach analytics work.</h2>
+          </div>
+          <p data-site-copy="process.subtitle">
+            A good portfolio also shows process. This is the typical flow I follow when building dashboards, analysis reports, and business insight solutions.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process reveal">
+            <span class="step" data-site-copy="process.step1Label">Step 1</span>
+            <h3 data-site-copy="process.step1Title">Understand the Business Need</h3>
+            <p data-site-copy="process.step1Text">I first clarify the business problem, reporting goals, and the audience for the final report.</p>
+          </article>
+          <article class="process reveal">
+            <span class="step" data-site-copy="process.step2Label">Step 2</span>
+            <h3 data-site-copy="process.step2Title">Prepare and Structure Data</h3>
+            <p data-site-copy="process.step2Text">I clean, transform, and model the data so the reporting layer becomes reliable and scalable.</p>
+          </article>
+          <article class="process reveal">
+            <span class="step" data-site-copy="process.step3Label">Step 3</span>
+            <h3 data-site-copy="process.step3Title">Build Measures & Insights</h3>
+            <p data-site-copy="process.step3Text">I design DAX calculations and KPIs that reflect the business logic accurately.</p>
+          </article>
+          <article class="process reveal">
+            <span class="step" data-site-copy="process.step4Label">Step 4</span>
+            <h3 data-site-copy="process.step4Title">Design for Clarity</h3>
+            <p data-site-copy="process.step4Text">I shape the report experience to be attractive, intuitive, and useful for decision-making.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="youtube-section" id="youtube" aria-labelledby="youtubeHeading">
+      <div class="container">
+        <div class="youtube-head">
+          <div><span class="youtube-eyebrow" data-site-copy="youtube.label">LEARN WITH IDOWU · YOUTUBE</span>
+            <h2 id="youtubeHeading" data-site-copy="youtube.title">Watch. Learn. Build.</h2>
+            <p data-site-copy="youtube.subtitle">Practical data analysis, Power BI and business intelligence lessons. Browse published videos or visit my channel.</p>
+          </div>
+          <a class="youtube-channel" data-youtube-channel hidden target="_blank" rel="noopener noreferrer" aria-label="Visit Idowu Joshua's YouTube channel"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M22 7.7a3 3 0 0 0-2.1-2.1C18.1 5.1 12 5.1 12 5.1s-6.1 0-7.9.5A3 3 0 0 0 2 7.7C1.5 9.5 1.5 12 1.5 12s0 2.5.5 4.3a3 3 0 0 0 2.1 2.1c1.8.5 7.9.5 7.9.5s6.1 0 7.9-.5a3 3 0 0 0 2.1-2.1c.5-1.8.5-4.3.5-4.3s0-2.5-.5-4.3ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg> <span data-site-copy="youtube.channelButton">Visit my channel ↗</span></a>
+        </div>
+        <div class="youtube-tools">
+          <div id="youtubeFilters" class="youtube-filters" aria-label="Filter YouTube videos by category"></div>
+          <label><span class="sr-only">Search YouTube tutorials</span><input id="youtubeSearch" class="youtube-search" type="search" placeholder="Search videos or topics…" autocomplete="off"></label>
+        </div>
+        <div class="youtube-gallery-toolbar">
+          <p id="youtubeStatus" class="youtube-status" role="status" aria-live="polite">Loading videos…</p>
+          <div id="youtubeCarouselControls" class="youtube-carousel-controls" hidden>
+            <span id="youtubePosition" class="youtube-position" aria-live="off"></span>
+            <button type="button" id="youtubePrev" class="youtube-nav-button" aria-label="Scroll YouTube videos left" aria-controls="youtubeVideoGrid" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" id="youtubeNext" class="youtube-nav-button" aria-label="Scroll YouTube videos right" aria-controls="youtubeVideoGrid">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="youtubeCarousel" class="youtube-carousel" data-at-start="true" data-at-end="true">
+          <div id="youtubeVideoGrid" class="youtube-grid" role="region" aria-roledescription="carousel" aria-label="YouTube tutorial videos. Swipe or use the arrow buttons to browse." tabindex="0"></div>
+        </div>
+        <div id="youtubeCarouselProgress" class="youtube-carousel-progress" hidden>
+          <div class="youtube-progress-rail" aria-hidden="true"><span id="youtubeProgressThumb" class="youtube-progress-thumb"></span></div>
+          <span class="youtube-swipe-hint">Swipe or scroll to explore <span aria-hidden="true">↔</span></span>
+        </div>
+        <div id="youtubeEmpty" class="youtube-empty" hidden><h3>More lessons on the way</h3><p>Videos will appear here as soon as they are published in the owner dashboard.</p><a data-youtube-channel hidden target="_blank" rel="noopener noreferrer">Visit the YouTube channel ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-site-copy="profile.label">PROFESSIONAL PROFILE</span>
+            <h2 data-site-copy="profile.title">Experience, education, certification, and industry exposure.</h2>
+          </div>
+          <p data-site-copy="profile.subtitle">
+            This section gives recruiters, clients, and collaborators a quick summary of my background and domain experience.
+          </p>
+        </div>
+
+        <div class="profile-grid">
+          <article class="profile-item reveal">
+            <span>Professional Title</span>
+            <strong id="profileProfessionalTitle">Data Analyst | Power BI Developer</strong>
+          </article>
+          <article class="profile-item reveal">
+            <span>Location</span>
+            <strong id="profileLocation">Nigeria</strong>
+          </article>
+          <article class="profile-item reveal">
+            <span>Experience</span>
+            <strong id="profileExperience">2025 till date</strong>
+          </article>
+          <article class="profile-item reveal">
+            <span>Certification</span>
+            <strong id="profileCertification">DataDNA Analysis Certificate</strong>
+          </article>
+          <article class="profile-item reveal">
+            <span>Education</span>
+            <strong id="profileEducation">Bachelor of Social Work</strong>
+          </article>
+          <article class="profile-item reveal">
+            <span>Phone / WhatsApp</span>
+            <strong id="profilePhone" class="profile-social"><a class="social-link" data-profile-link="whatsapp" href="https://wa.me/2347058551628" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-whatsapp"></use></svg></a></strong>
+          </article>
+          <article class="profile-item reveal">
+            <span>Email</span>
+            <strong id="profileEmail" class="profile-social"><a class="social-link" data-profile-link="email" href="mailto:esoterikjoshua@gmail.com" aria-label="Send email" title="Send email"><svg class="social-icon" aria-hidden="true"><use href="#social-mail"></use></svg></a></strong>
+          </article>
+          <article class="profile-item reveal">
+            <span>GitHub</span>
+            <strong id="profileGithub" class="profile-social"><a class="social-link" data-profile-link="github" href="https://github.com/IDjosh-Git/Josh" aria-label="View GitHub projects" title="View GitHub projects" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-github"></use></svg></a></strong>
+          </article>
+        </div>
+
+        <div class="industries reveal">
+          <h3 data-site-copy="profile.industriesHeading">Industry Experience</h3>
+          <div class="industry-tags" id="publicIndustryTags">
+            <span>Energy / Utilities</span>
+            <span>Healthcare (Hospital Operations)</span>
+            <span>Manufacturing / Food Safety (CIP Compliance)</span>
+            <span>Logistics / Transportation</span>
+            <span>Real Estate</span>
+            <span>E-commerce / Retail</span>
+            <span>Sales & Marketing Analytics</span>
+            <span>Education</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div>
+            <span class="eyebrow" data-site-copy="contact.label">CONTACT</span>
+            <h2 data-site-copy="contact.title">Need a Data Analyst or Power BI Developer?</h2>
+            <p data-site-copy="contact.subtitle">
+              I am open to projects involving Power BI dashboard development, DAX measure engineering, semantic modeling, reporting improvement, and business-focused data storytelling.
+            </p>
+          </div>
+          <div class="cta-actions"><p class="social-caption" data-site-copy="contact.directLabel">Or connect directly</p><button class="wine-quick-action" id="copyPortfolioEmail" type="button" title="Copy contact email to clipboard"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> <span data-site-copy="contact.copyButton">Copy email</span></button><div class="social-links contact-social" aria-label="Contact and social profiles"><a class="social-link" data-profile-link="email" href="mailto:esoterikjoshua@gmail.com" aria-label="Send email" title="Send email"><svg class="social-icon" aria-hidden="true"><use href="#social-mail"></use></svg></a><a class="social-link" data-profile-link="whatsapp" href="https://wa.me/2347058551628" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-whatsapp"></use></svg></a><a class="social-link" data-profile-link="phone" href="tel:+2347058551628" aria-label="Call by phone" title="Call by phone"><svg class="social-icon" aria-hidden="true"><use href="#social-phone"></use></svg></a><a class="social-link" data-profile-link="linkedin" href="https://www.linkedin.com/in/idowu-joshua-data" aria-label="View LinkedIn profile" title="View LinkedIn profile" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-linkedin"></use></svg></a><a class="social-link" data-profile-link="github" href="https://github.com/IDjosh-Git/Josh" aria-label="View GitHub projects" title="View GitHub projects" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-github"></use></svg></a><a class="social-link" data-profile-link="resume" href="https://drive.google.com/file/d/1iNX_P4rN_y7LkGHTSArCKOixjQhARd3J/view?usp=drivesdk" aria-label="View résumé" title="View résumé" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-resume"></use></svg></a></div></div>
+        </div>
+        <div class="contact-panel reveal">
+          <div class="contact-panel-copy">
+            <span class="eyebrow" data-site-copy="contactForm.label">SEND A MESSAGE</span>
+            <h3 data-site-copy="contactForm.title">Tell me about your project.</h3>
+            <p data-site-copy="contactForm.subtitle">Send a message without leaving this website. Share what you need help with, the timeline, and how I can reach you.</p>
+            <p class="contact-note" data-site-copy="contactForm.note">The form sends your message to my inbox when the email service is configured. No account required.</p>
+          </div>
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="contact-row">
+              <label>Full name <input id="contactName" name="name" autocomplete="name" maxlength="90" placeholder="Your name" required></label>
+              <label>Email address <input id="contactEmail" type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+            </div>
+            <label>Subject <input id="contactSubject" name="subject" minlength="3" maxlength="130" placeholder="Power BI dashboard enquiry" required></label>
+            <label>Your message <textarea id="contactMessage" name="message" minlength="10" maxlength="4000" rows="6" placeholder="Tell me a little about what you need…" required></textarea></label>
+            <label class="contact-hp" aria-hidden="true" tabindex="-1">Website <input id="contactWebsite" name="website" autocomplete="off" tabindex="-1"></label>
+            <div id="contactCaptcha" class="contact-captcha" hidden></div>
+            <div class="contact-submit-row">
+              <button id="contactSubmit" type="submit" class="btn btn-primary">Send message <svg class="button-icon" aria-hidden="true"><use href="#social-mail"></use></svg></button>
+              <p id="contactStatus" class="contact-status" role="status" aria-live="polite">Checking secure email availability…</p>
+            </div>
+            <p class="contact-fallback"><span data-site-copy="contactForm.altIntro">Prefer your email app?</span> <a data-profile-link="email" href="mailto:esoterikjoshua@gmail.com"><svg class="button-icon" aria-hidden="true"><use href="#social-mail"></use></svg> Email me directly</a></p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer">
+      <div class="footer-brand">
+        <strong data-profile-name>Idowu Joshua</strong>
+        <span data-profile-title>Data Analyst | Power BI Developer</span>
+      </div>
+      <div class="footer-links">
+        <a href="#about" data-site-copy="navigation.about">About</a>
+        <a href="#projects" data-site-copy="navigation.projects">Projects</a>
+        <a href="#youtube" data-site-copy="navigation.youtube">YouTube</a>
+        <a href="#profile" data-site-copy="navigation.profile">Profile</a>
+        <a href="#contact" data-site-copy="navigation.contact">Contact</a>
+      </div>
+      <div class="footer-copy">© <span id="copyrightYear">2026</span> <span data-profile-name>Idowu Joshua</span>. All rights reserved.</div>
+    </div>
+    <div class="container footer-bottom">
+      <span data-site-copy="branding.footerTagline">Designed for clarity. Built around real data.</span>
+      <a class="footer-top-link" href="#home" data-site-copy="navigation.backToTop">↑ Back to top</a>
+      <a class="admin-login" href="owner.html" aria-label="Admin login — open the owner dashboard sign-in">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Admin login <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <button class="ai-launcher" id="aiLauncher" type="button" aria-expanded="false" aria-controls="aiWindow" aria-label="Open portfolio assistant">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14 9l6.5 3-6.5 3-2 6.5L9 15l-6.5-3L9 9z"/><path d="m19 3 .6 2.4L22 6l-2.4.6L19 9l-.6-2.4L16 6l2.4-.6z"/></svg>
+    <span class="ai-launcher-label" data-site-copy="ai.launcherLabel">Ask my AI</span>
+  </button>
+  <section class="ai-window" id="aiWindow" role="dialog" aria-modal="false" aria-label="Portfolio assistant" hidden>
+    <div class="ai-window-head">
+      <span class="ai-orb" aria-hidden="true">✳</span>
+      <div class="ai-title"><strong data-site-copy="ai.chatTitle">Ask Idowu's portfolio</strong><small id="aiMode" role="status">Checking assistant…</small></div>
+      <button class="ai-clear" id="aiClear" type="button" title="Clear conversation" aria-label="Clear conversation">↺</button>
+      <button class="ai-close" id="aiClose" type="button" aria-label="Close assistant">✕</button>
+    </div>
+    <div class="ai-stream" id="aiStream" role="log" aria-live="polite" aria-relevant="additions text"></div>
+    <div class="ai-chiprow" id="aiSuggestionRow" aria-label="Sample questions"></div>
+    <form class="ai-compose" id="aiForm">
+      <label for="aiInput" class="sr-only">Your question</label>
+      <textarea id="aiInput" rows="2" maxlength="500" placeholder="Ask about a project or skill…" required></textarea>
+      <button type="submit" class="ai-send" id="aiSend" aria-label="Send message">↗</button>
+    </form>
+    <small class="ai-privacy">AI answers use public portfolio information and general analytics knowledge. Please do not share sensitive information.</small>
+  </section>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://hotysnqorkqbiconjskl.supabase.co";
+      const PUBLISHABLE_KEY = "sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP";
+
+      function apiHeaders() {
+        return {
+          "apikey": PUBLISHABLE_KEY,
+          "Accept": "application/json"
+        };
+      }
+
+      function encodeStoragePath(path) {
+        return String(path || "").split("/").map(encodeURIComponent).join("/");
+      }
+
+      function publicStorageUrl(path) {
+        if (!path) return "";
+        return SUPABASE_URL + "/storage/v1/object/public/portfolio-media/" + encodeStoragePath(path);
+      }
+
+      function escapeHtml(value) {
+        const div = document.createElement("div");
+        div.textContent = value == null ? "" : String(value);
+        return div.innerHTML;
+      }
+
+      function normalizeTitle(value) {
+        return String(value || "")
+          .toLowerCase()
+          .replace(/fact_sales model/g, "")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+      }
+
+      function setText(selector, value) {
+        if (value === undefined || value === null || value === "") return;
+        document.querySelectorAll(selector).forEach(function (el) {
+          el.textContent = value;
+        });
+      }
+
+      function setLink(kind, value) {
+        if (!value) return;
+        document.querySelectorAll('[data-profile-link="' + kind + '"]').forEach(function (el) {
+          if (kind === "email") el.href = "mailto:" + value;
+          else if (kind === "phone") el.href = "tel:" + String(value).replace(/[^+0-9]/g, "");
+          else if (kind === "whatsapp") {
+            let digits = String(value).replace(/[^0-9]/g, "");
+            if (digits.startsWith("0")) digits = "234" + digits.slice(1);
+            el.href = "https://wa.me/" + digits;
+          }
+          else {
+            try {
+              const parsed = new URL(value, window.location.href);
+              if (parsed.protocol === "https:" || parsed.protocol === "http:") el.href = parsed.href;
+              else el.removeAttribute("href");
+            } catch (_) { el.removeAttribute("href"); }
+          }
+        });
+      }
+
+      function visibleUrlLabel(url) {
+        try {
+          return new URL(url).hostname.replace(/^www\./, "") + new URL(url).pathname.replace(/\/$/, "");
+        } catch (error) {
+          return url || "";
+        }
+      }
+
+      function skillDescription(skill) {
+        const descriptions = {
+          "Power BI": "Interactive dashboards, executive reporting, and business-focused visual analytics.",
+          "DAX": "Measures, KPIs, custom logic, variance analysis, and advanced analytical calculations.",
+          "Power Query (M)": "Data shaping, transformation, cleaning, and preparation for reliable reporting.",
+          "Excel": "Structured analysis, validation, reporting support, and data preparation workflows.",
+          "TMDL": "Semantic model definition and structured Power BI model development.",
+          "Semantic Modeling": "Clean, reusable analytical models designed for clarity and performance.",
+          "Data Storytelling": "Turning analysis into clear narratives, insights, and business actions."
+        };
+        return descriptions[skill] || "Professional analytics capability used across portfolio projects.";
+      }
+
+      function renderSkills(skills, descriptions) {
+        if (!Array.isArray(skills) || !skills.length) return;
+
+        const grid = document.getElementById("publicSkillsGrid");
+        if (grid) {
+          grid.innerHTML = "";
+          skills.forEach(function (skill, index) {
+            const article = document.createElement("article");
+            article.className = "skill-card reveal visible";
+            article.innerHTML = `
+              <span>${String(index + 1).padStart(2, "0")}</span>
+              <h3>${escapeHtml(skill)}</h3>
+              <p>${escapeHtml((descriptions && typeof descriptions[skill] === "string" && descriptions[skill].trim()) || skillDescription(skill))}</p>
+            `;
+            grid.appendChild(article);
+          });
+        }
+
+        const coreTags = document.getElementById("coreSkillTags");
+        if (coreTags) {
+          coreTags.innerHTML = "";
+          skills.slice(0, 4).forEach(function (skill) {
+            const span = document.createElement("span");
+            span.className = "tag";
+            span.textContent = skill;
+            coreTags.appendChild(span);
+          });
+        }
+      }
+
+      function renderIndustries(industries) {
+        if (!Array.isArray(industries) || !industries.length) return;
+        const wrap = document.getElementById("publicIndustryTags");
+        if (wrap) {
+          wrap.innerHTML = "";
+          industries.forEach(function (industry) {
+            const span = document.createElement("span");
+            span.textContent = industry;
+            wrap.appendChild(span);
+          });
+        }
+        const count = document.getElementById("heroIndustryCount");
+        if (count) count.textContent = industries.length;
+      }
+
+      function renderDetailedAbout(profile, fallbackBio) {
+        const title = document.getElementById('publicAboutTitle');
+        const intro = document.getElementById('publicAboutIntro');
+        const bio = document.getElementById('aboutBio');
+        const services = document.getElementById('publicAboutServices');
+        const value = document.getElementById('publicAboutValue');
+        if (title && typeof profile.about_title === 'string' && profile.about_title.trim()) title.textContent = profile.about_title;
+        if (intro && typeof profile.about_intro === 'string' && profile.about_intro.trim()) intro.textContent = profile.about_intro;
+        if (bio) bio.textContent = (typeof profile.about_bio === 'string' && profile.about_bio.trim()) || fallbackBio || bio.textContent;
+        if (services && Array.isArray(profile.about_services) && profile.about_services.length) {
+          services.replaceChildren();
+          profile.about_services.filter(item => typeof item === 'string' && item.trim()).forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            services.append(li);
+          });
+        }
+        if (value && typeof profile.about_value === 'string' && profile.about_value.trim()) value.textContent = profile.about_value;
+        const labels = {
+          journey: 'Professional Journey & Experience',
+          expertise: 'Technical Expertise',
+          industries: 'Industries & Business Problems',
+          approach: 'How I Work',
+          impact: 'Selected Work & Outcomes',
+          certifications: 'Certifications & Credentials',
+          learning: 'Education & Continuous Learning',
+          teaching: 'Teaching & Mentoring',
+          collaboration: "Let's Work Together"
+        };
+        const container = document.getElementById('publicAboutDetails');
+        if (!container) return;
+        container.replaceChildren();
+        const details = profile.about_sections && typeof profile.about_sections === 'object' && !Array.isArray(profile.about_sections)
+          ? profile.about_sections : {};
+        Object.entries(labels).forEach(([key, label], i) => {
+          if (typeof details[key] !== 'string' || !details[key].trim()) return;
+          const card = document.createElement('article');
+          card.className = 'card about-detail-card reveal visible';
+          const num = document.createElement('span');
+          num.className = 'card-no';
+          num.textContent = String(i + 4).padStart(2, '0');
+          const heading = document.createElement('h3');
+          heading.textContent = label;
+          heading.dataset.siteCopy = `aboutDetails.${key}`;
+          const paragraph = document.createElement('p');
+          paragraph.textContent = details[key];
+          card.append(num, heading, paragraph);
+          container.append(card);
+        });
+        container.hidden = !container.childElementCount;
+      }
+
+      function applyProfile(profile) {
+        window.portfolioProfile = profile;
+        if (!profile) return;
+
+        const name = profile.name || "Idowu Joshua";
+        const title = profile.professional_title || "Data Analyst | Power BI Developer";
+        const location = profile.location || "Nigeria";
+        const bio = profile.short_bio || "";
+        const email = profile.email || "";
+        const phone = profile.phone || "";
+
+        setText('[data-profile-name]', name);
+        setText('[data-profile-title]', title);
+        setText('[data-profile-text="email"]', email);
+        setText('[data-profile-text="phone"]', phone);
+
+        const heroBio = document.getElementById("heroBio");
+        if (heroBio && bio) {
+          const intro = bio.trim().split(/\s+/u);
+          heroBio.textContent = intro.length > 55 ? intro.slice(0, 55).join(" ") + "…" : bio;
+          const fullBioLink = document.getElementById("fullBioLink");
+          if (fullBioLink) fullBioLink.hidden = intro.length <= 55;
+        }
+        const aboutBio = document.getElementById("aboutBio");
+        if (aboutBio && bio) aboutBio.textContent = bio;
+        renderDetailedAbout(profile, bio);
+
+        const profileTitle = document.getElementById("profileProfessionalTitle");
+        if (profileTitle) profileTitle.textContent = title;
+        const profileLocation = document.getElementById("profileLocation");
+        if (profileLocation) profileLocation.textContent = location;
+        const profileExperience = document.getElementById("profileExperience");
+        if (profileExperience && profile.experience_text) profileExperience.textContent = profile.experience_text;
+        const heroExperience = document.getElementById("heroExperience");
+        if (heroExperience && profile.experience_text) heroExperience.textContent = profile.experience_text;
+        const profileCertification = document.getElementById("profileCertification");
+        if (profileCertification && profile.certification) profileCertification.textContent = profile.certification;
+        const profileEducation = document.getElementById("profileEducation");
+        if (profileEducation && profile.education) profileEducation.textContent = profile.education;
+        const profilePhone = document.getElementById("profilePhone");
+
+        const profileEmail = document.getElementById("profileEmail");
+
+        const profileGithub = document.getElementById("profileGithub");
+
+
+        const locationPill = document.getElementById("profileLocationPill");
+        if (locationPill) locationPill.textContent = "Available • " + location;
+
+        setLink("email", email);
+        setLink("phone", phone);
+        setLink("whatsapp", phone);
+        setLink("linkedin", profile.linkedin_url);
+        setLink("github", profile.github_url);
+        setLink("resume", profile.cv_url);
+
+        renderSkills(profile.skills, profile.skill_descriptions);
+        renderIndustries(profile.industries);
+        if (typeof window.applySiteHeadings === "function") window.applySiteHeadings(profile);
+
+        document.title = (profile.site_copy && typeof profile.site_copy['seo.title'] === 'string' && profile.site_copy['seo.title'].trim()) || name + " | " + title;
+        const seoDescription = profile.site_copy && profile.site_copy['seo.description'];
+        if (typeof seoDescription === 'string' && seoDescription.trim()) {
+          document.querySelector('meta[name="description"]')?.setAttribute('content', seoDescription.trim());
+        }
+
+        if (profile.profile_image_path) {
+          const img = document.getElementById("publicProfileImage");
+          const placeholder = document.getElementById("publicProfilePlaceholder");
+          if (img) {
+            img.onload = function () {
+              img.style.display = "block";
+              if (placeholder) placeholder.style.display = "none";
+            };
+            img.src = publicStorageUrl(profile.profile_image_path) + "?v=" + Date.now();
+          }
+        }
+      }
+
+      async function loadPublicProfile() {
+        try {
+          const response = await fetch(
+            SUPABASE_URL + "/rest/v1/portfolio_profile?id=eq.main&select=*",
+            { headers: apiHeaders() }
+          );
+          if (!response.ok) return;
+          const rows = await response.json();
+          if (rows && rows[0]) applyProfile(rows[0]);
+        } catch (error) {
+          console.warn("Live profile load skipped; static fallback remains visible.", error);
+        }
+      }
+
+      function createActionButton(text, href, type) {
+        const a = document.createElement("a");
+        a.className = "project-btn " + (type === "primary" ? "primary" : "secondary");
+        try {
+          const target = new URL(href, window.location.href);
+          if (target.protocol !== "https:" && target.protocol !== "http:") return document.createElement("span");
+          a.href = target.href;
+        } catch (_) { return document.createElement("span"); }
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = text;
+        return a;
+      }
+
+      function applyLiveProjectToCard(card, project) {
+        const titleEl = card.querySelector(".project-body h3");
+        const summaryEl = card.querySelector(".project-body p");
+        const toolsEl = card.querySelector(".project-tools");
+        const chipEl = card.querySelector(".chip");
+        const coverEl = card.querySelector(".project-cover");
+        const actionsEl = card.querySelector(".project-actions");
+        const topEl = card.querySelector(".project-top");
+
+        if (project.category) {
+          card.dataset.category = String(project.category).toLowerCase();
+          if (chipEl) chipEl.textContent = project.category;
+        }
+        if (project.title && titleEl) titleEl.textContent = project.title;
+        if (project.summary && summaryEl) summaryEl.textContent = project.summary;
+        if (toolsEl && Array.isArray(project.tools) && project.tools.length) {
+          toolsEl.textContent = project.tools.join(" • ");
+        }
+        if (coverEl && project.cover_path) {
+          coverEl.innerHTML = '<img loading="lazy" decoding="async" src="' + publicStorageUrl(project.cover_path) + '" alt="' + escapeHtml(project.title || "Project") + ' cover image">';
+        }
+
+        if (topEl && (project.report_path || project.cover_path || project.external_url) && !topEl.querySelector(".uploaded-badge")) {
+          const badge = document.createElement("span");
+          badge.className = "uploaded-badge";
+          badge.textContent = "Live";
+          topEl.appendChild(badge);
+        }
+
+        if (actionsEl) {
+          actionsEl.innerHTML = "";
+          if (project.report_path) {
+            actionsEl.appendChild(createActionButton("Open Report ↗", publicStorageUrl(project.report_path), "primary"));
+          }
+          if (project.external_url) {
+            actionsEl.appendChild(createActionButton("Live Project ↗", project.external_url, "secondary"));
+          }
+        }
+      }
+
+      function createUploadedProjectCard(project) {
+        const article = document.createElement("article");
+        article.className = "project reveal visible";
+        article.dataset.category = String(project.category || "project").toLowerCase();
+        article.dataset.liveProjectId = project.id || "";
+
+        const cover = project.cover_path
+          ? '<img loading="lazy" decoding="async" src="' + publicStorageUrl(project.cover_path) + '" alt="' + escapeHtml(project.title || "Project") + ' cover image">'
+          : '<strong>' + escapeHtml(project.title || "Project") + '</strong>';
+
+        const tools = Array.isArray(project.tools) && project.tools.length
+          ? project.tools.join(" • ")
+          : "Tools not listed";
+
+        article.innerHTML = `
+          <div class="project-cover">${cover}</div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="chip">${escapeHtml(project.category || "Project")}</span>
+              <span class="uploaded-badge">New Upload</span>
+            </div>
+            <h3>${escapeHtml(project.title || "Untitled Project")}</h3>
+            <p>${escapeHtml(project.summary || project.description || "Portfolio project")}</p>
+            <div class="project-tools">${escapeHtml(tools)}</div>
+            <div class="project-actions"></div>
+          </div>
+        `;
+
+        const actionsEl = article.querySelector(".project-actions");
+        if (project.report_path) {
+          actionsEl.appendChild(createActionButton("Open Report ↗", publicStorageUrl(project.report_path), "primary"));
+        }
+        if (project.external_url) {
+          actionsEl.appendChild(createActionButton("Live Project ↗", project.external_url, "secondary"));
+        }
+
+        return article;
+      }
+
+      async function loadPublishedProjects() {
+        try {
+          const response = await fetch(
+            SUPABASE_URL + "/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc,created_at.asc",
+            { headers: apiHeaders() }
+          );
+          if (!response.ok) return;
+          const projects = await response.json();
+          if (!Array.isArray(projects) || !projects.length) return;
+
+          const projectCount = document.querySelector(".hero-metrics .metric strong");
+          if (projectCount) projectCount.textContent = projects.length + "+";
+
+          const grid = document.getElementById("publicProjectsGrid");
+          const staticCards = Array.from(grid.querySelectorAll("[data-static-title]"));
+          const used = new Set();
+
+          staticCards.forEach(function (card) {
+            const staticId = card.getAttribute("data-project-id") || "";
+            const staticTitle = normalizeTitle(card.getAttribute("data-static-title") || "");
+
+            const match = projects.find(function (project) {
+              if (staticId && String(project.id) === String(staticId)) return true;
+
+              const liveTitle = normalizeTitle(project.title);
+              return liveTitle === staticTitle || liveTitle.includes(staticTitle) || staticTitle.includes(liveTitle);
+            });
+
+            if (match) {
+              used.add(match.id);
+              applyLiveProjectToCard(card, match);
+            }
+          });
+
+          projects.forEach(function (project) {
+            if (used.has(project.id)) return;
+            if (grid.querySelector('[data-live-project-id="' + project.id + '"]')) return;
+            grid.appendChild(createUploadedProjectCard(project));
+          });
+
+          filterProjects(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
+        } catch (error) {
+          console.warn("Published projects load skipped.", error);
+        }
+      }
+
+      function filterProjects(filter) {
+        const input = document.getElementById("projectSearch");
+        const query = (input?.value || "").trim().toLocaleLowerCase();
+        const cards = Array.from(document.querySelectorAll("#publicProjectsGrid .project"));
+        let visible = 0;
+        cards.forEach(function (card) {
+          const category = (card.dataset.category || "").toLowerCase();
+          const content = (card.textContent || "").toLocaleLowerCase();
+          const show = (filter === "all" || filter === category) && (!query || content.includes(query));
+          card.hidden = !show;
+          card.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+        const count = document.getElementById("projectResultCount");
+        if (count) count.textContent = visible + (visible === 1 ? " project" : " projects") + " shown";
+        const empty = document.getElementById("projectEmpty");
+        if (empty) empty.hidden = visible > 0;
+      }
+      const projectSearch = document.getElementById("projectSearch");
+      if (projectSearch) projectSearch.addEventListener("input", function () {
+        filterProjects(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
+      });
+      document.getElementById("clearProjectSearch")?.addEventListener("click", function () {
+        if (projectSearch) projectSearch.value = "";
+        const all = document.querySelector('.filter-btn[data-filter="all"]');
+        document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.toggle("active", b === all); });
+        filterProjects("all");
+        projectSearch?.focus();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          filterProjects(btn.dataset.filter || "all");
+        });
+      });
+
+      const menuBtn = document.getElementById("menuBtn");
+      const mobilePanel = document.getElementById("mobilePanel");
+      if (menuBtn && mobilePanel) {
+        menuBtn.addEventListener("click", function () {
+          const opening = mobilePanel.style.display !== "block";
+          mobilePanel.style.display = opening ? "block" : "none";
+          menuBtn.setAttribute("aria-expanded", String(opening));
+          menuBtn.setAttribute("aria-label", opening ? "Close menu" : "Open menu");
+        });
+        mobilePanel.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            mobilePanel.style.display = "none";
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "Open menu");
+          });
+        });
+      }
+
+      const toTop = document.getElementById("toTop");
+      if (toTop) {
+        toTop.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        document.getElementById("progressBar").style.width = progress + "%";
+        if (toTop) toTop.classList.toggle("show", scrollTop > 500);
+      }
+      window.addEventListener("scroll", updateScrollUI);
+      updateScrollUI();
+
+      const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      const copyrightYear = document.getElementById("copyrightYear");
+      if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+      filterProjects("all");
+      loadPublicProfile();
+      loadPublishedProjects();
+    })();
+  </script>
+  <script>
+    window.PORTFOLIO_YOUTUBE = {
+      url: "https://hotysnqorkqbiconjskl.supabase.co",
+      key: "sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP"
+    };
+  </script>
+  <script src="site-headings.js?v=3" defer></script>
+  <script src="youtube-gallery.js?v=2" defer></script>
+  <script src="ui-enhancements.js" defer></script>
+  <script src="wine-modern.js?v=3" defer></script>
+  <script src="portfolio-chat.js" defer></script>
+  <script src="contact.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* Professional bio and skills editor. Styles complement both existing themes. */
+#aboutBio { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.85; }
+#heroBio { overflow-wrap: anywhere; }
+.full-bio-link { display: inline-flex; align-items: center; margin-top: 4px; margin-bottom: 12px; font-size: .86rem; font-weight: 750; color: #eaa7c2; text-decoration: underline; text-underline-offset: 4px; }
+.full-bio-link[hidden] { display: none !important; }
+.full-bio-link:hover { color: #f1dce4; }
+html[data-theme="light"] .full-bio-link { color: #57283b; }
+html[data-theme="light"] .full-bio-link:hover { color: #381825; }
+.skills-profile-note { padding: 13px 16px; border: 1px solid var(--border, #5a3242); border-radius: 12px; line-height: 1.65; color: var(--text-soft, #d0acba); }
+.skills-jump { padding: 0; margin: 0 2px; border: 0; background: transparent; color: #edb1c9; text-decoration: underline; text-underline-offset: 3px; font-weight: 800; cursor: pointer; }
+.skills-editor-intro h2 { margin: 0 0 7px; font-size: clamp(1.25rem, 3vw, 1.8rem); }
+.skills-editor-intro p { margin: 0 0 23px; color: var(--text-soft, #d0acba); max-width: 72ch; }
+.skill-editor-rows { display: grid; gap: 15px; }
+.skill-editor-row { display: grid; gap: 14px; padding: clamp(16px, 2.6vw, 23px); border: 1px solid #5a3343; border-radius: 17px; background: #221319; min-width: 0; }
+.skill-row-head, .skill-row-controls, .skills-editor-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.skill-row-head { justify-content: space-between; }
+.skill-row-number { font-size: .78rem; color: #e9a3bf; letter-spacing: .13em; }
+.skill-row-action { min-height: 38px; min-width: 39px; padding: 6px 11px; border: 1px solid #834960; border-radius: 9px; background: #38202a; color: #f2dfe7; font-weight: 750; cursor: pointer; }
+.skill-row-action:hover { background: #583241; }
+.skill-row-action:disabled { opacity: .42; cursor: not-allowed; }
+.skill-editor-row label { display: block; min-width: 0; }
+.skill-editor-row label span { display: block; margin-bottom: 8px; color: #e8d5dd; font-size: .83rem; font-weight: 760; }
+.skill-editor-row input, .skill-editor-row textarea { display: block; width: 100%; min-width: 0; color: #f7eff2; background: #150c0e; border: 1px solid #6b3c4f; border-radius: 11px; padding: 12px 14px; font: inherit; }
+.skill-editor-row textarea { resize: vertical; line-height: 1.6; }
+.skill-editor-row input::placeholder, .skill-editor-row textarea::placeholder { color: #c69aac; opacity: 1; }
+.skill-editor-row input:focus, .skill-editor-row textarea:focus { outline: 3px solid rgba(227,135,172,.37); outline-offset: 1px; }
+.skills-editor-actions { justify-content: space-between; margin-top: 20px; }
+#skillsSaveStatus { margin-top: 15px; }
+#bioWordCount { display: block; font-variant-numeric: tabular-nums; font-weight: 800; color: #e7a5bf; }
+#shortBio { min-height: 240px; line-height: 1.75; }
+html[data-theme="light"] .skills-profile-note { background: #f6eff2; border-color: #d5b4c1; color: #583141; }
+html[data-theme="light"] .skills-jump { color: #542035; }
+html[data-theme="light"] .skills-editor-intro h2 { color: #381c27; }
+html[data-theme="light"] .skills-editor-intro p { color: #613647; }
+html[data-theme="light"] .skill-editor-row { background: #fcf8fa; border-color: #d8bac6; }
+html[data-theme="light"] .skill-row-number { color: #57283b; }
+html[data-theme="light"] .skill-row-action { background: #f3e9ed; border-color: #cca4b4; color: #421d2c; }
+html[data-theme="light"] .skill-row-action:hover { background: #e8d6dd; }
+html[data-theme="light"] .skill-editor-row label span { color: #482835; }
+html[data-theme="light"] .skill-editor-row input, html[data-theme="light"] .skill-editor-row textarea { background: #fff; color: #2c1921; border-color: #cea9b8; }
+html[data-theme="light"] .skill-editor-row input::placeholder, html[data-theme="light"] .skill-editor-row textarea::placeholder { color: #834a61; }
+html[data-theme="light"] #bioWordCount { color: #552639 !important; }
+@media (max-width: 640px) { .skills-editor-actions > .btn { flex: 1 1 180px; } }

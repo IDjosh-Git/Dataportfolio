@@ -1,0 +1,286 @@
+/* Contrast and visual consistency pass — loaded last in public pages.
+   Keep dark-mode branding intact; define explicit foreground/background pairs
+   for areas originally designed as dark-only. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f9f5f7;
+  --bg-soft: #f5edf0;
+  --card: #fff;
+  --text: #301b23;
+  --text-2: #603647;
+  --muted: #714054;
+  --line: #e0c7d1;
+  --primary: #58263a;
+  --primary-2: #601c2c;
+  --focus: #692540;
+}
+html[data-theme="light"] :focus-visible { outline: 3px solid #672841; outline-offset: 3px; }
+html[data-theme="light"] ::selection { color: #fff; background: #58263a; }
+
+/* Shared typography and button states */
+html[data-theme="light"] .section-head h2,
+html[data-theme="light"] .section-head p,
+html[data-theme="light"] .card h3,
+html[data-theme="light"] .quick-card h3,
+html[data-theme="light"] .skill-card h3,
+html[data-theme="light"] .why-card h3 { -webkit-text-fill-color: currentColor; }
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .youtube-eyebrow { color: #58263a !important; }
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .youtube-channel,
+html[data-theme="light"] .ai-launcher,
+html[data-theme="light"] .ai-send,
+html[data-theme="light"] .to-top {
+  background: #e590b2 !important;
+  color: #28141b !important;
+  border-color: #cc7195 !important;
+  -webkit-text-fill-color: #28141b !important;
+}
+html[data-theme="light"] .btn-primary:hover,
+html[data-theme="light"] .youtube-channel:hover,
+html[data-theme="light"] .ai-launcher:hover,
+html[data-theme="light"] .to-top:hover { background: #e5c0cf !important; }
+html[data-theme="light"] .btn-secondary,
+html[data-theme="light"] .btn-outline,
+html[data-theme="light"] .btn-ghost {
+  background: #f5eef1 !important;
+  color: #4e2535 !important;
+  border-color: #d8b9c5 !important;
+}
+html[data-theme="light"] .btn-secondary:hover,
+html[data-theme="light"] .btn-outline:hover,
+html[data-theme="light"] .btn-ghost:hover { background: #efe2e7 !important; border-color: #ac6c86 !important; }
+html[data-theme="light"] .hero .eyebrow {
+  color: #5a2238 !important; background: #f2e7eb !important; border-color: #d8b9c5 !important;
+}
+html[data-theme="light"] .hero-links a:not(.social-link),
+html[data-theme="light"] .footer-bottom a { color: #512738 !important; }
+html[data-theme="light"] .hero-links a:hover,
+html[data-theme="light"] .footer-links a:hover { color: #541c32 !important; }
+html[data-theme="light"] .quick-card .icon,
+html[data-theme="light"] .why-card .num,
+html[data-theme="light"] .card-no { background: #eee1e6 !important; color: #58263a !important; }
+html[data-theme="light"] .bubble,
+html[data-theme="light"] .industry-tags span { background: #f0e4e9 !important; color: #462834 !important; border-color: #ddc3cd !important; }
+
+/* Project list: a white card must never inherit dark-mode backgrounds or pale text. */
+html[data-theme="light"] #projects .project,
+html[data-theme="light"] #projects .project-body {
+  background: #fff !important; color: #311c24 !important; border-color: #dfc6d0 !important;
+}
+html[data-theme="light"] #projects .project { box-shadow: 0 14px 35px rgba(62,30,43,.08) !important; }
+html[data-theme="light"] #projects .project-cover {
+  background: linear-gradient(135deg,#45212f,#341a20 65%,#391920) !important;
+  color: #fff !important;
+}
+html[data-theme="light"] #projects .project-cover strong,
+html[data-theme="light"] #projects .project-cover .project-cover-placeholder {
+  color: #fff !important; -webkit-text-fill-color: #fff !important;
+}
+html[data-theme="light"] #projects .project h3 { color: #341b25 !important; -webkit-text-fill-color: #341b25 !important; }
+html[data-theme="light"] #projects .project p,
+html[data-theme="light"] #projects .project-tools { color: #64394a !important; -webkit-text-fill-color: #64394a !important; }
+html[data-theme="light"] #projects .project .chip,
+html[data-theme="light"] #projects .project .uploaded-badge {
+  color: #542638 !important; background: #f1e6ea !important; border-color: #d8bbc7 !important;
+}
+html[data-theme="light"] #projects .project-btn.primary {
+  color: #29161e !important; background: #e590b2 !important; border-color: #cc7195 !important;
+}
+html[data-theme="light"] #projects .project-btn.secondary {
+  color: #512838 !important; background: #f5edf0 !important; border-color: #d8b9c5 !important;
+}
+html[data-theme="light"] #projects .project-empty {
+  color: #4c2a38 !important; background: #fff !important; border-color: #d5b4c1 !important;
+}
+html[data-theme="light"] #projects .project-empty h3 { color: #391d28 !important; }
+html[data-theme="light"] #projects .project-empty p,
+html[data-theme="light"] #projects .project-result-count { color: #6d3e51 !important; }
+html[data-theme="light"] #projects .project-search input::placeholder,
+html[data-theme="light"] .youtube-search::placeholder { color: #5c7363 !important; opacity: 1; }
+
+/* Work Process: explicit pairs for small step labels and descriptive copy. */
+html[data-theme="light"] #process .process { background: #fff !important; border-color: #dfc5cf !important; }
+html[data-theme="light"] #process .process .step {
+  background: #ede0e5 !important; color: #481c2e !important;
+  -webkit-text-fill-color: #481c2e !important; border: 1px solid #d0acba !important;
+}
+html[data-theme="light"] #process .process h3 { color: #341b25 !important; -webkit-text-fill-color: #341b25 !important; }
+html[data-theme="light"] #process .process p { color: #5f3646 !important; -webkit-text-fill-color: #5f3646 !important; }
+html[data-theme="dark"] #process .process .step {
+  color: #eccfdb !important; -webkit-text-fill-color: #eccfdb !important;
+  background: #3f232e !important; border-color: #7d465c !important;
+}
+
+/* AI section: a complete light-theme surface, not light foregrounds on a dark-only panel. */
+html[data-theme="light"] .ai-section {
+  background: #f3ebee !important; border-color: #dfc7d1 !important; color: #341b25 !important;
+}
+html[data-theme="light"] .ai-section::before { opacity: .4; }
+html[data-theme="light"] .ai-copy h2,
+html[data-theme="light"] .ai-copy h2 em { color: #381b27 !important; -webkit-text-fill-color: #381b27 !important; }
+html[data-theme="light"] .ai-copy h2 em { color: #63273f !important; -webkit-text-fill-color: #63273f !important; }
+html[data-theme="light"] .ai-copy p { color: #5d3545 !important; }
+html[data-theme="light"] .ai-question,
+html[data-theme="light"] .ai-chiprow button {
+  background: #fff !important; border-color: #d4b2c0 !important; color: #4e2a38 !important;
+}
+html[data-theme="light"] .ai-question:hover,
+html[data-theme="light"] .ai-chiprow button:hover { background: #efe3e8 !important; color: #471b2d !important; }
+html[data-theme="light"] .ai-visual.ai-interactive,
+html[data-theme="light"] .ai-visual {
+  background: #fff !important; color: #351c26 !important; border-color: #d8b9c5 !important;
+  box-shadow: 0 14px 35px rgba(51,23,34,.08) !important;
+}
+html[data-theme="light"] .ai-visual-top { color: #3c202b !important; border-color: #dfc5cf !important; }
+html[data-theme="light"] .ai-inline-spark,
+html[data-theme="light"] .ai-inline-overline,
+html[data-theme="light"] .ai-live { color: #5f273d !important; }
+html[data-theme="light"] .ai-inline-intro h3 { color: #341b25 !important; }
+html[data-theme="light"] .ai-inline-intro p,
+html[data-theme="light"] .ai-inline-actions span:first-child { color: #683b4d !important; }
+html[data-theme="light"] .ai-inline-form label { color: #462130 !important; }
+html[data-theme="light"] .ai-inline-form textarea {
+  background: #faf5f7 !important; color: #39202a !important; border-color: #d5b3c1 !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .ai-inline-form textarea::placeholder { color: #844b62 !important; opacity: 1; }
+html[data-theme="light"] .ai-demo-question,
+html[data-theme="light"] .ai-demo-answer,
+html[data-theme="light"] .ai-demo-bottom { background: #f6f0f2 !important; color: #462834 !important; border-color: #dabdc9 !important; }
+html[data-theme="light"] .ai-demo-answer strong,
+html[data-theme="light"] .ai-demo-bottom b { color: #5e263c !important; }
+html[data-theme="light"] .ai-window { background: #fff !important; color: #361f28 !important; border-color: #d5b4c1 !important; }
+html[data-theme="light"] .ai-window-head { background: #f2e8ec !important; border-color: #d8bac6 !important; color: #3b1f2a !important; }
+html[data-theme="light"] .ai-title strong { color: #351c26 !important; }
+html[data-theme="light"] .ai-title small,
+html[data-theme="light"] .ai-source,
+html[data-theme="light"] .ai-privacy { color: #734155 !important; }
+html[data-theme="light"] .ai-close,
+html[data-theme="light"] .ai-clear { background: #fff !important; border-color: #d9bbc7 !important; color: #4f2838 !important; }
+html[data-theme="light"] .ai-message.bot { background: #f4ecef !important; border-color: #dcc2cc !important; color: #422531 !important; }
+html[data-theme="light"] .ai-message.user { background: #e5c0cf !important; color: #311b24 !important; }
+html[data-theme="light"] .ai-compose { border-color: #e3ccd5 !important; background: #fff !important; }
+html[data-theme="light"] .ai-compose textarea { background: #faf6f8 !important; color: #381c27 !important; border-color: #d7b9c5 !important; }
+html[data-theme="light"] .ai-compose textarea::placeholder { color: #81485f !important; opacity: 1; }
+
+/* Contact section: preserve readability of every label and paragraph on pale surfaces. */
+html[data-theme="light"] .contact-panel {
+  background: #fff !important; color: #39202a !important; border-color: #dcc0cb !important;
+  box-shadow: 0 15px 38px rgba(57,28,40,.07) !important;
+}
+html[data-theme="light"] .contact-panel-copy h3 { color: #371b26 !important; -webkit-text-fill-color: #371b26 !important; }
+html[data-theme="light"] .contact-panel-copy p,
+html[data-theme="light"] .contact-panel-copy .contact-note { color: #603647 !important; -webkit-text-fill-color: #603647 !important; }
+html[data-theme="light"] .contact-form label { color: #482432 !important; }
+html[data-theme="light"] .contact-form input,
+html[data-theme="light"] .contact-form textarea {
+  background: #fbf7f9 !important; color: #38202a !important; border-color: #d8b9c5 !important;
+}
+html[data-theme="light"] .contact-form input::placeholder,
+html[data-theme="light"] .contact-form textarea::placeholder { color: #5d7564 !important; opacity: 1; }
+html[data-theme="light"] .contact-status,
+html[data-theme="light"] .contact-fallback { color: #683a4c !important; }
+html[data-theme="light"] .contact-status.error { color: #9b2b21 !important; }
+html[data-theme="light"] .contact-status.success,
+html[data-theme="light"] .contact-fallback a { color: #5e243b !important; }
+html[data-theme="light"] .contact-form input:focus,
+html[data-theme="light"] .contact-form textarea:focus,
+html[data-theme="light"] .owner-form input:focus,
+html[data-theme="light"] .owner-form textarea:focus {
+  outline: 2px solid #74304b; outline-offset: 2px;
+}
+
+/* Dark call-to-action deliberately remains dark even when page theme is light. */
+html[data-theme="light"] .cta-card {
+  background: linear-gradient(135deg,#3a212b,#25151b) !important; border-color: #5c3444 !important;
+}
+html[data-theme="light"] .cta-card h2,
+html[data-theme="light"] .cta-card .social-caption { color: #f8eff3 !important; }
+html[data-theme="light"] .cta-card p { color: #dfc7d1 !important; }
+html[data-theme="light"] .cta-card .social-link,
+html[data-theme="light"] .cta-card .hero-links .social-link {
+  background: #f8eff3 !important; color: #492030 !important; border-color: #e1cad3 !important;
+}
+html[data-theme="light"] .cta-card .social-link:hover { background: #ecd7df !important; }
+
+/* Profile, footer, video and modal details missed by the initial theme. */
+html[data-theme="light"] .profile-card .avatar-frame { color: #3a1c28; }
+html[data-theme="light"] #publicProfilePlaceholder strong { color: #451f2e !important; }
+html[data-theme="light"] #publicProfilePlaceholder span,
+html[data-theme="light"] .profile-item span { color: #6e3e51 !important; }
+html[data-theme="light"] .profile-highlights .highlight-chip { background: #f1e7eb !important; border-color: #dec5cf !important; }
+html[data-theme="light"] .summary-float small,
+html[data-theme="light"] .summary-float h3,
+html[data-theme="light"] .summary-float .tag { color: #4c2837 !important; }
+html[data-theme="light"] .youtube-card-copy a,
+html[data-theme="light"] .youtube-category { color: #5c233a !important; }
+html[data-theme="light"] .youtube-filter:not(.active):hover { background: #f1e6ea !important; color: #461b2c !important; }
+html[data-theme="light"] footer .footer-copy,
+html[data-theme="light"] footer .footer-bottom,
+html[data-theme="light"] footer .footer-links,
+html[data-theme="light"] footer .footer-links a,
+html[data-theme="light"] footer .footer-brand span { color: #633749 !important; }
+html[data-theme="light"] .project-modal .modal-card h2,
+html[data-theme="light"] .project-modal .modal-card h3 { color: #371c27 !important; }
+html[data-theme="light"] .project-modal .modal-card a { color: #632840; }
+
+/* Owner dashboard: labels, helper text, notifications, tabs and upload controls. */
+html[data-theme="light"] body.owner-body .owner-panel,
+html[data-theme="light"] body.owner-body .manage-card,
+html[data-theme="light"] body.owner-body .current-files,
+html[data-theme="light"] body.owner-body .owner-video-card {
+  background: #fff !important; color: #3a212b !important; border-color: #dec4ce !important;
+}
+html[data-theme="light"] body.owner-body .owner-panel .eyebrow,
+html[data-theme="light"] body.owner-body .owner-panel .status-text,
+html[data-theme="light"] body.owner-body .owner-form label,
+html[data-theme="light"] body.owner-body .owner-youtube-form label { color: #552639 !important; }
+html[data-theme="light"] body.owner-body .owner-form label small,
+html[data-theme="light"] body.owner-body .muted-note,
+html[data-theme="light"] body.owner-body .manage-card p,
+html[data-theme="light"] body.owner-body .owner-login-note,
+html[data-theme="light"] body.owner-body .owner-video-card small { color: #6a3c4e !important; }
+html[data-theme="light"] body.owner-body .tab-btn:not(.active),
+html[data-theme="light"] body.owner-body .edit-btn {
+  color: #56293b !important; background: #f5edf0 !important; border-color: #d8bac6 !important;
+}
+html[data-theme="light"] body.owner-body .tab-btn.active,
+html[data-theme="light"] body.owner-body .tab-btn.active:hover {
+  background: #58263a !important; color: #fff !important; border-color: #58263a !important;
+}
+html[data-theme="light"] body.owner-body .edit-btn:hover { background: #ecdee4 !important; }
+html[data-theme="light"] body.owner-body .danger-btn,
+html[data-theme="light"] body.owner-body .owner-video-delete {
+  background: #fff1ef !important; color: #9c3026 !important; border-color: #dca9a0 !important;
+}
+html[data-theme="light"] body.owner-body .owner-form input,
+html[data-theme="light"] body.owner-body .owner-form select,
+html[data-theme="light"] body.owner-body .owner-form textarea,
+html[data-theme="light"] body.owner-body .owner-youtube-form input,
+html[data-theme="light"] body.owner-body .owner-youtube-form textarea {
+  background: #faf6f8 !important; color: #391c28 !important; border-color: #d5b4c1 !important;
+}
+html[data-theme="light"] body.owner-body .owner-form input::placeholder,
+html[data-theme="light"] body.owner-body .owner-youtube-form input::placeholder { color: #844a61 !important; opacity: 1; }
+html[data-theme="light"] body.owner-body .owner-form select option { color: #3a212b !important; background: #fff !important; }
+html[data-theme="light"] body.owner-body .owner-form input[type=file]::file-selector-button {
+  color: #4f2636; background: #f1e5ea; border: 1px solid #d5b5c2;
+}
+html[data-theme="light"] body.owner-body .password-toggle {
+  color: #53293a !important; background: #f1e7eb !important; border-color: #d5b4c1 !important;
+}
+html[data-theme="light"] body.owner-body .edit-banner {
+  color: #492533 !important; background: #f2e9ed !important; border-color: #d7b8c4 !important;
+}
+html[data-theme="light"] body.owner-body .current-file-row a,
+html[data-theme="light"] body.owner-body .owner-login-note a { color: #5c2239 !important; }
+html[data-theme="light"] body.owner-body .owner-youtube-status:not([data-error="true"]) {
+  color: #4a2634 !important; background: #f3eaee !important; border-color: #d8bac6 !important;
+}
+html[data-theme="light"] body.owner-body .owner-youtube-status[data-error="true"] {
+  color: #922a22 !important; background: #fff1ef !important; border-color: #deb1ab !important;
+}
+html[data-theme="light"] body.owner-body .owner-back { color: #502939 !important; background: #fff !important; }
+/* Maintain adequate focus indication, and avoid animation if requested. */
+@media (prefers-reduced-motion: reduce) { .theme-switch, .ai-question, .youtube-filter { transition: none !important; } }
