@@ -42,3 +42,7 @@ Removed the static Other Strengths homepage card so owner-managed Skills use the
 
 ## Website Content editor
 Open the **Website Content** tab in `owner.html` to update headings, subheadings, all process steps, cards, YouTube wording, CTAs, footer and SEO (24 groups, 122 fields). See `WEBSITE_CONTENT_EDITOR.md`. The connected Supabase project already has the required `site_copy` field.
+
+### Collapsible Website Content fields
+
+The Website Content tab now has +/− expandable sections **and** independently expandable fields, plus Expand all / Collapse all and search that opens matches. Changes to collapsed fields remain in place until you save. This is a UI-only upgrade—no new SQL migration is required.

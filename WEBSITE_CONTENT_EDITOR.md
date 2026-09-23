@@ -3,7 +3,7 @@
 ## Owner dashboard
 
 1. Open `owner.html`, sign in with the existing portfolio owner account, and choose **Website Content**.
-2. Search a section by name or field and edit the texts you want. Each card has a **Restore this section’s original wording** control.
+2. Select **+** on a section, then **+** on an individual field to edit it. Use **−** to collapse either one. Search opens matching sections and fields automatically. **Expand all / Collapse all** controls are available above the sections. Edit the text you want. Each card has a **Restore this section’s original wording** control.
 3. Click **Save all website content**. The owner dashboard confirms only after Supabase returns exactly one updated profile. Open the public site in a new tab to view the update.
 
 There are 24 grouped sections and 122 editable public text fields. They include hero headlines, buttons and metrics labels; AI assistant prompts; About Me card titles; Skills, Projects and Process headings; all 4 process steps, 4 specialist quick cards and 3 value cards; YouTube section; Professional Profile; Contact; desktop/mobile/footer navigation, project filters, branding/footer; and optional browser title / meta description. The editing controls do not modify destinations or change the functionality of links/buttons.
@@ -34,3 +34,7 @@ The owner-only Website Content fields are saved as plain text, with HTML interpr
 ## Verification
 
 The bundled JavaScript test and static HTML/schema test check public-text rendering, owner save confirmation, permission checks in the client, preservation of unrelated settings, and synchronized navigation labels. A real browser navigation smoke test could not run in the supplied sandbox due to local navigation being blocked by the browser policy. After deployment, open the public site and test a heading change before editing many fields.
+
+## Accordion navigation (September 2026)
+
+Every Website Content section and every individual field can expand and collapse. Native keyboard-friendly `<details>` / `<summary>` elements power both levels. Both light and dark mode show the +/− indicators. Searching reveals matching fields without deleting any hidden values. Collapsing a field does not discard your edits; use **Save all website content** to publish. No new SQL changes are needed for this visual update.

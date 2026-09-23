@@ -15,13 +15,34 @@
     dirty = true;
     if (summary) summary.textContent = `${schema.length} sections · ${inputs.size} editable fields · Unsaved changes`;
   }
+  const expandAll = document.getElementById('headingsExpandAll');
+  const collapseAll = document.getElementById('headingsCollapseAll');
+  if (expandAll) expandAll.addEventListener('click', () => {
+    list.querySelectorAll('.headings-editor-card:not([hidden]), .headings-field-accordion:not([hidden])').forEach(panel => { panel.open = true; });
+  });
+  if (collapseAll) collapseAll.addEventListener('click', () => {
+    list.querySelectorAll('.headings-field-accordion, .headings-editor-card').forEach(panel => { panel.open = false; });
+  });
   if (search) search.addEventListener('input', () => {
     const query = search.value.trim().toLocaleLowerCase();
     let visible = 0;
-    list.querySelectorAll('.headings-editor-card').forEach((card) => {
-      const match = !query || card.dataset.search?.includes(query);
+    list.querySelectorAll('.headings-editor-card').forEach(card => {
+      const groupMatch = !query || card.dataset.groupSearch.includes(query);
+      let fieldMatches = 0;
+      card.querySelectorAll('.headings-field-accordion').forEach(field => {
+        const match = !query || groupMatch || field.dataset.search.includes(query);
+        field.hidden = !match;
+        if (match) {
+          fieldMatches++;
+          if (query && !groupMatch) field.open = true;
+        }
+      });
+      const match = groupMatch || fieldMatches > 0;
       card.hidden = !match;
-      if (match) visible++;
+      if (match) {
+        visible++;
+        if (query) card.open = true;
+      }
     });
     if (summary) summary.textContent = `${visible} of ${schema.length} sections shown · ${inputs.size} editable fields${dirty ? ' · Unsaved changes' : ''}`;
   });
@@ -38,17 +59,31 @@
     parent.appendChild(el);
     return el;
   }
-  for (const group of schema) {
-    const card = document.createElement('fieldset');
+  for (const [groupIndex, group] of schema.entries()) {
+    const card = document.createElement('details');
     card.className = 'headings-editor-card';
-    card.dataset.search = [group.name,group.hint,...group.fields.map(field => field.label)].filter(Boolean).join(' ').toLocaleLowerCase();
-    addText(card, 'legend', group.name);
-    if (group.hint) addText(card, 'p', group.hint, 'headings-help');
+    card.dataset.groupSearch = [group.name, group.hint].filter(Boolean).join(' ').toLocaleLowerCase();
+    const groupSummary = document.createElement('summary');
+    groupSummary.className = 'headings-group-summary';
+    addText(groupSummary, 'span', group.name, 'headings-group-title');
+    addText(groupSummary, 'small', `${group.fields.length} fields`, 'headings-group-count');
+    card.appendChild(groupSummary);
+    const body = document.createElement('div');
+    body.className = 'headings-group-body';
+    if (group.hint) addText(body, 'p', group.hint, 'headings-help');
     for (const field of group.fields) {
       const key = field.target || `${group.id}.${field.name}`;
+      const fieldPanel = document.createElement('details');
+      fieldPanel.className = 'headings-field-accordion';
+      fieldPanel.dataset.search = field.label.toLocaleLowerCase();
+      const fieldSummary = document.createElement('summary');
+      fieldSummary.className = 'headings-field-summary';
+      addText(fieldSummary, 'span', field.label, 'headings-field-title');
+      const preview = addText(fieldSummary, 'small', field.fallback || 'Not set', 'headings-field-preview');
+      fieldPanel.appendChild(fieldSummary);
       const label = document.createElement('label');
       label.className = 'headings-field';
-      addText(label, 'span', field.label);
+      addText(label, 'span', field.label, 'headings-visually-hidden');
       const id = `heading-${group.id}-${field.name}`;
       const input = document.createElement((field.name === 'subtitle' || /^d[1-4]$/.test(field.name) || /Text$/.test(field.name) || ['contactNote','description'].includes(field.name)) ? 'textarea' : 'input');
       input.id = id;
@@ -58,10 +93,16 @@
       input.placeholder = key === 'hero.subtitle' ? 'Uses the Profile introduction unless you enter something here.' : (field.fallback || 'Optional');
       input.autocomplete = 'off';
       label.appendChild(input);
-      addText(label, 'small', `Up to ${field.max.toLocaleString()} characters`, 'headings-count');
-      input.addEventListener('input', () => { label.querySelector('small').textContent = `${input.value.length}/${field.max} characters`; markChanged(); });
+      const count = addText(label, 'small', `0/${field.max} characters`, 'headings-count');
+      function updateFieldPreview() {
+        const value = input.value.trim().replace(/\s+/g, ' ');
+        preview.textContent = value ? (value.length > 100 ? value.slice(0, 97) + '…' : value) : (key === 'hero.subtitle' ? 'Uses Profile introduction' : field.optional ? 'Not set' : 'Original wording');
+      }
+      input.addEventListener('input', () => { count.textContent = `${input.value.length}/${field.max} characters`; updateFieldPreview(); markChanged(); });
+      updateFieldPreview();
       inputs.set(key, input);
-      card.appendChild(label);
+      fieldPanel.appendChild(label);
+      body.appendChild(fieldPanel);
     }
     const reset = document.createElement('button');
     reset.type = 'button';
@@ -76,7 +117,9 @@
       }
       show(`Original wording restored for ${group.name}. Click Save all website content to publish.`);
     });
-    card.appendChild(reset);
+    body.appendChild(reset);
+    card.appendChild(body);
+    if (groupIndex === 0) card.open = true;
     list.appendChild(card);
   }
   if (summary) summary.textContent = `${schema.length} sections · ${inputs.size} editable fields`;
