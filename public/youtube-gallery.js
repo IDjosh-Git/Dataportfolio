@@ -137,17 +137,19 @@
     for (const video of matching) {
       const id = videoId(video.youtube_id);
       if (!id) continue;
+      const categoryLabel = video.category || 'Tutorial';
       const card = document.createElement('article');
       card.className = 'youtube-card';
       const preview = document.createElement('button');
       preview.type = 'button'; preview.className = 'youtube-preview';
-      preview.setAttribute('aria-label', `Play ${video.title} on YouTube`);
+      preview.setAttribute('aria-label', `Play ${video.title} on YouTube · ${categoryLabel}`);
       const img = document.createElement('img');
       img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
       img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       const play = document.createElement('span'); play.className = 'youtube-play';
       play.textContent = '▶'; play.setAttribute('aria-hidden','true');
-      preview.append(img,play);
+      const tag = document.createElement('span'); tag.className = 'youtube-category'; tag.textContent = categoryLabel;
+      preview.append(img,play,tag);
       preview.addEventListener('click', () => {
         const frame = document.createElement('iframe');
         frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
@@ -158,12 +160,11 @@
         preview.replaceWith(frame);
       });
       const copy = document.createElement('div'); copy.className = 'youtube-card-copy';
-      const tag = document.createElement('span'); tag.className = 'youtube-category'; tag.textContent = video.category || 'Tutorial';
       const title = document.createElement('h3'); title.textContent = video.title;
       const desc = document.createElement('p'); desc.textContent = video.description || 'Watch this video on YouTube.';
       const link = document.createElement('a'); link.href = `https://www.youtube.com/watch?v=${id}`;
       link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Watch on YouTube ↗';
-      copy.append(tag,title,desc,link); card.append(preview,copy); grid.append(card);
+      copy.append(title,desc,link); card.append(preview,copy); grid.append(card);
     }
     const count = grid.childElementCount;
     if (empty) empty.hidden = count !== 0;

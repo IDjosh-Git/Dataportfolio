@@ -1,14 +1,15 @@
-# Portfolio motion, glass, and theme transitions
+# Portfolio motion, theme, and showcase update
 
-The portfolio includes a theme-aware ambient gradient, translucent glass surfaces across its main cards and panels, and staggered scroll-triggered reveals. The light/dark switch now fades the background and glass fills, sheen, and borders over about 680 ms rather than snapping. The color tokens are registered for interpolation so the blurred ambient gradients can crossfade smoothly as well.
+The portfolio includes a theme-aware moving background, glass surfaces, scroll reveals, and updated project and video showcases. The light/dark switch fades the background and glass colors over about 680 ms; reduced-motion preferences disable decorative transitions and scroll movement.
 
-Scroll reveals use the existing IntersectionObserver and also cover dynamically injected portfolio cards. JavaScript-disabled and older-browser cases fail open so content stays visible. Visitors who request reduced motion receive static reveals and immediate theme changes.
+## Featured projects
 
-## Files changed
+The first project is a larger spotlight case study with its cover beside its summary on desktop. Other projects use a responsive grid and receive abstract dashboard artwork when no uploaded cover is available. Uploaded project screenshots, categories, summaries, tools, and report/live links remain intact.
 
-- `public/index.html` and `site/index.html` load the current visual stylesheet and enhance the reveal observer.
-- `public/motion-theme.css` and `site/motion-theme.css` provide the moving background, glass styling, scroll-reveal styling, and theme transitions.
+## YouTube gallery
 
-## Deploy
+Each video card now gives **three quarters of its area to the playable thumbnail** and reserves the remaining quarter for compact title/link details. The layout preserves a near-widescreen video frame on mobile. Category badges, glass play controls, existing filters and search, swipe/drag navigation, and the click-to-play privacy-preserving embed remain in place.
 
-For the existing Vercel deployment, keep `public/` as the output directory. The mirrored `site/` files are included for Netlify. No package installation, secret, API setting, Supabase migration, or database change is required.
+## Files and deployment
+
+`public/` is the Vercel output directory; mirrored files in `site/` are included for Netlify. The updated files are `index.html`, `motion-theme.css`, and `youtube-gallery.js`. No package installation, secret, API setting, Supabase migration, or database change is required.
