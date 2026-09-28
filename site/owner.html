@@ -1284,18 +1284,20 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="about-editor.css?v=1" />
   <link rel="stylesheet" href="wine-modern.css?v=1" />
   <link rel="stylesheet" href="owner-headings.css?v=4" />
+  <link rel="stylesheet" href="owner-redesign.css?v=1" />
 </head>
 <body class="owner-body">
-  <div class="owner-bg owner-bg-1"></div>
-  <div class="owner-bg owner-bg-2"></div>
+  <a class="skip-link" href="#adminMain">Skip to page content</a>
+  <div class="owner-bg owner-bg-1" aria-hidden="true"></div>
+  <div class="owner-bg owner-bg-2" aria-hidden="true"></div>
 
   <a class="owner-back" href="index.html" aria-label="Return to public portfolio">← Back to portfolio</a>
   <div class="owner-theme-position"><button class="theme-switch" type="button" data-theme-switch aria-label="Switch color mode" aria-pressed="false" title="Switch color mode"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light mode</span></button></div>
-  <main class="owner-shell">
-    <section id="authPanel" class="auth-panel glass owner-panel">
+  <main class="owner-shell" id="adminMain" tabindex="-1">
+    <section id="authPanel" class="auth-panel glass owner-panel" aria-labelledby="loginTitle">
       <div class="owner-login-mark" aria-hidden="true">IJ<span>·</span></div>
       <span class="eyebrow">PRIVATE OWNER ACCESS</span>
-      <h1>Welcome back.</h1>
+      <h1 id="loginTitle">Welcome back.</h1>
       <p>
         Sign in to manage your profile, publish projects, and keep your portfolio up to date.
       </p>
@@ -1314,14 +1316,14 @@ button { cursor: pointer; }
 
       <div class="owner-login-note"><button type="button" class="owner-forgot" id="requestPasswordReset">Forgot password?</button>Private access for the portfolio owner. <a href="index.html">View public site ↗</a></div>
 
-      <p id="authMessage" class="status-text"></p>
+      <p id="authMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
 
-    <section id="adminPanel" class="owner-panel admin-panel hidden">
+    <section id="adminPanel" class="owner-panel admin-panel hidden" aria-labelledby="adminTitle">
       <div class="admin-top">
         <div>
           <span class="eyebrow">OWNER DASHBOARD</span>
-          <h1>Portfolio Manager</h1>
+          <h1 id="adminTitle">Portfolio Manager</h1>
           <p>Update your profile, upload your reports, and manage published projects.</p>
         </div>
         <div class="admin-top-actions">
@@ -1330,17 +1332,22 @@ button { cursor: pointer; }
         </div>
       </div>
 
-      <div class="tab-row">
-        <button class="tab-btn active" data-tab="profile">Profile</button>
-        <button class="tab-btn" data-tab="about" type="button">About Me</button>
-        <button class="tab-btn" data-tab="headings" type="button">Website Content</button>
-        <button class="tab-btn" data-tab="skills" type="button">Skills &amp; descriptions</button>
-        <button class="tab-btn" data-tab="project">Add / Edit Project</button>
-        <button class="tab-btn" data-tab="manage">Manage Projects</button>
-        <button id="youtubeTab" class="tab-btn" data-tab="youtube" type="button">YouTube videos</button>
+      <div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="horizontal">
+        <button class="tab-btn active" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile" tabindex="0" data-tab="profile">Profile</button>
+        <button class="tab-btn" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about">About Me</button>
+        <button class="tab-btn" id="tab-headings" type="button" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings">Website Content</button>
+        <button class="tab-btn" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills">Skills &amp; descriptions</button>
+        <button class="tab-btn" id="tab-project" type="button" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project">Add / Edit Project</button>
+        <button class="tab-btn" id="tab-manage" type="button" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage">Manage Projects</button>
+        <button id="youtubeTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube">YouTube videos</button>
       </div>
 
-      <section class="tab-page active" data-page="profile">
+      <section class="tab-page active" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" data-page="profile">
+        <div class="admin-section-heading">
+          <span class="eyebrow">PROFILE</span>
+          <h2>Public profile</h2>
+          <p>Update the professional details visitors see across your portfolio.</p>
+        </div>
         <form id="profileForm" class="owner-form">
           <label>
             <span>Profile picture</span>
@@ -1408,7 +1415,7 @@ button { cursor: pointer; }
         </form>
       </section>
 
-      <section class="tab-page" data-page="about" aria-label="Edit detailed About Me section">
+      <section class="tab-page" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" data-page="about" hidden>
         <div class="about-editor-intro">
           <span class="eyebrow">YOUR STORY</span>
           <h2>Edit your About Me</h2>
@@ -1441,7 +1448,7 @@ button { cursor: pointer; }
       </section>
 
 
-      <section class="tab-page" data-page="headings" aria-label="Edit website headings and subtitles">
+      <section class="tab-page" id="panel-headings" role="tabpanel" aria-labelledby="tab-headings" tabindex="0" data-page="headings" hidden>
         <div class="headings-editor-intro">
           <span class="eyebrow">WEBSITE CONTENT</span>
           <h2>Edit all website content</h2>
@@ -1460,7 +1467,7 @@ button { cursor: pointer; }
         </form>
       </section>
 
-      <section class="tab-page" data-page="skills" aria-label="Edit portfolio skills">
+      <section class="tab-page" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" data-page="skills" hidden>
         <div class="skills-editor-intro">
           <h2>Skills &amp; descriptions</h2>
           <p>Add a skill and explain how you use it. Reorder skills to control the order on your public portfolio. Existing skills are loaded automatically.</p>
@@ -1475,7 +1482,12 @@ button { cursor: pointer; }
         </form>
       </section>
 
-      <section class="tab-page" data-page="project">
+      <section class="tab-page" id="panel-project" role="tabpanel" aria-labelledby="tab-project" tabindex="0" data-page="project" hidden>
+        <div class="admin-section-heading">
+          <span class="eyebrow">PROJECTS</span>
+          <h2>Add or edit a project</h2>
+          <p>Share a clear summary, useful context, and the files or links visitors need.</p>
+        </div>
         <div id="editBanner" class="edit-banner">
           <strong id="editBannerTitle">Editing project</strong>
           <span>Change only what you need. Existing files are kept unless you replace or remove them.</span>
@@ -1551,11 +1563,16 @@ button { cursor: pointer; }
         </form>
       </section>
 
-      <section class="tab-page" data-page="manage">
+      <section class="tab-page" id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" tabindex="0" data-page="manage" hidden>
+        <div class="admin-section-heading">
+          <span class="eyebrow">LIBRARY</span>
+          <h2>Manage projects</h2>
+          <p>Edit project details or remove work that should no longer appear on your portfolio.</p>
+        </div>
         <div id="adminProjects" class="manage-grid"></div>
       </section>
 
-      <section class="tab-page" data-page="youtube" aria-label="Manage YouTube channel and videos">
+      <section class="tab-page" id="panel-youtube" role="tabpanel" aria-labelledby="youtubeTab" tabindex="0" data-page="youtube" hidden>
         <div class="section-head-light"><span class="eyebrow">YOUTUBE STUDIO</span><h2>Share your learning content</h2><p>Save your channel once, then add and publish individual tutorials. Your public gallery updates automatically.</p></div>
         <form id="youtubeChannelForm" class="owner-youtube-form">
           <label class="full-width">YouTube channel link <input id="youtubeChannelInput" type="url" required maxlength="300" autocomplete="url" placeholder="https://www.youtube.com/@yourhandle"><small>Use your YouTube channel URL, not a video URL.</small></label>
@@ -1578,7 +1595,7 @@ button { cursor: pointer; }
         </form>
       </section>
 
-      <p id="adminMessage" class="status-text" role="status" aria-live="polite"></p>
+      <p id="adminMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
   </main>
 
@@ -1719,11 +1736,26 @@ $("logoutBtn").addEventListener("click", async () => {
   location.reload();
 });
 
-document.querySelectorAll(".tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach((item) => item.classList.toggle("active", item === btn));
-    document.querySelectorAll(".tab-page").forEach((page) => page.classList.toggle("active", page.dataset.page === btn.dataset.tab));
-  });
+const adminTabList = document.getElementById("adminTabList");
+adminTabList?.addEventListener("click", (event) => {
+  const btn = event.target.closest('[role="tab"]');
+  if (btn && adminTabList.contains(btn)) switchAdminTab(btn.dataset.tab);
+});
+adminTabList?.addEventListener("keydown", (event) => {
+  const activeTab = event.target.closest('[role="tab"]');
+  if (!activeTab) return;
+  const tabs = Array.from(adminTabList.querySelectorAll('[role="tab"]'))
+    .filter((tab) => !tab.hidden && getComputedStyle(tab).display !== "none");
+  const index = tabs.indexOf(activeTab);
+  if (index < 0) return;
+  let nextIndex = index;
+  if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+  else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+  else if (event.key === "Home") nextIndex = 0;
+  else if (event.key === "End") nextIndex = tabs.length - 1;
+  else return;
+  event.preventDefault();
+  switchAdminTab(tabs[nextIndex].dataset.tab);
 });
 
 async function loadProfile() {
@@ -1826,12 +1858,21 @@ async function removeStorageFiles(paths) {
 }
 
 function switchAdminTab(tabName) {
-  document.querySelectorAll(".tab-btn").forEach((item) => {
-    item.classList.toggle("active", item.dataset.tab === tabName);
+  const tabs = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
+  const targetTab = tabs.find((item) => item.dataset.tab === tabName);
+  if (!targetTab) return;
+  tabs.forEach((item) => {
+    const active = item.dataset.tab === tabName;
+    item.classList.toggle("active", active);
+    item.setAttribute("aria-selected", String(active));
+    item.tabIndex = active ? 0 : -1;
   });
   document.querySelectorAll(".tab-page").forEach((page) => {
-    page.classList.toggle("active", page.dataset.page === tabName);
+    const active = page.dataset.page === tabName;
+    page.classList.toggle("active", active);
+    page.hidden = !active;
   });
+  targetTab.focus();
 }
 
 function clearProjectEditMode() {
@@ -1921,6 +1962,7 @@ function startEditingProject(projectId) {
 
   showCurrentFiles(project);
   switchAdminTab("project");
+  $("projectTitle").focus({ preventScroll: true });
 
   window.scrollTo({
     top: Math.max(0, $("projectForm").getBoundingClientRect().top + window.scrollY - 120),

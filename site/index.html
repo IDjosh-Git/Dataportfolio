@@ -891,7 +891,7 @@
 
           <div class="hero-metrics" role="group" aria-label="Portfolio at a glance">
             <div class="metric">
-              <strong id="heroProjectCount">9+</strong>
+              <strong id="heroProjectCount">6</strong>
               <span data-site-copy="hero.projectMetric">Featured projects</span>
             </div>
             <div class="metric">
@@ -1537,6 +1537,13 @@
         metricCounterObserver.observe(element);
       }
 
+      function updateProjectCountFromGrid() {
+        const grid = document.getElementById("publicProjectsGrid");
+        const count = document.getElementById("heroProjectCount");
+        if (!grid || !count) return;
+        setMetricCounterValue(count, grid.querySelectorAll(".project").length);
+      }
+
       function experienceDuration(value) {
         const match = String(value || "").match(/\b((?:19|20)\d{2})\b/);
         if (!match) return String(value || "").trim();
@@ -1564,6 +1571,7 @@
       document.querySelectorAll("#home .hero-metrics .metric strong").forEach(function (element) {
         setMetricCounterValue(element, element.textContent.trim());
       });
+      updateProjectCountFromGrid();
 
       function apiHeaders() {
         return {
@@ -1924,7 +1932,15 @@
         return article;
       }
 
+      let publishedProjectsFetchInFlight = false;
+      let publishedProjectsRefreshQueued = false;
+
       async function loadPublishedProjects() {
+        if (publishedProjectsFetchInFlight) {
+          publishedProjectsRefreshQueued = true;
+          return;
+        }
+        publishedProjectsFetchInFlight = true;
         try {
           const response = await fetch(
             SUPABASE_URL + "/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc,created_at.asc",
@@ -1932,25 +1948,18 @@
           );
           if (!response.ok) return;
           const projects = await response.json();
-          if (!Array.isArray(projects) || !projects.length) return;
-
-          const projectCount = document.getElementById("heroProjectCount");
-          if (projectCount) setMetricCounterValue(projectCount, projects.length + "+");
+          if (!Array.isArray(projects)) return;
 
           const grid = document.getElementById("publicProjectsGrid");
+          if (!grid) return;
           const staticCards = Array.from(grid.querySelectorAll("[data-static-title]"));
           const used = new Set();
 
           staticCards.forEach(function (card) {
             const staticId = card.getAttribute("data-project-id") || "";
-            const staticTitle = normalizeTitle(card.getAttribute("data-static-title") || "");
-
-            const match = projects.find(function (project) {
-              if (staticId && String(project.id) === String(staticId)) return true;
-
-              const liveTitle = normalizeTitle(project.title);
-              return liveTitle === staticTitle || liveTitle.includes(staticTitle) || staticTitle.includes(liveTitle);
-            });
+            const match = staticId
+              ? projects.find(function (project) { return String(project.id) === String(staticId); })
+              : null;
 
             if (match) {
               used.add(match.id);
@@ -1965,10 +1974,31 @@
           });
 
           filterProjects(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
+          updateProjectCountFromGrid();
         } catch (error) {
           console.warn("Published projects load skipped.", error);
+        } finally {
+          publishedProjectsFetchInFlight = false;
+          if (publishedProjectsRefreshQueued) {
+            publishedProjectsRefreshQueued = false;
+            loadPublishedProjects();
+          }
         }
       }
+
+      let projectReturnRefreshTimer = null;
+      function refreshProjectsWhenReturning() {
+        if (document.hidden) return;
+        window.clearTimeout(projectReturnRefreshTimer);
+        projectReturnRefreshTimer = window.setTimeout(function () {
+          projectReturnRefreshTimer = null;
+          loadPublishedProjects();
+        }, 300);
+      }
+      window.addEventListener("focus", refreshProjectsWhenReturning);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) refreshProjectsWhenReturning();
+      });
 
       function filterProjects(filter) {
         const input = document.getElementById("projectSearch");

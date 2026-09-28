@@ -17,3 +17,11 @@ Each video card gives approximately three quarters of its area to the playable t
 ## Files and deployment
 
 `public/` is the Vercel output directory; mirrored files in `site/` are included for Netlify. The updated files are `index.html`, `motion-theme.css`, `youtube-gallery.js`, and `site-headings.js`. No package installation, secret, API setting, Supabase migration, or database change is required.
+
+## Exact public project total
+
+The hero project figure is now an exact integer rather than an estimate. It starts at the six project cards present in the static page, then recalculates from the actual project cards after published records load and are reconciled by project ID. A new published upload receives its own card and increases the total; the public page refreshes the data on load and when the tab returns to the foreground. Unpublished drafts are not included in the public total.
+
+## Admin dashboard refresh
+
+The owner sign-in and management screens now use a clearer responsive layout, stronger field hierarchy, theme-aware surfaces, visible focus states, and larger touch targets. The admin section switcher follows keyboard tab behavior (Left/Right arrows, Home, and End), labels each tab panel, and announces status messages. The existing authentication, project upload, storage, and Supabase save/delete flows are unchanged. New asset: `public/owner-redesign.css` (mirrored into `site/`).
