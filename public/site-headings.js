@@ -68,9 +68,9 @@
       {name:'workButton',label:'Projects button',max:80,fallback:'Explore my work ↗',target:'hero.workButton'},
       {name:'aiButton',label:'AI button',max:80,fallback:'✳ Ask my AI',target:'hero.aiButton'},
       {name:'resumeButton',label:'Resume button',max:80,fallback:'View Resume',target:'hero.resumeButton'},
-      {name:'projectMetric',label:'Project counter label',max:90,fallback:'Featured Portfolio Projects',target:'hero.projectMetric'},
-      {name:'experienceMetric',label:'Experience label',max:90,fallback:'Professional Experience',target:'hero.experienceMetric'},
-      {name:'industryMetric',label:'Industry counter label',max:90,fallback:'Industry Areas',target:'hero.industryMetric'},
+      {name:'projectMetric',label:'Project counter label',max:90,fallback:'Featured projects',target:'hero.projectMetric'},
+      {name:'experienceMetric',label:'Experience label',max:90,fallback:'Experience',target:'hero.experienceMetric'},
+      {name:'industryMetric',label:'Industry counter label',max:90,fallback:'Industries',target:'hero.industryMetric'},
       {name:'profilePill',label:'Profile summary badge',max:100,fallback:'Power BI • DAX • Storytelling',target:'hero.profilePill'},
       {name:'focusLabel',label:'Core-focus label',max:80,fallback:'Core Focus',target:'hero.focusLabel'},
       {name:'focusTitle',label:'Core-focus heading',max:240,fallback:'Semantic Models, Power BI Dashboards, Advanced DAX & Insight Communication',target:'hero.focusTitle'}

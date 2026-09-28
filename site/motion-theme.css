@@ -753,3 +753,149 @@ html[data-theme] body:not(.owner-body) main :is(
   }
   #youtube .youtube-carousel .youtube-card-copy p { display: none; }
 }
+
+
+/* Hero metrics: balanced stat cards with a clear value/label hierarchy. */
+html[data-theme] body:not(.owner-body) main #home .hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(8px, 1.2vw, 14px);
+  margin-top: clamp(21px, 2.4vw, 31px);
+}
+
+html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric {
+  --metric-accent: #e9a0bd;
+  --metric-surface: rgba(31, 21, 27, .82);
+  --metric-edge: rgba(231, 169, 192, .22);
+  --metric-value: #fff4f8;
+  --metric-label: #d1b8c2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 112px;
+  overflow: hidden;
+  padding: 18px 16px;
+  border: 1px solid var(--metric-edge) !important;
+  border-radius: 18px !important;
+  background-color: var(--metric-surface) !important;
+  background-image: linear-gradient(145deg, rgba(255,255,255,.065), transparent 78%) !important;
+  box-shadow: 0 12px 30px rgba(8, 3, 6, .12), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  text-align: left;
+  transition: transform .28s ease, border-color .28s ease, background-color .5s ease, box-shadow .28s ease;
+}
+
+html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric:nth-child(2) { --metric-accent: #91d5ce; }
+html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric:nth-child(3) { --metric-accent: #b8abf1; }
+
+html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15px;
+  width: 34px;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  background: var(--metric-accent);
+  box-shadow: 0 3px 14px color-mix(in srgb, var(--metric-accent) 46%, transparent);
+}
+
+html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric::after {
+  content: "";
+  position: absolute;
+  top: -31px;
+  right: -28px;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--metric-accent) 18%, transparent), transparent 72%);
+  pointer-events: none;
+}
+
+html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric strong {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin: 0;
+  color: var(--metric-value) !important;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: clamp(1.2rem, 2.3vw, 1.68rem);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme] body:not(.owner-body) main #home .hero-metrics #heroExperience {
+  font-size: clamp(.78rem, 1.5vw, 1.16rem);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  min-height: 2.55em;
+  margin: 0;
+  color: var(--metric-label) !important;
+  font-size: clamp(.66rem, .9vw, .76rem);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: .005em;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="light"] body:not(.owner-body) main #home .hero-metrics .metric {
+  --metric-surface: rgba(255, 255, 255, .92);
+  --metric-edge: rgba(135, 74, 101, .16);
+  --metric-value: #38202b;
+  --metric-label: #6d5060;
+  background-image: linear-gradient(145deg, rgba(255,255,255,.96), rgba(247,237,241,.74)) !important;
+  box-shadow: 0 13px 30px rgba(66, 34, 48, .075), inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--metric-accent) 62%, transparent) !important;
+    box-shadow: 0 18px 38px rgba(8, 3, 6, .17), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics { gap: 8px; }
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric {
+    min-height: 96px;
+    gap: 8px;
+    padding: 15px 12px;
+    border-radius: 15px !important;
+  }
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric strong { font-size: clamp(1rem, 4.2vw, 1.3rem); }
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics #heroExperience { font-size: clamp(.78rem, 3.2vw, 1rem); }
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric span { font-size: clamp(.64rem, 2.7vw, .7rem); line-height: 1.32; }
+}
+
+@media (max-width: 360px) {
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics { gap: 6px; }
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric { padding-inline: 9px; }
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric span { font-size: .61rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric { transition: none !important; }
+  html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric:hover { transform: none !important; }
+}
+
+
+html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
