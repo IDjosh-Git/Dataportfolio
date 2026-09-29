@@ -1286,6 +1286,7 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="wine-modern.css?v=1" />
   <link rel="stylesheet" href="owner-headings.css?v=4" />
   <link rel="stylesheet" href="owner-redesign.css?v=1" />
+  <link rel="stylesheet" href="owner-console.css?v=4" />
 </head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -1296,51 +1297,71 @@ button { cursor: pointer; }
   <div class="owner-theme-position"><button class="theme-switch" type="button" data-theme-switch aria-label="Switch color mode" aria-pressed="false" title="Switch color mode"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light mode</span></button></div>
   <main class="owner-shell" id="adminMain" tabindex="-1">
     <section id="authPanel" class="auth-panel glass owner-panel" aria-labelledby="loginTitle">
-      <div class="owner-login-mark" aria-hidden="true"><img src="assets/portfolio-mark.webp" alt="" width="51" height="51" decoding="async"></div>
-      <span class="eyebrow">PRIVATE OWNER ACCESS</span>
-      <h1 id="loginTitle">Welcome back.</h1>
-      <p>
-        Sign in to manage your profile, publish projects, and keep your portfolio up to date.
-      </p>
+      <aside class="auth-aside" aria-label="Owner workspace overview">
+        <div class="auth-brand">
+          <div class="owner-login-mark" aria-hidden="true"><img src="assets/portfolio-mark.webp" alt="" width="54" height="54" decoding="async"></div>
+          <div class="auth-brand-wordmark"><strong>IDOWU JOSHUA</strong><span>PORTFOLIO MANAGER</span></div>
+        </div>
+        <div class="auth-aside-copy">
+          <span class="auth-aside-kicker"><span class="auth-live-dot" aria-hidden="true"></span> PRIVATE WORKSPACE</span>
+          <h2>Everything you need to keep your portfolio current.</h2>
+          <p>Manage your professional profile, project library, website copy, and video content from one focused space.</p>
+        </div>
+        <div class="auth-preview-card" aria-hidden="true">
+          <div class="auth-preview-head"><span class="auth-preview-dots"><i></i><i></i><i></i></span><span>PORTFOLIO DESK</span><span class="auth-preview-private">OWNER ONLY</span></div>
+          <div class="auth-preview-row"><span class="auth-preview-index">01</span><span>Profile &amp; professional story</span><span class="auth-preview-arrow">↗</span></div>
+          <div class="auth-preview-row"><span class="auth-preview-index">02</span><span>Projects, reports &amp; skills</span><span class="auth-preview-arrow">↗</span></div>
+          <div class="auth-preview-row"><span class="auth-preview-index">03</span><span>Website content &amp; videos</span><span class="auth-preview-arrow">↗</span></div>
+        </div>
+        <div class="auth-aside-footer"><span>PRIVATE OWNER AREA</span><span>DATA ANALYTICS PORTFOLIO</span></div>
+      </aside>
+      <div class="auth-content">
+        <div class="auth-content-heading">
+          <span class="eyebrow">PRIVATE OWNER ACCESS</span>
+          <h1 id="loginTitle">Welcome back.</h1>
+          <p>Sign in to manage your profile, publish projects, and keep your portfolio up to date.</p>
+        </div>
 
-      <form id="loginForm" class="owner-form compact-form">
-        <label>
-          <span>Email</span>
-          <input id="loginEmail" type="email" value="esoterikjoshua@gmail.com" autocomplete="username" readonly />
-        </label>
-        <label>
-          <span>Password</span>
-          <span class="password-field"><input id="loginPassword" type="password" minlength="8" required autocomplete="current-password" placeholder="Enter your password" /><button type="button" id="togglePassword" class="password-toggle" aria-controls="loginPassword" aria-pressed="false">Show</button></span>
-        </label>
-        <button type="submit" id="ownerSignIn" class="btn btn-primary">Sign in to dashboard →</button>
-      </form>
+        <form id="loginForm" class="owner-form compact-form">
+          <label>
+            <span>Email</span>
+            <input id="loginEmail" type="email" value="esoterikjoshua@gmail.com" autocomplete="username" readonly />
+          </label>
+          <label>
+            <span>Password</span>
+            <span class="password-field"><input id="loginPassword" type="password" minlength="8" required autocomplete="current-password" placeholder="Enter your password" /><button type="button" id="togglePassword" class="password-toggle" aria-controls="loginPassword" aria-pressed="false">Show</button></span>
+          </label>
+          <button type="submit" id="ownerSignIn" class="btn btn-primary">Sign in to dashboard →</button>
+        </form>
 
-      <div class="owner-login-note"><button type="button" class="owner-forgot" id="requestPasswordReset">Forgot password?</button>Private access for the portfolio owner. <a href="index.html">View public site ↗</a></div>
+        <div class="owner-login-note"><button type="button" class="owner-forgot" id="requestPasswordReset">Forgot password?</button><span>Private access for the portfolio owner.</span><a href="index.html">View public site ↗</a></div>
 
-      <p id="authMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p id="authMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
     </section>
 
     <section id="adminPanel" class="owner-panel admin-panel hidden" aria-labelledby="adminTitle">
       <div class="admin-top">
         <div>
-          <span class="eyebrow">OWNER DASHBOARD</span>
+          <span class="eyebrow">PORTFOLIO CONTROL ROOM</span>
           <h1 id="adminTitle">Portfolio Manager</h1>
-          <p>Update your profile, upload your reports, and manage published projects.</p>
+          <p>Manage your public profile, projects, site content, skills, and videos from one workspace.</p>
         </div>
         <div class="admin-top-actions">
+          <span class="admin-privacy-pill">OWNER ONLY</span>
           <a href="index.html" class="btn btn-secondary">View Website</a>
           <button id="logoutBtn" class="btn btn-secondary" type="button">Sign Out</button>
         </div>
       </div>
 
-      <div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="horizontal">
-        <button class="tab-btn active" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile" tabindex="0" data-tab="profile">Profile</button>
-        <button class="tab-btn" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about">About Me</button>
-        <button class="tab-btn" id="tab-headings" type="button" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings">Website Content</button>
-        <button class="tab-btn" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills">Skills &amp; descriptions</button>
-        <button class="tab-btn" id="tab-project" type="button" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project">Add / Edit Project</button>
-        <button class="tab-btn" id="tab-manage" type="button" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage">Manage Projects</button>
-        <button id="youtubeTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube">YouTube videos</button>
+      <div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
+        <button class="tab-btn active" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile" tabindex="0" data-tab="profile"><span class="tab-index" aria-hidden="true">01</span><span class="tab-label">Profile</span></button>
+        <button class="tab-btn" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about"><span class="tab-index" aria-hidden="true">02</span><span class="tab-label">About Me</span></button>
+        <button class="tab-btn" id="tab-headings" type="button" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings"><span class="tab-index" aria-hidden="true">03</span><span class="tab-label">Website Content</span></button>
+        <button class="tab-btn" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span class="tab-index" aria-hidden="true">04</span><span class="tab-label">Skills &amp; descriptions</span></button>
+        <button class="tab-btn" type="button" id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project"><span class="tab-index" aria-hidden="true">05</span><span class="tab-label">Add / Edit Project</span></button>
+        <button class="tab-btn" id="tab-manage" type="button" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage"><span class="tab-index" aria-hidden="true">06</span><span class="tab-label">Manage Projects</span></button>
+        <button id="youtubeTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube"><span class="tab-index" aria-hidden="true">07</span><span class="tab-label">YouTube videos</span></button>
       </div>
 
       <section class="tab-page active" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" data-page="profile">
@@ -1738,6 +1759,16 @@ $("logoutBtn").addEventListener("click", async () => {
 });
 
 const adminTabList = document.getElementById("adminTabList");
+const adminTabOrientationQuery = window.matchMedia ? window.matchMedia("(max-width: 760px)") : null;
+function syncAdminTabOrientation() {
+  if (!adminTabList) return;
+  adminTabList.setAttribute("aria-orientation", adminTabOrientationQuery?.matches ? "horizontal" : "vertical");
+}
+syncAdminTabOrientation();
+if (adminTabOrientationQuery) {
+  if (typeof adminTabOrientationQuery.addEventListener === "function") adminTabOrientationQuery.addEventListener("change", syncAdminTabOrientation);
+  else if (typeof adminTabOrientationQuery.addListener === "function") adminTabOrientationQuery.addListener(syncAdminTabOrientation);
+}
 adminTabList?.addEventListener("click", (event) => {
   const btn = event.target.closest('[role="tab"]');
   if (btn && adminTabList.contains(btn)) switchAdminTab(btn.dataset.tab);
@@ -1750,8 +1781,11 @@ adminTabList?.addEventListener("keydown", (event) => {
   const index = tabs.indexOf(activeTab);
   if (index < 0) return;
   let nextIndex = index;
-  if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-  else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+  const isVertical = adminTabList.getAttribute("aria-orientation") === "vertical";
+  if (isVertical && event.key === "ArrowDown") nextIndex = (index + 1) % tabs.length;
+  else if (isVertical && event.key === "ArrowUp") nextIndex = (index - 1 + tabs.length) % tabs.length;
+  else if (!isVertical && event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+  else if (!isVertical && event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
   else if (event.key === "Home") nextIndex = 0;
   else if (event.key === "End") nextIndex = tabs.length - 1;
   else return;
