@@ -1,0 +1,314 @@
+/* Sitewide palette bridge — the admin selection is shared with the public portfolio on the same origin. */
+
+html[data-palette="wine"] body:not(.owner-body) {
+  --site-bg: #0b070a;
+  --site-bg-2: #150b11;
+  --site-panel: #180c13;
+  --site-panel-2: #24101b;
+  --site-line: #47283a;
+  --site-accent: #d797ad;
+  --site-accent-2: #a85b79;
+  --site-copy: #d7b6c3;
+  --site-muted: #ad8796;
+  --site-hero: #13090f;
+}
+
+/* Midnight is intentionally navy—not electric blue. */
+html[data-palette="midnight"] body:not(.owner-body) {
+  --site-bg: #07101b;
+  --site-bg-2: #0b1726;
+  --site-panel: #0d1a29;
+  --site-panel-2: #12243a;
+  --site-line: #294661;
+  --site-accent: #8fb9df;
+  --site-accent-2: #315f8b;
+  --site-copy: #c1d4e5;
+  --site-muted: #829db5;
+  --site-hero: #0a1726;
+}
+
+html[data-palette="forest"] body:not(.owner-body) {
+  --site-bg: #07120e;
+  --site-bg-2: #0c2117;
+  --site-panel: #0f2419;
+  --site-panel-2: #173426;
+  --site-line: #2e5741;
+  --site-accent: #94d3a8;
+  --site-accent-2: #347b55;
+  --site-copy: #c4ddca;
+  --site-muted: #87aa91;
+  --site-hero: #0a1d14;
+}
+
+html[data-palette="amber"] body:not(.owner-body) {
+  --site-bg: #160e07;
+  --site-bg-2: #241508;
+  --site-panel: #2a1a0a;
+  --site-panel-2: #3b2710;
+  --site-line: #654723;
+  --site-accent: #e8b873;
+  --site-accent-2: #9c6727;
+  --site-copy: #e3c8a0;
+  --site-muted: #b4976b;
+  --site-hero: #1b1007;
+}
+
+html[data-palette="orchid"] body:not(.owner-body) {
+  --site-bg: #120817;
+  --site-bg-2: #21102e;
+  --site-panel: #21102e;
+  --site-panel-2: #351a49;
+  --site-line: #5f3d74;
+  --site-accent: #d5a5f2;
+  --site-accent-2: #754ba0;
+  --site-copy: #d8c4e6;
+  --site-muted: #aa8dbb;
+  --site-hero: #180b23;
+}
+
+html[data-palette] body:not(.owner-body) {
+  background: var(--site-bg) !important;
+  color: var(--site-copy) !important;
+}
+
+html[data-palette] body:not(.owner-body) .top-bg {
+  background:
+    radial-gradient(ellipse 42% 40% at 84% 9%, color-mix(in srgb, var(--site-accent-2) 34%, transparent), transparent 72%),
+    radial-gradient(ellipse 32% 36% at 8% 66%, color-mix(in srgb, var(--site-accent-2) 22%, transparent), transparent 72%),
+    var(--site-bg) !important;
+}
+
+html[data-palette] body:not(.owner-body) .site-header {
+  background: color-mix(in srgb, var(--site-bg) 90%, transparent) !important;
+  border-bottom-color: color-mix(in srgb, var(--site-accent) 22%, transparent) !important;
+}
+
+html[data-palette] body:not(.owner-body) .nav-shell {
+  background: color-mix(in srgb, var(--site-panel) 88%, transparent) !important;
+  border-color: color-mix(in srgb, var(--site-accent) 22%, transparent) !important;
+}
+
+html[data-palette] body:not(.owner-body) .brand-mark {
+  background: linear-gradient(140deg, var(--site-accent), var(--site-accent-2)) !important;
+  border-color: color-mix(in srgb, var(--site-accent) 62%, transparent) !important;
+}
+
+html[data-palette] body:not(.owner-body) .nav-links a:hover,
+html[data-palette] body:not(.owner-body) .nav-links a[aria-current="location"],
+html[data-palette] body:not(.owner-body) .eyebrow,
+html[data-palette] body:not(.owner-body) .youtube-eyebrow,
+html[data-palette] body:not(.owner-body) .youtube-category,
+html[data-palette] body:not(.owner-body) .full-bio-link,
+html[data-palette] body:not(.owner-body) .project-tools,
+html[data-palette] body:not(.owner-body) .featured-project-tools {
+  color: var(--site-accent) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .hero {
+  background:
+    radial-gradient(ellipse 48% 64% at 87% 15%, color-mix(in srgb, var(--site-accent-2) 28%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--site-bg) 82%, transparent), var(--site-hero)) !important;
+  border-bottom-color: var(--site-line) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .hero .gradient {
+  background: linear-gradient(102deg, var(--site-accent), color-mix(in srgb, var(--site-accent) 68%, white), var(--site-accent)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html[data-palette] body:not(.owner-body) main .hero p,
+html[data-palette] body:not(.owner-body) .featured-work-head p,
+html[data-palette] body:not(.owner-body) .section-head p,
+html[data-palette] body:not(.owner-body) .ai-copy p,
+html[data-palette] body:not(.owner-body) .project p {
+  color: var(--site-copy) !important;
+}
+
+html[data-palette] body:not(.owner-body) .btn-primary,
+html[data-palette] body:not(.owner-body) .project-btn.primary,
+html[data-palette] body:not(.owner-body) .youtube-channel,
+html[data-palette] body:not(.owner-body) .ai-send,
+html[data-palette] body:not(.owner-body) .ai-launcher,
+html[data-palette] body:not(.owner-body) .to-top,
+html[data-palette] body:not(.owner-body) .projects-zone .filter-btn.active,
+html[data-palette] body:not(.owner-body) .youtube-filter.active {
+  background: var(--site-accent-2) !important;
+  border-color: var(--site-accent) !important;
+  color: #fff !important;
+}
+
+html[data-palette] body:not(.owner-body) .btn-primary:hover,
+html[data-palette] body:not(.owner-body) .project-btn.primary:hover,
+html[data-palette] body:not(.owner-body) .youtube-channel:hover,
+html[data-palette] body:not(.owner-body) .ai-send:hover,
+html[data-palette] body:not(.owner-body) .ai-launcher:hover,
+html[data-palette] body:not(.owner-body) .projects-zone .filter-btn.active:hover,
+html[data-palette] body:not(.owner-body) .youtube-filter.active:hover {
+  background: var(--site-accent) !important;
+  border-color: var(--site-accent) !important;
+  color: var(--site-bg) !important;
+}
+
+html[data-palette] body:not(.owner-body) .btn-outline,
+html[data-palette] body:not(.owner-body) .btn-secondary,
+html[data-palette] body:not(.owner-body) .btn-ghost,
+html[data-palette] body:not(.owner-body) .quick-nav-trigger,
+html[data-palette] body:not(.owner-body) .theme-switch,
+html[data-palette] body:not(.owner-body) .menu-btn,
+html[data-palette] body:not(.owner-body) .mobile-panel {
+  background: var(--site-panel) !important;
+  border-color: var(--site-line) !important;
+  color: var(--site-copy) !important;
+}
+
+html[data-palette] body:not(.owner-body) .btn-outline:hover,
+html[data-palette] body:not(.owner-body) .btn-secondary:hover,
+html[data-palette] body:not(.owner-body) .btn-ghost:hover,
+html[data-palette] body:not(.owner-body) .quick-nav-trigger:hover,
+html[data-palette] body:not(.owner-body) .theme-switch:hover,
+html[data-palette] body:not(.owner-body) .menu-btn:hover,
+html[data-palette] body:not(.owner-body) .mobile-panel a:hover {
+  background: var(--site-panel-2) !important;
+  border-color: var(--site-accent) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .profile-card,
+html[data-palette] body:not(.owner-body) main .summary-float,
+html[data-palette] body:not(.owner-body) main .metric,
+html[data-palette] body:not(.owner-body) main .mini-pill,
+html[data-palette] body:not(.owner-body) main .highlight-chip,
+html[data-palette] body:not(.owner-body) main .featured-project-card,
+html[data-palette] body:not(.owner-body) main .ai-visual,
+html[data-palette] body:not(.owner-body) main .ai-question,
+html[data-palette] body:not(.owner-body) main .quick-card,
+html[data-palette] body:not(.owner-body) main .card,
+html[data-palette] body:not(.owner-body) main .skill-card,
+html[data-palette] body:not(.owner-body) main .why-card,
+html[data-palette] body:not(.owner-body) main .process,
+html[data-palette] body:not(.owner-body) main .profile-item,
+html[data-palette] body:not(.owner-body) main .project,
+html[data-palette] body:not(.owner-body) main .project-body,
+html[data-palette] body:not(.owner-body) main .youtube-card,
+html[data-palette] body:not(.owner-body) main .contact-panel {
+  background: var(--site-panel) !important;
+  border-color: var(--site-line) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .summary-float,
+html[data-palette] body:not(.owner-body) main .featured-project-card,
+html[data-palette] body:not(.owner-body) main .cta-card {
+  background: linear-gradient(135deg, var(--site-panel-2), var(--site-panel)) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .featured-work,
+html[data-palette] body:not(.owner-body) main .ai-section,
+html[data-palette] body:not(.owner-body) main .quick-strip,
+html[data-palette] body:not(.owner-body) main .section,
+html[data-palette] body:not(.owner-body) main .youtube-section,
+html[data-palette] body:not(.owner-body) main .projects-zone {
+  background-color: var(--site-bg-2) !important;
+  border-color: var(--site-line) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .featured-project-cover,
+html[data-palette] body:not(.owner-body) main .project-cover,
+html[data-palette] body:not(.owner-body) main .photo {
+  background:
+    radial-gradient(circle at 78% 12%, color-mix(in srgb, var(--site-accent) 28%, transparent), transparent 38%),
+    linear-gradient(135deg, var(--site-panel-2), var(--site-bg)) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .card-no,
+html[data-palette] body:not(.owner-body) main .why-card .num,
+html[data-palette] body:not(.owner-body) main .quick-card .icon,
+html[data-palette] body:not(.owner-body) main .project .chip,
+html[data-palette] body:not(.owner-body) main .project .uploaded-badge,
+html[data-palette] body:not(.owner-body) main .tag {
+  background: var(--site-panel-2) !important;
+  border-color: var(--site-line) !important;
+  color: var(--site-accent) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .project-search,
+html[data-palette] body:not(.owner-body) main .projects-zone .filters,
+html[data-palette] body:not(.owner-body) main .youtube-filter,
+html[data-palette] body:not(.owner-body) main .filter-btn,
+html[data-palette] body:not(.owner-body) main .youtube-search,
+html[data-palette] body:not(.owner-body) main .contact-form input,
+html[data-palette] body:not(.owner-body) main .contact-form textarea {
+  background: var(--site-bg) !important;
+  border-color: var(--site-line) !important;
+  color: var(--site-copy) !important;
+}
+
+html[data-palette] body:not(.owner-body) footer {
+  background: var(--site-bg) !important;
+  border-top-color: var(--site-line) !important;
+}
+
+/* The light switch remains available; palettes still tint the light surfaces. */
+html[data-theme="light"][data-palette="midnight"] body:not(.owner-body) {
+  --site-bg: #f1f6fb;
+  --site-bg-2: #e7f0f8;
+  --site-panel: #fff;
+  --site-panel-2: #e5eff8;
+  --site-line: #c6d8e8;
+  --site-accent: #245881;
+  --site-accent-2: #3977aa;
+  --site-copy: #4d6375;
+  --site-muted: #71879a;
+  --site-hero: #eef5fb;
+}
+html[data-theme="light"][data-palette="forest"] body:not(.owner-body) {
+  --site-bg: #f2f8f3;
+  --site-bg-2: #e8f2ea;
+  --site-panel: #fff;
+  --site-panel-2: #e4f1e7;
+  --site-line: #c3dcc9;
+  --site-accent: #276943;
+  --site-accent-2: #398159;
+  --site-copy: #506a59;
+  --site-muted: #738b7a;
+  --site-hero: #eef7f0;
+}
+html[data-theme="light"][data-palette="amber"] body:not(.owner-body) {
+  --site-bg: #fbf6ed;
+  --site-bg-2: #f6ecda;
+  --site-panel: #fff;
+  --site-panel-2: #f7ead2;
+  --site-line: #e1cda9;
+  --site-accent: #87571e;
+  --site-accent-2: #a56d25;
+  --site-copy: #6d5a3f;
+  --site-muted: #8d795b;
+  --site-hero: #fbf3e4;
+}
+html[data-theme="light"][data-palette="orchid"] body:not(.owner-body) {
+  --site-bg: #f8f3fc;
+  --site-bg-2: #f0e7f7;
+  --site-panel: #fff;
+  --site-panel-2: #f0e5f8;
+  --site-line: #d9c8e7;
+  --site-accent: #70449a;
+  --site-accent-2: #865bb0;
+  --site-copy: #655574;
+  --site-muted: #827091;
+  --site-hero: #f4ecfa;
+}
+
+
+/* Light wine mapping — keeps the original palette light instead of inheriting dark values. */
+html[data-theme="light"][data-palette="wine"] body:not(.owner-body) {
+  --site-bg: #fbf6f8;
+  --site-bg-2: #f4e9ef;
+  --site-panel: #fff;
+  --site-panel-2: #f1e4eb;
+  --site-line: #dfc9d4;
+  --site-accent: #783149;
+  --site-accent-2: #9d4d6c;
+  --site-copy: #5a4651;
+  --site-muted: #806a75;
+  --site-hero: #f8eef3;
+}

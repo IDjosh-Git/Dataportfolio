@@ -1,0 +1,91 @@
+/* Navigation polish: a deliberate rounded glass bar on every viewport and palette. */
+
+html[data-theme="dark"] body:not(.owner-body) .site-header {
+  padding: 14px 0 0 !important;
+  background: transparent !important;
+}
+
+html[data-theme="dark"] body:not(.owner-body) .nav-shell {
+  min-height: 64px;
+  border-radius: 22px !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--site-panel, #180c13) 94%, transparent), color-mix(in srgb, var(--site-panel-2, #24101b) 78%, transparent)) !important;
+  border: 1px solid color-mix(in srgb, var(--site-accent, #d797ad) 28%, transparent) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.055) !important;
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+
+html[data-theme="light"] body:not(.owner-body) .site-header {
+  padding: 14px 0 0 !important;
+  background: transparent !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) .nav-shell {
+  min-height: 64px;
+  border-radius: 22px !important;
+  background: rgba(255, 255, 255, .84) !important;
+  border: 1px solid color-mix(in srgb, var(--site-accent, #783149) 20%, #ffffff) !important;
+  box-shadow: 0 14px 34px rgba(72, 37, 55, .11), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+}
+
+html[data-theme="light"] body:not(.owner-body) .nav-links a,
+html[data-theme="light"] body:not(.owner-body) .brand-copy strong,
+html[data-theme="light"] body:not(.owner-body) .brand-copy small {
+  color: var(--site-copy, #5b4551) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) .nav-links a:hover,
+html[data-theme="light"] body:not(.owner-body) .nav-links a[aria-current="location"] {
+  color: var(--site-accent, #783149) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) .quick-nav-trigger,
+html[data-theme="light"] body:not(.owner-body) .theme-switch,
+html[data-theme="light"] body:not(.owner-body) .menu-btn {
+  background: color-mix(in srgb, var(--site-panel-2, #f1e7ec) 82%, #ffffff) !important;
+  border-color: color-mix(in srgb, var(--site-accent, #783149) 20%, #ffffff) !important;
+  color: var(--site-copy, #5b4551) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) .quick-nav-trigger:hover,
+html[data-theme="light"] body:not(.owner-body) .theme-switch:hover,
+html[data-theme="light"] body:not(.owner-body) .menu-btn:hover {
+  background: var(--site-panel-2, #f1e7ec) !important;
+  border-color: var(--site-accent, #783149) !important;
+}
+
+@media (max-width: 720px) {
+  html[data-theme] body:not(.owner-body) .site-header { padding: 8px 0 0 !important; }
+  html[data-theme] body:not(.owner-body) .site-header > .container {
+    width: calc(100% - 24px) !important;
+    padding: 0 !important;
+  }
+  html[data-theme] body:not(.owner-body) .nav-shell {
+    min-height: 58px !important;
+    padding: 8px 10px !important;
+    border-radius: 18px !important;
+  }
+}
+
+/* Final palette accents — kept last so older embedded theme rules cannot reintroduce wine colors. */
+html[data-palette] body:not(.owner-body) main .hero .gradient {
+  background: linear-gradient(104deg, var(--site-accent) 8%, color-mix(in srgb, var(--site-accent) 72%, white) 58%, var(--site-accent) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html[data-palette] body:not(.owner-body) main .hero .eyebrow,
+html[data-palette] body:not(.owner-body) main .eyebrow {
+  color: var(--site-accent) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .hero-art,
+html[data-palette] body:not(.owner-body) main .photo {
+  border-color: var(--site-line) !important;
+  background:
+    radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--site-accent) 26%, transparent), transparent 32%),
+    linear-gradient(145deg, var(--site-panel-2), var(--site-bg)) !important;
+}
