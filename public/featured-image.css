@@ -1,0 +1,7 @@
+/* Featured report image fix: preserve the selected project's real cover above palette background layers. */
+html[data-theme] body:not(.owner-body) main .featured-project-cover.has-image {
+  background-image: var(--featured-cover-image) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}

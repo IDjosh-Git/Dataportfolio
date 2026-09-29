@@ -111,3 +111,35 @@ html[data-theme="light"] body:not(.owner-body) footer .footer-links a {
 html[data-theme="light"] body:not(.owner-body) footer .footer-brand strong {
   color: var(--site-heading) !important;
 }
+
+
+/* Contact CTA correction: the light surface must not keep the old white-on-wine text pair. */
+html[data-theme="light"] body:not(.owner-body) main .cta-card {
+  background: linear-gradient(135deg, var(--site-panel-2), var(--site-panel)) !important;
+  border-color: var(--site-line) !important;
+  color: var(--site-copy) !important;
+  box-shadow: 0 20px 54px color-mix(in srgb, var(--site-accent) 12%, transparent) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .cta-card h2,
+html[data-theme="light"] body:not(.owner-body) main .cta-card .social-caption {
+  color: var(--site-heading) !important;
+  -webkit-text-fill-color: var(--site-heading) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .cta-card p {
+  color: var(--site-copy-strong) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .cta-card .social-link,
+html[data-theme="light"] body:not(.owner-body) main .cta-card .wine-quick-action {
+  background: var(--site-panel) !important;
+  color: var(--site-accent) !important;
+  border-color: var(--site-line) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .cta-card .social-link:hover,
+html[data-theme="light"] body:not(.owner-body) main .cta-card .wine-quick-action:hover {
+  background: var(--site-panel-2) !important;
+  border-color: var(--site-accent) !important;
+}
