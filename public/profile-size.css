@@ -1,40 +1,40 @@
 /* Portrait scale: make the profile image a stronger focal point at every viewport. */
 
 html[data-theme] body:not(.owner-body) main .profile-card .photo {
-  min-height: 304px !important;
+  min-height: 344px !important;
 }
 
 html[data-theme] body:not(.owner-body) main .profile-card .avatar-ring {
-  width: 220px !important;
-  height: 220px !important;
+  width: 260px !important;
+  height: 260px !important;
 }
 
 @media (max-width: 900px) {
   html[data-theme] body:not(.owner-body) main .profile-card .photo {
-    min-height: 286px !important;
+    min-height: 316px !important;
   }
   html[data-theme] body:not(.owner-body) main .profile-card .avatar-ring {
-    width: 204px !important;
-    height: 204px !important;
+    width: 232px !important;
+    height: 232px !important;
   }
 }
 
 @media (max-width: 540px) {
   html[data-theme] body:not(.owner-body) main .profile-card .photo {
-    min-height: 270px !important;
+    min-height: 292px !important;
   }
   html[data-theme] body:not(.owner-body) main .profile-card .avatar-ring {
-    width: 190px !important;
-    height: 190px !important;
+    width: 210px !important;
+    height: 210px !important;
   }
 }
 
 @media (max-width: 380px) {
   html[data-theme] body:not(.owner-body) main .profile-card .photo {
-    min-height: 248px !important;
+    min-height: 268px !important;
   }
   html[data-theme] body:not(.owner-body) main .profile-card .avatar-ring {
-    width: 174px !important;
-    height: 174px !important;
+    width: 192px !important;
+    height: 192px !important;
   }
 }
