@@ -1,0 +1,40 @@
+/* Portrait scale: make the profile image a stronger focal point at every viewport. */
+
+html[data-theme] body:not(.owner-body) main .profile-card .photo {
+  min-height: 304px !important;
+}
+
+html[data-theme] body:not(.owner-body) main .profile-card .avatar-ring {
+  width: 220px !important;
+  height: 220px !important;
+}
+
+@media (max-width: 900px) {
+  html[data-theme] body:not(.owner-body) main .profile-card .photo {
+    min-height: 286px !important;
+  }
+  html[data-theme] body:not(.owner-body) main .profile-card .avatar-ring {
+    width: 204px !important;
+    height: 204px !important;
+  }
+}
+
+@media (max-width: 540px) {
+  html[data-theme] body:not(.owner-body) main .profile-card .photo {
+    min-height: 270px !important;
+  }
+  html[data-theme] body:not(.owner-body) main .profile-card .avatar-ring {
+    width: 190px !important;
+    height: 190px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  html[data-theme] body:not(.owner-body) main .profile-card .photo {
+    min-height: 248px !important;
+  }
+  html[data-theme] body:not(.owner-body) main .profile-card .avatar-ring {
+    width: 174px !important;
+    height: 174px !important;
+  }
+}
