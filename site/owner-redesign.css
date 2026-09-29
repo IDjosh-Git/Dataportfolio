@@ -299,5 +299,31 @@ html[data-theme="light"] .owner-body .current-file-row a { color: #71314a !impor
   .owner-body .owner-theme-position .theme-switch [data-theme-label] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .owner-body *, .owner-body *::before, .owner-body *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .owner-body *, .owner-body *::before, .owner-body *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .owner-body .reveal, .owner-body .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto !important;
+  }
+  .owner-body .btn:hover, .owner-body .project-card:hover { transform: none !important; }
+}
+
+.owner-body .owner-login-mark {
+  overflow: hidden;
+  border: 1px solid rgba(232, 200, 148, .32);
+  background: #35131f;
+  box-shadow: 0 14px 32px rgba(53, 19, 31, .2);
+}
+
+.owner-body .owner-login-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }

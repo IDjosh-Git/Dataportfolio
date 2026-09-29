@@ -68,7 +68,7 @@
       {name:'workButton',label:'Projects button',max:80,fallback:'Explore my work ↗',target:'hero.workButton'},
       {name:'aiButton',label:'AI button',max:80,fallback:'✳ Ask my AI',target:'hero.aiButton'},
       {name:'resumeButton',label:'Resume button',max:80,fallback:'View Resume',target:'hero.resumeButton'},
-      {name:'projectMetric',label:'Project counter label',max:90,fallback:'Featured projects',target:'hero.projectMetric'},
+      {name:'projectMetric',label:'Project counter label',max:90,fallback:'Published projects',target:'hero.projectMetric'},
       {name:'experienceMetric',label:'Experience label',max:90,fallback:'Experience',target:'hero.experienceMetric'},
       {name:'industryMetric',label:'Industry counter label',max:90,fallback:'Industries',target:'hero.industryMetric'},
       {name:'profilePill',label:'Profile summary badge',max:100,fallback:'Power BI • DAX • Storytelling',target:'hero.profilePill'},

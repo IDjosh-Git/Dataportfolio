@@ -187,7 +187,7 @@ html[data-theme] body:not(.owner-body) main :is(
     box-shadow .32s ease, background-color .32s ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html[data-theme] body:not(.owner-body) main :is(
     .quick-card, .card, .skill-card, .why-card, .process,
     .profile-item, .project, .youtube-card
@@ -898,4 +898,30 @@ html[data-theme] body:not(.owner-body) main #home .hero-metrics .metric span {
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  body:not(.owner-body),
+  body:not(.owner-body) *,
+  body:not(.owner-body) *::before,
+  body:not(.owner-body) *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  body:not(.owner-body) main .reveal,
+  body:not(.owner-body) main .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto !important;
+  }
+  body:not(.owner-body) main *:hover { transform: none !important; }
+  body:not(.owner-body) #projects .project:hover img { transform: none !important; filter: none !important; }
+  body:not(.owner-body) #youtube .youtube-card:hover img { transform: none !important; filter: none !important; }
+  body:not(.owner-body) #youtube .youtube-card:hover .youtube-play,
+  body:not(.owner-body) #youtube .youtube-play:hover {
+    transform: translate(-50%, -50%) !important;
+  }
 }

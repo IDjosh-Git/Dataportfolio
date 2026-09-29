@@ -1,0 +1,97 @@
+/* Final visual layer for the managed portfolio copy. */
+body:not(.owner-body) .brand-mark {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(232, 200, 148, .34);
+  background: #35131f;
+  box-shadow: 0 12px 28px rgba(53, 19, 31, .32);
+}
+
+body:not(.owner-body) .brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+body:not(.owner-body) main .hero-right {
+  position: relative;
+  isolation: isolate;
+}
+
+body:not(.owner-body) main .hero-art {
+  position: absolute;
+  z-index: 0;
+  top: 1%;
+  right: -2%;
+  width: min(100%, 620px);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid rgba(232, 200, 148, .2);
+  border-radius: 34px;
+  background:
+    radial-gradient(ellipse at 76% 34%, rgba(232, 200, 148, .22), transparent 44%),
+    linear-gradient(135deg, #35131f, #63334b 62%, #271b35);
+  box-shadow: 0 26px 70px rgba(12, 6, 14, .2);
+  opacity: .72;
+  pointer-events: none;
+}
+
+body:not(.owner-body) main .hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 50%;
+  opacity: .82;
+  mix-blend-mode: screen;
+}
+
+body:not(.owner-body) main .hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(22, 15, 22, .54), transparent 76%);
+}
+
+body:not(.owner-body) main .hero-right > .profile-card {
+  position: relative;
+  z-index: 1;
+}
+
+body:not(.owner-body) main .hero-right > .summary-float {
+  z-index: 2;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .hero-art {
+  border-color: rgba(105, 52, 76, .2);
+  opacity: .44;
+  box-shadow: 0 26px 70px rgba(79, 42, 59, .09);
+}
+
+html[data-theme="light"] body:not(.owner-body) main .hero-art img {
+  mix-blend-mode: multiply;
+  opacity: .46;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .hero-art::after {
+  background: linear-gradient(105deg, rgba(250, 247, 248, .42), transparent 78%);
+}
+
+@media (max-width: 720px) {
+  body:not(.owner-body) main .hero-art {
+    top: 0;
+    right: 0;
+    width: 100%;
+    border-radius: 26px;
+    opacity: .58;
+  }
+
+  html[data-theme="light"] body:not(.owner-body) main .hero-art { opacity: .34; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.owner-body) main .hero-art,
+  body:not(.owner-body) main .hero-art img { animation: none !important; transition: none !important; }
+}
