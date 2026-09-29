@@ -16,6 +16,7 @@
       const icon=button.querySelector('[data-theme-icon]');if(icon)icon.textContent=theme==='dark'?'☀':'☾';
       const text=button.querySelector('[data-theme-label]');if(text)text.textContent=theme==='dark'?'Light mode':'Dark mode';
     });
+    window.dispatchEvent(new CustomEvent('owner-theme-updated'));
   }
   setTheme(root.dataset.theme||preferred());
   document.querySelectorAll('[data-theme-switch]').forEach(button=>button.addEventListener('click',()=>{
