@@ -294,23 +294,54 @@
   const categories=$('aiQuestionCategories'),bank=$('aiQuestionBank'),count=$('aiQuestionCount');
   if(!categories||!bank)return;
   const categoryNames=['Popular',...new Set(QUESTION_LIBRARY.map(q=>q.category))];
+  const categoryIcons={Popular:'✦',About:'◉',Projects:'▦','Power BI':'⬡','Data prep':'⇄',Analytics:'◫',Services:'↗',Learning:'▤'};
   let current='Popular';
-  if(count)count.textContent=`${QUESTION_LIBRARY.length} guided prompts`;
 
   function drawQuestions(){
    const items=current==='Popular'?QUESTION_LIBRARY.filter(q=>q.popular):QUESTION_LIBRARY.filter(q=>q.category===current);
-   bank.replaceChildren(...items.map(item=>{
+   if(count)count.textContent=`${items.length} shown · ${QUESTION_LIBRARY.length} total`;
+   bank.replaceChildren(...items.map((item,index)=>{
     const button=document.createElement('button');
-    button.type='button';button.className='ai-question';button.dataset.aiPrompt=item.text;button.textContent=item.text;
+    button.type='button';button.className='ai-question';button.dataset.aiPrompt=item.text;
+    button.setAttribute('aria-label',`Ask: ${item.text}`);
+
+    const icon=document.createElement('span');
+    icon.className='ai-question-card-icon';
+    icon.setAttribute('aria-hidden','true');
+    icon.textContent=categoryIcons[item.category]||'✦';
+
+    const text=document.createElement('span');
+    text.className='ai-question-card-text';
+    text.textContent=item.text;
+
+    const arrow=document.createElement('span');
+    arrow.className='ai-question-card-arrow';
+    arrow.setAttribute('aria-hidden','true');
+    arrow.textContent='↗';
+
+    button.append(icon,text,arrow);
     button.addEventListener('click',()=>ask(item.text));
     return button;
    }));
+   bank.scrollTop=0;
   }
   function drawCategories(){
    categories.replaceChildren(...categoryNames.map(name=>{
     const button=document.createElement('button');
-    button.type='button';button.className='ai-question-category';button.textContent=name;
+    button.type='button';button.className='ai-question-category';
     button.setAttribute('aria-pressed',String(name===current));
+    button.setAttribute('aria-label',`Show ${name} questions`);
+
+    const icon=document.createElement('span');
+    icon.className='ai-category-icon';
+    icon.setAttribute('aria-hidden','true');
+    icon.textContent=categoryIcons[name]||'✦';
+
+    const label=document.createElement('span');
+    label.className='ai-category-label';
+    label.textContent=name;
+
+    button.append(icon,label);
     button.addEventListener('click',()=>{current=name;drawCategories();drawQuestions();});
     return button;
    }));
