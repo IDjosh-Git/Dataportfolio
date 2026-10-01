@@ -4,9 +4,8 @@
   const picker = document.querySelector('[data-palette-picker]');
   if (!picker) return;
 
-  const allowed = ['hercules', 'wine', 'midnight', 'forest', 'amber', 'orchid'];
+  const allowed = ['wine', 'midnight', 'forest', 'amber', 'orchid'];
   const labels = {
-    hercules: 'Hercules indigo',
     wine: 'Dark wine',
     midnight: 'Midnight blue',
     forest: 'Forest green',
@@ -14,7 +13,6 @@
     orchid: 'Orchid violet'
   };
   const metaColors = {
-    hercules: '#0b1020',
     wine: '#0d080c',
     midnight: '#07101b',
     forest: '#07120e',
@@ -29,7 +27,7 @@
   function storedPalette() {
     try {
       const value = localStorage.getItem('idowu-portfolio-palette');
-      return allowed.includes(value) ? value : 'hercules';
+      return allowed.includes(value) ? value : 'wine';
     } catch (_) {
       return 'wine';
     }
@@ -41,7 +39,7 @@
   }
 
   function setPalette(palette, persist = true) {
-    const value = allowed.includes(palette) ? palette : 'hercules';
+    const value = allowed.includes(palette) ? palette : 'wine';
     root.dataset.palette = value;
     choices.forEach((choice) => {
       const active = choice.dataset.paletteChoice === value;
@@ -87,5 +85,5 @@
     }
   });
 
-  window.addEventListener('owner-theme-updated', () => updateMetaColor(root.dataset.palette || 'hercules'));
+  window.addEventListener('owner-theme-updated', () => updateMetaColor(root.dataset.palette || 'wine'));
 })();

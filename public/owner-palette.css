@@ -246,5 +246,3 @@ html[data-theme="light"][data-palette="orchid"] .owner-body {
 @media (prefers-reduced-motion: reduce) {
   .palette-toggle, .palette-choice { transition: none !important; }
 }
-
-.palette-swatch[data-swatch="hercules"] { background: linear-gradient(135deg, #818cf8, #4338ca 58%, #a855f7); }
