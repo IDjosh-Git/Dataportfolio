@@ -20,11 +20,14 @@
   }
 
   function updateMetaColor() {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (!meta) return;
     const palette = normalizedPalette(root.dataset.palette);
     const theme = root.dataset.theme === 'light' ? 'light' : 'dark';
-    meta.content = metaByPalette[palette][theme];
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = metaByPalette[palette][theme];
+
+    // Keep the browser-tab mark in the same palette as the visible website logo.
+    const favicon = document.getElementById('themeFavicon');
+    if (favicon) favicon.href = `assets/portfolio-mark-${palette}.svg`;
   }
 
   function setTheme(theme) {

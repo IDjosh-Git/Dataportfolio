@@ -147,7 +147,7 @@
       img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
       img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       const play = document.createElement('span'); play.className = 'youtube-play';
-      play.textContent = '▶'; play.setAttribute('aria-hidden','true');
+      play.setAttribute('aria-hidden','true'); play.setAttribute('data-youtube-brand','play');
       const tag = document.createElement('span'); tag.className = 'youtube-category'; tag.textContent = categoryLabel;
       preview.append(img,play,tag);
       preview.addEventListener('click', () => {

@@ -3,77 +3,325 @@
  const $=id=>document.getElementById(id);
  const launcher=$('aiLauncher'),panel=$('aiWindow'),close=$('aiClose'),stream=$('aiStream'),input=$('aiInput'),form=$('aiForm'),send=$('aiSend'),mode=$('aiMode');
  if(!launcher||!panel||!stream||!input||!form)return;
+
  const history=[];
  let busy=false,enabled=false;
- const questions=['What does Idowu do?','Which Power BI projects has he published?','How would you build a sales dashboard?','How can I contact him?'];
- function bubble(message,who){const n=document.createElement('div');n.className='ai-message '+who;n.textContent=message;stream.appendChild(n);stream.scrollTop=stream.scrollHeight;return n;}
- function note(message){const n=document.createElement('div');n.className='ai-source';n.textContent=message;stream.appendChild(n);stream.scrollTop=stream.scrollHeight;}
+
+ const QUESTION_LIBRARY=[
+  {category:'About',popular:true,text:'What does Idowu do?'},
+  {category:'About',popular:true,text:'Tell me about Idowu’s professional background.'},
+  {category:'About',text:'What professional title is listed on the portfolio?'},
+  {category:'About',text:'What industries has Idowu worked across?'},
+  {category:'About',text:'What certifications are listed on the portfolio?'},
+  {category:'About',text:'What education is listed on the portfolio?'},
+  {category:'About',text:'What makes Idowu’s analytics approach different?'},
+  {category:'About',text:'What are Idowu’s strongest analytics capabilities?'},
+
+  {category:'Projects',popular:true,text:'Which Power BI projects has Idowu published?'},
+  {category:'Projects',popular:true,text:'Show me projects that demonstrate dashboard design.'},
+  {category:'Projects',text:'Which project demonstrates sales analysis?'},
+  {category:'Projects',text:'Which project demonstrates logistics or operations analytics?'},
+  {category:'Projects',text:'Which projects use DAX and semantic modeling?'},
+  {category:'Projects',text:'What business problems do the published projects solve?'},
+  {category:'Projects',text:'Summarize the most relevant projects for an executive audience.'},
+  {category:'Projects',text:'Which project should I review if I need a similar dashboard?'},
+
+  {category:'Power BI',popular:true,text:'How would you approach building a Power BI dashboard from scratch?'},
+  {category:'Power BI',popular:true,text:'How do you design a strong Power BI semantic model?'},
+  {category:'Power BI',text:'What is the difference between a DAX measure and a calculated column?'},
+  {category:'Power BI',text:'How do you create reliable KPIs in Power BI?'},
+  {category:'Power BI',text:'How do you improve a slow Power BI report?'},
+  {category:'Power BI',text:'How should a star schema be structured in Power BI?'},
+  {category:'Power BI',text:'How do you handle time intelligence in DAX?'},
+  {category:'Power BI',text:'How do you validate DAX measures before publishing a report?'},
+  {category:'Power BI',text:'How do you design a Power BI dashboard for executives?'},
+  {category:'Power BI',text:'How do you make a Power BI report easier to navigate?'},
+
+  {category:'Data prep',popular:true,text:'How do you clean messy data with Power Query?'},
+  {category:'Data prep',text:'How do you combine many Excel files with Power Query?'},
+  {category:'Data prep',text:'How do you handle duplicates and missing values before reporting?'},
+  {category:'Data prep',text:'How would SQL fit into a Power BI reporting solution?'},
+  {category:'Data prep',text:'When should I use Excel instead of Power BI?'},
+  {category:'Data prep',text:'How do you decide the grain of a fact table?'},
+  {category:'Data prep',text:'How do you avoid many-to-many relationship problems?'},
+  {category:'Data prep',text:'How do you prepare a date table for reporting?'},
+  {category:'Data prep',text:'What checks should be done before loading data into a dashboard?'},
+  {category:'Data prep',text:'How do you make data-cleaning steps repeatable?'},
+
+  {category:'Analytics',popular:true,text:'How do you turn dashboard numbers into business insights?'},
+  {category:'Analytics',text:'How do you gather requirements for an analytics project?'},
+  {category:'Analytics',text:'How do you choose the right KPIs for a dashboard?'},
+  {category:'Analytics',text:'How do you validate that dashboard numbers are correct?'},
+  {category:'Analytics',text:'What makes an executive dashboard effective?'},
+  {category:'Analytics',text:'How do you tell a clear story with data?'},
+  {category:'Analytics',text:'How do you balance visual design and analytical accuracy?'},
+  {category:'Analytics',text:'What should be included in a good dashboard handover?'},
+
+  {category:'Services',popular:true,text:'What services can I hire Idowu for?'},
+  {category:'Services',popular:true,text:'Can Idowu redesign or improve an existing Power BI dashboard?'},
+  {category:'Services',text:'Can Idowu help improve DAX measures and model performance?'},
+  {category:'Services',text:'Can Idowu build a dashboard from Excel or SQL data?'},
+  {category:'Services',text:'Can Idowu create executive and operational reporting?'},
+  {category:'Services',text:'What should I prepare before requesting a dashboard project?'},
+  {category:'Services',text:'How can I request a project quote?'},
+  {category:'Services',popular:true,text:'How can I contact Idowu?'},
+
+  {category:'Learning',popular:true,text:'What can I learn from Idowu’s YouTube section?'},
+  {category:'Learning',text:'What should a beginner learn first in Power BI?'},
+  {category:'Learning',text:'What should I learn after basic Power BI?'},
+  {category:'Learning',text:'How can I practice DAX effectively?'},
+  {category:'Learning',text:'What is a good learning path for data analysis?'},
+  {category:'Learning',text:'How can I practice dashboard design with portfolio projects?'},
+  {category:'Learning',text:'What topics should I study to become better at data storytelling?'},
+  {category:'Learning',text:'Where can I see Idowu’s tutorials and video content?'}
+ ];
+
+ const quickQuestions=QUESTION_LIBRARY.filter(q=>q.popular).slice(0,12).map(q=>q.text);
+
+ function bubble(message,who){
+  const n=document.createElement('div');
+  n.className='ai-message '+who;
+  n.textContent=message;
+  stream.appendChild(n);
+  stream.scrollTop=stream.scrollHeight;
+  return n;
+ }
+ function note(message){
+  const n=document.createElement('div');
+  n.className='ai-source';
+  n.textContent=message;
+  stream.appendChild(n);
+  stream.scrollTop=stream.scrollHeight;
+ }
  function open(){panel.hidden=false;document.body.classList.add('ai-chat-open');launcher.setAttribute('aria-expanded','true');input.focus({preventScroll:true});}
  function hide(){panel.hidden=true;document.body.classList.remove('ai-chat-open');launcher.setAttribute('aria-expanded','false');launcher.focus({preventScroll:true});}
- launcher.addEventListener('click',()=>panel.hidden?open():hide());close?.addEventListener('click',hide);
+ launcher.addEventListener('click',()=>panel.hidden?open():hide());
+ close?.addEventListener('click',hide);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)hide();});
- $('aiClear')?.addEventListener('click',()=>{history.length=0;stream.replaceChildren();bubble('Hello! Ask about Idowu’s portfolio, his published projects, Power BI, DAX, or how to get in touch.','bot');});
+ $('aiClear')?.addEventListener('click',()=>{
+  history.length=0;
+  stream.replaceChildren();
+  bubble('Hello! I’m the portfolio assistant. Ask me about Idowu’s background, published projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to get in touch.','bot');
+ });
+
+ const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
+ const listText=selector=>[...document.querySelectorAll(selector)].map(x=>clean(x.textContent)).filter(Boolean);
+ const href=selector=>document.querySelector(selector)?.getAttribute('href')||'';
+ const bullets=(items,limit=8)=>items.slice(0,limit).map(x=>'• '+x).join('\n');
+
  function publicInfo(){
-  const name=document.querySelector('[data-profile-name]')?.textContent?.trim()||'Idowu Joshua';
-  const role=$('profileProfessionalTitle')?.textContent?.trim()||'Data Analyst and Power BI Developer';
-  const bio=$('aboutBio')?.textContent?.trim()||$('heroBio')?.textContent?.trim()||'';
-  const skills=[...document.querySelectorAll('#publicSkillsGrid .skill-card h3')].map(x=>x.textContent.trim()).filter(Boolean);
-  const projects=[...document.querySelectorAll('#publicProjectsGrid .project')].map(x=>({title:x.querySelector('.project-body h3')?.textContent?.trim()||'',summary:x.querySelector('.project-body p')?.textContent?.trim()||'',tools:x.querySelector('.project-tools')?.textContent?.trim()||''})).filter(x=>x.title);
-  const email=document.querySelector('[data-profile-link="email"]')?.getAttribute('href')?.replace(/^mailto:/,'')||'';
-  const phone=document.querySelector('[data-profile-link="whatsapp"]')?.getAttribute('href')||'';
-  return {name,role,bio,skills,projects,email,phone};
+  const name=clean(document.querySelector('[data-profile-name]')?.textContent)||'Idowu Joshua';
+  const role=clean($('profileProfessionalTitle')?.textContent)||'Data Analyst and Power BI Developer';
+  const location=clean($('profileLocation')?.textContent)||'';
+  const bio=clean($('aboutBio')?.textContent)||clean($('heroBio')?.textContent)||'';
+  const skills=[...document.querySelectorAll('#publicSkillsGrid .skill-card')].map(card=>({
+    name:clean(card.querySelector('h3')?.textContent),
+    description:clean(card.querySelector('p')?.textContent)
+  })).filter(x=>x.name);
+  const services=listText('#publicAboutServices li');
+  const industries=listText('#publicIndustryTags span');
+  const projects=[...document.querySelectorAll('#publicProjectsGrid .project')].map(card=>({
+    title:clean(card.querySelector('.project-body h3')?.textContent)||clean(card.dataset.staticTitle),
+    summary:clean(card.querySelector('.project-body p')?.textContent),
+    tools:clean(card.querySelector('.project-tools')?.textContent),
+    category:clean(card.querySelector('.chip')?.textContent)||clean(card.dataset.category)
+  })).filter(x=>x.title);
+  const detailed=[...document.querySelectorAll('#publicAboutDetails .about-detail-card')].map(card=>({
+    title:clean(card.querySelector('h3')?.textContent),
+    text:clean(card.querySelector('p')?.textContent)
+  })).filter(x=>x.title&&x.text);
+  return {
+    name,role,location,bio,skills,services,industries,projects,detailed,
+    value:clean($('publicAboutValue')?.textContent),
+    certification:clean($('profileCertification')?.textContent),
+    education:clean($('profileEducation')?.textContent),
+    experience:clean($('profileExperience')?.textContent),
+    email:href('[data-profile-link="email"]').replace(/^mailto:/,'').split('?')[0],
+    whatsapp:href('[data-profile-link="whatsapp"]'),
+    linkedin:href('[data-profile-link="linkedin"]'),
+    github:href('[data-profile-link="github"]'),
+    resume:href('[data-profile-link="resume"]'),
+    youtube:href('[data-youtube-channel]')
+  };
  }
- // Browser-only guide: useful answers about the public site, not a replacement for the model service.
+
+ function projectList(p,limit=7){
+  if(!p.projects.length)return 'The Projects section is still loading, so I cannot reliably list the current published projects yet.';
+  return bullets(p.projects.slice(0,limit).map(x=>`${x.title}${x.category?' — '+x.category:''}${x.summary?'\n  '+x.summary:''}`),limit);
+ }
+ function findProject(p,t){
+  const stop=new Set(['which','what','does','work','project','projects','about','dashboard','show','examples','published','built','created','previous','there','have','been','your','idowu','please','tell','using','used','with','that','this','would','could']);
+  const terms=t.split(/[^a-z0-9]+/).filter(x=>x.length>3&&!stop.has(x));
+  return p.projects.map(x=>({x,score:terms.reduce((a,b)=>a+(((x.title+' '+x.summary+' '+x.tools+' '+x.category).toLowerCase().includes(b))?1:0),0)})).sort((a,b)=>b.score-a.score);
+ }
+
+ // Detailed browser-side knowledge base. This remains useful even when the live AI endpoint is unavailable.
  function guide(q){
   const p=publicInfo(),t=q.toLowerCase().replace(/\s+/g,' ').trim();
-  const list=()=>p.projects.length?p.projects.slice(0,6).map(x=>'• '+x.title+(x.summary?' — '+x.summary.slice(0,170):'')).join('\n'):'Projects are listed in the Projects section; they may still be loading.';
-  if(/^(hi|hello|hey|good morning|good afternoon|good evening)\b|who are you/.test(t))return `Hello! I’m ${p.name}’s portfolio guide. I can help you find his work, projects, tools, and contact details.`;
-  if(/contact|email|reach|message|whatsapp|hire|collaborat|availab|price|cost|fee|quote|proposal/.test(t))return `You can contact ${p.name} using the message form below${p.email?', email '+p.email:''}${p.phone?', or the WhatsApp icon':''}. His rates and availability are not published; please describe your project in your enquiry.`;
-  if(/\b(who is|who's|about|background|experience|introduc|what do you do|what does (he|idowu) do)\b/.test(t)&&!/dashboard|project/.test(t))return `${p.name} is a ${p.role}. ${p.bio.slice(0,650)||'His public portfolio focuses on Power BI reporting, analytical models, DAX, and turning data into business insights.'}${p.bio.length>650?'…':''}`;
-  if(/\b(projects?|portfolio|built|created|case stud|examples? of|show me|published|previous work)\b/.test(t)){
-   const stop=new Set(['which','what','does','work','project','projects','about','dashboard','show','examples','published','built','created','previous','there','have','been','your','idowu','please']);
-   const terms=t.split(/[^a-z0-9]+/).filter(x=>x.length>3&&!stop.has(x));
-   const ranked=p.projects.map(x=>({...x,score:terms.reduce((a,b)=>a+((x.title+' '+x.summary+' '+x.tools).toLowerCase().includes(b)?1:0),0)})).sort((a,b)=>b.score-a.score);
-   const found=ranked[0]?.score?ranked.filter(x=>x.score).slice(0,5).map(x=>'• '+x.title+(x.summary?' — '+x.summary.slice(0,200):'')).join('\n'):list();
-   return `Here are relevant projects from the public portfolio:\n${found}\nOpen the Projects section for details and links.`;
+  const skillNames=p.skills.map(x=>x.name);
+  const serviceLine=p.services.length?bullets(p.services,10):'• Power BI dashboard development\n• DAX and semantic-model support\n• Executive and operational reporting\n• Data storytelling and analytics support';
+
+  if(/^(hi|hello|hey|good morning|good afternoon|good evening)\b|who are you/.test(t)){
+   return `Hello! I’m ${p.name}’s portfolio assistant. I can help you understand his professional background, published work, services, tools, and contact options.\n\nYou can also ask me practical analytics questions—for example how to structure a Power BI model, improve DAX performance, clean data with Power Query, design executive dashboards, or plan an analytics project.`;
   }
-  if(/\b(skills?|tools?|technolog|stack|speciali[sz]|services?|capabilit)\b/.test(t))return `${p.name}’s published skills include ${p.skills.join(', ')||'Power BI, DAX, Power Query, SQL, and data modelling'}. The project gallery shows how these tools are used. For a specific service or availability question, use the contact form.`;
+
+  if(/contact|email|reach|message|whatsapp|how can i.*(talk|speak)|get in touch/.test(t)){
+   return `You can contact ${p.name} directly through the portfolio’s Contact section.${p.email?`\n\n• Email: ${p.email}`:''}${p.whatsapp?'\n• WhatsApp: available through the WhatsApp button on the site':''}${p.linkedin?'\n• LinkedIn: available through the LinkedIn profile button':''}${p.resume?'\n• Résumé: available through the résumé link':''}\n\nFor a project enquiry, it helps to include the business problem, current data source, desired dashboard or report, expected users, and any deadline. That gives enough context for a useful first discussion.`;
+  }
+
+  if(/price|pricing|cost|fee|rate|quote|budget/.test(t)){
+   return `The public portfolio does not publish fixed pricing or rates for ${p.name}. A sensible project quote usually depends on scope: number of data sources, data quality, modelling complexity, DAX requirements, number of report pages, refresh setup, security, and delivery timeline.\n\nFor a faster estimate, send a short brief containing:\n• What you want the report to answer\n• Your data source(s) and approximate size\n• The KPIs you need\n• Any sample dashboard or preferred style\n• Your target delivery date\n\nUse the Contact section to request a quote based on the actual work required.`;
+  }
+
+  if(/hire|freelance|available|availability|collaborat|work with|engage.*idowu|service/.test(t)&&!/power query|sql|excel|dax/.test(t)){
+   return `${p.name}’s public portfolio presents the following service areas:\n${serviceLine}\n\nThe portfolio does not publish a live availability calendar, so availability for a specific engagement should be confirmed directly. If you already have an existing report, you can describe what is not working—performance, modelling, DAX, layout, refresh, or usability—and use the Contact section to discuss the scope.`;
+  }
+
+  if(/certif|credential|qualification/.test(t)){
+   return p.certification
+    ? `The certification currently shown on the public portfolio is: ${p.certification}.\n\nFor the most reliable interpretation, treat the portfolio entry as the source of record. If you need certificate numbers, dates, verification links, or additional credentials that are not displayed publicly, those details would need to be confirmed directly with ${p.name}.`
+    : `The public portfolio does not currently expose a detailed certification entry that I can verify. Check the Professional Profile section or contact ${p.name} if you need a specific credential confirmed.`;
+  }
+
+  if(/education|degree|school|university|academic/.test(t)){
+   return p.education
+    ? `The education entry currently displayed on the portfolio is: ${p.education}.\n\nThat is the public information I can verify from this page. If you need dates, course details, transcripts, or other academic information that is not shown, it is better to request it directly rather than infer it.`
+    : `The public portfolio does not currently expose a detailed education entry that I can verify. The Professional Profile section is the best place to check for the latest public information.`;
+  }
+
+  if(/industr(y|ies)|sector|domain|business area/.test(t)){
+   return p.industries.length
+    ? `${p.name}’s public portfolio lists experience or project exposure across these areas:\n${bullets(p.industries,14)}\n\nThe important point is that the portfolio is organised around business problems rather than one narrow sector: reporting, KPI design, operational monitoring, performance analysis, and decision support can be adapted to different domains. Specific client details should only be assumed where they are explicitly shown in a published project.`
+    : `Industry tags are not currently available in the page data I can verify. I can still explain how analytics approaches change across industries if you tell me the type of business you have in mind.`;
+  }
+
+  if(/^(who is|who's)|about idowu|background|experience|introduc|what does idowu do|what do you do|professional profile/.test(t)&&!/dashboard|project/.test(t)){
+   const details=[p.location&&`Location: ${p.location}`,p.experience&&`Experience shown: ${p.experience}`].filter(Boolean);
+   return `${p.name} is presented on this portfolio as a ${p.role}.${details.length?' '+details.join(' · ')+'.':''}\n\n${p.bio||'His portfolio focuses on Power BI reporting, analytical modelling, DAX, data preparation, and communicating business insights.'}\n\nCore capabilities visible on the site include ${skillNames.length?skillNames.slice(0,10).join(', '):'Power BI, DAX, Power Query, semantic modelling, and data storytelling'}. The published project gallery is the strongest place to see how those capabilities are applied in practice.`;
+  }
+
+  if(/what makes|stand out|different|why.*idowu|approach/.test(t)&&!/power bi|dashboard|analytics project/.test(t)){
+   return `${p.value||`${p.name}’s portfolio emphasises structure, analytical accuracy, clear presentation, and business usefulness.`}\n\nA practical way to read that approach is:\n• Start from the business question rather than the visual\n• Prepare and model the data so calculations are reliable\n• Build measures that reflect the agreed business logic\n• Design the report for the people who will actually use it\n• Present insights in a way that supports a decision or action\n\nThose points describe the working style communicated by the public portfolio; they are not a substitute for discussing the requirements of a specific engagement.`;
+  }
+
+  if(/projects?|portfolio|built|created|case stud|examples? of|show me|published|previous work/.test(t)){
+   if(p.projects.length){
+    const ranked=findProject(p,t);
+    const relevant=ranked[0]?.score?ranked.filter(x=>x.score).slice(0,6).map(r=>r.x):p.projects.slice(0,7);
+    return `Here are ${ranked[0]?.score?'the most relevant':'some of the published'} projects I can verify from the portfolio:\n\n${bullets(relevant.map(x=>`${x.title}${x.category?' — '+x.category:''}\n  ${x.summary||'Published portfolio project.'}${x.tools?'\n  Tools: '+x.tools:''}`),7)}\n\nOpen the Projects section for the current project cards and any available external links. If you tell me the type of dashboard you need—sales, operations, logistics, finance, healthcare, or something else—I can narrow the examples further.`;
+   }
+   return projectList(p);
+  }
+
+  if(/skills?|tools?|technolog|stack|speciali[sz]|capabilit/.test(t)){
+   const detailed=p.skills.length?p.skills.map(x=>`${x.name}${x.description?' — '+x.description:''}`):[];
+   return `${p.name}’s public portfolio currently highlights these capabilities:\n\n${detailed.length?bullets(detailed,14):'• Power BI\n• DAX\n• Power Query\n• Semantic modelling\n• Excel\n• Data storytelling'}\n\nThe important distinction is that tools are only part of the work. A strong analytics solution also requires understanding the business question, setting the right data grain, validating calculations, designing useful KPIs, and presenting the result clearly to the intended audience.`;
+  }
+
+  if(/youtube|video|tutorial|lesson|channel/.test(t)){
+   return `The YouTube section is intended for practical learning content around data analysis, Power BI, business intelligence, and related reporting skills. Videos published through the portfolio appear in the YouTube carousel, where you can filter or search by topic and play them directly.\n\n${p.youtube?'The portfolio also exposes a direct link to the YouTube channel for the full video library.':'If the direct channel button is not visible yet, the portfolio may still be loading the channel link from its public data source.'}\n\nIf you tell me what you are learning—Power BI, DAX, Power Query, Excel, SQL, modelling, or dashboard design—I can also suggest a focused learning sequence.`;
+  }
+
+  if(/beginner.*power bi|learn power bi|learning path.*power bi|what.*learn.*first.*power bi/.test(t)){
+   return `A practical Power BI learning path is:\n\n• Data basics — understand rows, columns, data types, keys, and table grain.\n• Power Query — import, clean, reshape, merge, append, and validate source data.\n• Data modelling — build a star schema with fact and dimension tables and clean one-to-many relationships.\n• DAX — start with measures, filter context, CALCULATE, iterators, and time intelligence.\n• Visual design — choose visuals based on the business question, not decoration.\n• Publishing — learn refresh, workspaces, permissions, and basic performance checks.\n• Portfolio practice — build complete projects that explain the problem, model, measures, dashboard, and insights.\n\nThat sequence gives you both technical foundations and a way to demonstrate real business thinking.`;
+  }
+
+  if(/learning path|become.*data analyst|learn data analysis|what should i learn/.test(t)){
+   return `For a broad data-analysis path, build the skills in layers rather than learning tools in isolation:\n\n1. Excel and data fundamentals — cleaning, formulas, tables, pivots, basic statistics.\n2. SQL — filtering, joins, aggregation, CTEs, window functions, and data-quality checks.\n3. Power BI — Power Query, data modelling, DAX, visual design, publishing, and refresh.\n4. Analytical thinking — define KPIs, compare periods, segment results, investigate variance, and communicate recommendations.\n5. Portfolio projects — use realistic datasets and write the business story behind each dashboard.\n6. Optional automation/programming — Python or other tools once the reporting foundations are strong.\n\nThe strongest portfolio pieces show not only charts, but also how you converted a messy business question into a trustworthy analytical solution.`;
+  }
+
   const explain=[
-   {re:/\b(power bi|dashboard|report|kpi|data visuali[sz])\b/,text:'For a useful Power BI dashboard: define the business questions and KPI formulas, clean the source data with Power Query, build a star-schema model, write and validate DAX measures, then create clear visuals and test filters and refresh. Idowu’s published projects illustrate dashboard work; an enquiry can establish your exact requirements.'},
-   {re:/\b(dax|measure|calculated column|time intelligence|previous month|yoy)\b/,text:'In Power BI, DAX measures calculate results in the current filter context. For example, Total Sales = SUM(Sales[Amount]). To compare periods, use a proper Date table and time-intelligence measures, then validate totals across filters and drilldowns. This is general guidance, not a claim about an unpublished project.'},
-   {re:/\b(power query|etl|clean|transform|m language)\b/,text:'Power Query is for repeatable data preparation: connect to sources, set types, remove duplicates, handle missing values, merge or append data, and load clean tables into the model. Keep transformation steps readable and validate row counts before publishing.'},
-   {re:/\b(sql|database|query|join)\b/,text:'A reliable SQL analysis starts with a clear question, correct joins and grain, filters, and grouped measures. Check duplicate keys and nulls before aggregating. For a reporting model, SQL often prepares source data while Power BI provides semantic measures and visuals.'},
-   {re:/\b(excel|spreadsheet|pivot|formula)\b/,text:'For Excel analysis, first standardise the data and create an Excel Table. Use PivotTables or Power Pivot for summaries, appropriate formulas for KPIs, and clear charts. Power Query can automate repeatable cleaning and refresh.'},
-   {re:/\b(semantic model|star schema|data model|relationship|many.to.many)\b/,text:'A Power BI semantic model typically separates fact tables (transactions or events) from dimension tables (dates, customers, products). Prefer clear one-to-many relationships and explicit measures; check grain and filter direction to avoid double-counting.'},
-   {re:/\b(storytell|insight|executive|presentation)\b/,text:'Effective analytics storytelling connects the business question to a few reliable KPIs, explains what changed and why, and ends with an action or decision. Keep labels and comparisons clear and distinguish evidence from assumptions.'},
+   {re:/slow.*power bi|power bi.*slow|performance|optimis|optimiz/,text:`To improve a slow Power BI report, work from the model outward:\n\n• Reduce unnecessary columns and high-cardinality fields before they enter the model.\n• Use a clean star schema and avoid ambiguous or unnecessary bidirectional relationships.\n• Prefer measures over calculated columns when the calculation belongs at query time.\n• Review expensive DAX patterns, especially iterators over large tables and repeated calculations.\n• Keep visuals purposeful; every visual can generate queries.\n• Use Performance Analyzer and DAX Studio where appropriate to identify the actual bottleneck.\n• Review refresh strategy separately from report-rendering performance.\n\nThe goal is not simply a smaller file—it is a model that answers the required questions with less work at query time.`},
+   {re:/measure.*calculated column|calculated column.*measure/,text:`A DAX measure and a calculated column solve different problems.\n\n• Calculated column: computed row by row when data is loaded/refreshed and stored in the model. Use it when you need a persistent row-level attribute for grouping, relationships, sorting, or categorisation.\n• Measure: calculated at query time based on the current filter context. Use it for KPIs, totals, ratios, variances, averages, time intelligence, and most report calculations.\n\nAs a rule, if the result should change when a user filters the report, it probably belongs in a measure. Overusing calculated columns can increase model size and reduce flexibility.`},
+   {re:/\b(dax|measure|filter context|calculate|time intelligence|yoy|year over year|previous month)\b/,text:`Good DAX starts with a clear measure design rather than a long formula. A practical approach is:\n\n• Define the business metric precisely—numerator, denominator, date logic, and exclusions.\n• Build small base measures first, such as Total Sales, Total Cost, or Order Count.\n• Reuse those measures inside higher-level calculations instead of repeating expressions.\n• Understand filter context and how CALCULATE changes it.\n• Use a proper Date table for period comparisons and time intelligence.\n• Test totals, slicers, drill-downs, blanks, and edge cases before publishing.\n\nFor example, a margin percentage should usually be DIVIDE([Gross Profit],[Revenue]) rather than an average of row-level percentages, because the business grain matters.`},
+   {re:/star schema|semantic model|data model|relationship|many.to.many|many to many|fact table|dimension table/,text:`A strong reporting model usually starts with a star schema.\n\n• Fact tables hold measurable events such as sales, transactions, orders, or hours at a clearly defined grain.\n• Dimension tables hold descriptive attributes such as Date, Customer, Product, Employee, or Location.\n• Relationships normally run one-to-many from dimensions to facts.\n• Keep filter direction simple unless there is a specific reason to do otherwise.\n• Avoid joining facts directly to facts when a shared dimension or bridge can model the business relationship more safely.\n• Validate keys and grain before writing DAX—many “DAX problems” are actually model problems.\n\nA clean semantic model makes measures easier to write, improves usability, and reduces the risk of double-counting.`},
+   {re:/power query|etl|clean.*data|transform|m language|combine.*excel|append|merge/,text:`Power Query is best used to make data preparation repeatable. A good workflow is:\n\n• Connect to the original source rather than manually copying data.\n• Set data types deliberately and standardise inconsistent text, dates, and categories.\n• Remove or flag duplicates based on a real business key, not just entire-row duplication.\n• Handle blanks according to meaning—missing, not applicable, zero, and unknown are not the same thing.\n• Merge tables when you need columns from another source; append when you need to stack rows with the same structure.\n• Keep transformations readable, and validate row counts before and after important steps.\n• For monthly files, use a folder-based pattern so new files can be included automatically on refresh.\n\nThe goal is a clean, documented transformation pipeline that produces the same reliable output every time.`},
+   {re:/\bsql\b|database|query|join|cte|window function/,text:`SQL is often the best place to shape and validate data before it reaches a reporting layer. For analytics work:\n\n• Start by identifying the required grain of the result.\n• Join tables using validated keys and check whether each join is one-to-one, one-to-many, or many-to-many.\n• Profile nulls and duplicates before aggregation so totals are not inflated.\n• Use GROUP BY for business summaries, CTEs to make logic readable, and window functions for ranking, running totals, or comparisons.\n• Push heavy filtering and aggregation to the database when that is more efficient than importing unnecessary detail.\n• Reconcile SQL totals against known control totals before building visuals.\n\nIn a Power BI solution, SQL can prepare reliable source data while the semantic model and DAX provide business-facing calculations and interactivity.`},
+   {re:/\bexcel\b|spreadsheet|pivot|formula|power pivot/,text:`Excel is still an excellent analysis tool when the dataset and collaboration needs fit it. A strong Excel workflow is:\n\n• Convert raw ranges to Excel Tables so formulas and references expand reliably.\n• Clean repeatable data with Power Query instead of repeating manual steps every month.\n• Use PivotTables or Power Pivot for structured summaries rather than hard-coded report layouts.\n• Separate inputs, calculations, and outputs so the workbook is easier to audit.\n• Use validation and reconciliation checks to catch missing or inconsistent data.\n\nChoose Power BI when you need richer interactive dashboards, a reusable semantic model, controlled distribution, scheduled refresh, or a larger reporting audience. Excel remains very effective for flexible analysis and operational workbooks.`},
+   {re:/kpi|key performance indicator|choose.*metric|metric design/,text:`A good KPI is tied to a decision, not just a number that is easy to calculate. For each KPI, define:\n\n• Business question — what decision will this support?\n• Formula — exactly how is it calculated?\n• Grain — customer, order, month, branch, product, or another level?\n• Time basis — daily, monthly, YTD, rolling period, or point-in-time?\n• Target or benchmark — what makes the result good, bad, or unusual?\n• Ownership — who is responsible for acting on it?\n\nThen design the dashboard so users can see the current result, comparison, trend, and important drivers without hunting through many visuals.`},
+   {re:/executive dashboard|dashboard.*executive|leadership dashboard/,text:`An executive dashboard should be selective. Senior users usually need a small number of trusted metrics, clear movement, and an explanation of what deserves attention.\n\nA useful structure is:\n• Top row: core KPIs with target or prior-period comparison.\n• Middle: trend and major drivers of change.\n• Exceptions: risks, underperformance, unusual movement, or bottlenecks.\n• Detail path: optional drill-through for users who need evidence behind the summary.\n\nAvoid turning the page into a wall of charts. The dashboard should answer “What happened?”, “Why does it matter?”, and “Where should I look next?” as quickly as possible.`},
+   {re:/storytell|business insight|turn.*numbers|insights?|recommendation/,text:`Data storytelling connects evidence to a business decision. A useful pattern is:\n\n1. State what changed.\n2. Quantify the size of the change.\n3. Identify the main drivers or segments contributing to it.\n4. Add the relevant context—target, prior period, budget, benchmark, or expected range.\n5. Separate evidence from assumptions.\n6. End with the decision, investigation, or action the audience should consider.\n\nThe dashboard provides the evidence; the narrative helps the user understand why that evidence matters.`},
+   {re:/requirement|discovery|gather.*need|analytics project.*start/,text:`A good analytics project begins with discovery, not with choosing chart types. I would clarify:\n\n• Who will use the report and what decisions they make.\n• The business questions and KPI definitions.\n• Source systems, data owners, refresh frequency, and access constraints.\n• Required level of detail and historical period.\n• Existing reports or manual processes that need to be replaced.\n• Delivery priorities, deadline, and acceptance criteria.\n\nAfter that, document the agreed scope, build a small validated model or prototype, reconcile the numbers with stakeholders, and only then expand the visual design.`},
+   {re:/validate|reconcile|accuracy|correct.*number|data quality|quality check/,text:`Dashboard validation should be designed into the project rather than left until the end. Useful checks include:\n\n• Row-count checks from source to transformed tables.\n• Duplicate-key and null-key checks.\n• Reconciliation of totals against a trusted source or existing report.\n• Spot checks at transaction level for a small sample.\n• Tests across filters, dates, drill-downs, and totals.\n• Edge cases such as zero values, blanks, refunds, cancellations, or missing dates.\n• Stakeholder sign-off on KPI definitions.\n\nA visually polished report is not ready until the numbers can be explained and reproduced.`},
+   {re:/mobile|phone|responsive.*power bi|mobile layout/,text:`For mobile reporting, prioritise the most important information rather than shrinking the desktop page. Use a dedicated mobile layout where possible, keep the KPI hierarchy clear, minimise wide tables, avoid tiny slicers, and make touch targets large enough to use comfortably.\n\nThe mobile page should support a small number of high-value actions: check current performance, identify an exception, and open the detail needed to investigate it. Complex exploratory analysis is usually better on a larger screen.`},
+   {re:/handover|documentation|deliverable|project handover/,text:`A good analytics handover should make the solution maintainable after delivery. Depending on the project, that can include:\n\n• Data-source and refresh notes\n• Table/relationship overview and model grain\n• KPI and DAX definitions\n• Assumptions and known limitations\n• Instructions for updating source files or credentials\n• Workspace, permissions, and refresh responsibilities\n• Short user guide or walkthrough for report consumers\n\nThe objective is that another capable person can understand how the report works without reverse-engineering everything from scratch.`}
   ];
-  const match=explain.find(x=>x.re.test(t));if(match)return match.text;
+  const match=explain.find(x=>x.re.test(t));
+  if(match)return match.text;
+
   if(p.projects.length){
-   const candidates=p.projects.map(x=>({x,terms:x.title.toLowerCase().split(/[^a-z0-9]+/).filter(y=>y.length>4)}));
-   const project=candidates.find(v=>v.terms.some(word=>t.includes(word)));
-   if(project)return `${project.x.title}: ${project.x.summary||'This is a published portfolio project.'} ${project.x.tools?'Tools listed: '+project.x.tools+'.':''} See the Projects section for its full description and link.`;
+   const ranked=findProject(p,t);
+   if(ranked[0]?.score>=1){
+    const x=ranked[0].x;
+    return `${x.title}\n\n${x.summary||'This is a published portfolio project.'}${x.category?'\n\nCategory: '+x.category:''}${x.tools?'\nTools shown: '+x.tools:''}\n\nThat summary is based on the public project card. If you tell me what aspect interests you—business problem, data model, DAX, visual design, or how to build something similar—I can explain that part in more detail.`;
+   }
   }
-  return `I can look up ${p.name}’s published portfolio and explain common analytics topics such as Power BI, SQL, Excel and DAX. For an open-ended or highly specific question, the live AI service needs to be enabled on the hosting account. You can also describe your question through the contact form.`;
+
+  return `I can help with two kinds of questions:\n\n• Portfolio questions — ${p.name}’s background, skills, services, published projects, industries, and contact details.\n• Analytics questions — Power BI, DAX, Power Query, Excel, SQL, semantic modelling, KPI design, dashboard performance, data quality, executive reporting, and data storytelling.\n\nTry asking a specific question such as “How would you structure a sales dashboard?”, “Which project uses logistics data?”, or “How do I improve a slow Power BI report?”`;
  }
+
  async function ask(question){
-  if(busy)return;const q=String(question||'').trim().slice(0,500);if(!q)return;
+  if(busy)return;
+  const q=String(question||'').trim().slice(0,500);
+  if(!q)return;
   open();busy=true;send.disabled=true;input.disabled=true;input.value='';bubble(q,'user');
-  const reply=bubble('Thinking…','bot');reply.classList.add('pending');
+  const reply=bubble('Thinking through that…','bot');reply.classList.add('pending');
   try{
    if(!enabled)throw Error('Local guide');
    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),29000);
-   let response;try{response=await fetch('/api/portfolio-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:history.slice(-8)}),signal:controller.signal});}finally{clearTimeout(timer);}
-   const result=await response.json().catch(()=>({}));if(!response.ok||typeof result.answer!=='string'||!result.answer.trim())throw Error(result.code||'AI request failed');
-   reply.textContent=result.answer;note('AI-generated answer · Public portfolio and general analytics');history.push({role:'user',content:q},{role:'assistant',content:result.answer});mode.textContent='Live AI assistant';
+   let response;
+   try{
+    response=await fetch('/api/portfolio-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:history.slice(-10)}),signal:controller.signal});
+   }finally{clearTimeout(timer);}
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok||typeof result.answer!=='string'||!result.answer.trim())throw Error(result.code||'AI request failed');
+   reply.textContent=result.answer;
+   note('Live AI answer · Grounded in public portfolio information and general analytics knowledge');
+   history.push({role:'user',content:q},{role:'assistant',content:result.answer});
+   mode.textContent='Live AI assistant';
   }catch(err){
-   const answer=guide(q);reply.textContent=answer;note('Built-in portfolio guide · Not a live AI-generated answer');history.push({role:'user',content:q},{role:'assistant',content:answer});
-   if(enabled)mode.textContent='Portfolio guide active · Live AI request failed';
-  }finally{reply.classList.remove('pending');busy=false;send.disabled=false;input.disabled=false;stream.scrollTop=stream.scrollHeight;input.focus({preventScroll:true});}
+   const answer=guide(q);
+   reply.textContent=answer;
+   note('Portfolio knowledge base · Public portfolio context and general analytics guidance');
+   history.push({role:'user',content:q},{role:'assistant',content:answer});
+   if(enabled)mode.textContent='Portfolio assistant ready · Live AI temporarily unavailable';
+  }finally{
+   reply.classList.remove('pending');busy=false;send.disabled=false;input.disabled=false;stream.scrollTop=stream.scrollHeight;input.focus({preventScroll:true});
+  }
  }
- // The portfolio-page question box is a real, editable form (not a decorative chat mock-up).
- const inlineForm=$('aiInlineForm'),inlineInput=$('aiInlineInput'),inlineSend=$('aiInlineSend'),inlineStatus=$('aiInlineStatus');
+
+ function renderQuestionExplorer(){
+  const categories=$('aiQuestionCategories'),bank=$('aiQuestionBank'),count=$('aiQuestionCount');
+  if(!categories||!bank)return;
+  const categoryNames=['Popular',...new Set(QUESTION_LIBRARY.map(q=>q.category))];
+  let current='Popular';
+  if(count)count.textContent=`${QUESTION_LIBRARY.length} guided prompts`;
+
+  function drawQuestions(){
+   const items=current==='Popular'?QUESTION_LIBRARY.filter(q=>q.popular):QUESTION_LIBRARY.filter(q=>q.category===current);
+   bank.replaceChildren(...items.map(item=>{
+    const button=document.createElement('button');
+    button.type='button';button.className='ai-question';button.dataset.aiPrompt=item.text;button.textContent=item.text;
+    button.addEventListener('click',()=>ask(item.text));
+    return button;
+   }));
+  }
+  function drawCategories(){
+   categories.replaceChildren(...categoryNames.map(name=>{
+    const button=document.createElement('button');
+    button.type='button';button.className='ai-question-category';button.textContent=name;
+    button.setAttribute('aria-pressed',String(name===current));
+    button.addEventListener('click',()=>{current=name;drawCategories();drawQuestions();});
+    return button;
+   }));
+  }
+  drawCategories();drawQuestions();
+ }
+
+ // The large page composer and floating chat window both use the same answer engine.
+ const inlineForm=$('aiInlineForm'),inlineInput=$('aiInlineInput'),inlineStatus=$('aiInlineStatus');
  function submitInline(){
-   if(!inlineInput || busy)return;
+   if(!inlineInput||busy)return;
    const question=inlineInput.value.trim();
    if(!question)return;
    inlineInput.value='';
@@ -84,15 +332,25 @@
    if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();submitInline();}
  });
  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
- input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(input.value);}});
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(input.value);}});
  document.querySelectorAll('[data-ai-prompt]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.aiPrompt)));
  $('aiOpenSection')?.addEventListener('click',open);
  document.querySelectorAll('[data-ai-open]').forEach(b=>b.addEventListener('click',open));
- $('aiSuggestionRow')?.replaceChildren(...questions.map(text=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',()=>ask(text));return b;}));
- bubble('Welcome! Ask me about Idowu’s work, published projects, Power BI, DAX, or how to contact him.','bot');
+ $('aiSuggestionRow')?.replaceChildren(...quickQuestions.map(text=>{
+   const b=document.createElement('button');b.type='button';b.textContent=text;b.title=text;b.addEventListener('click',()=>ask(text));return b;
+ }));
+ renderQuestionExplorer();
+
+ bubble('Welcome! Ask me about Idowu’s work, projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to contact him. I can also explain how I would approach common analytics problems step by step.','bot');
+
  // Never block the visitor while checking whether a private AI endpoint is deployed.
- mode.textContent='Portfolio guide ready · Checking live AI';if(inlineStatus)inlineStatus.textContent='Checking live AI…';
+ mode.textContent='Portfolio assistant ready · Checking live AI';
+ if(inlineStatus)inlineStatus.textContent='Checking live AI…';
  fetch('/api/portfolio-chat',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
-  enabled=Boolean(data?.aiEnabled);mode.textContent=enabled?'Live AI assistant':'Portfolio guide ready · Live AI needs API setup';if(inlineStatus)inlineStatus.textContent=enabled?'Live AI available':'Portfolio guide ready';
- }).catch(()=>{enabled=false;mode.textContent='Portfolio guide ready · AI backend not deployed';if(inlineStatus)inlineStatus.textContent='Portfolio guide ready';});
+  enabled=Boolean(data?.aiEnabled);
+  mode.textContent=enabled?'Live AI assistant':'Portfolio assistant ready';
+  if(inlineStatus)inlineStatus.textContent=enabled?'Live AI available':'Portfolio assistant ready';
+ }).catch(()=>{
+  enabled=false;mode.textContent='Portfolio assistant ready';if(inlineStatus)inlineStatus.textContent='Portfolio assistant ready';
+ });
 })();
