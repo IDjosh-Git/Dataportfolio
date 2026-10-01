@@ -6,7 +6,7 @@
   <title>Owner Dashboard | Idowu Joshua Portfolio</title>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
-  <script>try {const v=localStorage.getItem('idowu-portfolio-theme');const p=localStorage.getItem('idowu-portfolio-palette');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';document.documentElement.dataset.palette=['wine','midnight','forest','amber','orchid'].includes(p)?p:'wine';}catch(_){document.documentElement.dataset.theme='dark';document.documentElement.dataset.palette='wine';}</script>
+  <script>try {const v=localStorage.getItem('idowu-portfolio-theme');if(!localStorage.getItem('idowu-hercules-theme-v1')){localStorage.setItem('idowu-portfolio-palette','hercules');localStorage.setItem('idowu-hercules-theme-v1','1');}const p=localStorage.getItem('idowu-portfolio-palette');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';document.documentElement.dataset.palette=['hercules','wine','midnight','forest','amber','orchid'].includes(p)?p:'hercules';}catch(_){document.documentElement.dataset.theme='dark';document.documentElement.dataset.palette='hercules';}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/project-logo.png?v=1" type="image/png" sizes="512x512" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1288,6 +1288,7 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="owner-redesign.css?v=1" />
   <link rel="stylesheet" href="owner-console.css?v=4" />
   <link rel="stylesheet" href="owner-palette.css?v=1" />
+  <link rel="stylesheet" href="hercules-theme.css?v=5" />
 </head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -1301,6 +1302,7 @@ button { cursor: pointer; }
       <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" title="Choose admin color theme"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Dark wine</span></button>
       <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="listbox" aria-label="Choose admin color theme" hidden>
         <div class="palette-menu-heading">Admin color theme</div>
+        <button class="palette-choice" type="button" data-palette-choice="hercules" role="option" aria-selected="false"><span class="palette-swatch" data-swatch="hercules" aria-hidden="true"></span><span><strong>Hercules indigo</strong><small>Clean AI app-builder style</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="wine" role="option" aria-selected="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Dark wine</strong><small>Original portfolio palette</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="midnight" role="option" aria-selected="false"><span class="palette-swatch" data-swatch="midnight" aria-hidden="true"></span><span><strong>Midnight blue</strong><small>Focused and technical</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="forest" role="option" aria-selected="false"><span class="palette-swatch" data-swatch="forest" aria-hidden="true"></span><span><strong>Forest green</strong><small>Calm and analytical</small></span></button>
