@@ -53,7 +53,7 @@ body {
 }
 
 body.owner-body {
-  background: linear-gradient(180deg, #1a0c15 0%, #2b1523 100%);
+  background: linear-gradient(180deg, var(--theme-bg) 0%, var(--theme-bg-2) 100%);
   color: var(--text);
 }
 
@@ -83,7 +83,7 @@ button { cursor: pointer; }
   height: 420px;
   top: -140px;
   right: -100px;
-  background: radial-gradient(circle, rgba(223,141,194, 0.3), transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--theme-accent) 30.0%, transparent), transparent 70%);
 }
 
 .orb-2, .owner-bg-2 {
@@ -91,7 +91,7 @@ button { cursor: pointer; }
   height: 360px;
   left: -120px;
   top: 500px;
-  background: radial-gradient(circle, rgba(210,62,97, 0.25), transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--theme-accent-2) 25.0%, transparent), transparent 70%);
 }
 
 .bg-grid {
@@ -100,8 +100,8 @@ button { cursor: pointer; }
   z-index: -3;
   opacity: 0.45;
   background-image:
-    linear-gradient(rgba(190,142,173, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(190,142,173, 0.08) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--theme-surface-3) 8.0%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--theme-surface-3) 8.0%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 85%);
 }
@@ -118,7 +118,7 @@ button { cursor: pointer; }
   top: 0;
   z-index: 50;
   padding: 16px 0;
-  background: linear-gradient(to bottom, rgba(22,9,17, 0.85), rgba(22,9,17, 0.35));
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--theme-bg) 85.0%, transparent), color-mix(in srgb, var(--theme-bg) 35.0%, transparent));
   backdrop-filter: blur(18px);
 }
 
@@ -130,9 +130,9 @@ button { cursor: pointer; }
   gap: 18px;
   padding: 12px 18px;
   border-radius: 24px;
-  background: rgba(26,12,21, 0.7);
+  background: color-mix(in srgb, var(--theme-bg) 70.0%, transparent);
   border: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 0 14px 40px rgba(20,5,15, 0.28);
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--theme-accent-2) 28.0%, transparent);
 }
 
 .brand {
@@ -152,7 +152,7 @@ button { cursor: pointer; }
   font-size: 1rem;
   color: #fff;
   background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  box-shadow: 0 16px 32px rgba(223,141,194, 0.35);
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--theme-accent-2) 35.0%, transparent);
 }
 
 .brand-text strong,
@@ -207,20 +207,20 @@ button { cursor: pointer; }
 .btn-primary {
   color: #fff;
   background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  box-shadow: 0 18px 32px rgba(223,141,194, 0.28);
+  box-shadow: 0 18px 32px color-mix(in srgb, var(--theme-accent-2) 28.0%, transparent);
 }
 
 .btn-secondary {
-  color: #26131f;
+  color: var(--theme-ink);
   background: #fff;
-  border-color: #eee2ea;
+  border-color: var(--theme-line);
 }
 
 .hero {
   position: relative;
   overflow: hidden;
   padding: 70px 0 90px;
-  background: linear-gradient(180deg, #160911 0%, #291422 100%);
+  background: linear-gradient(180deg, var(--theme-bg) 0%, var(--theme-bg-2) 100%);
   color: var(--text);
 }
 
@@ -259,7 +259,7 @@ button { cursor: pointer; }
 
 .gradient-text {
   display: block;
-  background: linear-gradient(90deg, #ffffff 0%, #e6a5cf 36%, #e58fa3 72%, #e4a1cd 100%);
+  background: linear-gradient(90deg, #ffffff 0%, var(--theme-accent) 36%, var(--theme-accent) 72%, var(--theme-accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -340,8 +340,8 @@ button { cursor: pointer; }
   border-radius: 22px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 75% 18%, rgba(229,143,163, 0.25), transparent 30%),
-    linear-gradient(135deg, rgba(223,141,194,0.3), rgba(217,121,183,0.25)),
+    radial-gradient(circle at 75% 18%, color-mix(in srgb, var(--theme-accent) 25.0%, transparent), transparent 30%),
+    linear-gradient(135deg, color-mix(in srgb, var(--theme-accent) 30.0%, transparent), color-mix(in srgb, var(--theme-accent-2) 25.0%, transparent)),
     rgba(255,255,255,0.06);
   display: grid;
   place-items: center;
@@ -408,8 +408,8 @@ button { cursor: pointer; }
 }
 
 .status-pill {
-  color: #f3e3e7;
-  background: rgba(210,62,97, 0.14);
+  color: var(--theme-ink);
+  background: color-mix(in srgb, var(--theme-accent-2) 14.0%, transparent);
 }
 
 .status-pill i {
@@ -438,8 +438,8 @@ button { cursor: pointer; }
 }
 
 .live-pill {
-  color: #2e0c14;
-  background: linear-gradient(135deg, #e58fa3, #edb4c1);
+  color: var(--theme-ink);
+  background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent));
 }
 
 .floating-summary h3 {
@@ -515,7 +515,7 @@ button { cursor: pointer; }
   border-radius: 24px;
   background: var(--light-card);
   border: 1px solid var(--line-light);
-  box-shadow: 0 18px 45px rgba(38,19,31, 0.06);
+  box-shadow: 0 18px 45px color-mix(in srgb, var(--theme-accent-2) 6.0%, transparent);
 }
 
 .panel-large {
@@ -524,8 +524,8 @@ button { cursor: pointer; }
   flex-direction: column;
   justify-content: flex-end;
   background:
-    radial-gradient(circle at 85% 16%, rgba(223,141,194, 0.10), transparent 18rem),
-    linear-gradient(180deg, #ffffff 0%, #fdfafc 100%);
+    radial-gradient(circle at 85% 16%, color-mix(in srgb, var(--theme-accent) 10.0%, transparent), transparent 18rem),
+    linear-gradient(180deg, #ffffff 0%, var(--theme-surface) 100%);
 }
 
 .stack-panels {
@@ -541,7 +541,7 @@ button { cursor: pointer; }
   border-radius: 16px;
   font-weight: 800;
   color: var(--primary);
-  background: rgba(223,141,194, 0.08);
+  background: color-mix(in srgb, var(--theme-accent) 8.0%, transparent);
 }
 
 .panel h3 {
@@ -567,9 +567,9 @@ button { cursor: pointer; }
   min-height: 150px;
   padding: 22px;
   border-radius: 22px;
-  background: linear-gradient(180deg, #ffffff 0%, #fdfafc 100%);
+  background: linear-gradient(180deg, #ffffff 0%, var(--theme-surface) 100%);
   border: 1px solid var(--line-light);
-  box-shadow: 0 14px 40px rgba(38,19,31, 0.06);
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--theme-accent-2) 6.0%, transparent);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -598,8 +598,8 @@ button { cursor: pointer; }
 
 .band-dark {
   background:
-    radial-gradient(circle at 85% 10%, rgba(223,141,194, 0.18), transparent 26rem),
-    linear-gradient(180deg, #1e0d18 0%, #2c1424 100%);
+    radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--theme-accent) 18.0%, transparent), transparent 26rem),
+    linear-gradient(180deg, var(--theme-bg) 0%, var(--theme-bg-2) 100%);
 }
 
 .projects-grid {
@@ -614,20 +614,20 @@ button { cursor: pointer; }
   background: rgba(255,255,255,0.08);
   border: 1px solid rgba(255,255,255,0.10);
   color: #fff;
-  box-shadow: 0 18px 48px rgba(20,5,15, 0.2);
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--theme-accent-2) 20.0%, transparent);
   transition: transform .22s ease, border-color .22s ease;
 }
 
 .project-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(229,143,163, 0.35);
+  border-color: color-mix(in srgb, var(--theme-accent) 35.0%, transparent);
 }
 
 .project-cover {
   height: 240px;
   background:
-    radial-gradient(circle at 75% 18%, rgba(229,143,163, 0.30), transparent 28%),
-    linear-gradient(135deg, rgba(223,141,194, 0.55), rgba(217,121,183, 0.45));
+    radial-gradient(circle at 75% 18%, color-mix(in srgb, var(--theme-accent) 30.0%, transparent), transparent 28%),
+    linear-gradient(135deg, color-mix(in srgb, var(--theme-accent) 55.0%, transparent), color-mix(in srgb, var(--theme-accent-2) 45.0%, transparent));
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -655,7 +655,7 @@ button { cursor: pointer; }
   display: inline-flex;
   align-items: center;
   background: rgba(255,255,255,0.1);
-  color: #f4e4e8;
+  color: var(--theme-ink);
   border: 1px solid rgba(255,255,255,0.1);
   text-transform: capitalize;
 }
@@ -693,7 +693,7 @@ button { cursor: pointer; }
   font-weight: 700;
 }
 
-.text-link-btn:hover { color: #ecd2d8; }
+.text-link-btn:hover { color: var(--theme-ink); }
 
 .industries-grid {
   display: flex;
@@ -703,8 +703,8 @@ button { cursor: pointer; }
 
 .industries-grid span {
   color: var(--primary);
-  background: rgba(223,141,194, 0.08);
-  border: 1px solid rgba(223,141,194,0.14);
+  background: color-mix(in srgb, var(--theme-accent) 8.0%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 14.0%, transparent);
 }
 
 .profile-summary-grid {
@@ -719,7 +719,7 @@ button { cursor: pointer; }
   border-radius: 22px;
   background: var(--light-card);
   border: 1px solid var(--line-light);
-  box-shadow: 0 14px 36px rgba(38,19,31,0.05);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--theme-accent-2) 5.0%, transparent);
 }
 
 .summary-card span,
@@ -745,14 +745,14 @@ button { cursor: pointer; }
   padding: 42px;
   border-radius: 30px;
   background:
-    radial-gradient(circle at 85% 12%, rgba(229,143,163, 0.18), transparent 18rem),
-    linear-gradient(135deg, #1e0d18, #3b192f);
+    radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--theme-accent) 18.0%, transparent), transparent 18rem),
+    linear-gradient(135deg, var(--theme-bg), var(--theme-surface));
   color: #fff;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 32px;
   align-items: center;
-  box-shadow: 0 25px 70px rgba(20,5,15, 0.24);
+  box-shadow: 0 25px 70px color-mix(in srgb, var(--theme-accent-2) 24.0%, transparent);
 }
 
 .contact-copy h2 {
@@ -803,7 +803,7 @@ button { cursor: pointer; }
 }
 
 .project-modal::backdrop {
-  background: rgba(20,5,15, 0.72);
+  background: color-mix(in srgb, var(--theme-bg) 72.0%, transparent);
   backdrop-filter: blur(8px);
 }
 
@@ -820,7 +820,7 @@ button { cursor: pointer; }
   height: 42px;
   border-radius: 14px;
   border: 1px solid rgba(255,255,255,0.16);
-  background: rgba(26,12,21,0.65);
+  background: color-mix(in srgb, var(--theme-bg) 65.0%, transparent);
   color: #fff;
   font-size: 1.4rem;
   z-index: 2;
@@ -829,8 +829,8 @@ button { cursor: pointer; }
 .modal-cover {
   min-height: 270px;
   background:
-    radial-gradient(circle at 75% 18%, rgba(229,143,163, 0.3), transparent 28%),
-    linear-gradient(135deg, rgba(223,141,194, 0.55), rgba(217,121,183, 0.45));
+    radial-gradient(circle at 75% 18%, color-mix(in srgb, var(--theme-accent) 30.0%, transparent), transparent 28%),
+    linear-gradient(135deg, color-mix(in srgb, var(--theme-accent) 55.0%, transparent), color-mix(in srgb, var(--theme-accent-2) 45.0%, transparent));
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -852,8 +852,8 @@ button { cursor: pointer; }
 
 .modal-body .chip {
   color: var(--primary);
-  background: rgba(223,141,194,0.08);
-  border-color: rgba(223,141,194,0.12);
+  background: color-mix(in srgb, var(--theme-accent) 8.0%, transparent);
+  border-color: color-mix(in srgb, var(--theme-accent) 12.0%, transparent);
 }
 
 .modal-body h3 {
@@ -907,7 +907,7 @@ button { cursor: pointer; }
   border: 1px solid rgba(255,255,255,0.12);
   background: rgba(255,255,255,0.06);
   backdrop-filter: blur(18px);
-  box-shadow: 0 24px 70px rgba(20,5,15, 0.28);
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--theme-accent-2) 28.0%, transparent);
   color: #fff;
 }
 
@@ -971,7 +971,7 @@ button { cursor: pointer; }
 
 .tab-btn.active {
   color: #fff;
-  background: linear-gradient(135deg, rgba(223,141,194,0.22), rgba(217,121,183,0.22));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--theme-accent) 22.0%, transparent), color-mix(in srgb, var(--theme-accent-2) 22.0%, transparent));
   border-color: rgba(255,255,255,0.14);
 }
 
@@ -1031,14 +1031,14 @@ button { cursor: pointer; }
 
 .owner-form input::placeholder,
 .owner-form textarea::placeholder {
-  color: #ceaac1;
+  color: var(--theme-muted);
 }
 
 .owner-form input:focus,
 .owner-form textarea:focus,
 .owner-form select:focus {
-  border-color: rgba(229,143,163, 0.45);
-  box-shadow: 0 0 0 4px rgba(229,143,163, 0.10);
+  border-color: color-mix(in srgb, var(--theme-accent) 45.0%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--theme-accent-2) 10.0%, transparent);
 }
 
 .full-width { grid-column: 1 / -1; }
@@ -1101,9 +1101,9 @@ button { cursor: pointer; }
   min-height: 42px;
   padding: 0 14px;
   border-radius: 12px;
-  border: 1px solid rgba(229,143,163,0.28);
-  color: #f6e8eb;
-  background: rgba(210,62,97,0.10);
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 28.0%, transparent);
+  color: var(--theme-ink);
+  background: color-mix(in srgb, var(--theme-accent-2) 10.0%, transparent);
   font-weight: 700;
 }
 
@@ -1119,9 +1119,9 @@ button { cursor: pointer; }
   margin: 0 0 18px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(223,141,194,0.12);
-  border: 1px solid rgba(223,141,194,0.24);
-  color: #f8eff5;
+  background: color-mix(in srgb, var(--theme-accent) 12.0%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 24.0%, transparent);
+  color: var(--theme-ink);
 }
 
 .edit-banner.show { display: block; }
@@ -1159,7 +1159,7 @@ button { cursor: pointer; }
 }
 
 .current-file-row a {
-  color: #edb4c1;
+  color: var(--theme-accent-soft);
   font-size: .84rem;
   font-weight: 700;
 }
@@ -1180,7 +1180,7 @@ button { cursor: pointer; }
 
 .status-text {
   margin: 18px 0 0;
-  color: #f3e3ee;
+  color: var(--theme-ink);
   font-size: 0.9rem;
 }
 
@@ -1287,7 +1287,8 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="owner-headings.css?v=4" />
   <link rel="stylesheet" href="owner-redesign.css?v=1" />
   <link rel="stylesheet" href="owner-console.css?v=4" />
-  <link rel="stylesheet" href="owner-palette.css?v=2" />
+  <link rel="stylesheet" href="owner-palette.css?v=5" />
+  <link rel="stylesheet" href="theme-integrity.css?v=1" />
 </head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -1661,7 +1662,7 @@ function setStatus(targetId, message, isError = false) {
   if (!el) return;
   el.textContent = message;
   el.dataset.error = String(isError);
-  el.style.color = isError ? "#fecaca" : "#bbf7d0";
+  el.style.color = isError ? "#fecaca" : "var(--theme-accent-soft)";
   if (targetId === 'adminMessage' && /profile/i.test(message)) {
     const nearby = $('profileSaveStatus');
     if (nearby) { nearby.textContent=message; nearby.dataset.error=String(isError); nearby.hidden=false; }

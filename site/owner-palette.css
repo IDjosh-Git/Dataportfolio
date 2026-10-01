@@ -83,9 +83,38 @@ html[data-theme="light"][data-palette="blue"] .owner-body {
 
 /* Legacy dashboard aliases used by older CSS. */
 .owner-body {
+  /* Canonical theme contract shared with public styles. */
+  --theme-bg: var(--admin-bg);
+  --theme-bg-2: var(--admin-bg-2);
+  --theme-surface: var(--admin-surface);
+  --theme-surface-2: var(--admin-surface-raised);
+  --theme-surface-3: color-mix(in srgb, var(--admin-surface-raised) 80%, var(--admin-primary));
+  --theme-field: var(--admin-field);
+  --theme-line: var(--admin-line);
+  --theme-line-strong: color-mix(in srgb, var(--admin-line) 55%, var(--admin-accent));
+  --theme-accent: var(--admin-accent);
+  --theme-accent-soft: var(--admin-focus);
+  --theme-accent-2: var(--admin-primary);
+  --theme-accent-strong: var(--admin-primary-hover);
+  --theme-copy: var(--admin-copy);
+  --theme-muted: var(--admin-muted);
+  --theme-ink: var(--admin-ink);
+  --theme-on-accent: #fff;
+
   --admin-wine: var(--admin-primary);
   --bg: var(--admin-bg);
+  --bg-soft: var(--admin-bg-2);
   --bg-2: var(--admin-bg-2);
+  --navy: var(--admin-bg);
+  --navy-2: var(--admin-surface);
+  --navy-3: var(--admin-surface-raised);
+  --white: var(--admin-ink);
+  --card: var(--admin-surface);
+  --muted: var(--admin-muted);
+  --line: var(--admin-line);
+  --cyan: var(--admin-accent);
+  --teal: var(--admin-primary);
+  --green: var(--admin-accent);
   --surface: var(--admin-surface);
   --surface-2: var(--admin-surface-raised);
   --surface-solid: var(--admin-surface);
@@ -102,6 +131,44 @@ html[data-theme="light"][data-palette="blue"] .owner-body {
   --primary-2: var(--admin-primary-hover);
   --accent: var(--admin-accent);
   --success: var(--admin-primary);
+  --focus: var(--admin-focus);
+  --signal: var(--admin-accent);
+  --signal-soft: var(--admin-focus);
+  --hair: var(--admin-line);
+  --panel: var(--admin-surface);
+  --panel-soft: var(--admin-surface-raised);
+  --panel-inset: var(--admin-field);
+  --panel-deep: var(--admin-bg);
+  --ink: var(--admin-ink);
+  --ink-muted: var(--admin-copy);
+  --stroke: var(--admin-line);
+  --rose: var(--admin-accent);
+  --champagne: var(--admin-focus);
+  --wine: var(--admin-primary);
+  --wine-strong: var(--admin-primary-hover);
+  --plum: var(--admin-surface-raised);
+  --ambient-one: color-mix(in srgb, var(--admin-primary) 25%, transparent);
+  --ambient-two: color-mix(in srgb, var(--admin-accent) 15%, transparent);
+  --ambient-three: color-mix(in srgb, var(--admin-focus) 13%, transparent);
+  --ambient-grid: color-mix(in srgb, var(--admin-accent) 6%, transparent);
+  --ambient-surface: color-mix(in srgb, var(--admin-surface) 86%, transparent);
+  --ambient-surface-soft: color-mix(in srgb, var(--admin-surface-raised) 80%, transparent);
+  --glass-panel: color-mix(in srgb, var(--admin-surface) 88%, transparent);
+  --glass-sheen: color-mix(in srgb, var(--admin-ink) 7%, transparent);
+  --glass-edge: color-mix(in srgb, var(--admin-accent) 20%, transparent);
+  --glass-shadow: 0 20px 48px rgb(var(--admin-shadow-rgb) / .23), inset 0 1px 0 color-mix(in srgb, var(--admin-ink) 8%, transparent);
+  --cover-a: var(--admin-surface-raised);
+  --cover-b: var(--admin-bg-2);
+  --cover-accent: var(--admin-accent);
+  --cover-accent-2: var(--admin-focus);
+  --metric-accent: var(--admin-accent);
+  --metric-surface: color-mix(in srgb, var(--admin-surface) 88%, transparent);
+  --metric-edge: color-mix(in srgb, var(--admin-accent) 22%, transparent);
+  --metric-value: var(--admin-ink);
+  --metric-label: var(--admin-copy);
+  --carousel-edge: var(--admin-bg);
+  --shadow: 0 24px 58px rgb(var(--admin-shadow-rgb) / .20);
+  --shadow-soft: 0 14px 34px rgb(var(--admin-shadow-rgb) / .13);
 
   background: var(--admin-bg) !important;
   color: var(--admin-ink) !important;

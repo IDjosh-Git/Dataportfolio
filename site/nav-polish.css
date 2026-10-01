@@ -8,8 +8,8 @@ html[data-theme="dark"] body:not(.owner-body) .site-header {
 html[data-theme="dark"] body:not(.owner-body) .nav-shell {
   min-height: 64px;
   border-radius: 22px !important;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--site-panel, #180c13) 94%, transparent), color-mix(in srgb, var(--site-panel-2, #24101b) 78%, transparent)) !important;
-  border: 1px solid color-mix(in srgb, var(--site-accent, #d797ad) 28%, transparent) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--site-panel, var(--theme-bg)) 94%, transparent), color-mix(in srgb, var(--site-panel-2, var(--theme-bg-2)) 78%, transparent)) !important;
+  border: 1px solid color-mix(in srgb, var(--site-accent, var(--theme-accent)) 28%, transparent) !important;
   box-shadow: 0 16px 38px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.055) !important;
   backdrop-filter: blur(22px) saturate(125%);
   -webkit-backdrop-filter: blur(22px) saturate(125%);
@@ -24,8 +24,8 @@ html[data-theme="light"] body:not(.owner-body) .nav-shell {
   min-height: 64px;
   border-radius: 22px !important;
   background: rgba(255, 255, 255, .84) !important;
-  border: 1px solid color-mix(in srgb, var(--site-accent, #783149) 20%, #ffffff) !important;
-  box-shadow: 0 14px 34px rgba(72, 37, 55, .11), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  border: 1px solid color-mix(in srgb, var(--site-accent, var(--theme-accent)) 20%, #ffffff) !important;
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--theme-accent-2) 11.0%, transparent), inset 0 1px 0 rgba(255,255,255,.9) !important;
   backdrop-filter: blur(22px) saturate(120%);
   -webkit-backdrop-filter: blur(22px) saturate(120%);
 }
@@ -33,27 +33,27 @@ html[data-theme="light"] body:not(.owner-body) .nav-shell {
 html[data-theme="light"] body:not(.owner-body) .nav-links a,
 html[data-theme="light"] body:not(.owner-body) .brand-copy strong,
 html[data-theme="light"] body:not(.owner-body) .brand-copy small {
-  color: var(--site-copy, #5b4551) !important;
+  color: var(--site-copy, var(--theme-copy)) !important;
 }
 
 html[data-theme="light"] body:not(.owner-body) .nav-links a:hover,
 html[data-theme="light"] body:not(.owner-body) .nav-links a[aria-current="location"] {
-  color: var(--site-accent, #783149) !important;
+  color: var(--site-accent, var(--theme-accent-2)) !important;
 }
 
 html[data-theme="light"] body:not(.owner-body) .quick-nav-trigger,
 html[data-theme="light"] body:not(.owner-body) .theme-switch,
 html[data-theme="light"] body:not(.owner-body) .menu-btn {
-  background: color-mix(in srgb, var(--site-panel-2, #f1e7ec) 82%, #ffffff) !important;
-  border-color: color-mix(in srgb, var(--site-accent, #783149) 20%, #ffffff) !important;
-  color: var(--site-copy, #5b4551) !important;
+  background: color-mix(in srgb, var(--site-panel-2, var(--theme-surface)) 82%, #ffffff) !important;
+  border-color: color-mix(in srgb, var(--site-accent, var(--theme-accent)) 20%, #ffffff) !important;
+  color: var(--site-copy, var(--theme-copy)) !important;
 }
 
 html[data-theme="light"] body:not(.owner-body) .quick-nav-trigger:hover,
 html[data-theme="light"] body:not(.owner-body) .theme-switch:hover,
 html[data-theme="light"] body:not(.owner-body) .menu-btn:hover {
-  background: var(--site-panel-2, #f1e7ec) !important;
-  border-color: var(--site-accent, #783149) !important;
+  background: var(--site-panel-2, var(--theme-surface)) !important;
+  border-color: var(--site-accent, var(--theme-accent)) !important;
 }
 
 @media (max-width: 720px) {

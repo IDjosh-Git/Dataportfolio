@@ -103,6 +103,24 @@ html[data-theme="light"][data-palette="blue"] body:not(.owner-body) {
    Older CSS files still reference these names. Mapping them here prevents
    hard-coded wine styling from resurfacing when Blue is selected. */
 html[data-palette] body:not(.owner-body) {
+  /* Canonical theme contract used by every legacy stylesheet. */
+  --theme-bg: var(--site-bg);
+  --theme-bg-2: var(--site-bg-2);
+  --theme-surface: var(--site-panel);
+  --theme-surface-2: var(--site-panel-2);
+  --theme-surface-3: var(--site-panel-3);
+  --theme-field: var(--site-field);
+  --theme-line: var(--site-line);
+  --theme-line-strong: var(--site-line-strong);
+  --theme-accent: var(--site-accent);
+  --theme-accent-soft: var(--site-accent-soft);
+  --theme-accent-2: var(--site-accent-2);
+  --theme-accent-strong: var(--site-accent-strong);
+  --theme-copy: var(--site-copy);
+  --theme-muted: var(--site-muted);
+  --theme-ink: var(--site-ink);
+  --theme-on-accent: var(--site-on-accent);
+
   --bg: var(--site-bg);
   --bg-soft: var(--site-bg-2);
   --navy: var(--site-bg);
@@ -124,6 +142,51 @@ html[data-palette] body:not(.owner-body) {
   --panel-soft: var(--site-panel-2);
   --panel-inset: var(--site-field);
   --ink: var(--site-ink);
+  --ink-muted: var(--site-copy);
+  --bg-2: var(--site-bg-2);
+  --surface: var(--site-panel);
+  --surface-2: var(--site-panel-2);
+  --surface-solid: var(--site-panel);
+  --border: var(--site-line);
+  --heading-dark: var(--site-ink);
+  --body-dark: var(--site-copy);
+  --line-light: var(--site-line);
+  --light-bg: var(--site-bg);
+  --light-card: var(--site-panel);
+  --text-soft: var(--site-copy);
+  --text-muted: var(--site-muted);
+  --accent: var(--site-accent);
+  --success: var(--site-accent);
+  --focus: var(--site-accent);
+  --signal: var(--site-accent);
+  --signal-soft: var(--site-accent-soft);
+  --hair: var(--site-line);
+  --panel-deep: var(--site-bg);
+  --rose: var(--site-accent-soft);
+  --champagne: var(--site-accent-soft);
+  --wine: var(--site-accent-2);
+  --wine-strong: var(--site-accent-strong);
+  --plum: var(--site-panel-3);
+  --ambient-one: color-mix(in srgb, var(--site-accent-2) 25%, transparent);
+  --ambient-two: color-mix(in srgb, var(--site-accent) 15%, transparent);
+  --ambient-three: color-mix(in srgb, var(--site-accent-soft) 13%, transparent);
+  --ambient-grid: color-mix(in srgb, var(--site-accent) 6%, transparent);
+  --ambient-surface: color-mix(in srgb, var(--site-panel) 86%, transparent);
+  --ambient-surface-soft: color-mix(in srgb, var(--site-panel-2) 80%, transparent);
+  --glass-panel: color-mix(in srgb, var(--site-panel) 88%, transparent);
+  --glass-sheen: color-mix(in srgb, var(--site-ink) 7%, transparent);
+  --glass-edge: color-mix(in srgb, var(--site-accent) 20%, transparent);
+  --glass-shadow: 0 20px 48px rgb(var(--site-shadow-rgb) / .23), inset 0 1px 0 color-mix(in srgb, var(--site-ink) 8%, transparent);
+  --cover-a: var(--site-panel-3);
+  --cover-b: var(--site-panel-2);
+  --cover-accent: var(--site-accent);
+  --cover-accent-2: var(--site-accent-soft);
+  --metric-accent: var(--site-accent);
+  --metric-surface: color-mix(in srgb, var(--site-panel) 88%, transparent);
+  --metric-edge: color-mix(in srgb, var(--site-accent) 22%, transparent);
+  --metric-value: var(--site-ink);
+  --metric-label: var(--site-copy);
+  --carousel-edge: var(--site-bg-2);
   --shadow: 0 24px 58px rgb(var(--site-shadow-rgb) / .20);
   --shadow-soft: 0 14px 34px rgb(var(--site-shadow-rgb) / .13);
 

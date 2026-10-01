@@ -1,0 +1,66 @@
+/*
+  THEME INTEGRITY LOCK
+  Loaded after every other stylesheet. It does not introduce a third palette;
+  it guarantees that interactive chrome and browser-native accents follow the
+  currently selected Wine or Blue tokens.
+*/
+html[data-palette] body:not(.owner-body) {
+  accent-color: var(--site-accent-2);
+  scrollbar-color: var(--site-accent-2) var(--site-bg);
+}
+html[data-palette] body:not(.owner-body) :is(input, textarea, select, button) {
+  caret-color: var(--site-accent);
+}
+html[data-palette] body:not(.owner-body) :is(hr, fieldset) {
+  border-color: var(--site-line) !important;
+}
+html[data-palette] body:not(.owner-body) ::marker {
+  color: var(--site-accent) !important;
+}
+html[data-palette] body:not(.owner-body) *::-webkit-scrollbar-thumb {
+  background: var(--site-accent-2);
+  border-radius: 999px;
+}
+html[data-palette] body:not(.owner-body) *::-webkit-scrollbar-track {
+  background: var(--site-bg);
+}
+
+html[data-palette] .owner-body {
+  accent-color: var(--admin-primary);
+  scrollbar-color: var(--admin-primary) var(--admin-bg);
+}
+html[data-palette] .owner-body :is(input, textarea, select, button) {
+  caret-color: var(--admin-accent);
+}
+html[data-palette] .owner-body :is(hr, fieldset) {
+  border-color: var(--admin-line) !important;
+}
+html[data-palette] .owner-body ::marker {
+  color: var(--admin-accent) !important;
+}
+html[data-palette] .owner-body *::-webkit-scrollbar-thumb {
+  background: var(--admin-primary);
+  border-radius: 999px;
+}
+html[data-palette] .owner-body *::-webkit-scrollbar-track {
+  background: var(--admin-bg);
+}
+
+/* Keep the two palette samples distinct inside the picker; everything else
+   in the picker inherits the active theme. */
+.palette-swatch[data-swatch="wine"] {
+  background: linear-gradient(135deg, #7b304c, #e0a2b8) !important;
+}
+.palette-swatch[data-swatch="blue"] {
+  background: linear-gradient(135deg, #3138dc, #8b91ff) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette] *,
+  html[data-palette] *::before,
+  html[data-palette] *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
