@@ -1,31 +1,77 @@
 (() => {
   'use strict';
-  const root=document.documentElement;
-  function preferred() {
-    try {const saved=localStorage.getItem('idowu-portfolio-theme');if(saved==='light'||saved==='dark') return saved;}catch(_){/* storage disabled */}
-    return matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  const root = document.documentElement;
+  const metaByPalette = {
+    wine: { dark: '#0b070a', light: '#fbf6f8' },
+    blue: { dark: '#080b22', light: '#f7f8ff' }
+  };
+
+  function normalizedPalette(value) {
+    if (value === 'midnight') return 'blue';
+    return value === 'blue' ? 'blue' : 'wine';
   }
+
+  function preferred() {
+    try {
+      const saved = localStorage.getItem('idowu-portfolio-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (_) { /* storage disabled */ }
+    return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+
+  function updateMetaColor() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    const palette = normalizedPalette(root.dataset.palette);
+    const theme = root.dataset.theme === 'light' ? 'light' : 'dark';
+    meta.content = metaByPalette[palette][theme];
+  }
+
   function setTheme(theme) {
-    root.dataset.theme=theme;
-    root.style.colorScheme=theme;
-    const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='light'?'#fbf7f7':'#160f16';
-    document.querySelectorAll('[data-theme-switch]').forEach(button=>{
-      button.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');
-      button.setAttribute('title',theme==='dark'?'Switch to light mode':'Switch to dark mode');
-      button.setAttribute('aria-pressed',String(theme==='light'));
-      const icon=button.querySelector('[data-theme-icon]');if(icon)icon.textContent=theme==='dark'?'☀':'☾';
-      const text=button.querySelector('[data-theme-label]');if(text)text.textContent=theme==='dark'?'Light mode':'Dark mode';
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+    updateMetaColor();
+
+    document.querySelectorAll('[data-theme-switch]').forEach((button) => {
+      button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute('aria-pressed', String(theme === 'light'));
+      const icon = button.querySelector('[data-theme-icon]');
+      if (icon) icon.textContent = theme === 'dark' ? '☀' : '☾';
+      const text = button.querySelector('[data-theme-label]');
+      if (text) text.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
     });
+
     window.dispatchEvent(new CustomEvent('owner-theme-updated'));
   }
-  setTheme(root.dataset.theme||preferred());
-  document.querySelectorAll('[data-theme-switch]').forEach(button=>button.addEventListener('click',()=>{
-    const next=root.dataset.theme==='dark'?'light':'dark';setTheme(next);
-    try{localStorage.setItem('idowu-portfolio-theme',next);}catch(_){/* storage disabled */}
+
+  // Keep old “midnight” preferences compatible while enforcing the two-theme system.
+  const normalized = normalizedPalette(root.dataset.palette);
+  if (root.dataset.palette !== normalized) root.dataset.palette = normalized;
+
+  setTheme(root.dataset.theme || preferred());
+
+  document.querySelectorAll('[data-theme-switch]').forEach((button) => button.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem('idowu-portfolio-theme', next); } catch (_) { /* storage disabled */ }
   }));
-  const system=matchMedia('(prefers-color-scheme: light)');
-  if(system.addEventListener)system.addEventListener('change',()=>{
-    try {if(localStorage.getItem('idowu-portfolio-theme'))return;}catch(_){/* use system */}
-    setTheme(system.matches?'light':'dark');
+
+  // If the owner dashboard is open in another tab, the public site updates without a reload.
+  window.addEventListener('storage', (event) => {
+    if (event.key !== 'idowu-portfolio-palette') return;
+    root.dataset.palette = normalizedPalette(event.newValue);
+    updateMetaColor();
+  });
+
+  window.addEventListener('portfolio-palette-change', (event) => {
+    root.dataset.palette = normalizedPalette(event.detail?.palette);
+    updateMetaColor();
+  });
+
+  const system = matchMedia('(prefers-color-scheme: light)');
+  if (system.addEventListener) system.addEventListener('change', () => {
+    try { if (localStorage.getItem('idowu-portfolio-theme')) return; } catch (_) { /* use system */ }
+    setTheme(system.matches ? 'light' : 'dark');
   });
 })();

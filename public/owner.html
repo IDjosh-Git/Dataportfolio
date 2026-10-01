@@ -6,7 +6,7 @@
   <title>Owner Dashboard | Idowu Joshua Portfolio</title>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
-  <script>try {const v=localStorage.getItem('idowu-portfolio-theme');const p=localStorage.getItem('idowu-portfolio-palette');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';document.documentElement.dataset.palette=['wine','midnight','forest','amber','orchid'].includes(p)?p:'wine';}catch(_){document.documentElement.dataset.theme='dark';document.documentElement.dataset.palette='wine';}</script>
+  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');let p=localStorage.getItem('idowu-portfolio-palette');if(p==='midnight')p='blue';document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';document.documentElement.dataset.palette=(p==='wine'||p==='blue')?p:'wine';}catch(_){document.documentElement.dataset.theme='dark';document.documentElement.dataset.palette='wine';}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/project-logo.png?v=1" type="image/png" sizes="512x512" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1287,7 +1287,7 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="owner-headings.css?v=4" />
   <link rel="stylesheet" href="owner-redesign.css?v=1" />
   <link rel="stylesheet" href="owner-console.css?v=4" />
-  <link rel="stylesheet" href="owner-palette.css?v=1" />
+  <link rel="stylesheet" href="owner-palette.css?v=2" />
 </head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -1298,14 +1298,11 @@ button { cursor: pointer; }
   <div class="owner-theme-position">
     <button class="theme-switch" type="button" data-theme-switch aria-label="Switch color mode" aria-pressed="false" title="Switch color mode"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light mode</span></button>
     <div class="palette-picker" data-palette-picker>
-      <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" title="Choose admin color theme"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Dark wine</span></button>
-      <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="listbox" aria-label="Choose admin color theme" hidden>
-        <div class="palette-menu-heading">Admin color theme</div>
-        <button class="palette-choice" type="button" data-palette-choice="wine" role="option" aria-selected="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Dark wine</strong><small>Original portfolio palette</small></span></button>
-        <button class="palette-choice" type="button" data-palette-choice="midnight" role="option" aria-selected="false"><span class="palette-swatch" data-swatch="midnight" aria-hidden="true"></span><span><strong>Midnight blue</strong><small>Focused and technical</small></span></button>
-        <button class="palette-choice" type="button" data-palette-choice="forest" role="option" aria-selected="false"><span class="palette-swatch" data-swatch="forest" aria-hidden="true"></span><span><strong>Forest green</strong><small>Calm and analytical</small></span></button>
-        <button class="palette-choice" type="button" data-palette-choice="amber" role="option" aria-selected="false"><span class="palette-swatch" data-swatch="amber" aria-hidden="true"></span><span><strong>Amber espresso</strong><small>Warm and premium</small></span></button>
-        <button class="palette-choice" type="button" data-palette-choice="orchid" role="option" aria-selected="false"><span class="palette-swatch" data-swatch="orchid" aria-hidden="true"></span><span><strong>Orchid violet</strong><small>Creative and distinctive</small></span></button>
+      <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" title="Choose website color theme"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span></button>
+      <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="listbox" aria-label="Choose website color theme" hidden>
+        <div class="palette-menu-heading">Website color theme</div>
+        <button class="palette-choice" type="button" data-palette-choice="wine" role="option" aria-selected="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="blue" role="option" aria-selected="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"></span><span><strong>Blue</strong><small>Hercules-inspired royal blue</small></span></button>
       </div>
     </div>
   </div>
@@ -2196,7 +2193,7 @@ checkSession();
   <script src="owner-about.js" defer></script>
   <script src="owner-skills.js" defer></script>
   <script src="owner-youtube.js" defer></script>
-  <script src="ui-enhancements.js" defer></script>
-  <script src="owner-palette.js" defer></script>
+  <script src="ui-enhancements.js?v=2" defer></script>
+  <script src="owner-palette.js?v=2" defer></script>
 </body>
 </html>

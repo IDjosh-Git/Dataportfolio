@@ -1,58 +1,56 @@
 (() => {
   'use strict';
+
   const root = document.documentElement;
   const picker = document.querySelector('[data-palette-picker]');
   if (!picker) return;
 
-  const allowed = ['wine', 'midnight', 'forest', 'amber', 'orchid'];
-  const labels = {
-    wine: 'Dark wine',
-    midnight: 'Midnight blue',
-    forest: 'Forest green',
-    amber: 'Amber espresso',
-    orchid: 'Orchid violet'
-  };
-  const metaColors = {
-    wine: '#0d080c',
-    midnight: '#07101b',
-    forest: '#07120e',
-    amber: '#160e07',
-    orchid: '#120817'
-  };
+  const allowed = ['wine', 'blue'];
+  const labels = { wine: 'Wine', blue: 'Blue' };
+  const darkMeta = { wine: '#0b070a', blue: '#080b22' };
+  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff' };
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];
   if (!toggle || !menu || !choices.length) return;
 
+  function normalize(value) {
+    // Keep existing users who previously selected “Midnight blue” on the blue family.
+    if (value === 'midnight') return 'blue';
+    return allowed.includes(value) ? value : 'wine';
+  }
+
   function storedPalette() {
-    try {
-      const value = localStorage.getItem('idowu-portfolio-palette');
-      return allowed.includes(value) ? value : 'wine';
-    } catch (_) {
-      return 'wine';
-    }
+    try { return normalize(localStorage.getItem('idowu-portfolio-palette')); }
+    catch (_) { return 'wine'; }
   }
 
   function updateMetaColor(palette) {
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = root.dataset.theme === 'light' ? '#f7f1f4' : (metaColors[palette] || metaColors.wine);
+    if (!meta) return;
+    const table = root.dataset.theme === 'light' ? lightMeta : darkMeta;
+    meta.content = table[palette] || table.wine;
   }
 
   function setPalette(palette, persist = true) {
-    const value = allowed.includes(palette) ? palette : 'wine';
+    const value = normalize(palette);
     root.dataset.palette = value;
+
     choices.forEach((choice) => {
       const active = choice.dataset.paletteChoice === value;
       choice.dataset.active = String(active);
       choice.setAttribute('aria-selected', String(active));
     });
+
     const current = toggle.querySelector('[data-palette-current]');
     if (current) current.textContent = labels[value];
     const icon = toggle.querySelector('.palette-toggle-icon');
     if (icon) icon.dataset.palette = value;
     updateMetaColor(value);
+
     if (persist) {
       try { localStorage.setItem('idowu-portfolio-palette', value); } catch (_) { /* storage disabled */ }
+      window.dispatchEvent(new CustomEvent('portfolio-palette-change', { detail: { palette: value } }));
     }
   }
 
@@ -68,15 +66,18 @@
   }
 
   setPalette(root.dataset.palette || storedPalette(), false);
+
   toggle.addEventListener('click', () => (menu.hidden ? open() : close()));
   choices.forEach((choice) => choice.addEventListener('click', () => {
     setPalette(choice.dataset.paletteChoice);
     close();
     toggle.focus();
   }));
+
   document.addEventListener('click', (event) => {
     if (!picker.contains(event.target)) close();
   });
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') close();
     if (event.key === 'ArrowDown' && document.activeElement === toggle) {
