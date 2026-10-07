@@ -9,7 +9,7 @@
 }
 
 html[data-theme] body:not(.owner-body) main .featured-project-cover.has-image {
-  background-size: cover, contain !important;
+  background-size: cover, cover !important;
   background-position: center, center !important;
   background-repeat: no-repeat !important;
   background-color: var(--theme-bg-2);
