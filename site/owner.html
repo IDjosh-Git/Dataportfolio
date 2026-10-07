@@ -1290,6 +1290,7 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="owner-palette.css?v=5" />
   <link rel="stylesheet" href="theme-integrity.css?v=1" />
   <link rel="stylesheet" href="qa-youtube-logo.css?v=1" />
+  <link rel="stylesheet" href="owner-modern.css?v=1" />
 </head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -1775,7 +1776,7 @@ $("logoutBtn").addEventListener("click", async () => {
 });
 
 const adminTabList = document.getElementById("adminTabList");
-const adminTabOrientationQuery = window.matchMedia ? window.matchMedia("(max-width: 760px)") : null;
+const adminTabOrientationQuery = window.matchMedia ? window.matchMedia("(max-width: 1000px)") : null;
 function syncAdminTabOrientation() {
   if (!adminTabList) return;
   adminTabList.setAttribute("aria-orientation", adminTabOrientationQuery?.matches ? "horizontal" : "vertical");

@@ -1,0 +1,302 @@
+.owner-body .owner-shell {
+  width: min(1440px, calc(100% - 48px));
+  padding-top: 92px;
+}
+
+.owner-body .admin-panel {
+  grid-template-columns: minmax(205px, 240px) minmax(0, 1fr);
+  gap: 22px;
+  padding: clamp(20px, 3vw, 34px) !important;
+  border-radius: 30px;
+}
+
+.owner-body .admin-top {
+  align-items: center;
+  padding: 6px 4px 24px;
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.owner-body .admin-top h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  letter-spacing: -.055em;
+  line-height: 1.02;
+}
+
+.owner-body .admin-top p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--admin-muted);
+  line-height: 1.65;
+}
+
+.owner-body .admin-top-actions {
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.owner-body .admin-privacy-pill {
+  min-height: 38px;
+  padding-inline: 13px;
+  border-color: var(--admin-line);
+  background: var(--admin-surface-raised);
+  letter-spacing: .09em;
+}
+
+.owner-body .tab-row {
+  top: 96px;
+  grid-row: 2 / span 2;
+  align-self: start;
+  gap: 7px;
+  padding: 12px;
+  border-radius: 19px;
+}
+
+.owner-body .tab-btn {
+  min-height: 52px;
+  padding: 8px 11px;
+  font-size: .86rem;
+}
+
+.owner-body .tab-btn.active,
+.owner-body .tab-btn[aria-selected="true"] {
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--theme-accent-2) 24%, transparent);
+}
+
+.owner-body .tab-page {
+  grid-row: 2 / span 2;
+  padding: clamp(24px, 3.4vw, 42px);
+  border-radius: 24px;
+}
+
+.owner-body .admin-section-heading {
+  margin-bottom: 30px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.owner-body .owner-form,
+.owner-body .about-editor-form,
+.owner-body .skills-editor-form,
+.owner-body .headings-editor-form,
+.owner-body .owner-youtube-form {
+  min-width: 0;
+}
+
+.owner-body .owner-form label,
+.owner-body .about-field,
+.owner-body .owner-youtube-form label {
+  min-width: 0;
+}
+
+.owner-body .owner-form input:not([type="checkbox"]):not([type="hidden"]),
+.owner-body .owner-form select,
+.owner-body .owner-form textarea,
+.owner-body .owner-youtube-form input,
+.owner-body .owner-youtube-form textarea,
+.owner-body .about-editor-form input,
+.owner-body .about-editor-form textarea,
+.owner-body .headings-search-label input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+
+.owner-body .owner-form textarea,
+.owner-body .owner-youtube-form textarea,
+.owner-body .about-editor-form textarea {
+  min-height: 132px;
+  line-height: 1.65;
+}
+
+.owner-body .owner-form input:focus-visible,
+.owner-body .owner-form select:focus-visible,
+.owner-body .owner-form textarea:focus-visible,
+.owner-body .owner-youtube-form input:focus-visible,
+.owner-body .owner-youtube-form textarea:focus-visible,
+.owner-body .about-editor-form input:focus-visible,
+.owner-body .about-editor-form textarea:focus-visible,
+.owner-body .headings-search-label input:focus-visible,
+.owner-body .tab-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--admin-accent) 48%, transparent);
+  outline-offset: 2px;
+}
+
+.owner-body .form-actions,
+.owner-body .about-save-row,
+.owner-body .skills-editor-actions,
+.owner-body .headings-save-bar,
+.owner-body .video-manager-head {
+  gap: 12px;
+}
+
+.owner-body .manage-grid,
+.owner-body .headings-editor-grid,
+.owner-body .about-editor-columns,
+.owner-body .skill-editor-rows,
+.owner-body .owner-video-list {
+  min-width: 0;
+}
+
+.owner-body .manage-card,
+.owner-body .current-files {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.owner-body .tab-page h2,
+.owner-body .tab-page h3,
+.owner-body .tab-page p,
+.owner-body .tab-page small {
+  overflow-wrap: anywhere;
+}
+
+.owner-body .tab-page .btn {
+  min-height: 44px;
+}
+
+@media (max-width: 1000px) {
+  .owner-body .owner-shell {
+    width: min(900px, calc(100% - 32px));
+  }
+
+  .owner-body .admin-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .owner-body .admin-top {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .owner-body .tab-row {
+    position: sticky;
+    top: 12px;
+    z-index: 35;
+    grid-column: 1;
+    grid-row: 2;
+    max-height: none;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  .owner-body .tab-btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 46px;
+    white-space: nowrap;
+  }
+
+  .owner-body .tab-page {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 760px) {
+  .owner-body .owner-shell {
+    width: min(620px, calc(100% - 24px));
+    padding-top: 86px;
+  }
+
+  .owner-body .admin-panel {
+    gap: 12px;
+    padding: 16px !important;
+    border-radius: 23px;
+  }
+
+  .owner-body .admin-top {
+    gap: 16px;
+    padding: 4px 2px 18px;
+  }
+
+  .owner-body .admin-top-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .owner-body .admin-top-actions .btn {
+    flex: 1 1 135px;
+  }
+
+  .owner-body .tab-row {
+    top: 8px;
+    gap: 6px;
+    padding: 7px;
+    border-radius: 15px;
+  }
+
+  .owner-body .tab-index {
+    display: none;
+  }
+
+  .owner-body .tab-btn {
+    min-height: 42px;
+    padding-inline: 12px;
+    font-size: .8rem;
+  }
+
+  .owner-body .tab-page {
+    padding: 22px 18px;
+    border-radius: 19px;
+  }
+
+  .owner-body .admin-section-heading {
+    margin-bottom: 23px;
+    padding-bottom: 18px;
+  }
+
+  .owner-body .about-editor-columns,
+  .owner-body .headings-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-body .form-actions,
+  .owner-body .about-save-row,
+  .owner-body .skills-editor-actions,
+  .owner-body .headings-save-bar {
+    flex-wrap: wrap;
+  }
+
+  .owner-body .form-actions .btn,
+  .owner-body .about-save-row .btn,
+  .owner-body .skills-editor-actions .btn,
+  .owner-body .headings-save-bar .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .owner-body .owner-shell {
+    width: calc(100% - 20px);
+  }
+
+  .owner-body .admin-panel {
+    padding: 12px !important;
+  }
+
+  .owner-body .tab-page {
+    padding: 19px 14px;
+  }
+
+  .owner-body .admin-top h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-body .tab-btn,
+  .owner-body .manage-card {
+    transition: none;
+  }
+}
