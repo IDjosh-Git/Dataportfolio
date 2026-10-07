@@ -1,4 +1,24 @@
 /* Homepage hierarchy: lead with work, then gather capability and profile details. */
+.featured-project-card {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  min-height: 380px;
+}
+
+.featured-project-cover {
+  min-height: 100%;
+}
+
+html[data-theme] body:not(.owner-body) main .featured-project-cover.has-image {
+  background-size: cover, contain !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat !important;
+  background-color: var(--theme-bg-2);
+}
+
+.featured-project-content {
+  padding: clamp(20px, 2.4vw, 36px);
+}
+
 .about-capabilities,
 .about-profile {
   margin-top: clamp(40px, 6vw, 72px);
@@ -44,6 +64,18 @@
 }
 
 @media (max-width: 760px) {
+  .featured-project-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-project-cover {
+    min-height: 230px;
+  }
+
+  .featured-project-content {
+    padding: 22px 19px 24px;
+  }
+
   .about-capabilities .skills-grid,
   .about-profile .profile-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
