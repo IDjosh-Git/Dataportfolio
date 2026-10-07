@@ -829,6 +829,7 @@
   <link rel="stylesheet" href="site-palette.css?v=5" />
   <link rel="stylesheet" href="theme-integrity.css?v=1" />
   <link rel="stylesheet" href="qa-youtube-logo.css?v=2" />
+  <link rel="stylesheet" href="homepage-structure.css?v=1" />
 </head>
 <body>
   <svg aria-hidden="true" class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="social-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M9 19c-4.2 1.3-4.8-2-6.6-2.4M15 22v-3.9a3.4 3.4 0 0 0-.95-2.68c3.15-.35 6.45-1.56 6.45-6.95A5.4 5.4 0 0 0 19 4.8 5 5 0 0 0 18.91 1S17.72.64 15 3a13.6 13.6 0 0 0-7 0C5.28.64 4.09 1 4.09 1A5 5 0 0 0 4 4.8a5.4 5.4 0 0 0-1.5 3.67c0 5.36 3.27 6.6 6.41 6.95A3.4 3.4 0 0 0 8 18.1V22"/></symbol><symbol id="social-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-7h3v1a3 3 0 0 1 5 2.4V17M11 13v-3"/></symbol><symbol id="social-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 17.4 2.5 22l5-1.4A9.3 9.3 0 1 0 4 17.4Z"/><path d="M9 8c.4-.6.9-.3 1.1.1l.7 1.7-.7 1.1a8 8 0 0 0 3.1 3.1l1.1-.7 1.7.7c.5.2.7.8.2 1.2-.7.6-1.7 1.1-2.6.8C10 15 8 13 7.5 10c-.1-.8.7-1.6 1.5-2Z"/></symbol><symbol id="social-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><rect x="2.7" y="5" width="18.6" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="social-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M7.5 2.8H5.1a2 2 0 0 0-2 2C3.1 14 10 21 19.2 21a2 2 0 0 0 2-2v-2.4l-5.1-2-2.3 2.2a15 15 0 0 1-6.5-6.5l2.2-2.3Z"/></symbol><symbol id="social-resume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h9l4 4v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M14 2v5h5M8 12h8M8 16h8"/></symbol><symbol id="social-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol></defs></svg>
@@ -852,18 +853,13 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#about" data-site-copy="navigation.about">About</a>
-          <a href="#services" data-site-copy="navigation.services">Services</a>
           <a href="#projects" data-site-copy="navigation.projects">Projects</a>
+          <a href="#about" data-site-copy="navigation.about">About</a>
           <a href="#youtube" data-site-copy="navigation.youtube">YouTube</a>
-          <a href="#ai" data-site-copy="navigation.ai">AI chat</a>
-          <a href="#process" data-site-copy="navigation.process">Process</a>
-          <a href="#profile" data-site-copy="navigation.profile">Profile</a>
           <a href="#contact" data-site-copy="navigation.contact">Contact</a>
         </nav>
 
         <div class="nav-actions">
-          <a class="nav-ai" href="#ai" data-site-copy="navigation.aiButton">✳ Ask AI</a>
           <button class="quick-nav-trigger" id="wineQuickNav" type="button" aria-label="Open quick navigation" aria-haspopup="dialog" aria-controls="wineCommand" title="Find a page or section (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
           <button class="theme-switch" type="button" data-theme-switch aria-label="Switch color mode" aria-pressed="false" title="Switch color mode"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light mode</span></button>
           <a class="btn btn-primary btn-small" data-site-copy="branding.navButton" href="#contact">Let's Talk</a>
@@ -872,13 +868,9 @@
       </div>
 
       <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">
-        <a href="#about" data-site-copy="navigation.about">About</a>
-        <a href="#services" data-site-copy="navigation.services">Services</a>
         <a href="#projects" data-site-copy="navigation.projects">Projects</a>
+        <a href="#about" data-site-copy="navigation.about">About</a>
         <a href="#youtube" data-site-copy="navigation.youtube">YouTube</a>
-        <a href="#ai" data-site-copy="navigation.ai">AI chat</a>
-        <a href="#process" data-site-copy="navigation.process">Process</a>
-        <a href="#profile" data-site-copy="navigation.profile">Profile</a>
         <a href="#contact" data-site-copy="navigation.contact">Contact</a>
       </nav>
     </div>
@@ -901,26 +893,9 @@
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects" data-site-copy="hero.workButton">Explore my work ↗</a>
-            <a class="btn btn-outline" href="#ai" data-site-copy="hero.aiButton">✳ Ask my AI</a>
-            <a class="btn btn-secondary" data-site-copy="hero.resumeButton" data-profile-link="resume" href="https://drive.google.com/file/d/1iNX_P4rN_y7LkGHTSArCKOixjQhARd3J/view?usp=drivesdk" target="_blank" rel="noopener">View Resume</a>
+            <a class="btn btn-secondary" href="#contact">Contact me</a>
           </div>
 
-          <div class="hero-links social-links" aria-label="Professional links"><a class="social-link" data-profile-link="email" href="mailto:esoterikjoshua@gmail.com" aria-label="Send email" title="Send email"><svg class="social-icon" aria-hidden="true"><use href="#social-mail"></use></svg></a><a class="social-link" data-profile-link="linkedin" href="https://www.linkedin.com/in/idowu-joshua-data" aria-label="View LinkedIn profile" title="View LinkedIn profile" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-linkedin"></use></svg></a><a class="social-link" data-profile-link="github" href="https://github.com/IDjosh-Git/Josh" aria-label="View GitHub projects" title="View GitHub projects" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-github"></use></svg></a><a class="social-link" data-profile-link="whatsapp" href="https://wa.me/2347058551628" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-whatsapp"></use></svg></a><a class="social-link" data-profile-link="phone" href="tel:+2347058551628" aria-label="Call by phone" title="Call by phone"><svg class="social-icon" aria-hidden="true"><use href="#social-phone"></use></svg></a><a class="social-link" data-profile-link="resume" href="https://drive.google.com/file/d/1iNX_P4rN_y7LkGHTSArCKOixjQhARd3J/view?usp=drivesdk" aria-label="View résumé" title="View résumé" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-resume"></use></svg></a></div>
-
-          <div class="hero-metrics" role="group" aria-label="Portfolio at a glance">
-            <div class="metric">
-              <strong id="heroProjectCount">9</strong>
-              <span data-site-copy="hero.projectMetric">Published projects</span>
-            </div>
-            <div class="metric">
-              <strong id="heroExperience" data-experience-start-year="2025">1+ year</strong>
-              <span data-site-copy="hero.experienceMetric">Experience</span>
-            </div>
-            <div class="metric">
-              <strong id="heroIndustryCount">8</strong>
-              <span data-site-copy="hero.industryMetric">Industries</span>
-            </div>
-          </div>
         </div>
 
         <div class="hero-right reveal">
@@ -1007,168 +982,6 @@
         </article>
       </div>
     </section>
-    <section class="ai-section" id="ai" aria-labelledby="aiSectionHeading">
-      <div class="container ai-showcase">
-        <div class="ai-copy reveal">
-          <span class="eyebrow" data-site-copy="ai.label">YOUR QUESTIONS, MY WORK</span>
-          <h2 id="aiSectionHeading" data-site-copy="ai.title">Let's talk about <em>what I build.</em></h2>
-          <p data-site-copy="ai.subtitle">Not sure which dashboard, project or skill to explore? Ask the portfolio assistant about my work, experience, tools and how to get in touch.</p>
-          <div class="ai-prompt-list" aria-label="Suggested questions">
-            <button type="button" class="ai-question" data-ai-prompt="What projects have you built?" data-site-copy="ai.question1">↗ What projects have you built?</button>
-            <button type="button" class="ai-question" data-ai-prompt="Which Power BI skills do you use?" data-site-copy="ai.question2">↗ Which Power BI skills do you use?</button>
-            <button type="button" class="ai-question" data-ai-prompt="How can I contact Idowu?" data-site-copy="ai.question3">↗ How can I contact you?</button>
-          </div>
-          <div class="ai-question-explorer" aria-label="Portfolio question library">
-            <div class="ai-question-explorer-head"><strong>Explore more questions</strong><span id="aiQuestionCount">Loading prompts…</span></div>
-            <div class="ai-question-categories" id="aiQuestionCategories" aria-label="Question categories"></div>
-            <div class="ai-question-bank" id="aiQuestionBank" aria-live="polite"></div>
-          </div>
-          <button class="btn btn-primary" type="button" id="aiOpenSection" data-site-copy="ai.startButton">Start a conversation ↗</button>
-        </div>
-        <div class="ai-visual ai-interactive reveal" aria-label="Ask the portfolio assistant a question">
-          <div class="ai-visual-top">
-            <span><span class="ai-inline-spark" aria-hidden="true">✳</span> Portfolio assistant</span>
-            <span class="ai-live" id="aiInlineStatus" role="status">Portfolio guide ready</span>
-          </div>
-          <div class="ai-inline-intro">
-            <span class="ai-inline-overline">ASK A QUESTION</span>
-            <h3>Curious about my work?</h3>
-            <p>Type a question about my projects, Power BI, DAX, data analysis, or how we could work together.</p>
-          </div>
-          <form class="ai-inline-form" id="aiInlineForm">
-            <label for="aiInlineInput">Your question</label>
-            <textarea id="aiInlineInput" name="question" maxlength="500" rows="3" placeholder="Ask anything about the portfolio…" autocomplete="off" required></textarea>
-            <div class="ai-inline-actions">
-              <span>Enter to send · Shift + Enter for a new line</span>
-              <button class="btn btn-primary ai-inline-send" id="aiInlineSend" type="submit">Send question <span aria-hidden="true">↗</span></button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="quick-strip">
-      <div class="container quick-grid">
-        <article class="quick-card reveal">
-          <div class="icon">01</div>
-          <h3 data-site-copy="quick.card1Title">Dashboard Development</h3>
-          <p data-site-copy="quick.card1Text">Clean, polished, business-focused Power BI dashboards that are easy for decision-makers to use.</p>
-        </article>
-        <article class="quick-card reveal">
-          <div class="icon">02</div>
-          <h3 data-site-copy="quick.card2Title">DAX Engineering</h3>
-          <p data-site-copy="quick.card2Text">Thoughtful measure design for KPIs, trends, variance analysis, and advanced SVG-based report elements.</p>
-        </article>
-        <article class="quick-card reveal">
-          <div class="icon">03</div>
-          <h3 data-site-copy="quick.card3Title">Semantic Modeling</h3>
-          <p data-site-copy="quick.card3Text">Well-structured data models built to improve performance, clarity, and long-term reusability.</p>
-        </article>
-        <article class="quick-card reveal">
-          <div class="icon">04</div>
-          <h3 data-site-copy="quick.card4Title">Data Storytelling</h3>
-          <p data-site-copy="quick.card4Text">Reports that do more than show numbers—they explain what is happening and what should happen next.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow" data-site-copy="about.label">ABOUT ME</span>
-            <h2 id="publicAboutTitle" data-site-copy="about.title">Modern analytics work with structure, clarity, and business value.</h2>
-          </div>
-          <p id="publicAboutIntro" data-site-copy="about.subtitle">
-            My work spans semantic model development, DAX measure engineering, advanced SVG-based visuals, dashboard design, and data storytelling across multiple industries and client engagements.
-          </p>
-        </div>
-
-        <div class="about-grid">
-          <article class="card large reveal">
-            <span class="card-no">01</span>
-            <h3 data-site-copy="about.bioHeading">Professional Bio</h3>
-            <p id="aboutBio">
-              I am a Data Analyst and Power BI Developer, and a co-lead/facilitator at Zen Analytics Hub Ltd, where I support bootcamps and upskilling programs for data professionals. My work focuses on turning business requirements into practical analytical solutions that combine strong data structure, reliable calculations, and clear presentation.
-            </p>
-          </article>
-
-          <div class="stack">
-            <article class="card reveal" id="services">
-              <span class="card-no">02</span>
-              <h3 data-site-copy="about.servicesHeading">Services I Offer</h3>
-              <ul id="publicAboutServices">
-                <li>Power BI dashboard design and development</li>
-                <li>DAX measure creation and optimization</li>
-                <li>Semantic model design</li>
-                <li>Executive and operational reporting</li>
-                <li>Analytics project support and portfolio reporting</li>
-                <li>Data storytelling and presentation structuring</li>
-              </ul>
-            </article>
-
-            <article class="card reveal">
-              <span class="card-no">03</span>
-              <h3 data-site-copy="about.valueHeading">Why My Work Stands Out</h3>
-              <p id="publicAboutValue">
-                I focus not only on how a report looks, but also on how well it performs, how clearly it tells the story, and how easy it is for users to understand and navigate.
-              </p>
-            </article>
-          </div>
-        </div>
-        <div id="publicAboutDetails" class="about-details-grid" aria-label="More about my professional experience" hidden></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow" data-site-copy="skills.label">TOOLS & CAPABILITIES</span>
-            <h2 data-site-copy="skills.title">The skills behind the work.</h2>
-          </div>
-          <p data-site-copy="skills.subtitle">
-            A good portfolio should show both technical depth and business usefulness. These are the core tools and strengths that shape my analytics work.
-          </p>
-        </div>
-
-        <div class="skills-layout">
-          <div class="skills-grid" id="publicSkillsGrid">
-            <article class="skill-card reveal">
-              <span>01</span>
-              <h3>Power BI</h3>
-              <p>Interactive reports, executive dashboards, and business-focused visual analytics.</p>
-            </article>
-            <article class="skill-card reveal">
-              <span>02</span>
-              <h3>DAX</h3>
-              <p>Measures, KPIs, custom logic, variance analysis, and reusable analytical calculations.</p>
-            </article>
-            <article class="skill-card reveal">
-              <span>03</span>
-              <h3>Power Query (M)</h3>
-              <p>Data shaping, transformation, cleaning, and preparation for quality reporting.</p>
-            </article>
-            <article class="skill-card reveal">
-              <span>04</span>
-              <h3>Excel</h3>
-              <p>Data support, structured analysis, validation, and reporting preparation workflows.</p>
-            </article>
-            <article class="skill-card reveal">
-              <span>05</span>
-              <h3>TMDL</h3>
-              <p>Model definition and structure management for robust Power BI development.</p>
-            </article>
-            <article class="skill-card reveal">
-              <span>06</span>
-              <h3>Data Storytelling</h3>
-              <p>Making business insights easy to understand, communicate, and act on.</p>
-            </article>
-          </div>
-</div>
-      </div>
-    </section>
-
     <section class="section projects-zone" id="projects">
       <div class="container">
         <div class="section-head light reveal">
@@ -1295,6 +1108,99 @@
       </div>
     </section>
 
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-site-copy="about.label">ABOUT ME</span>
+            <h2 id="publicAboutTitle" data-site-copy="about.title">Modern analytics work with structure, clarity, and business value.</h2>
+          </div>
+          <p id="publicAboutIntro" data-site-copy="about.subtitle">
+            My work spans semantic model development, DAX measure engineering, advanced SVG-based visuals, dashboard design, and data storytelling across multiple industries and client engagements.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card large reveal">
+            <span class="card-no">01</span>
+            <h3 data-site-copy="about.bioHeading">Professional Bio</h3>
+            <p id="aboutBio">
+              I am a Data Analyst and Power BI Developer, and a co-lead/facilitator at Zen Analytics Hub Ltd, where I support bootcamps and upskilling programs for data professionals. My work focuses on turning business requirements into practical analytical solutions that combine strong data structure, reliable calculations, and clear presentation.
+            </p>
+          </article>
+
+          <div class="stack">
+            <article class="card reveal" id="services">
+              <span class="card-no">02</span>
+              <h3 data-site-copy="about.servicesHeading">Services I Offer</h3>
+              <ul id="publicAboutServices">
+                <li>Power BI dashboard design and development</li>
+                <li>DAX measure creation and optimization</li>
+                <li>Semantic model design</li>
+                <li>Executive and operational reporting</li>
+                <li>Analytics project support and portfolio reporting</li>
+                <li>Data storytelling and presentation structuring</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <span class="card-no">03</span>
+              <h3 data-site-copy="about.valueHeading">Why My Work Stands Out</h3>
+              <p id="publicAboutValue">
+                I focus not only on how a report looks, but also on how well it performs, how clearly it tells the story, and how easy it is for users to understand and navigate.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div id="publicAboutDetails" class="about-details-grid" aria-label="More about my professional experience" hidden></div>
+        <div class="about-capabilities">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow" data-site-copy="skills.label">TOOLS & CAPABILITIES</span>
+              <h2 data-site-copy="skills.title">The skills behind the work.</h2>
+            </div>
+            <p data-site-copy="skills.subtitle">A good portfolio should show both technical depth and business usefulness. These are the core tools and strengths that shape my analytics work.</p>
+          </div>
+          <div class="skills-layout">
+            <div class="skills-grid" id="publicSkillsGrid">
+              <article class="skill-card reveal"><span>01</span><h3>Power BI</h3><p>Interactive reports, executive dashboards, and business-focused visual analytics.</p></article>
+              <article class="skill-card reveal"><span>02</span><h3>DAX</h3><p>Measures, KPIs, custom logic, variance analysis, and reusable analytical calculations.</p></article>
+              <article class="skill-card reveal"><span>03</span><h3>Power Query (M)</h3><p>Data shaping, transformation, cleaning, and preparation for quality reporting.</p></article>
+              <article class="skill-card reveal"><span>04</span><h3>Excel</h3><p>Data support, structured analysis, validation, and reporting preparation workflows.</p></article>
+              <article class="skill-card reveal"><span>05</span><h3>TMDL</h3><p>Model definition and structure management for robust Power BI development.</p></article>
+              <article class="skill-card reveal"><span>06</span><h3>Data Storytelling</h3><p>Making business insights easy to understand, communicate, and act on.</p></article>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-profile" id="profile">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow" data-site-copy="profile.label">PROFESSIONAL PROFILE</span>
+              <h2 data-site-copy="profile.title">Experience, education, certification, and industry exposure.</h2>
+            </div>
+            <p data-site-copy="profile.subtitle">This section gives recruiters, clients, and collaborators a quick summary of my background and domain experience.</p>
+          </div>
+          <div class="profile-grid">
+            <article class="profile-item reveal"><span>Professional Title</span><strong id="profileProfessionalTitle">Data Analyst | Power BI Developer</strong></article>
+            <article class="profile-item reveal"><span>Location</span><strong id="profileLocation">Nigeria</strong></article>
+            <article class="profile-item reveal"><span>Experience</span><strong id="profileExperience">1+ year</strong></article>
+            <article class="profile-item reveal"><span>Certification</span><strong id="profileCertification">DataDNA Analysis Certificate</strong></article>
+            <article class="profile-item reveal"><span>Education</span><strong id="profileEducation">Bachelor of Social Work</strong></article>
+            <article class="profile-item reveal"><span>Phone / WhatsApp</span><strong id="profilePhone" class="profile-social"><a class="social-link" data-profile-link="whatsapp" href="https://wa.me/2347058551628" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-whatsapp"></use></svg></a></strong></article>
+            <article class="profile-item reveal"><span>Email</span><strong id="profileEmail" class="profile-social"><a class="social-link" data-profile-link="email" href="mailto:esoterikjoshua@gmail.com" aria-label="Send email" title="Send email"><svg class="social-icon" aria-hidden="true"><use href="#social-mail"></use></svg></a></strong></article>
+            <article class="profile-item reveal"><span>GitHub</span><strong id="profileGithub" class="profile-social"><a class="social-link" data-profile-link="github" href="https://github.com/IDjosh-Git/Josh" aria-label="View GitHub projects" title="View GitHub projects" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-github"></use></svg></a></strong></article>
+          </div>
+          <div class="industries reveal">
+            <h3 data-site-copy="profile.industriesHeading">Industry Experience</h3>
+            <div class="industry-tags" id="publicIndustryTags">
+              <span>Energy / Utilities</span><span>Healthcare (Hospital Operations)</span><span>Manufacturing / Food Safety (CIP Compliance)</span><span>Logistics / Transportation</span><span>Real Estate</span><span>E-commerce / Retail</span><span>Sales & Marketing Analytics</span><span>Education</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
@@ -1400,65 +1306,42 @@
       </div>
     </section>
 
-    <section class="section" id="profile">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow" data-site-copy="profile.label">PROFESSIONAL PROFILE</span>
-            <h2 data-site-copy="profile.title">Experience, education, certification, and industry exposure.</h2>
+    <section class="ai-section" id="ai" aria-labelledby="aiSectionHeading">
+      <div class="container ai-showcase">
+        <div class="ai-copy reveal">
+          <span class="eyebrow" data-site-copy="ai.label">YOUR QUESTIONS, MY WORK</span>
+          <h2 id="aiSectionHeading" data-site-copy="ai.title">Let's talk about <em>what I build.</em></h2>
+          <p data-site-copy="ai.subtitle">Not sure which dashboard, project or skill to explore? Ask the portfolio assistant about my work, experience, tools and how to get in touch.</p>
+          <div class="ai-prompt-list" aria-label="Suggested questions">
+            <button type="button" class="ai-question" data-ai-prompt="What projects have you built?" data-site-copy="ai.question1">↗ What projects have you built?</button>
+            <button type="button" class="ai-question" data-ai-prompt="Which Power BI skills do you use?" data-site-copy="ai.question2">↗ Which Power BI skills do you use?</button>
+            <button type="button" class="ai-question" data-ai-prompt="How can I contact Idowu?" data-site-copy="ai.question3">↗ How can I contact you?</button>
           </div>
-          <p data-site-copy="profile.subtitle">
-            This section gives recruiters, clients, and collaborators a quick summary of my background and domain experience.
-          </p>
-        </div>
-
-        <div class="profile-grid">
-          <article class="profile-item reveal">
-            <span>Professional Title</span>
-            <strong id="profileProfessionalTitle">Data Analyst | Power BI Developer</strong>
-          </article>
-          <article class="profile-item reveal">
-            <span>Location</span>
-            <strong id="profileLocation">Nigeria</strong>
-          </article>
-          <article class="profile-item reveal">
-            <span>Experience</span>
-            <strong id="profileExperience">1+ year</strong>
-          </article>
-          <article class="profile-item reveal">
-            <span>Certification</span>
-            <strong id="profileCertification">DataDNA Analysis Certificate</strong>
-          </article>
-          <article class="profile-item reveal">
-            <span>Education</span>
-            <strong id="profileEducation">Bachelor of Social Work</strong>
-          </article>
-          <article class="profile-item reveal">
-            <span>Phone / WhatsApp</span>
-            <strong id="profilePhone" class="profile-social"><a class="social-link" data-profile-link="whatsapp" href="https://wa.me/2347058551628" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-whatsapp"></use></svg></a></strong>
-          </article>
-          <article class="profile-item reveal">
-            <span>Email</span>
-            <strong id="profileEmail" class="profile-social"><a class="social-link" data-profile-link="email" href="mailto:esoterikjoshua@gmail.com" aria-label="Send email" title="Send email"><svg class="social-icon" aria-hidden="true"><use href="#social-mail"></use></svg></a></strong>
-          </article>
-          <article class="profile-item reveal">
-            <span>GitHub</span>
-            <strong id="profileGithub" class="profile-social"><a class="social-link" data-profile-link="github" href="https://github.com/IDjosh-Git/Josh" aria-label="View GitHub projects" title="View GitHub projects" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#social-github"></use></svg></a></strong>
-          </article>
-        </div>
-
-        <div class="industries reveal">
-          <h3 data-site-copy="profile.industriesHeading">Industry Experience</h3>
-          <div class="industry-tags" id="publicIndustryTags">
-            <span>Energy / Utilities</span>
-            <span>Healthcare (Hospital Operations)</span>
-            <span>Manufacturing / Food Safety (CIP Compliance)</span>
-            <span>Logistics / Transportation</span>
-            <span>Real Estate</span>
-            <span>E-commerce / Retail</span>
-            <span>Sales & Marketing Analytics</span>
-            <span>Education</span>
+          <div class="ai-question-explorer" aria-label="Portfolio question library">
+            <div class="ai-question-explorer-head"><strong>Explore more questions</strong><span id="aiQuestionCount">Loading prompts…</span></div>
+            <div class="ai-question-categories" id="aiQuestionCategories" aria-label="Question categories"></div>
+            <div class="ai-question-bank" id="aiQuestionBank" aria-live="polite"></div>
           </div>
+          <button class="btn btn-primary" type="button" id="aiOpenSection" data-site-copy="ai.startButton">Start a conversation ↗</button>
+        </div>
+        <div class="ai-visual ai-interactive reveal" aria-label="Ask the portfolio assistant a question">
+          <div class="ai-visual-top">
+            <span><span class="ai-inline-spark" aria-hidden="true">✳</span> Portfolio assistant</span>
+            <span class="ai-live" id="aiInlineStatus" role="status">Portfolio guide ready</span>
+          </div>
+          <div class="ai-inline-intro">
+            <span class="ai-inline-overline">ASK A QUESTION</span>
+            <h3>Curious about my work?</h3>
+            <p>Type a question about my projects, Power BI, DAX, data analysis, or how we could work together.</p>
+          </div>
+          <form class="ai-inline-form" id="aiInlineForm">
+            <label for="aiInlineInput">Your question</label>
+            <textarea id="aiInlineInput" name="question" maxlength="500" rows="3" placeholder="Ask anything about the portfolio…" autocomplete="off" required></textarea>
+            <div class="ai-inline-actions">
+              <span>Enter to send · Shift + Enter for a new line</span>
+              <button class="btn btn-primary ai-inline-send" id="aiInlineSend" type="submit">Send question <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
         </div>
       </div>
     </section>

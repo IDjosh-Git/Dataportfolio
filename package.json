@@ -1,0 +1,10 @@
+{
+  "name": "dataportfolio",
+  "private": true,
+  "scripts": {
+    "sync-site": "node scripts/sync-site.mjs",
+    "check:js": "node --check api/contact.mjs && node --check api/portfolio-chat.mjs && node --check lib/contact.mjs && node --check lib/portfolio-chat.mjs && node --check public/contact.js && node --check public/portfolio-chat.js && node --check public/site-headings.js && node --check public/ui-enhancements.js && node --check public/wine-modern.js && node --check public/owner-palette.js && node --check public/owner-youtube.js && node --check public/youtube-gallery.js",
+    "check:config": "node scripts/check-config.mjs",
+    "check": "npm run check:js && npm run check:config"
+  }
+}

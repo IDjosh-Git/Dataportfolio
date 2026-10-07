@@ -1,0 +1,63 @@
+/* Homepage hierarchy: lead with work, then gather capability and profile details. */
+.about-capabilities,
+.about-profile {
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: clamp(30px, 4vw, 48px);
+  border-top: 1px solid var(--theme-line-strong);
+}
+
+.about-capabilities .section-head,
+.about-profile .section-head {
+  margin-bottom: 24px;
+}
+
+.about-capabilities .section-head h2,
+.about-profile .section-head h2 {
+  max-width: 780px;
+  font-size: clamp(1.75rem, 3.2vw, 2.8rem);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+}
+
+.about-capabilities .skills-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.about-capabilities .skill-card {
+  min-height: 0;
+}
+
+.about-profile {
+  scroll-margin-top: 112px;
+}
+
+.about-profile .profile-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.about-profile .industries {
+  margin-top: 24px;
+}
+
+#ai {
+  scroll-margin-top: 108px;
+}
+
+@media (max-width: 760px) {
+  .about-capabilities .skills-grid,
+  .about-profile .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .about-capabilities .skills-grid,
+  .about-profile .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-capabilities .section-head,
+  .about-profile .section-head {
+    gap: 10px;
+  }
+}

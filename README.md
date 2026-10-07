@@ -8,6 +8,13 @@ A modern, responsive burgundy/plum/champagne portfolio with a **light/dark switc
 
 Deploy the contents of this ZIP to the **existing Idowu Joshua repository**. Preserve `public/`, `api/`, `lib/`, and `vercel.json` at the repository root. The Vercel output directory remains `public`; use Framework Preset `Other`. Commit your changes and verify Vercel's deployment succeeds. The `site/` folder mirrors `public/` for optional Netlify deployment, alongside `netlify/` and `netlify.toml`.
 
+## Local verification
+
+Before shipping a change, run the repo checks:
+
+- `npm run sync-site` keeps `site/` aligned with `public/` so the duplicate deployment copies do not drift.
+- `npm run check` validates the JS files and confirms the required deployment configuration is present when a feature is enabled.
+
 The existing Supabase project URL and publishable key remain unchanged. The video channel field, video table, and owner policies were already in place; the new skills/About fields are handled separately below. Do not run a full setup SQL or replace the database with Edmond's. If you want to verify the schema, run only the READ-ONLY `youtube-database-check.sql`.
 
 ## Owner dashboard
