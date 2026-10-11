@@ -1163,12 +1163,12 @@
           </div>
           <div class="skills-layout">
             <div class="skills-grid" id="publicSkillsGrid">
-              <article class="skill-card reveal"><span>01</span><h3>Power BI</h3><p>Interactive reports, executive dashboards, and business-focused visual analytics.</p></article>
-              <article class="skill-card reveal"><span>02</span><h3>DAX</h3><p>Measures, KPIs, custom logic, variance analysis, and reusable analytical calculations.</p></article>
-              <article class="skill-card reveal"><span>03</span><h3>Power Query (M)</h3><p>Data shaping, transformation, cleaning, and preparation for quality reporting.</p></article>
-              <article class="skill-card reveal"><span>04</span><h3>Excel</h3><p>Data support, structured analysis, validation, and reporting preparation workflows.</p></article>
-              <article class="skill-card reveal"><span>05</span><h3>TMDL</h3><p>Model definition and structure management for robust Power BI development.</p></article>
-              <article class="skill-card reveal"><span>06</span><h3>Data Storytelling</h3><p>Making business insights easy to understand, communicate, and act on.</p></article>
+              <article class="skill-card reveal"><h3>Power BI</h3></article>
+              <article class="skill-card reveal"><h3>DAX</h3></article>
+              <article class="skill-card reveal"><h3>Power Query (M)</h3></article>
+              <article class="skill-card reveal"><h3>Excel</h3></article>
+              <article class="skill-card reveal"><h3>TMDL</h3></article>
+              <article class="skill-card reveal"><h3>Data Storytelling</h3></article>
             </div>
           </div>
         </div>
@@ -1592,33 +1592,18 @@
         }
       }
 
-      function skillDescription(skill) {
-        const descriptions = {
-          "Power BI": "Interactive dashboards, executive reporting, and business-focused visual analytics.",
-          "DAX": "Measures, KPIs, custom logic, variance analysis, and advanced analytical calculations.",
-          "Power Query (M)": "Data shaping, transformation, cleaning, and preparation for reliable reporting.",
-          "Excel": "Structured analysis, validation, reporting support, and data preparation workflows.",
-          "TMDL": "Semantic model definition and structured Power BI model development.",
-          "Semantic Modeling": "Clean, reusable analytical models designed for clarity and performance.",
-          "Data Storytelling": "Turning analysis into clear narratives, insights, and business actions."
-        };
-        return descriptions[skill] || "Professional analytics capability used across portfolio projects.";
-      }
-
-      function renderSkills(skills, descriptions) {
+      function renderSkills(skills) {
         if (!Array.isArray(skills) || !skills.length) return;
 
         const grid = document.getElementById("publicSkillsGrid");
         if (grid) {
           grid.innerHTML = "";
-          skills.forEach(function (skill, index) {
+          skills.forEach(function (skill) {
             const article = document.createElement("article");
             article.className = "skill-card reveal";
-            article.innerHTML = `
-              <span>${String(index + 1).padStart(2, "0")}</span>
-              <h3>${escapeHtml(skill)}</h3>
-              <p>${escapeHtml((descriptions && typeof descriptions[skill] === "string" && descriptions[skill].trim()) || skillDescription(skill))}</p>
-            `;
+            const title = document.createElement("h3");
+            title.textContent = skill;
+            article.appendChild(title);
             grid.appendChild(article);
           });
         }
@@ -1756,7 +1741,7 @@
         setLink("github", profile.github_url);
         setLink("resume", profile.cv_url);
 
-        renderSkills(profile.skills, profile.skill_descriptions);
+        renderSkills(profile.skills);
         renderIndustries(profile.industries);
         if (typeof window.applySiteHeadings === "function") window.applySiteHeadings(profile);
 
@@ -1807,6 +1792,33 @@
         return a;
       }
 
+      function setProjectDetails(card, description) {
+        let details = card.querySelector(".project-details");
+        if (!details) {
+          details = document.createElement("details");
+          details.className = "project-details";
+          const summary = document.createElement("summary");
+          summary.textContent = "Read further";
+          const copy = document.createElement("p");
+          copy.className = "project-details-copy";
+          details.append(summary, copy);
+          details.addEventListener("toggle", () => {
+            summary.textContent = details.open ? "Read less" : "Read further";
+          });
+          const tools = card.querySelector(".project-tools");
+          const actions = card.querySelector(".project-actions");
+          card.querySelector(".project-body")?.insertBefore(details, tools || actions || null);
+        }
+        const copy = details.querySelector(".project-details-copy");
+        if (copy) {
+          copy.textContent = typeof description === "string" && description.trim()
+            ? description.trim()
+            : "A detailed case study has not been added for this project yet.";
+        }
+      }
+
+      document.querySelectorAll("#publicProjectsGrid .project").forEach(card => setProjectDetails(card, ""));
+
       function applyLiveProjectToCard(card, project) {
         const titleEl = card.querySelector(".project-body h3");
         const summaryEl = card.querySelector(".project-body p");
@@ -1816,6 +1828,7 @@
         const actionsEl = card.querySelector(".project-actions");
         const topEl = card.querySelector(".project-top");
 
+        setProjectDetails(card, project.description);
         if (project.category) {
           card.dataset.category = String(project.category).toLowerCase();
           if (chipEl) chipEl.textContent = project.category;
@@ -1875,6 +1888,7 @@
           </div>
         `;
 
+        setProjectDetails(article, project.description);
         const actionsEl = article.querySelector(".project-actions");
         if (project.report_path) {
           actionsEl.appendChild(createActionButton("Open Report ↗", publicStorageUrl(project.report_path), "primary"));

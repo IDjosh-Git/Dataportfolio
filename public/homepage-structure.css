@@ -124,7 +124,81 @@ html[data-theme] body:not(.owner-body) main .featured-project-cover.has-image {
 }
 
 .about-capabilities .skill-card {
-  min-height: 0;
+  position: relative;
+  min-height: 98px;
+  justify-content: center;
+  padding: clamp(18px, 2.4vw, 27px);
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--theme-accent-2) 8%, transparent);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.about-capabilities .skill-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--theme-accent) 44%, transparent);
+  content: "";
+}
+
+.about-capabilities .skill-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--theme-accent) 42%, var(--theme-line-strong));
+  box-shadow: 0 18px 38px color-mix(in srgb, var(--theme-accent-2) 13%, transparent);
+}
+
+.about-capabilities .skill-card h3 {
+  margin: 0;
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.about-capabilities .skill-card p,
+.about-capabilities .skill-card .skill-no {
+  display: none;
+}
+
+.project-details {
+  margin-top: 14px;
+  border-top: 1px solid var(--theme-line-strong);
+  padding-top: 12px;
+}
+
+.project-details summary {
+  width: fit-content;
+  color: var(--theme-accent-soft);
+  font-size: .88rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+
+.project-details summary:hover {
+  color: var(--theme-ink);
+  text-decoration: underline;
+}
+
+.project-details[open] summary {
+  margin-bottom: 10px;
+}
+
+.project-details .project-details-copy {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: .9rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="light"] .project-details summary {
+  color: var(--theme-ink);
+}
+
+html[data-theme="light"] .project-details .project-details-copy {
+  color: var(--theme-copy);
 }
 
 .about-profile {
@@ -176,6 +250,10 @@ html[data-theme] body:not(.owner-body) main .featured-project-cover.has-image {
   .about-capabilities .skills-grid,
   .about-profile .profile-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-capabilities .skill-card {
+    min-height: 88px;
   }
 }
 

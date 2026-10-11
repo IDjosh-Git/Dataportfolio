@@ -1,4 +1,4 @@
-/* Skills editor: retains existing text[] order and saves editable descriptions in jsonb. */
+/* Skills editor: manages the ordered public list of skill names. */
 (() => {
   'use strict';
   const byId = (id) => document.getElementById(id);
@@ -8,16 +8,6 @@
   const addButton = byId('addSkillRow');
   const saveButton = byId('saveSkillsButton');
   const status = byId('skillsSaveStatus');
-  const fallbackDescriptions = {
-    'Power BI': 'Interactive dashboards, executive reporting, and business-focused visual analytics.',
-    'DAX': 'Measures, KPIs, custom logic, variance analysis, and advanced analytical calculations.',
-    'Power Query (M)': 'Data shaping, transformation, cleaning, and preparation for reliable reporting.',
-    'Excel': 'Structured analysis, validation, reporting support, and data preparation workflows.',
-    'TMDL': 'Semantic model definition and structured Power BI model development.',
-    'Semantic Modeling': 'Clean, reusable analytical models designed for clarity and performance.',
-    'Data Storytelling': 'Turning analysis into clear narratives, insights, and business actions.'
-  };
-
   function announce(message, error = false) {
     status.hidden = false;
     status.textContent = message;
@@ -40,11 +30,10 @@
       row.querySelector('.skill-up').disabled = index === 0;
       row.querySelector('.skill-down').disabled = index === rows.length - 1;
       row.querySelector('.skill-name').setAttribute('aria-label', `Skill ${index + 1} name`);
-      row.querySelector('.skill-description').setAttribute('aria-label', `Skill ${index + 1} description`);
     });
   }
 
-  function createRow(name = '', description = '') {
+  function createRow(name = '') {
     const row = document.createElement('article');
     row.className = 'skill-editor-row';
     const heading = document.createElement('div');
@@ -80,20 +69,11 @@
     nameInput.type = 'text';
     nameInput.maxLength = 120;
     nameInput.required = true;
+    nameInput.setAttribute('list', 'skillSuggestions');
     nameInput.placeholder = 'e.g. Power BI';
     nameInput.value = name;
     nameLabel.append(nameTitle, nameInput);
-    const descriptionLabel = document.createElement('label');
-    const descriptionTitle = document.createElement('span');
-    descriptionTitle.textContent = 'Description shown beneath this skill';
-    const descriptionInput = document.createElement('textarea');
-    descriptionInput.className = 'skill-description';
-    descriptionInput.rows = 3;
-    descriptionInput.maxLength = 2500;
-    descriptionInput.placeholder = 'Explain what you do with this skill and how it helps clients or teams.';
-    descriptionInput.value = description;
-    descriptionLabel.append(descriptionTitle, descriptionInput);
-    row.append(heading, nameLabel, descriptionLabel);
+    row.append(heading, nameLabel);
     list.appendChild(row);
     refreshPositions();
     return row;
@@ -101,12 +81,10 @@
 
   function load(profile) {
     list.replaceChildren();
-    const descriptions = profile && profile.skill_descriptions && typeof profile.skill_descriptions === 'object' && !Array.isArray(profile.skill_descriptions)
-      ? profile.skill_descriptions : {};
     const skills = Array.isArray(profile?.skills) ? profile.skills : [];
     for (const name of skills) {
       if (typeof name !== 'string') continue;
-      createRow(name, typeof descriptions[name] === 'string' ? descriptions[name] : (fallbackDescriptions[name] || ''));
+      createRow(name);
     }
     if (!skills.length) announce('No skills yet. Click Add skill to create your first one.');
     else status.hidden = true;
@@ -134,11 +112,9 @@
     event.preventDefault();
     const rows = [...list.querySelectorAll('.skill-editor-row')];
     const names = [];
-    const descriptions = {};
     const seen = new Set();
     for (const row of rows) {
       const name = row.querySelector('.skill-name').value.trim();
-      const description = row.querySelector('.skill-description').value.trim();
       if (!name) {
         row.querySelector('.skill-name').focus();
         announce('Each skill needs a name. Remove any unused blank row.', true);
@@ -152,10 +128,9 @@
       }
       seen.add(identity);
       names.push(name);
-      if (description) descriptions[name] = description;
     }
     saveButton.disabled = true;
-    announce('Saving skills and descriptions…');
+    announce('Saving skills…');
     try {
       const { data: userData, error: userError } = await window.supabaseClient.auth.getUser();
       if (userError || !userData?.user) throw new Error('Your session has expired. Please sign in again.');
@@ -164,13 +139,10 @@
       }
       const { data, error } = await window.supabaseClient
         .from('portfolio_profile')
-        .update({ skills: names, skill_descriptions: descriptions, updated_at: new Date().toISOString() })
+        .update({ skills: names, updated_at: new Date().toISOString() })
         .eq('id', 'main')
-        .select('id,skills,skill_descriptions');
+        .select('id,skills');
       if (error) {
-        if (error.code === '42703' || error.code === 'PGRST204') {
-          throw new Error('The skill_descriptions database column is missing. Run portfolio-skills-upgrade.sql from the ZIP once, then retry.');
-        }
         throw error;
       }
       if (!data || data.length !== 1) throw new Error('No profile was updated. Check your Supabase owner permissions.');

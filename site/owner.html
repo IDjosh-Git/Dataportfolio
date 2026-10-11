@@ -1508,11 +1508,28 @@ button { cursor: pointer; }
 
       <section class="tab-page" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" data-page="skills" hidden>
         <div class="skills-editor-intro">
-          <h2>Skills &amp; descriptions</h2>
-          <p>Add a skill and explain how you use it. Reorder skills to control the order on your public portfolio. Existing skills are loaded automatically.</p>
+          <h2>Skills</h2>
+          <p>Choose a suggested skill or type your own. Reorder skills to control how they appear on your public portfolio.</p>
         </div>
         <form id="skillsEditorForm" class="skills-editor-form">
           <div id="skillEditorRows" class="skill-editor-rows"></div>
+          <datalist id="skillSuggestions">
+            <option value="Power BI"></option>
+            <option value="DAX"></option>
+            <option value="Power Query (M)"></option>
+            <option value="Microsoft Excel"></option>
+            <option value="SQL"></option>
+            <option value="Python"></option>
+            <option value="Data Analysis"></option>
+            <option value="Data Visualization"></option>
+            <option value="Data Cleaning"></option>
+            <option value="Data Modeling"></option>
+            <option value="Semantic Modeling"></option>
+            <option value="Business Intelligence"></option>
+            <option value="Dashboard Design"></option>
+            <option value="Data Storytelling"></option>
+            <option value="TMDL"></option>
+          </datalist>
           <div class="skills-editor-actions">
             <button id="addSkillRow" class="btn btn-secondary" type="button">+ Add skill</button>
             <button id="saveSkillsButton" class="btn btn-primary" type="submit">Save skills</button>
@@ -1551,8 +1568,9 @@ button { cursor: pointer; }
             <textarea id="projectSummary" rows="4" required></textarea>
           </label>
           <label class="full-width">
-            <span>Detailed description</span>
-            <textarea id="projectDescription" rows="8" placeholder="Describe the business problem, dataset, model design, DAX logic, insights, recommendations, and outcome."></textarea>
+            <span>Detailed project description</span>
+            <textarea id="projectDescription" rows="12" maxlength="10000" aria-describedby="projectDescriptionHelp" placeholder="Use the prompts below to build a clear project case study."></textarea>
+            <small id="projectDescriptionHelp">Describe the business question, data sources and preparation, analytical approach or model design, key findings, recommendations, and outcome. Include only details you can substantiate; use short labeled paragraphs to make longer write-ups easy to scan.</small>
           </label>
           <label>
             <span>Tools used</span>

@@ -11,7 +11,7 @@ html[data-theme="light"] .full-bio-link:hover { color: var(--theme-ink); }
 .skills-editor-intro h2 { margin: 0 0 7px; font-size: clamp(1.25rem, 3vw, 1.8rem); }
 .skills-editor-intro p { margin: 0 0 23px; color: var(--text-soft, var(--theme-muted)); max-width: 72ch; }
 .skill-editor-rows { display: grid; gap: 15px; }
-.skill-editor-row { display: grid; gap: 14px; padding: clamp(16px, 2.6vw, 23px); border: 1px solid var(--theme-line-strong); border-radius: 17px; background: var(--theme-bg-2); min-width: 0; }
+.skill-editor-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 14px clamp(16px, 2.5vw, 24px); padding: clamp(16px, 2.6vw, 23px); border: 1px solid var(--theme-line-strong); border-radius: 16px; background: var(--theme-bg-2); min-width: 0; }
 .skill-row-head, .skill-row-controls, .skills-editor-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .skill-row-head { justify-content: space-between; }
 .skill-row-number { font-size: .78rem; color: var(--theme-accent-soft); letter-spacing: .13em; }
@@ -20,10 +20,10 @@ html[data-theme="light"] .full-bio-link:hover { color: var(--theme-ink); }
 .skill-row-action:disabled { opacity: .42; cursor: not-allowed; }
 .skill-editor-row label { display: block; min-width: 0; }
 .skill-editor-row label span { display: block; margin-bottom: 8px; color: var(--theme-ink); font-size: .83rem; font-weight: 760; }
-.skill-editor-row input, .skill-editor-row textarea { display: block; width: 100%; min-width: 0; color: var(--theme-ink); background: var(--theme-bg); border: 1px solid var(--theme-line-strong); border-radius: 11px; padding: 12px 14px; font: inherit; }
+.skill-editor-row input { display: block; width: 100%; min-width: 0; min-height: 48px; color: var(--theme-ink); background: var(--theme-bg); border: 1px solid var(--theme-line-strong); border-radius: 11px; padding: 12px 14px; font: inherit; }
 .skill-editor-row textarea { resize: vertical; line-height: 1.6; }
-.skill-editor-row input::placeholder, .skill-editor-row textarea::placeholder { color: var(--theme-muted); opacity: 1; }
-.skill-editor-row input:focus, .skill-editor-row textarea:focus { outline: 3px solid color-mix(in srgb, var(--theme-accent) 37.0%, transparent); outline-offset: 1px; }
+.skill-editor-row input::placeholder { color: var(--theme-muted); opacity: 1; }
+.skill-editor-row input:focus { outline: 3px solid color-mix(in srgb, var(--theme-accent) 37.0%, transparent); outline-offset: 1px; }
 .skills-editor-actions { justify-content: space-between; margin-top: 20px; }
 #skillsSaveStatus { margin-top: 15px; }
 #bioWordCount { display: block; font-variant-numeric: tabular-nums; font-weight: 800; color: var(--theme-accent-soft); }
@@ -37,7 +37,11 @@ html[data-theme="light"] .skill-row-number { color: var(--theme-ink); }
 html[data-theme="light"] .skill-row-action { background: var(--theme-surface); border-color: var(--theme-line); color: var(--theme-ink); }
 html[data-theme="light"] .skill-row-action:hover { background: var(--theme-surface-2); }
 html[data-theme="light"] .skill-editor-row label span { color: var(--theme-ink); }
-html[data-theme="light"] .skill-editor-row input, html[data-theme="light"] .skill-editor-row textarea { background: #fff; color: var(--theme-ink); border-color: var(--theme-line); }
-html[data-theme="light"] .skill-editor-row input::placeholder, html[data-theme="light"] .skill-editor-row textarea::placeholder { color: var(--theme-copy); }
+html[data-theme="light"] .skill-editor-row input { background: #fff; color: var(--theme-ink); border-color: var(--theme-line); }
+html[data-theme="light"] .skill-editor-row input::placeholder { color: var(--theme-copy); }
 html[data-theme="light"] #bioWordCount { color: var(--theme-ink) !important; }
-@media (max-width: 640px) { .skills-editor-actions > .btn { flex: 1 1 180px; } }
+@media (max-width: 640px) {
+  .skill-editor-row { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 12px; }
+  .skill-row-head { grid-row: 2; }
+  .skills-editor-actions > .btn { flex: 1 1 180px; }
+}

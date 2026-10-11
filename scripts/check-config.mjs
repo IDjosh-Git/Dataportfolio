@@ -19,10 +19,10 @@ const fileList = (dir) => {
   return list;
 };
 
-const normalize = (file) => path.relative(repoRoot, file).replace(/\\/g, '/');
+const normalize = (file, root) => path.relative(root, file).replace(/\\/g, '/');
 
-const publicFiles = new Set(fileList(publicDir).map(normalize));
-const siteFiles = new Set(fileList(siteDir).map(normalize));
+const publicFiles = new Set(fileList(publicDir).map((file) => normalize(file, publicDir)));
+const siteFiles = new Set(fileList(siteDir).map((file) => normalize(file, siteDir)));
 const missingFromSite = [...publicFiles].filter((f) => !siteFiles.has(f));
 const staleInSite = [...siteFiles].filter((f) => !publicFiles.has(f));
 
@@ -39,10 +39,10 @@ if (missingFromSite.length || staleInSite.length) {
 }
 
 for (const file of [...publicFiles].sort()) {
-  const publicPath = path.join(repoRoot, file);
-  const sitePath = path.join(repoRoot, 'site', file.replace(/^public\//, ''));
-  if (fs.existsSync(publicPath) && fs.existsSync(sitePath) && fs.readFileSync(publicPath) !== fs.readFileSync(sitePath)) {
-    console.error(`Drift detected: ${file} differs from site/${file.replace(/^public\//, '')}`);
+  const publicPath = path.join(publicDir, file);
+  const sitePath = path.join(siteDir, file);
+  if (fs.existsSync(publicPath) && fs.existsSync(sitePath) && !fs.readFileSync(publicPath).equals(fs.readFileSync(sitePath))) {
+    console.error(`Drift detected: public/${file} differs from site/${file}`);
     process.exit(1);
   }
 }
