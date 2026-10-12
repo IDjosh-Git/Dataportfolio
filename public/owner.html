@@ -1277,6 +1277,18 @@ button { cursor: pointer; }
   .skills-grid { grid-template-columns: 1fr; }
 }
 
+/* Admin project authoring and previews */
+.project-admin-preview {padding:18px; border:1px solid var(--theme-line-strong, #cbd5e1); border-radius:16px; background:var(--theme-bg-2, #f8fafc); min-width:0;}
+.project-admin-preview h3 {margin:0 0 5px;font-size:1.05rem;}
+.project-admin-preview strong {display:block; margin:15px 0 8px;}
+.project-admin-preview details {margin-top:14px; border-top:1px solid var(--theme-line-strong, #cbd5e1);padding-top:12px;}
+.project-admin-preview summary {cursor:pointer;font-weight:700;}
+.project-preview-copy,.admin-project-summary {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;}
+.project-preview-copy {margin-top:8px;}
+.admin-project-summary {max-width:65ch;margin-top:8px !important;}
+.project-outline-btn {justify-self:start; width:fit-content;max-width:100%;padding:10px 14px;border:1px solid var(--theme-line-strong, #cbd5e1);border-radius:10px;cursor:pointer;background:var(--theme-bg-2, #f8fafc);color:var(--theme-ink, #111827);font-weight:700;}
+#projectSummary,#projectDescription {width:100%;max-width:100%;resize:vertical;line-height:1.65;}
+@media(max-width:600px){.project-admin-preview{padding:14px}.project-outline-btn{width:100%}.manage-card{min-width:0;overflow-wrap:anywhere}}
 </style>
   <link rel="stylesheet" href="owner-theme.css" />
   <link rel="stylesheet" href="enhancements.css?v=3" />
@@ -1508,10 +1520,11 @@ button { cursor: pointer; }
 
       <section class="tab-page" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" data-page="skills" hidden>
         <div class="skills-editor-intro">
-          <h2>Skills</h2>
-          <p>Choose a suggested skill or type your own. Reorder skills to control how they appear on your public portfolio.</p>
+          <h2>Professional skills &amp; capabilities</h2>
+          <p>Add your technical and professional skills, describe how you apply each one, and arrange them in display order. The public portfolio groups them by professional discipline.</p>
         </div>
         <form id="skillsEditorForm" class="skills-editor-form">
+          <div class="skills-editor-guide"><strong>Build a credible skills profile</strong><span>Use a clear skill name and a short, outcome-focused description. For example: “Power BI” — “Design interactive management reports and actionable KPI dashboards.”</span></div>
           <div id="skillEditorRows" class="skill-editor-rows"></div>
           <datalist id="skillSuggestions">
             <option value="Power BI"></option>
@@ -1565,13 +1578,22 @@ button { cursor: pointer; }
           </label>
           <label class="full-width">
             <span>Short summary</span>
-            <textarea id="projectSummary" rows="4" required></textarea>
+            <textarea id="projectSummary" rows="5" maxlength="5000" aria-describedby="projectSummaryHelp" placeholder="Write a clear overview of the problem, what you delivered, and the outcome. This text is shown fully on the public project card." required></textarea>
+            <small id="projectSummaryHelp">Your complete short summary will appear on the project card. <span id="projectSummaryCount">0 / 5,000 characters</span></small>
           </label>
           <label class="full-width">
             <span>Detailed project description</span>
-            <textarea id="projectDescription" rows="12" maxlength="10000" aria-describedby="projectDescriptionHelp" placeholder="Use the prompts below to build a clear project case study."></textarea>
-            <small id="projectDescriptionHelp">Describe the business question, data sources and preparation, analytical approach or model design, key findings, recommendations, and outcome. Include only details you can substantiate; use short labeled paragraphs to make longer write-ups easy to scan.</small>
+            <textarea id="projectDescription" rows="14" maxlength="30000" aria-describedby="projectDescriptionHelp" placeholder="Use the prompts below to build a clear project case study."></textarea>
+            <small id="projectDescriptionHelp">Describe the business question, data sources and preparation, analytical approach or model design, key findings, recommendations, and outcome. Include only details you can substantiate; separate sections with blank lines for readability. <span id="projectDescriptionCount">0 / 30,000 characters</span></small>
+            <button id="insertProjectOutline" type="button" class="project-outline-btn">Insert case-study outline</button>
           </label>
+          <section class="project-admin-preview full-width" aria-label="Project copy preview">
+            <h3>Content preview</h3>
+            <p class="muted-note">Review your complete summary and full description before saving. This preview does not publish changes.</p>
+            <strong id="projectPreviewTitle">Project title</strong>
+            <div id="projectPreviewSummary" class="project-preview-copy">Your short summary appears here.</div>
+            <details><summary>Preview full project description</summary><div id="projectPreviewDescription" class="project-preview-copy">Your full project description appears here.</div></details>
+          </section>
           <label>
             <span>Tools used</span>
             <input id="projectTools" type="text" placeholder="Comma-separated tools" />
@@ -1949,6 +1971,7 @@ function clearProjectEditMode() {
   editingProject = null;
   $("editingProjectId").value = "";
   $("projectForm").reset();
+  refreshProjectPreview();
   $("projectPublished").checked = true;
   $("projectSubmitBtn").textContent = "Upload & Add Project";
   $("cancelEditBtn").classList.remove("show");
@@ -2010,6 +2033,7 @@ function startEditingProject(projectId) {
   $("projectCategory").value = project.category || "dashboard";
   $("projectSummary").value = project.summary || "";
   $("projectDescription").value = project.description || "";
+  refreshProjectPreview();
   $("projectTools").value = Array.isArray(project.tools) ? project.tools.join(", ") : "";
   $("projectDate").value = project.project_date || "";
   $("projectUrl").value = project.external_url || "";
@@ -2044,6 +2068,26 @@ $("cancelEditBtn").addEventListener("click", () => {
   clearProjectEditMode();
   setStatus("adminMessage", "Edit cancelled.");
 });
+
+function refreshProjectPreview() {
+  const summary = $("projectSummary").value;
+  const description = $("projectDescription").value;
+  $("projectSummaryCount").textContent = `${summary.length.toLocaleString()} / 5,000 characters`;
+  $("projectDescriptionCount").textContent = `${description.length.toLocaleString()} / 30,000 characters`;
+  $("projectPreviewTitle").textContent = $("projectTitle").value.trim() || "Project title";
+  $("projectPreviewSummary").textContent = summary.trim() || "Your short summary appears here.";
+  $("projectPreviewDescription").textContent = description.trim() || "Your full project description appears here.";
+}
+["projectTitle", "projectSummary", "projectDescription"].forEach(id => $(id).addEventListener("input", refreshProjectPreview));
+$("insertProjectOutline").addEventListener("click", () => {
+  const field = $("projectDescription");
+  const outline = "Business challenge\nWhat problem or decision did this project address?\n\nObjectives\nWhat did success look like?\n\nData and sources\nWhat data was used and how was it prepared?\n\nApproach and implementation\nExplain your methods, model, dashboard, analysis and decisions.\n\nKey findings\nWhat did you discover?\n\nBusiness impact and recommendations\nDescribe evidenced outcomes, limitations and next steps.";
+  if (field.value.trim() && !window.confirm("Append the case-study outline to your existing description?")) return;
+  field.value = field.value.trim() ? `${field.value.trim()}\n\n${outline}` : outline;
+  refreshProjectPreview();
+  field.focus();
+});
+refreshProjectPreview();
 
 $("projectForm").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -2187,12 +2231,14 @@ async function loadProjects() {
       <div>
         <h4>${String(project.title || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}</h4>
         <p>${project.category} • ${project.is_published ? "Published" : "Draft"}${project.report_path ? " • Report uploaded" : ""}</p>
+        <p class="admin-project-summary"></p>
       </div>
       <div class="manage-actions">
         <button class="edit-btn" data-edit-project="${project.id}" type="button">Edit</button>
         <button class="danger-btn" data-delete-project="${project.id}" type="button">Delete</button>
       </div>
     `;
+    card.querySelector(".admin-project-summary").textContent = project.summary || "No short summary added.";
     container.appendChild(card);
   });
 

@@ -33,7 +33,7 @@
     });
   }
 
-  function createRow(name = '') {
+  function createRow(name = '', description = '') {
     const row = document.createElement('article');
     row.className = 'skill-editor-row';
     const heading = document.createElement('div');
@@ -73,7 +73,19 @@
     nameInput.placeholder = 'e.g. Power BI';
     nameInput.value = name;
     nameLabel.append(nameTitle, nameInput);
-    row.append(heading, nameLabel);
+    const descriptionLabel = document.createElement('label');
+    descriptionLabel.className = 'skill-description-field';
+    const descriptionTitle = document.createElement('span');
+    descriptionTitle.textContent = 'Professional application (optional)';
+    const descriptionInput = document.createElement('textarea');
+    descriptionInput.className = 'skill-description';
+    descriptionInput.rows = 3;
+    descriptionInput.maxLength = 300;
+    descriptionInput.placeholder = 'How you apply this skill in real projects, e.g. Build executive dashboards and reusable KPI measures.';
+    descriptionInput.value = description;
+    descriptionInput.setAttribute('aria-label', 'Professional application for ' + (name || 'new skill'));
+    descriptionLabel.append(descriptionTitle, descriptionInput);
+    row.append(heading, nameLabel, descriptionLabel);
     list.appendChild(row);
     refreshPositions();
     return row;
@@ -82,12 +94,13 @@
   function load(profile) {
     list.replaceChildren();
     const skills = Array.isArray(profile?.skills) ? profile.skills : [];
-    for (const name of skills) {
+    if (skills.length > 80) announce('Only the first 80 skills can be managed here.', true);
+    for (const name of skills.slice(0, 80)) {
       if (typeof name !== 'string') continue;
-      createRow(name);
+      createRow(name, typeof profile.skill_descriptions?.[name] === 'string' ? profile.skill_descriptions[name] : '');
     }
     if (!skills.length) announce('No skills yet. Click Add skill to create your first one.');
-    else status.hidden = true;
+    else if (skills.length <= 80) status.hidden = true;
   }
 
   // The main dashboard initializes asynchronously; support either load order.
@@ -113,6 +126,7 @@
     const rows = [...list.querySelectorAll('.skill-editor-row')];
     const names = [];
     const seen = new Set();
+    const descriptions = {};
     for (const row of rows) {
       const name = row.querySelector('.skill-name').value.trim();
       if (!name) {
@@ -128,7 +142,10 @@
       }
       seen.add(identity);
       names.push(name);
+      const description = row.querySelector('.skill-description').value.trim();
+      if (description) descriptions[name] = description;
     }
+    if (!window.supabaseClient || !window.PORTFOLIO_CONFIG?.ownerEmail) { announce('Admin configuration is missing. Check your Supabase settings.', true); return; }
     saveButton.disabled = true;
     announce('Saving skills…');
     try {
@@ -139,9 +156,9 @@
       }
       const { data, error } = await window.supabaseClient
         .from('portfolio_profile')
-        .update({ skills: names, updated_at: new Date().toISOString() })
+        .update({ skills: names, skill_descriptions: descriptions, updated_at: new Date().toISOString() })
         .eq('id', 'main')
-        .select('id,skills');
+        .select('id,skills,skill_descriptions');
       if (error) {
         throw error;
       }

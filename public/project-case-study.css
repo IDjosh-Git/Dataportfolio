@@ -1,0 +1,9 @@
+/* Complete project summaries and readable long-form case studies */
+#projects .project-body > p { display:block !important; -webkit-line-clamp:unset !important; line-clamp:unset !important; max-height:none !important; overflow:visible !important; white-space:pre-line; overflow-wrap:anywhere; }
+.project-details .project-details-content { display:grid; gap:16px; padding:4px 0 10px; }
+.project-details .project-case-section { min-width:0; }
+.project-details .project-case-section h4 { font-size:.88rem; font-weight:800; color:var(--theme-ink); margin:0 0 8px; }
+.project-details .project-case-text p { display:block !important; margin:0 0 10px !important; max-height:none !important; line-clamp:unset !important; -webkit-line-clamp:unset !important; overflow:visible !important; white-space:pre-wrap; line-height:1.7; overflow-wrap:anywhere; }
+.project-case-links { display:flex; flex-wrap:wrap; gap:10px; }
+.project-case-links a { max-width:100%; overflow-wrap:anywhere; }
+@media(max-width:600px) { .project-details .project-details-content {gap:12px;} .project-case-links {flex-direction:column; align-items:stretch;} .project-case-links a {text-align:center;} }
