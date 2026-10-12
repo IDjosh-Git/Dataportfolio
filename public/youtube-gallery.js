@@ -144,7 +144,8 @@
       preview.type = 'button'; preview.className = 'youtube-preview';
       preview.setAttribute('aria-label', `Play ${video.title} on YouTube · ${categoryLabel}`);
       const img = document.createElement('img');
-      img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      img.src = `https://i.ytimg.com/vi/${id}/sddefault.jpg`;
+      img.addEventListener('error', () => { if (!img.dataset.fallback) { img.dataset.fallback = '1'; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } }, {once:true});
       img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       const play = document.createElement('span'); play.className = 'youtube-play';
       play.setAttribute('aria-hidden','true'); play.setAttribute('data-youtube-brand','play');

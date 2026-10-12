@@ -1,0 +1,55 @@
+/* YouTube showcase refresh: cinematic 16:9 thumbnails, high-contrast controls,
+   readable metadata, mobile-first accessibility and reduced motion. */
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-grid {gap:clamp(14px,2.4vw,25px);padding:14px 3px 26px;align-items:stretch;}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card {
+ display:flex;flex-direction:column;aspect-ratio:auto;height:auto;min-height:0;
+ flex:0 0 min(560px,calc(50% - 13px));overflow:hidden;
+ border:1px solid var(--theme-line,rgba(255,255,255,.16));border-radius:22px;
+ background:var(--theme-surface,#1b2736);box-shadow:0 12px 35px rgba(0,0,0,.15);
+ transition:transform .23s ease,box-shadow .23s ease,border-color .23s ease;
+}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel :is(.youtube-preview,.youtube-player) {
+ display:block;position:relative;flex:none;width:100%;height:auto;aspect-ratio:16/9;
+ min-height:0;border:0;border-radius:0;overflow:hidden;background:#111b27;
+}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-preview {cursor:pointer;isolation:isolate;padding:0;}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-preview img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(1.05);transition:transform .42s ease,filter .42s ease;}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-preview::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 36%,rgba(0,0,0,.30));pointer-events:none;}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-play {
+ position:absolute;left:50%;top:50%;display:grid;place-items:center;transform:translate(-50%,-50%);
+ width:72px;height:52px;border:1px solid rgba(255,255,255,.35);border-radius:16px;
+ background:#ed232a;color:white;box-shadow:0 12px 35px rgba(0,0,0,.3);z-index:3;
+}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-category {z-index:3;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(7px);}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card-copy {
+ flex:1;min-height:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+ padding:clamp(17px,2vw,24px);background:transparent;
+}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card-copy h3 {
+ display:block;max-width:100%;margin:0;color:var(--theme-ink,#fff);
+ font-size:clamp(1.05rem,1.5vw,1.27rem);line-height:1.35;font-weight:750;
+ letter-spacing:-.015em;overflow-wrap:anywhere;white-space:normal;-webkit-line-clamp:unset;line-clamp:unset;
+}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card-copy p {
+ display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;
+ margin:0;max-width:100%;font-size:.9rem;line-height:1.6;color:var(--theme-muted,#b8c5d3);overflow:hidden;
+}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card-copy a {
+ margin-top:auto;padding-top:9px;min-height:40px;display:inline-flex;align-items:center;
+ color:var(--theme-ink,#fff);font-size:.85rem;font-weight:750;text-decoration:underline;text-underline-offset:5px;
+}
+html[data-theme] body:not(.owner-body) #youtube .youtube-carousel :is(.youtube-preview,.youtube-card-copy a):focus-visible,
+html[data-theme] body:not(.owner-body) #youtube .youtube-nav-button:focus-visible {outline:3px solid var(--theme-accent,#ffc36f);outline-offset:-4px;}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card:hover {transform:translateY(-4px);box-shadow:0 22px 48px rgba(0,0,0,.22);border-color:var(--theme-accent,#e5a97a);}
+ html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card:hover img {transform:scale(1.045);}
+ html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card:hover .youtube-play {transform:translate(-50%,-50%) scale(1.06);}
+}
+@media(max-width:900px){html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card {flex-basis:min(500px,72%);}}
+@media(max-width:640px){
+ html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card {flex-basis:88%;border-radius:17px;}
+ html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card-copy {padding:17px;gap:8px;}
+ html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-play {width:62px;height:46px;border-radius:13px;}
+}
+@media(max-width:390px){html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card {flex-basis:91%;}}
+@media(prefers-reduced-motion:reduce){html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-card,html[data-theme] body:not(.owner-body) #youtube .youtube-carousel .youtube-preview img {transition:none!important;transform:none!important;}}
