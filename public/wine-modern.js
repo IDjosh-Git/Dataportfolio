@@ -23,7 +23,7 @@
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function redraw(){
     const query=input.value.trim().toLocaleLowerCase();
-    const resolved=sections.map(x=>({ ...x, label:document.querySelector('.nav-links a[href="#' + x.id + '"]')?.textContent.trim() || x.label }));
+    const resolved=sections.map(x=>({ ...x, label:(document.querySelector('.nav-links a[href="#' + x.id + '"] .nav-link-title') || document.querySelector('.nav-links a[href="#' + x.id + '"]'))?.textContent.trim() || x.label }));
     results=resolved.filter(x=>`${x.label} ${x.hint}`.toLocaleLowerCase().includes(query));
     activeIndex=Math.max(0,Math.min(activeIndex,results.length-1));
     list.innerHTML=results.length?results.map((item,i)=>`<button class="wine-command-item" id="wine-item-${i}" role="option" aria-selected="${i===activeIndex}" data-id="${esc(item.id)}" data-active="${i===activeIndex}"><span class="wine-command-icon" aria-hidden="true">${esc(item.glyph)}</span><span><strong>${esc(item.label)}</strong><small>${esc(item.hint)}</small></span><span class="wine-command-arrow" aria-hidden="true">↗</span></button>`).join(''):'<div class="wine-command-empty">No matching sections. Try “projects”, “YouTube”, or “contact”.</div>';
