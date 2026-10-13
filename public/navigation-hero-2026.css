@@ -221,3 +221,40 @@ html[data-theme="light"][data-palette] body:not(.owner-body) main .hero .hero-ac
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
 }
+
+/* Hero layout refinement: measured spacing and balanced content/card proportions. */
+@media (min-width: 901px) {
+ html body:not(.owner-body) main .hero {padding-top:clamp(30px,4vw,58px)!important;padding-bottom:clamp(48px,5vw,78px)!important;}
+ html body:not(.owner-body) main .hero .container.hero-grid {grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;column-gap:clamp(20px,2.65vw,42px)!important;align-items:center!important;}
+ html body:not(.owner-body) main .hero-intro {padding-top:0!important;}
+ html body:not(.owner-body) main .hero-right {margin:0!important;max-width:none!important;align-self:center!important;}
+ html body:not(.owner-body) main .hero h1 {font-size:clamp(3.05rem,4.6vw,5.35rem)!important;margin-bottom:19px!important;}
+ html body:not(.owner-body) main .hero-strengths {margin-top:26px!important;padding-top:19px!important;}
+}
+html body:not(.owner-body) main .hero-intro-kicker {margin-bottom:15px!important;gap:0!important;}
+html body:not(.owner-body) main .hero-intro-kicker .eyebrow {font-weight:800!important;}
+html body:not(.owner-body) main .strength-list > span {font-size:0!important;}
+html body:not(.owner-body) main .strength-list > span strong {font-size:.86rem!important;}
+html body:not(.owner-body) main .hero-right .profile-card {box-shadow:0 16px 44px rgba(0,0,0,.12)!important;}
+html body:not(.owner-body) main .hero-right .hero-visual-label {padding-bottom:9px!important;}
+html body:not(.owner-body) .mobile-link-number {display:none!important;}
+@media (min-width: 901px) and (max-width: 1150px) {
+ html body:not(.owner-body) main .hero .container.hero-grid {grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;column-gap:22px!important;}
+ html body:not(.owner-body) main .hero h1 {font-size:clamp(2.7rem,4.4vw,4.2rem)!important;}
+}
+@media (max-width: 900px) {
+ html body:not(.owner-body) main .hero {padding:32px 0 52px!important;}
+ html body:not(.owner-body) main .hero .container.hero-grid {grid-template-columns:minmax(0,1fr)!important;gap:clamp(20px,3vw,30px)!important;}
+ html body:not(.owner-body) main .hero-intro {padding-top:0!important;}
+ html body:not(.owner-body) main .hero-strengths {margin-top:24px!important;}
+ html body:not(.owner-body) main .hero-right {margin:0 auto!important;max-width:600px!important;}
+}
+@media (max-width: 600px) {
+ html body:not(.owner-body) main .hero {padding-top:24px!important;}
+ html body:not(.owner-body) main .hero .container.hero-grid {gap:22px!important;}
+ html body:not(.owner-body) main .hero h1 {font-size:clamp(2.55rem,9.3vw,3.65rem)!important;}
+ html body:not(.owner-body) main .hero-actions {margin-top:22px!important;}
+ html body:not(.owner-body) main .hero-strengths {margin-top:22px!important;}
+ html body:not(.owner-body) main .strength-list {gap:5px!important;}
+ html body:not(.owner-body) main .strength-list>span+span {padding-left:9px!important;}
+}
