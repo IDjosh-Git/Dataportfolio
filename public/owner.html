@@ -1299,11 +1299,12 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="owner-headings.css?v=4" />
   <link rel="stylesheet" href="owner-redesign.css?v=1" />
   <link rel="stylesheet" href="owner-console.css?v=4" />
-  <link rel="stylesheet" href="admin-experience.css?v=1" />
+  <link rel="stylesheet" href="admin-experience.css?v=2" />
   <link rel="stylesheet" href="owner-palette.css?v=5" />
   <link rel="stylesheet" href="theme-integrity.css?v=1" />
   <link rel="stylesheet" href="qa-youtube-logo.css?v=1" />
   <link rel="stylesheet" href="owner-modern.css?v=1" />
+  <link rel="stylesheet" href="admin-navigation-2026.css?v=2" />
 </head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -1384,20 +1385,26 @@ button { cursor: pointer; }
         </div>
       </div>
 
+      <button class="admin-mobile-nav-toggle" id="adminMobileNavToggle" type="button" aria-expanded="false" aria-controls="adminNavigationRail"><span aria-hidden="true">☰</span> <span>Browse dashboard sections</span><span class="admin-mobile-current" id="adminMobileCurrent">Profile</span><span class="admin-mobile-chevron" aria-hidden="true">⌄</span></button>
+      <aside class="admin-navigation-rail" id="adminNavigationRail" aria-label="Admin navigation">
+        <div class="admin-rail-brand"><span class="admin-rail-mark" aria-hidden="true">◈</span><div><strong>Workspace</strong><small>Manage your portfolio</small></div></div>
+        <div class="admin-rail-caption">NAVIGATION</div>
       <div class="admin-workspace-tools" aria-label="Dashboard shortcuts">
         <div class="admin-workspace-search"><span aria-hidden="true">⌕</span><label class="sr-only" for="adminSectionSearch">Find a dashboard section</label><input id="adminSectionSearch" type="search" placeholder="Find a section… (e.g. projects, skills, videos)" autocomplete="off" aria-describedby="adminSearchHint"><kbd>/</kbd></div>
         <span id="adminSearchHint" class="admin-search-hint">Choose a section below to edit your website</span>
       </div>
       <div class="admin-current-location" aria-live="polite"><span class="admin-location-dot"></span><span id="adminCurrentSection">Profile</span><span class="admin-location-helper">· Website workspace</span></div>
       <div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
-        <button class="tab-btn active" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile" tabindex="0" data-tab="profile"><span class="tab-index" aria-hidden="true">01</span><span class="tab-label">Profile</span></button>
-        <button class="tab-btn" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about"><span class="tab-index" aria-hidden="true">02</span><span class="tab-label">About Me</span></button>
-        <button class="tab-btn" id="tab-headings" type="button" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings"><span class="tab-index" aria-hidden="true">03</span><span class="tab-label">Website Content</span></button>
-        <button class="tab-btn" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span class="tab-index" aria-hidden="true">04</span><span class="tab-label">Skills &amp; descriptions</span></button>
-        <button class="tab-btn" type="button" id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project"><span class="tab-index" aria-hidden="true">05</span><span class="tab-label">Add / Edit Project</span></button>
-        <button class="tab-btn" id="tab-manage" type="button" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage"><span class="tab-index" aria-hidden="true">06</span><span class="tab-label">Manage Projects</span></button>
-        <button id="youtubeTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube"><span class="tab-index" aria-hidden="true">07</span><span class="tab-label">YouTube videos</span></button>
+        <button class="tab-btn active" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile" tabindex="0" data-tab="profile"><span class="admin-nav-icon" aria-hidden="true">♙</span><span class="tab-label">Profile</span></button>
+        <button class="tab-btn" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about"><span class="admin-nav-icon" aria-hidden="true">✧</span><span class="tab-label">About Me</span></button>
+        <button class="tab-btn" id="tab-headings" type="button" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings"><span class="admin-nav-icon" aria-hidden="true">☷</span><span class="tab-label">Website Content</span></button>
+        <button class="tab-btn" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span class="admin-nav-icon" aria-hidden="true">◈</span><span class="tab-label">Skills &amp; descriptions</span></button>
+        <button class="tab-btn" type="button" id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project"><span class="admin-nav-icon" aria-hidden="true">＋</span><span class="tab-label">Add / Edit Project</span></button>
+        <button class="tab-btn" id="tab-manage" type="button" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage"><span class="admin-nav-icon" aria-hidden="true">▤</span><span class="tab-label">Manage Projects</span></button>
+        <button id="youtubeTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube"><span class="admin-nav-icon" aria-hidden="true">▷</span><span class="tab-label">YouTube videos</span></button>
       </div>
+      <div class="admin-rail-footer"><span class="admin-rail-footer-dot" aria-hidden="true"></span> Owner workspace</div>
+      </aside>
 
       <section class="tab-page active" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" data-page="profile">
         <div class="admin-section-heading">
@@ -1685,7 +1692,8 @@ button { cursor: pointer; }
     </section>
   </main>
 
-  <script src="admin-experience.js?v=1" defer></script>
+  <script src="admin-experience.js?v=2" defer></script>
+  <script src="admin-navigation-2026.js?v=2" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     window.PORTFOLIO_CONFIG = {
