@@ -1299,6 +1299,7 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="owner-headings.css?v=4" />
   <link rel="stylesheet" href="owner-redesign.css?v=1" />
   <link rel="stylesheet" href="owner-console.css?v=4" />
+  <link rel="stylesheet" href="admin-experience.css?v=1" />
   <link rel="stylesheet" href="owner-palette.css?v=5" />
   <link rel="stylesheet" href="theme-integrity.css?v=1" />
   <link rel="stylesheet" href="qa-youtube-logo.css?v=1" />
@@ -1383,6 +1384,11 @@ button { cursor: pointer; }
         </div>
       </div>
 
+      <div class="admin-workspace-tools" aria-label="Dashboard shortcuts">
+        <div class="admin-workspace-search"><span aria-hidden="true">⌕</span><label class="sr-only" for="adminSectionSearch">Find a dashboard section</label><input id="adminSectionSearch" type="search" placeholder="Find a section… (e.g. projects, skills, videos)" autocomplete="off" aria-describedby="adminSearchHint"><kbd>/</kbd></div>
+        <span id="adminSearchHint" class="admin-search-hint">Choose a section below to edit your website</span>
+      </div>
+      <div class="admin-current-location" aria-live="polite"><span class="admin-location-dot"></span><span id="adminCurrentSection">Profile</span><span class="admin-location-helper">· Website workspace</span></div>
       <div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
         <button class="tab-btn active" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile" tabindex="0" data-tab="profile"><span class="tab-index" aria-hidden="true">01</span><span class="tab-label">Profile</span></button>
         <button class="tab-btn" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about"><span class="tab-index" aria-hidden="true">02</span><span class="tab-label">About Me</span></button>
@@ -1675,9 +1681,11 @@ button { cursor: pointer; }
       </section>
 
       <p id="adminMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="adminToast" class="admin-toast" role="status" aria-live="polite" hidden></div>
     </section>
   </main>
 
+  <script src="admin-experience.js?v=1" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     window.PORTFOLIO_CONFIG = {

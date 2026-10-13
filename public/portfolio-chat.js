@@ -290,63 +290,45 @@
   }
  }
 
- function renderQuestionExplorer(){
-  const categories=$('aiQuestionCategories'),bank=$('aiQuestionBank'),count=$('aiQuestionCount');
-  if(!categories||!bank)return;
-  const categoryNames=['Popular',...new Set(QUESTION_LIBRARY.map(q=>q.category))];
-  const categoryIcons={Popular:'✦',About:'◉',Projects:'▦','Power BI':'⬡','Data prep':'⇄',Analytics:'◫',Services:'↗',Learning:'▤'};
-  let current='Popular';
-
-  function drawQuestions(){
-   const items=current==='Popular'?QUESTION_LIBRARY.filter(q=>q.popular):QUESTION_LIBRARY.filter(q=>q.category===current);
-   if(count)count.textContent=`${items.length} shown · ${QUESTION_LIBRARY.length} total`;
-   bank.replaceChildren(...items.map((item,index)=>{
-    const button=document.createElement('button');
-    button.type='button';button.className='ai-question';button.dataset.aiPrompt=item.text;
-    button.setAttribute('aria-label',`Ask: ${item.text}`);
-
-    const icon=document.createElement('span');
-    icon.className='ai-question-card-icon';
-    icon.setAttribute('aria-hidden','true');
-    icon.textContent=categoryIcons[item.category]||'✦';
-
-    const text=document.createElement('span');
-    text.className='ai-question-card-text';
-    text.textContent=item.text;
-
-    const arrow=document.createElement('span');
-    arrow.className='ai-question-card-arrow';
-    arrow.setAttribute('aria-hidden','true');
-    arrow.textContent='↗';
-
-    button.append(icon,text,arrow);
-    button.addEventListener('click',()=>ask(item.text));
-    return button;
-   }));
-   bank.scrollTop=0;
+ function attachAutocomplete(field, list){
+  if(!field||!list)return;
+  let active=-1,results=[];
+  field.setAttribute('aria-autocomplete','list');
+  field.setAttribute('aria-controls',list.id);
+  const close=()=>{list.hidden=true;list.replaceChildren();field.removeAttribute('aria-activedescendant');active=-1;};
+  const match=query=>{
+   const words=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+   if(!words.length)return [];
+   return QUESTION_LIBRARY.map((item,i)=>({...item,i})).filter(item=>words.every(w=>(item.text+' '+item.category).toLocaleLowerCase().includes(w))).sort((a,b)=>(Number(b.popular)-Number(a.popular))||(a.text.length-b.text.length)).slice(0,5);
+  };
+  function highlight(){
+   [...list.children].forEach((el,i)=>{el.setAttribute('aria-selected',String(i===active));if(i===active)field.setAttribute('aria-activedescendant',el.id);});
+   if(active<0)field.removeAttribute('aria-activedescendant');
   }
-  function drawCategories(){
-   categories.replaceChildren(...categoryNames.map(name=>{
-    const button=document.createElement('button');
-    button.type='button';button.className='ai-question-category';
-    button.setAttribute('aria-pressed',String(name===current));
-    button.setAttribute('aria-label',`Show ${name} questions`);
-
-    const icon=document.createElement('span');
-    icon.className='ai-category-icon';
-    icon.setAttribute('aria-hidden','true');
-    icon.textContent=categoryIcons[name]||'✦';
-
-    const label=document.createElement('span');
-    label.className='ai-category-label';
-    label.textContent=name;
-
-    button.append(icon,label);
-    button.addEventListener('click',()=>{current=name;drawCategories();drawQuestions();});
-    return button;
-   }));
+  function draw(){
+   results=match(field.value);active=-1;
+   if(!results.length){close();return;}
+   list.replaceChildren(...results.map((item,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='ai-auto-option';b.id=list.id+'-option-'+i;b.setAttribute('role','option');b.setAttribute('aria-selected','false');
+    const icon=document.createElement('span');icon.className='ai-auto-icon';icon.setAttribute('aria-hidden','true');icon.textContent='↗';
+    const content=document.createElement('span');content.className='ai-auto-text';content.textContent=item.text;
+    const category=document.createElement('small');category.textContent=item.category;
+    b.append(icon,content,category);
+    b.addEventListener('mousedown',e=>e.preventDefault());
+    b.addEventListener('click',()=>{field.value=item.text;close();field.focus();});
+    return b;
+   }));list.hidden=false;
   }
-  drawCategories();drawQuestions();
+  field.addEventListener('input',draw);
+  field.addEventListener('keydown',e=>{
+   if(list.hidden)return;
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+results.length)%results.length;highlight();}
+   else if(e.key==='Escape'){e.preventDefault();close();}
+   else if(e.key==='Tab'){close();}
+   else if(e.key==='Enter'&&active>=0){e.preventDefault();field.value=results[active].text;close();}
+  });
+  field.addEventListener('blur',()=>setTimeout(()=>{if(!list.contains(document.activeElement))close();},130));
+  return close;
  }
 
  // The large page composer and floating chat window both use the same answer engine.
@@ -370,7 +352,8 @@
  $('aiSuggestionRow')?.replaceChildren(...quickQuestions.map(text=>{
    const b=document.createElement('button');b.type='button';b.textContent=text;b.title=text;b.addEventListener('click',()=>ask(text));return b;
  }));
- renderQuestionExplorer();
+ attachAutocomplete(inlineInput,$('aiInlineAutocomplete'));
+ attachAutocomplete(input,$('aiChatAutocomplete'));
 
  bubble('Welcome! Ask me about Idowu’s work, projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to contact him. I can also explain how I would approach common analytics problems step by step.','bot');
 
