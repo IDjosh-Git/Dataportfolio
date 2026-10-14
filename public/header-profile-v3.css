@@ -11,13 +11,18 @@ html body:not(.owner-body) .site-header .menu-btn {padding:0!important;flex:none
 html body:not(.owner-body) .site-header .menu-icon {place-items:center;}
 html body:not(.owner-body) .site-header .mobile-panel {min-width:0;}
 
-/* Spacious editorial composition at every desktop width. */
+/* Wider, proportional hero: keep text and portrait close without wasted side gutters. */
 html body:not(.owner-body) main .hero .container.hero-grid {
-  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
-  gap:clamp(32px,4.4vw,70px)!important;align-items:center!important;
-  max-width:1320px!important;
+  width:min(1700px,calc(100% - clamp(32px,5.5vw,96px)))!important;
+  max-width:1700px!important;
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)!important;
+  column-gap:clamp(22px,2.55vw,42px)!important;
+  row-gap:28px!important;
+  align-items:center!important;
+  margin-inline:auto!important;
 }
-html body:not(.owner-body) main .hero-right {width:100%!important;max-width:600px!important;min-width:0;margin:0!important;justify-self:end!important;}
+html body:not(.owner-body) main .hero-intro {min-width:0!important;max-width:none!important;}
+html body:not(.owner-body) main .hero-right {width:100%!important;max-width:none!important;min-width:0;margin:0!important;justify-self:stretch!important;}
 html body:not(.owner-body) main .hero-right .hero-visual-label {display:flex!important;align-items:center!important;gap:15px!important;margin:0 0 11px!important;padding:0 3px!important;font-size:.68rem!important;letter-spacing:.11em!important;line-height:1.4!important;}
 html body:not(.owner-body) main .hero-right .hero-visual-label>span:first-child {min-width:0;}
 html body:not(.owner-body) main .hero-right .profile-label-line {flex:1;height:1px;min-width:10px;background:var(--nh-border);}
@@ -29,7 +34,7 @@ html body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 {
   transform:none!important;
 }
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .profile-feature {
-  display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+  display:grid!important;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)!important;
   align-items:stretch!important;min-width:0!important;gap:0!important;
 }
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo {
@@ -77,12 +82,12 @@ html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-ca
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .portrait-ribbon span:last-child {font-size:1.15rem!important;color:var(--nh-accent);}
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .profile-meta {
   min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
-  gap:0!important;padding:23px clamp(17px,2vw,28px)!important;margin:0!important;background:transparent!important;
+  gap:0!important;padding:clamp(24px,2.1vw,34px)!important;margin:0!important;background:transparent!important;
 }
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .profile-eyebrow {display:flex;align-items:center;gap:8px;font-size:.63rem;font-weight:850;letter-spacing:.115em;color:var(--nh-accent);line-height:1.4;margin-bottom:13px;}
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .profile-eyebrow span {width:7px;height:7px;flex:none;border-radius:50%;background:var(--nh-accent);}
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .profile-main {display:block!important;margin:0!important;padding:0!important;}
-html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .profile-main h2 {font-size:clamp(1.36rem,1.7vw,1.72rem)!important;line-height:1.18!important;letter-spacing:-.045em!important;margin:0!important;overflow-wrap:break-word!important;word-break:normal!important;text-wrap:pretty;}
+html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .profile-main h2 {font-size:clamp(1.48rem,1.9vw,1.92rem)!important;line-height:1.18!important;letter-spacing:-.045em!important;margin:0!important;overflow-wrap:break-word!important;word-break:normal!important;text-wrap:pretty;}
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .profile-main p {margin:9px 0 0!important;font-size:clamp(.82rem,1vw,.91rem)!important;line-height:1.55!important;overflow-wrap:break-word!important;word-break:normal!important;}
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .meta-pills {margin:18px 0!important;display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:7px!important;}
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 :is(.status-pill,.mini-pill) {font-size:.69rem!important;line-height:1.45!important;padding:7px 10px!important;min-width:0!important;max-width:100%!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;}
@@ -109,9 +114,9 @@ html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-ca
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .tag-row {flex:0 1 200px!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;min-width:0!important;margin:0!important;align-items:center!important;}
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .tag {font-size:.65rem!important;line-height:1.3!important;padding:6px 9px!important;margin:0!important;white-space:normal!important;}
 
-@media (max-width:1180px) {
-  html body:not(.owner-body) main .hero .container.hero-grid {grid-template-columns:minmax(0,1fr)!important;max-width:760px!important;gap:32px!important;}
-  html body:not(.owner-body) main .hero-right {width:100%!important;max-width:760px!important;justify-self:stretch!important;margin:0 auto!important;}
+@media (max-width:1080px) {
+  html body:not(.owner-body) main .hero .container.hero-grid {grid-template-columns:minmax(0,1fr)!important;width:min(780px,calc(100% - 44px))!important;max-width:780px!important;gap:32px!important;}
+  html body:not(.owner-body) main .hero-right {width:100%!important;max-width:780px!important;justify-self:stretch!important;margin:0 auto!important;}
   html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo {min-height:310px!important;}
   html body:not(.owner-body) main .hero h1 {max-width:760px!important;}
 }
@@ -185,12 +190,47 @@ html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-ca
   html body:not(.owner-body) .site-header .menu-icon i,html[data-theme] body:not(.owner-body) .site-header .nav-shell {transition:none!important;}
 }
 
-/* Final safeguards against older theme-specific portrait and navigation rules. */
-html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo .avatar-shell,
-html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo .avatar-ring,
-html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo .avatar-frame {width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;}
+/* Portrait fills its frame on larger screens; on phones the entire photo remains visible. */
+@media (min-width:601px) {
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo .avatar-shell,
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo .avatar-ring,
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo .avatar-frame {width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;}
+}
 html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 #publicProfilePlaceholder span {display:none!important;}
 @media (min-width:1181px) {
   html[data-theme] body:not(.owner-body) main .hero h1 {font-size:clamp(3.15rem,4.55vw,4.55rem)!important;line-height:1.105!important;}
   html[data-theme] body:not(.owner-body) main .hero-strengths {margin-top:27px!important;}
+}
+
+
+/* Small-screen portraits use the photograph's natural ratio, not a crop. */
+@media (max-width:600px) {
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo {
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    aspect-ratio:auto!important;padding:clamp(10px,3vw,16px)!important;
+    overflow:hidden!important;
+  }
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo .avatar-shell,
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo .avatar-ring,
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .photo .avatar-frame {
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    max-width:100%!important;max-height:none!important;aspect-ratio:auto!important;
+    margin:0!important;padding:0!important;
+  }
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 #publicProfileImage {
+    display:block;width:100%!important;height:auto!important;max-height:none!important;
+    aspect-ratio:auto!important;object-fit:contain!important;object-position:center center!important;
+    border-radius:15px!important;
+  }
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 #publicProfileImage:not([src]),
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 #publicProfileImage[src=""] {display:none!important;}
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 #publicProfilePlaceholder {
+    min-height:clamp(210px,70vw,310px)!important;padding:26px 16px!important;
+  }
+  html[data-theme] body:not(.owner-body) main .hero-right .profile-card.profile-card-v3 .portrait-ribbon {
+    position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+    width:100%!important;max-width:100%!important;margin-top:9px!important;
+    padding:10px 12px!important;box-shadow:none!important;
+  }
 }
