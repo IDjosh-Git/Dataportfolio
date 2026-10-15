@@ -28,13 +28,13 @@ html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-cover {
   margin:0;
   overflow:hidden;
   border-radius:0;
-  background:linear-gradient(130deg,#244960,#667c98 60%,#c98d63);
+  background:linear-gradient(130deg,var(--site-panel-3),var(--site-accent-2) 60%,var(--site-accent-soft));
 }
 html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-cover::after {
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(180deg,transparent 58%,rgba(10,20,32,.42));
+  background:linear-gradient(180deg,transparent 58%,rgb(var(--site-shadow-rgb) / .42));
   pointer-events:none;
 }
 html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-cover img {
