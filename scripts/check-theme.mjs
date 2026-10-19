@@ -8,9 +8,12 @@ const palette = read('public', 'site-palette.css');
 const admin = read('public', 'owner-palette.css');
 const final = read('public', 'theme-unified-final.css');
 const ais = read('public', 'portfolio-assistant-modern.css');
-
+const casePage = read('public','case-study.html');
+assert(casePage.includes('case-study.js') && casePage.includes('data-palette-picker'), 'case-study page missing scripts or theme control');
+assert(read('public','index.html').includes('solara-featured.js'), 'featured runway script missing');
+assert(read('public','index.html').includes('case-study.html?id='), 'missing direct case-study routes');
 for (const [label, css] of [['site',palette],['owner',admin]]) {
-  for (const mode of ['light', 'dark']) for (const color of ['wine', 'blue']) {
+  for (const mode of ['light', 'dark']) for (const color of ['wine', 'blue', 'orange', 'solara']) {
     const marker = `data-palette="${color}"`;
     assert(css.includes(marker), `${label} CSS missing ${color}`);
     if (mode === 'light') assert(css.includes(`data-theme="light"][${marker}]`), `${label} CSS missing light ${color}`);
@@ -20,13 +23,18 @@ for (const page of ['index.html', 'owner.html', 'reset-password.html']) {
   const html = read('public', page);
   const style = [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
   assert(style.length>1, `${page} has no stylesheet chain`);
-  assert(style.at(-1).includes('theme-unified-final.css'), `${page}: unified theme must be the last stylesheet`);
+  const unifiedIndex = style.findIndex(tag => tag.includes('theme-unified-final.css'));
+  assert(unifiedIndex >= 0, `${page}: unified theme CSS is missing`);
+  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css']);
+  const laterLayers = style.slice(unifiedIndex + 1).map(tag => tag.match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
+  assert(laterLayers.every(layer => allowedFinalLayers.has(layer)), `${page}: unexpected CSS appears after unified theme`);
   for (const match of html.matchAll(/<link[^>]+href=["']([^"']+)["']/gi)) {
     const href = match[1].split('?')[0];
     if (/^(https?:|data:|\/\/)/.test(href)) continue;
     assert(existsSync(join(root,'public',href)), `${page}: missing asset ${href}`);
   }
   assert(html.includes('idowu-portfolio-palette'), `${page}: missing palette persistence`);
+  assert(html.includes('orange') && html.includes('solara'), `${page}: four palettes missing`);
   assert.equal(html,read('site',page), `${page}: Netlify and Vercel copies disagree`);
 }
 for (const filename of ['theme-unified-final.css','portfolio-assistant-modern.css','selected-work-fullbleed.css','professional-contact-modern.css']) {
@@ -38,4 +46,4 @@ for(const term of ['#ai #aiInlineInput','featured-project-cover::after','profess
 for (const hardcoded of ['#f7f9ff','#5766c7','#293956','#e4eaff','#e1e6f3']) {
   assert(!ais.includes(hardcoded), `AI section contains legacy lavender style ${hardcoded}`);
 }
-console.log('Theme checks passed: 4 palette/mode combinations, 3 entry pages, mirrored deployments, component coverage and legacy AI colour cleanup.');
+console.log('Theme checks passed: 8 palette/mode combinations, 3 entry pages, mirrored deployments, component coverage and legacy AI colour cleanup.');

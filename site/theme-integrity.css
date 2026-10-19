@@ -1,8 +1,8 @@
 /*
   THEME INTEGRITY LOCK
-  Loaded after every other stylesheet. It does not introduce a third palette;
+  Loaded after every other stylesheet. It supports the three palettes;
   it guarantees that interactive chrome and browser-native accents follow the
-  currently selected Wine or Blue tokens.
+  currently selected Wine, Blue or Orange tokens.
 */
 html[data-palette] body:not(.owner-body) {
   accent-color: var(--site-accent-2);
@@ -46,7 +46,7 @@ html[data-palette] .owner-body *::-webkit-scrollbar-track {
   background: var(--admin-bg);
 }
 
-/* Keep the two palette samples distinct inside the picker; everything else
+/* Keep the three palette samples distinct inside the picker; everything else
    in the picker inherits the active theme. */
 .palette-swatch[data-swatch="wine"] {
   background: linear-gradient(135deg, #7b304c, #e0a2b8) !important;
@@ -64,3 +64,5 @@ html[data-palette] .owner-body *::-webkit-scrollbar-track {
     animation-iteration-count: 1 !important;
   }
 }
+
+.palette-swatch[data-swatch="orange"]{background:linear-gradient(135deg,#ffae5c,#d96819 55%,#87370b)!important}

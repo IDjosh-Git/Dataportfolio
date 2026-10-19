@@ -1,12 +1,12 @@
 /*
-  IDOWU PORTFOLIO — TWO-PALETTE THEME SYSTEM
+  IDOWU PORTFOLIO — FOUR-PALETTE THEME SYSTEM
   -------------------------------------------
   This file is intentionally loaded LAST on the public site.
   It converts older wine-specific rules into semantic theme tokens so the
   selected palette applies consistently across navigation, hero, cards,
   projects, YouTube, AI chat, forms, footer, hover/focus states and overlays.
 
-  Supported palettes: wine | blue
+  Supported palettes: wine | blue | orange | solara
   Supported modes:    dark | light
 */
 
@@ -55,6 +55,26 @@ html[data-palette="blue"] body:not(.owner-body) {
   --site-shadow-rgb: 3 7 33;
 }
 
+/* ---------- DARK: ORANGE / EDITORIAL — warm, confident and high contrast ---------- */
+html[data-palette="orange"] body:not(.owner-body) {
+  --site-bg:#15120f; --site-bg-2:#201b16; --site-panel:#261e18;
+  --site-panel-2:#32261e; --site-panel-3:#513525; --site-field:#1a1612;
+  --site-line:#594332; --site-line-strong:#91613e;
+  --site-accent:#ff9a43; --site-accent-soft:#ffd0a5;
+  --site-accent-2:#b84d10; --site-accent-strong:#b24c16;
+  --site-copy:#ead9ca; --site-muted:#bea895; --site-ink:#fff9f2;
+  --site-hero:#1b1612; --site-on-accent:#ffffff; --site-shadow-rgb:26 14 7;
+}
+
+/* ---------- DARK: SOLARA EDITORIAL — cinematic charcoal and lime ---------- */
+html[data-palette="solara"] body:not(.owner-body) {
+ --site-bg:#0d1311;--site-bg-2:#141c19;--site-panel:#18211e;--site-panel-2:#202c25;
+ --site-panel-3:#2d3b2e;--site-field:#111915;--site-line:#34443a;--site-line-strong:#5a6d52;
+ --site-accent:#d4f477;--site-accent-soft:#e4f8b3;--site-accent-2:#accf50;--site-accent-strong:#8cb42b;
+ --site-copy:#d3dfd5;--site-muted:#a5b6a9;--site-ink:#f4f7ed;--site-hero:#101815;
+ --site-on-accent:#111a12;--site-shadow-rgb:6 15 11;
+}
+
 /* ---------- LIGHT: WINE ---------- */
 html[data-theme="light"][data-palette="wine"] body:not(.owner-body) {
   --site-bg: #fbf6f8;
@@ -97,6 +117,26 @@ html[data-theme="light"][data-palette="blue"] body:not(.owner-body) {
   --site-hero: #eef1ff;
   --site-on-accent: #ffffff;
   --site-shadow-rgb: 45 56 145;
+}
+
+/* ---------- LIGHT: ORANGE / EDITORIAL ---------- */
+html[data-theme="light"][data-palette="orange"] body:not(.owner-body) {
+  --site-bg:#fffaf3; --site-bg-2:#f8eee1; --site-panel:#fffdfa;
+  --site-panel-2:#f9e8d7; --site-panel-3:#f3d5b8; --site-field:#ffffff;
+  --site-line:#e9cdb3; --site-line-strong:#cc9d79;
+  --site-accent:#b94c0f; --site-accent-soft:#a33f11;
+  --site-accent-2:#a7440c; --site-accent-strong:#903708;
+  --site-copy:#594435; --site-muted:#775e4d; --site-ink:#251a13;
+  --site-hero:#fff1df; --site-on-accent:#ffffff; --site-shadow-rgb:78 38 13;
+}
+
+/* ---------- LIGHT: SOLARA — stone neutral with forest/lime accents ---------- */
+html[data-theme="light"][data-palette="solara"] body:not(.owner-body) {
+ --site-bg:#f7f8f2;--site-bg-2:#eff1e8;--site-panel:#ffffff;--site-panel-2:#eaf0dc;
+ --site-panel-3:#dce7ca;--site-field:#ffffff;--site-line:#cbd8bd;--site-line-strong:#aabb91;
+ --site-accent:#456a25;--site-accent-soft:#527a30;--site-accent-2:#375d21;--site-accent-strong:#284717;
+ --site-copy:#425344;--site-muted:#667866;--site-ink:#172318;--site-hero:#f0f3e8;
+ --site-on-accent:#ffffff;--site-shadow-rgb:35 63 37;
 }
 
 /* ---------- Legacy-variable bridge ----------

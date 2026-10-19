@@ -3,12 +3,14 @@
   const root = document.documentElement;
   const metaByPalette = {
     wine: { dark: '#0b070a', light: '#fbf6f8' },
-    blue: { dark: '#080b22', light: '#f7f8ff' }
+    blue: { dark: '#080b22', light: '#f7f8ff' },
+    orange: { dark: '#15120f', light: '#fffaf3' },
+    solara: { dark: '#0d1311', light: '#f7f8f2' }
   };
 
   function normalizedPalette(value) {
     if (value === 'midnight') return 'blue';
-    return value === 'blue' ? 'blue' : 'wine';
+    return ['wine','blue','orange','solara'].includes(value) ? value : 'wine';
   }
 
   function preferred() {
@@ -48,7 +50,7 @@
     window.dispatchEvent(new CustomEvent('owner-theme-updated'));
   }
 
-  // Keep old “midnight” preferences compatible while enforcing the two-theme system.
+  // Keep old “midnight” preferences compatible while enforcing the four-theme system.
   const normalized = normalizedPalette(root.dataset.palette);
   if (root.dataset.palette !== normalized) root.dataset.palette = normalized;
 

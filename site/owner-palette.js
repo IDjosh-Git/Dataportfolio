@@ -5,10 +5,10 @@
   const picker = document.querySelector('[data-palette-picker]');
   if (!picker) return;
 
-  const allowed = ['wine', 'blue'];
-  const labels = { wine: 'Wine', blue: 'Blue' };
-  const darkMeta = { wine: '#0b070a', blue: '#080b22' };
-  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff' };
+  const allowed = ['wine', 'blue', 'orange', 'solara'];
+  const labels = { wine: 'Wine', blue: 'Blue', orange: 'Orange', solara: 'Solara' };
+  const darkMeta = { wine: '#0b070a', blue: '#080b22', orange: '#15120f', solara: '#0d1311' };
+  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f7f8f2' };
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];
@@ -39,7 +39,7 @@
     choices.forEach((choice) => {
       const active = choice.dataset.paletteChoice === value;
       choice.dataset.active = String(active);
-      choice.setAttribute('aria-selected', String(active));
+      choice.setAttribute('aria-checked', String(active));
     });
 
     const current = toggle.querySelector('[data-palette-current]');
@@ -47,6 +47,8 @@
     const icon = toggle.querySelector('.palette-toggle-icon');
     if (icon) icon.dataset.palette = value;
     updateMetaColor(value);
+    const favicon = document.getElementById('themeFavicon');
+    if (favicon) favicon.href = `assets/portfolio-mark-${value}.svg`;
 
     if (persist) {
       try { localStorage.setItem('idowu-portfolio-palette', value); } catch (_) { /* storage disabled */ }
@@ -79,7 +81,12 @@
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') close();
+    if (event.key === 'Escape') { if (!menu.hidden) { close(); toggle.focus(); } }
+    if (['ArrowDown','ArrowUp'].includes(event.key) && choices.includes(document.activeElement)) {
+      event.preventDefault();
+      const pos = choices.indexOf(document.activeElement);
+      choices[(pos + (event.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length].focus();
+    }
     if (event.key === 'ArrowDown' && document.activeElement === toggle) {
       event.preventDefault();
       open();
@@ -87,4 +94,5 @@
   });
 
   window.addEventListener('owner-theme-updated', () => updateMetaColor(root.dataset.palette || 'wine'));
+  window.addEventListener('storage', (event) => { if (event.key === 'idowu-portfolio-palette') setPalette(event.newValue, false); });
 })();

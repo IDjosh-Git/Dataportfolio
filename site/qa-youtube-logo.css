@@ -725,3 +725,18 @@ html[data-palette="wine"] body:not(.owner-body) .brand-mark .theme-logo-blue {
     max-height: calc(100dvh - 14px - env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* Orange brand mark: never show an old palette logo behind the current one. */
+html[data-palette="orange"] body:not(.owner-body) .brand-mark .theme-logo-orange,
+html[data-palette="orange"] .owner-login-mark .theme-logo-orange {display:block!important}
+html[data-palette="orange"] :is(.brand-mark,.owner-login-mark) :is(.theme-logo-wine,.theme-logo-blue){display:none!important}
+html[data-palette="orange"] body:not(.owner-body) .brand-mark,
+html[data-palette="orange"] .owner-body .owner-login-mark{
+ background:linear-gradient(140deg,#e87924,#8e3909)!important;border-color:#e99a5e!important;
+ box-shadow:0 10px 28px rgb(144 62 14 / .23)!important;
+}
+
+/* Fourth palette logo resolution across public header and owner login */
+html[data-palette="solara"] :is(.brand-mark,.owner-login-mark) .theme-logo-solara {display:block!important}
+html[data-palette="solara"] :is(.brand-mark,.owner-login-mark) :is(.theme-logo-wine,.theme-logo-blue,.theme-logo-orange){display:none!important}
+html:not([data-palette="solara"]) :is(.brand-mark,.owner-login-mark) .theme-logo-solara {display:none!important}

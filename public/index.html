@@ -9,7 +9,7 @@
 <meta content="Data Analyst, Power BI Developer, business intelligence, analytics dashboards, DAX" name="keywords"/>
 <meta content="#0b070a" name="theme-color"/>
 <script>if ((new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'||new URLSearchParams(location.search).get('type')==='recovery')&&location.pathname!='/reset-password.html')location.replace('/reset-password.html'+location.search+location.hash);</script>
-<script>try{const v=localStorage.getItem('idowu-portfolio-theme');let p=localStorage.getItem('idowu-portfolio-palette');if(p==='midnight')p='blue';document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';document.documentElement.dataset.palette=(p==='wine'||p==='blue')?p:'wine';}catch(_){document.documentElement.dataset.theme='dark';document.documentElement.dataset.palette='wine';}</script>
+<script>try{const v=localStorage.getItem('idowu-portfolio-theme');let p=localStorage.getItem('idowu-portfolio-palette');if(p==='midnight')p='blue';document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';document.documentElement.dataset.palette=(p==='wine'||p==='blue'||p==='orange'||p==='solara')?p:'wine';}catch(_){document.documentElement.dataset.theme='dark';document.documentElement.dataset.palette='wine';}</script>
 <meta content="website" property="og:type"/>
 <meta content="Idowu Joshua Portfolio" property="og:site_name"/>
 <meta content="Idowu Joshua | Data Analyst &amp; Power BI Developer" property="og:title"/>
@@ -18,7 +18,7 @@
 <meta content="Idowu Joshua | Data Analyst &amp; Power BI Developer" name="twitter:title"/>
 <meta content="Explore Power BI dashboards, data projects, and business intelligence skills by Idowu Joshua." name="twitter:description"/>
 <link href="assets/portfolio-mark-wine.svg" id="themeFavicon" rel="icon" type="image/svg+xml"/>
-<script>try{document.getElementById('themeFavicon').href='assets/portfolio-mark-'+(document.documentElement.dataset.palette==='blue'?'blue':'wine')+'.svg';}catch(_){}</script>
+<script>try{document.getElementById('themeFavicon').href='assets/portfolio-mark-'+(['wine','blue','orange','solara'].includes(document.documentElement.dataset.palette)?document.documentElement.dataset.palette:'wine')+'.svg';}catch(_){}</script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -828,9 +828,9 @@
 <link href="light-polish.css?v=2" rel="stylesheet"/>
 <link href="featured-image.css?v=1" rel="stylesheet"/>
 <link href="profile-size.css?v=2" rel="stylesheet"/>
-<link href="site-palette.css?v=5" rel="stylesheet"/>
-<link href="theme-integrity.css?v=1" rel="stylesheet"/>
-<link href="qa-youtube-logo.css?v=2" rel="stylesheet"/>
+<link href="site-palette.css?v=20261019-3" rel="stylesheet"/>
+<link href="theme-integrity.css?v=20261019-3" rel="stylesheet"/>
+<link href="qa-youtube-logo.css?v=20261019-3" rel="stylesheet"/>
 <link href="homepage-structure.css?v=1" rel="stylesheet"/>
 <link href="project-case-study.css?v=1" rel="stylesheet"/>
 <link href="selected-work-fullbleed.css?v=1" rel="stylesheet"/>
@@ -843,7 +843,11 @@
 <link href="navigation-hero-2026.css?v=6" rel="stylesheet"/><link rel="stylesheet" href="responsive-layout-final.css?v=1" /><link rel="stylesheet" href="header-profile-v3.css?v=4" />
   <link rel="stylesheet" href="theme-unified-final.css?v=1" />
 <link rel="stylesheet" href="portfolio-2026-refresh.css?v=1" />
-<link rel="stylesheet" href="spotlight-creative.css?v=3"/>
+<link rel="stylesheet" href="spotlight-creative.css?v=20261019-spotlight2"/>
+<link rel="stylesheet" href="editorial-restructure.css?v=20261019-1"/>
+<link rel="stylesheet" href="theme-three-palette.css?v=20261019-3"/>
+<link rel="stylesheet" href="solara-theme.css?v=20261019-1"/>
+<link rel="stylesheet" href="solara-featured.css?v=20261019-1"/>
 </head>
 <body>
 <svg aria-hidden="true" class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol fill="none" id="social-github" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M9 19c-4.2 1.3-4.8-2-6.6-2.4M15 22v-3.9a3.4 3.4 0 0 0-.95-2.68c3.15-.35 6.45-1.56 6.45-6.95A5.4 5.4 0 0 0 19 4.8 5 5 0 0 0 18.91 1S17.72.64 15 3a13.6 13.6 0 0 0-7 0C5.28.64 4.09 1 4.09 1A5 5 0 0 0 4 4.8a5.4 5.4 0 0 0-1.5 3.67c0 5.36 3.27 6.6 6.41 6.95A3.4 3.4 0 0 0 8 18.1V22"></path></symbol><symbol fill="none" id="social-linkedin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="20" rx="3" width="20" x="2" y="2"></rect><path d="M7 10v7M7 7v.01M11 17v-7h3v1a3 3 0 0 1 5 2.4V17M11 13v-3"></path></symbol><symbol fill="none" id="social-whatsapp" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M4 17.4 2.5 22l5-1.4A9.3 9.3 0 1 0 4 17.4Z"></path><path d="M9 8c.4-.6.9-.3 1.1.1l.7 1.7-.7 1.1a8 8 0 0 0 3.1 3.1l1.1-.7 1.7.7c.5.2.7.8.2 1.2-.7.6-1.7 1.1-2.6.8C10 15 8 13 7.5 10c-.1-.8.7-1.6 1.5-2Z"></path></symbol><symbol fill="none" id="social-mail" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="14" rx="2" width="18.6" x="2.7" y="5"></rect><path d="m3 7 9 6 9-6"></path></symbol><symbol fill="none" id="social-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M7.5 2.8H5.1a2 2 0 0 0-2 2C3.1 14 10 21 19.2 21a2 2 0 0 0 2-2v-2.4l-5.1-2-2.3 2.2a15 15 0 0 1-6.5-6.5l2.2-2.3Z"></path></symbol><symbol fill="none" id="social-resume" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M6 2h9l4 4v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"></path><path d="M14 2v5h5M8 12h8M8 16h8"></path></symbol><symbol fill="none" id="social-external" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></symbol></defs></svg>
@@ -862,18 +866,31 @@
 <span aria-hidden="true" class="brand-mark">
 <img alt="" class="theme-logo theme-logo-wine" decoding="async" height="48" src="assets/portfolio-mark-wine.svg" width="48"/>
 <img alt="" class="theme-logo theme-logo-blue" decoding="async" height="48" src="assets/portfolio-mark-blue.svg" width="48"/>
+<img alt="" class="theme-logo theme-logo-orange" decoding="async" height="48" src="assets/portfolio-mark-orange.svg" width="48"/>
+<img alt="" class="theme-logo theme-logo-solara" decoding="async" height="48" src="assets/portfolio-mark-solara.svg" width="48"/>
 </span>
 <span class="brand-copy"><strong data-profile-name="">Idowu Joshua</strong><small data-site-copy="branding.tagline">Data Analysis Portfolio</small></span>
 </a>
 <nav aria-label="Primary navigation" class="nav-links">
 <a data-nav-home="" href="#home"><span class="nav-link-title">Home</span></a>
 <a href="#projects"><span class="nav-link-title" data-site-copy="navigation.projects">Projects</span></a>
+<a href="#what-i-do"><span class="nav-link-title">Services</span></a>
 <a href="#about"><span class="nav-link-title" data-site-copy="navigation.about">About</span></a>
 <a href="#youtube"><span class="nav-link-title" data-site-copy="navigation.youtube">YouTube</span></a>
 <a href="#contact"><span class="nav-link-title" data-site-copy="navigation.contact">Contact</span></a>
 </nav>
 <div class="nav-actions">
 <button aria-controls="wineCommand" aria-haspopup="dialog" aria-label="Search portfolio sections" class="quick-nav-trigger" id="wineQuickNav" title="Search sections (Ctrl+K)" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<div class="palette-picker portfolio-palette-picker" data-palette-picker>
+  <button class="palette-toggle portfolio-palette-toggle" type="button" data-palette-toggle aria-label="Choose portfolio color theme" aria-expanded="false" aria-controls="publicPaletteMenu" title="Choose color theme"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span></button>
+  <div class="palette-menu" id="publicPaletteMenu" data-palette-menu role="radiogroup" aria-label="Portfolio color palettes" hidden>
+    <div class="palette-menu-heading">Choose color theme</div>
+    <button class="palette-choice" type="button" data-palette-choice="wine" role="radio" aria-checked="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Elegant and expressive</small></span></button>
+    <button class="palette-choice" type="button" data-palette-choice="blue" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"></span><span><strong>Blue</strong><small>Focused and contemporary</small></span></button>
+    <button class="palette-choice" type="button" data-palette-choice="orange" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="orange" aria-hidden="true"></span><span><strong>Orange</strong><small>Warm editorial palette</small></span></button>
+    <button class="palette-choice" type="button" data-palette-choice="solara" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="solara" aria-hidden="true"></span><span><strong>Solara</strong><small>Cinematic charcoal &amp; lime</small></span></button>
+  </div>
+</div>
 <button aria-label="Switch color mode" aria-pressed="false" class="theme-switch" data-theme-switch="" title="Switch color mode" type="button"><span aria-hidden="true" data-theme-icon="">☀</span><span data-theme-label="">Light mode</span></button>
 <a class="btn btn-primary btn-small nav-contact" href="#contact"><span data-site-copy="branding.navButton">Let's Talk</span><span aria-hidden="true" class="nav-contact-arrow">↗</span></a>
 <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuBtn" type="button"><span aria-hidden="true" class="menu-icon"><i></i><i></i><i></i></span></button>
@@ -883,6 +900,7 @@
 <div class="mobile-panel-heading"><span>Explore portfolio</span><small>Choose a section</small></div>
 <a href="#home"><span>Home</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="#projects"><span data-site-copy="navigation.projects">Projects</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="#what-i-do"><span>Services</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="#about"><span data-site-copy="navigation.about">About</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="#youtube"><span data-site-copy="navigation.youtube">YouTube</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="#contact"><span data-site-copy="navigation.contact">Contact</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
@@ -948,6 +966,34 @@
   </div>
 </div>
 </section>
+
+<section class="portfolio-offer" aria-labelledby="portfolioOfferHeading" id="what-i-do">
+  <div class="container portfolio-offer-inner">
+    <div class="portfolio-offer-heading">
+      <span class="offer-eyebrow"><span aria-hidden="true" class="offer-eyebrow-mark"></span> WHAT I DO</span>
+      <h2 id="portfolioOfferHeading">From complex data to <em>clear decisions.</em></h2>
+      <p>Practical analytics built to answer business questions, not simply display numbers.</p>
+    </div>
+    <div class="offer-grid">
+      <a class="offer-item" href="#projects">
+        <span class="offer-number">01 /</span><span class="offer-glyph" aria-hidden="true">◫</span>
+        <strong>Dashboard experiences <span aria-hidden="true">↗</span></strong>
+        <span>Power BI reports, executive KPIs and visual storytelling that make performance easier to understand.</span>
+      </a>
+      <a class="offer-item" href="#process">
+        <span class="offer-number">02 /</span><span class="offer-glyph" aria-hidden="true">⌘</span>
+        <strong>Data models &amp; DAX <span aria-hidden="true">↗</span></strong>
+        <span>Reliable semantic models, reusable calculations and thoughtful reporting architecture.</span>
+      </a>
+      <a class="offer-item" href="#contact">
+        <span class="offer-number">03 /</span><span class="offer-glyph" aria-hidden="true">↗</span>
+        <strong>Analysis for action <span aria-hidden="true">↗</span></strong>
+        <span>Decision-ready insights, reporting improvements and collaborative delivery.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="featuredWorkHeading" class="featured-work" id="featured-work">
 <div class="container">
 <div class="featured-work-head reveal">
@@ -955,17 +1001,19 @@
 <span class="eyebrow">SELECTED WORK</span>
 <h2 id="featuredWorkHeading">Proof of work, not just promises.</h2>
 </div>
-<p>Discover a new project spotlight every Monday, selected from the published portfolio. Explore the full project library below.</p>
+<p>One project in focus, refreshed every Monday. Explore the thinking, tools and results behind the work.</p>
 </div>
-<div class="spotlight-status" aria-label="Weekly project spotlight"><span class="spotlight-live"><span class="spotlight-pulse" aria-hidden="true"></span> THIS WEEK'S SPOTLIGHT</span><span class="spotlight-countdown" id="spotlightCountdown" aria-live="off"></span></div>
 <article aria-live="polite" class="featured-project-card reveal" id="featuredProjectCard">
-<div class="featured-project-cover" data-featured="cover"><div class="featured-project-media-shell"><img alt="Featured project cover" class="featured-project-image" data-featured="image" decoding="async" hidden="" loading="lazy"/></div><span class="featured-project-cover-label">SPOTLIGHT THIS WEEK</span><div class="featured-project-cover-copy"><strong data-featured="title">DealDeck Sales Performance</strong><span class="featured-project-cover-note">Spotlight this week</span></div></div>
+<div class="featured-project-cover" data-featured="cover">
+  <div class="featured-project-media-shell"><img alt="DealDeck Sales Performance project cover" class="featured-project-image" data-featured="image" decoding="async" hidden loading="lazy"/></div>
+  <div class="spotlight-topline"><span class="featured-project-cover-label">SPOTLIGHT THIS WEEK</span><a class="spotlight-project-hit" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb" data-featured="cover-link" aria-label="Read full case study: DealDeck Sales Performance"></a><span class="spotlight-countdown" id="spotlightCountdown" aria-live="off">New project every Monday</span></div>
+</div>
 <div class="featured-project-content">
 <div class="featured-project-kicker"><span class="chip" data-featured="category">Dashboard</span><span class="uploaded-badge">Published case study</span></div>
 <h3 data-featured="title">DealDeck Sales Performance</h3>
 <p data-featured="summary">A Power BI executive sales dashboard tracking YTD revenue, COGS, gross profit, and margin trends across online, mobile, and marketplace sales channels, with month-over-month growth benchmarking.</p>
 <div class="featured-project-tools" data-featured="tools">Power BI • DAX • Semantic Modeling • SVG</div>
-<div class="featured-project-actions"><a class="btn btn-primary btn-small" href="#projects">Explore all projects ↗</a><a class="btn btn-ghost btn-small" href="#contact">Discuss a similar dashboard</a></div>
+<div class="featured-project-actions"><a class="btn btn-primary btn-small" data-featured="primary-action" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb">Read full case study ↗</a><a class="btn btn-ghost btn-small" href="#projects">Explore all projects ↗</a></div>
 </div>
 </article>
 </div>
@@ -980,6 +1028,11 @@
 <p data-site-copy="projects.subtitle">
             Find the right case study by category, tool or keyword. Built to show both the work and the thinking behind it.
           </p>
+</div>
+<div class="portfolio-gallery-intro"><span>ANALYTICS / DASHBOARDS / REPORTING</span><span>Explore practical work by category or keyword</span></div>
+<div class="solara-runway" id="solaraFeatured" aria-label="Featured case studies">
+  <div class="solara-runway-intro"><span class="solara-section-tag">01 / FEATURED WORK</span><h3>Work that tells the <em>whole story.</em></h3><p>Selected dashboards and analytics projects, presented as immersive case studies. Open any project to explore its full details.</p></div>
+  <div class="solara-runway-shell"><aside class="solara-project-rail" aria-label="Featured project progress"><span class="solara-rail-label">SELECTED WORK</span><strong><span id="solaraActiveNumber">01</span> <span class="solara-rail-slash">/</span> <span id="solaraProjectTotal">04</span></strong><div class="solara-rail-progress" id="solaraRailProgress"></div><span class="solara-rail-hint">SCROLL TO EXPLORE ↓</span></aside><div class="solara-runway-list" id="solaraRunwayList"><p class="solara-loading">Loading featured projects…</p></div></div>
 </div>
 <div class="project-toolbar reveal">
 <div class="toolbar-label" aria-hidden="true">FILTER YOUR VIEW <span>↘</span></div>
@@ -1814,55 +1867,45 @@
       }
 
       function setProjectDetails(card, project = {}) {
-        let details = card.querySelector(".project-details");
-        if (!details) {
-          details = document.createElement("details");
-          details.className = "project-details";
-          const trigger = document.createElement("summary");
-          trigger.textContent = "Read further — full case study";
-          const content = document.createElement("div");
-          content.className = "project-details-content";
-          details.append(trigger, content);
-          details.addEventListener("toggle", () => {
-            trigger.textContent = details.open ? "Show less" : "Read further — full case study";
-          });
-          const tools = card.querySelector(".project-tools");
-          const actions = card.querySelector(".project-actions");
-          card.querySelector(".project-body")?.insertBefore(details, tools || actions || null);
+        // Dedicated project pages replace the old inline details widget.
+        card.querySelector(".project-details")?.remove();
+        const id = String(project.id || card.dataset.liveProjectId || card.dataset.projectId || "");
+        if (!id) return;
+        const href = "case-study.html?id=" + encodeURIComponent(id);
+        const cover = card.querySelector(".project-cover");
+        if (cover) {
+          let link = cover.querySelector(".solara-cover-link");
+          if (!link) {
+            link = document.createElement("a");
+            link.className = "solara-cover-link";
+            cover.appendChild(link);
+          }
+          link.href = href;
+          link.setAttribute("aria-label", "Read full case study: " + (project.title || card.querySelector(".project-body h3")?.textContent || "Project"));
         }
-        const content = details.querySelector(".project-details-content");
-        if (!content) return;
-        content.replaceChildren();
-        const addSection = (label, value) => {
-          const clean = String(value || "").trim();
-          if (!clean) return;
-          const section = document.createElement("section");
-          section.className = "project-case-section";
-          const heading = document.createElement("h4");
-          heading.textContent = label;
-          const body = document.createElement("div");
-          body.className = "project-case-text";
-          clean.split(/\n\s*\n/).filter(Boolean).forEach(paragraph => {
-            const line = document.createElement("p");
-            line.textContent = paragraph.trim();
-            body.appendChild(line);
-          });
-          section.append(heading, body);
-          content.appendChild(section);
-        };
-        addSection("Project overview", project.summary);
-        addSection("Full project details", project.description || "A detailed case study has not been added yet.");
-        const metadata = [
-          project.category ? `Category: ${project.category}` : "",
-          project.project_date ? `Date: ${project.project_date}` : "",
-          Array.isArray(project.tools) && project.tools.length ? `Tools: ${project.tools.join(" • ")}` : ""
-        ].filter(Boolean).join("\n");
-        addSection("Project information", metadata);
-        const links = document.createElement("div");
-        links.className = "project-case-links";
-        if (project.report_path) links.appendChild(createActionButton("View project report ↗", publicStorageUrl(project.report_path), "primary"));
-        if (project.external_url) links.appendChild(createActionButton("Visit live project ↗", project.external_url, "secondary"));
-        if (links.children.length) content.appendChild(links);
+        const heading = card.querySelector(".project-body h3");
+        if (heading) {
+          let titleLink = heading.querySelector(".solara-title-link");
+          if (!titleLink) {
+            titleLink = document.createElement("a");
+            titleLink.className = "solara-title-link";
+            titleLink.textContent = heading.textContent.trim();
+            heading.replaceChildren(titleLink);
+          }
+          titleLink.href = href;
+          titleLink.textContent = project.title || titleLink.textContent;
+        }
+        const actions = card.querySelector(".project-actions");
+        if (actions) {
+          let link = actions.querySelector(".solara-case-link");
+          if (!link) {
+            link = document.createElement("a");
+            link.className = "project-btn primary solara-case-link";
+            link.textContent = "View case study ↗";
+            actions.prepend(link);
+          }
+          link.href = href;
+        }
       }
 
       document.querySelectorAll("#publicProjectsGrid .project").forEach(card => setProjectDetails(card, {}));
@@ -1900,12 +1943,13 @@
         if (actionsEl) {
           actionsEl.innerHTML = "";
           if (project.report_path) {
-            actionsEl.appendChild(createActionButton("Open Report ↗", publicStorageUrl(project.report_path), "primary"));
+            actionsEl.appendChild(createActionButton("Open Report ↗", publicStorageUrl(project.report_path), "secondary"));
           }
           if (project.external_url) {
             actionsEl.appendChild(createActionButton("Live Project ↗", project.external_url, "secondary"));
           }
         }
+        setProjectDetails(card, project);
       }
 
       function createUploadedProjectCard(project) {
@@ -1993,7 +2037,7 @@
         const days = Math.floor(ms / 86400000);
         const hours = Math.floor((ms % 86400000) / 3600000);
         const label = document.getElementById("spotlightCountdown");
-        if (label) label.textContent = "Next rotation in " + days + "d " + hours + "h";
+        if (label) label.textContent = "Next in " + days + "d " + hours + "h";
       }
 
       function renderFeaturedProject(project) {
@@ -2015,10 +2059,22 @@
         card.querySelectorAll('[data-featured="title"]').forEach(function (el) { el.textContent = title; });
         const categoryEl = card.querySelector('[data-featured="category"]');
         if (categoryEl) categoryEl.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+        const coverLink = card.querySelector('[data-featured="cover-link"]');
+        if (coverLink) {
+          coverLink.href = "case-study.html?id=" + encodeURIComponent(String(project.id || ""));
+          coverLink.setAttribute("aria-label", "Read full case study: " + title);
+        }
         const summaryEl = card.querySelector('[data-featured="summary"]');
         if (summaryEl) summaryEl.textContent = summary;
         const toolsEl = card.querySelector('[data-featured="tools"]');
         if (toolsEl) toolsEl.textContent = tools;
+        const primaryAction = card.querySelector('[data-featured="primary-action"]');
+        if (primaryAction) {
+          primaryAction.removeAttribute("target");
+          primaryAction.removeAttribute("rel");
+          primaryAction.href = "case-study.html?id=" + encodeURIComponent(String(project.id || ""));
+          primaryAction.textContent = "Read full case study ↗";
+        }
         const coverEl = card.querySelector('[data-featured="cover"]');
         if (coverEl) {
           const imageUrl = project.cover_path ? publicStorageUrl(project.cover_path) : "";
@@ -2035,7 +2091,15 @@
           if (imageUrl) {
             const escapedUrl = String(imageUrl).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\\r\\n]/g, "");
             coverEl.style.setProperty("--featured-cover-image", 'url("' + escapedUrl + '")');
-            if (imageEl) imageEl.src = imageUrl;
+            if (imageEl) {
+              imageEl.onerror = function () {
+                imageEl.hidden = true;
+                coverEl.classList.remove("has-image");
+                card.classList.remove("has-featured-image");
+                coverEl.style.removeProperty("--featured-cover-image");
+              };
+              imageEl.src = imageUrl;
+            }
           }
         }
       }
@@ -2097,6 +2161,9 @@
           });
 
           grid.replaceChildren(...orderedCards);
+          grid.querySelectorAll(".project").forEach(card => setProjectDetails(card, publishedById.get(String(card.dataset.liveProjectId)) || {}));
+          if (window.portfolioSolaraRunway) window.portfolioSolaraRunway.render(projects);
+          window.dispatchEvent(new CustomEvent("portfolio-projects-loaded", { detail: { projects } }));
 
           filterProjects(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
           updateProjectCountFromGrid();
@@ -2278,7 +2345,9 @@
   </script>
 <script defer="" src="site-headings.js?v=3"></script>
 <script defer="" src="youtube-gallery.js?v=4"></script>
-<script defer="" src="ui-enhancements.js?v=3"></script>
+<script defer="" src="ui-enhancements.js?v=20261019-3"></script>
+<script defer="" src="owner-palette.js?v=4"></script>
+<script defer src="solara-featured.js?v=20261019-1"></script>
 <script defer="" src="wine-modern.js?v=3"></script>
 <script defer="" src="portfolio-chat.js?v=6"></script>
 <script defer="" src="contact.js"></script>

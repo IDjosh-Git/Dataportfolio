@@ -1,5 +1,5 @@
-/* Unified Wine / Blue theme: loaded LAST on every public and owner page.
-   4 modes: dark-wine, light-wine, dark-blue, light-blue.
+/* Unified theme foundation for Wine, Blue and Orange.
+   Six modes: light/dark across all three palettes.
    All visual surfaces use semantic theme tokens; error indicators remain red. */
 html[data-theme="light"]{color-scheme:light}
 html[data-theme="dark"]{color-scheme:dark}

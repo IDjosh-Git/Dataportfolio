@@ -6,9 +6,9 @@
   <title>Owner Dashboard | Idowu Joshua Portfolio</title>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
-  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');let p=localStorage.getItem('idowu-portfolio-palette');if(p==='midnight')p='blue';document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';document.documentElement.dataset.palette=(p==='wine'||p==='blue')?p:'wine';}catch(_){document.documentElement.dataset.theme='dark';document.documentElement.dataset.palette='wine';}</script>
+  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');let p=localStorage.getItem('idowu-portfolio-palette');if(p==='midnight')p='blue';document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';document.documentElement.dataset.palette=(p==='wine'||p==='blue'||p==='orange'||p==='solara')?p:'wine';}catch(_){document.documentElement.dataset.theme='dark';document.documentElement.dataset.palette='wine';}</script>
   <link id="themeFavicon" rel="icon" href="assets/portfolio-mark-wine.svg" type="image/svg+xml" />
-  <script>try{document.getElementById('themeFavicon').href='assets/portfolio-mark-'+(document.documentElement.dataset.palette==='blue'?'blue':'wine')+'.svg';}catch(_){}</script>
+  <script>try{document.getElementById('themeFavicon').href='assets/portfolio-mark-'+(['wine','blue','orange','solara'].includes(document.documentElement.dataset.palette)?document.documentElement.dataset.palette:'wine')+'.svg';}catch(_){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1300,13 +1300,15 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="owner-redesign.css?v=1" />
   <link rel="stylesheet" href="owner-console.css?v=4" />
   <link rel="stylesheet" href="admin-experience.css?v=2" />
-  <link rel="stylesheet" href="owner-palette.css?v=5" />
-  <link rel="stylesheet" href="theme-integrity.css?v=1" />
-  <link rel="stylesheet" href="qa-youtube-logo.css?v=1" />
+  <link rel="stylesheet" href="owner-palette.css?v=20261019-3" />
+  <link rel="stylesheet" href="theme-integrity.css?v=20261019-3" />
+  <link rel="stylesheet" href="qa-youtube-logo.css?v=20261019-3" />
   <link rel="stylesheet" href="owner-modern.css?v=1" />
   <link rel="stylesheet" href="admin-navigation-2026.css?v=2" />
 <link rel="stylesheet" href="responsive-layout-final.css?v=1" />
   <link rel="stylesheet" href="theme-unified-final.css?v=1" />
+  <link rel="stylesheet" href="admin-workspace-premium.css?v=20261019-3" />
+<link rel="stylesheet" href="solara-theme.css?v=20261019-1" />
 </head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -1318,10 +1320,12 @@ button { cursor: pointer; }
     <button class="theme-switch" type="button" data-theme-switch aria-label="Switch color mode" aria-pressed="false" title="Switch color mode"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light mode</span></button>
     <div class="palette-picker" data-palette-picker>
       <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" title="Choose website color theme"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span></button>
-      <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="listbox" aria-label="Choose website color theme" hidden>
+      <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="radiogroup" aria-label="Choose website color theme" hidden>
         <div class="palette-menu-heading">Website color theme</div>
-        <button class="palette-choice" type="button" data-palette-choice="wine" role="option" aria-selected="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
-        <button class="palette-choice" type="button" data-palette-choice="blue" role="option" aria-selected="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"></span><span><strong>Blue</strong><small>Hercules-inspired royal blue</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="wine" role="radio" aria-checked="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="blue" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"></span><span><strong>Blue</strong><small>Focused and contemporary</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="orange" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="orange" aria-hidden="true"></span><span><strong>Orange</strong><small>Warm editorial portfolio theme</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="solara" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="solara" aria-hidden="true"></span><span><strong>Solara</strong><small>Cinematic charcoal &amp; lime</small></span></button>
       </div>
     </div>
   </div>
@@ -1332,6 +1336,8 @@ button { cursor: pointer; }
           <div class="owner-login-mark" aria-hidden="true">
             <img class="theme-logo theme-logo-wine" src="assets/portfolio-mark-wine.svg" alt="" width="54" height="54" decoding="async">
             <img class="theme-logo theme-logo-blue" src="assets/portfolio-mark-blue.svg" alt="" width="54" height="54" decoding="async">
+<img class="theme-logo theme-logo-orange" src="assets/portfolio-mark-orange.svg" alt="" width="54" height="54" decoding="async">
+<img class="theme-logo theme-logo-solara" src="assets/portfolio-mark-solara.svg" alt="" width="54" height="54" decoding="async">
           </div>
           <div class="auth-brand-wordmark"><strong>IDOWU JOSHUA</strong><span>PORTFOLIO MANAGER</span></div>
         </div>
@@ -1376,9 +1382,9 @@ button { cursor: pointer; }
     <section id="adminPanel" class="owner-panel admin-panel hidden" aria-labelledby="adminTitle">
       <div class="admin-top">
         <div>
-          <span class="eyebrow">PORTFOLIO CONTROL ROOM</span>
-          <h1 id="adminTitle">Portfolio Manager</h1>
-          <p>Manage your public profile, projects, site content, skills, and videos from one workspace.</p>
+          <span class="eyebrow">PRIVATE CONTENT WORKSPACE</span>
+          <h1 id="adminTitle">Portfolio Studio</h1>
+          <p>A focused place to manage, refine and publish your data analytics portfolio.</p>
         </div>
         <div class="admin-top-actions">
           <span class="admin-privacy-pill">OWNER ONLY</span>
@@ -1387,7 +1393,7 @@ button { cursor: pointer; }
         </div>
       </div>
 
-      <button class="admin-mobile-nav-toggle" id="adminMobileNavToggle" type="button" aria-expanded="false" aria-controls="adminNavigationRail"><span aria-hidden="true">☰</span> <span>Browse dashboard sections</span><span class="admin-mobile-current" id="adminMobileCurrent">Profile</span><span class="admin-mobile-chevron" aria-hidden="true">⌄</span></button>
+      <button class="admin-mobile-nav-toggle" id="adminMobileNavToggle" type="button" aria-expanded="false" aria-controls="adminNavigationRail"><span aria-hidden="true">☰</span> <span>Browse dashboard sections</span><span class="admin-mobile-current" id="adminMobileCurrent">Overview</span><span class="admin-mobile-chevron" aria-hidden="true">⌄</span></button>
       <aside class="admin-navigation-rail" id="adminNavigationRail" aria-label="Admin navigation">
         <div class="admin-rail-brand"><span class="admin-rail-mark" aria-hidden="true">◈</span><div><strong>Workspace</strong><small>Manage your portfolio</small></div></div>
         <div class="admin-rail-caption">NAVIGATION</div>
@@ -1395,20 +1401,49 @@ button { cursor: pointer; }
         <div class="admin-workspace-search"><span aria-hidden="true">⌕</span><label class="sr-only" for="adminSectionSearch">Find a dashboard section</label><input id="adminSectionSearch" type="search" placeholder="Find a section… (e.g. projects, skills, videos)" autocomplete="off" aria-describedby="adminSearchHint"><kbd>/</kbd></div>
         <span id="adminSearchHint" class="admin-search-hint">Choose a section below to edit your website</span>
       </div>
-      <div class="admin-current-location" aria-live="polite"><span class="admin-location-dot"></span><span id="adminCurrentSection">Profile</span><span class="admin-location-helper">· Website workspace</span></div>
+      <div class="admin-current-location" aria-live="polite"><span class="admin-location-dot"></span><span id="adminCurrentSection">Overview</span><span class="admin-location-helper">· Website workspace</span></div>
       <div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
-        <button class="tab-btn active" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile" tabindex="0" data-tab="profile"><span class="admin-nav-icon" aria-hidden="true">♙</span><span class="tab-label">Profile</span></button>
+        <span class="admin-nav-group-label" role="presentation">WORKSPACE</span>
+        <button class="tab-btn active" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0" data-tab="overview"><span class="admin-nav-icon" aria-hidden="true">▦</span><span class="tab-label">Overview</span></button>
+        <span class="admin-nav-group-label" role="presentation">IDENTITY &amp; CONTENT</span>
+        <button class="tab-btn" id="tab-profile" type="button" role="tab" aria-selected="false" aria-controls="panel-profile" tabindex="-1" data-tab="profile"><span class="admin-nav-icon" aria-hidden="true">♙</span><span class="tab-label">Profile</span></button>
         <button class="tab-btn" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about"><span class="admin-nav-icon" aria-hidden="true">✧</span><span class="tab-label">About Me</span></button>
         <button class="tab-btn" id="tab-headings" type="button" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings"><span class="admin-nav-icon" aria-hidden="true">☷</span><span class="tab-label">Website Content</span></button>
         <button class="tab-btn" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span class="admin-nav-icon" aria-hidden="true">◈</span><span class="tab-label">Skills &amp; descriptions</span></button>
+        <span class="admin-nav-group-label" role="presentation">PROJECT LIBRARY</span>
         <button class="tab-btn" type="button" id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project"><span class="admin-nav-icon" aria-hidden="true">＋</span><span class="tab-label">Add / Edit Project</span></button>
         <button class="tab-btn" id="tab-manage" type="button" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage"><span class="admin-nav-icon" aria-hidden="true">▤</span><span class="tab-label">Manage Projects</span></button>
+        <span class="admin-nav-group-label" role="presentation">MEDIA</span>
         <button id="youtubeTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube"><span class="admin-nav-icon" aria-hidden="true">▷</span><span class="tab-label">YouTube videos</span></button>
       </div>
       <div class="admin-rail-footer"><span class="admin-rail-footer-dot" aria-hidden="true"></span> Owner workspace</div>
       </aside>
 
-      <section class="tab-page active" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" data-page="profile">
+      <section class="tab-page active dashboard-overview" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" data-page="overview">
+        <header class="admin-section-heading admin-overview-head">
+          <span class="eyebrow">YOUR WORKSPACE AT A GLANCE</span>
+          <h2>Welcome to your portfolio studio.</h2>
+          <p>Update your story, curate projects and keep the live website looking its best—all in one place.</p>
+        </header>
+        <div class="admin-overview-stats" aria-label="Project publication summary">
+          <div class="admin-stat"><span>All projects</span><strong id="overviewAllProjects">—</strong><small>In your portfolio library</small></div>
+          <div class="admin-stat"><span>Published</span><strong id="overviewPublishedProjects">—</strong><small>Visible on your website</small></div>
+          <div class="admin-stat"><span>Drafts</span><strong id="overviewDraftProjects">—</strong><small>Not yet published</small></div>
+        </div>
+        <div class="admin-overview-section-head"><div><span class="eyebrow">QUICK ACTIONS</span><h3>What would you like to update?</h3></div><span>SELECT AN ACTION ↘</span></div>
+        <div class="admin-overview-actions">
+          <button type="button" class="admin-action-card" data-admin-go="project"><span class="admin-action-icon" aria-hidden="true">＋</span><strong>Add a project</strong><span>Share a new dashboard, report or case study.</span><b aria-hidden="true">↗</b></button>
+          <button type="button" class="admin-action-card" data-admin-go="manage"><span class="admin-action-icon" aria-hidden="true">▤</span><strong>Manage projects</strong><span>Edit, publish or remove existing work.</span><b aria-hidden="true">↗</b></button>
+          <button type="button" class="admin-action-card" data-admin-go="headings"><span class="admin-action-icon" aria-hidden="true">✎</span><strong>Edit website copy</strong><span>Refresh headings and messages across the site.</span><b aria-hidden="true">↗</b></button>
+          <button type="button" class="admin-action-card" data-admin-go="profile"><span class="admin-action-icon" aria-hidden="true">♙</span><strong>Update profile</strong><span>Keep your biography and contact details current.</span><b aria-hidden="true">↗</b></button>
+        </div>
+        <div class="admin-overview-foot">
+          <div><span class="eyebrow">RECENT PROJECT ACTIVITY</span><h3>Recently updated work</h3><div id="overviewRecentProjects" class="admin-recent-projects" aria-live="polite">Loading your project library…</div></div>
+          <aside class="admin-overview-tip"><span class="eyebrow">PUBLISHING WORKFLOW</span><h3>Keep it consistent.</h3><p>Give each project a clear title, concise summary, strong cover image and a genuine business outcome. Published projects can become the weekly Spotlight automatically.</p><a href="index.html#featured-work" target="_blank" rel="noopener noreferrer">Preview weekly spotlight ↗</a></aside>
+        </div>
+      </section>
+
+      <section class="tab-page" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" data-page="profile">
         <div class="admin-section-heading">
           <span class="eyebrow">PROFILE</span>
           <h2>Public profile</h2>
@@ -1696,6 +1731,7 @@ button { cursor: pointer; }
 
   <script src="admin-experience.js?v=2" defer></script>
   <script src="admin-navigation-2026.js?v=2" defer></script>
+  <script src="admin-studio.js?v=20261019-3" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     window.PORTFOLIO_CONFIG = {
@@ -1725,7 +1761,7 @@ function setStatus(targetId, message, isError = false) {
   if (!el) return;
   el.textContent = message;
   el.dataset.error = String(isError);
-  el.style.color = isError ? "#fecaca" : "var(--theme-accent-soft)";
+  el.style.color = isError ? "var(--admin-error, #e96c59)" : "var(--admin-focus)";
   if (targetId === 'adminMessage' && /profile/i.test(message)) {
     const nearby = $('profileSaveStatus');
     if (nearby) { nearby.textContent=message; nearby.dataset.error=String(isError); nearby.hidden=false; }
@@ -1834,7 +1870,7 @@ $("logoutBtn").addEventListener("click", async () => {
 });
 
 const adminTabList = document.getElementById("adminTabList");
-const adminTabOrientationQuery = window.matchMedia ? window.matchMedia("(max-width: 1000px)") : null;
+const adminTabOrientationQuery = window.matchMedia ? window.matchMedia("(max-width: 850px)") : null;
 function syncAdminTabOrientation() {
   if (!adminTabList) return;
   adminTabList.setAttribute("aria-orientation", adminTabOrientationQuery?.matches ? "horizontal" : "vertical");
@@ -2233,6 +2269,8 @@ async function loadProjects() {
   }
 
   loadedProjects = data || [];
+  window.portfolioProjectsSnapshot = loadedProjects;
+  window.dispatchEvent(new CustomEvent("portfolio-projects-updated", {detail:{projects:loadedProjects}}));
 
   const container = $("adminProjects");
   container.innerHTML = "";
@@ -2281,7 +2319,7 @@ checkSession();
   <script src="owner-about.js" defer></script>
   <script src="owner-skills.js" defer></script>
   <script src="owner-youtube.js" defer></script>
-  <script src="ui-enhancements.js?v=3" defer></script>
-  <script src="owner-palette.js?v=2" defer></script>
+  <script src="ui-enhancements.js?v=20261019-3" defer></script>
+  <script src="owner-palette.js?v=3" defer></script>
 </body>
 </html>
