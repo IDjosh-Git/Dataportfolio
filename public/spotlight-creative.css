@@ -45,12 +45,12 @@ html[data-theme] body:not(.owner-body) main .featured-work .featured-project-cov
   filter:blur(26px) saturate(.95)!important;transform:scale(1.08)!important;opacity:.42!important;
 }
 html[data-theme] body:not(.owner-body) main .featured-work .featured-project-media-shell {
-  position:absolute!important;inset:0!important;padding:0!important;
-  display:block!important;z-index:1!important;overflow:hidden!important;
+  position:absolute!important;inset:0!important;padding:clamp(18px,2.5vw,30px)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;z-index:1!important;overflow:hidden!important;
 }
 html[data-theme] body:not(.owner-body) main .featured-work .featured-project-image {
-  display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
-  object-fit:cover!important;object-position:center center!important;filter:none!important;
+  display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;filter:drop-shadow(0 20px 34px rgb(0 0 0 / .22))!important;
   transform:none!important;transition:none!important;
 }
 html[data-theme] body:not(.owner-body) main .featured-work .featured-project-image[hidden]{display:none!important}
@@ -102,7 +102,7 @@ html[data-theme] body:not(.owner-body) main .featured-work .featured-project-car
   html[data-theme] body:not(.owner-body) main .featured-work .featured-project-cover::after {
     background:linear-gradient(0deg,rgba(7,11,21,.95) 0%,rgba(7,11,21,.82) 44%,rgba(7,11,21,.18) 100%)!important;
   }
-  html[data-theme] body:not(.owner-body) main .featured-work .featured-project-media-shell {padding:0!important}
+  html[data-theme] body:not(.owner-body) main .featured-work .featured-project-media-shell {padding:16px!important}
   html[data-theme] body:not(.owner-body) main .featured-work .featured-project-content {
     padding:96px 22px 28px!important;border:0!important;background:linear-gradient(0deg,rgba(7,11,21,.46),rgba(7,11,21,0))!important;
   }
