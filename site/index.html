@@ -820,6 +820,7 @@
 <link href="youtube-carousel.css?v=1" rel="stylesheet"/>
 <link href="wine-modern.css?v=1" rel="stylesheet"/>
 <link href="motion-theme.css?v=8" rel="stylesheet"/>
+<link href="spotlight-weekly.css?v=1" rel="stylesheet"/>
 <link href="site-refresh.css?v=1" rel="stylesheet"/>
 <link href="final-ui.css?v=2" rel="stylesheet"/>
 <link href="nav-polish.css?v=3" rel="stylesheet"/>
@@ -950,19 +951,20 @@
 <div class="container">
 <div class="featured-work-head reveal">
 <div>
-<span class="eyebrow">FEATURED CASE STUDY <span class="featured-dot" aria-hidden="true"></span></span>
-<h2 id="featuredWorkHeading">Work that makes an impact<span class="accent-period">.</span></h2>
+<span class="eyebrow">SELECTED WORK</span>
+<h2 id="featuredWorkHeading">Proof of work, not just promises.</h2>
 </div>
-<p>A closer look at real-world dashboards, analytical systems and the decisions they support.</p>
+<p>Discover a new project spotlight every Monday, selected from the published portfolio. Explore the full project library below.</p>
 </div>
+<div class="spotlight-status" aria-label="Weekly project spotlight"><span class="spotlight-live"><span class="spotlight-pulse" aria-hidden="true"></span> THIS WEEK'S SPOTLIGHT</span><span class="spotlight-week" id="spotlightWeekLabel">Rotates every Monday</span><span class="spotlight-countdown" id="spotlightCountdown" aria-live="off"></span></div>
 <article aria-live="polite" class="featured-project-card reveal" id="featuredProjectCard">
-<div class="featured-project-cover" data-featured="cover"><span class="featured-project-cover-label">01 / Spotlight</span><strong data-featured="title">DealDeck Sales Performance</strong><div class="feature-visual-overlay" aria-hidden="true"><span class="feature-spark">✳</span><span>ANALYTICS / CASE STUDY</span></div></div>
+<div class="featured-project-cover" data-featured="cover"><span class="featured-project-cover-label">Featured project</span><strong data-featured="title">DealDeck Sales Performance</strong></div>
 <div class="featured-project-content">
-<div class="featured-project-kicker"><span class="chip" data-featured="category">Dashboard</span><span class="uploaded-badge"><span class="status-dot" aria-hidden="true"></span> Selected project</span></div>
+<div class="featured-project-kicker"><span class="chip" data-featured="category">Dashboard</span><span class="uploaded-badge">Published case study</span></div>
 <h3 data-featured="title">DealDeck Sales Performance</h3>
 <p data-featured="summary">A Power BI executive sales dashboard tracking YTD revenue, COGS, gross profit, and margin trends across online, mobile, and marketplace sales channels, with month-over-month growth benchmarking.</p>
-<div class="featured-project-meta-label">BUILT WITH</div><div class="featured-project-tools" data-featured="tools">Power BI • DAX • Semantic Modeling • SVG</div>
-<div class="featured-project-actions"><a class="btn btn-primary btn-small" href="#projects">Browse project library <span aria-hidden="true">↗</span></a><a class="btn btn-ghost btn-small" href="#contact">Start a conversation <span aria-hidden="true">→</span></a></div>
+<div class="featured-project-tools" data-featured="tools">Power BI • DAX • Semantic Modeling • SVG</div>
+<div class="featured-project-actions"><a class="btn btn-primary btn-small" href="#projects">Explore all projects ↗</a><a class="btn btn-ghost btn-small" href="#contact">Discuss a similar dashboard</a></div>
 </div>
 </article>
 </div>
@@ -1945,10 +1947,68 @@
         return article;
       }
 
+      // One shared, pseudo-random Spotlight per ISO week (Monday–Sunday, UTC).
+      // This is deterministic: every visitor sees the same project without a server,
+      // browser storage, or a different random choice on each page refresh.
+      function spotlightWeekKey(date) {
+        const utc = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+        const day = utc.getUTCDay() || 7;
+        utc.setUTCDate(utc.getUTCDate() + 4 - day);
+        const year = utc.getUTCFullYear();
+        const yearStart = new Date(Date.UTC(year, 0, 1));
+        const week = Math.ceil((((utc - yearStart) / 86400000) + 1) / 7);
+        return year + "-W" + String(week).padStart(2, "0");
+      }
+
+      function spotlightHash(value) {
+        let hash = 2166136261;
+        for (let i = 0; i < value.length; i++) {
+          hash ^= value.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return hash >>> 0;
+      }
+
+      function selectWeeklySpotlight(projects, now = new Date()) {
+        const eligible = projects.filter(project => project && project.title);
+        if (!eligible.length) return null;
+        // Sorting creates a stable draw even if the CMS changes its sort order.
+        eligible.sort((a, b) => String(a.id ?? a.title).localeCompare(String(b.id ?? b.title)));
+        if (eligible.length === 1) return eligible[0];
+        const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+        monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+        const lastMonday = new Date(monday.getTime() - 7 * 86400000);
+        const currentIndex = spotlightHash(spotlightWeekKey(monday)) % eligible.length;
+        const previousIndex = spotlightHash(spotlightWeekKey(lastMonday)) % eligible.length;
+        // Prevent a consecutive repeat when there are at least two projects.
+        return eligible[currentIndex === previousIndex ? (currentIndex + 1) % eligible.length : currentIndex];
+      }
+
+      function updateSpotlightSchedule() {
+        const now = new Date();
+        const nextMonday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+        nextMonday.setUTCDate(nextMonday.getUTCDate() + (8 - (nextMonday.getUTCDay() || 7)) % 7 || 7);
+        const ms = Math.max(0, nextMonday.getTime() - now.getTime());
+        const days = Math.floor(ms / 86400000);
+        const hours = Math.floor((ms % 86400000) / 3600000);
+        const label = document.getElementById("spotlightCountdown");
+        if (label) label.textContent = "Next rotation in " + days + "d " + hours + "h";
+        const weekLabel = document.getElementById("spotlightWeekLabel");
+        if (weekLabel) { weekLabel.textContent = "Week " + spotlightWeekKey(now).split("W")[1] + " · Updates Monday"; weekLabel.dataset.weekKey = spotlightWeekKey(now); }
+      }
+
       function renderFeaturedProject(project) {
         if (!project) return;
         const card = document.getElementById("featuredProjectCard");
         if (!card) return;
+        const projectIdentity = String(project.id ?? project.title);
+        if (card.dataset.spotlightId !== projectIdentity) {
+          card.dataset.spotlightId = projectIdentity;
+          card.classList.remove("spotlight-enter");
+          void card.offsetWidth;
+          card.classList.add("spotlight-enter");
+        }
+        updateSpotlightSchedule();
         const title = String(project.title || "Featured project");
         const category = String(project.category || "Project");
         const summary = String(project.summary || project.description || "Published portfolio project.");
@@ -1975,6 +2035,15 @@
           }
         }
       }
+      updateSpotlightSchedule();
+      setInterval(function () {
+        const previousWeek = document.getElementById("spotlightWeekLabel")?.dataset.weekKey;
+        const currentWeek = spotlightWeekKey(new Date());
+        const weekNode = document.getElementById("spotlightWeekLabel");
+        if (weekNode) weekNode.dataset.weekKey = currentWeek;
+        updateSpotlightSchedule();
+        if (previousWeek && previousWeek !== currentWeek) loadPublishedProjects();
+      }, 60000);
       let publishedProjectsFetchInFlight = false;
       let publishedProjectsRefreshQueued = false;
 
@@ -1995,7 +2064,7 @@
 
           const grid = document.getElementById("publicProjectsGrid");
           if (!grid) return;
-          renderFeaturedProject(projects[0]);
+          renderFeaturedProject(selectWeeklySpotlight(projects));
           setMetricCounterValue(document.getElementById("heroProjectCount"), projects.length);
           const publishedById = new Map();
           projects.forEach(function (project) {

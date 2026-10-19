@@ -1,0 +1,15 @@
+/* Weekly spotlight: compact, accessible visual accents */
+.featured-work .spotlight-status{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:0 0 14px;font-size:12px;font-weight:650;letter-spacing:.025em;color:var(--theme-muted, #748090)}
+.spotlight-live{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--theme-accent,#ac7494) 35%,transparent);border-radius:999px;background:color-mix(in srgb,var(--theme-accent,#ac7494) 10%,transparent);color:var(--theme-ink,inherit);font-size:10px;letter-spacing:.1em;font-weight:800}
+.spotlight-pulse{display:block;width:7px;height:7px;border-radius:50%;background:#2fba87;box-shadow:0 0 0 3px rgba(47,186,135,.17);animation:spotlight-beacon 2.4s ease-in-out infinite}
+.spotlight-countdown{margin-left:auto;font-variant-numeric:tabular-nums}
+.featured-work .featured-project-card{position:relative;isolation:isolate;overflow:hidden;transition:box-shadow .35s ease,transform .35s ease}
+.featured-work .featured-project-card:hover{transform:translateY(-3px);box-shadow:0 24px 54px rgba(26,28,43,.14)}
+.featured-work .featured-project-card.spotlight-enter{animation:spotlight-arrive .7s cubic-bezier(.2,.75,.2,1) both}
+.featured-work .featured-project-cover{position:relative;overflow:hidden}
+.featured-work .featured-project-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 48%,transparent 66%);transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.75,.2,1)}
+.featured-work .featured-project-card:hover .featured-project-cover::after{transform:translateX(110%)}
+@keyframes spotlight-beacon{0%,100%{box-shadow:0 0 0 3px rgba(47,186,135,.13)}50%{box-shadow:0 0 0 7px rgba(47,186,135,.03)}}
+@keyframes spotlight-arrive{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.featured-work .spotlight-status{gap:8px 12px}.spotlight-countdown{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.spotlight-pulse,.featured-work .featured-project-card.spotlight-enter{animation:none!important}.featured-work .featured-project-card,.featured-work .featured-project-cover::after{transition:none!important}}
