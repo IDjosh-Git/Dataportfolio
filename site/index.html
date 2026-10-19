@@ -843,6 +843,7 @@
 <link href="navigation-hero-2026.css?v=6" rel="stylesheet"/><link rel="stylesheet" href="responsive-layout-final.css?v=1" /><link rel="stylesheet" href="header-profile-v3.css?v=4" />
   <link rel="stylesheet" href="theme-unified-final.css?v=1" />
 <link rel="stylesheet" href="portfolio-2026-refresh.css?v=1" />
+<link rel="stylesheet" href="spotlight-creative.css?v=2"/>
 </head>
 <body>
 <svg aria-hidden="true" class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol fill="none" id="social-github" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M9 19c-4.2 1.3-4.8-2-6.6-2.4M15 22v-3.9a3.4 3.4 0 0 0-.95-2.68c3.15-.35 6.45-1.56 6.45-6.95A5.4 5.4 0 0 0 19 4.8 5 5 0 0 0 18.91 1S17.72.64 15 3a13.6 13.6 0 0 0-7 0C5.28.64 4.09 1 4.09 1A5 5 0 0 0 4 4.8a5.4 5.4 0 0 0-1.5 3.67c0 5.36 3.27 6.6 6.41 6.95A3.4 3.4 0 0 0 8 18.1V22"></path></symbol><symbol fill="none" id="social-linkedin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="20" rx="3" width="20" x="2" y="2"></rect><path d="M7 10v7M7 7v.01M11 17v-7h3v1a3 3 0 0 1 5 2.4V17M11 13v-3"></path></symbol><symbol fill="none" id="social-whatsapp" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M4 17.4 2.5 22l5-1.4A9.3 9.3 0 1 0 4 17.4Z"></path><path d="M9 8c.4-.6.9-.3 1.1.1l.7 1.7-.7 1.1a8 8 0 0 0 3.1 3.1l1.1-.7 1.7.7c.5.2.7.8.2 1.2-.7.6-1.7 1.1-2.6.8C10 15 8 13 7.5 10c-.1-.8.7-1.6 1.5-2Z"></path></symbol><symbol fill="none" id="social-mail" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="14" rx="2" width="18.6" x="2.7" y="5"></rect><path d="m3 7 9 6 9-6"></path></symbol><symbol fill="none" id="social-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M7.5 2.8H5.1a2 2 0 0 0-2 2C3.1 14 10 21 19.2 21a2 2 0 0 0 2-2v-2.4l-5.1-2-2.3 2.2a15 15 0 0 1-6.5-6.5l2.2-2.3Z"></path></symbol><symbol fill="none" id="social-resume" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M6 2h9l4 4v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"></path><path d="M14 2v5h5M8 12h8M8 16h8"></path></symbol><symbol fill="none" id="social-external" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></symbol></defs></svg>
@@ -956,9 +957,9 @@
 </div>
 <p>Discover a new project spotlight every Monday, selected from the published portfolio. Explore the full project library below.</p>
 </div>
-<div class="spotlight-status" aria-label="Weekly project spotlight"><span class="spotlight-live"><span class="spotlight-pulse" aria-hidden="true"></span> THIS WEEK'S SPOTLIGHT</span><span class="spotlight-week" id="spotlightWeekLabel">Rotates every Monday</span><span class="spotlight-countdown" id="spotlightCountdown" aria-live="off"></span></div>
+<div class="spotlight-status" aria-label="Weekly project spotlight"><span class="spotlight-live"><span class="spotlight-pulse" aria-hidden="true"></span> THIS WEEK'S SPOTLIGHT</span><span class="spotlight-countdown" id="spotlightCountdown" aria-live="off"></span></div>
 <article aria-live="polite" class="featured-project-card reveal" id="featuredProjectCard">
-<div class="featured-project-cover" data-featured="cover"><span class="featured-project-cover-label">Featured project</span><strong data-featured="title">DealDeck Sales Performance</strong></div>
+<div class="featured-project-cover" data-featured="cover"><div class="featured-project-media-shell"><img alt="Featured project cover" class="featured-project-image" data-featured="image" decoding="async" hidden="" loading="lazy"/></div><span class="featured-project-cover-label">Featured project</span><div class="featured-project-cover-copy"><strong data-featured="title">DealDeck Sales Performance</strong><span class="featured-project-cover-note">This week's spotlight project</span></div></div>
 <div class="featured-project-content">
 <div class="featured-project-kicker"><span class="chip" data-featured="category">Dashboard</span><span class="uploaded-badge">Published case study</span></div>
 <h3 data-featured="title">DealDeck Sales Performance</h3>
@@ -1993,8 +1994,6 @@
         const hours = Math.floor((ms % 86400000) / 3600000);
         const label = document.getElementById("spotlightCountdown");
         if (label) label.textContent = "Next rotation in " + days + "d " + hours + "h";
-        const weekLabel = document.getElementById("spotlightWeekLabel");
-        if (weekLabel) { weekLabel.textContent = "Week " + spotlightWeekKey(now).split("W")[1] + " · Updates Monday"; weekLabel.dataset.weekKey = spotlightWeekKey(now); }
       }
 
       function renderFeaturedProject(project) {
@@ -2023,24 +2022,29 @@
         const coverEl = card.querySelector('[data-featured="cover"]');
         if (coverEl) {
           const imageUrl = project.cover_path ? publicStorageUrl(project.cover_path) : "";
+          const imageEl = card.querySelector('[data-featured="image"]');
           // Clear the previous project's artwork when refreshed data has no image.
-          // The overlay is a CSS layer so the photograph fills the entire feature.
           coverEl.style.removeProperty("--featured-cover-image");
-          coverEl.style.removeProperty("background-image");
           coverEl.classList.toggle("has-image", Boolean(imageUrl));
           card.classList.toggle("has-featured-image", Boolean(imageUrl));
+          if (imageEl) {
+            imageEl.hidden = !imageUrl;
+            imageEl.removeAttribute("src");
+            imageEl.alt = title + " project cover";
+          }
           if (imageUrl) {
-            const escapedUrl = String(imageUrl).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\r\n]/g, "");
+            const escapedUrl = String(imageUrl).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\\r\\n]/g, "");
             coverEl.style.setProperty("--featured-cover-image", 'url("' + escapedUrl + '")');
+            if (imageEl) imageEl.src = imageUrl;
           }
         }
       }
       updateSpotlightSchedule();
+      window.__spotlightWeekKey = spotlightWeekKey(new Date());
       setInterval(function () {
-        const previousWeek = document.getElementById("spotlightWeekLabel")?.dataset.weekKey;
+        const previousWeek = window.__spotlightWeekKey || spotlightWeekKey(new Date());
         const currentWeek = spotlightWeekKey(new Date());
-        const weekNode = document.getElementById("spotlightWeekLabel");
-        if (weekNode) weekNode.dataset.weekKey = currentWeek;
+        window.__spotlightWeekKey = currentWeek;
         updateSpotlightSchedule();
         if (previousWeek && previousWeek !== currentWeek) loadPublishedProjects();
       }, 60000);
