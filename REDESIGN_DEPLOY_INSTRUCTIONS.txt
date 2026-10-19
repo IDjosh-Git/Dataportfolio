@@ -1,0 +1,10 @@
+DEPLOYMENT INSTRUCTIONS
+
+Fixed issue: previous ZIP updated site/ only, but Vercel serves public/. Both are updated now.
+
+1. Unzip this package. Upload or commit the CONTENTS of myportflio/ into your repository root, overwriting matching files.
+2. Vercel: keep outputDirectory set to public and trigger a new deployment. Netlify: keep publish directory site.
+3. Once deployed, open the live URL and hard refresh (Ctrl+Shift+R).
+4. For local preview, serve the public directory on a local web server. Dynamic project loading may require the live environment.
+
+Downloading the ZIP does not by itself update your live website.
