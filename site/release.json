@@ -1,5 +1,5 @@
 {
-  "release": "2026.10.20.5",
-  "changes": "Solara contrast audit: dark About/Toolbox surfaces, project filters, featured case-study CTA, image/fallback project covers, editorial light panels",
-  "notes": "Solara dark About surface and text contrast; light project cover fallback; lime and editorial text contrast."
+  "release": "2026.10.20.6",
+  "changes": "Theme initialization and cross-tab mode-sync repair; automated missing-asset and responsive overflow regression validation",
+  "notes": "Previous Solara contrast corrections preserved; CMS and live integrations require deployment-time validation."
 }

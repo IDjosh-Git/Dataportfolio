@@ -18,7 +18,7 @@
       const saved = localStorage.getItem('idowu-portfolio-theme');
       if (saved === 'light' || saved === 'dark') return saved;
     } catch (_) { /* storage disabled */ }
-    return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   }
 
   function updateMetaColor() {
@@ -64,6 +64,11 @@
 
   // If the owner dashboard is open in another tab, the public site updates without a reload.
   window.addEventListener('storage', (event) => {
+    if (event.key === 'idowu-portfolio-theme') {
+      // Keep light/dark mode synchronized across open tabs.
+      setTheme(event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : preferred());
+      return;
+    }
     if (event.key !== 'idowu-portfolio-palette') return;
     root.dataset.palette = normalizedPalette(event.newValue);
     updateMetaColor();
@@ -74,8 +79,8 @@
     updateMetaColor();
   });
 
-  const system = matchMedia('(prefers-color-scheme: light)');
-  if (system.addEventListener) system.addEventListener('change', () => {
+  const system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  if (system && system.addEventListener) system.addEventListener('change', () => {
     try { if (localStorage.getItem('idowu-portfolio-theme')) return; } catch (_) { /* use system */ }
     setTheme(system.matches ? 'light' : 'dark');
   });
