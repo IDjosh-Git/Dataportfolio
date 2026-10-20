@@ -9,7 +9,7 @@ const admin = read('public', 'owner-palette.css');
 const final = read('public', 'theme-unified-final.css');
 const ais = read('public', 'portfolio-assistant-modern.css');
 const casePage = read('public','case-study.html');
-assert(casePage.includes('case-study.js') && casePage.includes('data-palette-picker'), 'case-study page missing scripts or theme control');
+assert(casePage.includes('case-study.js') && !casePage.includes('data-palette-picker'), 'case-study page should have no public theme control');
 assert(read('public','index.html').includes('solara-featured.js'), 'featured runway script missing');
 assert(read('public','index.html').includes('case-study.html?id='), 'missing direct case-study routes');
 // The Solara light-only typography layer must load after the general Solara style
@@ -32,7 +32,7 @@ for (const page of ['index.html', 'owner.html', 'reset-password.html']) {
   assert(style.length>1, `${page} has no stylesheet chain`);
   const unifiedIndex = style.findIndex(tag => tag.includes('theme-unified-final.css'));
   assert(unifiedIndex >= 0, `${page}: unified theme CSS is missing`);
-  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css']);
+  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css','theme-consistency-fix.css']);
   const laterLayers = style.slice(unifiedIndex + 1).map(tag => tag.match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
   assert(laterLayers.every(layer => allowedFinalLayers.has(layer)), `${page}: unexpected CSS appears after unified theme`);
   for (const match of html.matchAll(/<link[^>]+href=["']([^"']+)["']/gi)) {
