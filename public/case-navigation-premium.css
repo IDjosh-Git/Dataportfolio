@@ -1,0 +1,47 @@
+/* Case-study navigation: matched to the portfolio's editorial pill header. */
+html[data-theme] body .case-site-nav {
+ position:sticky;top:9px;z-index:180;
+ max-width:1320px;width:calc(100% - 42px);height:68px;
+ margin:9px auto 0;padding:10px 13px 10px 16px;
+ border:1px solid var(--site-line);border-radius:18px;
+ background:color-mix(in srgb,var(--site-panel) 95%,transparent);
+ box-shadow:0 12px 35px rgb(0 0 0 / .12);
+ backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);
+}
+html[data-theme] body .case-brand {
+ gap:10px;min-width:0;font-size:.81rem;letter-spacing:.085em;font-weight:850;color:var(--site-ink);
+}
+html[data-theme] body .case-brand img {
+ width:43px;height:43px;padding:4px;border-radius:12px;background:var(--site-panel-2);
+ border:1px solid color-mix(in srgb,var(--site-accent) 24%,var(--site-line));
+}
+html[data-theme] body .case-brand small {font-size:.7rem;color:var(--site-muted);}
+html[data-theme] body .case-site-nav nav {display:flex;align-items:center;gap:8px;}
+html[data-theme] body .case-nav-return,
+html[data-theme] body :is(.case-select,.case-mode) {
+ display:inline-flex;justify-content:center;align-items:center;min-height:41px;
+ border-radius:11px;border:1px solid var(--site-line);padding:9px 13px;
+ background:var(--site-panel-2);color:var(--site-ink);font-size:.8rem;font-weight:800;
+ transition:border-color .2s ease,background .2s ease;
+}
+html[data-theme] body .case-nav-return:hover,
+html[data-theme] body :is(.case-select,.case-mode):hover {
+ color:var(--site-ink);border-color:var(--site-accent);
+ background:color-mix(in srgb,var(--site-accent) 10%,var(--site-panel-2));
+}
+html[data-theme] body .case-select {gap:10px;}
+html[data-theme] body .palette-menu {width:min(205px,calc(100vw - 36px));padding:8px;border-radius:14px;box-shadow:0 20px 45px rgb(0 0 0 / .22);}
+html[data-theme] body :is(.case-site-nav a,.case-site-nav button):focus-visible {outline:3px solid var(--site-accent);outline-offset:3px;}
+@media(max-width:640px){
+ html[data-theme] body .case-site-nav {top:6px;margin-top:6px;height:61px;width:calc(100% - 24px);padding:8px 10px;border-radius:15px;gap:8px;}
+ html[data-theme] body .case-brand img {width:39px;height:39px;}
+ html[data-theme] body .case-site-nav nav {gap:5px;}
+ html[data-theme] body :is(.case-nav-return,.case-select,.case-mode) {min-height:39px;padding:7px 10px;font-size:.7rem;}
+ html[data-theme] body .case-mode {min-width:39px;padding:7px;}
+}
+@media(max-width:390px){
+ html[data-theme] body .case-brand span {display:none;}
+ html[data-theme] body .case-nav-return {font-size:0;padding:7px 12px;}
+ html[data-theme] body .case-nav-return::before {content:'←';font-size:1.15rem;}
+}
+@media(prefers-reduced-motion:reduce){html[data-theme] body .case-site-nav :is(a,button){transition:none}}

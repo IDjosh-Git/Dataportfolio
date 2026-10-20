@@ -4,8 +4,9 @@
   const sections = [
     {id:'home',label:'Homepage',hint:'Introduction and featured work',glyph:'⌂'},
     {id:'about',label:'About Me',hint:'Professional background and approach',glyph:'✧'},
-    {id:'services',label:'Services',hint:'Power BI, analytics and training',glyph:'◈'},
+    {id:'what-i-do',label:'Services',hint:'Power BI, analytics and training',glyph:'◈'},
     {id:'projects',label:'Projects',hint:'Case studies and dashboards',glyph:'▦'},
+    {id:'capabilities',label:'Tools & Capabilities',hint:'Analytics tools, technical skills and platforms',glyph:'⌘'},
     {id:'youtube',label:'YouTube',hint:'Tutorials and video gallery',glyph:'▷'},
     {id:'ai',label:'Portfolio assistant',hint:'Ask a question about my work',glyph:'✳'},
     {id:'process',label:'My process',hint:'How I deliver projects',glyph:'◎'},
@@ -31,7 +32,7 @@
   }
   function show(){lastFocus=document.activeElement;panel.hidden=false;document.body.classList.add('wine-dialog-open');openButton.setAttribute('aria-expanded','true');input.value='';activeIndex=0;redraw();input.focus()}
   function hide(){panel.hidden=true;document.body.classList.remove('wine-dialog-open');openButton.setAttribute('aria-expanded','false');lastFocus?.focus?.()}
-  function go(id){hide();const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});history.replaceState(null,'',`#${id}`)}}
+  function go(id){hide();const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',`#${id}`)}}
   openButton.setAttribute('aria-expanded','false');openButton.addEventListener('click',show);
   panel.querySelector('#wineCommandClose').addEventListener('click',hide);
   panel.addEventListener('click',e=>{if(e.target===panel)hide();const item=e.target.closest?.('.wine-command-item');if(item)go(item.dataset.id)});
@@ -48,7 +49,7 @@
   const navLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')];
   const tracked=navLinks.map(link=>({link,el:document.querySelector(link.getAttribute('href'))})).filter(s=>s.el);
   let scrollPending=false;
-  function updateCurrent(){scrollPending=false;const y=window.scrollY+Math.min(195,innerHeight*.26);let current='';for(const s of tracked)if(s.el.offsetTop<=y)current=s.el.id;for(const s of tracked){if(s.el.id===current)s.link.setAttribute('aria-current','location');else s.link.removeAttribute('aria-current')}}
+  function updateCurrent(){scrollPending=false;const y=window.scrollY+Math.min(195,innerHeight*.26);let current='home';const ordered=tracked.map(s=>({...s,top:s.el.getBoundingClientRect().top+window.scrollY})).sort((a,b)=>a.top-b.top);for(const s of ordered)if(s.top<=y)current=s.el.id;for(const s of tracked){if(s.el.id===current)s.link.setAttribute('aria-current','location');else s.link.removeAttribute('aria-current')}for(const link of document.querySelectorAll('#mobilePanel>a[href^="#"]')){if(link.getAttribute('href')==='#'+current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}}
   addEventListener('scroll',()=>{if(!scrollPending){scrollPending=true;requestAnimationFrame(updateCurrent)}},{passive:true});addEventListener('resize',updateCurrent);updateCurrent();
   // Contact email is read from the live link, so changes in the owner dashboard are respected.
   const copy=document.getElementById('copyPortfolioEmail');
