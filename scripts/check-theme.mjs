@@ -12,6 +12,13 @@ const casePage = read('public','case-study.html');
 assert(casePage.includes('case-study.js') && casePage.includes('data-palette-picker'), 'case-study page missing scripts or theme control');
 assert(read('public','index.html').includes('solara-featured.js'), 'featured runway script missing');
 assert(read('public','index.html').includes('case-study.html?id='), 'missing direct case-study routes');
+// The Solara light-only typography layer must load after the general Solara style
+// and cannot accidentally target the other three palettes or dark mode.
+const lightTypo = read('public','solara-light-typography.css');
+assert(lightTypo.includes('html[data-theme="light"][data-palette="solara"]'), 'Solara light typography is not mode-scoped');
+assert(!/html\[data-palette="(?:wine|blue|orange)"\]/.test(lightTypo), 'Solara typography touches another palette');
+assert(read('public','index.html').lastIndexOf('solara-light-typography.css') > read('public','index.html').lastIndexOf('solara-polish.css'), 'Solara light overrides must load after Solara base');
+
 for (const [label, css] of [['site',palette],['owner',admin]]) {
   for (const mode of ['light', 'dark']) for (const color of ['wine', 'blue', 'orange', 'solara']) {
     const marker = `data-palette="${color}"`;
@@ -25,7 +32,7 @@ for (const page of ['index.html', 'owner.html', 'reset-password.html']) {
   assert(style.length>1, `${page} has no stylesheet chain`);
   const unifiedIndex = style.findIndex(tag => tag.includes('theme-unified-final.css'));
   assert(unifiedIndex >= 0, `${page}: unified theme CSS is missing`);
-  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'services-premium.css', 'solara-experience-2026.css']);
+  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css']);
   const laterLayers = style.slice(unifiedIndex + 1).map(tag => tag.match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
   assert(laterLayers.every(layer => allowedFinalLayers.has(layer)), `${page}: unexpected CSS appears after unified theme`);
   for (const match of html.matchAll(/<link[^>]+href=["']([^"']+)["']/gi)) {
