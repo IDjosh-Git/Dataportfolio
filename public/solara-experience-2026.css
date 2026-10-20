@@ -1,0 +1,32 @@
+/* Solara editorial experience, scoped so all legacy palettes remain unchanged. */
+html[data-palette="solara"] body:not(.owner-body){--solara-display:Georgia,'Times New Roman',serif;background:var(--site-bg);color:var(--site-ink)}
+html[data-palette="solara"] body:not(.owner-body) .site-header{background:color-mix(in srgb,var(--site-bg) 93%,transparent)!important;border-bottom:1px solid var(--site-line)!important;backdrop-filter:blur(20px)}
+html[data-palette="solara"] body:not(.owner-body) .hero{background:linear-gradient(150deg,var(--site-hero) 5%,var(--site-bg) 72%)!important;position:relative;overflow:hidden}
+html[data-palette="solara"] body:not(.owner-body) .hero::before{content:'SOLARA / SELECTED ANALYTICS';position:absolute;right:4%;top:9%;font-size:clamp(.56rem,.8vw,.75rem);letter-spacing:.28em;color:var(--site-muted);pointer-events:none}
+html[data-palette="solara"] body:not(.owner-body) .hero-grid{min-height:min(770px,90vh);align-items:center;gap:clamp(24px,5vw,90px)}
+html[data-palette="solara"] body:not(.owner-body) .hero-intro h1{font-weight:650!important;line-height:1.04!important;letter-spacing:-.065em!important;font-size:clamp(3.1rem,6.7vw,7.5rem)!important;max-width:13ch}
+html[data-palette="solara"] body:not(.owner-body) .hero-intro h1 .gradient{font-family:var(--solara-display);font-style:italic;font-weight:400!important;line-height:1.06;letter-spacing:-.055em!important;color:var(--site-accent)!important;background:none!important;-webkit-text-fill-color:var(--site-accent)!important}
+html[data-palette="solara"] body:not(.owner-body) .hero-intro-kicker,html[data-palette="solara"] body:not(.owner-body) .eyebrow{letter-spacing:.18em!important;text-transform:uppercase}
+html[data-palette="solara"] body:not(.owner-body) .hero-intro>p{font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.8;max-width:610px}
+html[data-palette="solara"] body:not(.owner-body) .hero-right .profile-card{border:1px solid var(--site-line)!important;border-radius:4px!important;box-shadow:0 35px 85px rgb(var(--site-shadow-rgb)/.22)!important;background:var(--site-panel)!important;overflow:hidden}
+html[data-palette="solara"] body:not(.owner-body) :is(.btn,.nav-contact,.about-action-primary,.about-action-secondary,.project-btn){border-radius:3px!important;transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+html[data-palette="solara"] body:not(.owner-body) :is(.btn-primary,.nav-contact,.about-action-primary){background:var(--site-accent)!important;color:var(--site-on-accent)!important;border-color:var(--site-accent)!important;-webkit-text-fill-color:var(--site-on-accent)!important}
+html[data-palette="solara"] body:not(.owner-body) :is(.btn-primary,.nav-contact,.about-action-primary):hover{transform:translateY(-2px);box-shadow:0 9px 28px rgb(var(--site-shadow-rgb)/.16)}
+html[data-palette="solara"] body:not(.owner-body) :is(.section-head h2,.section-heading h2,.portfolio-offer h2,.about-editorial h2){letter-spacing:-.052em!important;line-height:1.13!important;text-wrap:balance}
+html[data-palette="solara"] body:not(.owner-body) main :is(.quick-card,.skill-card,.why-card,.process,.project,.youtube-card,.contact-panel){border-radius:5px!important;border-color:var(--site-line)!important;box-shadow:none!important}
+html[data-palette="solara"] body:not(.owner-body) main :is(.quick-card,.skill-card,.why-card,.process,.project,.youtube-card){transition:transform .3s ease,border-color .3s ease,background .3s ease}
+@media(hover:hover){html[data-palette="solara"] body:not(.owner-body) main :is(.quick-card,.skill-card,.why-card,.process,.project,.youtube-card):hover{transform:translateY(-4px);border-color:var(--site-accent)!important}}
+html[data-palette="solara"] body:not(.owner-body) #projects .solara-feature{border-radius:5px!important;min-height:clamp(440px,46vw,660px)}
+html[data-palette="solara"] body:not(.owner-body) #projects .solara-feature h4{font-family:var(--solara-display)!important;font-style:italic!important;font-weight:400!important;font-size:clamp(2.7rem,5.8vw,6.4rem)!important}
+html[data-palette="solara"] body:not(.owner-body) #projects .solara-runway-intro h3{font-size:clamp(2.8rem,5.2vw,5.6rem)!important;font-weight:600!important;line-height:1.02!important}
+html[data-palette="solara"] body:not(.owner-body) #projects .solara-runway-intro h3 em{font-family:var(--solara-display);font-weight:400}
+html[data-palette="solara"] body:not(.owner-body) #about .about-portrait-panel{border-radius:5px!important;overflow:hidden}
+html[data-palette="solara"] body:not(.owner-body) #about .about-portrait-art{min-height:clamp(410px,45vw,650px);background:var(--site-panel-2)}
+html[data-palette="solara"] body:not(.owner-body) #about .about-portrait-image{display:block;object-fit:cover;object-position:center 27%;filter:contrast(1.02) saturate(.96)}
+html[data-palette="solara"] body:not(.owner-body) #about .about-portrait-image[hidden]{display:none!important}
+html[data-palette="solara"] body:not(.owner-body) #about .about-portrait-identity{background:var(--site-panel);border-top:1px solid var(--site-line)}
+html[data-palette="solara"] body:not(.owner-body) .solara-runway-list{gap:clamp(15px,2.5vw,30px)}
+html[data-palette="solara"] body:not(.owner-body) ::selection{background:var(--site-accent);color:var(--site-on-accent)}
+@media(max-width:880px){html[data-palette="solara"] body:not(.owner-body) .hero-grid{min-height:unset;gap:32px}html[data-palette="solara"] body:not(.owner-body) .hero::before{display:none}}
+@media(max-width:650px){html[data-palette="solara"] body:not(.owner-body) .hero-intro h1{font-size:clamp(2.6rem,11vw,4.6rem)!important}html[data-palette="solara"] body:not(.owner-body) #projects .solara-feature{min-height:470px!important}html[data-palette="solara"] body:not(.owner-body) #projects .solara-feature h4{font-size:clamp(2.4rem,10vw,4rem)!important}html[data-palette="solara"] body:not(.owner-body) #about .about-portrait-art{min-height:420px}}
+@media(prefers-reduced-motion:reduce){html[data-palette="solara"] body:not(.owner-body) *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
