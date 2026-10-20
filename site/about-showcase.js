@@ -31,25 +31,14 @@
           if (lastSrc !== src) { target.src = src; lastSrc = src; }
           target.alt = source.alt || "Professional portrait";
           target.hidden = false;
-          target.classList.add("is-loaded");
           if (fallback) fallback.hidden = true;
         } else if (source.complete && source.naturalWidth === 0) {
-          // Do not discard a previously loaded image on a transient CMS failure.
-          if (!target.complete || !target.naturalWidth) {
-            target.hidden = true;
-            target.classList.remove("is-loaded");
-            if (fallback) fallback.hidden = false;
-          }
+          target.hidden = true;
+          target.removeAttribute("src");
+          lastSrc = "";
+          if (fallback) fallback.hidden = false;
         }
       }
-      target.addEventListener("load", () => {
-        target.hidden = false;
-        if (fallback) fallback.hidden = true;
-      });
-      target.addEventListener("error", () => {
-        target.hidden = true;
-        if (fallback) fallback.hidden = false;
-      });
       source.addEventListener("load", syncPortrait);
       source.addEventListener("error", syncPortrait);
       if ("MutationObserver" in window) new MutationObserver(syncPortrait).observe(source, { attributes: true, attributeFilter: ["src"] });
