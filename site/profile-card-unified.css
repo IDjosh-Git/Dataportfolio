@@ -1,0 +1,131 @@
+/* One restrained Solara-style portrait card for every palette and color mode.
+   Loaded LAST to resolve conflicting legacy and Solara-only overrides. */
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right {
+  width:100%;max-width:465px;min-width:0;margin-inline:auto;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .hero-visual-label,
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .portrait-ribbon,
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-highlights,
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-card-footer,
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .meta-pills .mini-pill,
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .photo::before,
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .photo::after,
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .avatar-shell::before {display:none!important;}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-card.profile-card-v3 {
+  --portrait-accent:var(--theme-accent,var(--site-accent,#c9ef7a));
+  display:block!important;position:relative!important;width:100%!important;max-width:465px!important;
+  padding:12px!important;margin:0!important;min-width:0!important;
+  border-radius:16px!important;border:1px solid rgba(255,255,255,.12)!important;
+  background:#222a25!important;color:#f5f7f2!important;
+  box-shadow:0 22px 56px rgba(0,0,0,.17)!important;overflow:hidden!important;transform:none!important;
+}
+html[data-theme="light"][data-palette] body:not(.owner-body) #home .hero-right .profile-card.profile-card-v3 {box-shadow:0 18px 45px rgba(20,35,28,.16)!important;}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-feature {display:block!important;grid-template-columns:none!important;gap:0!important;min-width:0!important;}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .photo {
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+  aspect-ratio:5 / 4!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:10px!important;background:#344039!important;overflow:hidden!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .avatar-shell,
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .avatar-ring,
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .avatar-frame {
+  display:block!important;position:relative!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;min-width:0!important;
+  aspect-ratio:auto!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;transform:none!important;overflow:hidden!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right #publicProfileImage {
+  display:block;width:100%!important;height:100%!important;object-fit:cover!important;
+  object-position:center 29%!important;border-radius:0!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right #publicProfilePlaceholder {
+  width:100%!important;height:100%!important;min-height:0!important;background:#344039!important;
+  color:#f5f7f2!important;text-align:center!important;align-content:center!important;justify-items:center!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right #publicProfilePlaceholder :is(strong,span){color:#f5f7f2!important;-webkit-text-fill-color:#f5f7f2!important;}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-meta {
+  display:block!important;width:100%!important;padding:22px 11px 12px!important;
+  margin:0!important;background:transparent!important;color:#f5f7f2!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-eyebrow {
+  display:block!important;margin:0 0 11px!important;font-size:.66rem!important;font-weight:700!important;
+  line-height:1.45!important;letter-spacing:.13em!important;color:#cce5b4!important;-webkit-text-fill-color:#cce5b4!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-main {display:block!important;padding:0!important;margin:0!important;}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-main h2 {
+  margin:0!important;font-size:clamp(1.55rem,2.4vw,2rem)!important;font-weight:650!important;
+  letter-spacing:-.045em!important;line-height:1.17!important;color:#f5f7f2!important;
+  -webkit-text-fill-color:#f5f7f2!important;overflow-wrap:anywhere;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-main p {
+  margin:8px 0 0!important;font-size:.93rem!important;line-height:1.5!important;
+  color:#d2ddd3!important;-webkit-text-fill-color:#d2ddd3!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .meta-pills {
+  display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:18px!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .meta-pills .status-pill {
+  display:inline-flex!important;align-items:center!important;max-width:100%!important;
+  padding:8px 12px!important;border-radius:7px!important;font-size:.77rem!important;
+  font-weight:550!important;line-height:1.35!important;letter-spacing:0!important;
+  border:1px solid #5a6a5e!important;background:#34433a!important;
+  color:#e6f0e4!important;-webkit-text-fill-color:#e6f0e4!important;
+}
+@media(max-width:640px){
+  html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-card.profile-card-v3 {max-width:440px!important;padding:10px!important;border-radius:14px!important;}
+  html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-meta {padding:18px 9px 10px!important;}
+  html[data-theme][data-palette] body:not(.owner-body) #home .hero-right .profile-main h2 {font-size:1.65rem!important;}
+}
+
+/* Desktop composition: let the portrait anchor the right edge instead of floating
+   in a large empty column. Identical proportions in all palette/mode combinations. */
+@media (min-width: 1025px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.16fr) minmax(340px,.84fr)!important;
+    align-items:center!important;
+    column-gap:clamp(28px,4vw,76px)!important;
+    width:100%!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right {
+    max-width:510px!important;
+    width:100%!important;
+    margin-left:auto!important;
+    margin-right:0!important;
+    justify-self:end!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .profile-card.profile-card-v3 {
+    max-width:510px!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-intro {
+    min-width:0!important;
+    max-width:870px!important;
+  }
+}
+@media (min-width: 760px) and (max-width:1024px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(290px,.82fr)!important;
+    column-gap:clamp(24px,3vw,44px)!important;
+    align-items:center!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right {
+    width:100%!important;
+    max-width:440px!important;
+    margin-left:auto!important;
+    margin-right:0!important;
+  }
+}
+@media(max-width:759px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:32px!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right {
+    width:100%!important;
+    max-width:465px!important;
+    margin-inline:auto!important;
+  }
+}
