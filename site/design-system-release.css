@@ -29,3 +29,79 @@ html[data-palette="solara"] body:not(.owner-body) :is(input,textarea,select){col
 html[data-palette="solara"] body:not(.owner-body) :is(input,textarea)::placeholder{color:var(--solara-muted)!important;opacity:1!important}
 html[data-palette="solara"] body:not(.owner-body) :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--portrait-accent)!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html[data-palette="solara"] body:not(.owner-body) *,html[data-palette="solara"] body:not(.owner-body) *::before,html[data-palette="solara"] body:not(.owner-body) *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* SOLARA CONTRAST AUDIT (2026-10-20.5)
+   Theme-aware surface / foreground pairs. Do not turn all text light/dark globally:
+   the Solara editorial design contains dark cards within light sections and vice versa. */
+html[data-palette="solara"][data-theme="dark"] {
+  /* The legacy Solara layout had a fixed pale #about background even in dark mode,
+     while later CSS correctly selected pale foreground text, making it invisible. */
+  --solara-paper:#141c16;
+}
+html[data-palette="solara"][data-theme="dark"] body:not(.owner-body) main #about.about-editorial {
+  background:#141c16!important;
+  color:#f2f7ec!important;
+  --about-surface:#203025;
+  --about-background:#18251b;
+  --about-foreground:#f2f7ec;
+  --about-muted:#d4e3d0;
+  --about-accent:#d0f17b;
+  --about-line:#4b634f;
+}
+/* Make the large About and toolbox headings readable on the containing section,
+   without overriding text on the inset dark biography/tool cards. */
+html[data-palette="solara"][data-theme="dark"] body:not(.owner-body) main #about :is(.about-editorial-intro,.about-editorial-header,.about-capabilities>.section-head,.about-profile>.section-head) :is(h2,h3,p,span,small) {
+  color:var(--about-foreground)!important;
+  -webkit-text-fill-color:var(--about-foreground)!important;
+  opacity:1!important;
+}
+html[data-palette="solara"][data-theme="dark"] body:not(.owner-body) main #about :is(.about-editorial-intro>p,.about-editorial-index,.about-capabilities>.section-head>p,.about-profile>.section-head>p) {
+  color:var(--about-muted)!important;
+  -webkit-text-fill-color:var(--about-muted)!important;
+}
+html[data-palette="solara"][data-theme="dark"] body:not(.owner-body) main #about .skill-industry-description {
+  color:#d4e3d0!important;
+  -webkit-text-fill-color:#d4e3d0!important;
+}
+/* Project title thumbnails with no CMS cover image had white title lettering on
+   light fallback covers. Give the fallback its own consistently dark surface. */
+html[data-palette="solara"] body:not(.owner-body) main #publicProjectsGrid .project-cover:not(:has(img[src])) {
+  background:linear-gradient(135deg,#233b2a 0%,#16281d 65%,#344b31 100%)!important;
+  border-color:#536d54!important;
+}
+html[data-palette="solara"] body:not(.owner-body) main #publicProjectsGrid .project-cover:not(:has(img[src])) strong {
+  color:#f6faed!important;
+  -webkit-text-fill-color:#f6faed!important;
+  text-shadow:0 2px 13px rgba(6,15,7,.55);
+}
+/* Keep dark text on the intentional bright-lime call-to-action and moving ribbon,
+   and on the pale editorial bridge in BOTH light and dark viewing modes. */
+html[data-palette="solara"] body:not(.owner-body) :is(.solara-exact-end,.solara-exact-intro,.solara-exact-marquee) :is(h1,h2,h3,p,small,span,strong,b,em) {
+  color:#18251b!important;
+  -webkit-text-fill-color:#18251b!important;
+  opacity:1!important;
+}
+html[data-palette="solara"] body:not(.owner-body) .solara-exact-end a {
+  color:#f5ffe6!important;
+  -webkit-text-fill-color:#f5ffe6!important;
+  background:#16231a!important;
+}
+/* Labels, links, and emphasis on photo overlays must remain light over dark. */
+html[data-palette="solara"] body:not(.owner-body) #publicProjectsGrid .project-cover:has(img[src]) strong,
+html[data-palette="solara"] body:not(.owner-body) #featured-work .featured-project-cover strong {
+  color:#f8faee!important;
+  -webkit-text-fill-color:#f8faee!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.62);
+}
+/* Dark-mode project controls were carrying dark -webkit-text-fill-color on a dark
+   active filter, while the primary case-study link was white on lime. */
+html[data-palette="solara"][data-theme="dark"] body:not(.owner-body) #projects .filter-btn.active {
+  background:#b8dd63!important;
+  border-color:#b8dd63!important;
+  color:#152219!important;
+  -webkit-text-fill-color:#152219!important;
+}
+html[data-palette="solara"][data-theme="dark"] body:not(.owner-body) #featured-work a.btn-primary {
+  color:#152219!important;
+  -webkit-text-fill-color:#152219!important;
+}

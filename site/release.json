@@ -1,1 +1,5 @@
-{"release":"2026.10.20.4","changes":"theme contrast, unified portrait card, public mode switch, responsive desktop widths"}
+{
+  "release": "2026.10.20.5",
+  "changes": "Solara contrast audit: dark About/Toolbox surfaces, project filters, featured case-study CTA, image/fallback project covers, editorial light panels",
+  "notes": "Solara dark About surface and text contrast; light project cover fallback; lime and editorial text contrast."
+}
