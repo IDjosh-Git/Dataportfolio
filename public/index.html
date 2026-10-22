@@ -860,8 +860,52 @@
 <link rel="stylesheet" href="theme-consistency-fix.css?v=20261020-2"/>
 <link rel="stylesheet" href="solara-contrast-final.css?v=20261020-3"/>
 <link rel="stylesheet" href="design-system-release.css?v=20261020-5"/>
+<link rel="stylesheet" href="portfolio-quality-pass.css?v=20261022-1"/>
+<style id="portfolio-intro-critical">
+/* Cinematic opening mark — theme-aware, self-contained, no external animation library. */
+#portfolio-intro{--intro-bg:var(--theme-surface,var(--bg,#121016));--intro-ink:var(--theme-text,var(--text,#f9f6fa));--intro-accent:var(--theme-accent,var(--primary,#b25a8e));position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:var(--intro-bg);color:var(--intro-ink);pointer-events:auto;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}
+#portfolio-intro::before{content:"";position:absolute;inset:0;opacity:.24;background:radial-gradient(circle at 50% 47%,color-mix(in srgb,var(--intro-accent) 14%,transparent),transparent 47%);pointer-events:none}
+#portfolio-intro .intro-stage{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:320px;width:min(100%,420px);padding:32px 20px;transition:opacity .35s ease,transform .75s cubic-bezier(.19,1,.22,1)}
+#portfolio-intro .intro-round{position:relative;width:clamp(142px,32vw,188px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;isolation:isolate}
+#portfolio-intro .intro-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+#portfolio-intro .intro-track{fill:none;stroke:var(--intro-ink);stroke-opacity:.16;stroke-width:.8}
+#portfolio-intro .intro-progress-ring{fill:none;stroke:var(--intro-accent);stroke-width:2.3;stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302;animation:intro-ring-draw 1.4s cubic-bezier(.16,1,.3,1) forwards}
+#portfolio-intro .intro-inner-ring{position:absolute;inset:17px;border:1px solid color-mix(in srgb,var(--intro-ink) 16%,transparent);border-radius:50%;animation:intro-inner-appear .8s ease both}
+#portfolio-intro .intro-dot{position:absolute;top:0;left:50%;width:7px;height:7px;border-radius:50%;background:var(--intro-accent);box-shadow:0 0 20px color-mix(in srgb,var(--intro-accent) 45%,transparent);transform:translate(-50%,-50%);animation:intro-dot-appear .7s .2s both}
+#portfolio-intro .intro-mark{position:relative;font-family:Manrope,Inter,system-ui,sans-serif;font-size:clamp(40px,9vw,57px);font-weight:750;letter-spacing:-.095em;padding-right:.09em;line-height:1;animation:intro-mark-in .8s cubic-bezier(.16,1,.3,1) both}
+#portfolio-intro .intro-title{display:flex;align-items:center;flex-direction:column;gap:9px;margin-top:34px;text-align:center;animation:intro-type-in .8s .16s both}
+#portfolio-intro .intro-name{font:650 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+#portfolio-intro .intro-caption{font:500 10px/1.5 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.77}
+#portfolio-intro .intro-footer{position:absolute;bottom:17px;left:0;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+#portfolio-intro .intro-footer-line{display:block;width:34px;height:1px;background:currentColor;opacity:.3}
+#portfolio-intro .intro-counter{min-width:34px;font-variant-numeric:tabular-nums;text-align:left}
+#portfolio-intro .intro-reveal{position:absolute;z-index:3;inset:0;border-radius:50%;background:var(--intro-accent);opacity:0;transform:scale(0);pointer-events:none}
+#portfolio-intro.intro-exiting{opacity:0;visibility:hidden;pointer-events:none;transition-delay:.2s}
+#portfolio-intro.intro-exiting .intro-stage{opacity:0;transform:scale(.93) translateY(-9px)}
+#portfolio-intro.intro-exiting .intro-reveal{animation:intro-flash .7s cubic-bezier(.76,0,.24,1) both}
+@keyframes intro-ring-draw{to{stroke-dashoffset:0}}
+@keyframes intro-inner-appear{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes intro-dot-appear{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@keyframes intro-mark-in{from{opacity:0;transform:translateY(14px) scale(.87);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes intro-type-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes intro-flash{0%{transform:scale(0);opacity:.24}45%{opacity:.18}100%{transform:scale(9);opacity:0}}
+@media(max-width:480px){#portfolio-intro .intro-stage{min-height:280px}#portfolio-intro .intro-title{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){#portfolio-intro,#portfolio-intro *{animation:none!important;transition:none!important}#portfolio-intro .intro-progress-ring{stroke-dashoffset:0}#portfolio-intro .intro-reveal{display:none}}
+</style>
+<link rel="stylesheet" href="visual-direction-2026.css?v=1"/>
 </head>
 <body>
+<div id="portfolio-intro" role="status" aria-label="Opening Idowu Joshua's portfolio" aria-live="polite">
+  <div class="intro-reveal" aria-hidden="true"></div>
+  <div class="intro-stage">
+    <div class="intro-round" aria-hidden="true">
+      <svg class="intro-orbit" viewBox="0 0 120 120" focusable="false" aria-hidden="true"><circle class="intro-track" cx="60" cy="60" r="48"/><circle class="intro-progress-ring" cx="60" cy="60" r="48"/></svg>
+      <span class="intro-inner-ring"></span><span class="intro-dot"></span><span class="intro-mark">IJ.</span>
+    </div>
+    <div class="intro-title"><span class="intro-name">Idowu Joshua</span><span class="intro-caption">Creative analytics portfolio</span></div>
+    <div class="intro-footer" aria-hidden="true"><span class="intro-footer-line"></span><span>Entering</span><span class="intro-counter">00%</span><span class="intro-footer-line"></span></div>
+  </div>
+</div>
 <svg aria-hidden="true" class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol fill="none" id="social-github" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M9 19c-4.2 1.3-4.8-2-6.6-2.4M15 22v-3.9a3.4 3.4 0 0 0-.95-2.68c3.15-.35 6.45-1.56 6.45-6.95A5.4 5.4 0 0 0 19 4.8 5 5 0 0 0 18.91 1S17.72.64 15 3a13.6 13.6 0 0 0-7 0C5.28.64 4.09 1 4.09 1A5 5 0 0 0 4 4.8a5.4 5.4 0 0 0-1.5 3.67c0 5.36 3.27 6.6 6.41 6.95A3.4 3.4 0 0 0 8 18.1V22"></path></symbol><symbol fill="none" id="social-linkedin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="20" rx="3" width="20" x="2" y="2"></rect><path d="M7 10v7M7 7v.01M11 17v-7h3v1a3 3 0 0 1 5 2.4V17M11 13v-3"></path></symbol><symbol fill="none" id="social-whatsapp" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M4 17.4 2.5 22l5-1.4A9.3 9.3 0 1 0 4 17.4Z"></path><path d="M9 8c.4-.6.9-.3 1.1.1l.7 1.7-.7 1.1a8 8 0 0 0 3.1 3.1l1.1-.7 1.7.7c.5.2.7.8.2 1.2-.7.6-1.7 1.1-2.6.8C10 15 8 13 7.5 10c-.1-.8.7-1.6 1.5-2Z"></path></symbol><symbol fill="none" id="social-mail" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="14" rx="2" width="18.6" x="2.7" y="5"></rect><path d="m3 7 9 6 9-6"></path></symbol><symbol fill="none" id="social-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M7.5 2.8H5.1a2 2 0 0 0-2 2C3.1 14 10 21 19.2 21a2 2 0 0 0 2-2v-2.4l-5.1-2-2.3 2.2a15 15 0 0 1-6.5-6.5l2.2-2.3Z"></path></symbol><symbol fill="none" id="social-resume" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M6 2h9l4 4v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"></path><path d="M14 2v5h5M8 12h8M8 16h8"></path></symbol><symbol fill="none" id="social-external" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></symbol></defs></svg>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="progress-bar" id="progressBar"></div>
@@ -2406,5 +2450,6 @@
 <script defer="" src="contact.js"></script>
 <script src="about-showcase.js?v=20261020-1" defer></script>
 <script defer src="solara-exact-layout.js?v=20261020"></script>
+<script src="portfolio-intro.js?v=20261022-2" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 {
-  "release": "2026.10.20.6",
-  "changes": "Theme initialization and cross-tab mode-sync repair; automated missing-asset and responsive overflow regression validation",
-  "notes": "Previous Solara contrast corrections preserved; CMS and live integrations require deployment-time validation."
+  "release": "2026.10.22.1",
+  "changes": "Shared palette-aware accessibility and layout refinement; case-study OS-theme preference correction; enhanced theme regression checks",
+  "notes": "npm run check passed; headless browser navigation blocked by environment; production integrations not independently verified."
 }

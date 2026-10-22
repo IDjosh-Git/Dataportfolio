@@ -26,10 +26,10 @@ html:not([data-palette]) body:not(.owner-body) {
   --site-accent-2: #82334f;
   --site-accent-strong: #67283f;
   --site-copy: #d7b6c3;
-  --site-muted: #ad8796;
+  --site-muted: #c4a2b0;
   --site-ink: #fbf3f6;
   --site-hero: #13090f;
-  --site-on-accent: #ffffff;
+  --site-on-accent: #160b11;
   --site-shadow-rgb: 24 7 16;
 }
 
@@ -51,7 +51,7 @@ html[data-palette="blue"] body:not(.owner-body) {
   --site-muted: #9aa5d1;
   --site-ink: #f5f7ff;
   --site-hero: #0a0f2b;
-  --site-on-accent: #ffffff;
+  --site-on-accent: #080b22;
   --site-shadow-rgb: 3 7 33;
 }
 
@@ -63,7 +63,7 @@ html[data-palette="orange"] body:not(.owner-body) {
   --site-accent:#ff9a43; --site-accent-soft:#ffd0a5;
   --site-accent-2:#b84d10; --site-accent-strong:#b24c16;
   --site-copy:#ead9ca; --site-muted:#bea895; --site-ink:#fff9f2;
-  --site-hero:#1b1612; --site-on-accent:#ffffff; --site-shadow-rgb:26 14 7;
+  --site-hero:#1b1612; --site-on-accent:#15120f; --site-shadow-rgb:26 14 7;
 }
 
 /* ---------- DARK: SOLARA EDITORIAL — cinematic charcoal and lime ---------- */
@@ -85,12 +85,12 @@ html[data-theme="light"][data-palette="wine"] body:not(.owner-body) {
   --site-field: #ffffff;
   --site-line: #dfc9d4;
   --site-line-strong: #cda8b9;
-  --site-accent: #783149;
+  --site-accent: #67283f;
   --site-accent-soft: #9d4d6c;
   --site-accent-2: #82334f;
   --site-accent-strong: #67283f;
   --site-copy: #5a4651;
-  --site-muted: #806a75;
+  --site-muted: #634b59;
   --site-ink: #2f1d27;
   --site-hero: #f8eef3;
   --site-on-accent: #ffffff;
@@ -107,12 +107,12 @@ html[data-theme="light"][data-palette="blue"] body:not(.owner-body) {
   --site-field: #ffffff;
   --site-line: #cbd3ff;
   --site-line-strong: #aab7ff;
-  --site-accent: #3138dc;
+  --site-accent: #252c99;
   --site-accent-soft: #4f57f6;
   --site-accent-2: #434af4;
   --site-accent-strong: #2d34cc;
   --site-copy: #46527e;
-  --site-muted: #68749f;
+  --site-muted: #424e80;
   --site-ink: #151d4f;
   --site-hero: #eef1ff;
   --site-on-accent: #ffffff;
@@ -124,9 +124,9 @@ html[data-theme="light"][data-palette="orange"] body:not(.owner-body) {
   --site-bg:#fffaf3; --site-bg-2:#f8eee1; --site-panel:#fffdfa;
   --site-panel-2:#f9e8d7; --site-panel-3:#f3d5b8; --site-field:#ffffff;
   --site-line:#e9cdb3; --site-line-strong:#cc9d79;
-  --site-accent:#b94c0f; --site-accent-soft:#a33f11;
+  --site-accent:#903708; --site-accent-soft:#a33f11;
   --site-accent-2:#a7440c; --site-accent-strong:#903708;
-  --site-copy:#594435; --site-muted:#775e4d; --site-ink:#251a13;
+  --site-copy:#594435; --site-muted:#634632; --site-ink:#251a13;
   --site-hero:#fff1df; --site-on-accent:#ffffff; --site-shadow-rgb:78 38 13;
 }
 
@@ -134,8 +134,8 @@ html[data-theme="light"][data-palette="orange"] body:not(.owner-body) {
 html[data-theme="light"][data-palette="solara"] body:not(.owner-body) {
  --site-bg:#f7f8f2;--site-bg-2:#eff1e8;--site-panel:#ffffff;--site-panel-2:#eaf0dc;
  --site-panel-3:#dce7ca;--site-field:#ffffff;--site-line:#cbd8bd;--site-line-strong:#aabb91;
- --site-accent:#456a25;--site-accent-soft:#527a30;--site-accent-2:#375d21;--site-accent-strong:#284717;
- --site-copy:#425344;--site-muted:#667866;--site-ink:#172318;--site-hero:#f0f3e8;
+ --site-accent:#284717;--site-accent-soft:#527a30;--site-accent-2:#375d21;--site-accent-strong:#284717;
+ --site-copy:#425344;--site-muted:#405640;--site-ink:#172318;--site-hero:#f0f3e8;
  --site-on-accent:#ffffff;--site-shadow-rgb:35 63 37;
 }
 

@@ -32,7 +32,7 @@ for (const page of ['index.html', 'owner.html', 'reset-password.html']) {
   assert(style.length>1, `${page} has no stylesheet chain`);
   const unifiedIndex = style.findIndex(tag => tag.includes('theme-unified-final.css'));
   assert(unifiedIndex >= 0, `${page}: unified theme CSS is missing`);
-  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css','theme-consistency-fix.css','solara-contrast-final.css','design-system-release.css']);
+  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css','theme-consistency-fix.css','solara-contrast-final.css','design-system-release.css','portfolio-quality-pass.css','visual-direction-2026.css']);
   const laterLayers = style.slice(unifiedIndex + 1).map(tag => tag.match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
   assert(laterLayers.every(layer => allowedFinalLayers.has(layer)), `${page}: unexpected CSS appears after unified theme`);
   for (const match of html.matchAll(/<link[^>]+href=["']([^"']+)["']/gi)) {
@@ -53,4 +53,14 @@ for(const term of ['#ai #aiInlineInput','featured-project-cover::after','profess
 for (const hardcoded of ['#f7f9ff','#5766c7','#293956','#e4eaff','#e1e6f3']) {
   assert(!ais.includes(hardcoded), `AI section contains legacy lavender style ${hardcoded}`);
 }
+// Cross-route visual-system invariants: all entry points get the final shared layer.
+const sharedQuality = read('public','portfolio-quality-pass.css');
+for (const page of ['index.html','owner.html','reset-password.html','case-study.html']) {
+  const content = read('public',page);
+  assert(content.includes('portfolio-quality-pass.css'), `${page} missing shared quality layer`);
+  assert.equal(content,read('site',page), `${page} not mirrored to site/`);
+}
+assert(sharedQuality.includes('prefers-reduced-motion:reduce'), 'Missing global reduced-motion support');
+assert(sharedQuality.includes(':focus-visible'), 'Missing visible keyboard focus');
+assert(read('public','case-study.html').includes('prefers-color-scheme: light'), 'Case study must respect OS mode on first load');
 console.log('Theme checks passed: 8 palette/mode combinations, 3 entry pages, mirrored deployments, component coverage and legacy AI colour cleanup.');
