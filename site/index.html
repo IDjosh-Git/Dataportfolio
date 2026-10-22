@@ -841,7 +841,8 @@
 <link href="professional-contact-modern.css?v=1" rel="stylesheet"/>
 <link href="portfolio-assistant-modern.css?v=1" rel="stylesheet"/>
 <link href="navigation-hero-2026.css?v=6" rel="stylesheet"/><link rel="stylesheet" href="responsive-layout-final.css?v=1" /><link rel="stylesheet" href="header-profile-v3.css?v=4" />
-  <link rel="stylesheet" href="theme-unified-final.css?v=1" />
+  <link rel="stylesheet" href="portfolio-feature-polish.css?v=20261022-v3" />
+<link rel="stylesheet" href="theme-unified-final.css?v=1" />
 <link rel="stylesheet" href="portfolio-2026-refresh.css?v=1" />
 <link rel="stylesheet" href="spotlight-creative.css?v=20261019-spotlight2"/>
 <link rel="stylesheet" href="editorial-restructure.css?v=20261019-1"/>
@@ -893,6 +894,7 @@
 @media(prefers-reduced-motion:reduce){#portfolio-intro,#portfolio-intro *{animation:none!important;transition:none!important}#portfolio-intro .intro-progress-ring{stroke-dashoffset:0}#portfolio-intro .intro-reveal{display:none}}
 </style>
 <link rel="stylesheet" href="visual-direction-2026.css?v=1"/>
+<link rel="stylesheet" href="hero-profile-director-2026.css?v=1"/>
 </head>
 <body>
 <div id="portfolio-intro" role="status" aria-label="Opening Idowu Joshua's portfolio" aria-live="polite">
@@ -1708,7 +1710,7 @@
         return 'Professional & domain capabilities';
       }
 
-      function renderSkills(skills, descriptions = {}) {
+      function renderSkills(skills, descriptions = {}, metadata = {}) {
         if (!Array.isArray(skills) || !skills.length) return;
         const normalized = [...new Set(skills.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim()))];
         const grid = document.getElementById('publicSkillsGrid');
@@ -1716,7 +1718,7 @@
           grid.replaceChildren();
           const groups = new Map();
           normalized.forEach(name => {
-            const category = skillCategory(name);
+            const category = (typeof metadata?.[name]?.category === "string" && metadata[name].category.trim()) || skillCategory(name);
             if (!groups.has(category)) groups.set(category, []);
             groups.get(category).push(name);
           });
@@ -1758,6 +1760,11 @@
               const label = document.createElement('strong');
               label.textContent = name;
               item.appendChild(label);
+              const meta = metadata?.[name];
+              if (meta && Number.isInteger(meta.proficiency) && meta.proficiency >= 0 && meta.proficiency <= 100) {
+                const level = document.createElement('span'); level.className = 'skill-level';
+                level.textContent = `${meta.proficiency}% proficiency`; item.append(level);
+              }
               const detail = typeof descriptions?.[name] === 'string' ? descriptions[name].trim() : '';
               if (detail) {
                 const paragraph = document.createElement('p');
@@ -1905,7 +1912,7 @@
         setLink("github", profile.github_url);
         setLink("resume", profile.cv_url);
 
-        renderSkills(profile.skills, profile.skill_descriptions);
+        renderSkills(profile.skills, profile.skill_descriptions, profile.skill_metadata);
         renderIndustries(profile.industries);
         if (typeof window.applySiteHeadings === "function") window.applySiteHeadings(profile);
 
@@ -2451,5 +2458,12 @@
 <script src="about-showcase.js?v=20261020-1" defer></script>
 <script defer src="solara-exact-layout.js?v=20261020"></script>
 <script src="portfolio-intro.js?v=20261022-2" defer></script>
-</body>
+<script>
+(() => {
+  let lastReload = 0;
+  const refresh = () => { if (Date.now() - lastReload > 1500) { lastReload = Date.now(); location.reload(); } };
+  window.addEventListener('storage', event => { if (event.key === 'portfolio-skills-updated') refresh(); });
+  try { const channel = new BroadcastChannel('portfolio-skills'); channel.addEventListener('message', event => { if (event.data?.type === 'skills-updated') refresh(); }); } catch (_) {}
+})();
+</script></body>
 </html>

@@ -33,7 +33,7 @@
     });
   }
 
-  function createRow(name = '', description = '') {
+  function createRow(name = '', description = '', metadata = {}) {
     const row = document.createElement('article');
     row.className = 'skill-editor-row';
     const heading = document.createElement('div');
@@ -85,7 +85,29 @@
     descriptionInput.value = description;
     descriptionInput.setAttribute('aria-label', 'Professional application for ' + (name || 'new skill'));
     descriptionLabel.append(descriptionTitle, descriptionInput);
-    row.append(heading, nameLabel, descriptionLabel);
+    const categoryLabel = document.createElement('label');
+    categoryLabel.textContent = 'Category';
+    const categoryInput = document.createElement('select');
+    categoryInput.className = 'skill-category';
+    for (const label of ['Automatic', 'Frontend', 'Backend', 'Tools', 'Business intelligence & reporting', 'Data preparation & engineering', 'Analytics & modeling', 'Professional & domain capabilities']) {
+      const option = document.createElement('option'); option.value = label === 'Automatic' ? '' : label; option.textContent = label;
+      categoryInput.append(option);
+    }
+    categoryInput.value = metadata.category || '';
+    categoryLabel.append(categoryInput);
+    const proficiencyLabel = document.createElement('label'); proficiencyLabel.textContent = 'Proficiency (0–100, optional)';
+    const proficiencyInput = document.createElement('input'); proficiencyInput.className = 'skill-proficiency';
+    proficiencyInput.type = 'number'; proficiencyInput.min = '0'; proficiencyInput.max = '100'; proficiencyInput.step = '1';
+    proficiencyInput.value = Number.isInteger(metadata.proficiency) ? String(metadata.proficiency) : '';
+    proficiencyLabel.append(proficiencyInput);
+    const iconLabel = document.createElement('label'); iconLabel.textContent = 'Icon key (optional)';
+    const iconInput = document.createElement('input'); iconInput.className = 'skill-icon-key'; iconInput.maxLength = 50;
+    iconInput.placeholder = 'e.g. code'; iconInput.pattern = '[a-zA-Z0-9_-]*'; iconInput.value = metadata.icon_key || '';
+    iconLabel.append(iconInput);
+    for (const control of [nameInput, categoryInput, proficiencyInput, iconInput]) {
+      control.addEventListener('input', () => { control.setCustomValidity(''); if (!control.checkValidity()) control.reportValidity(); });
+    }
+    row.append(heading, nameLabel, categoryLabel, proficiencyLabel, iconLabel, descriptionLabel);
     list.appendChild(row);
     refreshPositions();
     return row;
@@ -97,7 +119,7 @@
     if (skills.length > 80) announce('Only the first 80 skills can be managed here.', true);
     for (const name of skills.slice(0, 80)) {
       if (typeof name !== 'string') continue;
-      createRow(name, typeof profile.skill_descriptions?.[name] === 'string' ? profile.skill_descriptions[name] : '');
+      createRow(name, typeof profile.skill_descriptions?.[name] === 'string' ? profile.skill_descriptions[name] : '', profile.skill_metadata?.[name] || {});
     }
     if (!skills.length) announce('No skills yet. Click Add skill to create your first one.');
     else if (skills.length <= 80) status.hidden = true;
@@ -127,6 +149,7 @@
     const names = [];
     const seen = new Set();
     const descriptions = {};
+    const metadata = {};
     for (const row of rows) {
       const name = row.querySelector('.skill-name').value.trim();
       if (!name) {
@@ -144,6 +167,18 @@
       names.push(name);
       const description = row.querySelector('.skill-description').value.trim();
       if (description) descriptions[name] = description;
+      const category = row.querySelector('.skill-category').value;
+      const rawProficiency = row.querySelector('.skill-proficiency').value.trim();
+      const icon_key = row.querySelector('.skill-icon-key').value.trim();
+      if (rawProficiency && (!/^\d{1,3}$/.test(rawProficiency) || Number(rawProficiency) > 100)) {
+        announce(`Proficiency for ${name} must be a whole number from 0 to 100.`, true);
+        row.querySelector('.skill-proficiency').focus(); return;
+      }
+      if (icon_key && !/^[a-zA-Z0-9_-]{1,50}$/.test(icon_key)) {
+        announce(`Icon key for ${name} may only contain letters, numbers, dashes and underscores.`, true);
+        row.querySelector('.skill-icon-key').focus(); return;
+      }
+      metadata[name] = { category, proficiency: rawProficiency === '' ? null : Number(rawProficiency), icon_key };
     }
     if (!window.supabaseClient || !window.PORTFOLIO_CONFIG?.ownerEmail) { announce('Admin configuration is missing. Check your Supabase settings.', true); return; }
     saveButton.disabled = true;
@@ -156,16 +191,18 @@
       }
       const { data, error } = await window.supabaseClient
         .from('portfolio_profile')
-        .update({ skills: names, skill_descriptions: descriptions, updated_at: new Date().toISOString() })
+        .update({ skills: names, skill_descriptions: descriptions, skill_metadata: metadata, updated_at: new Date().toISOString() })
         .eq('id', 'main')
-        .select('id,skills,skill_descriptions');
+        .select('id,skills,skill_descriptions,skill_metadata');
       if (error) {
         throw error;
       }
       if (!data || data.length !== 1) throw new Error('No profile was updated. Check your Supabase owner permissions.');
       window.currentProfile = { ...(window.currentProfile || {}), ...data[0] };
       load(window.currentProfile);
-      announce(`Saved ${names.length} ${names.length === 1 ? 'skill' : 'skills'} successfully. Refresh the public website to see your changes.`);
+      announce(`Saved ${names.length} ${names.length === 1 ? 'skill' : 'skills'} successfully. The portfolio will reflect the update automatically.`);
+      try { localStorage.setItem('portfolio-skills-updated', String(Date.now())); } catch (_) {}
+      try { const channel = new BroadcastChannel('portfolio-skills'); channel.postMessage({type:'skills-updated'}); channel.close(); } catch (_) {}
     } catch (error) {
       announce(error?.message || 'Unable to save skills. Please retry.', true);
     } finally {
