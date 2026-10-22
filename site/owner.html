@@ -1290,6 +1290,7 @@ button { cursor: pointer; }
 #projectSummary,#projectDescription {width:100%;max-width:100%;resize:vertical;line-height:1.65;}
 @media(max-width:600px){.project-admin-preview{padding:14px}.project-outline-btn{width:100%}.manage-card{min-width:0;overflow-wrap:anywhere}}
 </style>
+  <link rel="stylesheet" href="admin-reviews.css?v=8ac5f5d00967">
   <link rel="stylesheet" href="owner-theme.css?v=58e86377ad66" />
   <link rel="stylesheet" href="enhancements.css?v=cae16e204011" />
   <link rel="stylesheet" href="color-audit.css?v=c500cfd42d19" />
@@ -1313,7 +1314,8 @@ button { cursor: pointer; }
 <style>
 .review-editor{border:1px solid var(--border-color,var(--border,rgba(127,127,127,.3)));border-radius:18px;padding:clamp(16px,3vw,26px);min-width:0;background:var(--card-bg,transparent);color:var(--text,inherit)}
 .review-editor legend{font-weight:750;padding:0 .5rem}.review-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.review-editor-grid label{min-width:0}.review-editor-wide{grid-column:1/-1}.review-editor-grid input,.review-editor-grid textarea{max-width:100%;width:100%;box-sizing:border-box}.review-validation{padding:10px 12px;border-radius:10px;border:1px solid currentColor;margin-top:12px}.review-validation[hidden]{display:none}@media(max-width:600px){.review-editor-grid{grid-template-columns:1fr}}
-</style></head>
+</style>
+</head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
   <div class="owner-bg owner-bg-1" aria-hidden="true"></div>
@@ -1416,6 +1418,7 @@ button { cursor: pointer; }
         <button class="tab-btn" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span class="admin-nav-icon" aria-hidden="true">◈</span><span class="tab-label">Skills &amp; descriptions</span></button>
         <span class="admin-nav-group-label" role="presentation">PROJECT LIBRARY</span>
         <button class="tab-btn" type="button" id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project"><span class="admin-nav-icon" aria-hidden="true">＋</span><span class="tab-label">Add / Edit Project</span></button>
+        <button class="tab-btn" id="tab-reviews" type="button" role="tab" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" data-tab="reviews"><span class="admin-nav-icon" aria-hidden="true">★</span><span class="tab-label">Visitor Reviews</span><span id="reviewPendingBadge" class="review-pending-badge" hidden></span></button>
         <button class="tab-btn" id="tab-manage" type="button" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage"><span class="admin-nav-icon" aria-hidden="true">▤</span><span class="tab-label">Manage Projects</span></button>
         <span class="admin-nav-group-label" role="presentation">MEDIA</span>
         <button id="youtubeTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube"><span class="admin-nav-icon" aria-hidden="true">▷</span><span class="tab-label">YouTube videos</span></button>
@@ -1718,6 +1721,14 @@ button { cursor: pointer; }
         <div id="adminProjects" class="manage-grid"></div>
       </section>
 
+      <section class="tab-page" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" data-page="reviews" hidden>
+        <header class="admin-section-heading"><span class="eyebrow">PROJECT FEEDBACK</span><h2>Visitor Reviews</h2><p>Moderate genuine visitor feedback before it appears on case studies. Approved ratings update public averages automatically.</p></header>
+        <div class="review-admin-toolbar"><label>Review status <select id="reviewStatusFilter"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All reviews</option></select></label><label>Project <select id="reviewProjectFilter"><option value="all">All projects</option></select></label><button type="button" id="refreshVisitorReviews" class="secondary-btn">Refresh reviews</button></div>
+        <div class="review-admin-stats" id="reviewAdminStats" aria-label="Review totals"></div>
+        <p id="reviewAdminMessage" role="status" aria-live="polite"></p>
+        <div id="reviewAdminList" class="review-admin-list" aria-live="polite"></div>
+        <button type="button" id="reviewLoadMore" class="secondary-btn" hidden>Load more</button>
+      </section>
       <section class="tab-page" id="panel-youtube" role="tabpanel" aria-labelledby="youtubeTab" tabindex="0" data-page="youtube" hidden>
         <div class="section-head-light"><span class="eyebrow">YOUTUBE STUDIO</span><h2>Share your learning content</h2><p>Save your channel once, then add and publish individual tutorials. Your public gallery updates automatically.</p></div>
         <form id="youtubeChannelForm" class="owner-youtube-form">
@@ -2360,6 +2371,7 @@ supabaseClient.auth.onAuthStateChange(() => {
 checkSession();
 
 </script>
+  <script src="admin-reviews.js?v=e39fc427b01b" defer></script>
   <script src="site-headings.js?v=ce624fc46c2f" defer></script>
   <script src="owner-headings.js?v=42c78a2555f6" defer></script>
   <script src="owner-about.js?v=a6235daf3edc" defer></script>
