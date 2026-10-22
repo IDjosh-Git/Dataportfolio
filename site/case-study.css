@@ -6,3 +6,9 @@
 @media(max-width:750px){.case-site-nav{height:67px}.case-content-grid{grid-template-columns:1fr}.case-sidebar{position:static;gap:12px}.case-sidebar nav{flex-direction:row;flex-wrap:wrap;column-gap:20px}.case-hero{min-height:clamp(440px,130vw,590px)}.case-hero-content{padding:60px 22px 40px}.case-hero h1{font-size:clamp(2.65rem,10.5vw,4.7rem)}.case-related-list{grid-template-columns:1fr}.case-footer{flex-wrap:wrap}.case-mode-label{display:none}}
 @media(max-width:420px){.case-nav-return{font-size:.68rem;padding:8px 4px}.case-select,.case-mode{padding:9px}.case-brand small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.case-related-list a{transition:none}}
+
+/* Review feature — theme-adaptive, readable empty state */
+.case-proof{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--text,inherit)}
+.case-proof-stars{display:flex;gap:3px;color:#b67c00}
+.case-review-card{border-radius:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.case-review-card[hidden],.case-proof[hidden],#caseReviewEmpty[hidden]{display:none!important}

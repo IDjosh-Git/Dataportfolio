@@ -27,18 +27,22 @@
   const score = Number(p.review_rating);
   const count = Number(p.review_count);
   const validRating = p.review_rating !== undefined && p.review_rating !== null && Number.isFinite(score) && score >= 0 && score <= 5 && Number.isInteger(count) && count > 0;
-  $('caseProof').hidden = !validRating;
+  $('caseProof').hidden = false;
+  $('caseRatingStars').replaceChildren();
+  $('caseRatingLabel').textContent = 'Not rated yet';
   if (validRating) {
     $('caseRatingStars').replaceChildren();
     for (let i=0;i<5;i++) {
       const star=document.createElementNS('http://www.w3.org/2000/svg','svg');star.setAttribute('viewBox','0 0 24 24');star.setAttribute('width','20');star.setAttribute('height','20');
       const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.6 12 18.3 5.8 21.6 7 14.7 2 9.8 8.9 8.8Z');path.setAttribute('fill',i < Math.round(score) ? 'currentColor' : 'none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.5');star.append(path);$('caseRatingStars').append(star);
     }
-    $('caseRatingLabel').textContent = `${score.toFixed(1)} / 5 · ${count} verified ${count === 1 ? 'review' : 'reviews'}`;
+    $('caseRatingLabel').textContent = `${score.toFixed(1)} / 5 · ${count} ${count === 1 ? 'review' : 'reviews'}`;
   }
   const review = p.client_review;
   const validReview = review && typeof review === 'object' && typeof review.quote === 'string' && review.quote.trim() && typeof review.name === 'string' && review.name.trim();
-  $('caseTestimonial').hidden = !validReview;
+  $('caseTestimonial').hidden = false;
+  $('caseReviewCard').hidden = !validReview;
+  $('caseReviewEmpty').hidden = Boolean(validReview);
   if (validReview) {
     $('caseReviewText').textContent=review.quote.trim();
     $('caseReviewAuthor').textContent=review.name.trim();

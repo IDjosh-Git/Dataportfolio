@@ -1310,7 +1310,10 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="admin-workspace-premium.css?v=b2377fc49c20" />
 <link rel="stylesheet" href="solara-theme.css?v=e6b64ec5a1e5" />
 <link rel="stylesheet" href="portfolio-quality-pass.css?v=ee550a554cd7"/>
-</head>
+<style>
+.review-editor{border:1px solid var(--border-color,var(--border,rgba(127,127,127,.3)));border-radius:18px;padding:clamp(16px,3vw,26px);min-width:0;background:var(--card-bg,transparent);color:var(--text,inherit)}
+.review-editor legend{font-weight:750;padding:0 .5rem}.review-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.review-editor-grid label{min-width:0}.review-editor-wide{grid-column:1/-1}.review-editor-grid input,.review-editor-grid textarea{max-width:100%;width:100%;box-sizing:border-box}.review-validation{padding:10px 12px;border-radius:10px;border:1px solid currentColor;margin-top:12px}.review-validation[hidden]{display:none}@media(max-width:600px){.review-editor-grid{grid-template-columns:1fr}}
+</style></head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
   <div class="owner-bg owner-bg-1" aria-hidden="true"></div>
@@ -1645,6 +1648,19 @@ button { cursor: pointer; }
             <div id="projectPreviewSummary" class="project-preview-copy">Your short summary appears here.</div>
             <details><summary>Preview full project description</summary><div id="projectPreviewDescription" class="project-preview-copy">Your full project description appears here.</div></details>
           </section>
+          <fieldset class="full-width review-editor" aria-describedby="reviewEditorHelp">
+            <legend>Case study · Ratings & client review</legend>
+            <p id="reviewEditorHelp" class="muted-note">Enter genuine client feedback only. Leave rating empty if the project has not been rated. Changes appear on the published case study after saving.</p>
+            <div class="review-editor-grid">
+              <label><span>Average rating (0–5)</span><input id="projectReviewRating" type="number" min="0" max="5" step="0.1" inputmode="decimal" placeholder="Not rated" /></label>
+              <label><span>Number of reviewers</span><input id="projectReviewCount" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0" /></label>
+              <label><span>Client full name</span><input id="projectClientName" type="text" maxlength="160" placeholder="Name of reviewer" /></label>
+              <label><span>Role / title</span><input id="projectClientRole" type="text" maxlength="160" placeholder="e.g. Head of Analytics" /></label>
+              <label><span>Company</span><input id="projectClientCompany" type="text" maxlength="160" /></label>
+              <label class="review-editor-wide"><span>Client testimonial</span><textarea id="projectClientQuote" maxlength="2000" rows="4" placeholder="Paste a client-approved testimonial"></textarea></label>
+            </div>
+            <p id="projectReviewValidation" role="alert" class="review-validation" hidden></p>
+          </fieldset>
           <label>
             <span>Tools used</span>
             <input id="projectTools" type="text" placeholder="Comma-separated tools" />
@@ -2027,6 +2043,7 @@ function clearProjectEditMode() {
   $("editingProjectId").value = "";
   $("projectForm").reset();
   refreshProjectPreview();
+  $("projectReviewValidation").hidden = true;
   $("projectPublished").checked = true;
   $("projectSubmitBtn").textContent = "Upload & Add Project";
   $("cancelEditBtn").classList.remove("show");
@@ -2091,6 +2108,14 @@ function startEditingProject(projectId) {
   refreshProjectPreview();
   $("projectTools").value = Array.isArray(project.tools) ? project.tools.join(", ") : "";
   $("projectDate").value = project.project_date || "";
+  $("projectReviewRating").value = project.review_rating ?? "";
+  $("projectReviewCount").value = project.review_count ?? 0;
+  const clientReview = project.client_review || {};
+  $("projectClientName").value = clientReview.name || "";
+  $("projectClientRole").value = clientReview.role || "";
+  $("projectClientCompany").value = clientReview.company || "";
+  $("projectClientQuote").value = clientReview.quote || "";
+  $("projectReviewValidation").hidden = true;
   $("projectUrl").value = project.external_url || "";
   $("projectPublished").checked = Boolean(project.is_published);
   $("projectCover").value = "";
@@ -2151,6 +2176,23 @@ $("projectForm").addEventListener("submit", async (event) => {
   setStatus("adminMessage", isEditing ? "Saving project changes..." : "Uploading project...");
 
   try {
+    const ratingRaw = $("projectReviewRating").value.trim();
+    const reviewerRaw = $("projectReviewCount").value.trim();
+    const rating = ratingRaw === "" ? null : Number(ratingRaw);
+    const reviewerCount = Number(reviewerRaw || 0);
+    const name = $("projectClientName").value.trim();
+    const role = $("projectClientRole").value.trim();
+    const company = $("projectClientCompany").value.trim();
+    const quote = $("projectClientQuote").value.trim();
+    let validationMessage = "";
+    if (rating !== null && (!Number.isFinite(rating) || rating < 0 || rating > 5 || Math.round(rating * 10) !== rating * 10)) validationMessage = "Rating must be between 0 and 5, to one decimal place.";
+    else if (!Number.isInteger(reviewerCount) || reviewerCount < 0 || reviewerCount > 1000000) validationMessage = "Reviewer count must be a non-negative whole number.";
+    else if ((rating === null) !== (reviewerCount === 0)) validationMessage = "Enter both a rating and reviewer count, or leave the rating empty and the count at zero.";
+    else if (Boolean(quote) !== Boolean(name)) validationMessage = "Enter both the client name and testimonial, or leave both empty.";
+    const reviewMessage = $("projectReviewValidation");
+    reviewMessage.textContent = validationMessage;
+    reviewMessage.hidden = !validationMessage;
+    if (validationMessage) { setStatus("adminMessage", validationMessage, true); reviewMessage.scrollIntoView({block:"center",behavior:"smooth"}); return; }
     const newCoverFile = $("projectCover").files[0];
     const newReportFile = $("projectReport").files[0];
 
@@ -2172,6 +2214,9 @@ $("projectForm").addEventListener("submit", async (event) => {
     }
 
     const payload = {
+      review_rating: rating,
+      review_count: reviewerCount,
+      client_review: name && quote ? {name, role, company, quote} : null,
       title: $("projectTitle").value.trim(),
       category: $("projectCategory").value,
       summary: $("projectSummary").value.trim(),
