@@ -4,3 +4,14 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Revalidate HTML on each visit; hashed local CSS/JS URLs allow safe asset updates.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
