@@ -13,129 +13,129 @@
 /* ---------- DARK: WINE (default) ---------- */
 html[data-palette="wine"] body:not(.owner-body),
 html:not([data-palette]) body:not(.owner-body) {
-  --site-bg: #0b070a;
-  --site-bg-2: #150b11;
-  --site-panel: #180c13;
-  --site-panel-2: #24101b;
-  --site-panel-3: #321728;
-  --site-field: #10080d;
-  --site-line: #47283a;
-  --site-line-strong: #6f3c53;
-  --site-accent: #e0a2b8;
-  --site-accent-soft: #f0c2d2;
-  --site-accent-2: #82334f;
-  --site-accent-strong: #67283f;
-  --site-copy: #d7b6c3;
-  --site-muted: #c4a2b0;
-  --site-ink: #fbf3f6;
-  --site-hero: #13090f;
-  --site-on-accent: #160b11;
+  --site-bg: #12090c;
+  --site-bg-2: #1b0e14;
+  --site-panel: #1c0e13;
+  --site-panel-2: #29161d;
+  --site-panel-3: #341d26;
+  --site-field: #180c11;
+  --site-line: #51313c;
+  --site-line-strong: #76535e;
+  --site-accent: #fbbf7a;
+  --site-accent-soft: #fcdcae;
+  --site-accent-2: #9f1239;
+  --site-accent-strong: #be3e66;
+  --site-copy: #f3e8e8;
+  --site-muted: #e7d3d7;
+  --site-ink: #f9f6f0;
+  --site-hero: #12090c;
+  --site-on-accent: #211014;
   --site-shadow-rgb: 24 7 16;
 }
 
 /* ---------- DARK: HERCULES-INSPIRED BLUE ---------- */
 html[data-palette="blue"] body:not(.owner-body) {
-  --site-bg: #080b22;
-  --site-bg-2: #0d1230;
-  --site-panel: #10173a;
-  --site-panel-2: #172152;
-  --site-panel-3: #202d6b;
-  --site-field: #090e2a;
-  --site-line: #2d3b78;
-  --site-line-strong: #4658a9;
-  --site-accent: #8b91ff;
-  --site-accent-soft: #b8bcff;
-  --site-accent-2: #434af4;
-  --site-accent-strong: #3138dc;
-  --site-copy: #d1d7f5;
-  --site-muted: #9aa5d1;
-  --site-ink: #f5f7ff;
-  --site-hero: #0a0f2b;
-  --site-on-accent: #080b22;
+  --site-bg: #090a0f;
+  --site-bg-2: #10131f;
+  --site-panel: #111827;
+  --site-panel-2: #1b2335;
+  --site-panel-3: #25304a;
+  --site-field: #0e1422;
+  --site-line: #33384d;
+  --site-line-strong: #545b7a;
+  --site-accent: #a5a6ff;
+  --site-accent-soft: #d0c6ff;
+  --site-accent-2: #6366f1;
+  --site-accent-strong: #8b5cf6;
+  --site-copy: #e5e7eb;
+  --site-muted: #d1d5db;
+  --site-ink: #f3f4f6;
+  --site-hero: #090a0f;
+  --site-on-accent: #101122;
   --site-shadow-rgb: 3 7 33;
 }
 
 /* ---------- DARK: ORANGE / EDITORIAL — warm, confident and high contrast ---------- */
 html[data-palette="orange"] body:not(.owner-body) {
-  --site-bg:#15120f; --site-bg-2:#201b16; --site-panel:#261e18;
-  --site-panel-2:#32261e; --site-panel-3:#513525; --site-field:#1a1612;
-  --site-line:#594332; --site-line-strong:#91613e;
-  --site-accent:#ff9a43; --site-accent-soft:#ffd0a5;
-  --site-accent-2:#b84d10; --site-accent-strong:#b24c16;
-  --site-copy:#ead9ca; --site-muted:#bea895; --site-ink:#fff9f2;
-  --site-hero:#1b1612; --site-on-accent:#15120f; --site-shadow-rgb:26 14 7;
+  --site-bg:#09090b; --site-bg-2:#111115; --site-panel:#121217;
+  --site-panel-2:#202025; --site-panel-3:#2c2926; --site-field:#101013;
+  --site-line:#484039; --site-line-strong:#78624d;
+  --site-accent:#fbbf6b; --site-accent-soft:#ffddb0;
+  --site-accent-2:#d97706; --site-accent-strong:#ea580c;
+  --site-copy:#e8e8e9; --site-muted:#d4d4d8; --site-ink:#fafafa;
+  --site-hero:#09090b; --site-on-accent:#17120a; --site-shadow-rgb:26 14 7;
 }
 
 /* ---------- DARK: SOLARA EDITORIAL — cinematic charcoal and lime ---------- */
 html[data-palette="solara"] body:not(.owner-body) {
- --site-bg:#0d1311;--site-bg-2:#141c19;--site-panel:#18211e;--site-panel-2:#202c25;
- --site-panel-3:#2d3b2e;--site-field:#111915;--site-line:#34443a;--site-line-strong:#5a6d52;
- --site-accent:#d4f477;--site-accent-soft:#e4f8b3;--site-accent-2:#accf50;--site-accent-strong:#8cb42b;
- --site-copy:#d3dfd5;--site-muted:#a5b6a9;--site-ink:#f4f7ed;--site-hero:#101815;
- --site-on-accent:#111a12;--site-shadow-rgb:6 15 11;
+ --site-bg:#0a0f1d;--site-bg-2:#111a2d;--site-panel:#0f172a;--site-panel-2:#182439;
+ --site-panel-3:#213149;--site-field:#0c1525;--site-line:#30465f;--site-line-strong:#507393;
+ --site-accent:#93c5fd;--site-accent-soft:#c6e5ff;--site-accent-2:#3b82f6;--site-accent-strong:#06b6d4;
+ --site-copy:#dce7f4;--site-muted:#c3d3e7;--site-ink:#f1f5f9;--site-hero:#0a0f1d;
+ --site-on-accent:#071326;--site-shadow-rgb:6 15 11;
 }
 
 /* ---------- LIGHT: WINE ---------- */
 html[data-theme="light"][data-palette="wine"] body:not(.owner-body) {
-  --site-bg: #fbf6f8;
-  --site-bg-2: #f4e9ef;
-  --site-panel: #ffffff;
-  --site-panel-2: #f1e4eb;
-  --site-panel-3: #e9d4df;
-  --site-field: #ffffff;
-  --site-line: #dfc9d4;
-  --site-line-strong: #cda8b9;
-  --site-accent: #67283f;
-  --site-accent-soft: #9d4d6c;
-  --site-accent-2: #82334f;
-  --site-accent-strong: #67283f;
-  --site-copy: #5a4651;
-  --site-muted: #634b59;
-  --site-ink: #2f1d27;
-  --site-hero: #f8eef3;
+  --site-bg: #fdfbf7;
+  --site-bg-2: #f7f0e8;
+  --site-panel: #fffdfa;
+  --site-panel-2: #f8edf0;
+  --site-panel-3: #efdce2;
+  --site-field: #fffdfa;
+  --site-line: #e2cbd1;
+  --site-line-strong: #c99ba7;
+  --site-accent: #831137;
+  --site-accent-soft: #9f1239;
+  --site-accent-2: #9f1239;
+  --site-accent-strong: #831137;
+  --site-copy: #493039;
+  --site-muted: #553740;
+  --site-ink: #2a1b20;
+  --site-hero: #fbf4f1;
   --site-on-accent: #ffffff;
   --site-shadow-rgb: 79 35 55;
 }
 
 /* ---------- LIGHT: HERCULES-INSPIRED BLUE ---------- */
 html[data-theme="light"][data-palette="blue"] body:not(.owner-body) {
-  --site-bg: #f7f8ff;
-  --site-bg-2: #eef1ff;
+  --site-bg: #ffffff;
+  --site-bg-2: #f6f7fc;
   --site-panel: #ffffff;
-  --site-panel-2: #e9edff;
-  --site-panel-3: #dde3ff;
+  --site-panel-2: #f2f3ff;
+  --site-panel-3: #e7e9fc;
   --site-field: #ffffff;
-  --site-line: #cbd3ff;
-  --site-line-strong: #aab7ff;
-  --site-accent: #252c99;
-  --site-accent-soft: #4f57f6;
-  --site-accent-2: #434af4;
-  --site-accent-strong: #2d34cc;
-  --site-copy: #46527e;
-  --site-muted: #424e80;
-  --site-ink: #151d4f;
-  --site-hero: #eef1ff;
+  --site-line: #d6d8e7;
+  --site-line-strong: #aeb2cc;
+  --site-accent: #3730a3;
+  --site-accent-soft: #4f46e5;
+  --site-accent-2: #6366f1;
+  --site-accent-strong: #3730a3;
+  --site-copy: #374151;
+  --site-muted: #374151;
+  --site-ink: #111827;
+  --site-hero: #f9faff;
   --site-on-accent: #ffffff;
   --site-shadow-rgb: 45 56 145;
 }
 
 /* ---------- LIGHT: ORANGE / EDITORIAL ---------- */
 html[data-theme="light"][data-palette="orange"] body:not(.owner-body) {
-  --site-bg:#fffaf3; --site-bg-2:#f8eee1; --site-panel:#fffdfa;
-  --site-panel-2:#f9e8d7; --site-panel-3:#f3d5b8; --site-field:#ffffff;
-  --site-line:#e9cdb3; --site-line-strong:#cc9d79;
-  --site-accent:#903708; --site-accent-soft:#a33f11;
-  --site-accent-2:#a7440c; --site-accent-strong:#903708;
-  --site-copy:#594435; --site-muted:#634632; --site-ink:#251a13;
-  --site-hero:#fff1df; --site-on-accent:#ffffff; --site-shadow-rgb:78 38 13;
+  --site-bg:#f4f4f5; --site-bg-2:#eaeaec; --site-panel:#ffffff;
+  --site-panel-2:#f6eee4; --site-panel-3:#efe1d1; --site-field:#ffffff;
+  --site-line:#d9cbbb; --site-line-strong:#bba48b;
+  --site-accent:#78350f; --site-accent-soft:#9a3412;
+  --site-accent-2:#d97706; --site-accent-strong:#78350f;
+  --site-copy:#3f3f46; --site-muted:#45454c; --site-ink:#18181b;
+  --site-hero:#f4f4f5; --site-on-accent:#ffffff; --site-shadow-rgb:78 38 13;
 }
 
 /* ---------- LIGHT: SOLARA — stone neutral with forest/lime accents ---------- */
 html[data-theme="light"][data-palette="solara"] body:not(.owner-body) {
- --site-bg:#f7f8f2;--site-bg-2:#eff1e8;--site-panel:#ffffff;--site-panel-2:#eaf0dc;
- --site-panel-3:#dce7ca;--site-field:#ffffff;--site-line:#cbd8bd;--site-line-strong:#aabb91;
- --site-accent:#284717;--site-accent-soft:#527a30;--site-accent-2:#375d21;--site-accent-strong:#284717;
- --site-copy:#425344;--site-muted:#405640;--site-ink:#172318;--site-hero:#f0f3e8;
+ --site-bg:#f8fafc;--site-bg-2:#f1f5f9;--site-panel:#ffffff;--site-panel-2:#edf5ff;
+ --site-panel-3:#dae9fb;--site-field:#ffffff;--site-line:#d2dfed;--site-line-strong:#9fbcdc;
+ --site-accent:#1e40af;--site-accent-soft:#1d4ed8;--site-accent-2:#3b82f6;--site-accent-strong:#1e40af;
+ --site-copy:#334155;--site-muted:#334155;--site-ink:#0f172a;--site-hero:#f8fafc;
  --site-on-accent:#ffffff;--site-shadow-rgb:35 63 37;
 }
 
@@ -770,4 +770,31 @@ html[data-palette] body:not(.owner-body) .featured-project-actions .btn-ghost {
   background: var(--site-panel-2) !important;
   border-color: var(--site-line) !important;
   color: var(--site-ink) !important;
+}
+
+
+/* 2026 calibrated canonical color contract. Palette aliases: wine=Wine Modern,
+   orange=Hercules, blue=Unified, solara=Solara. Mode is independent. */
+html[data-palette] body:not(.owner-body),
+html:not([data-palette]) body:not(.owner-body) {
+  --bg: var(--site-bg);
+  --text-color: var(--site-ink);
+  --border-color: var(--site-line);
+  --card-bg: var(--site-panel);
+  --accent-color: var(--site-accent-2);
+  --accent-readable: var(--site-accent);
+  --accent-contrast: var(--site-on-accent);
+  --radiance-color: var(--site-accent-2);
+}
+html[data-palette="solara"] body:not(.owner-body) {--bg:#0a0f1d;--card-bg:rgba(15,23,42,.65);--text-color:#f1f5f9;--border-color:rgba(59,130,246,.15);--accent-color:#3b82f6;--accent-highlight:#06b6d4}
+html[data-theme="light"][data-palette="solara"] body:not(.owner-body) {--bg:#f8fafc;--card-bg:rgba(255,255,255,.75);--text-color:#0f172a}
+html[data-palette="wine"] body:not(.owner-body),html:not([data-palette]) body:not(.owner-body) {--bg:#12090c;--card-bg:rgba(28,14,19,.75);--text-color:#f9f6f0;--border-color:rgba(159,18,57,.18);--accent-color:#9f1239;--accent-highlight:#f59e0b}
+html[data-theme="light"][data-palette="wine"] body:not(.owner-body),html[data-theme="light"]:not([data-palette]) body:not(.owner-body) {--bg:#fdfbf7;--card-bg:rgba(255,253,250,.8);--text-color:#2a1b20}
+html[data-palette="orange"] body:not(.owner-body) {--bg:#09090b;--card-bg:rgba(18,18,23,.8);--text-color:#fafafa;--border-color:rgba(217,119,6,.22);--accent-color:#d97706;--accent-highlight:#ea580c}
+html[data-theme="light"][data-palette="orange"] body:not(.owner-body) {--bg:#f4f4f5;--card-bg:rgba(255,255,255,.85);--text-color:#18181b}
+html[data-palette="blue"] body:not(.owner-body) {--bg:#090a0f;--card-bg:rgba(17,24,39,.7);--text-color:#f3f4f6;--border-color:rgba(255,255,255,.08);--accent-color:#6366f1;--accent-highlight:#8b5cf6}
+html[data-theme="light"][data-palette="blue"] body:not(.owner-body) {--bg:#ffffff;--card-bg:rgba(255,255,255,.9);--text-color:#111827;--border-color:rgba(17,24,39,.12)}
+/* Ambient illumination intentionally remains below content to avoid contrast loss. */
+html[data-palette] body:not(.owner-body) :is(.service-card,.project,.project-card,.profile-card,.spotlight-card) {
+  background-image:radial-gradient(circle at 95% 3%,color-mix(in srgb,var(--accent-color) 8%,transparent),transparent 50%);
 }
