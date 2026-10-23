@@ -68,3 +68,91 @@ html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-btn .ac
 @media (prefers-reduced-motion:reduce) {
   html[data-theme] body:not(.owner-body) main #publicProjectsGrid :is(.project-btn,.project-btn .action-icon,.project-tech-pill) {transition:none!important;transform:none!important;}
 }
+
+/* Compact project showcase: horizontal editorial cards, scoped away from Spotlight. */
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(12px,1.5vw,20px)!important;
+  align-items:stretch;
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid > .project {
+  display:grid!important;
+  grid-template-columns:minmax(0,38%) minmax(0,1fr);
+  min-height:0!important;
+  height:auto!important;
+  border-radius:16px!important;
+  overflow:hidden;
+  background:var(--card-bg,var(--theme-surface))!important;
+  border:1px solid var(--border-color,var(--theme-line))!important;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 7px 24px color-mix(in srgb,var(--text-color,var(--theme-ink)) 9%,transparent)!important;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease,border-color .3s ease!important;
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-cover {
+  width:100%; height:100%; min-height:0!important; aspect-ratio:auto!important;
+  border-radius:0!important; align-self:stretch;
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-cover img,
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-cover picture {width:100%;height:100%;object-fit:cover;}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-cover strong {font-size:clamp(.95rem,1.25vw,1.45rem)!important;padding:14px!important;}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-body {
+  padding:clamp(14px,1.4vw,20px)!important;
+  min-height:0!important;
+  gap:0;
+  color:var(--text-color,var(--theme-ink));
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project h3 {
+  margin:7px 0 6px!important;
+  font-size:clamp(1rem,1.2vw,1.28rem)!important;
+  line-height:1.25!important;
+  color:var(--text-color,var(--theme-ink))!important;
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-body > p {
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2!important;
+  line-clamp:2;
+  overflow:hidden!important;
+  white-space:normal!important;
+  margin:0!important;
+  line-height:1.45!important;
+  font-size:.83rem!important;
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-tools {
+  display:flex!important;flex-wrap:nowrap!important;overflow:hidden;
+  white-space:nowrap;gap:5px!important;margin:10px 0 0!important;
+  padding:0!important;border:0!important;min-width:0;
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-tech-pill {
+  flex:0 0 auto;min-height:23px;padding:3px 8px;font-size:.66rem;
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-actions {
+  margin-top:auto!important;padding-top:10px!important;gap:6px!important;
+  border-top:0!important;align-items:center;
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-tools + .project-actions {margin-top:10px!important;}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-btn {
+  min-height:40px;min-width:40px;padding:7px 11px;font-size:.72rem;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html.project-motion-ready body:not(.owner-body) main #publicProjectsGrid > .project.cinematic-complete:hover,
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid > .project:hover {
+    transform:translateY(-3px) scale(1.005)!important;
+    border-color:var(--accent-color,var(--theme-accent))!important;
+  }
+}
+@media (max-width:1100px) {
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid {grid-template-columns:minmax(0,1fr)!important;}
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid > .project {grid-template-columns:minmax(0,36%) minmax(0,1fr);}
+}
+@media (max-width:620px) {
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid > .project {display:flex!important;flex-direction:column;}
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-cover {height:auto!important;aspect-ratio:16/9!important;}
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-body {padding:14px 16px!important;}
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-tools {margin-top:9px!important;}
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-actions {padding-top:9px!important;}
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid > .project {animation:none!important;transition:none!important;transform:none!important;}
+}
