@@ -350,3 +350,130 @@ html[data-theme] body:not(.owner-body) main #about .about-process-flow > span:no
     transition: none !important;
   }
 }
+
+
+/* Editorial services bento, scoped to public portfolio and token-mapped per theme */
+html[data-theme] body:not(.owner-body) main #what-i-do {
+  --service-bg: var(--bg, var(--site-bg));
+  --service-card: var(--card-bg, var(--site-panel));
+  --service-text: var(--text-color, var(--site-ink));
+  --service-border: var(--border-color, var(--site-line));
+  --service-accent: var(--accent-color, var(--site-accent));
+  padding: clamp(70px, 9vw, 140px) 0 !important;
+  background: var(--service-bg);
+  color: var(--service-text);
+}
+html[data-theme] body:not(.owner-body) main #what-i-do::before { display:none; }
+html[data-theme] body:not(.owner-body) main #what-i-do .portfolio-offer-inner {
+  display:block; width:min(1240px, calc(100% - 40px)) !important;
+  padding:0 !important; border:0; border-radius:0; background:transparent;
+  box-shadow:none; overflow:visible;
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .portfolio-offer-inner::after,
+html[data-theme] body:not(.owner-body) main #what-i-do .portfolio-offer-heading::after {display:none;}
+html[data-theme] body:not(.owner-body) main #what-i-do .portfolio-offer-heading {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(260px, .65fr);
+  gap:clamp(18px,4vw,64px); align-items:end; margin-bottom:clamp(30px,4vw,54px);
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-eyebrow {
+  grid-column:1/-1; border:0; background:transparent; padding:0; border-radius:0;
+  color:var(--service-accent); font-size:.72rem; letter-spacing:.2em;
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .portfolio-offer-heading h2 {
+  max-width:none; font-size:clamp(3rem,7vw,6.7rem) !important;
+  letter-spacing:-.075em; line-height:.97 !important; color:var(--service-text);
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-title-dot {color:var(--service-accent);}
+html[data-theme] body:not(.owner-body) main #what-i-do .portfolio-offer-heading p {
+  max-width:46ch; font-size:clamp(.95rem,1.3vw,1.08rem); line-height:1.75;
+  color:var(--service-text); opacity:.72; padding-bottom:.25em;
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-grid {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(12px,1.6vw,22px);
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item {
+  --service-delay: 0ms;
+  grid-column:span 3; display:flex; flex-direction:column; justify-content:space-between;
+  min-width:0; min-height:clamp(260px,25vw,350px); gap:30px;
+  padding:clamp(22px,2.6vw,36px); border-radius:clamp(18px,2vw,26px);
+  border:1px solid color-mix(in srgb,var(--service-border) 75%,transparent);
+  background:color-mix(in srgb,var(--service-card) 78%,transparent);
+  color:var(--service-text); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 2px 4px rgb(0 0 0 / .02),0 16px 48px rgb(0 0 0 / .055);
+  isolation:isolate; overflow:hidden; text-decoration:none !important;
+  transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .3s ease,box-shadow .3s ease,background .3s ease;
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--1,
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--4 {grid-column:span 4;}
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--2,
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--3 {grid-column:span 2;}
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--2,
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--3 {min-height:310px;}
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item::before {
+  content:""; position:absolute; inset:auto -20% -70% 15%; width:110%; height:100%;
+  border-radius:50%; background:radial-gradient(ellipse,color-mix(in srgb,var(--service-accent) 16%,transparent),transparent 68%);
+  opacity:.48; pointer-events:none; transform:translateY(18px);
+  transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .3s ease;
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item::after {display:none;}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-card-top,
+html[data-theme] body:not(.owner-body) main #what-i-do .service-card-foot {
+  display:flex; justify-content:space-between; align-items:center; gap:16px; position:relative; z-index:1;
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-icon {
+  display:grid; place-items:center; width:52px; height:52px; border-radius:50%;
+  background:color-mix(in srgb,var(--service-accent) 12%,var(--service-card));
+  border:1px solid color-mix(in srgb,var(--service-accent) 25%,var(--service-border));
+  color:var(--service-accent); box-shadow:0 0 26px color-mix(in srgb,var(--service-accent) 8%,transparent);
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-icon svg {width:24px; height:24px;}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-index {font-size:.72rem; letter-spacing:.15em; opacity:.55; font-weight:700;}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-card-body {display:grid; gap:10px; position:relative; z-index:1; margin-top:auto;}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-card-body strong {
+  font-size:clamp(1.38rem,2.1vw,2rem); line-height:1.13; letter-spacing:-.04em; color:var(--service-text);
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-description {
+  font-size:.92rem; line-height:1.6; color:var(--service-text); opacity:.7; max-width:48ch;
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-card-foot {margin-top:12px;}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-tags {display:flex; flex-wrap:wrap; gap:7px;}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-tags span {
+  padding:6px 10px; border-radius:100px; font-size:.69rem; font-weight:700; line-height:1.1;
+  border:1px solid color-mix(in srgb,var(--service-border) 88%,transparent);
+  background:color-mix(in srgb,var(--service-card) 65%,transparent); color:var(--service-text);
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .service-arrow {font-size:1.2rem; color:var(--service-accent); transition:transform .4s cubic-bezier(.16,1,.3,1);}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item:hover {transform:translateY(-4px) scale(1.01); border-color:color-mix(in srgb,var(--service-accent) 42%,var(--service-border)); box-shadow:0 18px 50px rgb(0 0 0 / .1);}
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item:hover::before {opacity:1; transform:translateY(0);}
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item:hover .service-arrow {transform:translate(3px,-3px);}
+}
+html[data-theme] body:not(.owner-body) main #what-i-do .offer-item:focus-visible {outline:2px solid var(--service-accent); outline-offset:4px;}
+@keyframes serviceFadeUp {from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item.service-entering {
+    animation:serviceFadeUp .55s cubic-bezier(.16,1,.3,1) both;
+    animation-delay:var(--service-delay);
+  }
+}
+@media(max-width:900px) {
+  html[data-theme] body:not(.owner-body) main #what-i-do .portfolio-offer-heading {grid-template-columns:1fr;gap:16px;}
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--1,
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--2,
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--3,
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--4 {grid-column:span 3;}
+}
+@media(max-width:620px) {
+  html[data-theme] body:not(.owner-body) main #what-i-do {padding:64px 0 !important;}
+  html[data-theme] body:not(.owner-body) main #what-i-do .portfolio-offer-inner {width:calc(100% - 32px) !important;}
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-grid {grid-template-columns:minmax(0,1fr);gap:14px;}
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--1,
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--2,
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--3,
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item--4 {grid-column:1;min-height:265px;}
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item {gap:20px;padding:24px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme] body:not(.owner-body) main #what-i-do .offer-item,
+  html[data-theme] body:not(.owner-body) main #what-i-do .service-arrow {animation:none !important;transition:none !important;transform:none !important;}
+}

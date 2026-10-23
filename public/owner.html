@@ -1311,6 +1311,7 @@ button { cursor: pointer; }
   <link rel="stylesheet" href="admin-workspace-premium.css?v=b2377fc49c20" />
 <link rel="stylesheet" href="solara-theme.css?v=e6b64ec5a1e5" />
 <link rel="stylesheet" href="portfolio-quality-pass.css?v=ee550a554cd7"/>
+<link rel="stylesheet" href="compact-metric-cards.css?v=1"/>
 <style>
 .review-editor{border:1px solid var(--border-color,var(--border,rgba(127,127,127,.3)));border-radius:18px;padding:clamp(16px,3vw,26px);min-width:0;background:var(--card-bg,transparent);color:var(--text,inherit)}
 .review-editor legend{font-weight:750;padding:0 .5rem}.review-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.review-editor-grid label{min-width:0}.review-editor-wide{grid-column:1/-1}.review-editor-grid input,.review-editor-grid textarea{max-width:100%;width:100%;box-sizing:border-box}.review-validation{padding:10px 12px;border-radius:10px;border:1px solid currentColor;margin-top:12px}.review-validation[hidden]{display:none}@media(max-width:600px){.review-editor-grid{grid-template-columns:1fr}}
@@ -1420,6 +1421,8 @@ button { cursor: pointer; }
         <button class="tab-btn" type="button" id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project"><span class="admin-nav-icon" aria-hidden="true">＋</span><span class="tab-label">Add / Edit Project</span></button>
         <button class="tab-btn" id="tab-reviews" type="button" role="tab" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" data-tab="reviews"><span class="admin-nav-icon" aria-hidden="true">★</span><span class="tab-label">Visitor Reviews</span><span id="reviewPendingBadge" class="review-pending-badge" hidden></span></button>
         <button class="tab-btn" id="tab-manage" type="button" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage"><span class="admin-nav-icon" aria-hidden="true">▤</span><span class="tab-label">Manage Projects</span></button>
+        <span class="admin-nav-group-label" role="presentation">SYSTEM</span>
+        <button class="tab-btn" id="tab-settings" type="button" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" data-tab="settings"><span class="admin-nav-icon" aria-hidden="true">⚙</span><span class="tab-label">Settings</span></button>
         <span class="admin-nav-group-label" role="presentation">MEDIA</span>
         <button id="youtubeTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube"><span class="admin-nav-icon" aria-hidden="true">▷</span><span class="tab-label">YouTube videos</span></button>
       </div>
@@ -1432,18 +1435,20 @@ button { cursor: pointer; }
           <h2>Welcome to your portfolio studio.</h2>
           <p>Update your story, curate projects and keep the live website looking its best—all in one place.</p>
         </header>
-        <div class="admin-overview-stats" aria-label="Project publication summary">
-          <div class="admin-stat"><span>All projects</span><strong id="overviewAllProjects">—</strong><small>In your portfolio library</small></div>
-          <div class="admin-stat"><span>Published</span><strong id="overviewPublishedProjects">—</strong><small>Visible on your website</small></div>
-          <div class="admin-stat"><span>Drafts</span><strong id="overviewDraftProjects">—</strong><small>Not yet published</small></div>
+        <div class="studio-kpi-grid" aria-label="Portfolio metrics">
+          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">▦</span><span class="metric-label">Total projects</span><strong id="overviewAllProjects" class="metric-value">—</strong></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">◈</span><span class="metric-label">Active skills</span><strong id="overviewActiveSkills" class="metric-value">—</strong></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">↗</span><span class="metric-label">Case study views</span><strong class="metric-value" title="Analytics not configured">—</strong><small>Analytics not connected</small></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">★</span><span class="metric-label">Pending reviews</span><strong id="overviewPendingReviews" class="metric-value">—</strong></article>
         </div>
-        <div class="admin-overview-section-head"><div><span class="eyebrow">QUICK ACTIONS</span><h3>What would you like to update?</h3></div><span>SELECT AN ACTION ↘</span></div>
-        <div class="admin-overview-actions">
-          <button type="button" class="admin-action-card" data-admin-go="project"><span class="admin-action-icon" aria-hidden="true">＋</span><strong>Add a project</strong><span>Share a new dashboard, report or case study.</span><b aria-hidden="true">↗</b></button>
-          <button type="button" class="admin-action-card" data-admin-go="manage"><span class="admin-action-icon" aria-hidden="true">▤</span><strong>Manage projects</strong><span>Edit, publish or remove existing work.</span><b aria-hidden="true">↗</b></button>
-          <button type="button" class="admin-action-card" data-admin-go="headings"><span class="admin-action-icon" aria-hidden="true">✎</span><strong>Edit website copy</strong><span>Refresh headings and messages across the site.</span><b aria-hidden="true">↗</b></button>
-          <button type="button" class="admin-action-card" data-admin-go="profile"><span class="admin-action-icon" aria-hidden="true">♙</span><strong>Update profile</strong><span>Keep your biography and contact details current.</span><b aria-hidden="true">↗</b></button>
+        <div class="studio-command-bar" role="group" aria-label="Quick workspace actions">
+          <span class="studio-command-title">QUICK ACTIONS</span>
+          <button type="button" class="btn btn-primary" data-admin-go="project">＋ New project</button>
+          <button type="button" class="btn btn-secondary" id="studioNewSkill">＋ New skill</button>
+          <button type="button" class="btn btn-secondary" id="studioClearCache">↻ Clear cache</button>
+          <button type="button" class="btn btn-secondary" id="studioToggleTheme">◐ Toggle mode</button>
         </div>
+        <div class="studio-workspace-strip"><span>Workspace status</span><span id="studioConnection" class="studio-status" role="status">Checking session…</span><span id="studioDeployStatus" class="studio-status">Deployment: not connected</span></div>
         <div class="admin-overview-foot">
           <div><span class="eyebrow">RECENT PROJECT ACTIVITY</span><h3>Recently updated work</h3><div id="overviewRecentProjects" class="admin-recent-projects" aria-live="polite">Loading your project library…</div></div>
           <aside class="admin-overview-tip"><span class="eyebrow">PUBLISHING WORKFLOW</span><h3>Keep it consistent.</h3><p>Give each project a clear title, concise summary, strong cover image and a genuine business outcome. Published projects can become the weekly Spotlight automatically.</p><a href="index.html#featured-work" target="_blank" rel="noopener noreferrer">Preview weekly spotlight ↗</a></aside>
@@ -1723,11 +1728,20 @@ button { cursor: pointer; }
 
       <section class="tab-page" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" data-page="reviews" hidden>
         <header class="admin-section-heading"><span class="eyebrow">PROJECT FEEDBACK</span><h2>Visitor Reviews</h2><p>Moderate genuine visitor feedback before it appears on case studies. Approved ratings update public averages automatically.</p></header>
-        <div class="review-admin-toolbar"><label>Review status <select id="reviewStatusFilter"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All reviews</option></select></label><label>Project <select id="reviewProjectFilter"><option value="all">All projects</option></select></label><button type="button" id="refreshVisitorReviews" class="secondary-btn">Refresh reviews</button></div>
         <div class="review-admin-stats" id="reviewAdminStats" aria-label="Review totals"></div>
+        <div class="review-admin-toolbar"><label>Search reviews <input id="reviewSearch" type="search" placeholder="Name, project, or feedback…" autocomplete="off"></label><label>Review status <select id="reviewStatusFilter"><option value="all">All reviews</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Hidden</option><option value="five">5-Stars</option></select></label><label>Project <select id="reviewProjectFilter"><option value="all">All projects</option></select></label><button type="button" id="refreshVisitorReviews" class="secondary-btn">↻ Refresh</button></div>
         <p id="reviewAdminMessage" role="status" aria-live="polite"></p>
         <div id="reviewAdminList" class="review-admin-list" aria-live="polite"></div>
         <button type="button" id="reviewLoadMore" class="secondary-btn" hidden>Load more</button>
+      </section>
+      <section class="tab-page studio-settings" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" data-page="settings" hidden>
+        <header class="admin-section-heading"><span class="eyebrow">WORKSPACE CONFIGURATION</span><h2>System settings</h2><p>Connection diagnostics and local appearance preferences. Deployment actions require an external integration.</p></header>
+        <div class="studio-settings-grid">
+          <article class="studio-setting-card"><h3>API connection</h3><p id="studioApiDetails">Checking configured backend…</p><span id="studioApiIndicator" class="studio-status">Unverified</span></article>
+          <article class="studio-setting-card"><h3>Deployment</h3><p>No deployment provider is connected to this admin workspace. Publishing content to Supabase does not trigger a site build.</p><span class="studio-status">Not configured</span></article>
+          <article class="studio-setting-card"><h3>Appearance</h3><p>Switch between light and dark modes using your current theme controller.</p><button type="button" class="btn btn-secondary" id="studioSettingsTheme">Toggle color mode</button></article>
+          <article class="studio-setting-card"><h3>Local refresh</h3><p>Reload the latest authenticated content. Unsaved changes will be lost.</p><button type="button" class="btn btn-secondary" id="studioRefresh">Refresh workspace</button></article>
+        </div>
       </section>
       <section class="tab-page" id="panel-youtube" role="tabpanel" aria-labelledby="youtubeTab" tabindex="0" data-page="youtube" hidden>
         <div class="section-head-light"><span class="eyebrow">YOUTUBE STUDIO</span><h2>Share your learning content</h2><p>Save your channel once, then add and publish individual tutorials. Your public gallery updates automatically.</p></div>
@@ -1759,7 +1773,10 @@ button { cursor: pointer; }
 
   <script src="admin-experience.js?v=98ce9b3717da" defer></script>
   <script src="admin-navigation-2026.js?v=076619b5b03e" defer></script>
+  <link rel="stylesheet" href="admin-studio-saas.css?v=1">
+  <script src="admin-studio-saas.js?v=1" defer></script>
   <script src="admin-studio.js?v=18949429008e" defer></script>
+<script src="compact-metric-cards.js?v=1" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     window.PORTFOLIO_CONFIG = {

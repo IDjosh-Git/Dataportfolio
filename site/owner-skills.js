@@ -114,6 +114,7 @@
   }
 
   function load(profile) {
+    window.dispatchEvent(new CustomEvent("portfolio-skills-updated"));
     list.replaceChildren();
     const skills = Array.isArray(profile?.skills) ? profile.skills : [];
     if (skills.length > 80) announce('Only the first 80 skills can be managed here.', true);
