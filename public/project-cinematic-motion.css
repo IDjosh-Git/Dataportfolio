@@ -6,3 +6,65 @@ html.project-motion-ready body:not(.owner-body) :is(#publicProjectsGrid .project
 html.project-motion-ready body:not(.owner-body) :is(#publicProjectsGrid .project,#featuredProjectCard)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;background:radial-gradient(350px circle at var(--pointer-x,50%) var(--pointer-y,50%),color-mix(in srgb,var(--motion-accent) 15%,transparent),transparent 72%);opacity:0;transition:opacity .35s ease}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){html.project-motion-ready body:not(.owner-body) :is(#publicProjectsGrid .project,#featuredProjectCard).cinematic-complete:hover{transform:translate3d(0,-6px,0) scale(1.015)!important;border-color:color-mix(in srgb,var(--motion-accent) 40%,var(--border-color,var(--line)))!important;box-shadow:0 20px 48px color-mix(in srgb,var(--motion-accent) 12%,transparent)!important}html.project-motion-ready body:not(.owner-body) :is(#publicProjectsGrid .project,#featuredProjectCard):hover::after{opacity:1}html.project-motion-ready body:not(.owner-body) #publicProjectsGrid .project :is(.project-cover img,.project-cover picture img){transition:transform .5s ease!important}html.project-motion-ready body:not(.owner-body) #publicProjectsGrid .project:hover :is(.project-cover img,.project-cover picture img){transform:scale(1.05)!important}}
 @media(prefers-reduced-motion:reduce){html.project-motion-ready body:not(.owner-body) :is(#publicProjectsGrid .project,#featuredProjectCard){opacity:1!important;transform:none!important;animation:none!important;transition:none!important}html.project-motion-ready body:not(.owner-body) :is(#publicProjectsGrid .project,#featuredProjectCard)::after{display:none!important}}
+
+/* Refined project card footers: theme-driven action pills and structured tech tokens. */
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-body { min-width:0; }
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-tools {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:18px;
+  padding:0; border:0; font-size:.72rem; line-height:1.3;
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-tech-pill {
+  display:inline-flex; align-items:center; max-width:100%; min-height:27px;
+  padding:5px 10px; border-radius:999px; letter-spacing:.015em;
+  border:1px solid var(--border-color,var(--theme-line,rgba(127,127,127,.2)));
+  background:color-mix(in srgb,var(--card-bg,var(--theme-surface)) 87%,var(--accent-color,var(--theme-accent)) 13%);
+  color:var(--text-color,var(--theme-ink)); font-weight:600;
+  transition:background-color .3s ease,border-color .3s ease;
+}
+@media (hover:hover) {
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-tech-pill:hover {
+    border-color:var(--accent-color,var(--theme-accent));
+    background:color-mix(in srgb,var(--card-bg,var(--theme-surface)) 73%,var(--accent-color,var(--theme-accent)) 27%);
+  }
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-actions {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  margin-top:auto; padding-top:16px; border-top:1px solid var(--border-color,var(--theme-line));
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-tools + .project-actions { margin-top:16px; }
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  min-height:44px; min-width:44px; padding:9px 15px; border-radius:999px;
+  font-size:.79rem; font-weight:700; letter-spacing:.005em; text-decoration:none;
+  color:var(--text-color,var(--theme-ink));
+  background:var(--card-bg,var(--theme-surface));
+  border:1px solid var(--border-color,var(--theme-line));
+  box-shadow:none; white-space:nowrap;
+  transition:background-color .3s cubic-bezier(.16,1,.3,1),border-color .3s cubic-bezier(.16,1,.3,1),color .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1);
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-btn.primary {
+  background:var(--accent-color,var(--theme-accent));
+  border-color:var(--accent-color,var(--theme-accent));
+  color:var(--card-bg,var(--theme-surface));
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-btn .action-icon {
+  display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px;
+  flex:none; transition:transform .3s cubic-bezier(.16,1,.3,1);
+}
+html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-btn .action-icon svg {
+  width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+}
+@media (hover:hover) {
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-btn:hover {
+    background:var(--accent-color,var(--theme-accent));
+    border-color:var(--accent-color,var(--theme-accent));
+    color:var(--card-bg,var(--theme-surface)); transform:translateY(-2px);
+  }
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-btn:hover .action-icon {transform:translate(2px,-2px);}
+}
+@media (max-width:420px) {
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid .project-actions > .project-btn {flex:1 1 auto; min-width:0;}
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-theme] body:not(.owner-body) main #publicProjectsGrid :is(.project-btn,.project-btn .action-icon,.project-tech-pill) {transition:none!important;transform:none!important;}
+}

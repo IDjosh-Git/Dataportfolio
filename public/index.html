@@ -896,7 +896,7 @@
 </style>
 <link rel="stylesheet" href="visual-direction-2026.css?v=efef0f49cfe0"/>
 <link rel="stylesheet" href="hero-profile-director-2026.css?v=90f6c78ad203"/>
-<link rel="stylesheet" href="project-cinematic-motion.css?v=8b442982b858"/>
+<link rel="stylesheet" href="project-cinematic-motion.css?v=d11476c4de9c"/>
 </head>
 <body>
 <div id="portfolio-intro" role="status" aria-label="Opening Idowu Joshua's portfolio" aria-live="polite">
@@ -1961,6 +1961,37 @@
         }
       }
 
+
+      function polishProjectFooter(card) {
+        const tools = card.querySelector('.project-tools');
+        if (tools && !tools.dataset.pillsReady) {
+          const raw = tools.textContent.trim();
+          const entries = raw.split(/\s*[•,]\s*/).map(s => s.trim()).filter(Boolean);
+          if (entries.length && raw !== 'Tools not listed') {
+            tools.replaceChildren(...entries.map(label => {
+              const pill = document.createElement('span');
+              pill.className = 'project-tech-pill';
+              pill.textContent = label;
+              return pill;
+            }));
+          }
+          tools.dataset.pillsReady = 'true';
+        }
+        card.querySelectorAll('.project-actions .project-btn').forEach(link => {
+          const label = link.textContent.replace(/\s*↗\s*$/, '').trim();
+          if (link.dataset.actionPolished === label) return;
+          const isCase = /case study/i.test(label);
+          const icon = document.createElement('span');
+          icon.className = 'action-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.innerHTML = isCase
+            ? '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 18a2.5 2.5 0 0 1 2.5-2.5H20"/></svg>'
+            : '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/><path d="M19 13v6H5V5h6"/></svg>';
+          link.replaceChildren(document.createTextNode(isCase ? 'Case Study' : label), icon);
+          link.dataset.actionPolished = isCase ? 'Case Study' : label;
+        });
+      }
+
       function createActionButton(text, href, type) {
         const a = document.createElement("a");
         a.className = "project-btn " + (type === "primary" ? "primary" : "secondary");
@@ -2015,6 +2046,7 @@
           }
           link.href = href;
         }
+        polishProjectFooter(card);
       }
 
       document.querySelectorAll("#publicProjectsGrid .project").forEach(card => setProjectDetails(card, {}));
@@ -2037,6 +2069,7 @@
         if (project.summary && summaryEl) summaryEl.textContent = project.summary;
         if (toolsEl && Array.isArray(project.tools) && project.tools.length) {
           toolsEl.textContent = project.tools.join(" • ");
+          delete toolsEl.dataset.pillsReady;
         }
         if (coverEl && project.cover_path) {
           coverEl.innerHTML = '<img loading="lazy" decoding="async" src="' + publicStorageUrl(project.cover_path) + '" alt="' + escapeHtml(project.title || "Project") + ' cover image">';
@@ -2059,6 +2092,7 @@
           }
         }
         setProjectDetails(card, project);
+        polishProjectFooter(card);
       }
 
       function createUploadedProjectCard(project) {
@@ -2098,6 +2132,7 @@
           actionsEl.appendChild(createActionButton("Live Project ↗", project.external_url, "secondary"));
         }
 
+        polishProjectFooter(article);
         return article;
       }
 
