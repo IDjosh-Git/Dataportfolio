@@ -30,12 +30,42 @@
     tabs.forEach(t=>t.addEventListener('click',()=>{updateSection();search.value='';filter();}));
     new MutationObserver(updateSection).observe(document.getElementById('adminTabList'),{attributes:true,attributeFilter:['aria-selected'],subtree:true});
     updateSection();
-    let timer;
-    if(status&&toast){ new MutationObserver(()=>{
-      const message=status.textContent.trim(); if(!message)return;
-      toast.textContent=message;toast.dataset.error=status.dataset.error||'false';toast.hidden=false;
-      clearTimeout(timer);timer=setTimeout(()=>{toast.hidden=true},6500);
-    }).observe(status,{childList:true,characterData:true,subtree:true}); }
+    // One short-lived presentation lifecycle for both legacy status messages
+    // and direct notifications from the admin studio settings controller.
+    let dismissTimer, hideTimer, revealFrame;
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const presentToast=()=>{
+      if(!toast || !toast.textContent.trim())return;
+      clearTimeout(dismissTimer);
+      clearTimeout(hideTimer);
+      if(revealFrame)cancelAnimationFrame(revealFrame);
+      toast.hidden=false;
+      toast.classList.remove('is-visible');
+      // Allow the browser to paint the initial position before sliding in.
+      revealFrame=requestAnimationFrame(()=>{
+        toast.classList.add('is-visible');
+        revealFrame=0;
+      });
+      dismissTimer=setTimeout(()=>{
+        toast.classList.remove('is-visible');
+        hideTimer=setTimeout(()=>{toast.hidden=true;},reduceMotion.matches?0:250);
+      },2250);
+    };
+    if(toast){
+      new MutationObserver(presentToast).observe(toast,{
+        childList:true,characterData:true,subtree:true
+      });
+      if(!toast.hidden && toast.textContent.trim())presentToast();
+    }
+    if(status&&toast){
+      new MutationObserver(()=>{
+        const message=status.textContent.trim();
+        if(!message)return;
+        toast.dataset.error=status.dataset.error||'false';
+        toast.textContent=message;
+        // The toast text observer handles duration and entrance animation.
+      }).observe(status,{childList:true,characterData:true,subtree:true});
+    }
     // Warn about accidentally abandoning unsaved edits without obstructing normal saves.
     let dirty=false;
     const forms=[...document.querySelectorAll('#adminPanel form')];

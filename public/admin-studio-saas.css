@@ -24,3 +24,59 @@
 @media(max-width:1000px){#adminPanel .studio-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#adminPanel .studio-kpi-grid,#adminPanel .studio-settings-grid{grid-template-columns:minmax(0,1fr)}#adminPanel .studio-command-bar{align-items:stretch}#adminPanel .studio-command-title{width:100%}#adminPanel .studio-command-bar button{flex:1 1 42%}#adminPanel .studio-kpi{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){#adminPanel .studio-kpi,#adminPanel :is(.manage-card,.skill-editor-row){transition:none!important;transform:none!important}}
+
+
+/* Admin notifications: compact floating pill, shared across all settings actions. */
+.owner-body #adminToast.admin-toast {
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(380px, calc(100vw - 32px));
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--border-color, var(--admin-line, currentColor)) 42%, transparent) !important;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-card, var(--admin-surface-raised, #151b2b)) 86%, transparent);
+  color: var(--text-color, var(--admin-ink, #f3f4f6)) !important;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.owner-body #adminToast.admin-toast::before {
+  content: '';
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--admin-focus, var(--accent-primary, #3b82f6));
+}
+.owner-body #adminToast.admin-toast[data-error="true"]::before {
+  background: var(--error-color, #ef4444);
+}
+.owner-body #adminToast.admin-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.owner-body #adminToast.admin-toast[hidden] { display: none !important; }
+@media (max-width: 600px) {
+  .owner-body #adminToast.admin-toast {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-body #adminToast.admin-toast { transition: none; transform: none; }
+}
