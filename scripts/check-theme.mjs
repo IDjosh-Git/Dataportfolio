@@ -63,4 +63,15 @@ for (const page of ['index.html','owner.html','reset-password.html','case-study.
 assert(sharedQuality.includes('prefers-reduced-motion:reduce'), 'Missing global reduced-motion support');
 assert(sharedQuality.includes(':focus-visible'), 'Missing visible keyboard focus');
 assert(read('public','case-study.html').includes('prefers-color-scheme: light'), 'Case study must respect OS mode on first load');
+// YouTube showcase must share the public palette/mode contract; regression guard
+// against the prior deliberately forced OLED-black/light-mode failure.
+const cinemaCss=read('public','youtube-cinema.css');
+assert(cinemaCss.includes('--cx-bg:var(--site-bg'), 'YouTube background must inherit site palette');
+assert(cinemaCss.includes('--cx-white:var(--site-ink'), 'YouTube text must inherit site palette');
+assert(cinemaCss.includes('--cx-red:var(--site-accent'), 'YouTube controls must use palette accents');
+assert(!cinemaCss.includes('background:#0a0a0c!important'), 'Do not lock YouTube background to black');
+assert(cinemaCss.includes('html[data-theme="light"][data-palette="solara"]'), 'Missing Solara light gallery treatment');
+assert(cinemaCss.includes('html[data-theme="dark"][data-palette="solara"]'), 'Missing Solara dark gallery treatment');
+assert(cinemaCss.includes('#cinemaDialog.cinema-dialog'), 'Theme tokens must also reach the video modal');
+assert.equal(cinemaCss,read('site','youtube-cinema.css'), 'YouTube stylesheet is out of sync');
 console.log('Theme checks passed: 8 palette/mode combinations, 3 entry pages, mirrored deployments, component coverage and legacy AI colour cleanup.');

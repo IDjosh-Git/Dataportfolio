@@ -1,6 +1,6 @@
 # CINEMA — Premium YouTube Showcase
 
-**Release:** 2026.10.24.1  
+**Release:** 2026.10.24.2  
 **Scope:** Existing public portfolio homepage at `/#youtube`.  
 **Stack:** Semantic HTML, isolated CSS, dependency-free Vanilla JavaScript, existing Supabase public database.
 
@@ -15,7 +15,7 @@ Replaced the original YouTube-only carousel with a cinematic editorial experienc
 - **Motion:** Viewport-triggered entrances, pointer-only 3D tilt, thumbnail zoom, layered lighting and a card-to-dialog Web Animations transition. `prefers-reduced-motion` disables nonessential motion.
 - **Playback:** Accessible native `<dialog>` modal with focus handling, keyboard Escape dismissal, outside-click close, next/previous video controls and a link to YouTube. The iframe is created **only after pressing Play** and removed on close.
 - **Robust thumbnails:** `maxresdefault` (featured only) → `sddefault` → `hqdefault` → `mqdefault` → locally styled gradient fallback. Also handles YouTube's sometimes-successful 120px placeholder response.
-- **Palette integrity:** The dark theater is intentionally isolated from the wider portfolio's wine, blue, orange and Solara palettes and their light/dark modes. The rest of the portfolio is untouched.
+- **Palette integrity (updated):** The theater now inherits the portfolio's Wine, Blue, Orange and Solara palettes in both light and dark modes. Gallery backgrounds, text, headings, filters, glass surfaces, accents, cards and video-dialog chrome change automatically with the existing palette and mode controls. Thumbnail scrims remain dark intentionally for legibility, not because the page is locked in dark mode.
 
 ## How published videos appear
 
