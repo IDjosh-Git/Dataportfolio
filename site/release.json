@@ -1,5 +1,5 @@
 {
-  "release": "2026.10.22.1",
-  "changes": "Shared palette-aware accessibility and layout refinement; case-study OS-theme preference correction; enhanced theme regression checks",
-  "notes": "npm run check passed; headless browser navigation blocked by environment; production integrations not independently verified."
+  "release": "2026.10.24.1",
+  "changes": "Premium responsive YouTube cinema hero, bento masonry gallery, filmstrip switch, published-data filtering, cinematic lightbox and accessible motion",
+  "notes": "npm run check passed. Headless Chromium used local sample fixtures to verify core interactions and breakpoints; live Supabase and YouTube embeds should be verified after deployment."
 }
