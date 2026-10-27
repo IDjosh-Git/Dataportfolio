@@ -38,3 +38,45 @@ body.owner-body::after { background:radial-gradient(ellipse 34% 36% at 70% 28%,v
 @keyframes atmosphere-grid { from{background-position:0 0}to{background-position:64px 64px} }
 @keyframes atmosphere-scan { from{background-position:0 0}to{background-position:0 84px} }
 @media(prefers-reduced-motion:reduce) { body:not(.owner-body) .top-bg::before,body:not(.owner-body) .top-bg::after,body:not(.owner-body) .bg-grid,body.owner-body::before,body.owner-body::after { animation:none !important;transform:none !important;will-change:auto !important; } body:not(.owner-body) .top-bg,body:not(.owner-body) main :is(.section,.quick-strip,.projects-zone,.youtube-section,.ai-section,.contact-section) {transition:none !important;} }
+
+
+/* DEPLOY VISIBILITY PATCH: legacy inline stylesheet hides these layers with
+   display:none!important, and editorial/solara styles lower opacity to zero. */
+html body:not(.owner-body) > .top-bg,
+html body:not(.owner-body) > .bg-grid {
+  display:block !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+}
+html body:not(.owner-body) > .top-bg {
+  position:fixed !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100dvh !important;
+  opacity:1 !important;
+  z-index:0 !important;
+}
+html body:not(.owner-body) > .bg-grid {
+  position:fixed !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100dvh !important;
+  opacity:var(--motion-line-opacity) !important;
+  z-index:1 !important;
+}
+/* Solara previously forced both canvas layers to zero. */
+html[data-palette="solara"] body:not(.owner-body) > .top-bg {opacity:1 !important;}
+html[data-palette="solara"] body:not(.owner-body) > .bg-grid {opacity:0 !important;}
+html body:not(.owner-body) > :is(.site-header,main,footer,.site-footer) {
+  position:relative;
+}
+/* Keep the atmospheric plane behind interactive content without burying it. */
+html body:not(.owner-body) > main {z-index:2;}
+/* The owner page already uses foreground controls; its ambient layers must not
+   be painted behind an opaque body background. */
+html body.owner-body {isolation:auto !important;}
+html body.owner-body::before,html body.owner-body::after {z-index:0 !important;opacity:.6;}
+html body.owner-body > :is(.owner-shell,.owner-back,.owner-theme-position) {z-index:1;}
+@media(prefers-reduced-motion:reduce){
+ html body:not(.owner-body) > .bg-grid {animation:none !important;}
+}
