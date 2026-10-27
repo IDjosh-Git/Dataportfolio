@@ -1,0 +1,40 @@
+/* Four animated atmospheric identities; the existing palette and mode controls remain authoritative. */
+:root { --motion-base:#110e17; --motion-a:rgba(118,68,177,.20); --motion-b:rgba(40,123,241,.17); --motion-c:rgba(56,132,220,.11); --motion-line:rgba(108,154,239,.12); --motion-line-opacity:.15; --motion-panel:rgba(14,21,37,.90); --motion-panel-alt:rgba(19,27,45,.88); --motion-orb-size:68%; color-scheme:dark; }
+/* Default Analytics: aliases blue/midnight and unspecified/default palettes. */
+:root:is([data-palette="blue"],[data-palette="midnight"],[data-palette="default"],[data-palette="analytics"]) { --motion-base:#0f172a; --motion-a:rgba(64,113,255,.26); --motion-b:rgba(145,84,242,.22); --motion-c:rgba(41,157,238,.10); --motion-line:rgba(88,133,221,.21); --motion-line-opacity:.34; --motion-panel:rgba(15,23,42,.92); --motion-panel-alt:rgba(22,31,51,.88); }
+/* Solara: warm living light. */
+:root[data-palette="solara"] { --motion-base:#1a1417; --motion-a:rgba(255,169,55,.31); --motion-b:rgba(238,91,124,.23); --motion-c:rgba(255,216,111,.12); --motion-line:transparent; --motion-line-opacity:0; --motion-panel:rgba(32,23,25,.91); --motion-panel-alt:rgba(43,28,31,.88); }
+/* Wine Modern: bordeaux/plum silk. */
+:root[data-palette="wine"] { --motion-base:#190d19; --motion-a:rgba(137,31,74,.37); --motion-b:rgba(115,51,139,.30); --motion-c:rgba(220,106,145,.13); --motion-line:transparent; --motion-line-opacity:0; --motion-panel:rgba(28,13,28,.91); --motion-panel-alt:rgba(42,21,39,.89); }
+/* Hercules / Admin Studio: precision cyan scan. Orange is the existing Hercules palette alias. */
+:root:is([data-palette="hercules"],[data-palette="admin"],[data-palette="orange"]) { --motion-base:#08131f; --motion-a:rgba(21,204,233,.19); --motion-b:rgba(43,100,169,.16); --motion-c:rgba(39,227,218,.09); --motion-line:rgba(44,225,245,.21); --motion-line-opacity:.66; --motion-panel:rgba(9,23,36,.94); --motion-panel-alt:rgba(17,33,46,.91); }
+/* The real project uses data-theme. Also accept both requested external integrations. */
+:root:is([data-theme="light"],[data-theme-mode="light"],.light):not(.dark):not([data-theme-mode="dark"]) { color-scheme:light; --motion-base:#f8fafc; --motion-a:rgba(66,143,241,.12); --motion-b:rgba(156,170,195,.11); --motion-c:rgba(184,213,246,.12); --motion-line:rgba(105,135,182,.13); --motion-line-opacity:.38; --motion-panel:rgba(255,255,255,.94); --motion-panel-alt:rgba(246,249,253,.93); }
+:root:is([data-palette="blue"],[data-palette="midnight"],[data-palette="default"],[data-palette="analytics"]):is([data-theme="light"],[data-theme-mode="light"],.light):not(.dark):not([data-theme-mode="dark"]) { --motion-base:#f8fafc; --motion-a:rgba(76,146,238,.16); --motion-b:rgba(137,158,194,.12); --motion-line:rgba(92,125,178,.18); }
+:root[data-palette="solara"]:is([data-theme="light"],[data-theme-mode="light"],.light):not(.dark):not([data-theme-mode="dark"]) { --motion-base:#fffaf2; --motion-a:rgba(255,171,110,.23); --motion-b:rgba(255,213,98,.23); --motion-c:rgba(255,205,186,.17); --motion-line:transparent; --motion-line-opacity:0; --motion-panel:rgba(255,253,246,.93); --motion-panel-alt:rgba(255,249,235,.91); }
+:root[data-palette="wine"]:is([data-theme="light"],[data-theme-mode="light"],.light):not(.dark):not([data-theme-mode="dark"]) { --motion-base:#fcf8fa; --motion-a:rgba(196,113,145,.15); --motion-b:rgba(170,125,177,.15); --motion-c:rgba(234,190,203,.14); --motion-line:transparent; --motion-line-opacity:0; --motion-panel:rgba(255,251,253,.94); --motion-panel-alt:rgba(250,242,247,.92); }
+:root:is([data-palette="hercules"],[data-palette="admin"],[data-palette="orange"]):is([data-theme="light"],[data-theme-mode="light"],.light):not(.dark):not([data-theme-mode="dark"]) { --motion-base:#eff3f7; --motion-a:rgba(105,148,180,.13); --motion-b:rgba(188,202,217,.16); --motion-c:rgba(126,170,196,.09); --motion-line:rgba(71,103,137,.17); --motion-line-opacity:.70; --motion-panel:rgba(250,252,255,.96); --motion-panel-alt:rgba(240,245,250,.94); }
+:root:is(.dark,[data-theme-mode="dark"]) { color-scheme:dark; }
+/* A fixed independent atmospheric canvas means we do not disrupt existing component/layout styling. */
+body:is(:not(.owner-body),.owner-body) { isolation:isolate; transition:background-color .55s ease,color .35s ease; }
+body:not(.owner-body) .top-bg { background:var(--motion-base) !important; transition:background-color .65s ease; isolation:isolate; }
+body:not(.owner-body) .top-bg::before, body:not(.owner-body) .top-bg::after { border-radius:0 !important; inset:-25% !important; transition:opacity .65s ease, filter .65s ease, background-color .65s ease; }
+body:not(.owner-body) .top-bg::before { background:radial-gradient(ellipse 38% 38% at 19% 29%,var(--motion-a),transparent 75%),radial-gradient(ellipse 36% 42% at 78% 61%,var(--motion-b),transparent 75%) !important; animation:atmosphere-float 25s ease-in-out infinite alternate !important; }
+body:not(.owner-body) .top-bg::after { background:radial-gradient(ellipse 34% 37% at 72% 23%,var(--motion-c),transparent 75%) !important; animation:atmosphere-float-reverse 32s ease-in-out infinite alternate !important; }
+/* Fine data/blueprint grids only in the themes that explicitly call for them. */
+body:not(.owner-body) .bg-grid { background-image:linear-gradient(var(--motion-line) 1px,transparent 1px),linear-gradient(90deg,var(--motion-line) 1px,transparent 1px) !important; background-size:64px 64px !important; opacity:var(--motion-line-opacity) !important; animation:atmosphere-grid 30s linear infinite; transition:opacity .6s ease !important; }
+:root:is([data-palette="hercules"],[data-palette="admin"],[data-palette="orange"]) body:not(.owner-body) .bg-grid { background-size:42px 42px !important; animation:atmosphere-scan 14s linear infinite !important; }
+:root[data-palette="solara"] body:not(.owner-body) .top-bg::before { filter:blur(54px) !important; animation-duration:20s !important; }
+:root[data-palette="wine"] body:not(.owner-body) .top-bg::before { filter:blur(68px) !important; animation-duration:37s !important; }
+body:not(.owner-body) main :is(.quick-strip,.section,.projects-zone,.youtube-section,.ai-section,.contact-section),body:not(.owner-body) :is(footer,.site-footer) { background-color:var(--motion-panel) !important; transition:background-color .55s ease,color .35s ease,border-color .35s ease !important; }
+body:not(.owner-body) main .section:nth-of-type(even),body:not(.owner-body) :is(footer,.site-footer) { background-color:var(--motion-panel-alt) !important; }
+/* Admin workspace canvas: fixed atmospheric layers behind the existing opaque controls. */
+body.owner-body { background:var(--motion-base) !important; }
+body.owner-body::before,body.owner-body::after { content:"";position:fixed;inset:-25%;pointer-events:none;z-index:-1; }
+body.owner-body::before { background:radial-gradient(ellipse 38% 37% at 17% 25%,var(--motion-a),transparent 75%),radial-gradient(ellipse 36% 43% at 82% 70%,var(--motion-b),transparent 75%);animation:atmosphere-float 27s ease-in-out infinite alternate; }
+body.owner-body::after { background:radial-gradient(ellipse 34% 36% at 70% 28%,var(--motion-c),transparent 76%);animation:atmosphere-float-reverse 35s ease-in-out infinite alternate; }
+@keyframes atmosphere-float { from{transform:translate3d(-2%,-1%,0) scale(1)} to{transform:translate3d(3%,3%,0) scale(1.07)} }
+@keyframes atmosphere-float-reverse { from{transform:translate3d(2%,-2%,0) scale(1.02)} to{transform:translate3d(-3%,2%,0) scale(1.09)} }
+@keyframes atmosphere-grid { from{background-position:0 0}to{background-position:64px 64px} }
+@keyframes atmosphere-scan { from{background-position:0 0}to{background-position:0 84px} }
+@media(prefers-reduced-motion:reduce) { body:not(.owner-body) .top-bg::before,body:not(.owner-body) .top-bg::after,body:not(.owner-body) .bg-grid,body.owner-body::before,body.owner-body::after { animation:none !important;transform:none !important;will-change:auto !important; } body:not(.owner-body) .top-bg,body:not(.owner-body) main :is(.section,.quick-strip,.projects-zone,.youtube-section,.ai-section,.contact-section) {transition:none !important;} }
