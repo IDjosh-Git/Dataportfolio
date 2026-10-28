@@ -1,0 +1,65 @@
+/* Static canvas design system — one authoritative backdrop per palette and mode. */
+:root {
+  --static-canvas: #101722;
+  --static-surface: #192334;
+  --static-surface-alt: #202d3f;
+  --static-canvas-ink: #f5f8fd;
+  color-scheme: dark;
+}
+:root:is([data-palette="blue"],[data-palette="midnight"],[data-palette="default"],[data-palette="analytics"]) {
+  --static-canvas:#101722; --static-surface:#192334; --static-surface-alt:#202d3f;
+}
+:root[data-palette="solara"] {
+  --static-canvas:#21191a; --static-surface:#302326; --static-surface-alt:#38282a;
+}
+:root[data-palette="wine"] {
+  --static-canvas:#20141d; --static-surface:#2d1d2b; --static-surface-alt:#372437;
+}
+:root:is([data-palette="hercules"],[data-palette="admin"],[data-palette="orange"]) {
+  --static-canvas:#101c29; --static-surface:#192939; --static-surface-alt:#213447;
+}
+:root:is([data-theme="light"],[data-theme-mode="light"],.light):not(.dark):not([data-theme-mode="dark"]) {
+  color-scheme:light; --static-canvas:#f5f7fa; --static-surface:#ffffff;
+  --static-surface-alt:#edf2f7; --static-canvas-ink:#172336;
+}
+:root[data-palette="solara"]:is([data-theme="light"],[data-theme-mode="light"],.light):not(.dark):not([data-theme-mode="dark"]) {
+  --static-canvas:#fffaf2; --static-surface:#fffdf8; --static-surface-alt:#fbf1e3;
+}
+:root[data-palette="wine"]:is([data-theme="light"],[data-theme-mode="light"],.light):not(.dark):not([data-theme-mode="dark"]) {
+  --static-canvas:#fbf7f9; --static-surface:#ffffff; --static-surface-alt:#f6edf2;
+}
+:root:is([data-palette="hercules"],[data-palette="admin"],[data-palette="orange"]):is([data-theme="light"],[data-theme-mode="light"],.light):not(.dark):not([data-theme-mode="dark"]) {
+  --static-canvas:#f3f6f9; --static-surface:#ffffff; --static-surface-alt:#eaf0f5;
+}
+:root:is([data-theme="dark"],[data-theme-mode="dark"],.dark) { color-scheme:dark; }
+html { min-width:0; width:100%; background-color:var(--static-canvas); }
+html body { min-width:0; max-width:100%; width:100%; min-height:100vh; min-height:100dvh;
+  background:var(--static-canvas) !important; background-image:none !important;
+  overflow-x:clip; isolation:isolate;
+}
+/* No decorative motion planes, including older markup retained in cached pages. */
+html body > :is(.top-bg,.bg-grid,.live-motion-veil),
+html body > :is(.top-bg,.bg-grid,.live-motion-veil)::before,
+html body > :is(.top-bg,.bg-grid,.live-motion-veil)::after { display:none !important; }
+html body.owner-body::before,html body.owner-body::after { content:none !important; display:none !important; }
+html body > :is(.site-header,main,footer,.site-footer,.owner-shell,.owner-back,.owner-theme-position) {
+  position:relative; z-index:1;
+}
+/* Keep sections opaque to preserve label and control contrast on plain canvases. */
+html body:not(.owner-body) main :is(.quick-strip,.section,.projects-zone,.youtube-section,.ai-section,.contact-section) {
+  background-image:none !important;
+  background-color:var(--static-surface) !important;
+}
+html body:not(.owner-body) main .section:nth-of-type(even) { background-color:var(--static-surface-alt) !important; }
+html body:not(.owner-body) :is(footer,.site-footer) {
+  background-image:none !important; background-color:var(--static-surface-alt) !important;
+}
+html body :is(main,.owner-shell,.owner-main,.section,.container,.bento-grid,.card,.quick-card,.skill-card,.studio-card,.owner-card) {
+  min-width:0;
+}
+html body :is(.card,.quick-card,.skill-card,.studio-card,.owner-card) { position:relative; z-index:1; }
+html body img,html body video,html body canvas,html body svg { max-width:100%; }
+@media (max-width:767px) {
+  html body :is(.container,.section,.owner-shell,.owner-main) { max-width:100%; }
+  html body :is(.bento-grid,.cards-grid,.project-grid) { min-width:0; }
+}
