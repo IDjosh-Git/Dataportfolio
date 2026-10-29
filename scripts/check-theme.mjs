@@ -76,7 +76,17 @@ assert(cinemaCss.includes('#cinemaDialog.cinema-dialog'), 'Theme tokens must als
 assert.equal(cinemaCss,read('site','youtube-cinema.css'), 'YouTube stylesheet is out of sync');
 console.log('Theme checks passed: 8 palette/mode combinations, 3 entry pages, mirrored deployments, component coverage and legacy AI colour cleanup.');
 
-// Regression: dashboard must actually load the final theme layer, not merely ship it.
-import fsSolaraAdmin from 'node:fs';
-const ownerSourceSolaraAdmin = fsSolaraAdmin.readFileSync(new URL('../public/owner.html', import.meta.url), 'utf8');
-if (!ownerSourceSolaraAdmin.includes('admin-theme-harmonized.css?v=20261029-solara-admin-fix2')) throw new Error('Owner dashboard is missing the last Solara admin stylesheet');
+// Regression: dashboard must load the final admin theme layer after earlier styles.
+// Asset fingerprints are intentionally rewritten by version-static-assets.mjs,
+// so never require a hard-coded ?v= value here.
+const ownerSourceSolaraAdmin = read('public', 'owner.html');
+const ownerStylesSolaraAdmin = [...ownerSourceSolaraAdmin.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)]
+  .map(match => match[0].match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
+const adminThemeIndex = ownerStylesSolaraAdmin.lastIndexOf('admin-theme-harmonized.css');
+assert(adminThemeIndex >= 0, 'Owner dashboard is missing the Solara admin stylesheet');
+assert.equal(adminThemeIndex, ownerStylesSolaraAdmin.length - 1,
+  'The Solara admin stylesheet must be the last stylesheet on the owner dashboard');
+assert(existsSync(join(root, 'public', 'admin-theme-harmonized.css')),
+  'The Solara admin stylesheet asset is missing');
+assert.equal(ownerSourceSolaraAdmin, read('site', 'owner.html'),
+  'The dashboard and deployed site copies must match');
