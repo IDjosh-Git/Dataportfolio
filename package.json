@@ -10,5 +10,8 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "build": "npm run version:assets && npm run sync-site && npm run check",
     "version:assets": "node scripts/version-static-assets.mjs"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
   }
 }
