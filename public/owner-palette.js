@@ -7,8 +7,8 @@
 
   const allowed = ['wine', 'blue', 'orange', 'solara'];
   const labels = { wine: 'Wine', blue: 'Blue', orange: 'Orange', solara: 'Solara' };
-  const darkMeta = { wine: '#0b070a', blue: '#080b22', orange: '#15120f', solara: '#0d1311' };
-  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f7f8f2' };
+  const darkMeta = { wine: '#0b070a', blue: '#080b22', orange: '#15120f', solara: '#0b0f19' };
+  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f8fafc' };
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];

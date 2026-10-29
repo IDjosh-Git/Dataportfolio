@@ -1,0 +1,32 @@
+/* Shared theme implementation: owner dashboard + public Solara. Loaded LAST. */
+html[data-palette="solara"]{--static-canvas:#0b0f19;--static-surface:#111827;--static-surface-alt:#172133;--static-canvas-ink:#f8fafc;color-scheme:dark}
+html[data-theme="light"][data-palette="solara"]{--static-canvas:#f8fafc;--static-surface:#fff;--static-surface-alt:#f1f5f9;--static-canvas-ink:#0f172a;color-scheme:light}
+html[data-palette="solara"] .owner-body{
+ --admin-bg:#0b0f19;--admin-bg-2:#101827;--admin-surface:#111827;--admin-surface-raised:#192438;--admin-field:#111827;
+ --admin-accent:#fb923c;--admin-focus:#fdba74;--admin-line:rgba(255,255,255,.08);--admin-copy:#cbd5e1;--admin-muted:#94a3b8;--admin-ink:#f8fafc;
+ --admin-primary:#f97316;--admin-primary-hover:#fb923c;--admin-hero:linear-gradient(145deg,#48230e,#1a1c28 56%,#0b0f19);--admin-shadow-rgb:0 0 0;
+ --theme-on-accent:#111827;--site-on-accent:#111827;
+}
+html[data-theme="light"][data-palette="solara"] .owner-body{
+ --admin-bg:#f8fafc;--admin-bg-2:#f1f5f9;--admin-surface:#ffffff;--admin-surface-raised:#f1f5f9;--admin-field:#fff;
+ --admin-accent:#c2410c;--admin-focus:#9a3412;--admin-line:rgba(0,0,0,.08);--admin-copy:#334155;--admin-muted:#475569;--admin-ink:#0f172a;
+ --admin-primary:#c2410c;--admin-primary-hover:#9a3412;--admin-hero:linear-gradient(145deg,#9a3412,#7c2d12 64%,#431407);--admin-shadow-rgb:15 23 42;
+ --theme-on-accent:#fff;--site-on-accent:#fff;
+}
+/* Link all owner interface surfaces to the active palette contract, not old fixed colors. */
+html[data-palette] .owner-body {background-color:var(--admin-bg)!important;color:var(--admin-ink);accent-color:var(--admin-primary);}
+html[data-palette] .owner-body :is(button,input,textarea,select){font-family:inherit}
+html[data-palette] .owner-body :is(input,textarea,select){color:var(--admin-ink);border-color:var(--admin-line);background-color:var(--admin-field)}
+html[data-palette] .owner-body :is(input,textarea)::placeholder{color:var(--admin-muted);opacity:1}
+html[data-palette] .owner-body :is(button,a,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--admin-focus)!important;outline-offset:3px}
+html[data-palette] .owner-body :is(.owner-card,.studio-card,.manage-card,.studio-setting-card,.owner-panel){border-color:var(--admin-line)}
+html[data-palette] .owner-body :is(.btn-primary,.palette-choice[aria-checked="true"]){border-color:var(--admin-primary)}
+html[data-palette] .owner-body :is(.theme-switch,.palette-toggle,.palette-choice){color:var(--admin-ink)}
+html[data-palette="solara"] .owner-body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+html[data-palette="solara"] .owner-body :is(h1,h2,h3,h4,h5,h6){font-family:"Space Grotesk","Plus Jakarta Sans",system-ui,sans-serif}
+html[data-palette="solara"] .owner-body :is(.owner-card,.studio-card,.manage-card,.studio-setting-card){background-color:var(--admin-surface);color:var(--admin-ink);border-color:var(--admin-line)}
+html[data-palette="solara"] .owner-body :is(.btn-primary,button.primary,button[type="submit"].btn){background:var(--admin-primary);border-color:var(--admin-primary);color:var(--theme-on-accent)}
+html[data-palette="solara"] .owner-body :is(.btn-primary,button.primary,button[type="submit"].btn):hover{background:var(--admin-primary-hover);border-color:var(--admin-primary-hover)}
+html[data-palette="solara"] .owner-body :is(.owner-nav .active,.owner-nav [aria-current="page"],.owner-sidebar [aria-current="page"]){color:var(--admin-accent)}
+html[data-palette] .owner-body :is(button,a,input,textarea,select){transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+@media(prefers-reduced-motion:reduce){html[data-palette] .owner-body :is(button,a,input,textarea,select){transition:none!important}}
