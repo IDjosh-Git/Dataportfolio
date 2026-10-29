@@ -30,3 +30,38 @@ html[data-palette="solara"] .owner-body :is(.btn-primary,button.primary,button[t
 html[data-palette="solara"] .owner-body :is(.owner-nav .active,.owner-nav [aria-current="page"],.owner-sidebar [aria-current="page"]){color:var(--admin-accent)}
 html[data-palette] .owner-body :is(button,a,input,textarea,select){transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
 @media(prefers-reduced-motion:reduce){html[data-palette] .owner-body :is(button,a,input,textarea,select){transition:none!important}}
+
+/* Admin page is /owner.html (not /index.html). This layer MUST be last in owner.html. */
+html[data-palette="solara"] .owner-body {
+  --theme-on-accent:#111827;
+  --bg:var(--admin-bg); --bg-2:var(--admin-bg-2);
+  --surface:var(--admin-surface); --surface-2:var(--admin-surface-raised);
+  --surface-solid:var(--admin-surface); --border:var(--admin-line);
+  --text:var(--admin-ink); --text-soft:var(--admin-copy); --text-muted:var(--admin-muted);
+  --primary:var(--admin-primary); --primary-2:var(--admin-primary-hover);
+  --accent:var(--admin-accent); --light-bg:var(--admin-bg); --light-card:var(--admin-surface);
+  --heading-dark:var(--admin-ink); --body-dark:var(--admin-copy);
+  background:var(--admin-bg)!important;
+  background-image:radial-gradient(ellipse 45% 30% at 90% 0%,rgba(249,115,22,.055),transparent 75%)!important;
+  color:var(--admin-ink)!important;
+}
+html[data-theme="light"][data-palette="solara"] .owner-body {--theme-on-accent:#fff; background-image:radial-gradient(ellipse 45% 30% at 90% 0%,rgba(194,65,12,.035),transparent 75%)!important;}
+html[data-palette="solara"] .owner-body :is(.owner-panel,.admin-panel,.tab-row,.tab-page,.auth-content,.manage-card,.current-files,.owner-video-card,.owner-card,.studio-card,.studio-setting-card,.admin-workspace-card){
+  background-color:var(--admin-surface)!important;
+  color:var(--admin-ink);
+  border-color:var(--admin-line)!important;
+}
+html[data-palette="solara"] .owner-body :is(.owner-form input,.owner-form textarea,.owner-form select,.about-field input,.about-field textarea,.skill-editor-row input,.skill-editor-row textarea){
+  background:var(--admin-field)!important;color:var(--admin-ink)!important;border-color:var(--admin-line)!important;
+}
+html[data-palette="solara"] .owner-body :is(.owner-back,.theme-switch,.palette-toggle,.password-toggle,.edit-btn,.skill-row-action){
+  background:var(--admin-surface-raised)!important;color:var(--admin-ink)!important;border-color:var(--admin-line)!important;
+}
+html[data-palette="solara"] .owner-body :is(.btn-primary,.tab-btn[aria-selected="true"],.palette-choice[aria-checked="true"]){
+  background:var(--admin-primary)!important;color:var(--theme-on-accent)!important;border-color:var(--admin-primary)!important;
+}
+html[data-palette="solara"] .owner-body :is(.btn-primary,.tab-btn[aria-selected="true"]):hover{
+  background:var(--admin-primary-hover)!important;border-color:var(--admin-primary-hover)!important;
+}
+html[data-palette="solara"] .owner-body :is(.owner-form label,.owner-panel p,.admin-section-heading p,.admin-top p){color:var(--admin-copy);}
+html[data-palette="solara"] .owner-body :is(.eyebrow,.status-text,.current-file-row a){color:var(--admin-accent)!important;}

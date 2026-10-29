@@ -75,3 +75,8 @@ assert(cinemaCss.includes('html[data-theme="dark"][data-palette="solara"]'), 'Mi
 assert(cinemaCss.includes('#cinemaDialog.cinema-dialog'), 'Theme tokens must also reach the video modal');
 assert.equal(cinemaCss,read('site','youtube-cinema.css'), 'YouTube stylesheet is out of sync');
 console.log('Theme checks passed: 8 palette/mode combinations, 3 entry pages, mirrored deployments, component coverage and legacy AI colour cleanup.');
+
+// Regression: dashboard must actually load the final theme layer, not merely ship it.
+import fsSolaraAdmin from 'node:fs';
+const ownerSourceSolaraAdmin = fsSolaraAdmin.readFileSync(new URL('../public/owner.html', import.meta.url), 'utf8');
+if (!ownerSourceSolaraAdmin.includes('admin-theme-harmonized.css?v=20261029-solara-admin-fix2')) throw new Error('Owner dashboard is missing the last Solara admin stylesheet');
