@@ -9,7 +9,7 @@
 <meta content="Data Analyst, Power BI Developer, business intelligence, analytics dashboards, DAX" name="keywords"/>
 <meta content="#0b070a" name="theme-color"/>
 <script>if ((new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'||new URLSearchParams(location.search).get('type')==='recovery')&&location.pathname!='/reset-password.html')location.replace('/reset-password.html'+location.search+location.hash);</script>
-<script>try{const v=localStorage.getItem('idowu-portfolio-theme');let p=localStorage.getItem('idowu-portfolio-palette');if(p==='midnight')p='blue';document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.dataset.palette=(p==='wine'||p==='blue'||p==='orange'||p==='solara')?p:'solara';}catch(_){document.documentElement.dataset.theme='dark';document.documentElement.dataset.palette='solara';}</script>
+<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='solara';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{visibility:hidden!important}</style><script src="site-palette-bootstrap.js?v=6c0688db53cb" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
 <meta content="website" property="og:type"/>
 <meta content="Idowu Joshua Portfolio" property="og:site_name"/>
 <meta content="Idowu Joshua | Data Analyst &amp; Power BI Developer" property="og:title"/>
@@ -18,7 +18,7 @@
 <meta content="Idowu Joshua | Data Analyst &amp; Power BI Developer" name="twitter:title"/>
 <meta content="Explore Power BI dashboards, data projects, and business intelligence skills by Idowu Joshua." name="twitter:description"/>
 <link href="assets/portfolio-mark-wine.svg" id="themeFavicon" rel="icon" type="image/svg+xml"/>
-<script>try{document.getElementById('themeFavicon').href='assets/portfolio-mark-'+(['wine','blue','orange','solara'].includes(document.documentElement.dataset.palette)?document.documentElement.dataset.palette:'wine')+'.svg';}catch(_){}</script>
+
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -828,7 +828,7 @@
 <link href="light-polish.css?v=0ed455a627fb" rel="stylesheet"/>
 <link href="featured-image.css?v=c810d3c6db99" rel="stylesheet"/>
 <link href="profile-size.css?v=39c337c217d8" rel="stylesheet"/>
-<link href="site-palette.css?v=b21cc646f14b" rel="stylesheet"/>
+<link href="site-palette.css?v=bc16ec8e1dc2" rel="stylesheet"/>
 <link href="theme-integrity.css?v=e1065929f9d4" rel="stylesheet"/>
 <link href="qa-youtube-logo.css?v=44b54b2788e9" rel="stylesheet"/>
 <link href="homepage-structure.css?v=6f0f2061b264" rel="stylesheet"/>
@@ -901,6 +901,7 @@
 <link rel="stylesheet" href="static-theme-backgrounds.css?v=e6dc1b917940" />
 <link rel="stylesheet" href="solara-orange-final.css?v=5af68231840d" />
 <link rel="stylesheet" href="admin-theme-harmonized.css?v=b44aa3bd0574" />
+<link rel="stylesheet" href="agency-theme.css?v=787cc5736629"/>
 </head>
 <body>
 <div id="portfolio-intro" role="status" aria-label="Opening Idowu Joshua's portfolio" aria-live="polite">
@@ -930,6 +931,7 @@
 <img alt="" class="theme-logo theme-logo-blue" decoding="async" height="48" src="assets/portfolio-mark-blue.svg" width="48"/>
 <img alt="" class="theme-logo theme-logo-orange" decoding="async" height="48" src="assets/portfolio-mark-orange.svg" width="48"/>
 <img alt="" class="theme-logo theme-logo-solara" decoding="async" height="48" src="assets/portfolio-mark-solara.svg" width="48"/>
+<img alt="" class="theme-logo theme-logo-agency" decoding="async" height="48" src="assets/portfolio-mark-agency.svg" width="48"/>
 </span>
 <span class="brand-copy"><strong data-profile-name="">Idowu Joshua</strong><small data-site-copy="branding.tagline">Data Analysis Portfolio</small></span>
 </a>
@@ -2507,7 +2509,7 @@
   </script>
 <script defer="" src="site-headings.js?v=ce624fc46c2f"></script>
 <script defer="" src="youtube-gallery.js?v=7bcdee612dcb"></script>
-<script defer="" src="ui-enhancements.js?v=fc89c81693ed"></script>
+<script defer="" src="ui-enhancements.js?v=a5dd87ca9de6"></script>
 
 <script defer src="solara-featured.js?v=a191e5540575"></script>
 <script defer="" src="wine-modern.js?v=57e125008f34"></script>
@@ -2525,7 +2527,7 @@
   try { const channel = new BroadcastChannel('portfolio-skills'); channel.addEventListener('message', event => { if (event.data?.type === 'skills-updated') refresh(); }); } catch (_) {}
 })();
 </script><script defer src="services-bento-motion.js?v=dfd0236f38cb"></script>
-<script defer src="theme-personalities.js?v=ed01edcea8ca"></script>
+<script defer src="theme-personalities.js?v=45d2c55fe1b1"></script>
 <script defer src="project-cinematic-motion.js?v=fbc51a77c1cd"></script>
 </body>
 </html>

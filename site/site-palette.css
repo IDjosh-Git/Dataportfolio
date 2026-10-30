@@ -139,6 +139,34 @@ html[data-theme="light"][data-palette="solara"] body:not(.owner-body) {
  --site-on-accent:#ffffff;--site-shadow-rgb:35 63 37;
 }
 
+/* ---------- DARK: AGENCY PRISM — editorial analytics ---------- */
+html[data-palette="agency"] body:not(.owner-body) {
+  --site-bg:#090e1b; --site-bg-2:#101b2d; --site-panel:#121f32;
+  --site-panel-2:#1a2b40; --site-panel-3:#22354c; --site-field:#0d1929;
+  --site-line:#35485f; --site-line-strong:#546a83;
+  --site-accent:#6ce5ea; --site-accent-soft:#b9f6f7; --site-accent-2:#31b9cb;
+  --site-accent-strong:#a999f8; --site-copy:#dce6f1; --site-muted:#b5c6d9;
+  --site-ink:#f6f9ff; --site-hero:#090e1b; --site-on-accent:#071723;
+  --site-shadow-rgb:2 8 23;
+  --agency-cyan:#6ce5ea; --agency-violet:#ae9aff; --agency-coral:#ff9b90;
+  --agency-surface:rgb(18 31 50 / .94); --agency-hair:#35485f;
+  --agency-ring:#6ce5ea; --agency-link:#7aebf0;
+}
+
+/* ---------- LIGHT: AGENCY PRISM — off-white / slate ---------- */
+html[data-theme="light"][data-palette="agency"] body:not(.owner-body) {
+  --site-bg:#f6f8fc; --site-bg-2:#edf2f8; --site-panel:#ffffff;
+  --site-panel-2:#eaf2f8; --site-panel-3:#dce8f2; --site-field:#ffffff;
+  --site-line:#c8d5e4; --site-line-strong:#9db5cc;
+  --site-accent:#075366; --site-accent-soft:#075a75; --site-accent-2:#087f99;
+  --site-accent-strong:#6152bd; --site-copy:#2c4058; --site-muted:#41536c;
+  --site-ink:#101d32; --site-hero:#f6f8fc; --site-on-accent:#ffffff;
+  --site-shadow-rgb:38 68 101;
+  --agency-cyan:#087f99; --agency-violet:#6859bc; --agency-coral:#b94f54;
+  --agency-surface:rgb(255 255 255 / .96); --agency-hair:#c8d5e4;
+  --agency-ring:#066c85; --agency-link:#075c76;
+}
+
 /* ---------- Legacy-variable bridge ----------
    Older CSS files still reference these names. Mapping them here prevents
    hard-coded wine styling from resurfacing when Blue is selected. */

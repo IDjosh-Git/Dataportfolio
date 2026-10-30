@@ -113,6 +113,26 @@ html[data-theme="light"][data-palette="solara"] .owner-body {
  --admin-shadow-rgb:35 63 37;
 }
 
+/* Agency Prism uses the existing owner palette contract. */
+html[data-palette="agency"] .owner-body {
+  --admin-bg:#090e1b; --admin-bg-2:#101b2d; --admin-surface:#132035;
+  --admin-surface-raised:#1b2c42; --admin-field:#0d1929;
+  --admin-accent:#76e8eb; --admin-focus:#9bf5f5; --admin-line:#37495f;
+  --admin-copy:#d9e7f1; --admin-muted:#bacada; --admin-ink:#f6f9ff;
+  --admin-primary:#21a9bb; --admin-primary-hover:#4acbda;
+  --admin-hero:linear-gradient(135deg,#163d54,#292550 58%,#101b2d);
+  --admin-shadow-rgb:2 8 23; --theme-on-accent:#071723;
+}
+html[data-theme="light"][data-palette="agency"] .owner-body {
+  --admin-bg:#f6f8fc; --admin-bg-2:#edf2f8; --admin-surface:#fff;
+  --admin-surface-raised:#eaf2f8; --admin-field:#fff;
+  --admin-accent:#075f79; --admin-focus:#055f79; --admin-line:#c8d5e4;
+  --admin-copy:#324760; --admin-muted:#52647a; --admin-ink:#101d32;
+  --admin-primary:#087f99; --admin-primary-hover:#06667d;
+  --admin-hero:linear-gradient(135deg,#0c6b83,#433b85 60%,#20284f);
+  --admin-shadow-rgb:38 68 101; --theme-on-accent:#fff;
+}
+
 /* Legacy dashboard aliases used by older CSS. */
 .owner-body {
   /* Canonical theme contract shared with public styles. */
@@ -401,3 +421,5 @@ html[data-theme="light"][data-palette="solara"] .owner-body {
 }
 
 .palette-swatch[data-swatch="solara"]{background:linear-gradient(140deg,#d4f477 0 48%,#1b2b21 49% 100%)!important}
+
+.palette-swatch[data-swatch="agency"]{background:linear-gradient(135deg,#6ce5ea 0 36%,#a999f8 65%,#ff9b90 100%);}

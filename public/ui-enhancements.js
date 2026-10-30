@@ -5,12 +5,13 @@
     wine: { dark: '#0b070a', light: '#fbf6f8' },
     blue: { dark: '#080b22', light: '#f7f8ff' },
     orange: { dark: '#15120f', light: '#fffaf3' },
-    solara: { dark: '#0d1311', light: '#f7f8f2' }
+    solara: { dark: '#0d1311', light: '#f7f8f2' },
+    agency: { dark: '#090e1b', light: '#f6f8fc' }
   };
 
   function normalizedPalette(value) {
     if (value === 'midnight') return 'blue';
-    return ['wine','blue','orange','solara'].includes(value) ? value : 'wine';
+    return ['wine','blue','orange','solara','agency'].includes(value) ? value : 'wine';
   }
 
   function preferred() {
@@ -50,7 +51,7 @@
     window.dispatchEvent(new CustomEvent('owner-theme-updated'));
   }
 
-  // Keep old “midnight” preferences compatible while enforcing the four-theme system.
+  // Keep old “midnight” preferences compatible while enforcing the five-theme system.
   const normalized = normalizedPalette(root.dataset.palette);
   if (root.dataset.palette !== normalized) root.dataset.palette = normalized;
 
@@ -62,16 +63,11 @@
     try { localStorage.setItem('idowu-portfolio-theme', next); } catch (_) { /* storage disabled */ }
   }));
 
-  // If the owner dashboard is open in another tab, the public site updates without a reload.
+  // Light/dark mode is still per-device. The palette comes only from Supabase.
   window.addEventListener('storage', (event) => {
     if (event.key === 'idowu-portfolio-theme') {
-      // Keep light/dark mode synchronized across open tabs.
       setTheme(event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : preferred());
-      return;
     }
-    if (event.key !== 'idowu-portfolio-palette') return;
-    root.dataset.palette = normalizedPalette(event.newValue);
-    updateMetaColor();
   });
 
   window.addEventListener('portfolio-palette-change', (event) => {

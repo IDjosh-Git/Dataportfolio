@@ -13,5 +13,5 @@ for(const [,mode,name,body] of blocks){
  }
  const onAccent=ratio(vars['--site-on-accent'],vars['--site-accent']);assert(onAccent>=7,`${mode} ${name.trim()}: accent button contrast ${onAccent.toFixed(2)} < AAA 7:1`);checked++;
 }
-assert.equal(checked,56,'Expected four palettes in two modes and seven contrast samples each');
+assert.equal(checked,70,'Expected five palettes in two modes and seven contrast samples each');
 console.log(`WCAG AAA token contrast: ${checked} foreground/background checks passed.`);

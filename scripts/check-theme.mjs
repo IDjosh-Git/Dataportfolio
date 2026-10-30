@@ -20,7 +20,7 @@ assert(!/html\[data-palette="(?:wine|blue|orange)"\]/.test(lightTypo), 'Solara t
 assert(read('public','index.html').lastIndexOf('solara-light-typography.css') > read('public','index.html').lastIndexOf('solara-polish.css'), 'Solara light overrides must load after Solara base');
 
 for (const [label, css] of [['site',palette],['owner',admin]]) {
-  for (const mode of ['light', 'dark']) for (const color of ['wine', 'blue', 'orange', 'solara']) {
+  for (const mode of ['light', 'dark']) for (const color of ['wine', 'blue', 'orange', 'solara', 'agency']) {
     const marker = `data-palette="${color}"`;
     assert(css.includes(marker), `${label} CSS missing ${color}`);
     if (mode === 'light') assert(css.includes(`data-theme="light"][${marker}]`), `${label} CSS missing light ${color}`);
@@ -32,7 +32,7 @@ for (const page of ['index.html', 'owner.html', 'reset-password.html']) {
   assert(style.length>1, `${page} has no stylesheet chain`);
   const unifiedIndex = style.findIndex(tag => tag.includes('theme-unified-final.css'));
   assert(unifiedIndex >= 0, `${page}: unified theme CSS is missing`);
-  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css','theme-consistency-fix.css','solara-contrast-final.css','design-system-release.css','portfolio-quality-pass.css','compact-metric-cards.css','admin-studio-saas.css','visual-direction-2026.css','hero-profile-director-2026.css','project-cinematic-motion.css','youtube-cinema.css','static-theme-backgrounds.css','solara-orange-final.css','admin-theme-harmonized.css']);
+  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css','theme-consistency-fix.css','solara-contrast-final.css','design-system-release.css','portfolio-quality-pass.css','compact-metric-cards.css','admin-studio-saas.css','visual-direction-2026.css','hero-profile-director-2026.css','project-cinematic-motion.css','youtube-cinema.css','static-theme-backgrounds.css','solara-orange-final.css','admin-theme-harmonized.css','agency-theme.css']);
   const laterLayers = style.slice(unifiedIndex + 1).map(tag => tag.match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
   assert(laterLayers.every(layer => allowedFinalLayers.has(layer)), `${page}: unexpected CSS appears after unified theme`);
   for (const match of html.matchAll(/<link[^>]+href=["']([^"']+)["']/gi)) {
@@ -40,8 +40,10 @@ for (const page of ['index.html', 'owner.html', 'reset-password.html']) {
     if (/^(https?:|data:|\/\/)/.test(href)) continue;
     assert(existsSync(join(root,'public',href)), `${page}: missing asset ${href}`);
   }
-  assert(html.includes('idowu-portfolio-palette'), `${page}: missing palette persistence`);
-  assert(html.includes('orange') && html.includes('solara'), `${page}: four palettes missing`);
+  assert(!html.includes('idowu-portfolio-palette'), `${page}: palette must not be browser-local`);
+  assert(html.includes('site-palette-bootstrap.js'), `${page}: site-wide palette bootstrap missing`);
+  assert(html.includes('site-palette-pending'), `${page}: first paint must wait for palette`);
+  assert(html.includes('orange') && html.includes('solara') && html.includes('agency'), `${page}: five palettes missing`);
   assert.equal(html,read('site',page), `${page}: Netlify and Vercel copies disagree`);
 }
 for (const filename of ['theme-unified-final.css','portfolio-assistant-modern.css','selected-work-fullbleed.css','professional-contact-modern.css']) {
@@ -74,7 +76,28 @@ assert(cinemaCss.includes('html[data-theme="light"][data-palette="solara"]'), 'M
 assert(cinemaCss.includes('html[data-theme="dark"][data-palette="solara"]'), 'Missing Solara dark gallery treatment');
 assert(cinemaCss.includes('#cinemaDialog.cinema-dialog'), 'Theme tokens must also reach the video modal');
 assert.equal(cinemaCss,read('site','youtube-cinema.css'), 'YouTube stylesheet is out of sync');
-console.log('Theme checks passed: 8 palette/mode combinations, 3 entry pages, mirrored deployments, component coverage and legacy AI colour cleanup.');
+// Fifth palette must be a first-class, isolated option on every route.
+const agencyStyles = read('public','agency-theme.css');
+for (const page of ['index.html','owner.html','reset-password.html','case-study.html']) {
+  const html = read('public',page);
+  assert(html.includes('agency-theme.css'), `${page}: Agency Prism stylesheet missing`);
+  assert(html.includes('portfolio-mark-') || page === 'reset-password.html', `${page}: portfolio mark missing`);
+  assert(html.includes('agency'), `${page}: persisted fifth palette missing`);
+  assert(html.includes('site-palette-bootstrap.js'), `${page}: must load the shared palette`);
+}
+assert(read('public','owner.html').includes('data-palette-choice="agency"'), 'Owner selector missing fifth option');
+assert(read('public','owner-palette.js').includes("'agency'"), 'Palette controller missing Agency Prism');
+assert(!read('public','owner-palette.js').includes('localStorage'), 'Owner palette must save to Supabase only');
+assert(read('public','owner-palette.js').includes(".update({ active_palette: palette })"), 'Owner selector must update shared profile');
+assert(read('public','site-palette-bootstrap.js').includes("cache: 'no-store'"), 'Shared palette must be freshly loaded');
+assert(read('public','ui-enhancements.js').includes('agency:'), 'Mode controller missing Agency Prism');
+assert(agencyStyles.includes('html[data-palette="agency"]'), 'Fifth palette CSS is not scoped');
+assert(!/html\[data-palette="(?:wine|blue|orange|solara)"\]/.test(agencyStyles), 'Fifth theme must not override existing palettes');
+assert(existsSync(join(root,'public','assets','portfolio-mark-agency.svg')), 'Agency mark missing');
+for(const filename of ['agency-theme.css','assets/portfolio-mark-agency.svg','owner-palette.js','ui-enhancements.js']) {
+  assert.equal(read('public',filename),read('site',filename), `${filename}: deployment copies out of sync`);
+}
+console.log('Theme checks passed: 10 palette/mode combinations, 3 entry pages, mirrored deployments, component coverage and legacy AI colour cleanup.');
 
 // Regression: dashboard must load the final admin theme layer after earlier styles.
 // Asset fingerprints are intentionally rewritten by version-static-assets.mjs,
@@ -84,8 +107,10 @@ const ownerStylesSolaraAdmin = [...ownerSourceSolaraAdmin.matchAll(/<link\b[^>]*
   .map(match => match[0].match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
 const adminThemeIndex = ownerStylesSolaraAdmin.lastIndexOf('admin-theme-harmonized.css');
 assert(adminThemeIndex >= 0, 'Owner dashboard is missing the Solara admin stylesheet');
-assert.equal(adminThemeIndex, ownerStylesSolaraAdmin.length - 1,
-  'The Solara admin stylesheet must be the last stylesheet on the owner dashboard');
+assert.equal(adminThemeIndex, ownerStylesSolaraAdmin.length - 2,
+  'The shared admin stylesheet must load immediately before the fifth palette stylesheet');
+assert.equal(ownerStylesSolaraAdmin.at(-1), 'agency-theme.css',
+  'The fifth theme must have the final scoped CSS layer');
 assert(existsSync(join(root, 'public', 'admin-theme-harmonized.css')),
   'The Solara admin stylesheet asset is missing');
 assert.equal(ownerSourceSolaraAdmin, read('site', 'owner.html'),

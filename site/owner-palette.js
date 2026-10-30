@@ -5,10 +5,10 @@
   const picker = document.querySelector('[data-palette-picker]');
   if (!picker) return;
 
-  const allowed = ['wine', 'blue', 'orange', 'solara'];
-  const labels = { wine: 'Wine', blue: 'Blue', orange: 'Orange', solara: 'Solara' };
-  const darkMeta = { wine: '#0b070a', blue: '#080b22', orange: '#15120f', solara: '#0b0f19' };
-  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f8fafc' };
+  const allowed = ['wine', 'blue', 'orange', 'solara', 'agency'];
+  const labels = { wine: 'Wine', blue: 'Blue', orange: 'Orange', solara: 'Solara', agency: 'Agency Prism' };
+  const darkMeta = { wine: '#0b070a', blue: '#080b22', orange: '#15120f', solara: '#0b0f19', agency: '#090e1b' };
+  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f8fafc', agency: '#f6f8fc' };
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];
@@ -20,11 +20,6 @@
     return allowed.includes(value) ? value : 'wine';
   }
 
-  function storedPalette() {
-    try { return normalize(localStorage.getItem('idowu-portfolio-palette')); }
-    catch (_) { return 'wine'; }
-  }
-
   function updateMetaColor(palette) {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) return;
@@ -32,7 +27,7 @@
     meta.content = table[palette] || table.wine;
   }
 
-  function setPalette(palette, persist = true) {
+  function setPalette(palette) {
     const value = normalize(palette);
     root.dataset.palette = value;
 
@@ -50,10 +45,6 @@
     const favicon = document.getElementById('themeFavicon');
     if (favicon) favicon.href = `assets/portfolio-mark-${value}.svg`;
 
-    if (persist) {
-      try { localStorage.setItem('idowu-portfolio-palette', value); } catch (_) { /* storage disabled */ }
-      window.dispatchEvent(new CustomEvent('portfolio-palette-change', { detail: { palette: value } }));
-    }
   }
 
   function close() {
@@ -67,11 +58,57 @@
     choices.find((choice) => choice.dataset.active === 'true')?.focus();
   }
 
-  setPalette(root.dataset.palette || storedPalette(), false);
+  function announce(message, error = false) {
+    const status = document.getElementById('adminMessage');
+    if (status) {
+      status.textContent = message;
+      status.dataset.error = String(error);
+    }
+  }
+
+  // A visitor (or a signed-out admin) never controls the site-wide palette.
+  // Authorization is checked here for feedback AND enforced by Supabase RLS.
+  let saving = false;
+  async function savePalette(palette) {
+    if (saving) return;
+    saving = true;
+    choices.forEach(choice => { choice.disabled = true; });
+    toggle.setAttribute('aria-busy', 'true');
+    try {
+      await window.PortfolioSitePalette.ready;
+      const client = window.supabaseClient;
+      if (!client || !window.PORTFOLIO_CONFIG) throw new Error('Theme settings are unavailable. Please try again.');
+      const { data: { user } = {}, error: authError } = await client.auth.getUser();
+      if (authError || !user || user.email?.toLowerCase() !== window.PORTFOLIO_CONFIG.ownerEmail.toLowerCase()) {
+        throw new Error('Sign in as the portfolio owner to change the website theme.');
+      }
+      announce('Saving website theme…');
+      const { data, error } = await client.from('portfolio_profile')
+        .update({ active_palette: palette }).eq('id', 'main')
+        .select('active_palette').single();
+      if (error) throw error;
+      if (data?.active_palette !== palette) throw new Error('Theme save could not be confirmed.');
+      window.PortfolioSitePalette.apply(palette);
+      setPalette(palette);
+      announce(`${labels[palette]} is now the website theme for all visitors.`);
+    } catch (error) {
+      // Do not claim success or change the palette when saving failed.
+      setPalette(root.dataset.palette || 'wine');
+      announce(error.message || 'Could not save the website theme. Please retry.', true);
+    } finally {
+      saving = false;
+      choices.forEach(choice => { choice.disabled = false; });
+      toggle.removeAttribute('aria-busy');
+    }
+  }
+
+  setPalette(root.dataset.palette || 'wine');
+  window.PortfolioSitePalette?.ready.then(() => setPalette(root.dataset.palette));
+  window.addEventListener('portfolio-palette-change', (event) => setPalette(event.detail?.palette));
 
   toggle.addEventListener('click', () => (menu.hidden ? open() : close()));
   choices.forEach((choice) => choice.addEventListener('click', () => {
-    setPalette(choice.dataset.paletteChoice);
+    if (!saving) void savePalette(choice.dataset.paletteChoice);
     close();
     toggle.focus();
   }));
@@ -94,5 +131,4 @@
   });
 
   window.addEventListener('owner-theme-updated', () => updateMetaColor(root.dataset.palette || 'wine'));
-  window.addEventListener('storage', (event) => { if (event.key === 'idowu-portfolio-palette') setPalette(event.newValue, false); });
 })();

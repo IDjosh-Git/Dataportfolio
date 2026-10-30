@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Idowu Joshua portfolio mark">
+<defs><linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ce5ea"/><stop offset=".55" stop-color="#a999f8"/><stop offset="1" stop-color="#ff9b90"/></linearGradient></defs>
+<rect width="64" height="64" rx="18" fill="#0c1728"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="url(#prism)" stroke-opacity=".85" stroke-width="1.4"/>
+<path d="M16 19v26M47 19v18c0 6-4 9-10 9-4 0-7-1-9-4" stroke="url(#prism)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="50" cy="15" r="3" fill="#ff9b90"/>
+</svg>
