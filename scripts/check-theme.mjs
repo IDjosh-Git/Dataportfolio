@@ -32,7 +32,7 @@ for (const page of ['index.html', 'owner.html', 'reset-password.html']) {
   assert(style.length>1, `${page} has no stylesheet chain`);
   const unifiedIndex = style.findIndex(tag => tag.includes('theme-unified-final.css'));
   assert(unifiedIndex >= 0, `${page}: unified theme CSS is missing`);
-  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css','theme-consistency-fix.css','solara-contrast-final.css','design-system-release.css','portfolio-quality-pass.css','compact-metric-cards.css','admin-studio-saas.css','visual-direction-2026.css','hero-profile-director-2026.css','project-cinematic-motion.css','youtube-cinema.css','static-theme-backgrounds.css','solara-orange-final.css','admin-theme-harmonized.css','agency-theme.css']);
+  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css','theme-consistency-fix.css','solara-contrast-final.css','design-system-release.css','portfolio-quality-pass.css','compact-metric-cards.css','admin-studio-saas.css','visual-direction-2026.css','hero-profile-director-2026.css','project-cinematic-motion.css','youtube-cinema.css','static-theme-backgrounds.css','solara-orange-final.css','admin-theme-harmonized.css','agency-theme.css','homepage-editorial-2026.css','owner-homepage-stats.css','cards-system-2026.css']);
   const laterLayers = style.slice(unifiedIndex + 1).map(tag => tag.match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
   assert(laterLayers.every(layer => allowedFinalLayers.has(layer)), `${page}: unexpected CSS appears after unified theme`);
   for (const match of html.matchAll(/<link[^>]+href=["']([^"']+)["']/gi)) {
@@ -107,11 +107,38 @@ const ownerStylesSolaraAdmin = [...ownerSourceSolaraAdmin.matchAll(/<link\b[^>]*
   .map(match => match[0].match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
 const adminThemeIndex = ownerStylesSolaraAdmin.lastIndexOf('admin-theme-harmonized.css');
 assert(adminThemeIndex >= 0, 'Owner dashboard is missing the Solara admin stylesheet');
-assert.equal(adminThemeIndex, ownerStylesSolaraAdmin.length - 2,
-  'The shared admin stylesheet must load immediately before the fifth palette stylesheet');
-assert.equal(ownerStylesSolaraAdmin.at(-1), 'agency-theme.css',
-  'The fifth theme must have the final scoped CSS layer');
+assert.equal(adminThemeIndex, ownerStylesSolaraAdmin.length - 3,
+  'The shared admin stylesheet must load before the fifth palette and stats editor layers');
+assert.equal(ownerStylesSolaraAdmin.at(-2), 'agency-theme.css',
+  'The fifth theme must remain before the scoped stats editor layer');
+assert.equal(ownerStylesSolaraAdmin.at(-1), 'owner-homepage-stats.css',
+  'The owner stats editor stylesheet must be final');
 assert(existsSync(join(root, 'public', 'admin-theme-harmonized.css')),
   'The Solara admin stylesheet asset is missing');
 assert.equal(ownerSourceSolaraAdmin, read('site', 'owner.html'),
   'The dashboard and deployed site copies must match');
+
+// Homepage editorial update and editable statistics must stay in the existing architecture.
+const home2026=read('public','index.html');
+const owner2026=read('public','owner.html');
+assert(home2026.includes('homepage-editorial-2026.css'),'Homepage redesign stylesheet missing');
+assert(home2026.includes('homepage-stats.js'),'Public stats script missing');
+assert(owner2026.includes('owner-homepage-stats.js'),'Admin stats editor missing');
+assert(owner2026.includes('id="homepageStatsForm"'),'Admin stats form missing');
+assert((home2026.match(/data-home-stat-value=/g)||[]).length===3,'Three homepage stats required');
+assert(!read('public','theme-personalities.js').includes('4 design modes'),'Outdated theme-count badge was not removed');
+for(const file of ['homepage-editorial-2026.css','homepage-stats.js','owner-homepage-stats.js','owner-homepage-stats.css'])
+ assert.equal(read('public',file),read('site',file),file+' not mirrored');
+
+// Site-wide card system and Q&A route regression guards.
+const qaRoute = read('public','questions.html');
+assert(qaRoute.includes('site-palette-bootstrap.js') && qaRoute.includes('site-palette-pending'), 'Q&A must use shared palette and prevent initial flash');
+assert(qaRoute.includes('portfolio-qa.js') && qaRoute.includes('questions-page.css'), 'Q&A scripts and styles are missing');
+assert(qaRoute.includes('data-theme-switch'), 'Q&A light/dark toggle is missing');
+assert(read('public','index.html').includes('href="questions.html"'), 'Homepage does not link to Q&A');
+assert(read('public','portfolio-chat.js').includes('PortfolioQA?.matchAnswer'), 'Assistant must use curated Q&A answers');
+assert((read('public','portfolio-qa.js').match(/category/g)||[]).length>=60, 'Existing question library shrank');
+assert(read('public','cards-system-2026.css').includes('--portfolio-card-border'), 'Semantic border token missing');
+for(const file of ['cards-system-2026.css','portfolio-qa.js','questions-page.css','questions.html'])
+ assert.equal(read('public',file),read('site',file),file+' not mirrored');
+console.log('Card/Q&A checks passed: 60 curated questions, shared themes, route asset integrity, and assistant integration.');

@@ -1,0 +1,148 @@
+/* Homepage editorial refresh, scoped to existing public components and palette tokens.
+   The five palettes differ in STRUCTURE as well as accent colour. Nothing affects
+   admin routes, case studies, chart/image data or the existing interactive logic. */
+html[data-theme][data-palette] body:not(.owner-body) {
+  --editorial-ink:var(--site-ink,var(--theme-ink));
+  --editorial-muted:var(--site-muted,var(--theme-muted));
+  --editorial-surface:var(--site-panel,var(--theme-bg-2));
+  --editorial-inset:var(--site-panel-2,var(--theme-surface));
+  --editorial-line:var(--site-line,var(--theme-line-strong));
+  --editorial-accent:var(--site-accent,var(--theme-accent));
+}
+/* Compact agency-style navigation; preserve the links and the search/mode handlers. */
+html[data-theme][data-palette] body:not(.owner-body) .site-header {padding:8px 0 5px!important;background:color-mix(in srgb,var(--site-bg,var(--theme-bg)) 94%,transparent)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html[data-theme][data-palette] body:not(.owner-body) .site-header .header-topline {padding-block:4px 9px!important;gap:12px;font-size:.63rem!important;letter-spacing:.065em}
+html[data-theme][data-palette] body:not(.owner-body) .site-header .nav-shell {min-height:60px!important;gap:clamp(12px,2vw,26px)!important;padding:8px clamp(11px,1.5vw,20px)!important;border-radius:16px!important;background:color-mix(in srgb,var(--editorial-surface) 95%,transparent)!important;border-color:var(--editorial-line)!important;box-shadow:0 10px 30px rgb(0 0 0 / .075)!important}
+html[data-theme][data-palette] body:not(.owner-body) .site-header .nav-links {gap:2px!important;flex-wrap:nowrap;max-width:100%}
+html[data-theme][data-palette] body:not(.owner-body) .site-header .nav-links a {font-size:.79rem!important;padding:9px 11px!important;line-height:1.35!important}
+html[data-theme][data-palette] body:not(.owner-body) .site-header .brand-copy strong {font-size:.88rem!important;font-weight:800!important}
+html[data-theme][data-palette] body:not(.owner-body) .site-header .brand-copy small {font-size:.6rem!important;letter-spacing:.025em!important}
+html[data-theme][data-palette] body:not(.owner-body) .site-header :is(.public-mode-toggle,.quick-nav-trigger,.menu-btn) {min-height:40px!important;min-width:40px!important;flex-shrink:0;border-radius:10px!important}
+html[data-theme][data-palette] body:not(.owner-body) .site-header .nav-actions {gap:6px!important}
+html[data-theme][data-palette] body:not(.owner-body) :is(.site-header a,.site-header button,#home a,#home button):focus-visible {outline:3px solid var(--editorial-accent)!important;outline-offset:3px!important}
+html[data-theme][data-palette] body:not(.owner-body) .site-header .mobile-panel {background:var(--editorial-surface)!important;color:var(--editorial-ink)!important;border-color:var(--editorial-line)!important;box-shadow:0 22px 55px rgb(0 0 0 / .18)!important}
+/* Preserve readable headings, but avoid the previous oversized type and crowded hero. */
+html[data-theme][data-palette] body:not(.owner-body) main #home {padding:clamp(42px,5.5vw,82px) 0 clamp(62px,7vw,98px)!important;background:radial-gradient(ellipse 47% 47% at 86% 24%,color-mix(in srgb,var(--editorial-accent) 9%,transparent),transparent 80%),var(--site-bg,var(--theme-bg))!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-grid {width:min(1280px,calc(100% - clamp(32px,5vw,80px)))!important;max-width:1280px!important;display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr)!important;column-gap:clamp(30px,4.3vw,68px)!important;row-gap:34px!important;align-items:center!important;min-height:0!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-intro {max-width:660px!important;min-width:0!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home h1 {font-size:clamp(2.55rem,4.65vw,4.9rem)!important;line-height:1.08!important;letter-spacing:-.058em!important;font-weight:780!important;max-width:15ch!important;margin:14px 0 20px!important;text-wrap:balance;overflow-wrap:normal!important;word-break:normal!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home h1 span {font-size:inherit!important;line-height:inherit!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-intro>p {font-size:clamp(.96rem,1.07vw,1.075rem)!important;line-height:1.7!important;max-width:57ch!important;color:var(--editorial-muted)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-actions {margin:24px 0 0!important;gap:10px!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-actions .btn {min-height:45px!important;padding:11px 19px!important;font-size:.84rem!important;font-weight:750!important;border-radius:11px!important;letter-spacing:0!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-strengths {margin-top:24px!important;padding-top:12px!important;min-width:0;gap:12px}
+html[data-theme][data-palette] body:not(.owner-body) main :is(.section-head h2,.portfolio-offer-heading h2,.capabilities-heading h2,.about-section h2,.youtube-section h2,.ai-section h2,.contact-section h2) {font-size:clamp(1.85rem,3vw,3.25rem)!important;line-height:1.17!important;letter-spacing:-.044em!important;text-wrap:balance}
+html[data-theme][data-palette] body:not(.owner-body) main :is(.service-card h3,.offer-item h3,.project h3,.why-card h3,.process h3,.skill-card h3) {font-size:clamp(1.03rem,1.5vw,1.38rem)!important;line-height:1.35!important;letter-spacing:-.026em!important}
+html[data-theme][data-palette] body:not(.owner-body) main :is(.section-head>p,.portfolio-offer-heading>p,.skill-industry-description) {font-size:clamp(.9rem,1.06vw,1rem)!important;line-height:1.7!important}
+/* The source's former hero stat IDs no longer exist, so these cards are now
+   explicit, accessible fields populated by the shared Supabase settings. */
+html[data-theme][data-palette] body:not(.owner-body) main #home .home-quick-stats {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:24px 0 0!important;max-width:610px;width:100%;min-width:0}
+html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat {min-width:0;padding:15px 13px 13px;border:1px solid var(--editorial-line)!important;border-radius:13px!important;background:color-mix(in srgb,var(--editorial-surface) 88%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--editorial-ink) 4%,transparent)}
+html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat strong {display:block;font:800 clamp(1.24rem,2.25vw,1.75rem)/1.1 Manrope,Inter,system-ui,sans-serif;letter-spacing:-.05em;color:var(--editorial-ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat span {display:block;margin-top:7px;font-size:clamp(.66rem,.85vw,.77rem);line-height:1.42;font-weight:650;color:var(--editorial-muted);overflow-wrap:anywhere}
+html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat:first-child {border-top:2px solid var(--editorial-accent)!important}
+/* Shared profile-card foundations: restore and preserve all the original data,
+   image/initials, skill highlights and footer, hidden by the old one-layout patch. */
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right {max-width:500px!important;width:100%!important;min-width:0!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-visual-label {display:flex!important;gap:10px!important;align-items:center;margin-bottom:12px!important;color:var(--editorial-muted)!important;font-size:.66rem!important;letter-spacing:.11em!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v3 {--p-accent:var(--editorial-accent);display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;position:relative!important;padding:13px!important;margin:0!important;border-radius:22px!important;border:1px solid var(--editorial-line)!important;color:var(--editorial-ink)!important;background:var(--editorial-surface)!important;box-shadow:0 18px 52px rgb(0 0 0 / .12)!important;isolation:isolate;overflow:hidden!important;transform:none!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .profile-feature {display:grid!important;grid-template-columns:1fr!important;gap:0!important;align-items:stretch!important;min-width:0!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .photo {display:block!important;min-width:0!important;min-height:0!important;aspect-ratio:5/3!important;height:auto!important;overflow:hidden!important;padding:0!important;margin:0!important;border-radius:13px!important;border:1px solid var(--editorial-line)!important;background:var(--editorial-inset)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .avatar-frame {width:100%!important;height:100%!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .profile-meta {display:block!important;min-width:0!important;padding:19px 11px 10px!important;margin:0!important;background:transparent!important;color:var(--editorial-ink)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-eyebrow {font-size:.64rem!important;letter-spacing:.12em!important;font-weight:750!important;margin:0 0 9px!important;color:var(--p-accent)!important;-webkit-text-fill-color:var(--p-accent)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-main h2 {font-size:clamp(1.34rem,2.1vw,1.85rem)!important;letter-spacing:-.045em!important;line-height:1.15!important;font-weight:780!important;color:var(--editorial-ink)!important;-webkit-text-fill-color:var(--editorial-ink)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-main p {margin:8px 0 0!important;font-size:.86rem!important;line-height:1.48!important;color:var(--editorial-muted)!important;-webkit-text-fill-color:var(--editorial-muted)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .meta-pills {display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin-top:14px!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .meta-pills :is(.status-pill,.mini-pill) {display:inline-flex!important;align-items:center!important;font-size:.7rem!important;line-height:1.45!important;padding:7px 10px!important;white-space:normal!important;border:1px solid var(--editorial-line)!important;border-radius:9px!important;background:var(--editorial-inset)!important;color:var(--editorial-ink)!important;-webkit-text-fill-color:var(--editorial-ink)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-highlights {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin-top:15px!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .highlight-chip {min-width:0!important;display:block!important;padding:10px!important;border:1px solid var(--editorial-line)!important;background:var(--editorial-inset)!important;border-radius:10px!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .highlight-chip strong {display:block!important;font-size:.7rem!important;line-height:1.4!important;color:var(--editorial-ink)!important;-webkit-text-fill-color:var(--editorial-ink)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .highlight-chip span {display:block!important;margin-top:5px!important;font-size:.65rem!important;line-height:1.45!important;color:var(--editorial-muted)!important;-webkit-text-fill-color:var(--editorial-muted)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card-footer.summary-float {display:flex!important;align-items:center!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:12px!important;margin:11px 0 0!important;padding:13px!important;background:var(--editorial-inset)!important;border:1px solid var(--editorial-line)!important;border-radius:12px!important;transform:none!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-footer-copy {flex:1 1 165px!important;min-width:0!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-footer-copy small {color:var(--editorial-muted)!important;-webkit-text-fill-color:var(--editorial-muted)!important;font-size:.62rem!important;letter-spacing:.09em!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-footer-copy h3 {font-size:.78rem!important;line-height:1.48!important;margin:5px 0 0!important;color:var(--editorial-ink)!important;-webkit-text-fill-color:var(--editorial-ink)!important;font-weight:700!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card-footer .tag-row {display:flex!important;flex:1 1 100px;flex-wrap:wrap!important;gap:6px!important;min-width:0!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card-footer .tag {font-size:.66rem!important;padding:5px 8px!important;background:var(--editorial-surface)!important;border:1px solid var(--editorial-line)!important;color:var(--editorial-ink)!important;-webkit-text-fill-color:var(--editorial-ink)!important;white-space:normal!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home #publicProfilePlaceholder {background:var(--editorial-inset)!important;color:var(--editorial-ink)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home #publicProfilePlaceholder :is(strong,span) {color:var(--editorial-ink)!important;-webkit-text-fill-color:var(--editorial-ink)!important}
+/* Distinct cards for each palette, with structural, not merely colour, changes. */
+/* WINE / editorial split portrait; slim left bar and an inset letterhead. */
+html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:9px!important;border-left:4px solid var(--p-accent)!important;padding:12px!important}
+html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .hero-right .profile-feature {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;align-items:stretch!important}
+html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .hero-right .photo {height:100%!important;min-height:280px!important;aspect-ratio:auto!important;border-radius:5px!important}
+html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .hero-right .profile-meta {padding:20px 13px 6px 18px!important;align-self:center}
+html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:1fr!important;gap:5px!important}
+html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .highlight-chip {padding:7px 0!important;border:0!important;border-top:1px solid var(--editorial-line)!important;border-radius:0!important;background:transparent!important}
+/* BLUE / layered BI command console, full-bleed panoramic portrait, ordered features. */
+html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:18px!important;padding:9px!important;box-shadow:0 12px 0 -6px var(--editorial-line),0 24px 45px rgb(0 0 0 / .12)!important}
+html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .hero-right .photo {aspect-ratio:2.2/1!important;border-radius:12px 12px 3px 3px!important}
+html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .hero-right .profile-meta {padding:20px 18px 11px!important}
+html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .profile-highlights {border-top:1px solid var(--editorial-line)!important;padding-top:12px!important}
+html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .highlight-chip {border-radius:5px!important}
+html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .profile-card-footer.summary-float {border-left:3px solid var(--p-accent)!important}
+/* ORANGE / reverse editorial portrait on the right, bold framed article panel. */
+html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:21px 5px 21px 5px!important;border-top:4px solid var(--p-accent)!important}
+html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .hero-right .profile-feature {grid-template-columns:minmax(0,1.32fr) minmax(0,.98fr)!important;gap:10px!important}
+html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .hero-right .photo {grid-column:2!important;grid-row:1!important;height:100%!important;aspect-ratio:auto!important;min-height:280px!important;border-radius:8px 2px 8px 2px!important}
+html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .hero-right .profile-meta {grid-column:1!important;grid-row:1!important;align-self:center;padding:12px 4px 12px 10px!important}
+html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:1fr!important;gap:5px!important}
+html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .highlight-chip {padding:6px 0!important;border:0!important;background:transparent!important}
+/* SOLARA / calm portrait-led vertical composition with open skill tiles. */
+html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:24px!important;padding:16px!important}
+html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .hero-right .photo {aspect-ratio:1.95/1!important;border-radius:18px!important}
+html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .hero-right .profile-meta {padding:20px 8px 8px!important}
+html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .highlight-chip {border:0!important;border-radius:0!important;border-left:2px solid var(--p-accent)!important;background:transparent!important;padding:5px 8px!important}
+/* AGENCY PRISM / generous lateral photo and typographic feature column. */
+html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:25px!important;padding:14px!important}
+html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .hero-right .profile-feature {grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;gap:0!important}
+html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .hero-right .photo {height:100%!important;min-height:315px!important;aspect-ratio:auto!important;border-radius:16px!important}
+html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .hero-right .profile-meta {padding:22px 12px 12px 18px!important;align-self:center}
+html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:1fr!important;gap:5px!important}
+html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .highlight-chip {padding:5px 0!important;border:0!important;border-bottom:1px solid var(--editorial-line)!important;background:transparent!important;border-radius:0!important}
+html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .profile-card-footer.summary-float {background:color-mix(in srgb,var(--editorial-accent) 8%,var(--editorial-inset))!important}
+/* Responsive: same information and semantic palette, composition adapts without overflow. */
+@media (max-width:1110px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-grid {grid-template-columns:minmax(0,1fr)!important;max-width:720px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right {max-width:560px!important;justify-self:start!important;margin:0!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home h1 {max-width:20ch!important;font-size:clamp(2.7rem,6vw,4.4rem)!important}
+  html[data-theme][data-palette] body:not(.owner-body) .site-header .nav-links {display:none!important}
+  html[data-theme][data-palette] body:not(.owner-body) .site-header .menu-btn {display:inline-flex!important}
+}
+@media(max-width:660px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #home {padding:30px 0 64px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-grid {width:calc(100% - 30px)!important;gap:30px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home h1 {font-size:clamp(2.12rem,8.2vw,3.35rem)!important;line-height:1.12!important;letter-spacing:-.05em!important;max-width:18ch!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-intro>p {font-size:.93rem!important;line-height:1.66!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-strengths {gap:9px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .home-quick-stats {gap:7px!important;margin-top:21px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat {padding:12px 9px 11px!important;border-radius:10px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat strong {font-size:clamp(1.08rem,5vw,1.4rem)!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat span {font-size:.68rem!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .profile-feature {display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .photo {grid-row:1!important;grid-column:1!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1.82/1!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .profile-meta {grid-row:2!important;grid-column:1!important;padding:18px 11px 7px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .highlight-chip {display:block!important;border:1px solid var(--editorial-line)!important;border-radius:8px!important;background:var(--editorial-inset)!important;padding:8px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .highlight-chip span {display:block!important}
+  html[data-theme][data-palette] body:not(.owner-body) .site-header .header-topline {display:none!important}
+  html[data-theme][data-palette] body:not(.owner-body) .site-header .nav-shell {gap:7px!important;padding:7px 9px!important;min-height:53px!important}
+  html[data-theme][data-palette] body:not(.owner-body) .site-header .nav-contact {display:none!important}
+  html[data-theme][data-palette] body:not(.owner-body) .site-header .brand-copy small {font-size:.55rem!important}
+  html[data-theme][data-palette] body:not(.owner-body) main .section {padding-top:clamp(54px,10vw,78px)!important;padding-bottom:clamp(54px,10vw,78px)!important}
+  html[data-theme][data-palette] body:not(.owner-body) main :is(.section-head h2,.portfolio-offer-heading h2,.capabilities-heading h2,.about-section h2,.youtube-section h2,.ai-section h2,.contact-section h2) {font-size:clamp(1.7rem,6.6vw,2.35rem)!important}
+}
+@media(max-width:385px) {
+  html[data-theme][data-palette] body:not(.owner-body) .site-header .brand-copy small {display:none!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:1fr!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card-footer.summary-float {padding:11px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat {padding:9px 7px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat span {font-size:.62rem!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card,
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-actions .btn,
+  html[data-theme][data-palette] body:not(.owner-body) .site-header * {transition:none!important;animation:none!important;transform:none!important}
+}

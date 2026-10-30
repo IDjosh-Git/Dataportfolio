@@ -1,0 +1,109 @@
+/* Portfolio card system, 2026-10-31.
+   One set of semantic, palette-aware surface/border/shadow tokens, shared between
+   public pages and the owner workspace. No geometry rules touch the five hero
+   profile-card personalities in homepage-editorial-2026.css. */
+html[data-palette] body:not(.owner-body) {
+  --portfolio-card-surface:var(--site-panel);
+  --portfolio-card-inset:var(--site-panel-2);
+  --portfolio-card-border:color-mix(in srgb,var(--site-line) 88%,var(--site-panel));
+  --portfolio-card-hover:color-mix(in srgb,var(--site-accent) 48%,var(--site-line-strong));
+  --portfolio-card-focus:var(--site-accent);
+  --portfolio-card-radius:clamp(15px,1.6vw,23px);
+  --portfolio-card-shadow:0 14px 36px rgb(var(--site-shadow-rgb) / .11);
+  --portfolio-card-shadow-hover:0 18px 44px rgb(var(--site-shadow-rgb) / .18);
+}
+html[data-theme="light"][data-palette] body:not(.owner-body) {
+  --portfolio-card-shadow:0 10px 30px rgb(var(--site-shadow-rgb) / .075);
+  --portfolio-card-shadow-hover:0 16px 38px rgb(var(--site-shadow-rgb) / .12);
+}
+/* Card families retain their unique content, media, corner ornaments and layout. */
+html[data-palette] body:not(.owner-body) main :is(
+  .project,.featured-project-card,.service-card,.skill-card,.home-stat,
+  .about-detail-card,.why-card,.about-story-panel,.about-portrait-panel,
+  .about-service-panel,.about-principle-panel,.contact-panel,.cta-card,
+  .ai-visual,.ai-question-explorer,.cinema-queue,.cinema-library,
+  .youtube-card,.contact-card,.skill-industry-group,.skill-industry-item,
+  .offer-item,.professional-contact-link,.cinema-tile__inside,.cinema-queue__item
+) {
+  border-color:var(--portfolio-card-border);
+  min-width:0;
+}
+html[data-palette] body:not(.owner-body) main :is(
+  .project,.featured-project-card,.service-card,.skill-card,.home-stat,
+  .about-detail-card,.why-card,.contact-panel,.cta-card,.ai-visual,
+  .youtube-card,.contact-card,.offer-item,.professional-contact-link,.cinema-tile__inside
+) { box-shadow:var(--portfolio-card-shadow); }
+/* Purposefully avoid changing background images, transparent video frames,
+   chart thumbnails, or pre-existing media overlays. */
+html[data-palette] body:not(.owner-body) main :is(
+  .service-card,.skill-card,.home-stat,.about-detail-card,.why-card,
+  .contact-panel,.ai-visual,.contact-card,.skill-industry-item
+) { background-color:var(--portfolio-card-surface); }
+html[data-palette] body:not(.owner-body) main :is(
+  .service-card,.skill-card,.home-stat,.about-detail-card,.why-card,
+  .contact-panel,.contact-card,.skill-industry-group,.skill-industry-item,
+  .offer-item,.professional-contact-link
+) { border-radius:var(--portfolio-card-radius); }
+/* Keep the existing portfolio card layouts and image colour data intact. */
+html[data-palette] body:not(.owner-body) main :is(
+  .project,.featured-project-card,.service-card,.skill-card,.home-stat,
+  .why-card,.youtube-card,.contact-card,.offer-item,.skill-industry-item,
+  .professional-contact-link,.cinema-tile__inside
+):where(:hover,:focus-within) {
+  border-color:var(--portfolio-card-hover);
+  box-shadow:var(--portfolio-card-shadow-hover);
+}
+html[data-palette] body:not(.owner-body) :is(
+  .nav-shell,.mobile-panel,.ai-window,.ai-compose,
+  .project-toolbar,.contact-form :is(input,textarea,select),
+  .ai-inline-form textarea,.project-search input
+) { border-color:var(--portfolio-card-border); }
+html[data-palette] body:not(.owner-body) :is(
+  .nav-shell,.mobile-panel,.ai-window
+) { box-shadow:var(--portfolio-card-shadow); }
+html[data-palette] body:not(.owner-body) :is(
+  .project,.service-card,.skill-card,.home-stat,.why-card,.youtube-card,
+  .contact-card,.offer-item,.professional-contact-link,.skill-industry-item,
+  .cinema-tile__inside,.ai-window,.cta-card,.case-review-card,.visitor-score,
+  .visitor-review-form,.case-prompt-drawer,.case-proof,.case-nav-return
+):focus-within { border-color:var(--portfolio-card-hover); }
+html[data-palette] body:not(.owner-body) :is(
+  a,button,input,textarea,select,summary,[tabindex]
+):focus-visible { outline:3px solid var(--portfolio-card-focus); outline-offset:3px; }
+/* Case studies reuse the same border language, without repainting charts/media. */
+html[data-palette] body:not(.owner-body) :is(
+  .case-review-card,.visitor-score,.visitor-review-form,.visitor-review-card,
+  .case-prompt-drawer,.case-proof,.case-sidebar,.case-nav-return
+) { border-color:var(--portfolio-card-border); }
+/* Admin uses its own existing semantic token family; do not recolour controls. */
+html[data-palette] body.owner-body :is(.owner-panel,.owner-card,.admin-panel,.admin-card) {
+  border-color:var(--admin-line,var(--theme-line));
+}
+@media (hover:none) {
+  html[data-palette] body:not(.owner-body) main :is(.project,.service-card,.skill-card,.home-stat,.youtube-card):hover {
+    box-shadow:var(--portfolio-card-shadow);
+    border-color:var(--portfolio-card-border);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-palette] body:not(.owner-body) main :is(.project,.service-card,.skill-card,.home-stat,.youtube-card) {
+    transition:none!important;transform:none!important;
+  }
+}
+/* Homepage assistant-to-Q&A path, with real keyboard focus and no extra nav toggles. */
+html[data-palette] body:not(.owner-body) .qa-directory-link {
+  display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;
+  color:var(--site-accent);font-size:.88rem;font-weight:750;
+  text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;
+}
+html[data-palette] body:not(.owner-body) .qa-directory-link:hover {color:var(--site-accent-soft)}
+
+/* Profile-card personalities keep their own border geometry and accents.
+   Their internal hairlines inherit the shared card-system border token. */
+html[data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v3 {
+  --editorial-line:var(--portfolio-card-border);
+}
+
+.ai-retry-button{display:inline-flex;margin-top:12px;padding:8px 12px;min-height:40px;border-radius:10px;border:1px solid var(--portfolio-card-border);background:var(--site-panel);color:var(--site-ink);font:inherit;font-size:.84rem;font-weight:750;cursor:pointer}
+.ai-retry-button:hover{border-color:var(--portfolio-card-hover)}
+.ai-retry-button:focus-visible{outline:3px solid var(--site-accent);outline-offset:3px}

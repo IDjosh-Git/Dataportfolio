@@ -50,7 +50,7 @@ for (const file of [...publicFiles].sort()) {
 console.log('public/ and site/ are synchronized.');
 
 const checks = [
-  { name: 'OPENAI_API_KEY', required: false },
+  { name: 'GROQ_API_KEY', required: false },
   { name: 'RESEND_API_KEY', required: false },
   { name: 'CONTACT_TO_EMAIL', required: false },
   { name: 'CONTACT_FROM_EMAIL', required: false },

@@ -1,0 +1,19 @@
+/* Admin overview: edit the same homepage metrics visible to public visitors. */
+.owner-body #panel-overview .owner-home-stats{margin:22px 0 26px;padding:clamp(16px,2.3vw,25px);background:var(--theme-surface,var(--card));border:1px solid var(--theme-line-strong,var(--theme-line));border-radius:20px;box-shadow:0 8px 30px rgb(0 0 0 / .05)}
+.owner-home-stats-heading{display:flex;align-items:start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.owner-home-stats-heading h3{font-size:clamp(1.15rem,2vw,1.5rem);letter-spacing:-.04em;margin:5px 0 5px;color:var(--theme-ink)}
+.owner-home-stats-heading p{max-width:68ch;margin:0;color:var(--theme-muted);font-size:.87rem;line-height:1.55}
+.owner-home-stats-heading>a{flex:none;text-decoration:none;font-size:.8rem;font-weight:750;color:var(--theme-accent);padding:9px;border-radius:9px}
+.owner-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.owner-stat-edit{min-width:0;margin:0;padding:14px;border:1px solid var(--theme-line-strong,var(--theme-line));border-radius:14px;background:var(--theme-bg-2,var(--theme-bg))}
+.owner-stat-edit legend{padding:0 6px;font-size:.69rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--theme-muted)}
+.owner-stat-edit label{display:grid;gap:5px;margin:0 0 11px;color:var(--theme-ink);font-weight:700;font-size:.77rem}
+.owner-stat-edit label:last-child{margin-bottom:0}
+.owner-stat-edit input{min-width:0;width:100%;max-width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;padding:11px 12px;border-radius:10px;border:1px solid var(--theme-line-strong,var(--theme-line));background:var(--theme-surface);color:var(--theme-ink)}
+.owner-home-stats :is(input,button,a):focus-visible{outline:3px solid var(--theme-accent);outline-offset:3px}
+.owner-stats-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:17px}
+.owner-stats-actions button:disabled{opacity:.58;cursor:wait}
+.owner-stats-actions p{margin:0;flex:1;font-size:.8rem;line-height:1.5;color:var(--theme-muted)}
+.owner-stats-actions p[data-error="true"]{color:var(--admin-error,#be443e)}
+@media(max-width:850px){.owner-stats-grid{grid-template-columns:1fr}.owner-home-stats-heading{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.owner-home-stats *{animation:none!important;transition:none!important}}

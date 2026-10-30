@@ -23,7 +23,7 @@ Sign in at `/owner.html`. The **YouTube videos** tab lets you save your own chan
 
 The sun/moon buttons on the public page and owner dashboard remember a visitor's preference. Owner profile Save now checks for a row actually updated and shows a nearby confirmation or useful error. Profile/cover photos must be JPG, PNG or WebP and smaller than 5 MB. The owner sign-in also has a Forgot password option and `/reset-password.html` (requires your domain in Supabase Auth redirect allow-list).
 
-The existing AI assistant and contact serverless functions are preserved, not automatically activated. For live AI, `OPENAI_API_KEY` must be set as a Vercel server-side environment variable with separate API billing. For mail delivery, configure the relevant contact email provider settings. Never place a secret key in `public/` or in your repository.
+The existing AI assistant and contact serverless functions are preserved, not automatically activated. For live free-tier AI, set server-side `GROQ_API_KEY` from a GroqCloud **Free** account. Never upgrade to a paid plan unless you separately intend to incur charges. For mail delivery, configure the relevant contact email provider settings. Never place a secret key in `public/` or in your repository.
 
 Read `YOUTUBE_AND_THEME_GUIDE.md` for step-by-step instructions and troubleshooting.
 
@@ -53,3 +53,7 @@ Open the **Website Content** tab in `owner.html` to update headings, subheadings
 ### Collapsible Website Content fields
 
 The Website Content tab now has +/− expandable sections **and** independently expandable fields, plus Expand all / Collapse all and search that opens matches. Changes to collapsed fields remain in place until you save. This is a UI-only upgrade—no new SQL migration is required.
+
+## Working portfolio AI assistant
+
+See [`PORTFOLIO_AI_API_SETUP_20261031.md`](PORTFOLIO_AI_API_SETUP_20261031.md) for the existing serverless `/api/portfolio-chat` integration, `GROQ_API_KEY` configuration, public Supabase grounding, abuse controls, and deployment verification. Without a configured server-side key, the website continues to offer its knowledge-base answers; a live provider response cannot be assumed.

@@ -13,7 +13,8 @@
   const profile=document.querySelector('.profile-meta')||document.querySelector('.profile-card');
   if(profile&&!profile.querySelector('.persona-hercules')){const live=document.createElement('div');live.className='persona-live persona-hercules';live.setAttribute('aria-label','Professional focus status');live.innerHTML='<span class="persona-marker" aria-hidden="true"></span><span>ANALYTICS SYSTEMS • ACTIVE</span>';profile.append(live)}
   const header=document.querySelector('.hero-left')||document.querySelector('header');
-  if(header&&!header.querySelector('.persona-unified')){const widget=document.createElement('div');widget.className='persona-live persona-unified';const button=document.createElement('button');button.type='button';button.className='persona-button';button.setAttribute('aria-expanded','false');button.textContent='Quick stats +';const count=document.createElement('span');count.hidden=true;count.textContent=`${cards().length} specialties · 4 design modes`;button.addEventListener('click',()=>{count.hidden=!count.hidden;button.setAttribute('aria-expanded',String(!count.hidden));button.textContent=count.hidden?'Quick stats +':'Quick stats −'});widget.append(button,count);header.append(widget)}
+  // Former 'Quick stats +' widget contained a hard-coded, outdated theme count.
+  // The editable homepage metrics now live in .home-quick-stats.
   const services=document.querySelector('#services')||document.querySelector('.services-section');
   if(services&&!services.querySelector('.persona-wine')){const item=document.createElement('div');item.className='persona-live persona-wine';const q=document.createElement('span');q.className='persona-wine-quote';q.textContent='“Insight is the art of making complexity clear.”';item.append(q);services.append(item)}
  };

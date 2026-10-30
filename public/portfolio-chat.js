@@ -158,6 +158,8 @@
  // Detailed browser-side knowledge base. This remains useful even when the live AI endpoint is unavailable.
  function guide(q){
   const p=publicInfo(),t=q.toLowerCase().replace(/\s+/g,' ').trim();
+  const curated=window.PortfolioQA?.matchAnswer(q,p);
+  if(curated)return curated;
   const skillNames=p.skills.map(x=>x.name);
   const serviceLine=p.services.length?bullets(p.services,10):'• Power BI dashboard development\n• DAX and semantic-model support\n• Executive and operational reporting\n• Data storytelling and analytics support';
 
@@ -262,31 +264,46 @@
 
  async function ask(question){
   if(busy)return;
-  const q=String(question||'').trim().slice(0,500);
-  if(!q)return;
+  const q=String(question||'').trim();
+  if(!q){
+   mode.textContent='Enter a question before sending.';
+   if(inlineStatus)inlineStatus.textContent='Enter a question before sending.';
+   return;
+  }
+  if(q.length>800){
+   mode.textContent='Keep the question within 800 characters.';
+   return;
+  }
   open();busy=true;send.disabled=true;input.disabled=true;input.value='';bubble(q,'user');
+  if(inlineStatus)inlineStatus.textContent='Generating an answer…';
+  mode.textContent='Thinking…';
   const reply=bubble('Thinking through that…','bot');reply.classList.add('pending');
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),31000);
   try{
-   if(!enabled)throw Error('Local guide');
-   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),29000);
-   let response;
-   try{
-    response=await fetch('/api/portfolio-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:history.slice(-10)}),signal:controller.signal});
-   }finally{clearTimeout(timer);}
-   const result=await response.json().catch(()=>({}));
-   if(!response.ok||typeof result.answer!=='string'||!result.answer.trim())throw Error(result.code||'AI request failed');
+   const result=await window.PortfolioAI.ask(q,history,controller.signal);
    reply.textContent=result.answer;
-   note('Live AI answer · Grounded in public portfolio information and general analytics knowledge');
+   note(result.portfolioUpdated?'Live AI answer · Grounded in published portfolio records':'Live AI answer · Public portfolio records temporarily unavailable; personal details may need confirmation');
    history.push({role:'user',content:q},{role:'assistant',content:result.answer});
-   mode.textContent='Live AI assistant';
+   if(history.length>12)history.splice(0,history.length-12);
+   mode.textContent='Free AI assistant';
+   if(inlineStatus)inlineStatus.textContent='Answer received';
+   enabled=true;
   }catch(err){
+   // Preserve the useful local knowledge base without presenting it as an AI response.
    const answer=guide(q);
    reply.textContent=answer;
-   note('Portfolio knowledge base · Public portfolio context and general analytics guidance');
-   history.push({role:'user',content:q},{role:'assistant',content:answer});
-   if(enabled)mode.textContent='Portfolio assistant ready · Live AI temporarily unavailable';
+   note('Portfolio knowledge-base answer · Free AI unavailable: '+(err?.message||'Please retry.'));
+   mode.textContent='Portfolio guide · Free AI unavailable';
+   if(inlineStatus)inlineStatus.textContent='Live AI unavailable; a knowledge-base answer is shown.';
+   if(!['not_configured','rate_limited','free_quota_exhausted','free_tier_unavailable','empty_question','too_long'].includes(err?.code)){
+    const retry=document.createElement('button');retry.type='button';retry.className='ai-retry-button';
+    retry.textContent='Retry with AI';retry.addEventListener('click',()=>{retry.remove();ask(q);});
+    reply.append(document.createElement('br'),retry);
+   }
+   // Do not send a fabricated local answer as if it were a prior AI turn.
   }finally{
-   reply.classList.remove('pending');busy=false;send.disabled=false;input.disabled=false;stream.scrollTop=stream.scrollHeight;input.focus({preventScroll:true});
+   clearTimeout(timer);reply.classList.remove('pending');busy=false;send.disabled=false;
+   input.disabled=false;stream.scrollTop=stream.scrollHeight;input.focus({preventScroll:true});
   }
  }
 
@@ -336,7 +353,7 @@
  function submitInline(){
    if(!inlineInput||busy)return;
    const question=inlineInput.value.trim();
-   if(!question)return;
+   if(!question){if(inlineStatus)inlineStatus.textContent='Enter a question before sending.';inlineInput.focus();return;}
    inlineInput.value='';
    ask(question);
  }
@@ -358,13 +375,14 @@
  bubble('Welcome! Ask me about Idowu’s work, projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to contact him. I can also explain how I would approach common analytics problems step by step.','bot');
 
  // Never block the visitor while checking whether a private AI endpoint is deployed.
- mode.textContent='Portfolio assistant ready · Checking live AI';
- if(inlineStatus)inlineStatus.textContent='Checking live AI…';
- fetch('/api/portfolio-chat',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
+ mode.textContent='Portfolio assistant ready · Checking free AI';
+ if(inlineStatus)inlineStatus.textContent='Checking free AI…';
+ window.PortfolioAI.status().then(data=>{
   enabled=Boolean(data?.aiEnabled);
-  mode.textContent=enabled?'Live AI assistant':'Portfolio assistant ready';
-  if(inlineStatus)inlineStatus.textContent=enabled?'Live AI available':'Portfolio assistant ready';
+  mode.textContent=enabled?'Free AI assistant':'Portfolio guide · Free AI not configured';
+  if(inlineStatus)inlineStatus.textContent=enabled?'Free AI configured':'Portfolio guide available · Free AI not configured';
  }).catch(()=>{
-  enabled=false;mode.textContent='Portfolio assistant ready';if(inlineStatus)inlineStatus.textContent='Portfolio assistant ready';
+  enabled=false;mode.textContent='Portfolio guide · AI status unavailable';
+  if(inlineStatus)inlineStatus.textContent='Portfolio guide available · AI status unavailable';
  });
 })();

@@ -902,6 +902,8 @@
 <link rel="stylesheet" href="solara-orange-final.css?v=5af68231840d" />
 <link rel="stylesheet" href="admin-theme-harmonized.css?v=b44aa3bd0574" />
 <link rel="stylesheet" href="agency-theme.css?v=787cc5736629"/>
+<link rel="stylesheet" href="homepage-editorial-2026.css?v=2ed2e3e1f64c"/>
+<link rel="stylesheet" href="cards-system-2026.css?v=52f1b9c87895"/>
 </head>
 <body>
 <div id="portfolio-intro" role="status" aria-label="Opening Idowu Joshua's portfolio" aria-live="polite">
@@ -959,6 +961,7 @@
 <a href="#capabilities"><span class="mobile-link-number" aria-hidden="true">05</span><span class="mobile-link-label">Tools &amp; Capabilities</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="#youtube"><span class="mobile-link-number" aria-hidden="true">06</span><span class="mobile-link-label" data-site-copy="navigation.youtube">YouTube</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="#contact"><span class="mobile-link-number" aria-hidden="true">07</span><span class="mobile-link-label" data-site-copy="navigation.contact">Contact</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="questions.html"><span class="mobile-link-number" aria-hidden="true">08</span><span class="mobile-link-label">Questions &amp; Answers</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <div class="mobile-panel-footer"><button type="button" class="mobile-nav-search" aria-label="Search portfolio sections">⌕ &nbsp; Search sections</button><a href="#contact">Let's collaborate <span aria-hidden="true">↗</span></a></div>
 </nav>
 </div>
@@ -979,6 +982,11 @@
 <div class="hero-actions">
 <a class="btn btn-primary" data-site-copy="hero.workButton" href="#projects">Explore my work ↗</a>
 <a class="btn btn-secondary" href="#contact">Contact me</a>
+</div>
+<div class="home-quick-stats" role="list" aria-label="Portfolio quick statistics">
+  <div class="home-stat" role="listitem"><strong data-home-stat-value="0">12</strong><span data-home-stat-label="0">Published projects</span></div>
+  <div class="home-stat" role="listitem"><strong data-home-stat-value="1">2025</strong><span data-home-stat-label="1">Experience since</span></div>
+  <div class="home-stat" role="listitem"><strong data-home-stat-value="2">8</strong><span data-home-stat-label="2">Industry categories</span></div>
 </div><div aria-label="Specialist services" class="hero-strengths"><div class="strength-lead"><span aria-hidden="true" class="strength-lead-icon">✦</span><span>WHERE I ADD VALUE</span></div><div class="strength-list"><span><strong>BI dashboards</strong></span><span><strong>Semantic models</strong></span><span><strong>Decision support</strong></span></div></div>
 </div>
 <div class="hero-right reveal">
@@ -1457,6 +1465,7 @@
 <button class="ai-question" data-ai-prompt="How can I contact Idowu?" data-site-copy="ai.question3" type="button">↗ How can I contact you?</button>
 </div>
 <button class="btn btn-primary" data-site-copy="ai.startButton" id="aiOpenSection" type="button">Start a conversation ↗</button>
+<a href="questions.html" class="qa-directory-link">Browse 60 questions and answers <span aria-hidden="true">↗</span></a>
 </div>
 <div aria-label="Ask the portfolio assistant a question" class="ai-visual ai-interactive reveal">
 <div class="ai-visual-top">
@@ -1470,7 +1479,7 @@
 </div>
 <form class="ai-inline-form" id="aiInlineForm">
 <label for="aiInlineInput">Your question</label>
-<textarea autocomplete="off" id="aiInlineInput" maxlength="500" name="question" placeholder="Ask anything about the portfolio…" required="" rows="3"></textarea>
+<textarea autocomplete="off" id="aiInlineInput" maxlength="800" name="question" placeholder="Ask anything about the portfolio…" required="" rows="3"></textarea>
 <div aria-label="Suggested questions" class="ai-autocomplete" hidden="" id="aiInlineAutocomplete" role="listbox"></div>
 <div class="ai-inline-actions">
 <span>Enter to send · Shift + Enter for a new line</span>
@@ -1530,6 +1539,7 @@
 <a data-site-copy="navigation.youtube" href="#youtube">YouTube</a>
 <a data-site-copy="navigation.profile" href="#profile">Profile</a>
 <a data-site-copy="navigation.contact" href="#contact">Contact</a>
+<a href="questions.html">Questions &amp; Answers</a>
 </div>
 <div class="footer-copy">© <span id="copyrightYear">2026</span> <span data-profile-name="">Idowu Joshua</span>. All rights reserved.</div>
 </div>
@@ -1559,7 +1569,7 @@
 <div aria-label="Suggested questions" class="ai-autocomplete ai-autocomplete-chat" hidden="" id="aiChatAutocomplete" role="listbox"></div>
 <form class="ai-compose" id="aiForm">
 <label class="sr-only" for="aiInput">Your question</label>
-<textarea id="aiInput" maxlength="500" placeholder="Ask about a project or skill…" required="" rows="2"></textarea>
+<textarea id="aiInput" maxlength="800" placeholder="Ask about a project or skill…" required="" rows="2"></textarea>
 <button aria-label="Send message" class="ai-send" id="aiSend" type="submit">↗</button>
 </form>
 <small class="ai-privacy">AI answers use public portfolio information and general analytics knowledge. Please do not share sensitive information.</small>
@@ -2514,7 +2524,9 @@
 <script defer src="solara-featured.js?v=a191e5540575"></script>
 <script defer="" src="wine-modern.js?v=57e125008f34"></script>
 <script defer src="navigation-premium-final.js?v=6bc8ceb316c6"></script>
-<script defer="" src="portfolio-chat.js?v=9573b9862567"></script>
+<script defer src="portfolio-qa.js?v=0ae3618bf405"></script>
+<script defer src="portfolio-ai-api.js?v=3484ec66db5d"></script>
+<script defer="" src="portfolio-chat.js?v=3e5d6aa60cb6"></script>
 <script defer="" src="contact.js?v=e78fb6ce8cfb"></script>
 <script src="about-showcase.js?v=de18674bb226" defer></script>
 <script defer src="solara-exact-layout.js?v=8798fc022c7f"></script>
@@ -2527,7 +2539,8 @@
   try { const channel = new BroadcastChannel('portfolio-skills'); channel.addEventListener('message', event => { if (event.data?.type === 'skills-updated') refresh(); }); } catch (_) {}
 })();
 </script><script defer src="services-bento-motion.js?v=dfd0236f38cb"></script>
-<script defer src="theme-personalities.js?v=45d2c55fe1b1"></script>
+<script defer src="theme-personalities.js?v=87bb16b97517"></script>
 <script defer src="project-cinematic-motion.js?v=fbc51a77c1cd"></script>
+<script src="homepage-stats.js?v=08eee674e2c6" defer></script>
 </body>
 </html>
