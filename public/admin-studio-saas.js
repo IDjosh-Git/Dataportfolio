@@ -1,15 +1,28 @@
-(()=>{'use strict';const $=id=>document.getElementById(id);function go(id){$('tab-'+id)?.click()};function setCount(id,n){const el=$(id);if(el)el.textContent=Number.isFinite(n)?n.toLocaleString():'—'}
-function refreshSkills(){const skills=window.currentProfile?.skills;if(Array.isArray(skills))setCount('overviewActiveSkills',skills.length)}
-function show(msg,error=false){const toast=$('adminToast');if(toast){toast.hidden=false;toast.textContent=msg;toast.dataset.error=String(error)}else{const status=$('adminMessage');if(status)status.textContent=msg}}
-async function refreshReviews(){const client=window.supabaseClient;if(!client)return;try{const {count,error}=await client.from('project_reviews').select('id',{count:'exact',head:true}).eq('status','pending');if(error)throw error;setCount('overviewPendingReviews',count)}catch{setCount('overviewPendingReviews',NaN)}}
-function init(){if(!$('adminPanel'))return;refreshSkills();window.addEventListener('portfolio-skills-updated',refreshSkills);window.addEventListener('portfolio-projects-updated',refreshSkills);
-$('studioNewSkill')?.addEventListener('click',()=>{go('skills');$('addSkillRow')?.click();$('skillEditorRows')?.lastElementChild?.querySelector('input')?.focus()});
-const toggle=()=>{const candidates=[document.querySelector('[data-toggle-theme]'),$('themeToggle'),$('ownerThemeToggle'),document.querySelector('[aria-label="Toggle theme"]')].filter(Boolean);if(candidates.length)candidates[0].click();else show('Use the palette/theme selector to change appearance. No standalone mode switch is configured.',true)};
-$('studioToggleTheme')?.addEventListener('click',toggle);$('studioSettingsTheme')?.addEventListener('click',toggle);
-$('studioClearCache')?.addEventListener('click',()=>{if(!confirm('Refresh the page and discard unsaved changes? Browser storage and session credentials will be preserved.'))return;location.reload()});
-$('studioRefresh')?.addEventListener('click',()=>{if(confirm('Reload the workspace? Unsaved changes will be lost.'))location.reload()});
-const client=window.supabaseClient;const configured=Boolean(window.PORTFOLIO_CONFIG?.url&&window.PORTFOLIO_CONFIG?.key&&client);$('studioApiDetails').textContent=configured?'Backend client configured. Connection status depends on current session and network.':'Backend configuration unavailable.';
-if(client?.auth?.getSession){client.auth.getSession().then(({data,error})=>{const text=error?'Session check failed':data?.session?'Authenticated session':'Sign-in required';$('studioConnection').textContent=text;$('studioApiIndicator').textContent=error?'Session unavailable':data?.session?'Session authenticated':'Not signed in';if(data?.session)refreshReviews()}).catch(()=>{$('studioConnection').textContent='Connection not verified'})}
-const panel=$('panel-overview');if(panel){const observer=new MutationObserver(()=>{if(!panel.hidden){refreshSkills();refreshReviews()}});observer.observe(panel,{attributes:true,attributeFilter:['hidden','class']})}
+/* Workspace actions: no independent session controller or fabricated metrics. */
+(()=>{'use strict';const $=id=>document.getElementById(id);
+function go(id){document.querySelector(`#adminTabList [data-tab="${id}"]`)?.click()}
+function count(id,n){const el=$(id);if(el)el.textContent=Number.isFinite(n)?n.toLocaleString():'Unavailable'}
+function message(msg,isError=false){const el=$('adminMessage');if(el){el.textContent=msg;el.dataset.error=String(isError)}}
+async function updateReviews(){
+ const client=window.supabaseClient; if(!client)return count('overviewPendingReviews',NaN);
+ try{const auth=await window.AdminWorkspace.withTimeout(client.auth.getUser(),8000,'Owner verification');
+   if(auth.error||auth.data?.user?.email?.toLowerCase()!==window.PORTFOLIO_CONFIG?.ownerEmail?.toLowerCase())return count('overviewPendingReviews',NaN);
+   const {count:total,error}=await window.AdminWorkspace.withTimeout(client.from('project_reviews').select('id',{count:'exact',head:true}).eq('status','pending'),8000,'Review count');
+   if(error)throw error;count('overviewPendingReviews',total);
+ }catch{count('overviewPendingReviews',NaN)}
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
+function skills(){const data=window.currentProfile?.skills;if(Array.isArray(data))count('overviewActiveSkills',data.length)}
+function init(){if(!$('adminPanel'))return;
+ skills();window.addEventListener('portfolio-admin-session-ready',()=>{skills();void updateReviews()});
+ window.addEventListener('portfolio-skills-updated',skills);
+ $('studioNewSkill')?.addEventListener('click',()=>{go('skills');$('addSkillRow')?.click();$('skillEditorRows')?.lastElementChild?.querySelector('input')?.focus()});
+ const toggle=()=>{const choice=[document.querySelector('[data-toggle-theme]'),$('themeToggle'),$('ownerThemeToggle'),document.querySelector('[aria-label="Toggle theme"]')].find(Boolean);
+   if(choice)choice.click();else message('Use the existing light/dark control to change appearance.',true)};
+ $('studioToggleTheme')?.addEventListener('click',toggle);$('studioSettingsTheme')?.addEventListener('click',toggle);
+ function refresh(){if(confirm('Reload the workspace? Any unsaved edits will be lost.'))location.reload()}
+ $('studioClearCache')?.addEventListener('click',refresh);$('studioRefresh')?.addEventListener('click',refresh);
+ $('studioClearCache')?.setAttribute('aria-label','Reload current workspace data without clearing sign-in');
+ const panel=$('panel-overview');if(panel)new MutationObserver(()=>{if(!panel.hidden){skills();void updateReviews()}}).observe(panel,{attributes:true,attributeFilter:['hidden','class']});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();

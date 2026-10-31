@@ -36,7 +36,8 @@
     const client = window.supabaseClient;
     const config = window.PORTFOLIO_CONFIG;
     if (!client || !config) throw new Error('Portfolio database connection is unavailable.');
-    const { data:{ user }={}, error } = await client.auth.getUser();
+    const timed=window.AdminWorkspace?.withTimeout || ((request)=>request);
+    const { data:{ user }={}, error } = await timed(client.auth.getUser(),9000,'Owner verification');
     if (error || !user || user.email?.toLowerCase() !== config.ownerEmail?.toLowerCase())
       throw new Error('Sign in as the portfolio owner to manage homepage statistics.');
     return client;
@@ -49,7 +50,8 @@
     tell('Loading shared homepage statistics…');
     try {
       const client = await getOwnerClient();
-      const {data,error} = await client.from('portfolio_profile').select('homepage_stats').eq('id','main').single();
+      const timed=window.AdminWorkspace?.withTimeout || ((request)=>request);
+      const {data,error} = await timed(client.from('portfolio_profile').select('homepage_stats').eq('id','main').single(),9000,'Loading homepage statistics');
       if (error || !data) throw error || new Error('Homepage settings could not be loaded.');
       display(data.homepage_stats);
       ownerReady = true;
@@ -69,11 +71,13 @@
     tell('Publishing the new homepage statistics…');
     try {
       const client=await getOwnerClient();
-      const {data,error}=await client.from('portfolio_profile')
-        .update({homepage_stats:entries}).eq('id','main').select('homepage_stats').single();
+      const timed=window.AdminWorkspace?.withTimeout || ((request)=>request);
+      const {data,error}=await timed(client.from('portfolio_profile')
+        .update({homepage_stats:entries}).eq('id','main').select('homepage_stats').single(),10000,'Saving homepage statistics');
       if (error || !data || JSON.stringify(data.homepage_stats)!==JSON.stringify(entries))
         throw error || new Error('Could not verify the saved statistics.');
       display(data.homepage_stats);
+      window.AdminUnsaved?.markSaved(form);
       tell('Homepage statistics published for all visitors. Refresh the public page to view the update.');
     } catch(error) {tell(error.message || 'Save failed; your last published values remain unchanged.',true);}
     finally {busy=false;button.disabled=!ownerReady;}

@@ -17,7 +17,7 @@
  }
  // No dead / permanently disabled form when a static deployment omits serverless functions.
  fallback('Checking direct email service…');
- fetch('/api/contact',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
+ fetch('/api/contact',{cache:'no-store',signal:AbortSignal.timeout(7000)}).then(r=>r.ok?r.json():null).then(data=>{
   enabled=Boolean(data?.enabled);siteKey=data?.turnstileSiteKey||'';
   if(enabled){button.disabled=false;button.innerHTML=primary;message('Secure form ready. Submit to send directly from this website.');loadTurnstile(siteKey);}
   else fallback('Direct email is not configured on this host. Complete the form to open your email app, then press Send there.');
@@ -37,11 +37,11 @@
   if(siteKey&&!token){message('Please complete the security check first.','error');return;}
   button.disabled=true;message('Sending your message…');
   try{
-   const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:form.elements.name.value,email:form.elements.email.value,subject:form.elements.subject.value,message:form.elements.message.value,website:form.elements.website.value,startedAt,turnstileToken:token})});
+   const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(12000),body:JSON.stringify({name:form.elements.name.value,email:form.elements.email.value,subject:form.elements.subject.value,message:form.elements.message.value,website:form.elements.website.value,startedAt,turnstileToken:token})});
    const body=await response.json().catch(()=>({error:'Email service did not return a response.'}));
    if(!response.ok||!body.ok){message(body.error||'The message was not sent. You can use the email icon instead.','error');return;}
    form.reset();startedAt=Date.now();message('Your message was sent successfully. Thank you!','success');
-  }catch{message('Network error: delivery was not confirmed. Please try again or use the email icon.','error');}
+  }catch(error){message(error?.name==='TimeoutError'?'The email service took too long. Delivery is unconfirmed; try again or use the email link.':'Network error: delivery was not confirmed. Please try again or use the email icon.','error');}
   finally{if(siteKey&&window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);button.disabled=false;}
  });
 })();

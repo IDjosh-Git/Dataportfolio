@@ -1319,6 +1319,7 @@ button { cursor: pointer; }
 </style>
 <link rel="stylesheet" href="static-theme-backgrounds.css?v=e6dc1b917940" />
 <link rel="stylesheet" href="cards-system-2026.css?v=52f1b9c87895"/>
+<link rel="stylesheet" href="admin-reliability-2026.css?v=dc78da23b980"/>
 <link rel="stylesheet" href="admin-theme-harmonized.css?v=b44aa3bd0574" />
 <link rel="stylesheet" href="agency-theme.css?v=787cc5736629"/>
 <link rel="stylesheet" href="owner-homepage-stats.css?v=9d5876121267"/>
@@ -1439,15 +1440,15 @@ button { cursor: pointer; }
 
       <section class="tab-page active dashboard-overview" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" data-page="overview">
         <header class="admin-section-heading admin-overview-head">
-          <span class="eyebrow">YOUR WORKSPACE AT A GLANCE</span>
-          <h2>Welcome to your portfolio studio.</h2>
-          <p>Update your story, curate projects and keep the live website looking its best—all in one place.</p>
+          <span class="eyebrow">PORTFOLIO MANAGEMENT</span>
+          <h2>Dashboard overview</h2>
+          <p>Review your published work and pending feedback, then update the sections that need attention.</p>
         </header>
         <div class="studio-kpi-grid" aria-label="Portfolio metrics">
-          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">▦</span><span class="metric-label">Total projects</span><strong id="overviewAllProjects" class="metric-value">—</strong></article>
-          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">◈</span><span class="metric-label">Active skills</span><strong id="overviewActiveSkills" class="metric-value">—</strong></article>
-          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">↗</span><span class="metric-label">Case study views</span><strong class="metric-value" title="Analytics not configured">—</strong><small>Analytics not connected</small></article>
-          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">★</span><span class="metric-label">Pending reviews</span><strong id="overviewPendingReviews" class="metric-value">—</strong></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">▦</span><span class="metric-label">Total projects</span><strong id="overviewAllProjects" class="metric-value" aria-live="polite">Loading</strong></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">◈</span><span class="metric-label">Active skills</span><strong id="overviewActiveSkills" class="metric-value" aria-live="polite">Loading</strong></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">↗</span><span class="metric-label">Case study views</span><strong class="metric-value" title="No case-study analytics integration is configured">Unavailable</strong><small>Analytics not connected</small></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">★</span><span class="metric-label">Pending reviews</span><strong id="overviewPendingReviews" class="metric-value" aria-live="polite">Loading</strong></article>
         </div>
         <section class="owner-home-stats" aria-labelledby="adminHomeStatsTitle">
           <div class="owner-home-stats-heading"><div><span class="eyebrow">PUBLIC HOMEPAGE</span><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Edit the three metrics displayed beside your homepage introduction. Changes are visible to every visitor.</p></div><a href="index.html#home" target="_blank" rel="noopener noreferrer">View homepage ↗</a></div>
@@ -1464,12 +1465,12 @@ button { cursor: pointer; }
           <span class="studio-command-title">QUICK ACTIONS</span>
           <button type="button" class="btn btn-primary" data-admin-go="project">＋ New project</button>
           <button type="button" class="btn btn-secondary" id="studioNewSkill">＋ New skill</button>
-          <button type="button" class="btn btn-secondary" id="studioClearCache">↻ Clear cache</button>
+          <button type="button" class="btn btn-secondary" id="studioClearCache">↻ Reload workspace</button>
           <button type="button" class="btn btn-secondary" id="studioToggleTheme">◐ Toggle mode</button>
         </div>
-        <div class="studio-workspace-strip"><span>Workspace status</span><span id="studioConnection" class="studio-status" role="status">Checking session…</span><span id="studioDeployStatus" class="studio-status">Deployment: not connected</span></div>
+        <div class="studio-workspace-strip"><span>Workspace status</span><span id="studioConnection" class="studio-status" role="status">Verifying owner session…</span><span id="studioDeployStatus" class="studio-status" role="status">Checking server route…</span></div>
         <div class="admin-overview-foot">
-          <div><span class="eyebrow">RECENT PROJECT ACTIVITY</span><h3>Recently updated work</h3><div id="overviewRecentProjects" class="admin-recent-projects" aria-live="polite">Loading your project library…</div></div>
+          <div><span class="eyebrow">RECENT PROJECT ACTIVITY</span><h3>Recently updated work</h3><div id="overviewRecentProjects" class="admin-recent-projects" aria-live="polite">Projects are being loaded…</div></div>
           <aside class="admin-overview-tip"><span class="eyebrow">PUBLISHING WORKFLOW</span><h3>Keep it consistent.</h3><p>Give each project a clear title, concise summary, strong cover image and a genuine business outcome. Published projects can become the weekly Spotlight automatically.</p><a href="index.html#featured-work" target="_blank" rel="noopener noreferrer">Preview weekly spotlight ↗</a></aside>
         </div>
       </section>
@@ -1526,6 +1527,11 @@ button { cursor: pointer; }
           <label>
             <span>Experience text</span>
             <input id="experience" type="text" />
+          </label>
+          <label>
+            <span>Exact professional experience start date</span>
+            <input id="experienceStartDate" type="date" aria-describedby="experienceDateHelp" max="2100-12-31" />
+            <small id="experienceDateHelp">Optional until verified. Enter the actual first day of relevant professional experience (YYYY-MM-DD). Without it, the public card says “Since 2025”, not a completed-year estimate.</small>
           </label>
           <label>
             <span>Certification</span>
@@ -1677,7 +1683,7 @@ button { cursor: pointer; }
           </section>
           <fieldset class="full-width review-editor" aria-describedby="reviewEditorHelp">
             <legend>Case study · Ratings & client review</legend>
-            <p id="reviewEditorHelp" class="muted-note">Enter genuine client feedback only. Leave rating empty if the project has not been rated. Changes appear on the published case study after saving.</p>
+            <p id="reviewEditorHelp" class="muted-note">Visitor ratings are calculated only from administrator-approved submissions; legacy manual rating fields are retained for existing records but are not displayed publicly. Publish client quotations only when genuine and permitted.</p>
             <div class="review-editor-grid">
               <label><span>Average rating (0–5)</span><input id="projectReviewRating" type="number" min="0" max="5" step="0.1" inputmode="decimal" placeholder="Not rated" /></label>
               <label><span>Number of reviewers</span><input id="projectReviewCount" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0" /></label>
@@ -1685,6 +1691,7 @@ button { cursor: pointer; }
               <label><span>Role / title</span><input id="projectClientRole" type="text" maxlength="160" placeholder="e.g. Head of Analytics" /></label>
               <label><span>Company</span><input id="projectClientCompany" type="text" maxlength="160" /></label>
               <label class="review-editor-wide"><span>Client testimonial</span><textarea id="projectClientQuote" maxlength="2000" rows="4" placeholder="Paste a client-approved testimonial"></textarea></label>
+              <label class="review-editor-wide"><input id="projectClientVerified" type="checkbox"> <span>I confirm that this is genuine client feedback and I have permission to display the client’s name and quotation publicly.</span></label>
             </div>
             <p id="projectReviewValidation" role="alert" class="review-validation" hidden></p>
           </fieldset>
@@ -1703,7 +1710,7 @@ button { cursor: pointer; }
           </label>
           <label>
             <span>Report file</span>
-            <input id="projectReport" type="file" />
+            <input id="projectReport" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
             <small id="reportHelp">Upload the report file visitors should be able to open.</small>
           </label>
 
@@ -1747,6 +1754,7 @@ button { cursor: pointer; }
 
       <section class="tab-page" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" data-page="reviews" hidden>
         <header class="admin-section-heading"><span class="eyebrow">PROJECT FEEDBACK</span><h2>Visitor Reviews</h2><p>Moderate genuine visitor feedback before it appears on case studies. Approved ratings update public averages automatically.</p></header>
+        <p class="muted-note">Approve only independently submitted, authentic feedback. If an existing approval cannot be substantiated, move it to Pending or Hide it. Approved visitor comments are not client testimonials.</p>
         <div class="review-admin-stats" id="reviewAdminStats" aria-label="Review totals"></div>
         <div class="review-admin-toolbar"><label>Search reviews <input id="reviewSearch" type="search" placeholder="Name, project, or feedback…" autocomplete="off"></label><label>Review status <select id="reviewStatusFilter"><option value="all">All reviews</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Hidden</option><option value="five">5-Stars</option></select></label><label>Project <select id="reviewProjectFilter"><option value="all">All projects</option></select></label><button type="button" id="refreshVisitorReviews" class="secondary-btn">↻ Refresh</button></div>
         <p id="reviewAdminMessage" role="status" aria-live="polite"></p>
@@ -1757,7 +1765,7 @@ button { cursor: pointer; }
         <header class="admin-section-heading"><span class="eyebrow">WORKSPACE CONFIGURATION</span><h2>System settings</h2><p>Connection diagnostics and local appearance preferences. Deployment actions require an external integration.</p></header>
         <div class="studio-settings-grid">
           <article class="studio-setting-card"><h3>API connection</h3><p id="studioApiDetails">Checking configured backend…</p><span id="studioApiIndicator" class="studio-status">Unverified</span></article>
-          <article class="studio-setting-card"><h3>Deployment</h3><p>No deployment provider is connected to this admin workspace. Publishing content to Supabase does not trigger a site build.</p><span class="studio-status">Not configured</span></article>
+          <article class="studio-setting-card"><h3>Deployment</h3><p id="studioDeployDetails">Checking this deployment’s server route. Content changes to Supabase do not trigger a new Vercel build.</p><span id="studioDeploySettingsStatus" class="studio-status">Checking route…</span></article>
           <article class="studio-setting-card"><h3>Appearance</h3><p>Switch between light and dark modes using your current theme controller.</p><button type="button" class="btn btn-secondary" id="studioSettingsTheme">Toggle color mode</button></article>
           <article class="studio-setting-card"><h3>Local refresh</h3><p>Reload the latest authenticated content. Unsaved changes will be lost.</p><button type="button" class="btn btn-secondary" id="studioRefresh">Refresh workspace</button></article>
         </div>
@@ -1790,9 +1798,10 @@ button { cursor: pointer; }
     </section>
   </main>
 
-  <script src="admin-experience.js?v=5ffa358f870f" defer></script>
+  <script src="admin-workspace-health.js?v=04318fb544dc" defer></script>
+  <script src="admin-experience.js?v=c0ae352e07c3" defer></script>
   <script src="admin-navigation-2026.js?v=cda4902f37ad" defer></script>
-  <script src="admin-studio-saas.js?v=a0b281939cd1" defer></script>
+  <script src="admin-studio-saas.js?v=cacbf370ecfd" defer></script>
   <script src="admin-studio.js?v=2767465b6b6d" defer></script>
 <script src="compact-metric-cards.js?v=41f1e2e37f33" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1853,6 +1862,11 @@ function extension(fileName) {
 
 async function uploadToBucket(file, folder) {
   if (!file) return null;
+  if (folder === 'reports') {
+    const allowed = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+    if (!allowed.includes(file.type)) throw new Error('Report files must be PDF, JPG, PNG or WebP.');
+    if (file.size > 20 * 1024 * 1024) throw new Error('Report file must be no larger than 20 MB.');
+  }
   if (folder === 'profile' || folder === 'covers') {
     if (!['image/png','image/jpeg','image/webp'].includes(file.type)) throw new Error('Upload a JPG, PNG or WebP image.');
     if (file.size > 5 * 1024 * 1024) throw new Error('Image must be smaller than 5 MB.');
@@ -1867,15 +1881,23 @@ async function uploadToBucket(file, folder) {
 }
 
 async function checkSession() {
-  const { data: { user }, error } = await supabaseClient.auth.getUser();
+  const controller = window.AdminWorkspace?.withTimeout || ((promise)=>promise);
+  let user = null, error = null;
+  try {
+    const result = await controller(supabaseClient.auth.getUser(), 10000, 'Session verification');
+    user = result?.data?.user || null;
+    error = result?.error || null;
+  } catch (err) { error = err; }
 
   if (!error && user?.email?.toLowerCase() === cfg.ownerEmail.toLowerCase()) {
     $("authPanel").classList.add("hidden");
     $("adminPanel").classList.remove("hidden");
-    await loadProfile();
-    await loadProjects();
-    if (window.loadOwnerYoutube) await window.loadOwnerYoutube();
+    try { await loadProfile(); } catch (err) { setStatus('adminMessage','Profile unavailable: '+err.message,true); }
+    try { await loadProjects(); } catch (err) { setStatus('adminMessage','Projects unavailable: '+err.message,true); }
+    if (window.loadOwnerYoutube) try { await window.loadOwnerYoutube(); } catch(err) {setStatus('adminMessage','Video manager unavailable: '+err.message,true);}
+    window.dispatchEvent(new CustomEvent('portfolio-admin-session-ready'));
   } else {
+    if (error) setStatus('authMessage', 'Could not verify your session: '+(error.message||'Connection unavailable')+'. You can retry signing in.',true);
     $("authPanel").classList.remove("hidden");
     $("adminPanel").classList.add("hidden");
   }
@@ -1902,10 +1924,9 @@ $("loginForm").addEventListener("submit", async (event) => {
   submit.textContent = "Signing in…";
 
   const password = $("loginPassword").value;
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email: cfg.ownerEmail,
-    password
-  });
+  let error = null;
+  try { ({error} = await supabaseClient.auth.signInWithPassword({email:cfg.ownerEmail,password})); }
+  catch (err) {error=err;}
 
   submit.disabled = false;
   submit.textContent = "Sign in to dashboard →";
@@ -1928,8 +1949,9 @@ $("togglePassword").addEventListener("click", () => {
 });
 
 $("logoutBtn").addEventListener("click", async () => {
-  await supabaseClient.auth.signOut();
-  location.reload();
+  const button=$("logoutBtn"); button.disabled=true;
+  try { const {error}=await supabaseClient.auth.signOut(); if(error)throw error; location.reload(); }
+  catch(err){setStatus('adminMessage','Sign out failed: '+(err.message||'Please retry.'),true);button.disabled=false;}
 });
 
 const adminTabList = document.getElementById("adminTabList");
@@ -1968,15 +1990,15 @@ adminTabList?.addEventListener("keydown", (event) => {
 });
 
 async function loadProfile() {
-  const { data, error } = await supabaseClient
+  const { data, error } = await (window.AdminWorkspace?.withTimeout || ((promise)=>promise))(supabaseClient
     .from("portfolio_profile")
     .select("*")
     .eq("id", "main")
-    .single();
+    .single(),10000,'Profile loading');
 
-  if (error) {
-    setStatus("adminMessage", error.message, true);
-    return;
+  if (error || !data) {
+    window.dispatchEvent(new CustomEvent('portfolio-admin-load-error',{detail:{source:'profile'}}));
+    throw error || new Error('Profile data was not returned.');
   }
 
   window.currentProfile = data;
@@ -1991,6 +2013,7 @@ async function loadProfile() {
   $("github").value = data.github_url || "";
   $("cvUrl").value = data.cv_url || "";
   $("experience").value = data.experience_text || "";
+  $("experienceStartDate").value = data.experience_start_date || "";
   $("certification").value = data.certification || "";
   $("education").value = data.education || "";
   if (typeof window.setOwnerSkillsFromProfile === "function") window.setOwnerSkillsFromProfile(data);
@@ -2001,9 +2024,18 @@ async function loadProfile() {
 
 $("profileForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const saveButton=$("saveProfileButton");if(saveButton.disabled)return;
+  saveButton.disabled=true;
   setStatus("adminMessage", "Saving profile...");
 
   try {
+    const exactDate = $("experienceStartDate").value;
+    if (exactDate) {
+      const parsed = new Date(exactDate + 'T00:00:00Z');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(exactDate) || !Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0,10) !== exactDate || parsed > new Date()) {
+        throw new Error('Enter a real experience start date that is not in the future.');
+      }
+    }
     let imagePath = window.currentProfile?.profile_image_path || null;
     const selectedFile = $("profilePicture").files[0];
 
@@ -2022,6 +2054,7 @@ $("profileForm").addEventListener("submit", async (event) => {
       github_url: $("github").value.trim(),
       cv_url: $("cvUrl").value.trim(),
       experience_text: $("experience").value.trim(),
+      experience_start_date: $("experienceStartDate").value || null,
       certification: $("certification").value.trim(),
       education: $("education").value.trim(),
       industries: csvToArray($("industries").value),
@@ -2038,12 +2071,14 @@ $("profileForm").addEventListener("submit", async (event) => {
     if (error) throw error;
     if (!data?.length) throw new Error('No profile record was updated. Confirm the main profile exists and you have update permission.');
 
+    window.AdminUnsaved?.markSaved($("profileForm"));
     setStatus("adminMessage", "Profile updated successfully. Refresh the public page to see the latest details.");
     $("profilePicture").value = "";
-    await loadProfile();
+    try { await loadProfile(); }
+    catch(error) { setStatus('adminMessage','Profile saved, but the latest values could not be reloaded: '+(error.message||'Check your connection.'),true); }
   } catch (error) {
     setStatus("adminMessage", error.message || String(error), true);
-  }
+  } finally { saveButton.disabled=false; }
 });
 
 let editingProject = null;
@@ -2161,6 +2196,7 @@ function startEditingProject(projectId) {
   $("projectClientRole").value = clientReview.role || "";
   $("projectClientCompany").value = clientReview.company || "";
   $("projectClientQuote").value = clientReview.quote || "";
+  $("projectClientVerified").checked = clientReview.verified === true;
   $("projectReviewValidation").hidden = true;
   $("projectUrl").value = project.external_url || "";
   $("projectPublished").checked = Boolean(project.is_published);
@@ -2192,6 +2228,7 @@ function startEditingProject(projectId) {
 
 $("cancelEditBtn").addEventListener("click", () => {
   clearProjectEditMode();
+  window.AdminUnsaved?.markSaved($("projectForm"));
   setStatus("adminMessage", "Edit cancelled.");
 });
 
@@ -2217,6 +2254,8 @@ refreshProjectPreview();
 
 $("projectForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const submit=$("projectSubmitBtn");if(submit.disabled)return;
+  submit.disabled=true;
 
   const isEditing = Boolean(editingProject);
   setStatus("adminMessage", isEditing ? "Saving project changes..." : "Uploading project...");
@@ -2230,11 +2269,14 @@ $("projectForm").addEventListener("submit", async (event) => {
     const role = $("projectClientRole").value.trim();
     const company = $("projectClientCompany").value.trim();
     const quote = $("projectClientQuote").value.trim();
+    const verified = $("projectClientVerified").checked;
     let validationMessage = "";
     if (rating !== null && (!Number.isFinite(rating) || rating < 0 || rating > 5 || Math.round(rating * 10) !== rating * 10)) validationMessage = "Rating must be between 0 and 5, to one decimal place.";
     else if (!Number.isInteger(reviewerCount) || reviewerCount < 0 || reviewerCount > 1000000) validationMessage = "Reviewer count must be a non-negative whole number.";
     else if ((rating === null) !== (reviewerCount === 0)) validationMessage = "Enter both a rating and reviewer count, or leave the rating empty and the count at zero.";
     else if (Boolean(quote) !== Boolean(name)) validationMessage = "Enter both the client name and testimonial, or leave both empty.";
+    else if (name && quote && !verified) validationMessage = "Confirm the client testimonial is genuine and publication is permitted before saving.";
+    else if (verified && (!name || !quote)) validationMessage = "Enter a client name and quotation to verify a testimonial.";
     const reviewMessage = $("projectReviewValidation");
     reviewMessage.textContent = validationMessage;
     reviewMessage.hidden = !validationMessage;
@@ -2262,7 +2304,7 @@ $("projectForm").addEventListener("submit", async (event) => {
     const payload = {
       review_rating: rating,
       review_count: reviewerCount,
-      client_review: name && quote ? {name, role, company, quote} : null,
+      client_review: name && quote && verified ? {name, role, company, quote, verified: true} : null,
       title: $("projectTitle").value.trim(),
       category: $("projectCategory").value,
       summary: $("projectSummary").value.trim(),
@@ -2313,13 +2355,15 @@ $("projectForm").addEventListener("submit", async (event) => {
         : "Project uploaded and added successfully."
     );
 
+    window.AdminUnsaved?.markSaved($("projectForm"));
     clearProjectEditMode();
-    await loadProjects();
+    try { await loadProjects(); }
+    catch(error) {setStatus('adminMessage','Project saved, but the library could not be refreshed: '+(error.message||'Check your connection.'),true);}
 
     if (isEditing) switchAdminTab("manage");
   } catch (error) {
     setStatus("adminMessage", error.message || String(error), true);
-  }
+  } finally {submit.disabled=false;}
 });
 
 async function deleteProject(projectId) {
@@ -2349,15 +2393,15 @@ async function deleteProject(projectId) {
 }
 
 async function loadProjects() {
-  const { data, error } = await supabaseClient
+  const { data, error } = await (window.AdminWorkspace?.withTimeout || ((promise)=>promise))(supabaseClient
     .from("portfolio_projects")
     .select("*")
     .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: true });
+    .order("created_at", { ascending: true }),10000,'Project loading');
 
   if (error) {
-    setStatus("adminMessage", error.message, true);
-    return;
+    window.dispatchEvent(new CustomEvent('portfolio-admin-load-error',{detail:{source:'projects'}}));
+    throw error;
   }
 
   loadedProjects = data || [];
@@ -2400,10 +2444,10 @@ async function loadProjects() {
 }
 
 supabaseClient.auth.onAuthStateChange(() => {
-  checkSession();
+  void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 });
 
-checkSession();
+void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
   <script src="admin-reviews.js?v=3d1e6cf9f62d" defer></script>
@@ -2414,6 +2458,6 @@ checkSession();
   <script src="owner-youtube.js?v=19d9cb332283" defer></script>
   <script src="ui-enhancements.js?v=a5dd87ca9de6" defer></script>
   <script src="owner-palette.js?v=2251c40de1e9" defer></script>
-<script src="owner-homepage-stats.js?v=b2021218d0e5" defer></script>
+<script src="owner-homepage-stats.js?v=ca9e5c9bdb08" defer></script>
 </body>
 </html>

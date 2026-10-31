@@ -67,15 +67,20 @@
       }).observe(status,{childList:true,characterData:true,subtree:true});
     }
     // Warn about accidentally abandoning unsaved edits without obstructing normal saves.
-    let dirty=false;
-    const forms=[...document.querySelectorAll('#adminPanel form')];
-    forms.forEach(form=>{
-      form.addEventListener('input',()=>{dirty=true});
-      form.addEventListener('change',()=>{dirty=true});
-      form.addEventListener('submit',()=>{dirty=false});
-      form.addEventListener('reset',()=>{dirty=false});
+    const dirtyForms = new Set();
+    const critical = new Set(['profileForm','projectForm','homepageStatsForm']);
+    window.AdminUnsaved={markSaved(form){if(form)dirtyForms.delete(form)},hasUnsaved(){return dirtyForms.size>0}};
+    document.querySelectorAll('#adminPanel form').forEach(form=>{
+      form.addEventListener('input',()=>dirtyForms.add(form));
+      form.addEventListener('change',()=>dirtyForms.add(form));
+      // Critical forms clear ONLY after confirmed backend success.
+      // Other existing form handlers retain their original save lifecycle.
+      if(!critical.has(form.id))form.addEventListener('submit',()=>dirtyForms.delete(form));
+      form.addEventListener('reset',()=>dirtyForms.delete(form));
     });
-    window.addEventListener('beforeunload',e=>{if(dirty && !document.getElementById('adminPanel')?.classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
+    window.addEventListener('beforeunload',e=>{
+      if(dirtyForms.size&&!document.getElementById('adminPanel')?.classList.contains('hidden')){e.preventDefault();e.returnValue='';}
+    });
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();

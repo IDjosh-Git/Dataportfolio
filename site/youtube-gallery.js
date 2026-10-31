@@ -330,7 +330,7 @@
       soloNote.hidden = true;
       stage.hidden = true;
       showEmpty(videos.length ? 'no-match' : 'empty');
-      setStatus(videos.length ? 'No videos found. Try another search or category.' : loadFailed ? 'Gallery unavailable' : 'No published videos yet');
+      setStatus(videos.length ? 'No videos found. Try another search or category.' : loadFailed ? 'Video library unavailable; use the YouTube channel link.' : 'No published videos yet');
       updateFilmstrip();
       return;
     }

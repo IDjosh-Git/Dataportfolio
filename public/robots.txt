@@ -6,3 +6,5 @@ Disallow: /owner.html
 Disallow: /admin
 Disallow: /admin/
 Disallow: /reset-password.html
+
+Sitemap: https://idjoshportfolio.vercel.app/sitemap.xml

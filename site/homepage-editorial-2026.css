@@ -43,12 +43,14 @@ html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat span 
 html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat:first-child {border-top:2px solid var(--editorial-accent)!important}
 /* Shared profile-card foundations: restore and preserve all the original data,
    image/initials, skill highlights and footer, hidden by the old one-layout patch. */
-html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right {max-width:500px!important;width:100%!important;min-width:0!important}
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right {max-width:540px!important;width:100%!important;min-width:0!important}
 html[data-theme][data-palette] body:not(.owner-body) main #home .hero-visual-label {display:flex!important;gap:10px!important;align-items:center;margin-bottom:12px!important;color:var(--editorial-muted)!important;font-size:.66rem!important;letter-spacing:.11em!important}
 html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v3 {--p-accent:var(--editorial-accent);display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;position:relative!important;padding:13px!important;margin:0!important;border-radius:22px!important;border:1px solid var(--editorial-line)!important;color:var(--editorial-ink)!important;background:var(--editorial-surface)!important;box-shadow:0 18px 52px rgb(0 0 0 / .12)!important;isolation:isolate;overflow:hidden!important;transform:none!important}
 html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .profile-feature {display:grid!important;grid-template-columns:1fr!important;gap:0!important;align-items:stretch!important;min-width:0!important}
 html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .photo {display:block!important;min-width:0!important;min-height:0!important;aspect-ratio:5/3!important;height:auto!important;overflow:hidden!important;padding:0!important;margin:0!important;border-radius:13px!important;border:1px solid var(--editorial-line)!important;background:var(--editorial-inset)!important}
 html[data-theme][data-palette] body:not(.owner-body) main #home .avatar-frame {width:100%!important;height:100%!important}
+/* Keep the full available width and frame faces toward the upper third. */
+html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right #publicProfileImage {width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 25%!important;}
 html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .profile-meta {display:block!important;min-width:0!important;padding:19px 11px 10px!important;margin:0!important;background:transparent!important;color:var(--editorial-ink)!important}
 html[data-theme][data-palette] body:not(.owner-body) main #home .profile-eyebrow {font-size:.64rem!important;letter-spacing:.12em!important;font-weight:750!important;margin:0 0 9px!important;color:var(--p-accent)!important;-webkit-text-fill-color:var(--p-accent)!important}
 html[data-theme][data-palette] body:not(.owner-body) main #home .profile-main h2 {font-size:clamp(1.34rem,2.1vw,1.85rem)!important;letter-spacing:-.045em!important;line-height:1.15!important;font-weight:780!important;color:var(--editorial-ink)!important;-webkit-text-fill-color:var(--editorial-ink)!important}
@@ -70,34 +72,37 @@ html[data-theme][data-palette] body:not(.owner-body) main #home #publicProfilePl
 /* Distinct cards for each palette, with structural, not merely colour, changes. */
 /* WINE / editorial split portrait; slim left bar and an inset letterhead. */
 html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:9px!important;border-left:4px solid var(--p-accent)!important;padding:12px!important}
-html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .hero-right .profile-feature {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;align-items:stretch!important}
+html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .hero-right .profile-feature {grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr)!important;align-items:stretch!important}
 html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .hero-right .photo {height:100%!important;min-height:280px!important;aspect-ratio:auto!important;border-radius:5px!important}
 html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .hero-right .profile-meta {padding:20px 13px 6px 18px!important;align-self:center}
 html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:1fr!important;gap:5px!important}
 html[data-theme][data-palette="wine"] body:not(.owner-body) main #home .highlight-chip {padding:7px 0!important;border:0!important;border-top:1px solid var(--editorial-line)!important;border-radius:0!important;background:transparent!important}
 /* BLUE / layered BI command console, full-bleed panoramic portrait, ordered features. */
 html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:18px!important;padding:9px!important;box-shadow:0 12px 0 -6px var(--editorial-line),0 24px 45px rgb(0 0 0 / .12)!important}
-html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .hero-right .photo {aspect-ratio:2.2/1!important;border-radius:12px 12px 3px 3px!important}
+html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .hero-right .photo {aspect-ratio:1.45/1!important;border-radius:12px 12px 3px 3px!important}
 html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .hero-right .profile-meta {padding:20px 18px 11px!important}
 html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .profile-highlights {border-top:1px solid var(--editorial-line)!important;padding-top:12px!important}
 html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .highlight-chip {border-radius:5px!important}
 html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .profile-card-footer.summary-float {border-left:3px solid var(--p-accent)!important}
+/* Wider full-width pictures should retain the upper portrait/face area. */
+html[data-theme][data-palette="blue"] body:not(.owner-body) main #home .hero-right #publicProfileImage,
+html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .hero-right #publicProfileImage {object-position:50% 8%!important;}
 /* ORANGE / reverse editorial portrait on the right, bold framed article panel. */
 html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:21px 5px 21px 5px!important;border-top:4px solid var(--p-accent)!important}
-html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .hero-right .profile-feature {grid-template-columns:minmax(0,1.32fr) minmax(0,.98fr)!important;gap:10px!important}
+html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .hero-right .profile-feature {grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)!important;gap:10px!important}
 html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .hero-right .photo {grid-column:2!important;grid-row:1!important;height:100%!important;aspect-ratio:auto!important;min-height:280px!important;border-radius:8px 2px 8px 2px!important}
 html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .hero-right .profile-meta {grid-column:1!important;grid-row:1!important;align-self:center;padding:12px 4px 12px 10px!important}
 html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:1fr!important;gap:5px!important}
 html[data-theme][data-palette="orange"] body:not(.owner-body) main #home .highlight-chip {padding:6px 0!important;border:0!important;background:transparent!important}
 /* SOLARA / calm portrait-led vertical composition with open skill tiles. */
 html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:24px!important;padding:16px!important}
-html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .hero-right .photo {aspect-ratio:1.95/1!important;border-radius:18px!important}
+html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .hero-right .photo {aspect-ratio:1.45/1!important;border-radius:18px!important}
 html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .hero-right .profile-meta {padding:20px 8px 8px!important}
 html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:repeat(3,minmax(0,1fr))!important}
 html[data-theme][data-palette="solara"] body:not(.owner-body) main #home .highlight-chip {border:0!important;border-radius:0!important;border-left:2px solid var(--p-accent)!important;background:transparent!important;padding:5px 8px!important}
 /* AGENCY PRISM / generous lateral photo and typographic feature column. */
 html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .profile-card.profile-card-v3 {border-radius:25px!important;padding:14px!important}
-html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .hero-right .profile-feature {grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;gap:0!important}
+html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .hero-right .profile-feature {grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr)!important;gap:0!important}
 html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .hero-right .photo {height:100%!important;min-height:315px!important;aspect-ratio:auto!important;border-radius:16px!important}
 html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .hero-right .profile-meta {padding:22px 12px 12px 18px!important;align-self:center}
 html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:1fr!important;gap:5px!important}
@@ -122,7 +127,8 @@ html[data-theme][data-palette="agency"] body:not(.owner-body) main #home .profil
   html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat strong {font-size:clamp(1.08rem,5vw,1.4rem)!important}
   html[data-theme][data-palette] body:not(.owner-body) main #home .home-stat span {font-size:.68rem!important}
   html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .profile-feature {display:grid!important;grid-template-columns:1fr!important;gap:0!important}
-  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .photo {grid-row:1!important;grid-column:1!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1.82/1!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .photo {grid-row:1!important;grid-column:1!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:5/4!important}
+  html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right #publicProfileImage {object-position:50% 12%!important;}
   html[data-theme][data-palette] body:not(.owner-body) main #home .hero-right .profile-meta {grid-row:2!important;grid-column:1!important;padding:18px 11px 7px!important}
   html[data-theme][data-palette] body:not(.owner-body) main #home .profile-highlights {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
   html[data-theme][data-palette] body:not(.owner-body) main #home .highlight-chip {display:block!important;border:1px solid var(--editorial-line)!important;border-radius:8px!important;background:var(--editorial-inset)!important;padding:8px!important}

@@ -1,0 +1,38 @@
+/* Exact-date experience and its adjacent credential, scoped to the professional profile. */
+html[data-theme] body:not(.owner-body) main #profile .profile-grid {
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:clamp(11px,1.8vw,17px)!important;
+}
+html[data-theme] body:not(.owner-body) main #profile .profile-grid>.profile-item {grid-column:span 3;min-width:0;}
+html[data-theme] body:not(.owner-body) main #profile .profile-grid>.profile-item:last-child {grid-column:1/-1;}
+html[data-theme] body:not(.owner-body) main #profile .profile-item--experience,
+html[data-theme] body:not(.owner-body) main #profile .profile-item--credential {
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ min-height:clamp(145px,14vw,182px);padding:clamp(19px,2.4vw,28px)!important;
+ border:1px solid color-mix(in srgb,var(--pds-accent,var(--theme-accent)) 22%,var(--pds-border,var(--theme-line-strong)))!important;
+ border-radius:clamp(16px,1.5vw,21px)!important;
+ background:linear-gradient(130deg,color-mix(in srgb,var(--pds-accent,var(--theme-accent)) 5%,var(--pds-panel,var(--theme-surface))),var(--pds-panel,var(--theme-surface)))!important;
+ box-shadow:0 14px 38px color-mix(in srgb,var(--pds-ink,var(--theme-ink)) 8%,transparent)!important;
+}
+html[data-theme] body:not(.owner-body) main #profile .profile-item--experience>strong {
+ margin:11px 0 5px;font-size:clamp(1.75rem,2.6vw,2.55rem)!important;font-weight:850!important;
+ line-height:1.12!important;letter-spacing:-.05em!important;color:var(--pds-ink,var(--theme-ink))!important;
+}
+html[data-theme] body:not(.owner-body) main #profile .profile-item--credential>strong {
+ margin:11px 0 5px;font-size:clamp(1.12rem,1.7vw,1.5rem)!important;font-weight:800!important;
+ line-height:1.3!important;color:var(--pds-ink,var(--theme-ink))!important;
+}
+html[data-theme] body:not(.owner-body) main #profile .profile-item--experience>small,
+html[data-theme] body:not(.owner-body) main #profile .profile-item--credential>small {
+ display:block;font-size:clamp(.76rem,.9vw,.86rem);line-height:1.45;color:var(--pds-muted,var(--theme-muted));
+ max-width:40ch;overflow-wrap:anywhere;
+}
+html[data-theme] body:not(.owner-body) main #profile .profile-item--experience::after,
+html[data-theme] body:not(.owner-body) main #profile .profile-item--credential::after {content:'';width:33px;height:3px;top:19px;right:20px;border-radius:3px;background:var(--pds-accent,var(--theme-accent));opacity:.75;}
+@media(max-width:630px){
+ html[data-theme] body:not(.owner-body) main #profile .profile-grid {grid-template-columns:minmax(0,1fr)!important;}
+ html[data-theme] body:not(.owner-body) main #profile .profile-grid>.profile-item {grid-column:1/-1;}
+ html[data-theme] body:not(.owner-body) main #profile .profile-item--experience,
+ html[data-theme] body:not(.owner-body) main #profile .profile-item--credential {min-height:138px;}
+}
+@media(prefers-reduced-motion:reduce){html[data-theme] body:not(.owner-body) main #profile .profile-item--experience,
+ html[data-theme] body:not(.owner-body) main #profile .profile-item--credential{transition:none!important;}}
