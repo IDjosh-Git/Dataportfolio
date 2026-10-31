@@ -1,4 +1,5 @@
-/* Read-only quick statistics: shared Supabase profile, not browser/local storage. */
+/* Public quick stats: stat 2 derives from the same exact experience date as the profile card.
+   The legacy homepage_stats[1].value is deliberately NOT a source of years. */
 (() => {
   'use strict';
   const defaults = [
@@ -8,28 +9,66 @@
   ];
   const root = document.querySelector('.home-quick-stats');
   if (!root) return;
-  const url = 'https://hotysnqorkqbiconjskl.supabase.co/rest/v1/portfolio_profile?id=eq.main&select=homepage_stats';
-  const key = 'sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP';
+  const url = 'https://hotysnqorkqbiconjskl.supabase.co/rest/v1/portfolio_profile?id=eq.main&select=homepage_stats,experience_start_date,experience_text';
+  const key = 'sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP'; // Public Supabase publishable key, not a secret.
   const clean = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.trim().length <= max && !/[\u0000-\u001f\u007f]/u.test(value);
+  let savedProfile = null;
+  let lastFetch = 0;
+  let inFlight = false;
   function validate(rows) {
     return Array.isArray(rows) && rows.length === 3 && rows.every(item => item && clean(item.value, 24) && clean(item.label, 64));
   }
-  function render(rows) {
+  function experienceValue(profile) {
+    const result = window.PortfolioExperience?.runningDisplay(
+      profile?.experience_start_date || null,
+      profile?.experience_text || '2025 till date'
+    );
+    // Never show the manually entered legacy quick-stat value as elapsed years.
+    return result || { value: 'Since 2025', detail: 'Exact experience start date is temporarily unavailable.' };
+  }
+  function render(rows, profile = savedProfile) {
     const entries = validate(rows) ? rows : defaults;
+    const calculated = experienceValue(profile);
     for (let i = 0; i < 3; i++) {
       const val = root.querySelector(`[data-home-stat-value="${i}"]`);
       const label = root.querySelector(`[data-home-stat-label="${i}"]`);
-      if (val) val.textContent = entries[i].value.trim();
-      if (label) label.textContent = entries[i].label.trim();
+      if (val) {
+        val.textContent = i === 1 ? calculated.value : entries[i].value.trim();
+        if (i === 1) val.title = calculated.detail;
+      }
+      if (label) label.textContent = i === 1 && entries[i].label.trim() === 'Experience since'
+        ? 'Professional experience' : entries[i].label.trim();
+    }
+    root.setAttribute('aria-busy', 'false');
+  }
+  function refreshDisplay() { render(savedProfile?.homepage_stats, savedProfile); }
+  async function load() {
+    if (inFlight) return;
+    inFlight = true;
+    lastFetch = Date.now();
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(url, { headers: { apikey: key, Accept: 'application/json' }, cache: 'no-store', signal: controller.signal });
+      if (!response.ok) throw Error('Statistics unavailable');
+      const rows = await response.json();
+      if (rows?.[0]) savedProfile = rows[0];
+    } catch (_) { // Keep the safe year-only fallback or the last verified saved date.
+    } finally {
+      window.clearTimeout(timeout);
+      inFlight = false;
+      refreshDisplay();
     }
   }
-  render(defaults); // Working values remain visible if the connection fails.
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 6000);
-  fetch(url, { headers: { apikey: key, Accept: 'application/json' }, cache: 'no-store', signal: controller.signal })
-    .then(response => { if (!response.ok) throw new Error('Stats unavailable'); return response.json(); })
-    .then(records => { if (records?.[0]) render(records[0].homepage_stats); })
-    .catch(() => { /* Preserve the verified seed values; no invented data and no layout shift. */ })
-    .finally(() => window.clearTimeout(timeout));
-  window.PortfolioHomepageStats = Object.freeze({ render, validate });
+  render(defaults);
+  void load();
+  // Update the computed value as anniversaries pass, without editing shared data.
+  window.setInterval(refreshDisplay, 30 * 60 * 1000);
+  const checkUpdates = () => {
+    refreshDisplay();
+    if (Date.now() - lastFetch > 60000) void load();
+  };
+  window.addEventListener('focus', checkUpdates);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdates(); });
+  window.PortfolioHomepageStats = Object.freeze({ render, validate, refresh: load });
 })();

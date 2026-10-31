@@ -13,6 +13,6 @@
     "version:assets": "node scripts/version-static-assets.mjs",
     "test:ai": "node --test scripts/test-portfolio-ai.mjs",
     "check:audit": "node --test scripts/test-site-audit.mjs && node --test scripts/test-review-restoration.mjs && node --test scripts/test-experience-admin.mjs",
-    "check:home": "node --test scripts/test-homepage-flow.mjs"
+    "check:home": "node --test scripts/test-homepage-flow.mjs scripts/test-stat2-experience.mjs"
   }
 }

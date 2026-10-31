@@ -1323,7 +1323,7 @@ button { cursor: pointer; }
 <link rel="stylesheet" href="admin-theme-harmonized.css?v=b44aa3bd0574" />
 <link rel="stylesheet" href="agency-theme.css?v=787cc5736629"/>
 <link rel="stylesheet" href="owner-homepage-editor.css?v=2bbb60231d4e" />
-<link rel="stylesheet" href="owner-homepage-stats.css?v=9d5876121267"/>
+<link rel="stylesheet" href="owner-homepage-stats.css?v=f4c2815cabbb"/>
 </head>
 <body class="owner-body">
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -1598,7 +1598,7 @@ button { cursor: pointer; }
           <form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
             <div class="owner-stats-grid">
               <fieldset class="owner-stat-edit"><legend>Statistic 01</legend><label>Value <input name="value0" value="12" maxlength="24" required autocomplete="off" aria-label="First statistic value"></label><label>Label <input name="label0" value="Published projects" maxlength="64" required autocomplete="off" aria-label="First statistic label"></label></fieldset>
-              <fieldset class="owner-stat-edit"><legend>Statistic 02</legend><label>Value <input name="value1" value="2025" maxlength="24" required autocomplete="off" aria-label="Second statistic value"></label><label>Label <input name="label1" value="Experience since" maxlength="64" required autocomplete="off" aria-label="Second statistic label"></label></fieldset>
+              <fieldset class="owner-stat-edit"><legend>Statistic 02 · Automatic</legend><label>Calculated value <input name="value1" value="Since 2025" maxlength="24" readonly aria-readonly="true" autocomplete="off" aria-label="Automatically calculated professional experience" aria-describedby="homepageStatExperienceHelp"></label><small id="homepageStatExperienceHelp">Calculated from the exact start date in Public Profile. Edit that date to update this statistic.</small><label>Label <input name="label1" value="Experience since" maxlength="64" required autocomplete="off" aria-label="Second statistic label"></label></fieldset>
               <fieldset class="owner-stat-edit"><legend>Statistic 03</legend><label>Value <input name="value2" value="8" maxlength="24" required autocomplete="off" aria-label="Third statistic value"></label><label>Label <input name="label2" value="Industry categories" maxlength="64" required autocomplete="off" aria-label="Third statistic label"></label></fieldset>
             </div>
             <div class="owner-stats-actions"><button type="submit" class="btn btn-primary" id="saveHomepageStats" disabled>Save homepage stats</button><p id="homepageStatsStatus" role="status" aria-live="polite">Loading shared homepage statistics…</p></div>
@@ -2480,9 +2480,9 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="ui-enhancements.js?v=a5dd87ca9de6" defer></script>
   <script src="owner-palette.js?v=2251c40de1e9" defer></script>
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
-<script src="experience-years.js?v=5591452a6c89" defer></script>
+<script src="experience-years.js?v=f7f05f00b688" defer></script>
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>
 <script src="owner-homepage-editor.js?v=de2b09705c20" defer></script>
-<script src="owner-homepage-stats.js?v=8427a1e26455" defer></script>
+<script src="owner-homepage-stats.js?v=734772f54376" defer></script>
 </body>
 </html>

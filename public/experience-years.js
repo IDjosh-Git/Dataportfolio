@@ -29,6 +29,21 @@
     const year=/\b(?:19|20)\d{2}\b/.exec(String(experienceText||''));
     return {value:year?`Since ${year[0]}`:'Start date not set',detail:'An exact day, month, and year are required to calculate completed experience.'};
   }
+  // Quick stat uses completed anniversaries, adding "+" only after the anniversary day.
+  // This shares the same date parsing and leap-day policy as the profile experience card.
+  function runningDisplay(start,experienceText,now=new Date()){
+    const result=display(start,experienceText,now);
+    const years=completeYears(start,now);
+    if(years===null||years<1)return result;
+    const date=readDate(start);
+    const year=now.getUTCFullYear();
+    const today=Date.UTC(year,now.getUTCMonth(),now.getUTCDate());
+    const anniversaryThisYear=Date.UTC(year,date.month-1,date.day);
+    const previousAnniversary=Date.UTC(year-1,date.month-1,date.day);
+    const lastAnniversary=today>=anniversaryThisYear?anniversaryThisYear:previousAnniversary;
+    const suffix=today===lastAnniversary?'':'+';
+    return {value:`${years} ${years===1?'year':'years'}${suffix}`,detail:`Professional experience from ${start}; ${years} completed ${years===1?'year':'years'}.`};
+  }
   let current={startDate:null,experienceText:'2025 till date'};
   const element=()=>root.document?.getElementById('profileExperience');
   function render(profile){
@@ -38,7 +53,7 @@
     const note=root.document?.getElementById('profileExperienceNote');if(note)note.textContent=result.detail;
     return result;
   }
-  const api={readDate,completeYears,display,render};
+  const api={readDate,completeYears,display,runningDisplay,render};
   root.PortfolioExperience=api;
   if(root.document){
     if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>render(),{once:true});else render();

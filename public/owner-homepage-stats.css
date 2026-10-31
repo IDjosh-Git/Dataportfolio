@@ -17,3 +17,7 @@
 .owner-stats-actions p[data-error="true"]{color:var(--admin-error,#be443e)}
 @media(max-width:850px){.owner-stats-grid{grid-template-columns:1fr}.owner-home-stats-heading{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.owner-home-stats *{animation:none!important;transition:none!important}}
+
+/* The second value is derived from the verified start date, not manually editable. */
+.owner-stat-edit input[readonly]{opacity:1;background:var(--theme-bg-2,var(--theme-bg));cursor:default;font-weight:800;font-variant-numeric:tabular-nums;border-style:dashed;}
+#homepageStatExperienceHelp{display:block;margin:-3px 0 12px;color:var(--theme-muted);font-size:.74rem;line-height:1.5;}

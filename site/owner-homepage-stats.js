@@ -14,17 +14,40 @@
   const normalize = rows => Array.isArray(rows) && rows.length===3 && rows.every(row=>row && valid(row.label,64) && valid(row.value,24)) ? rows : defaults;
   let busy = false;
   let ownerReady = false;
+  // Preserve the legacy stored stat-2 value for compatibility, but never use it
+  // to display experience; the single source of truth is experience_start_date.
+  let storedSecondValue = defaults[1].value;
+  let savedStartDate = null;
+  let savedExperienceText = '2025 till date';
+  const secondValueInput = form.elements.namedItem('value1');
+  secondValueInput.readOnly = true;
+  secondValueInput.setAttribute('aria-readonly','true');
+  function updateCalculatedExperience(startDate = savedStartDate) {
+    const result = window.PortfolioExperience?.runningDisplay(startDate, savedExperienceText)
+      || {value:'Since 2025',detail:'Exact experience start date is unavailable.'};
+    secondValueInput.value = result.value;
+    secondValueInput.title = result.detail;
+    const hint = document.getElementById('homepageStatExperienceHelp');
+    if (hint) hint.textContent = `Automatically calculated from the exact start date in Public Profile. ${result.detail}`;
+  }
   function tell(message, error=false) { status.textContent=message; status.dataset.error=String(error); }
-  function display(rows) {
-    normalize(rows).forEach((entry,i)=>{
-      form.elements.namedItem(`value${i}`).value=entry.value;
+  function display(rows, profile) {
+    const entries=normalize(rows);
+    storedSecondValue=entries[1].value;
+    if(profile){
+      savedStartDate=profile.experience_start_date || null;
+      savedExperienceText=profile.experience_text || '2025 till date';
+    }
+    entries.forEach((entry,i)=>{
+      if(i!==1)form.elements.namedItem(`value${i}`).value=entry.value;
       form.elements.namedItem(`label${i}`).value=entry.label;
     });
+    updateCalculatedExperience();
   }
   function snapshot() {
     const entries = Array.from({length:3},(_,i)=>({
       label: form.elements.namedItem(`label${i}`).value.trim().replace(/\s+/gu,' '),
-      value: form.elements.namedItem(`value${i}`).value.trim().replace(/\s+/gu,' ')
+      value: (i===1 ? storedSecondValue : form.elements.namedItem(`value${i}`).value).trim().replace(/\s+/gu,' ')
     }));
     for (let i=0;i<entries.length;i++) {
       if(!valid(entries[i].value,24)) throw new Error(`Statistic ${i+1}: value must be 1–24 printable characters.`);
@@ -51,9 +74,9 @@
     try {
       const client = await getOwnerClient();
       const timed=window.AdminWorkspace?.withTimeout || ((request)=>request);
-      const {data,error} = await timed(client.from('portfolio_profile').select('homepage_stats').eq('id','main').single(),9000,'Loading homepage statistics');
+      const {data,error} = await timed(client.from('portfolio_profile').select('homepage_stats,experience_start_date,experience_text').eq('id','main').single(),9000,'Loading homepage statistics');
       if (error || !data) throw error || new Error('Homepage settings could not be loaded.');
-      display(data.homepage_stats);
+      display(data.homepage_stats, data);
       ownerReady = true;
       tell('Saved site-wide values loaded. Edit labels or values, then save to publish.');
     } catch (error) {
@@ -72,15 +95,29 @@
       const client=await getOwnerClient();
       const timed=window.AdminWorkspace?.withTimeout || ((request)=>request);
       const {data,error}=await timed(client.from('portfolio_profile')
-        .update({homepage_stats:entries}).eq('id','main').select('homepage_stats').single(),10000,'Saving homepage statistics');
+        .update({homepage_stats:entries}).eq('id','main').select('homepage_stats,experience_start_date,experience_text').single(),10000,'Saving homepage statistics');
       if (error || !data || JSON.stringify(data.homepage_stats)!==JSON.stringify(entries))
         throw error || new Error('Could not verify the saved statistics.');
-      display(data.homepage_stats);
+      display(data.homepage_stats, data);
       window.AdminUnsaved?.markSaved(form);
-      tell('Homepage statistics published for all visitors. Refresh the public page to view the update.');
+      tell('Homepage statistics saved. Experience is automatically calculated from your saved Public Profile start date.');
     } catch(error) {tell(error.message || 'Save failed; your last published values remain unchanged.',true);}
     finally {busy=false;button.disabled=!ownerReady;}
   });
+  // Reflect an edited profile date immediately as a read-only preview; the date
+  // itself is published only when the owner saves the Public Profile form.
+  document.getElementById('experienceStartDate')?.addEventListener('input', event => {
+    updateCalculatedExperience(event.target.value || null);
+  });
+  window.addEventListener('portfolio-admin-profile-loaded', event => {
+    if(!event.detail)return;
+    savedStartDate=event.detail.experience_start_date||null;
+    updateCalculatedExperience();
+  });
+  const rerender = () => updateCalculatedExperience();
+  window.addEventListener('focus', rerender);
+  document.addEventListener('visibilitychange', () => {if(!document.hidden)rerender();});
+  window.setInterval(rerender, 60*60*1000);
   // Initial owner screen may be hidden during authentication. Reads require owner auth.
   const ready = () => void refresh();
   window.addEventListener('portfolio-admin-session-ready',ready);
