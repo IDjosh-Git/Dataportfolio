@@ -1,4 +1,4 @@
-/* Navigation Studio — compact editorial header, calibrated to Wine / Blue / Orange / Solara. */
+/* Navigation Studio — compact editorial header, calibrated to all five portfolio palettes. */
 html body:not(.owner-body) {
   --nav-panel:var(--site-panel,var(--theme-bg-2));
   --nav-subtle:var(--site-panel-2,var(--theme-surface));
@@ -86,15 +86,15 @@ html[data-theme] body:not(.owner-body) .site-header .nav-actions {
   display:flex!important;justify-content:flex-end!important;align-items:center!important;
   min-width:0;gap:7px!important;
 }
-html[data-theme] body:not(.owner-body) .site-header :is(.quick-nav-trigger,.theme-switch,.portfolio-palette-toggle,.menu-btn) {
+html[data-theme] body:not(.owner-body) .site-header :is(.quick-nav-trigger,.public-mode-toggle,.theme-switch,.portfolio-palette-toggle,.menu-btn) {
   display:inline-flex;align-items:center;justify-content:center;
-  flex:0 0 40px!important;width:40px!important;min-width:40px!important;
-  height:40px!important;min-height:40px!important;max-height:40px;
+  flex:0 0 44px!important;width:44px!important;min-width:44px!important;
+  height:44px!important;min-height:44px!important;max-height:44px;
   border:1px solid color-mix(in srgb,var(--nav-border) 85%,transparent)!important;
   border-radius:11px!important;background:var(--nav-subtle)!important;color:var(--nav-fg)!important;
   box-shadow:none!important;transition:border-color .2s ease,background .2s ease!important;
 }
-html[data-theme] body:not(.owner-body) .site-header :is(.quick-nav-trigger,.theme-switch,.portfolio-palette-toggle,.menu-btn):hover {
+html[data-theme] body:not(.owner-body) .site-header :is(.quick-nav-trigger,.public-mode-toggle,.theme-switch,.portfolio-palette-toggle,.menu-btn):hover {
   transform:none!important;border-color:var(--nav-accent)!important;
   background:color-mix(in srgb,var(--nav-accent) 11%,var(--nav-subtle))!important;
 }
@@ -113,7 +113,7 @@ html[data-theme] body:not(.owner-body) .site-header .nav-contact:hover {filter:b
 html[data-theme] body:not(.owner-body) .site-header .nav-contact-arrow {font-size:1.05rem;line-height:1;}
 html[data-theme] body:not(.owner-body) .site-header .menu-btn {display:none!important;}
 html[data-theme] body:not(.owner-body) #capabilities {scroll-margin-top:95px;}
-/* Align keyboard outlines with each of the four palettes. */
+/* Visible keyboard outlines in all five palettes. */
 html[data-theme] body:not(.owner-body) .site-header :is(a,button):focus-visible {
   outline:3px solid var(--nav-accent)!important;outline-offset:3px!important;
 }
@@ -233,4 +233,17 @@ html[data-palette="orange"] body:not(.owner-body) .mobile-panel-footer a:last-ch
 html[data-theme="dark"][data-palette="solara"] body:not(.owner-body) .site-header .nav-contact,
 html[data-theme="dark"][data-palette="solara"] body:not(.owner-body) .mobile-panel-footer a:last-child {
   color:#101b14!important;-webkit-text-fill-color:#101b14!important;
+}
+
+/* Navigation interaction sizing is identical in every palette. Hidden label text
+   must not expand the colour-mode button over adjacent links. */
+html[data-theme][data-palette] body:not(.owner-body) .site-header .nav-actions .public-mode-toggle [data-theme-label]{display:none!important}
+html[data-theme][data-palette] body:not(.owner-body) .site-header :is(.nav-links a,.nav-actions button,.nav-contact,.mobile-panel a,.mobile-nav-search) {touch-action:manipulation}
+html[data-theme][data-palette] body:not(.owner-body) .site-header .mobile-panel:not(.is-open){pointer-events:none!important}
+@media(max-width:1160px){
+  html[data-theme][data-palette] body:not(.owner-body) .site-header .nav-actions :is(.public-mode-toggle,.menu-btn){
+    flex:0 0 44px!important;min-width:44px!important;width:44px!important;
+    height:44px!important;min-height:44px!important;max-height:44px!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) .site-header .mobile-panel.is-open{pointer-events:auto!important}
 }

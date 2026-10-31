@@ -1,33 +1,71 @@
-/* Enhancements to the existing menu and command navigation (no replacement of CMS or auth). */
+/* Single controller for the existing responsive navigation. No duplicate toggle handlers. */
 (() => {
   'use strict';
   const menuBtn = document.getElementById('menuBtn');
   const panel = document.getElementById('mobilePanel');
-  if (!menuBtn || !panel) return;
-  const commandBtn = document.getElementById('wineQuickNav');
-  const first = panel.querySelector('a[href="#home"]');
+  if (!menuBtn || !panel || menuBtn.dataset.navigationReady === 'true') return;
+  menuBtn.dataset.navigationReady = 'true';
+
   const searchBtn = panel.querySelector('.mobile-nav-search');
-  // Add focus behavior without replacing the existing open/close mechanism.
-  menuBtn.addEventListener('click', () => {
-    if (menuBtn.getAttribute('aria-expanded') === 'true') first?.focus({ preventScroll: true });
+  const commandBtn = document.getElementById('wineQuickNav');
+  const firstLink = panel.querySelector('a[href]');
+  const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
+
+  function setOpen(open, { focus = false } = {}) {
+    const next = Boolean(open) && window.innerWidth <= 1160;
+    panel.classList.toggle('is-open', next);
+    panel.inert = !next;
+    menuBtn.setAttribute('aria-expanded', String(next));
+    menuBtn.setAttribute('aria-label', next ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('navigation-menu-open', next);
+    if (focus) (next ? firstLink : menuBtn)?.focus({ preventScroll: true });
+  }
+
+  setOpen(false);
+  menuBtn.addEventListener('click', () => setOpen(!isOpen(), { focus: true }));
+
+  // Let the browser perform its native anchor navigation after closing the menu.
+  // In particular, do not focus the sticky menu toggle when following a link:
+  // that used to compete with fragment scrolling on some mobile browsers.
+  panel.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]')) setOpen(false);
   });
+
   searchBtn?.addEventListener('click', () => {
-    if (menuBtn.getAttribute('aria-expanded') === 'true') menuBtn.click();
+    setOpen(false, { focus: true });
     commandBtn?.click();
   });
-  panel.addEventListener('keydown', (event) => {
-    if (event.key !== 'Tab' || menuBtn.getAttribute('aria-expanded') !== 'true') return;
-    const elements = [...panel.querySelectorAll('a[href],button:not([disabled])')];
-    if (!elements.length) return;
-    const firstFocusable = elements[0], lastFocusable = elements[elements.length - 1];
-    if (event.shiftKey && document.activeElement === firstFocusable) {
-      event.preventDefault(); lastFocusable.focus();
-    } else if (!event.shiftKey && document.activeElement === lastFocusable) {
-      event.preventDefault(); firstFocusable.focus();
+
+  document.addEventListener('pointerdown', (event) => {
+    if (isOpen() && !event.target.closest('#siteHeader')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!isOpen()) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false, { focus: true });
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = [...panel.querySelectorAll('a[href],button:not([disabled])')]
+      .filter((element) => element.getClientRects().length);
+    if (!focusable.length) return;
+    if (event.shiftKey && document.activeElement === focusable[0]) {
+      event.preventDefault();
+      focusable[focusable.length - 1].focus();
+    } else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
+      event.preventDefault();
+      focusable[0].focus();
     }
   });
-  // Keep focus order logical after selecting a mobile route.
-  panel.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
-    menuBtn.focus({ preventScroll: true });
-  }));
+
+  // A menu opened on a tablet cannot remain as an invisible page-blocking
+  // layer after the viewport switches back to desktop navigation.
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1160 && isOpen()) setOpen(false);
+  }, { passive: true });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) setOpen(false);
+  });
 })();

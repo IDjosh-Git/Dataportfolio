@@ -852,7 +852,7 @@
 <link rel="stylesheet" href="solara-featured.css?v=399bda0160c7"/>
 <link rel="stylesheet" href="about-editorial-showcase.css?v=f617553285c3"/>
 <link rel="stylesheet" href="portfolio-sections-premium.css?v=e8e916af90f1"/>
-<link rel="stylesheet" href="navigation-premium-final.css?v=13bc4afe9801"/>
+<link rel="stylesheet" href="navigation-premium-final.css?v=e13fe5e8e286"/>
 <link href="services-premium.css?v=757113c69aa8" rel="stylesheet"/>
 <link rel="stylesheet" href="solara-experience-2026.css?v=c3e91a94886a"/>
 <link rel="stylesheet" href="solara-exact-layout.css?v=82f108417fd0"/>
@@ -865,7 +865,7 @@
 <link rel="stylesheet" href="portfolio-quality-pass.css?v=034f731f064e"/>
 <style id="portfolio-intro-critical">
 /* Cinematic opening mark — theme-aware, self-contained, no external animation library. */
-#portfolio-intro{--intro-bg:var(--theme-surface,var(--bg,#121016));--intro-ink:var(--theme-text,var(--text,#f9f6fa));--intro-accent:var(--theme-accent,var(--primary,#b25a8e));position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:var(--intro-bg);color:var(--intro-ink);pointer-events:auto;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}
+#portfolio-intro{--intro-bg:var(--theme-surface,var(--bg,#121016));--intro-ink:var(--theme-text,var(--text,#f9f6fa));--intro-accent:var(--theme-accent,var(--primary,#b25a8e));position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:var(--intro-bg);color:var(--intro-ink);pointer-events:none;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}
 #portfolio-intro::before{content:"";position:absolute;inset:0;opacity:.24;background:radial-gradient(circle at 50% 47%,color-mix(in srgb,var(--intro-accent) 14%,transparent),transparent 47%);pointer-events:none}
 #portfolio-intro .intro-stage{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:320px;width:min(100%,420px);padding:32px 20px;transition:opacity .35s ease,transform .75s cubic-bezier(.19,1,.22,1)}
 #portfolio-intro .intro-round{position:relative;width:clamp(142px,32vw,188px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;isolation:isolate}
@@ -2423,31 +2423,8 @@
       document.getElementById("clearProjectSearch")?.addEventListener("click", syncProjectToolbar);
       syncProjectToolbar();
 
-      const menuBtn = document.getElementById("menuBtn");
-      const mobilePanel = document.getElementById("mobilePanel");
-      function setMobileMenuOpen(open) {
-        if (!menuBtn || !mobilePanel) return;
-        mobilePanel.classList.toggle("is-open", open);
-        mobilePanel.inert = !open;
-        menuBtn.setAttribute("aria-expanded", String(open));
-        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-        document.body.classList.toggle("navigation-menu-open", open);
-      }
-      if (menuBtn && mobilePanel) {
-        setMobileMenuOpen(false);
-        menuBtn.addEventListener("click", () => setMobileMenuOpen(menuBtn.getAttribute("aria-expanded") !== "true"));
-        mobilePanel.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMobileMenuOpen(false)));
-        document.addEventListener("keydown", event => {
-          if (event.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
-            setMobileMenuOpen(false);
-            menuBtn.focus();
-          }
-        });
-        document.addEventListener("pointerdown", event => {
-          if (menuBtn.getAttribute("aria-expanded") === "true" && !event.target.closest(".site-header")) setMobileMenuOpen(false);
-        });
-        window.addEventListener("resize", () => { if (window.innerWidth > 1160) setMobileMenuOpen(false); });
-      }
+      // Mobile navigation is managed in navigation-premium-final.js.
+      // One controller owns menu state, focus, outside taps and search actions.
 
       const toTop = document.getElementById("toTop");
       if (toTop) {
@@ -2523,7 +2500,7 @@
 
 <script defer src="solara-featured.js?v=a191e5540575"></script>
 <script defer="" src="wine-modern.js?v=57e125008f34"></script>
-<script defer src="navigation-premium-final.js?v=6bc8ceb316c6"></script>
+<script defer src="navigation-premium-final.js?v=b21dc22a88a3"></script>
 <script defer src="portfolio-qa.js?v=0ae3618bf405"></script>
 <script defer src="portfolio-ai-api.js?v=3484ec66db5d"></script>
 <script defer="" src="portfolio-chat.js?v=3e5d6aa60cb6"></script>
