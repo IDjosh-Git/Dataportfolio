@@ -32,7 +32,7 @@
   }
   function show(){lastFocus=document.activeElement;panel.hidden=false;document.body.classList.add('wine-dialog-open');openButton.setAttribute('aria-expanded','true');input.value='';activeIndex=0;redraw();input.focus()}
   function hide(){panel.hidden=true;document.body.classList.remove('wine-dialog-open');openButton.setAttribute('aria-expanded','false');lastFocus?.focus?.()}
-  function go(id){hide();const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',`#${id}`)}}
+  function go(id){hide();const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',`#${id}`);window.dispatchEvent(new Event('hashchange'))}}
   openButton.setAttribute('aria-expanded','false');openButton.addEventListener('click',show);
   panel.querySelector('#wineCommandClose').addEventListener('click',hide);
   panel.addEventListener('click',e=>{if(e.target===panel)hide();const item=e.target.closest?.('.wine-command-item');if(item)go(item.dataset.id)});
@@ -45,12 +45,69 @@
     if(['ArrowDown','ArrowUp'].includes(e.key)&&results.length){e.preventDefault();activeIndex=(activeIndex+(e.key==='ArrowDown'?1:-1)+results.length)%results.length;redraw();list.children[activeIndex]?.scrollIntoView({block:'nearest'})}
     if(e.key==='Enter'&&results.length&&document.activeElement===input){e.preventDefault();go(results[activeIndex].id)}
   });
-  // Highlight visible section in desktop navigation. Scroll-based fallback also handles sections inside carousels.
-  const navLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')];
-  const tracked=navLinks.map(link=>({link,el:document.querySelector(link.getAttribute('href'))})).filter(s=>s.el);
-  let scrollPending=false;
-  function updateCurrent(){scrollPending=false;const y=window.scrollY+Math.min(195,innerHeight*.26);let current='home';const ordered=tracked.map(s=>({...s,top:s.el.getBoundingClientRect().top+window.scrollY})).sort((a,b)=>a.top-b.top);for(const s of ordered)if(s.top<=y)current=s.el.id;for(const s of tracked){if(s.el.id===current)s.link.setAttribute('aria-current','location');else s.link.removeAttribute('aria-current')}for(const link of document.querySelectorAll('#mobilePanel>a[href^="#"]')){if(link.getAttribute('href')==='#'+current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}}
-  addEventListener('scroll',()=>{if(!scrollPending){scrollPending=true;requestAnimationFrame(updateCurrent)}},{passive:true});addEventListener('resize',updateCurrent);updateCurrent();
+  // The active link follows the section actually reached, not an arbitrary
+  // look-ahead distance into the next section. Anchor clicks take precedence
+  // while the browser animates toward their destination.
+  const desktopLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const mobileLinks=[...document.querySelectorAll('#mobilePanel>a[href^="#"]')];
+  const allLinks=[...desktopLinks,...mobileLinks];
+  const tracked=[...new Set(allLinks.map(link=>link.getAttribute('href').slice(1)))].map(id=>({id,el:document.getElementById(id)})).filter(item=>item.el);
+  const header=document.getElementById('siteHeader');
+  let pending=false, targetId=null, targetUntil=0;
+  const headerOffset=()=>Math.max(72,Math.min(160,(header?.getBoundingClientRect().height||88)+14));
+  function setActive(id){
+    for(const link of allLinks){
+      const active=link.getAttribute('href')==='#'+id;
+      if(active) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function currentSection(){
+    const boundary=headerOffset();
+    let current='home';
+    for(const item of tracked){
+      if(item.el.getBoundingClientRect().top<=boundary) current=item.id;
+    }
+    // At the bottom of the document, allow Contact to be selected even
+    // when the browser cannot scroll its heading fully to the sticky header.
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3){
+      const last=tracked[tracked.length-1];
+      if(last && last.el.getBoundingClientRect().top<window.innerHeight) current=last.id;
+    }
+    return current;
+  }
+  function updateCurrent(){
+    pending=false;
+    if(targetId){
+      const target=document.getElementById(targetId);
+      if(target && performance.now()<targetUntil){
+        setActive(targetId);
+        if(Math.abs(target.getBoundingClientRect().top-headerOffset())>35 && window.scrollY>0) return;
+      }
+      targetId=null;
+    }
+    setActive(currentSection());
+  }
+  function scheduleUpdate(){if(!pending){pending=true;requestAnimationFrame(updateCurrent)}}
+  for(const link of allLinks)link.addEventListener('click',()=>{
+    targetId=link.getAttribute('href').slice(1);
+    targetUntil=performance.now()+1800;
+    setActive(targetId);
+    requestAnimationFrame(scheduleUpdate);
+  });
+  for(const type of ['wheel','touchstart'])window.addEventListener(type,()=>{targetId=null;scheduleUpdate()},{passive:true});
+  window.addEventListener('scroll',scheduleUpdate,{passive:true});
+  window.addEventListener('resize',scheduleUpdate);
+  window.addEventListener('scrollend',()=>{targetId=null;scheduleUpdate()});
+  window.addEventListener('hashchange',()=>{
+    const id=decodeURIComponent(location.hash.slice(1));
+    if(tracked.some(section=>section.id===id)){
+      targetId=id;targetUntil=performance.now()+1100;setActive(id);
+    }
+    scheduleUpdate();
+  });
+  window.addEventListener('pageshow',scheduleUpdate);
+  scheduleUpdate();
   // Contact email is read from the live link, so changes in the owner dashboard are respected.
   const copy=document.getElementById('copyPortfolioEmail');
   if(copy){const toast=document.createElement('div');toast.className='wine-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);let timeout;
