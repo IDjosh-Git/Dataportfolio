@@ -51,7 +51,7 @@
   const desktopLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')];
   const mobileLinks=[...document.querySelectorAll('#mobilePanel>a[href^="#"]')];
   const allLinks=[...desktopLinks,...mobileLinks];
-  const tracked=[...new Set(allLinks.map(link=>link.getAttribute('href').slice(1)))].map(id=>({id,el:document.getElementById(id)})).filter(item=>item.el);
+  const tracked=[...new Set(allLinks.map(link=>link.getAttribute('href').slice(1)))].map(id=>({id,el:document.getElementById(id)})).filter(item=>item.el).sort((a,b)=>a.el.compareDocumentPosition(b.el)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   const header=document.getElementById('siteHeader');
   let pending=false, targetId=null, targetUntil=0;
   const headerOffset=()=>Math.max(72,Math.min(160,(header?.getBoundingClientRect().height||88)+14));
