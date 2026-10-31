@@ -132,3 +132,11 @@ test('menu cannot open in desktop mode', () => {
   assert.equal(x.menu.getAttribute('aria-expanded'), 'false');
   assert.equal(x.panel.inert, true);
 });
+
+test('desktop and mobile Home navigation both target the hero and use the shared active indicator', () => {
+  assert.match(header, /<nav aria-label="Primary navigation" class="nav-links">\s*<a href="#home">/);
+  assert.match(header, /<nav aria-label="Mobile navigation"[\s\S]*?<a href="#home">/);
+  const activeCode = fs.readFileSync(path.join(publicDir, 'wine-modern.js'), 'utf8');
+  assert.match(activeCode, /const allLinks=\[\.\.\.desktopLinks,\.\.\.mobileLinks\]/);
+  assert.match(activeCode, /link\.setAttribute\('aria-current','location'\)/);
+});
