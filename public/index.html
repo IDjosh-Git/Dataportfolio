@@ -988,7 +988,7 @@
 <a class="full-bio-link" data-site-copy="navigation.fullBio" hidden="" href="#about" id="fullBioLink">Read my full professional bio ↓</a>
 <div class="hero-actions">
 <a class="btn btn-primary" data-site-copy="hero.workButton" href="#projects">View Projects ↗</a>
-<a class="btn btn-secondary" href="#contact">Contact Me</a>
+<a class="btn btn-secondary" data-site-copy="hero.contactButton" href="#contact">Contact Me</a>
 </div>
 <div class="home-quick-stats" role="list" aria-label="Portfolio quick statistics">
   <div class="home-stat" role="listitem"><strong data-home-stat-value="0">12</strong><span data-home-stat-label="0">Published projects</span></div>
@@ -1584,6 +1584,7 @@
 </form>
 <small class="ai-privacy">AI answers use public portfolio information and general analytics knowledge. Please do not share sensitive information.</small>
 </section>
+<script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
 <script src="experience-years.js?v=5591452a6c89"></script>
 <script>
     (function () {
@@ -1915,6 +1916,10 @@
         const profileLocation = document.getElementById("profileLocation");
         if (profileLocation) profileLocation.textContent = location;
         window.PortfolioExperience?.render(profile);
+        if (Array.isArray(window.portfolioPublishedProjects)) {
+          const featured=window.PortfolioFeatureSelection?.resolve(window.portfolioPublishedProjects,profile.site_copy);
+          if(featured?.project){renderFeaturedProject(featured.project);setFeaturedMode(featured.mode);}
+        }
         const profileCertification = document.getElementById("profileCertification");
         if (profileCertification && profile.certification) profileCertification.textContent = profile.certification;
         const profileEducation = document.getElementById("profileEducation");
@@ -1964,19 +1969,31 @@
         }
       }
 
+      let profileLoading=false;
       async function loadPublicProfile() {
+        if(profileLoading)return;
+        profileLoading=true;
         try {
           const response = await fetch(
             SUPABASE_URL + "/rest/v1/portfolio_profile?id=eq.main&select=*",
-            { headers: apiHeaders() }
+            { headers: apiHeaders(), cache: 'no-store', signal: AbortSignal.timeout(9000) }
           );
-          if (!response.ok) return;
+          if (!response.ok) throw new Error('Profile service returned '+response.status);
           const rows = await response.json();
           if (rows && rows[0]) applyProfile(rows[0]);
+          else throw new Error('Published profile not found');
         } catch (error) {
           console.warn("Live profile load skipped; static fallback remains visible.", error);
-        }
+        } finally { profileLoading=false; }
       }
+      let lastProfileReturn=0;
+      function refreshProfileOnReturn(){
+        if(document.hidden || Date.now()-lastProfileReturn<1500)return;
+        lastProfileReturn=Date.now();loadPublicProfile();
+      }
+      window.addEventListener('pageshow',event=>{if(event.persisted)refreshProfileOnReturn();});
+      window.addEventListener('focus',refreshProfileOnReturn);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshProfileOnReturn();});
 
 
       function polishProjectFooter(card) {
@@ -2206,7 +2223,18 @@
         return eligible[currentIndex === previousIndex ? (currentIndex + 1) % eligible.length : currentIndex];
       }
 
+      let featuredMode='weekly';
+      function setFeaturedMode(mode){
+        featuredMode=mode==='manual'?'manual':'weekly';
+        const label=document.querySelector('.featured-project-cover-label');
+        if(label)label.textContent=featuredMode==='manual'?'FEATURED CASE STUDY':'SPOTLIGHT THIS WEEK';
+        if(featuredMode==='manual'){
+          const countdown=document.getElementById('spotlightCountdown');
+          if(countdown)countdown.textContent='Selected by portfolio owner';
+        } else updateSpotlightSchedule();
+      }
       function updateSpotlightSchedule() {
+        if(featuredMode==='manual')return;
         const now = new Date();
         const nextMonday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
         nextMonday.setUTCDate(nextMonday.getUTCDate() + (8 - (nextMonday.getUTCDay() || 7)) % 7 || 7);
@@ -2287,7 +2315,7 @@
         const currentWeek = spotlightWeekKey(new Date());
         window.__spotlightWeekKey = currentWeek;
         updateSpotlightSchedule();
-        if (previousWeek && previousWeek !== currentWeek) loadPublishedProjects();
+        if (previousWeek && previousWeek !== currentWeek && featuredMode==='weekly') loadPublishedProjects();
       }, 60000);
       let publishedProjectsFetchInFlight = false;
       let publishedProjectsRefreshQueued = false;
@@ -2310,7 +2338,11 @@
           const grid = document.getElementById("publicProjectsGrid");
           if (!grid) return;
           document.getElementById("projectDataNotice")?.setAttribute("hidden", "");
-          renderFeaturedProject(selectWeeklySpotlight(projects));
+          window.portfolioPublishedProjects=projects;
+          const spotlight=window.PortfolioFeatureSelection?.resolve(projects,window.portfolioProfile?.site_copy)
+            || {project:selectWeeklySpotlight(projects),mode:'weekly'};
+          if(spotlight.project)renderFeaturedProject(spotlight.project);
+          setFeaturedMode(spotlight.mode);
           setMetricCounterValue(document.getElementById("heroProjectCount"), projects.length);
           const publishedById = new Map();
           projects.forEach(function (project) {
@@ -2501,7 +2533,7 @@
       key: "sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP"
     };
   </script>
-<script defer="" src="site-headings.js?v=ce624fc46c2f"></script>
+<script defer="" src="site-headings.js?v=10be2483c8e1"></script>
 <script defer="" src="youtube-gallery.js?v=5ef45acc89a3"></script>
 <script defer="" src="ui-enhancements.js?v=a5dd87ca9de6"></script>
 

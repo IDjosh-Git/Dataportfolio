@@ -1322,6 +1322,7 @@ button { cursor: pointer; }
 <link rel="stylesheet" href="admin-reliability-2026.css?v=dc78da23b980"/>
 <link rel="stylesheet" href="admin-theme-harmonized.css?v=b44aa3bd0574" />
 <link rel="stylesheet" href="agency-theme.css?v=787cc5736629"/>
+<link rel="stylesheet" href="owner-homepage-editor.css?v=2bbb60231d4e" />
 <link rel="stylesheet" href="owner-homepage-stats.css?v=9d5876121267"/>
 </head>
 <body class="owner-body">
@@ -1424,6 +1425,7 @@ button { cursor: pointer; }
         <span class="admin-nav-group-label" role="presentation">IDENTITY &amp; CONTENT</span>
         <button class="tab-btn" id="tab-profile" type="button" role="tab" aria-selected="false" aria-controls="panel-profile" tabindex="-1" data-tab="profile"><span class="admin-nav-icon" aria-hidden="true">♙</span><span class="tab-label">Profile</span></button>
         <button class="tab-btn" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about"><span class="admin-nav-icon" aria-hidden="true">✧</span><span class="tab-label">About Me</span></button>
+        <button class="tab-btn" id="tab-homepage" type="button" role="tab" aria-selected="false" aria-controls="panel-homepage" tabindex="-1" data-tab="homepage"><span class="admin-nav-icon" aria-hidden="true">⌂</span><span class="tab-label">Homepage editor</span></button>
         <button class="tab-btn" id="tab-headings" type="button" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings"><span class="admin-nav-icon" aria-hidden="true">☷</span><span class="tab-label">Website Content</span></button>
         <button class="tab-btn" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span class="admin-nav-icon" aria-hidden="true">◈</span><span class="tab-label">Skills &amp; descriptions</span></button>
         <span class="admin-nav-group-label" role="presentation">PROJECT LIBRARY</span>
@@ -1447,20 +1449,10 @@ button { cursor: pointer; }
         <div class="studio-kpi-grid" aria-label="Portfolio metrics">
           <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">▦</span><span class="metric-label">Total projects</span><strong id="overviewAllProjects" class="metric-value" aria-live="polite">Loading</strong></article>
           <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">◈</span><span class="metric-label">Active skills</span><strong id="overviewActiveSkills" class="metric-value" aria-live="polite">Loading</strong></article>
-          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">↗</span><span class="metric-label">Case study views</span><strong class="metric-value" title="No case-study analytics integration is configured">Unavailable</strong><small>Analytics not connected</small></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">↗</span><span class="metric-label">Homepage case study</span><strong class="metric-value" id="overviewCaseStudyStatus" aria-live="polite">Loading…</strong><small id="overviewCaseStudyLabel">Checking the published project selection</small></article>
           <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">★</span><span class="metric-label">Pending reviews</span><strong id="overviewPendingReviews" class="metric-value" aria-live="polite">Loading</strong></article>
         </div>
-        <section class="owner-home-stats" aria-labelledby="adminHomeStatsTitle">
-          <div class="owner-home-stats-heading"><div><span class="eyebrow">PUBLIC HOMEPAGE</span><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Edit the three metrics displayed beside your homepage introduction. Changes are visible to every visitor.</p></div><a href="index.html#home" target="_blank" rel="noopener noreferrer">View homepage ↗</a></div>
-          <form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
-            <div class="owner-stats-grid">
-              <fieldset class="owner-stat-edit"><legend>Statistic 01</legend><label>Value <input name="value0" value="12" maxlength="24" required autocomplete="off" aria-label="First statistic value"></label><label>Label <input name="label0" value="Published projects" maxlength="64" required autocomplete="off" aria-label="First statistic label"></label></fieldset>
-              <fieldset class="owner-stat-edit"><legend>Statistic 02</legend><label>Value <input name="value1" value="2025" maxlength="24" required autocomplete="off" aria-label="Second statistic value"></label><label>Label <input name="label1" value="Experience since" maxlength="64" required autocomplete="off" aria-label="Second statistic label"></label></fieldset>
-              <fieldset class="owner-stat-edit"><legend>Statistic 03</legend><label>Value <input name="value2" value="8" maxlength="24" required autocomplete="off" aria-label="Third statistic value"></label><label>Label <input name="label2" value="Industry categories" maxlength="64" required autocomplete="off" aria-label="Third statistic label"></label></fieldset>
-            </div>
-            <div class="owner-stats-actions"><button type="submit" class="btn btn-primary" id="saveHomepageStats" disabled>Save homepage stats</button><p id="homepageStatsStatus" role="status" aria-live="polite">Loading shared homepage statistics…</p></div>
-          </form>
-        </section>
+        <section class="overview-case-study" aria-labelledby="overviewCaseStudyHeading"><div class="overview-case-heading"><div><h3 id="overviewCaseStudyHeading">Featured case study</h3><p id="overviewCaseStudyMode">Loading homepage selection…</p></div><button class="btn btn-secondary" type="button" data-admin-go="homepage">Edit homepage feature</button></div><p id="overviewCaseStudyDescription" role="status" aria-live="polite">Checking published projects…</p><div class="owner-homepage-actions"><a id="overviewCaseStudyPublicLink" class="btn btn-secondary" href="index.html#featured-work" target="_blank" rel="noopener noreferrer">View public spotlight ↗</a><button class="btn btn-secondary" type="button" data-admin-go="manage">Manage projects</button></div><small>View counts are not tracked. This panel shows the case study selected on the public homepage, not visitor analytics.</small></section>
         <div class="studio-command-bar" role="group" aria-label="Quick workspace actions">
           <span class="studio-command-title">QUICK ACTIONS</span>
           <button type="button" class="btn btn-primary" data-admin-go="project">＋ New project</button>
@@ -1531,7 +1523,7 @@ button { cursor: pointer; }
           <label>
             <span>Exact professional experience start date</span>
             <input id="experienceStartDate" type="date" aria-describedby="experienceDateHelp" max="2100-12-31" />
-            <small id="experienceDateHelp">Optional until verified. Enter the actual first day of relevant professional experience (YYYY-MM-DD). Without it, the public card says “Since 2025”, not a completed-year estimate.</small>
+            <small id="experienceDateHelp">Use the verified first day of relevant professional experience. A missing or invalid date keeps the year-only fallback.</small><output id="experienceCalculatedYears" for="experienceStartDate" aria-live="polite">Checking saved date…</output>
           </label>
           <label>
             <span>Certification</span>
@@ -1586,6 +1578,33 @@ button { cursor: pointer; }
       </section>
 
 
+      <section class="tab-page owner-homepage-editor" id="panel-homepage" role="tabpanel" aria-labelledby="tab-homepage" tabindex="0" data-page="homepage" hidden>
+        <div class="admin-section-heading"><span class="eyebrow">PUBLIC HOMEPAGE</span><h2>Homepage editor</h2><p>Edit the introduction, primary actions, featured project, and quick stats in one place. These settings are saved to the existing shared portfolio profile.</p></div>
+        <form id="homepageEditorForm" class="owner-form owner-homepage-copy" autocomplete="off">
+          <label class="full-width"><span>Hero headline · first line</span><input name="hero.title" maxlength="160" required /></label>
+          <label class="full-width"><span>Hero headline · highlighted line</span><input name="hero.highlight" maxlength="160" required /></label>
+          <label class="full-width"><span>Short introduction</span><textarea name="hero.subtitle" rows="4" maxlength="1200" aria-describedby="homeIntroHint"></textarea><small id="homeIntroHint">Leave empty to retain the existing homepage introduction. Profile biography is edited separately.</small></label>
+          <div class="owner-homepage-grid">
+            <label><span>Projects button label</span><input name="hero.workButton" required maxlength="80" /></label>
+            <label><span>Contact button label</span><input name="hero.contactButton" required maxlength="80" /></label>
+          </div>
+          <label class="full-width"><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Rotate published projects weekly (existing behavior)</option></select><small id="homeFeaturedHint">Only published projects are shown publicly. Choose one to pin it until you change the selection.</small></label>
+          <div class="owner-homepage-actions"><button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button><button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button><a class="btn btn-secondary" href="index.html#home" target="_blank" rel="noopener noreferrer">Open public homepage ↗</a></div>
+          <p id="homeEditorStatus" class="owner-homepage-status" role="status" aria-live="polite">Sign in to load homepage settings.</p>
+          <section class="owner-homepage-preview" aria-label="Draft homepage preview" id="homeDraftPreview" hidden><span class="eyebrow">UNPUBLISHED DRAFT PREVIEW</span><h3 id="homePreviewTitle"></h3><p id="homePreviewIntro"></p><div class="owner-homepage-preview-actions"><span id="homePreviewProjects"></span><span id="homePreviewContact"></span></div><p id="homePreviewFeature"></p></section>
+        </form>
+        <section class="owner-home-stats" aria-labelledby="adminHomeStatsTitle">
+          <div class="owner-home-stats-heading"><div><span class="eyebrow">PUBLIC HOMEPAGE</span><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Edit the three metrics displayed beside your homepage introduction. Changes are visible to every visitor.</p></div><a href="index.html#home" target="_blank" rel="noopener noreferrer">View homepage ↗</a></div>
+          <form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
+            <div class="owner-stats-grid">
+              <fieldset class="owner-stat-edit"><legend>Statistic 01</legend><label>Value <input name="value0" value="12" maxlength="24" required autocomplete="off" aria-label="First statistic value"></label><label>Label <input name="label0" value="Published projects" maxlength="64" required autocomplete="off" aria-label="First statistic label"></label></fieldset>
+              <fieldset class="owner-stat-edit"><legend>Statistic 02</legend><label>Value <input name="value1" value="2025" maxlength="24" required autocomplete="off" aria-label="Second statistic value"></label><label>Label <input name="label1" value="Experience since" maxlength="64" required autocomplete="off" aria-label="Second statistic label"></label></fieldset>
+              <fieldset class="owner-stat-edit"><legend>Statistic 03</legend><label>Value <input name="value2" value="8" maxlength="24" required autocomplete="off" aria-label="Third statistic value"></label><label>Label <input name="label2" value="Industry categories" maxlength="64" required autocomplete="off" aria-label="Third statistic label"></label></fieldset>
+            </div>
+            <div class="owner-stats-actions"><button type="submit" class="btn btn-primary" id="saveHomepageStats" disabled>Save homepage stats</button><p id="homepageStatsStatus" role="status" aria-live="polite">Loading shared homepage statistics…</p></div>
+          </form>
+        </section>
+      </section>
       <section class="tab-page" id="panel-headings" role="tabpanel" aria-labelledby="tab-headings" tabindex="0" data-page="headings" hidden>
         <div class="headings-editor-intro">
           <span class="eyebrow">WEBSITE CONTENT</span>
@@ -1799,7 +1818,7 @@ button { cursor: pointer; }
   </main>
 
   <script src="admin-workspace-health.js?v=04318fb544dc" defer></script>
-  <script src="admin-experience.js?v=c0ae352e07c3" defer></script>
+  <script src="admin-experience.js?v=ef22543ace7d" defer></script>
   <script src="admin-navigation-2026.js?v=cda4902f37ad" defer></script>
   <script src="admin-studio-saas.js?v=cacbf370ecfd" defer></script>
   <script src="admin-studio.js?v=2767465b6b6d" defer></script>
@@ -2019,6 +2038,7 @@ async function loadProfile() {
   if (typeof window.setOwnerSkillsFromProfile === "function") window.setOwnerSkillsFromProfile(data);
   if (typeof window.setOwnerAboutFromProfile === "function") window.setOwnerAboutFromProfile(data);
   if (typeof window.setOwnerHeadingsFromProfile === "function") window.setOwnerHeadingsFromProfile(data);
+  window.dispatchEvent(new CustomEvent("portfolio-admin-profile-loaded",{detail:{experience_start_date:data.experience_start_date}}));
   $("industries").value = Array.isArray(data.industries) ? data.industries.join(", ") : "";
 }
 
@@ -2066,10 +2086,11 @@ $("profileForm").addEventListener("submit", async (event) => {
       .from("portfolio_profile")
       .update(payload)
       .eq("id", "main")
-      .select("id");
+      .select("id,experience_start_date");
 
     if (error) throw error;
     if (!data?.length) throw new Error('No profile record was updated. Confirm the main profile exists and you have update permission.');
+    if ((data[0].experience_start_date||null)!==(payload.experience_start_date||null)) throw new Error('The saved experience date was not verified. Reload the profile before editing again.');
 
     window.AdminUnsaved?.markSaved($("profileForm"));
     setStatus("adminMessage", "Profile updated successfully. Refresh the public page to see the latest details.");
@@ -2451,13 +2472,17 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 
 </script>
   <script src="admin-reviews.js?v=3d1e6cf9f62d" defer></script>
-  <script src="site-headings.js?v=ce624fc46c2f" defer></script>
-  <script src="owner-headings.js?v=42c78a2555f6" defer></script>
+  <script src="site-headings.js?v=10be2483c8e1" defer></script>
+  <script src="owner-headings.js?v=be28718f4926" defer></script>
   <script src="owner-about.js?v=a6235daf3edc" defer></script>
   <script src="owner-skills.js?v=2c09d2920f63" defer></script>
   <script src="owner-youtube.js?v=19d9cb332283" defer></script>
   <script src="ui-enhancements.js?v=a5dd87ca9de6" defer></script>
   <script src="owner-palette.js?v=2251c40de1e9" defer></script>
-<script src="owner-homepage-stats.js?v=ca9e5c9bdb08" defer></script>
+<script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
+<script src="experience-years.js?v=5591452a6c89" defer></script>
+<script src="owner-experience-preview.js?v=8672823e2932" defer></script>
+<script src="owner-homepage-editor.js?v=de2b09705c20" defer></script>
+<script src="owner-homepage-stats.js?v=8427a1e26455" defer></script>
 </body>
 </html>

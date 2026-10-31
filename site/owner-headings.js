@@ -153,6 +153,7 @@
     });
   };
   window.setOwnerHeadingsFromProfile = load;
+  window.refreshOwnerHeadingsIfClean = () => { if (!dirty && window.currentProfile) load(window.currentProfile); };
   if (window.currentProfile) load(window.currentProfile);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -177,9 +178,19 @@
       const {data: session,error:authError} = await client.auth.getUser();
       if (authError || !session?.user) throw new Error('Your session has expired. Sign in again.');
       if (session.user.email?.toLowerCase() !== config.ownerEmail.toLowerCase()) throw new Error('This account is not the portfolio owner.');
+      // Merge only fields managed by this editor into the current DB copy, preserving
+      // homepage feature selection and other owner settings saved in another tab.
+      const {data:latest,error:readError}=await client.from('portfolio_profile')
+        .select('site_copy,updated_at').eq('id','main').single();
+      if(readError||!latest)throw readError||new Error('Current site content could not be loaded.');
+      const fresh={...(latest.site_copy||{})};
+      for(const group of schema) for(const field of group.fields){
+        const key=field.target || `${group.id}.${field.name}`;
+        if(Object.hasOwn(copy,key))fresh[key]=copy[key];else delete fresh[key];
+      }
       const {data,error} = await client.from('portfolio_profile')
-        .update({site_copy:copy,...special,updated_at:new Date().toISOString()})
-        .eq('id','main').select('id,site_copy,about_title,about_intro');
+        .update({site_copy:fresh,...special,updated_at:new Date().toISOString()})
+        .eq('id','main').eq('updated_at',latest.updated_at).select('id,site_copy,about_title,about_intro');
       if (error) {
         if (error.code === '42703' || error.code === 'PGRST204' || error.code === 'PGRST205') {
           throw new Error('The Site Headings database column is missing. Run portfolio-headings-upgrade.sql from the ZIP, then try again.');

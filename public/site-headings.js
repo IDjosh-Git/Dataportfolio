@@ -66,6 +66,7 @@
     ]},
     { id:'heroExtras', name:'Homepage buttons and metrics', hint:'Button destinations remain linked to their existing sections and résumé. The figures and profile details still come from your database.', fields:[
       {name:'workButton',label:'Projects button',max:80,fallback:'Explore my work ↗',target:'hero.workButton'},
+      {name:'contactButton',label:'Contact button',max:80,fallback:'Contact Me',target:'hero.contactButton'},
       {name:'aiButton',label:'AI button',max:80,fallback:'✳ Ask my AI',target:'hero.aiButton'},
       {name:'resumeButton',label:'Resume button',max:80,fallback:'View Resume',target:'hero.resumeButton'},
       {name:'projectMetric',label:'Project counter label',max:90,fallback:'Published projects',target:'hero.projectMetric'},

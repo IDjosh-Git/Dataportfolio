@@ -57,8 +57,7 @@
       ownerReady = true;
       tell('Saved site-wide values loaded. Edit labels or values, then save to publish.');
     } catch (error) {
-      display(defaults);
-      tell(`${error.message || 'Could not load statistics.'} No changes have been published.`,true);
+      tell(`${error.message || 'Could not load statistics.'} Existing form values were preserved; no changes have been published.`,true);
     } finally { busy=false; button.disabled=!ownerReady; }
   }
   form.addEventListener('submit',async event=>{

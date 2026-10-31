@@ -7,7 +7,7 @@
     const status=document.getElementById('adminMessage');
     const toast=document.getElementById('adminToast');
     if (!search || !tabs.length) return;
-    const synonyms={profile:'name email contact photo biography headline',about:'story journey experience introduction',headings:'text website content page labels',skills:'capabilities professional expertise',project:'add new case study upload portfolio',manage:'existing projects delete edit published',youtube:'video channel learning tutorial'};
+    const synonyms={profile:'name email contact photo biography headline',about:'story journey experience introduction',headings:'text website content page labels',homepage:'hero headline introduction buttons statistics featured spotlight',skills:'capabilities professional expertise',project:'add new case study upload portfolio',manage:'existing projects delete edit published',youtube:'video channel learning tutorial'};
     function filter() {
       const query=search.value.trim().toLowerCase();
       let count=0;

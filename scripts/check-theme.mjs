@@ -32,7 +32,7 @@ for (const page of ['index.html', 'owner.html', 'reset-password.html']) {
   assert(style.length>1, `${page} has no stylesheet chain`);
   const unifiedIndex = style.findIndex(tag => tag.includes('theme-unified-final.css'));
   assert(unifiedIndex >= 0, `${page}: unified theme CSS is missing`);
-  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css','theme-consistency-fix.css','solara-contrast-final.css','design-system-release.css','portfolio-quality-pass.css','compact-metric-cards.css','admin-studio-saas.css','visual-direction-2026.css','hero-profile-director-2026.css','project-cinematic-motion.css','youtube-cinema.css','static-theme-backgrounds.css','solara-orange-final.css','admin-theme-harmonized.css','agency-theme.css','homepage-editorial-2026.css','owner-homepage-stats.css','cards-system-2026.css','portfolio-audit-2026.css','profile-experience-2026.css','admin-reliability-2026.css']);
+  const allowedFinalLayers = new Set(['portfolio-2026-refresh.css', 'spotlight-creative.css', 'editorial-restructure.css', 'theme-three-palette.css', 'admin-workspace-premium.css', 'solara-theme.css', 'solara-featured.css', 'about-editorial-showcase.css', 'portfolio-sections-premium.css', 'navigation-premium-final.css', 'solara-exact-layout.css', 'solara-polish.css', 'solara-light-typography.css', 'services-premium.css', 'solara-experience-2026.css', 'profile-card-unified.css','theme-consistency-fix.css','solara-contrast-final.css','design-system-release.css','portfolio-quality-pass.css','compact-metric-cards.css','admin-studio-saas.css','visual-direction-2026.css','hero-profile-director-2026.css','project-cinematic-motion.css','youtube-cinema.css','static-theme-backgrounds.css','solara-orange-final.css','admin-theme-harmonized.css','agency-theme.css','homepage-editorial-2026.css','owner-homepage-stats.css','cards-system-2026.css','portfolio-audit-2026.css','profile-experience-2026.css','admin-reliability-2026.css','owner-homepage-editor.css']);
   const laterLayers = style.slice(unifiedIndex + 1).map(tag => tag.match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
   assert(laterLayers.every(layer => allowedFinalLayers.has(layer)), `${page}: unexpected CSS appears after unified theme`);
   for (const match of html.matchAll(/<link[^>]+href=["']([^"']+)["']/gi)) {
@@ -107,10 +107,11 @@ const ownerStylesSolaraAdmin = [...ownerSourceSolaraAdmin.matchAll(/<link\b[^>]*
   .map(match => match[0].match(/href=["']([^"']+)["']/i)?.[1]?.split('?')[0]);
 const adminThemeIndex = ownerStylesSolaraAdmin.lastIndexOf('admin-theme-harmonized.css');
 assert(adminThemeIndex >= 0, 'Owner dashboard is missing the Solara admin stylesheet');
-assert.equal(adminThemeIndex, ownerStylesSolaraAdmin.length - 3,
+assert.equal(adminThemeIndex, ownerStylesSolaraAdmin.length - 4,
   'The shared admin stylesheet must load before the fifth palette and stats editor layers');
-assert.equal(ownerStylesSolaraAdmin.at(-2), 'agency-theme.css',
+assert.equal(ownerStylesSolaraAdmin.at(-3), 'agency-theme.css',
   'The fifth theme must remain before the scoped stats editor layer');
+assert.equal(ownerStylesSolaraAdmin.at(-2), 'owner-homepage-editor.css', 'Homepage editor must follow the theme layer');
 assert.equal(ownerStylesSolaraAdmin.at(-1), 'owner-homepage-stats.css',
   'The owner stats editor stylesheet must be final');
 assert(existsSync(join(root, 'public', 'admin-theme-harmonized.css')),

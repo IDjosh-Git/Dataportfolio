@@ -1,0 +1,145 @@
+/* Owner homepage editor: reuse portfolio_profile.site_copy and published projects. */
+(() => {
+ 'use strict';
+ const form=document.getElementById('homepageEditorForm');if(!form)return;
+ const status=document.getElementById('homeEditorStatus');
+ const save=document.getElementById('homeSaveBtn');
+ const select=document.getElementById('homeFeaturedProject');
+ const hint=document.getElementById('homeFeaturedHint');
+ const preview=document.getElementById('homeDraftPreview');
+ const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId'];
+ const defaults={
+  'hero.title':'Clear analytics.','hero.highlight':'Better decisions.',
+  'hero.subtitle':'','hero.workButton':'View Projects ↗', 'hero.contactButton':'Contact Me',
+  'homepage.featuredProjectId':''
+ };
+ let loaded=false,busy=false,dirty=false,initial={},projects=[],lastProfile=null;
+ function tell(message,error=false){status.textContent=message;status.dataset.error=String(error);}
+ function clean(v,max){return typeof v==='string'&&v.length<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(v);}
+ function values(){
+  const obj={};for(const key of keys)obj[key]=form.elements.namedItem(key)?.value.trim()??'';
+  if(!clean(obj['hero.title'],160)||!obj['hero.title'])throw Error('Enter a hero headline (up to 160 characters).');
+  if(!clean(obj['hero.highlight'],160)||!obj['hero.highlight'])throw Error('Enter the highlighted headline (up to 160 characters).');
+  if(!clean(obj['hero.subtitle'],1200))throw Error('The introduction cannot exceed 1,200 characters.');
+  for(const key of ['hero.workButton','hero.contactButton'])if(!clean(obj[key],80)||!obj[key])throw Error('Both call-to-action buttons need a label (up to 80 characters).');
+  if(obj['homepage.featuredProjectId']&&!projects.some(project=>String(project.id)===obj['homepage.featuredProjectId']&&project.is_published))throw Error('Choose a currently published project or the weekly rotation.');
+  return obj;
+ }
+ async function withTimeout(request,title){
+  if(window.AdminWorkspace?.withTimeout)return window.AdminWorkspace.withTimeout(request,10000,title);
+  return Promise.race([request,new Promise((_,reject)=>setTimeout(()=>reject(Error(title+' timed out')),10000))]);
+ }
+ async function ownerClient(){
+  const client=window.supabaseClient;const config=window.PORTFOLIO_CONFIG;
+  if(!client||!config)throw Error('Supabase configuration is unavailable.');
+  const {data,error}=await withTimeout(client.auth.getUser(),'Session verification');
+  if(error||!data?.user||data.user.email?.toLowerCase()!==config.ownerEmail?.toLowerCase())throw Error('Sign in with the portfolio owner account to edit the homepage.');
+  return client;
+ }
+ function currentCopy(profile){return profile?.site_copy&&typeof profile.site_copy==='object'&&!Array.isArray(profile.site_copy)?profile.site_copy:{};}
+ function updateProjects(items){
+  projects=Array.isArray(items)?items:[];
+  const previous=select.value||initial['homepage.featuredProjectId']||'';
+  select.replaceChildren(new Option('Rotate published projects weekly (existing behavior)',''));
+  for(const project of projects.filter(p=>p.is_published&&p.id&&p.title))select.add(new Option(project.title,String(project.id)));
+  if(previous&&!projects.some(p=>String(p.id)===previous&&p.is_published)){
+    select.add(new Option('Previously selected project is missing or unpublished',previous));
+    hint.textContent='The saved selection is unavailable or unpublished. Choose another published project or weekly rotation before saving.';
+    hint.dataset.error='true';
+  } else {hint.textContent='Only published projects appear publicly. Choose one to pin it, or leave weekly rotation on.';hint.dataset.error='false';}
+  select.value=previous;
+  updateOverview();
+ }
+ function updateOverview(){
+  const metric=document.getElementById('overviewCaseStudyStatus');
+  const label=document.getElementById('overviewCaseStudyLabel');
+  const description=document.getElementById('overviewCaseStudyDescription');
+  const mode=document.getElementById('overviewCaseStudyMode');
+  const publicLink=document.getElementById('overviewCaseStudyPublicLink');
+  if(!metric||!label||!description)return;
+  if(!lastProfile){metric.textContent='Loading…';label.textContent='Waiting for profile settings';return;}
+  if(!Array.isArray(projects)){metric.textContent='Unavailable';label.textContent='Project library could not load';return;}
+  const answer=window.PortfolioFeatureSelection?.resolve(projects,currentCopy(lastProfile));
+  if(answer?.status==='missing'||answer?.status==='unpublished'){
+    mode.textContent=answer.status==='unpublished'?'Pinned project is unpublished':'Pinned project was removed';
+    description.textContent='The saved selection cannot be displayed publicly. Choose a published project in Homepage editor or enable weekly rotation.';
+  }else mode.textContent=answer?.mode==='manual'?'Manually selected for the public homepage':'Automatically rotated each week';
+  if(!answer?.project){metric.textContent='No published projects';label.textContent='Select or publish an existing project';description.textContent='There is no published project to feature yet. Publish an existing project in Manage Projects.';return;}
+  metric.textContent=answer?.status==='published'?'Published':'Needs attention';
+  label.textContent=answer.project.title;
+  if(answer.status==='published')description.textContent=answer.project.summary||'Published project. No summary has been added.';
+  if(publicLink)publicLink.href='case-study.html?id='+encodeURIComponent(String(answer.project.id));
+ }
+ async function load(){
+  if(busy||document.getElementById('adminPanel')?.classList.contains('hidden'))return;
+  if(loaded && dirty)return; // Preserve this editor's unsaved changes when re-entering.
+  busy=true;save.disabled=true;tell('Loading published homepage settings…');
+  try{
+    const client=await ownerClient();
+    const [profileResponse,projectResponse]=await Promise.all([
+      withTimeout(client.from('portfolio_profile').select('id,site_copy,short_bio,updated_at').eq('id','main').single(),'Homepage settings'),
+      withTimeout(client.from('portfolio_projects').select('id,title,summary,is_published,created_at').order('sort_order',{ascending:true}),'Published projects')
+    ]);
+    if(profileResponse.error||!profileResponse.data)throw profileResponse.error||Error('Homepage profile record not found.');
+    if(projectResponse.error)throw projectResponse.error;
+    lastProfile=profileResponse.data;
+    const copy=currentCopy(lastProfile);
+    initial={};for(const key of keys){
+      const current=typeof copy[key]==='string'?copy[key]:defaults[key];
+      initial[key]=current;form.elements.namedItem(key).value=current;
+    }
+    updateProjects(projectResponse.data||[]);
+    dirty=false;loaded=true;tell('Homepage settings loaded. Preview changes, then save to publish.');
+  }catch(error){loaded=false;tell((error.message||'Homepage data unavailable')+' — existing public content has not been changed.',true);}
+  finally{busy=false;save.disabled=!loaded;}
+ }
+ function makePreview(){
+  const current=values();preview.hidden=false;
+  document.getElementById('homePreviewTitle').textContent=current['hero.title']+' '+current['hero.highlight'];
+  document.getElementById('homePreviewIntro').textContent=current['hero.subtitle']||lastProfile?.short_bio?.slice(0,180)||'The existing public introduction will be used.';
+  document.getElementById('homePreviewProjects').textContent=current['hero.workButton'];
+  document.getElementById('homePreviewContact').textContent=current['hero.contactButton'];
+  const project=projects.find(p=>String(p.id)===current['homepage.featuredProjectId']);
+  const fallback=window.PortfolioFeatureSelection?.resolve(projects,{})?.project;
+  document.getElementById('homePreviewFeature').textContent=project?'Featured project: '+project.title:'Weekly rotation: '+(fallback?.title||'No published project');
+ }
+ form.addEventListener('input',()=>{dirty=true;});
+ form.addEventListener('change',()=>{dirty=true;});
+ document.getElementById('homePreviewBtn').addEventListener('click',()=>{try{makePreview();tell('Draft preview updated (not published).');}catch(error){tell(error.message,true);}});
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();if(busy||!loaded)return;
+  let chosen;try{chosen=values();}catch(error){tell(error.message,true);return;}
+  busy=true;save.disabled=true;tell('Saving homepage settings…');
+  try{
+    const client=await ownerClient();
+    const {data:fresh,error:readError}=await withTimeout(client.from('portfolio_profile').select('id,site_copy,updated_at').eq('id','main').single(),'Checking latest homepage settings');
+    if(readError||!fresh)throw readError||Error('Profile record was not found.');
+    const live=currentCopy(fresh);const original=currentCopy(lastProfile);
+    for(const key of keys){if((live[key]??'')!==(original[key]??''))throw Error('Homepage was updated in another session. Reload before saving to avoid overwriting changes.');}
+    const merged={...live};
+    for(const key of keys){if(key==='hero.subtitle'||key==='homepage.featuredProjectId'){if(chosen[key])merged[key]=chosen[key];else delete merged[key];}
+      else merged[key]=chosen[key];}
+    const patch={site_copy:merged,updated_at:new Date().toISOString()};
+    const query=client.from('portfolio_profile').update(patch).eq('id','main').eq('updated_at',fresh.updated_at).select('id,site_copy,updated_at').single();
+    const {data,error}=await withTimeout(query,'Publishing homepage');
+    if(error||!data)throw error||Error('The homepage changed while saving. Reload and try again.');
+    const saved=currentCopy(data);
+    for(const key of keys)if((saved[key]??'')!==(chosen[key]??''))throw Error('Could not verify saved homepage data. Reload the editor.');
+    lastProfile=data;initial=chosen;dirty=false;
+    if(window.currentProfile)window.currentProfile={...window.currentProfile,site_copy:saved,updated_at:data.updated_at};
+    window.AdminUnsaved?.markSaved(form);
+    window.refreshOwnerHeadingsIfClean?.();
+    updateOverview();tell('Homepage saved. All visitors will see the changes on their next page load.');
+    preview.hidden=true;
+  }catch(error){tell(error.message||'Save failed. No changes were confirmed.',true);}
+  finally{busy=false;save.disabled=!loaded;}
+ });
+ window.addEventListener('portfolio-admin-session-ready',()=>{loaded=false;load();});
+ window.addEventListener('portfolio-projects-updated',e=>{if(Array.isArray(e.detail?.projects))updateProjects(e.detail.projects);});
+ window.addEventListener('portfolio-admin-load-error',e=>{if(e.detail?.source==='projects'){
+   projects=null;const metric=document.getElementById('overviewCaseStudyStatus');
+   if(metric)metric.textContent='Unavailable';
+   const label=document.getElementById('overviewCaseStudyLabel');if(label)label.textContent='Project data could not load. Refresh workspace to retry.';
+ }});
+ select.addEventListener('change',updateOverview);
+})();
