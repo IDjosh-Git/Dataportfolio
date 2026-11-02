@@ -1,0 +1,59 @@
+/* Final, shared answer typography: public assistant and standalone AI Q&A.
+   Only assistant-generated content receives these styles; user messages stay untouched. */
+.ai-message.bot.ai-rich,
+.qa-page #qaAIAnswer.ai-rich:not([hidden]) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.7;
+}
+.ai-rich p { margin: 0 0 .75em; }
+.ai-rich p:last-child { margin-bottom: 0; }
+.ai-rich h4 {
+  margin: 1.05em 0 .45em;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -.012em;
+}
+.ai-rich h4:first-child { margin-top: 0; }
+.ai-rich ul, .ai-rich ol {
+  margin: .4em 0 .95em;
+  padding-inline-start: 1.35em;
+  list-style-position: outside;
+}
+.ai-rich ul { list-style-type: disc; }
+.ai-rich ol { list-style-type: decimal; }
+.ai-rich li { margin: .3em 0; padding-inline-start: .1em; }
+.ai-rich li::marker { color: var(--site-accent, var(--theme-accent, currentColor)); }
+.ai-rich strong { color: inherit; font-weight: 750; }
+.ai-rich em { font-style: italic; }
+.ai-rich a { color: var(--site-accent, var(--theme-accent, currentColor)); text-decoration: underline; text-underline-offset: .17em; }
+.ai-rich a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+.ai-rich :not(pre) > code {
+  font-size: .87em;
+  padding: .12em .33em;
+  border-radius: .35em;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.ai-rich pre {
+  margin: .65em 0 .95em;
+  padding: .85em .95em;
+  border-radius: .75em;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  font: .85em/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 11%, transparent);
+}
+.ai-rich pre code { font: inherit; white-space: inherit; }
+.ai-rich hr { border: 0; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); margin: .95em 0; }
+@media(max-width:480px) {
+  .ai-rich ul, .ai-rich ol { padding-inline-start: 1.18em; }
+  .ai-rich pre { font-size: .81em; padding: .65em .7em; }
+}

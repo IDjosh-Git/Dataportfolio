@@ -16,7 +16,7 @@
   try{const response=await fetch(api+'/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc,created_at.asc',{headers:{apikey:key,Accept:'application/json'},signal:AbortSignal.timeout(9000)});if(response.ok){const data=await response.json();if(Array.isArray(data))published=data}}catch(_){/* fallback shown */}
   return {projects:published.length?published:fallback,remoteAvailable:published.length>0};
  }
- function safeImage(container,p){container.replaceChildren();if(p.cover_path){const image=new Image();image.alt=p.title+' — project preview';image.decoding='async';image.onload=()=>{};image.onerror=()=>{image.remove();container.append(create('div','case-media-fallback','DATA / INSIGHT'))};image.src=readURL(p.cover_path);container.append(image)}else container.append(create('div','case-media-fallback','DATA / INSIGHT'))}
+ function safeImage(container,p){container.replaceChildren();if(p.cover_path){const image=new Image();image.alt=p.title+' — project preview';image.decoding='async';image.loading='eager';image.fetchPriority='high';image.onerror=()=>{image.remove();container.append(create('div','case-media-fallback','DATA / INSIGHT'))};image.src=readURL(p.cover_path);container.append(image)}else container.append(create('div','case-media-fallback','DATA / INSIGHT'))}
  function showDetails(p,projects){
   document.title=p.title+' | Case study · Idowu Joshua';
   const canonical=document.querySelector('link[rel=canonical]');
@@ -82,7 +82,7 @@
    if(p[name]){description.append(create('h3','',title));description.append(create('p','',clarify(p[name])))}
   }
   const links=$('caseLinks');links.replaceChildren();
-  const actions=[[p.report_path?readURL(p.report_path):'', 'Open report ↗'],[p.external_url||'', 'View live project ↗']];
+  const actions=[[p.report_path?readURL(p.report_path):'', 'View report ↗'],[p.external_url||'', 'View live project ↗']];
   actions.forEach(([url,label])=>{const dest=hrefExternal(url);if(!dest)return;const link=create('a','case-action case-action-outline',label);link.href=dest;link.target='_blank';link.rel='noopener noreferrer';links.append(link)});
   if(!links.children.length)links.append(create('p','case-empty','Report or live demo links have not been added to this project.'));
   safeImage($('caseHeroMedia'),p);
@@ -91,10 +91,7 @@
   $('caseRelated').hidden=!other.length;
   $('caseDetail').hidden=false;$('caseLoading').hidden=true;
  }
- function markTheme(){let palette=document.documentElement.dataset.palette||'wine';$('caseBrandIcon').src='assets/portfolio-mark-'+palette+'.svg'}
- window.addEventListener('portfolio-palette-change',markTheme);
- window.addEventListener('storage',markTheme);
- markTheme();
+ // The monogram is styled through shared palette tokens; no redundant image swapping.
  window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;if(max>0)$('caseProgress').style.width=Math.min(100,scrollY/max*100)+'%'},{passive:true});
  if(!/^[0-9a-f-]{36}$/i.test(id)){toggleNotFound('This project link is invalid. Return to the portfolio to choose a project.');return}
  loadData().then(({projects})=>{const p=projects.find(q=>String(q.id)===id);if(p)showDetails(p,projects);else toggleNotFound()}).catch(()=>toggleNotFound('Could not load this case study right now. Please return to the portfolio and try again.'));

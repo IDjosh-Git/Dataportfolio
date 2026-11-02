@@ -3,25 +3,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1311"><meta name="description" content="Explore the full dashboard and analytics project case study, tools and implementation details.">
 <title>Case study | Data Analytics Portfolio</title>
-<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{visibility:hidden!important}</style><script src="site-palette-bootstrap.js?v=6c0688db53cb" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=6c0688db53cb" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
 <link rel="icon" id="themeFavicon" href="assets/portfolio-mark-wine.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com" rel="preconnect"><link href="https://fonts.gstatic.com" crossorigin rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site-palette.css?v=bc16ec8e1dc2"><link rel="stylesheet" href="solara-theme.css?v=617c76d715c6"><link rel="stylesheet" href="case-study.css?v=6518b2c5636d"><link rel="stylesheet" href="case-navigation-premium.css?v=96753b97957f">
-<link rel="stylesheet" href="solara-case-contrast.css?v=fd2ed5f69945">
-<link rel="stylesheet" href="design-system-release.css?v=dd93f4dcecb2"/>
-<link rel="stylesheet" href="portfolio-quality-pass.css?v=034f731f064e"/>
-<link rel="stylesheet" href="visual-direction-2026.css?v=9605619f2c93"/>
-<link rel="stylesheet" href="portfolio-feature-polish.css?v=3d413facb6e1">
-<link rel="stylesheet" href="visitor-reviews.css?v=d9cf926513dc">
-<link rel="stylesheet" href="agency-theme.css?v=787cc5736629"/>
-<link rel="stylesheet" href="cards-system-2026.css?v=52f1b9c87895"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio-case.css?v=fb1e14770045" />
+
+
+
+
+
+
+
+
 <link rel="canonical" href="https://idjoshportfolio.vercel.app/case-study.html"/>
-<link rel="stylesheet" href="portfolio-audit-2026.css?v=cdafc6bbc86c"/>
-</head><body>
+
+</head><body><div class="site-load-indicator" aria-hidden="true"><span></span></div>
 <a class="case-skip" href="#caseMain">Skip to project details</a>
 <div class="case-scroll-progress" id="caseProgress" aria-hidden="true"></div>
-<header class="case-site-nav"><a class="case-brand" href="index.html#projects" aria-label="Return to portfolio"><img id="caseBrandIcon" src="assets/portfolio-mark-wine.svg" alt="" width="35" height="35"><span>PORTFOLIO <small>/ CASE STUDIES</small></span></a><nav aria-label="Case study navigation"><a class="case-nav-return" href="index.html#projects">← All projects</a></nav></header>
+<header class="case-site-nav"><a class="case-brand" href="index.html#projects" aria-label="Return to portfolio"><span class="case-brand-monogram" aria-hidden="true"><span class="brand-initials" aria-hidden="true">IJ<span class="brand-period">.</span></span></span><span>IDOWU JOSHUA <small>/ CASE STUDIES</small></span></a><nav aria-label="Case study navigation"><a class="case-nav-return" href="index.html#projects">← All projects</a></nav></header>
 <main id="caseMain" tabindex="-1">
 <div class="case-loading" id="caseLoading" role="status">Loading case study…</div>
 <div id="caseDetail" hidden>
@@ -31,7 +31,7 @@
 <div class="case-content-grid"><aside class="case-sidebar"><span>THE CASE STUDY</span><nav aria-label="Sections on this page"><a href="#caseOverview">01 / Overview</a><a href="#caseFacts">02 / Project facts</a><a href="#caseNarrative">03 / Project detail</a><a href="#caseStack">04 / Tools &amp; links</a></nav><a class="case-back-inline" href="index.html#projects">← Back to projects</a></aside>
 <div class="case-story"><section class="case-section" id="caseOverview"><div class="case-section-label">01 — CONTEXT</div><h2>Project overview.</h2><p id="caseOverviewText"></p></section>
 <section class="case-section" id="caseFacts"><div class="case-section-label">02 — PROJECT FACTS</div><h2>Project information.</h2><dl class="case-facts-grid" id="caseFactsList"></dl><p class="case-facts-note">Only information recorded for this portfolio project is shown. Client relationships, data provenance, deployment outcomes and real-time refresh are not assumed.</p></section>
-<section class="case-section" id="caseNarrative"><div class="case-section-label">02 — IMPLEMENTATION</div><h2>Approach and project detail.</h2><div id="caseDescription" class="case-description"></div></section>
+<section class="case-section" id="caseNarrative"><div class="case-section-label">03 — IMPLEMENTATION</div><h2>Approach and project detail.</h2><div id="caseDescription" class="case-description"></div></section>
 <section class="case-section" id="caseTestimonial" hidden><div class="case-section-label">CLIENT PERSPECTIVE</div><h2>What the client says.</h2><p id="caseReviewEmpty" class="case-empty">No client testimonial has been published for this project yet.</p><blockquote class="case-review-card" id="caseReviewCard" hidden><span aria-hidden="true" class="case-quote-mark">“</span><p id="caseReviewText"></p><footer><span class="case-review-avatar" id="caseReviewAvatar" aria-hidden="true"></span><span><strong id="caseReviewAuthor"></strong><small id="caseReviewAttribution"></small></span></footer></blockquote></section>
 <section class="case-section visitor-reviews" id="visitorReviews" aria-labelledby="visitorReviewsHeading">
 <div class="case-section-label">COMMUNITY FEEDBACK</div><h2 id="visitorReviewsHeading">Rate this project.</h2>
@@ -49,11 +49,12 @@
 <p id="visitorReviewsStatus" class="visitor-hint" role="status" aria-live="polite">Loading visitor reviews…</p><div id="visitorReviewList" class="visitor-review-list"></div><button type="button" id="visitorMore" class="visitor-more" hidden>Load more reviews</button>
 </section>
 <section class="case-section" id="casePromptSection" hidden><div class="case-section-label">BEHIND THE BUILD</div><h2>Project prompt.</h2><p>Instructions used in creating this project.</p><details class="case-prompt-drawer"><summary>View project prompt</summary><pre><code id="casePromptText"></code></pre></details><button type="button" class="case-action case-action-outline" id="caseCopyPrompt">Copy prompt</button><span id="caseCopyStatus" role="status" aria-live="polite"></span></section>
-<section class="case-section" id="caseStack"><div class="case-section-label">03 — DELIVERY</div><h2>Tools &amp; project links.</h2><div class="case-tech-list" id="caseTools"></div><div class="case-links" id="caseLinks"></div></section></div></div>
+<section class="case-section" id="caseStack"><div class="case-section-label">04 — DELIVERY</div><h2>Tools &amp; project links.</h2><div class="case-tech-list" id="caseTools"></div><div class="case-links" id="caseLinks"></div></section></div></div>
 <section class="case-next" id="caseRelated"><span>CONTINUE EXPLORING</span><h2>More work, more perspective.</h2><div id="caseRelatedList"></div></section>
 </div>
 <section class="case-not-found" id="caseNotFound" hidden><span>CASE STUDY</span><h1>Project not found.</h1><p>This project is not available in the published portfolio. It may have been unpublished or the link may be incorrect.</p><a class="case-action case-action-primary" href="index.html#projects">Explore available projects ↗</a></section>
 </main><footer class="case-footer"><a href="index.html">Portfolio home</a><span>Data analytics • Dashboard design • Business intelligence</span><a href="index.html#contact">Let's talk ↗</a></footer>
-<script src="ui-enhancements.js?v=a5dd87ca9de6" defer></script><script src="owner-palette.js?v=2251c40de1e9" defer></script><script src="case-study.js?v=5f1f0592dbbf" defer></script><script src="visitor-reviews.js?v=37b48b583f7c" defer></script>
+<script src="ui-enhancements.js?v=a5dd87ca9de6" defer></script><script src="owner-palette.js?v=2251c40de1e9" defer></script><script src="case-study.js?v=80b9e4940b95" defer></script><script src="visitor-reviews.js?v=37b48b583f7c" defer></script>
 
+<script src="portfolio-motion.js?v=e16b6eda8360" defer></script>
 </body></html>

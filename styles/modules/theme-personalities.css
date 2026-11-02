@@ -1,0 +1,38 @@
+/* Four signature motion languages. data-theme remains the existing light/dark contract. */
+:root{--persona-ease:cubic-bezier(.16,1,.3,1);--persona-speed:360ms;--persona-glow:var(--accent-color,var(--site-accent,#7c73ec));--persona-radius:18px}
+html[data-design-theme="solara"]{--persona-ease:cubic-bezier(.2,.8,.2,1);--persona-speed:230ms;--persona-glow:#3b82f6}
+html[data-design-theme="wine"]{--persona-ease:cubic-bezier(.25,1,.5,1);--persona-speed:800ms;--persona-glow:#b87587}
+html[data-design-theme="hercules"]{--persona-ease:cubic-bezier(.3,0,.05,1);--persona-speed:130ms;--persona-glow:#ed9e35;--persona-radius:10px}
+html[data-design-theme="unified"]{--persona-ease:cubic-bezier(.16,1,.3,1);--persona-speed:380ms;--persona-glow:#8377f6}
+/* Scoped accents are layered over the original palettes and inherit their contrast modes. */
+html[data-design-theme] .service-card,html[data-design-theme] .profile-card,html[data-design-theme] .project-card{position:relative;transition:transform var(--persona-speed) var(--persona-ease),box-shadow var(--persona-speed) var(--persona-ease),border-color var(--persona-speed) ease;isolation:isolate}
+@media(hover:hover) and (pointer:fine){
+html[data-design-theme="solara"] .service-card:hover,html[data-design-theme="solara"] .profile-card:hover{transform:translateY(-3px);box-shadow:0 0 20px rgba(59,130,246,.15),0 12px 32px rgba(59,130,246,.06)}
+html[data-design-theme="wine"] .service-card:hover,html[data-design-theme="wine"] .profile-card:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 20px 48px color-mix(in srgb,var(--persona-glow) 15%,transparent)}
+html[data-design-theme="hercules"] .service-card:hover,html[data-design-theme="hercules"] .profile-card:hover{transform:translate(3px,-4px) scale(1.006);box-shadow:-6px 7px 0 color-mix(in srgb,var(--persona-glow) 38%,transparent);border-color:var(--persona-glow)}
+html[data-design-theme="unified"] .service-card:hover,html[data-design-theme="unified"] .profile-card:hover{transform:translateY(-4px) scale(1.008);box-shadow:0 14px 40px color-mix(in srgb,var(--persona-glow) 12%,transparent)}
+}
+/* Cursor spotlight: a single layered pseudo-element rather than per-frame DOM repaint. */
+html[data-design-theme="solara"] .service-card::after,html[data-design-theme="solara"] .profile-card::after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;z-index:2;opacity:0;background:radial-gradient(260px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(59,130,246,.13),transparent 75%);transition:opacity .24s ease}
+html[data-design-theme="solara"] .service-card:hover::after,html[data-design-theme="solara"] .profile-card:hover::after{opacity:1}
+html[data-design-theme="solara"] .service-card{border-image:none}
+html[data-design-theme="wine"] .service-card strong,html[data-design-theme="wine"] .service-card h3{letter-spacing:-.035em}
+html[data-design-theme="wine"] .service-card.is-persona-visible{animation:wineEditorialReveal 850ms var(--persona-ease) both}
+html[data-design-theme="wine"] .service-card.is-persona-visible strong{animation:wineTypeUp 850ms var(--persona-ease) both}
+html[data-design-theme="hercules"] .service-card.is-persona-visible{animation:herculesSnap 320ms steps(4,end) both}
+html[data-design-theme="solara"] .service-card.is-persona-visible{animation:solaraSlide 420ms cubic-bezier(.18,.8,.18,1) both}
+html[data-design-theme="unified"] .service-card.is-persona-visible{animation:unifiedRise 500ms var(--persona-ease) both}
+@keyframes solaraSlide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes wineEditorialReveal{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wineTypeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes herculesSnap{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes unifiedRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* Live features are non-invasive and never displace essential content. */
+.persona-live{position:relative;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--text-color,var(--site-text,inherit));font-size:12px;font-weight:600;line-height:1.4}
+.persona-live .persona-marker{width:7px;height:7px;flex:none;border-radius:50%;background:var(--persona-glow);box-shadow:0 0 0 3px color-mix(in srgb,var(--persona-glow) 15%,transparent)}
+.persona-live .persona-button:focus-visible{outline:2px solid var(--persona-glow);outline-offset:3px}
+html:not([data-design-theme="hercules"]) .persona-hercules,html:not([data-design-theme="unified"]) .persona-unified,html:not([data-design-theme="wine"]) .persona-wine{display:none!important}
+.persona-wine-quote{max-width:42ch;font-style:italic;opacity:.85;transition:opacity .5s ease,transform .5s var(--persona-ease)}
+html[data-design-theme="wine"] .services-section,html[data-design-theme="wine"] #services{--wine-parallax:0px;background-position:center calc(50% + var(--wine-parallax))}
+@media(prefers-reduced-motion:reduce){html[data-design-theme] .service-card,html[data-design-theme] .profile-card,html[data-design-theme] .project-card,html[data-design-theme] .service-card strong{animation:none!important;transition:none!important;transform:none!important}html[data-design-theme="solara"] .service-card::after,html[data-design-theme="solara"] .profile-card::after{display:none}}
+@media(max-width:600px){.persona-live{font-size:11px;gap:6px}html[data-design-theme] .service-card{max-width:100%;min-width:0}}

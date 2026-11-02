@@ -1,5 +1,5 @@
 {
-  "release": "2026.10.24.2",
-  "changes": "Theme-aware YouTube showcase: all four portfolio palettes and light/dark modes, including cards, filters, controls, and player lightbox.",
-  "notes": "Retains bento/masonry layout, video publishing, and accessible motion. CSS uses existing site-palette variables for instant toggle without JS re-render."
+  "release": "2026.11.02.skills-studio",
+  "changes": "Skills Studio refresh: unique theme-aware category gradients, modern responsive public capability cards, streamlined admin editor with counts and category previews, shared taxonomy, reduced-motion support, preserved verified owner writes.",
+  "notes": "Retains all five palettes and light/dark modes, with no database schema or environment changes. Previous YouTube and homepage improvements remain included."
 }

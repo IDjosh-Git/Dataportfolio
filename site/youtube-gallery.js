@@ -36,20 +36,17 @@
   const dialogPrev = $('#cinemaDialogPrev');
   const dialogNext = $('#cinemaDialogNext');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const scriptVersion = '2026.10.24-cinema';
+  const scriptVersion = '2026.11.02-gallery-refined';
   const ytWatch = id => `https://www.youtube.com/watch?v=${id}`;
   const ytPoster = (id, size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
   let videos = [];
   let visible = [];
   let category = 'all';
   let view = 'grid';
-  let masonryObserver = null;
   let activeIndex = 0;
   let opener = null;
   let animatingClose = false;
   let scrollQueued = false;
-  let resizeQueued = false;
   let revealObserver = null;
   let loadFailed = false;
 
@@ -116,8 +113,9 @@
     const img = el('img', 'cinema-poster__image');
     img.alt = '';
     img.decoding = 'async';
-    img.loading = isHero ? 'eager' : 'lazy';
-    if (isHero) img.fetchPriority = 'high';
+    // Gallery is below the first viewport; defer thumbnails until near view.
+    img.loading = 'lazy';
+    img.fetchPriority = isHero ? 'auto' : 'low';
     const variants = isHero ? ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault'] : ['sddefault', 'hqdefault', 'mqdefault'];
     let index = 0;
     let finished = false;
@@ -138,7 +136,7 @@
   }
   function poster(video, isHero = false) {
     const wrapper = el('span', 'cinema-poster');
-    wrapper.append(el('span', 'cinema-poster__fallback', 'ID / PLAY THE STORY'), posterImage(video, isHero));
+    wrapper.append(posterImage(video, isHero));
     return wrapper;
   }
   function playIcon(className = '') {
@@ -166,9 +164,9 @@
       const dx = start.left + start.width / 2 - finish.left - finish.width / 2;
       const dy = start.top + start.height / 2 - finish.top - finish.height / 2;
       $('.cinema-dialog__panel', dialog).animate([
-        {transform: `translate3d(${dx}px,${dy}px,0) scale(${scaleX},${scaleY})`, opacity: .55, filter: 'brightness(.65)'},
-        {transform: 'translate3d(0,0,0) scale(1)', opacity: 1, filter: 'brightness(1)'}
-      ], {duration: 540, easing: 'cubic-bezier(.16,1,.3,1)'});
+        {transform: `translate3d(${dx}px,${dy}px,0) scale(${scaleX},${scaleY})`, opacity: .6},
+        {transform: 'translate3d(0,0,0) scale(1)', opacity: 1}
+      ], {duration: 320, easing: 'cubic-bezier(.16,1,.3,1)'});
     }
   }
   function buildPlayer() {
@@ -225,12 +223,6 @@
   function createFeature(video, index) {
     const card = el('article', 'cinema-feature__card cinema-enter');
     card.style.setProperty('--enter-delay', '70ms');
-    const bloom = el('span', 'cinema-feature__bloom');
-    bloom.setAttribute('aria-hidden','true');
-    const bloomImage = posterImage(video, true);
-    bloomImage.loading = 'lazy';
-    bloomImage.fetchPriority = 'low';
-    bloom.append(bloomImage);
     const button = el('button', 'cinema-feature__button');
     button.type = 'button';
     button.setAttribute('aria-label', `Play featured video: ${video.title}`);
@@ -247,7 +239,7 @@
     content.append(overline, title, desc, action);
     button.append(photo, scrim, top, content);
     button.addEventListener('click', () => play(video, index, button));
-    card.append(bloom, button);
+    card.append(button);
     return card;
   }
   function createQueueItem(video, index) {
@@ -266,7 +258,6 @@
   function createTile(video, index) {
     const article = el('article', 'cinema-tile cinema-enter');
     article.style.setProperty('--enter-delay', `${Math.min(index, 8) * 48}ms`);
-    if (index % 7 === 1) article.classList.add('cinema-tile--wide');
     const inside = el('div', 'cinema-tile__inside');
     const visual = el('button', 'cinema-tile__visual');
     visual.type = 'button';
@@ -322,7 +313,6 @@
   function render() {
     const query = (search.value || '').trim().toLocaleLowerCase();
     visible = videos.filter(v => (category === 'all' || v.category === category) && (!query || [v.title,v.description,v.category].some(s => s.toLocaleLowerCase().includes(query))));
-    if (masonryObserver) masonryObserver.disconnect();
     if (revealObserver) revealObserver.disconnect();
     feature.replaceChildren(); queue.replaceChildren(); grid.replaceChildren();
     grid.scrollLeft = 0;
@@ -348,7 +338,6 @@
     grid.append(fragment);
     setStatus(`${visible.length} ${visible.length === 1 ? 'film' : 'films'} in this collection`);
     setupReveals();
-    setupMasonry();
     updateFilmstrip();
   }
   clearFilters.addEventListener('click', () => {category = 'all';search.value='';drawFilters();render();search.focus();});
@@ -365,33 +354,6 @@
     }, {rootMargin:'0px 0px 50px 0px',threshold:.07});
     elements.forEach(item => revealObserver.observe(item));
   }
-  function reflowMasonry() {
-    resizeQueued = false;
-    if (view !== 'grid') return;
-    const computed = getComputedStyle(grid);
-    const row = parseFloat(computed.gridAutoRows);
-    const gap = parseFloat(computed.rowGap) || 0;
-    if (!row) return;
-    for (const tile of grid.children) {
-      const inside = $('.cinema-tile__inside',tile);
-      if (!inside) continue;
-      tile.style.gridRowEnd = `span ${Math.max(1, Math.ceil((inside.getBoundingClientRect().height + gap)/(row + gap)))}`;
-    }
-  }
-  function scheduleMasonry() {
-    if (resizeQueued) return;
-    resizeQueued = true;
-    requestAnimationFrame(reflowMasonry);
-  }
-  function setupMasonry() {
-    if (masonryObserver) masonryObserver.disconnect();
-    masonryObserver = 'ResizeObserver' in window ? new ResizeObserver(scheduleMasonry) : null;
-    for (const tile of grid.children) {
-      const inside = $('.cinema-tile__inside',tile);
-      if (inside) masonryObserver?.observe(inside);
-    }
-    scheduleMasonry();
-  }
   function setView(nextView) {
     if (nextView !== 'grid' && nextView !== 'filmstrip') return;
     view = nextView;
@@ -401,8 +363,6 @@
       btn.classList.toggle('is-active',selected);
       btn.setAttribute('aria-pressed',String(selected));
     });
-    if (view === 'grid') {grid.querySelectorAll('.cinema-tile').forEach(tile=>tile.style.gridRowEnd='');scheduleMasonry();}
-    else {grid.querySelectorAll('.cinema-tile').forEach(tile=>tile.style.gridRowEnd='');}
     grid.scrollLeft = 0;
     updateFilmstrip();
   }
@@ -430,42 +390,14 @@
   }
   function scheduleFilmstrip() {if (!scrollQueued) {scrollQueued=true;requestAnimationFrame(updateFilmstrip);}}
   grid.addEventListener('scroll',scheduleFilmstrip,{passive:true});
-  function advance(direction) {grid.scrollBy({left:scrollStep()*direction,behavior:reducedMotion.matches?'instant':'smooth'});scheduleFilmstrip();}
+  function advance(direction) {grid.scrollBy({left:scrollStep()*direction,behavior:reducedMotion.matches?'auto':'smooth'});scheduleFilmstrip();}
   prev.addEventListener('click',()=>advance(-1));
   next.addEventListener('click',()=>advance(1));
   grid.addEventListener('keydown',event=>{
     if (event.target!==grid || view!=='filmstrip') return;
     if (event.key==='ArrowRight'||event.key==='ArrowLeft') {event.preventDefault();advance(event.key==='ArrowRight'?1:-1);}
   });
-  window.addEventListener('resize',()=>{scheduleFilmstrip();scheduleMasonry();},{passive:true});
-
-  /* Physically-based, pointer-only tilt; changes transform variables without causing layout. */
-  if (finePointer.matches && !reducedMotion.matches) {
-    let lastTile = null;
-    let pointerFrame = 0;
-    let pointerEvent = null;
-    grid.addEventListener('pointermove',event => {
-      const tile = event.target.closest('.cinema-tile');
-      if (lastTile && tile !== lastTile) resetTilt(lastTile);
-      lastTile=tile;
-      if (!tile) return;
-      pointerEvent=event;
-      if (pointerFrame) return;
-      pointerFrame=requestAnimationFrame(()=>{
-        pointerFrame=0;
-        if (!lastTile || !pointerEvent) return;
-        const rect=lastTile.getBoundingClientRect();
-        const x=(pointerEvent.clientX-rect.left)/Math.max(1,rect.width)-.5;
-        const y=(pointerEvent.clientY-rect.top)/Math.max(1,rect.height)-.5;
-        lastTile.style.setProperty('--tilt-x',`${(-y*5).toFixed(2)}deg`);
-        lastTile.style.setProperty('--tilt-y',`${(x*5).toFixed(2)}deg`);
-        lastTile.style.setProperty('--pointer-x',`${(x+.5)*100}%`);
-        lastTile.style.setProperty('--pointer-y',`${(y+.5)*100}%`);
-      });
-    },{passive:true});
-    function resetTilt(tile) {tile.style.removeProperty('--tilt-x');tile.style.removeProperty('--tilt-y');}
-    grid.addEventListener('pointerleave',()=>{if (lastTile) resetTilt(lastTile);lastTile=null;});
-  }
+  window.addEventListener('resize',scheduleFilmstrip,{passive:true});
 
   async function fetchJson(path) {
     const controller = new AbortController();

@@ -8,6 +8,8 @@
   const addButton = byId('addSkillRow');
   const saveButton = byId('saveSkillsButton');
   const status = byId('skillsSaveStatus');
+  const taxonomy = window.PortfolioSkills;
+  if (!taxonomy) { console.error('Skills taxonomy failed to load.'); return; }
   function announce(message, error = false) {
     status.hidden = false;
     status.textContent = message;
@@ -24,13 +26,28 @@
     return button;
   }
 
+  function updateCategory(row) {
+    const category = row.querySelector('.skill-category').value || taxonomy.infer(row.querySelector('.skill-name').value);
+    const badge = row.querySelector('.skill-category-preview');
+    row.dataset.skillTone = taxonomy.info(category).tone;
+    badge.textContent = category;
+    badge.title = 'Public category: ' + category;
+    row.querySelector('.skill-description')?.setAttribute('aria-label', 'Professional application for ' + (row.querySelector('.skill-name').value.trim() || 'new skill'));
+  }
+  function updateSummary() {
+    const rows = [...list.querySelectorAll('.skill-editor-row')];
+    byId('skillsCount').textContent = String(rows.length);
+    byId('skillsCategoryCount').textContent = String(new Set(rows.map(row => row.querySelector('.skill-category').value || taxonomy.infer(row.querySelector('.skill-name').value))).size);
+  }
   function refreshPositions() {
     [...list.children].forEach((row, index, rows) => {
       row.querySelector('.skill-row-number').textContent = String(index + 1).padStart(2, '0');
       row.querySelector('.skill-up').disabled = index === 0;
       row.querySelector('.skill-down').disabled = index === rows.length - 1;
       row.querySelector('.skill-name').setAttribute('aria-label', `Skill ${index + 1} name`);
+      updateCategory(row);
     });
+    updateSummary();
   }
 
   function createRow(name = '', description = '', metadata = {}) {
@@ -60,7 +77,10 @@
     );
     controls.children[0].classList.add('skill-up');
     controls.children[1].classList.add('skill-down');
-    heading.append(number, controls);
+    const categoryPreview = document.createElement('span');
+    categoryPreview.className = 'skill-category-preview';
+    categoryPreview.setAttribute('aria-label', 'Selected public category');
+    heading.append(number, categoryPreview, controls);
     const nameLabel = document.createElement('label');
     const nameTitle = document.createElement('span');
     nameTitle.textContent = 'Skill name';
@@ -93,6 +113,10 @@
       const option = document.createElement('option'); option.value = label === 'Automatic' ? '' : label; option.textContent = label;
       categoryInput.append(option);
     }
+    // Preserve pre-existing/custom categories even if they are not in the presets.
+    if (metadata.category && ![...categoryInput.options].some(option => option.value === metadata.category)) {
+      const custom = document.createElement('option'); custom.value = metadata.category; custom.textContent = metadata.category; categoryInput.append(custom);
+    }
     categoryInput.value = metadata.category || '';
     categoryLabel.append(categoryInput);
     const proficiencyLabel = document.createElement('label'); proficiencyLabel.textContent = 'Proficiency (0–100, optional)';
@@ -107,7 +131,15 @@
     for (const control of [nameInput, categoryInput, proficiencyInput, iconInput]) {
       control.addEventListener('input', () => { control.setCustomValidity(''); if (!control.checkValidity()) control.reportValidity(); });
     }
-    row.append(heading, nameLabel, categoryLabel, proficiencyLabel, iconLabel, descriptionLabel);
+    const primaryFields = document.createElement('div');
+    primaryFields.className = 'skill-primary-fields';
+    primaryFields.append(nameLabel, categoryLabel);
+    const detailFields = document.createElement('div');
+    detailFields.className = 'skill-detail-fields';
+    detailFields.append(proficiencyLabel, iconLabel);
+    row.append(heading, primaryFields, descriptionLabel, detailFields);
+    nameInput.addEventListener('input', () => { updateCategory(row); updateSummary(); });
+    categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
     list.appendChild(row);
     refreshPositions();
     return row;

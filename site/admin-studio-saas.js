@@ -16,7 +16,7 @@ function init(){if(!$('adminPanel'))return;
  skills();window.addEventListener('portfolio-admin-session-ready',()=>{skills();void updateReviews()});
  window.addEventListener('portfolio-skills-updated',skills);
  $('studioNewSkill')?.addEventListener('click',()=>{go('skills');$('addSkillRow')?.click();$('skillEditorRows')?.lastElementChild?.querySelector('input')?.focus()});
- const toggle=()=>{const choice=[document.querySelector('[data-toggle-theme]'),$('themeToggle'),$('ownerThemeToggle'),document.querySelector('[aria-label="Toggle theme"]')].find(Boolean);
+ const toggle=()=>{const choice=[document.querySelector('[data-theme-switch]')].find(Boolean);
    if(choice)choice.click();else message('Use the existing light/dark control to change appearance.',true)};
  $('studioToggleTheme')?.addEventListener('click',toggle);$('studioSettingsTheme')?.addEventListener('click',toggle);
  function refresh(){if(confirm('Reload the workspace? Any unsaved edits will be lost.'))location.reload()}

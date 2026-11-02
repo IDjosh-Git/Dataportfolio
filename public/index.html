@@ -9,7 +9,7 @@
 <meta content="Data Analyst, Power BI Developer, business intelligence, analytics dashboards, DAX" name="keywords"/>
 <meta content="#0b070a" name="theme-color"/>
 <script>if ((new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'||new URLSearchParams(location.search).get('type')==='recovery')&&location.pathname!='/reset-password.html')location.replace('/reset-password.html'+location.search+location.hash);</script>
-<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='solara';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{visibility:hidden!important}</style><script src="site-palette-bootstrap.js?v=6c0688db53cb" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='solara';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=6c0688db53cb" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
 <link rel="canonical" href="https://idjoshportfolio.vercel.app/"/>
 <meta property="og:url" content="https://idjoshportfolio.vercel.app/"/>
 <meta property="og:image" content="https://idjoshportfolio.vercel.app/assets/portfolio-social-card.png"/>
@@ -26,904 +26,77 @@
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<style>
-    * { box-sizing: border-box; }
-    :root{
-      --bg:#faf5f8;
-      --bg-soft:#f9eff5;
-      --navy:#1d0b17;
-      --navy-2:#291121;
-      --navy-3:#3a192e;
-      --white:#ffffff;
-      --text:#26131f;
-      --text-2:#56324a;
-      --muted:#985781;
-      --line:#eedfe9;
-      --primary:#da7bb9;
-      --primary-2:#d979b7;
-      --cyan:#d23e61;
-      --teal:#a52744;
-      --green:#b53266;
-      --card:#ffffff;
-      --shadow:0 24px 70px rgba(38,19,31,.12);
-      --shadow-soft:0 14px 40px rgba(38,19,31,.08);
-      --radius-xl:34px;
-      --radius-lg:24px;
-      --radius-md:18px;
-      --container:1200px;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-    html{scroll-behavior:smooth;}
-    body{
-      margin:0;
-      position:relative;
-      isolation:isolate;
-      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-      color:var(--text);
-      background:linear-gradient(180deg,var(--theme-surface) 0%,var(--theme-surface) 100%);
-      overflow-x:hidden;
-    }
-
-    main{
-      position:relative;
-      z-index:2;
-    }
-    a{text-decoration:none;color:inherit;}
-    img{max-width:100%;display:block;}
-    button,input,select{font:inherit;}
-    button{cursor:pointer;}
-
-    .container{width:min(var(--container),calc(100% - 28px));margin:0 auto;}
-
-    .progress-bar{
-      position:fixed;top:0;left:0;height:3px;width:0%;
-      background:linear-gradient(90deg,var(--cyan),var(--primary),var(--primary-2));
-      z-index:1000;
-    }
-
-    .top-bg{
-      position:absolute;inset:0 0 auto 0;height:860px;z-index:0;
-      pointer-events:none;
-      background:
-        radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--theme-accent-2) 24.0%, transparent), transparent 24rem),
-        radial-gradient(circle at 10% 20%, color-mix(in srgb, var(--theme-accent-2) 14.0%, transparent), transparent 18rem),
-        linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);
-    }
-
-    .bg-grid{
-      position:absolute;inset:0 0 auto 0;height:860px;z-index:1;opacity:.18;pointer-events:none;
-      background-image:
-        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-      background-size:44px 44px;
-      mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), transparent 85%);
-    }
-
-    .site-header{
-      position:sticky;top:0;z-index:200;
-      padding:16px 0;
-      background:color-mix(in srgb, var(--theme-bg) 72.0%, transparent);
-      backdrop-filter:blur(18px);
-      border-bottom:1px solid rgba(255,255,255,.06);
-    }
-    .nav-shell{
-      min-height:72px;
-      display:flex;align-items:center;justify-content:space-between;gap:16px;
-      padding:12px 16px;border-radius:24px;
-      background:rgba(255,255,255,.05);
-      border:1px solid rgba(255,255,255,.08);
-      box-shadow:0 12px 34px rgba(0,0,0,.18);
-    }
-    .brand{
-      display:flex;align-items:center;gap:12px;min-width:0;color:var(--white);
-    }
-    .brand-mark{
-      width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
-      font-weight:900;
-      background:linear-gradient(135deg,var(--primary),var(--primary-2));
-      box-shadow:0 12px 28px color-mix(in srgb, var(--theme-accent-2) 35.0%, transparent);
-      flex-shrink:0;
-    }
-    .brand-copy strong,.brand-copy small{display:block;}
-    .brand-copy strong{font-size:.95rem;}
-    .brand-copy small{font-size:.74rem;color:var(--theme-muted);margin-top:2px;}
-
-    .nav-links{display:flex;align-items:center;gap:24px;}
-    .nav-links a{
-      color:var(--theme-ink);font-size:.9rem;font-weight:700;position:relative;
-    }
-    .nav-links a:hover{color:#fff;}
-    .nav-links a::after{
-      content:"";position:absolute;left:0;bottom:-7px;height:2px;width:0;
-      background:linear-gradient(90deg,var(--cyan),var(--primary));
-      transition:width .2s ease;
-    }
-    .nav-links a:hover::after{width:100%;}
-
-    .nav-actions{display:flex;align-items:center;gap:10px;}
-    .menu-btn{
-      display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.05);color:#fff
-    ;}
-    .btn{
-      min-height:48px;padding:0 18px;border-radius:14px;border:1px solid transparent;
-      display:inline-flex;align-items:center;justify-content:center;gap:8px;
-      font-weight:800;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .btn:hover{transform:translateY(-2px);}
-    .btn-primary{
-      color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));
-      box-shadow:0 14px 28px color-mix(in srgb, var(--theme-accent-2) 28.0%, transparent);
-    }
-    .btn-secondary{background:#fff;color:var(--text);border-color:var(--line);}
-    .btn-outline{
-      color:#fff;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)
-    ;}
-    .btn-small{min-height:42px;padding:0 14px;border-radius:12px;font-size:.88rem;}
-    .btn-ghost{
-      color:var(--text);
-      background:var(--theme-surface);border-color:var(--line)
-    ;}
-
-    .mobile-panel{
-      display:none;margin-top:12px;padding:12px;border-radius:18px;
-      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)
-    ;}
-    .mobile-panel a{
-      display:block;padding:12px 10px;border-radius:12px;color:var(--theme-ink);font-weight:700
-    ;}
-    .mobile-panel a:hover{background:rgba(255,255,255,.06);}
-
-    .hero{
-      position:relative;
-      z-index:3;
-      color:var(--white);
-      padding:72px 0 92px;
-    }
-    .hero-grid{
-      position:relative;
-      z-index:4;
-      min-height:690px;
-      display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center
-    ;}
-    .eyebrow{
-      display:inline-block;font-size:.78rem;font-weight:900;letter-spacing:.18em;color:var(--cyan)
-    ;}
-    h1,h2,h3,h4{margin-top:0;letter-spacing:-.04em;line-height:1.08;}
-    .hero h1{
-      margin:18px 0 20px;font-size:clamp(3.2rem,7vw,6.3rem);max-width:780px;line-height:.96
-    ;}
-    .gradient{
-      display:block;
-      background:linear-gradient(90deg,#fff 0%,var(--theme-accent) 34%,var(--theme-accent) 68%,var(--theme-surface-2) 100%);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    }
-    .hero p{
-      margin:0;max-width:760px;color:var(--theme-ink);font-size:1.05rem;line-height:1.9
-    ;}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
-    .hero-links{
-      margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
-      color:var(--theme-muted);font-size:.92rem
-    ;}
-    .hero-links a:hover{color:#fff;}
-
-    .hero-metrics{
-      margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px
-    ;}
-    .metric{
-      padding:18px;border-radius:20px;
-      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)
-    ;}
-    .metric strong,.metric span{display:block;}
-    .metric strong{font-size:1.2rem;}
-    .metric span{margin-top:7px;color:var(--theme-muted);font-size:.82rem;}
-
-    .hero-right{
-      position:relative;
-      z-index:5;
-      display:flex;
-      flex-direction:column;
-      gap:18px;
-      min-width:0;
-    }
-    .profile-card{
-      position:relative;
-      z-index:6;
-      width:100%;
-      padding:20px;
-      border-radius:30px;
-      background:linear-gradient(180deg,#ffffff 0%,var(--theme-surface) 100%);
-      border:1px solid color-mix(in srgb, var(--theme-line) 95.0%, transparent);
-      box-shadow:0 28px 80px color-mix(in srgb, var(--theme-accent-2) 18.0%, transparent);
-      overflow:hidden;
-    }
-    .photo{
-      position:relative;min-height:450px;border-radius:24px;overflow:hidden;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-      background:
-        radial-gradient(circle at 25% 18%, rgba(255,255,255,.11), transparent 22%),
-        radial-gradient(circle at 82% 22%, color-mix(in srgb, var(--theme-accent-2) 18.0%, transparent), transparent 24%),
-        linear-gradient(145deg, color-mix(in srgb, var(--theme-accent-2) 42.0%, transparent), color-mix(in srgb, var(--theme-accent-2) 34.0%, transparent));
-      text-align:center;padding:28px 22px;
-      isolation:isolate;
-    }
-    .photo::before,
-    .photo::after{
-      content:"";position:absolute;border-radius:50%;filter:blur(4px);opacity:.9;z-index:0;
-    }
-    .photo::before{
-      width:120px;height:120px;left:-20px;bottom:36px;
-      background:radial-gradient(circle, rgba(255,255,255,.20), transparent 70%);
-    }
-    .photo::after{
-      width:180px;height:180px;right:-36px;top:-36px;
-      background:radial-gradient(circle, color-mix(in srgb, var(--theme-accent-2) 22.0%, transparent), transparent 68%);
-    }
-    .photo-label{
-      position:absolute;left:18px;top:18px;z-index:1;
-      padding:8px 12px;border-radius:999px;
-      background:color-mix(in srgb, var(--theme-bg) 22.0%, transparent);border:1px solid rgba(255,255,255,.16);
-      color:var(--theme-ink);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-      backdrop-filter:blur(8px);
-    }
-    .photo-badge{
-      position:absolute;right:18px;top:18px;z-index:1;
-      padding:8px 12px;border-radius:999px;
-      background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);
-      color:#ffffff;font-size:.74rem;font-weight:800;
-    }
-    .avatar-shell{
-      position:relative;z-index:1;width:100%;display:flex;justify-content:center;align-items:center;
-      margin-top:22px;
-    }
-    .avatar-shell::before{
-      content:"";position:absolute;width:320px;height:320px;border-radius:50%;
-      background:radial-gradient(circle, rgba(255,255,255,.18), transparent 65%);
-      z-index:-1;
-    }
-    .avatar-ring{
-      width:260px;height:260px;border-radius:50%;padding:10px;
-      background:linear-gradient(135deg, rgba(255,255,255,.95), color-mix(in srgb, var(--theme-surface) 72.0%, transparent));
-      box-shadow:0 24px 50px color-mix(in srgb, var(--theme-accent-2) 25.0%, transparent), inset 0 0 0 1px rgba(255,255,255,.42);
-    }
-    .avatar-frame{
-      width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;
-      background:linear-gradient(180deg, color-mix(in srgb, var(--theme-bg) 10.0%, transparent), color-mix(in srgb, var(--theme-bg) 18.0%, transparent));
-      border:1px solid rgba(255,255,255,.40);
-      position:relative;
-    }
-    #publicProfileImage{
-      width:100%;height:100%;object-fit:cover;display:none;border-radius:50%
-    ;}
-    #publicProfilePlaceholder{padding:24px 20px;display:grid;place-items:center;gap:10px;}
-    #publicProfilePlaceholder strong{
-      display:block;font-size:5.2rem;line-height:1;font-weight:900;letter-spacing:-.08em;color:#ffffff
-    ;}
-    #publicProfilePlaceholder span{
-      display:block;max-width:188px;color:var(--theme-ink);font-size:.82rem;line-height:1.62
-    ;}
-    .photo-note{
-      position:relative;z-index:1;max-width:300px;padding:14px 16px;border-radius:18px;
-      background:color-mix(in srgb, var(--theme-bg) 18.0%, transparent);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);
-    }
-    .photo-note strong,.photo-note span{display:block;}
-    .photo-note strong{font-size:.9rem;color:#fff;}
-    .photo-note span{margin-top:5px;color:var(--theme-ink);font-size:.8rem;line-height:1.55;}
-    .profile-meta{
-      margin-top:18px;padding:4px 4px 2px;display:grid;gap:14px
-    ;}
-    .profile-main{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;}
-    .profile-main h2{margin:0;font-size:1.28rem;color:var(--text);}
-    .profile-main p{margin:6px 0 0;color:var(--text-2);font-size:.92rem;}
-    .meta-pills{display:flex;flex-wrap:wrap;gap:8px;}
-    .status-pill,
-    .mini-pill{
-      padding:9px 12px;border-radius:999px;white-space:nowrap;font-size:.78rem;font-weight:800;
-      border:1px solid rgba(255,255,255,.12)
-    ;}
-    .status-pill{background:var(--theme-surface);color:var(--theme-accent-2);border-color:var(--theme-line);}
-    .mini-pill{background:var(--theme-surface);color:var(--theme-ink);border-color:var(--theme-line);}
-    .profile-highlights{
-      display:grid;grid-template-columns:repeat(3,1fr);gap:10px
-    ;}
-
-    .profile-main > div:first-child{min-width:0;}
-    .profile-main h2,.profile-main p{overflow-wrap:anywhere;}
-    .meta-pills{min-width:0;}
-    .meta-pills .mini-pill{white-space:normal;text-align:center;}
-    .profile-highlights{align-items:stretch;}
-    .highlight-chip{min-width:0;}
-    .highlight-chip strong,.highlight-chip span{overflow-wrap:anywhere;}
-    .photo-note{width:min(100%,320px);}
-    .highlight-chip{
-      padding:12px;border-radius:16px;background:var(--theme-surface);
-      border:1px solid var(--theme-line)
-    ;}
-    .highlight-chip strong,.highlight-chip span{display:block;}
-    .highlight-chip strong{font-size:.9rem;color:var(--text);}
-    .highlight-chip span{margin-top:4px;color:var(--muted);font-size:.77rem;line-height:1.45;}
-    .summary-float{
-      position:relative;
-      z-index:4;
-      width:100%;
-      padding:22px;
-      border-radius:22px;
-      background:linear-gradient(180deg,#ffffff 0%,var(--theme-surface) 100%);
-      border:1px solid var(--line);
-      box-shadow:0 18px 46px color-mix(in srgb, var(--theme-accent-2) 12.0%, transparent);
-    }
-    .summary-float small{color:var(--primary);font-weight:800;}
-    .summary-float h3{margin:10px 0 14px;font-size:1.15rem;color:var(--text);}
-    .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
-    .tag{
-      padding:8px 10px;border-radius:999px;font-size:.78rem;font-weight:800;
-      background:var(--theme-surface);color:var(--theme-ink);border:1px solid var(--theme-line)
-    ;}
-
-    .section{padding:92px 0;}
-    .section-head{
-      margin-bottom:38px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end
-    ;}
-    .section-head h2{margin:12px 0 0;font-size:clamp(2rem,4vw,4rem);}
-    .section-head p{margin:0;color:var(--text-2);line-height:1.9;}
-    .section-head.light h2,.section-head.light p{color:#fff;}
-    .section-head.light p{color:var(--theme-muted);}
+<link rel="stylesheet" href="portfolio-home.css?v=73bbcab77f1d" />
 
 
-    .quick-card,.card,.skill-card,.project,.why-card,.process,.profile-item{min-width:0;}
-    .project h3,.project p,.project-tools{overflow-wrap:anywhere;}
-    .quick-strip{
-      margin-top:0;
-      padding-top:28px;
-      position:relative;
-      z-index:5;
-    }
-    .quick-grid{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:16px
-    ;}
-    .quick-card{
-      padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);
-      box-shadow:var(--shadow-soft)
-    ;}
-    .quick-card .icon{
-      width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
-      background:linear-gradient(135deg, color-mix(in srgb, var(--theme-accent-2) 12.0%, transparent), color-mix(in srgb, var(--theme-accent-2) 10.0%, transparent));
-      color:var(--primary);font-weight:900
-    ;}
-    .quick-card h3{margin:16px 0 10px;font-size:1.05rem;}
-    .quick-card p{margin:0;color:var(--text-2);font-size:.92rem;line-height:1.75;}
 
-    .about-grid{
-      display:grid;grid-template-columns:1.06fr .94fr;gap:20px
-    ;}
-    .card{
-      padding:30px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
-    ;}
-    .card.large{
-      min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;
-      background:
-        radial-gradient(circle at 86% 14%, color-mix(in srgb, var(--theme-accent-2) 10.0%, transparent), transparent 20rem),
-        #fff
-    ;}
-    .card-no{
-      width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
-      background:color-mix(in srgb, var(--theme-accent-2) 9.0%, transparent);color:var(--primary);font-weight:900
-    ;}
-    .card.large .card-no{margin-bottom:auto;}
-    .card h3{margin:22px 0 12px;font-size:1.36rem;}
-    .card p{margin:0;color:var(--text-2);line-height:1.9;}
-    .card ul{margin:12px 0 0;padding-left:18px;color:var(--text-2);line-height:1.8;}
-    .stack{display:grid;gap:20px;}
 
-    .skills-layout{
-      display:grid;grid-template-columns:1.06fr .94fr;gap:20px
-    ;}
-    .skills-grid{
-      display:grid;grid-template-columns:repeat(2,1fr);gap:16px
-    ;}
-    .skill-card{
-      min-height:150px;padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
-    ;}
-    .skill-card span{color:var(--primary);font-weight:900;font-size:.78rem;letter-spacing:.08em;}
-    .skill-card h3{margin:18px 0 8px;font-size:1.05rem;}
-    .skill-card p{margin:0;color:var(--text-2);font-size:.9rem;line-height:1.7;}
-    .tool-bubble-grid{
-      display:flex;flex-wrap:wrap;gap:10px;margin-top:18px
-    ;}
-    .bubble{
-      padding:10px 12px;border-radius:999px;background:var(--theme-surface);border:1px solid var(--theme-line);
-      color:var(--navy-3);font-size:.84rem;font-weight:800
-    ;}
 
-    .projects-zone{
-      background:
-        radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--theme-accent-2) 18.0%, transparent), transparent 26rem),
-        linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
-      color:#fff
-    ;}
-    .project-toolbar{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      justify-content:flex-start;
-      align-items:center;
-      margin-bottom:22px;
-    }
-    .filters{display:flex;flex-wrap:wrap;gap:10px;}
-    .filter-btn{
-      min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
-      color:var(--theme-ink);background:rgba(255,255,255,.05);font-weight:800
-    ;}
-    .filter-btn.active{
-      color:var(--theme-ink);background:#fff;border-color:#fff
-    ;}
-    .projects-grid{
-      display:grid;grid-template-columns:repeat(2,1fr);gap:22px
-    ;}
-    .project{
-      overflow:hidden;border-radius:26px;background:rgba(255,255,255,.07);
-      border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 56px rgba(0,0,0,.18)
-    ;}
-    .project-cover{
-      height:215px;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden;
-      background:
-        radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--theme-accent-2) 16.0%, transparent), transparent 28%),
-        linear-gradient(135deg, color-mix(in srgb, var(--theme-accent-2) 50.0%, transparent), color-mix(in srgb, var(--theme-accent-2) 40.0%, transparent))
-    ;}
-    .project-cover strong{
-      font-size:2rem;line-height:1.1;max-width:340px;color:#fff
-    ;}
-    .project-cover img{width:100%;height:100%;object-fit:cover;}
-    .project-body{padding:24px;}
-    .project-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
-    .chip{
-      display:inline-flex;padding:7px 10px;border-radius:999px;
-      background:rgba(255,255,255,.09);color:var(--theme-ink);border:1px solid rgba(255,255,255,.08);
-      font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em
-    ;}
-    .uploaded-badge{
-      display:inline-flex;padding:7px 10px;border-radius:999px;
-      background:color-mix(in srgb, var(--theme-accent-2) 14.0%, transparent);color:var(--theme-accent-soft);border:1px solid color-mix(in srgb, var(--theme-accent) 18.0%, transparent);
-      font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase
-    ;}
-    .project h3{margin:16px 0 10px;font-size:1.34rem;}
-    .project p{margin:0;color:var(--theme-ink);line-height:1.8;}
-    .project-tools{margin-top:16px;color:var(--theme-muted);font-size:.82rem;}
-    .project-actions{
-      margin-top:18px;display:flex;flex-wrap:wrap;gap:10px
-    ;}
-    .project-btn{
-      min-height:42px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
-      font-size:.82rem;font-weight:800;border:1px solid rgba(255,255,255,.09)
-    ;}
-    .project-btn.primary{background:#fff;color:var(--navy);}
-    .project-btn.secondary{background:rgba(255,255,255,.06);color:var(--theme-ink);}
 
-    .why-grid{
-      display:grid;grid-template-columns:repeat(3,1fr);gap:16px
-    ;}
-    .why-card{
-      padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
-    ;}
-    .why-card .num{
-      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
-      background:linear-gradient(135deg, color-mix(in srgb, var(--theme-accent-2) 12.0%, transparent), color-mix(in srgb, var(--theme-accent-2) 12.0%, transparent));
-      color:var(--primary);font-weight:900
-    ;}
-    .why-card h3{margin:16px 0 10px;font-size:1.06rem;}
-    .why-card p{margin:0;color:var(--text-2);line-height:1.8;}
 
-    .process-grid{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:16px
-    ;}
-    .process{
-      padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
-    ;}
-    .step{
-      display:inline-flex;padding:8px 10px;border-radius:999px;background:var(--theme-surface);color:var(--primary);font-size:.76rem;font-weight:900
-    ;}
-    .process h3{margin:16px 0 10px;font-size:1.05rem;}
-    .process p{margin:0;color:var(--text-2);line-height:1.8;}
 
-    .profile-grid{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:16px
-    ;}
-    .profile-item{
-      padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft)
-    ;}
-    .profile-item span,.profile-item strong{display:block;}
-    .profile-item span{font-size:.84rem;color:var(--muted);}
-    .profile-item strong{margin-top:8px;line-height:1.55;}
 
-    .industries{margin-top:30px;}
-    .industry-tags{display:flex;flex-wrap:wrap;gap:10px;}
-    .industry-tags span{
-      padding:10px 13px;border-radius:999px;background:var(--theme-surface);color:var(--navy-3);border:1px solid var(--theme-line);font-size:.84rem;font-weight:800
-    ;}
 
-    .cta-card{
-      padding:42px;border-radius:30px;
-      background:
-        radial-gradient(circle at 88% 16%, color-mix(in srgb, var(--theme-accent-2) 16.0%, transparent), transparent 18rem),
-        linear-gradient(135deg, var(--navy), var(--navy-3));
-      color:#fff;box-shadow:0 24px 70px color-mix(in srgb, var(--theme-accent-2) 18.0%, transparent);
-      display:grid;grid-template-columns:1.18fr .82fr;gap:32px;align-items:center
-    ;}
-    .cta-card h2{margin:12px 0;font-size:clamp(2rem,4vw,3.7rem);}
-    .cta-card p{margin:0;color:var(--theme-ink);line-height:1.85;}
-    .cta-actions{display:flex;flex-direction:column;gap:12px;}
 
-    footer{padding:30px 0 42px;}
-    .footer{
-      display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center
-    ;}
-    .footer-brand strong,.footer-brand span{display:block;}
-    .footer-brand span{color:var(--muted);margin-top:4px;}
-    .footer-links{display:flex;flex-wrap:wrap;gap:14px;color:var(--text-2);font-size:.9rem;}
-    .footer-copy{color:var(--muted);font-size:.88rem;}
 
-    .to-top{
-      position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:16px;
-      border:1px solid var(--theme-line);background:#fff;color:var(--navy);box-shadow:var(--shadow-soft);
-      display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);
-      transition:all .2s ease;z-index:100
-    ;}
-    .to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
 
-    .reveal{opacity:1;transform:none;}
-    .reveal.visible{opacity:1;transform:none;}
 
-    @media (max-width: 1100px){
-      .nav-links{display:none;}
-      .menu-btn{display:grid;}
-      .hero-grid,.section-head,.about-grid,.skills-layout,.cta-card{grid-template-columns:1fr;}
-      .hero-right{max-width:760px;width:100%;margin:0 auto;}
-      .quick-grid,.why-grid,.process-grid{grid-template-columns:repeat(2,1fr);}
-      .projects-grid{grid-template-columns:1fr;}
-      .profile-grid{grid-template-columns:repeat(2,1fr);}
-      .cta-actions{flex-direction:row;flex-wrap:wrap;}
-    }
 
-    @media (max-width: 760px){
-      .container{width:calc(100% - 22px);}
-      .hero{padding-top:52px;}
-      .hero h1{font-size:clamp(2.9rem,13vw,4.8rem);}
-      .hero-grid{min-height:auto;}
-      .hero-metrics,.quick-grid,.process-grid,.why-grid,.profile-grid{grid-template-columns:1fr;}
-      .skills-grid{grid-template-columns:1fr;}
-      .footer{grid-template-columns:1fr;}
-      .footer-links{order:3;}
-      .hero-right{min-height:0;}
-      .profile-card{width:100%;}
-      .summary-float{width:100%;}
-      .project-toolbar{align-items:flex-start;}
-      .profile-highlights{grid-template-columns:1fr;}
 
-      .profile-main{display:grid;grid-template-columns:1fr;gap:12px;}
-      .meta-pills{justify-content:flex-start;}
-    }
 
-    @media (max-width: 520px){
-      .brand-copy small{display:none;}
-      .nav-actions .btn-primary{display:none;}
-      .profile-card{width:100%;}
-      .summary-float{width:100%;}
-      .photo{min-height:380px;padding:24px 18px;}
-      .avatar-ring{width:220px;height:220px;}
-      .photo-label,.photo-badge{font-size:.68rem;padding:7px 10px;}
-      .cta-card{padding:30px 22px;}
-      .card,.quick-card,.skill-card,.why-card,.process,.profile-item{padding:22px;}
-    }
 
-    /* --- SECTION LAYERING FIX --- */
-    .top-bg,
-    .bg-grid{
-      display:none !important;
-    }
 
-    .hero{
-      position:relative;
-      isolation:isolate;
-      overflow:hidden;
-      background:
-        radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--theme-accent-2) 23.0%, transparent), transparent 24rem),
-        radial-gradient(circle at 10% 20%, color-mix(in srgb, var(--theme-accent-2) 13.0%, transparent), transparent 18rem),
-        linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%) !important;
-    }
 
-    .hero::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      z-index:0;
-      pointer-events:none;
-      opacity:.16;
-      background-image:
-        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-      background-size:44px 44px;
-      mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), transparent 90%);
-    }
 
-    .hero > .container{
-      position:relative;
-      z-index:2;
-    }
 
-    .quick-strip{
-      position:relative;
-      z-index:10 !important;
-      background:var(--bg);
-      padding:34px 0 18px;
-      margin-top:0 !important;
-    }
 
-    .quick-grid{
-      position:relative;
-      z-index:11;
-    }
 
-    .quick-card{
-      position:relative;
-      z-index:12;
-      background:#ffffff !important;
-      border:1px solid var(--line) !important;
-      box-shadow:0 18px 46px color-mix(in srgb, var(--theme-accent-2) 8.0%, transparent) !important;
-      overflow:hidden;
-    }
 
-    /* Featured portfolio area: clean light section, solid cards */
-    .projects-zone{
-      position:relative;
-      isolation:isolate;
-      background:var(--theme-surface) !important;
-      color:var(--text) !important;
-      overflow:hidden;
-    }
 
-    .projects-zone::before{
-      content:"";
-      position:absolute;
-      width:440px;
-      height:440px;
-      border-radius:50%;
-      top:-180px;
-      right:-120px;
-      z-index:0;
-      pointer-events:none;
-      background:radial-gradient(circle, color-mix(in srgb, var(--theme-accent-2) 12.0%, transparent), transparent 68%);
-    }
 
-    .projects-zone > .container{
-      position:relative;
-      z-index:2;
-    }
 
-    .projects-zone .section-head.light h2{
-      color:var(--text) !important;
-    }
 
-    .projects-zone .section-head.light p{
-      color:var(--text-2) !important;
-    }
 
-    .projects-zone .section-head.light .eyebrow{
-      color:var(--primary) !important;
-    }
 
-    .projects-zone .filters{
-      padding:7px;
-      border-radius:999px;
-      background:#ffffff;
-      border:1px solid var(--line);
-      box-shadow:0 10px 30px color-mix(in srgb, var(--theme-accent-2) 5.0%, transparent);
-    }
+  
 
-    .projects-zone .filter-btn{
-      color:var(--text-2) !important;
-      background:transparent !important;
-      border-color:transparent !important;
-    }
 
-    .projects-zone .filter-btn.active{
-      color:#ffffff !important;
-      background:linear-gradient(135deg,var(--primary),var(--primary-2)) !important;
-      border-color:transparent !important;
-    }
 
-    .projects-grid{
-      position:relative;
-      z-index:3;
-      grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-      gap:20px !important;
-    }
 
-    .project{
-      position:relative;
-      z-index:4;
-      min-width:0;
-      background:#ffffff !important;
-      color:var(--text) !important;
-      border:1px solid var(--line) !important;
-      box-shadow:0 18px 46px color-mix(in srgb, var(--theme-accent-2) 8.0%, transparent) !important;
-      overflow:hidden;
-    }
 
-    .project-cover{
-      background:
-        radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--theme-accent-2) 15.0%, transparent), transparent 25%),
-        linear-gradient(135deg,var(--theme-accent-2),var(--theme-accent-2)) !important;
-    }
 
-    .project-body{
-      background:#ffffff !important;
-    }
 
-    .project h3{
-      color:var(--text) !important;
-    }
 
-    .project p{
-      color:var(--text-2) !important;
-    }
 
-    .project-tools{
-      color:var(--muted) !important;
-    }
 
-    .project .chip{
-      color:var(--theme-accent) !important;
-      background:var(--theme-surface) !important;
-      border-color:var(--theme-line) !important;
-    }
 
-    .project .uploaded-badge{
-      color:var(--theme-accent-2) !important;
-      background:var(--theme-surface) !important;
-      border-color:var(--theme-line) !important;
-    }
 
-    .project-btn.primary{
-      color:#ffffff !important;
-      background:linear-gradient(135deg,var(--primary),var(--primary-2)) !important;
-      border-color:transparent !important;
-    }
 
-    .project-btn.secondary{
-      color:var(--text) !important;
-      background:#fbf9fa !important;
-      border-color:var(--line) !important;
-    }
 
-    @media (max-width:1100px){
-      .projects-grid{
-        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-      }
-    }
 
-    @media (max-width:720px){
-      .projects-zone .filters{
-        border-radius:18px;
-      }
-      .projects-grid{
-        grid-template-columns:1fr !important;
-      }
-    }
-    /* --- END SECTION LAYERING FIX --- */
 
-</style>
-<link href="theme.css?v=47f4d653c223" rel="stylesheet"/>
-<link href="experience.css?v=52715a48cd5f" rel="stylesheet"/>
-<link href="contact.css?v=bde0420b9a5a" rel="stylesheet"/>
-<link href="design-refresh.css?v=10c069f5909d" rel="stylesheet"/>
-<link href="enhancements.css?v=cae16e204011" rel="stylesheet"/>
-<link href="color-audit.css?v=c500cfd42d19" rel="stylesheet"/>
-<link href="skills-bio.css?v=3d2b6d939e1d" rel="stylesheet"/>
-<link href="about-editor.css?v=fd3f5063e048" rel="stylesheet"/>
-<link href="youtube-carousel.css?v=25d6fe5d600e" rel="stylesheet"/>
-<link href="wine-modern.css?v=f09204edac65" rel="stylesheet"/>
-<link href="motion-theme.css?v=dcd8fdaa2bc9" rel="stylesheet"/>
-<link href="spotlight-weekly.css?v=0c6b8f7b5c34" rel="stylesheet"/>
-<link href="site-refresh.css?v=77def9d9abc7" rel="stylesheet"/>
-<link href="final-ui.css?v=3c1e78054d97" rel="stylesheet"/>
-<link href="nav-polish.css?v=1e4ba2f58937" rel="stylesheet"/>
-<link href="layout-fit.css?v=e93c9444aa29" rel="stylesheet"/>
-<link href="light-polish.css?v=0ed455a627fb" rel="stylesheet"/>
-<link href="featured-image.css?v=c810d3c6db99" rel="stylesheet"/>
-<link href="profile-size.css?v=39c337c217d8" rel="stylesheet"/>
-<link href="site-palette.css?v=bc16ec8e1dc2" rel="stylesheet"/>
-<link href="theme-integrity.css?v=e1065929f9d4" rel="stylesheet"/>
-<link href="qa-youtube-logo.css?v=44b54b2788e9" rel="stylesheet"/>
-<link href="homepage-structure.css?v=6f0f2061b264" rel="stylesheet"/>
-<link href="project-case-study.css?v=f2ad4b48cc0b" rel="stylesheet"/>
-<link href="selected-work-fullbleed.css?v=3b5661bdf7bc" rel="stylesheet"/>
-<link href="project-cards-polish.css?v=fc8e403a3e10" rel="stylesheet"/>
 
-<link href="youtube-modern.css?v=5217adc5834a" rel="stylesheet"/>
-<link href="profile-card-modern.css?v=037ae8f41670" rel="stylesheet"/>
-<link href="professional-contact-modern.css?v=e32707d7b5fb" rel="stylesheet"/>
-<link href="portfolio-assistant-modern.css?v=59395a2321cb" rel="stylesheet"/>
-<link href="navigation-hero-2026.css?v=9d345ea06603" rel="stylesheet"/><link rel="stylesheet" href="responsive-layout-final.css?v=463bcdb0e2a5" /><link rel="stylesheet" href="header-profile-v3.css?v=63920731ba25" />
-  <link rel="stylesheet" href="portfolio-feature-polish.css?v=3d413facb6e1" />
-<link rel="stylesheet" href="theme-personalities.css?v=9913c1ff9ab0"/>
-<link rel="stylesheet" href="theme-unified-final.css?v=2f919940c9b0" />
-<link rel="stylesheet" href="portfolio-2026-refresh.css?v=0cbb3d78c4c2" />
-<link rel="stylesheet" href="spotlight-creative.css?v=b45a7d547b87"/>
-<link rel="stylesheet" href="editorial-restructure.css?v=63d2439a1cd8"/>
-<link rel="stylesheet" href="theme-three-palette.css?v=d360a6fd9f1f"/>
-<link rel="stylesheet" href="solara-theme.css?v=617c76d715c6"/>
-<link rel="stylesheet" href="solara-featured.css?v=399bda0160c7"/>
-<link rel="stylesheet" href="about-editorial-showcase.css?v=f617553285c3"/>
-<link rel="stylesheet" href="portfolio-sections-premium.css?v=e8e916af90f1"/>
-<link rel="stylesheet" href="navigation-premium-final.css?v=e13fe5e8e286"/>
-<link href="services-premium.css?v=757113c69aa8" rel="stylesheet"/>
-<link rel="stylesheet" href="solara-experience-2026.css?v=c3e91a94886a"/>
-<link rel="stylesheet" href="solara-exact-layout.css?v=82f108417fd0"/>
-<link rel="stylesheet" href="solara-polish.css?v=66588b5a440a"/>
-<link rel="stylesheet" href="solara-light-typography.css?v=78dc068eac60"/>
-<link rel="stylesheet" href="profile-card-unified.css?v=6ca3a5b699a1"/>
-<link rel="stylesheet" href="theme-consistency-fix.css?v=2b04db5a5eee"/>
-<link rel="stylesheet" href="solara-contrast-final.css?v=e39472276861"/>
-<link rel="stylesheet" href="design-system-release.css?v=dd93f4dcecb2"/>
-<link rel="stylesheet" href="portfolio-quality-pass.css?v=034f731f064e"/>
-<style id="portfolio-intro-critical">
-/* Cinematic opening mark — theme-aware, self-contained, no external animation library. */
-#portfolio-intro{--intro-bg:var(--theme-surface,var(--bg,#121016));--intro-ink:var(--theme-text,var(--text,#f9f6fa));--intro-accent:var(--theme-accent,var(--primary,#b25a8e));position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:var(--intro-bg);color:var(--intro-ink);pointer-events:none;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}
-#portfolio-intro::before{content:"";position:absolute;inset:0;opacity:.24;background:radial-gradient(circle at 50% 47%,color-mix(in srgb,var(--intro-accent) 14%,transparent),transparent 47%);pointer-events:none}
-#portfolio-intro .intro-stage{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:320px;width:min(100%,420px);padding:32px 20px;transition:opacity .35s ease,transform .75s cubic-bezier(.19,1,.22,1)}
-#portfolio-intro .intro-round{position:relative;width:clamp(142px,32vw,188px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;isolation:isolate}
-#portfolio-intro .intro-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
-#portfolio-intro .intro-track{fill:none;stroke:var(--intro-ink);stroke-opacity:.16;stroke-width:.8}
-#portfolio-intro .intro-progress-ring{fill:none;stroke:var(--intro-accent);stroke-width:2.3;stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302;animation:intro-ring-draw 1.4s cubic-bezier(.16,1,.3,1) forwards}
-#portfolio-intro .intro-inner-ring{position:absolute;inset:17px;border:1px solid color-mix(in srgb,var(--intro-ink) 16%,transparent);border-radius:50%;animation:intro-inner-appear .8s ease both}
-#portfolio-intro .intro-dot{position:absolute;top:0;left:50%;width:7px;height:7px;border-radius:50%;background:var(--intro-accent);box-shadow:0 0 20px color-mix(in srgb,var(--intro-accent) 45%,transparent);transform:translate(-50%,-50%);animation:intro-dot-appear .7s .2s both}
-#portfolio-intro .intro-mark{position:relative;font-family:Manrope,Inter,system-ui,sans-serif;font-size:clamp(40px,9vw,57px);font-weight:750;letter-spacing:-.095em;padding-right:.09em;line-height:1;animation:intro-mark-in .8s cubic-bezier(.16,1,.3,1) both}
-#portfolio-intro .intro-title{display:flex;align-items:center;flex-direction:column;gap:9px;margin-top:34px;text-align:center;animation:intro-type-in .8s .16s both}
-#portfolio-intro .intro-name{font:650 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
-#portfolio-intro .intro-caption{font:500 10px/1.5 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.77}
-#portfolio-intro .intro-footer{position:absolute;bottom:17px;left:0;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-#portfolio-intro .intro-footer-line{display:block;width:34px;height:1px;background:currentColor;opacity:.3}
-#portfolio-intro .intro-counter{min-width:34px;font-variant-numeric:tabular-nums;text-align:left}
-#portfolio-intro .intro-reveal{position:absolute;z-index:3;inset:0;border-radius:50%;background:var(--intro-accent);opacity:0;transform:scale(0);pointer-events:none}
-#portfolio-intro.intro-exiting{opacity:0;visibility:hidden;pointer-events:none;transition-delay:.2s}
-#portfolio-intro.intro-exiting .intro-stage{opacity:0;transform:scale(.93) translateY(-9px)}
-#portfolio-intro.intro-exiting .intro-reveal{animation:intro-flash .7s cubic-bezier(.76,0,.24,1) both}
-@keyframes intro-ring-draw{to{stroke-dashoffset:0}}
-@keyframes intro-inner-appear{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
-@keyframes intro-dot-appear{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
-@keyframes intro-mark-in{from{opacity:0;transform:translateY(14px) scale(.87);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes intro-type-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes intro-flash{0%{transform:scale(0);opacity:.24}45%{opacity:.18}100%{transform:scale(9);opacity:0}}
-@media(max-width:480px){#portfolio-intro .intro-stage{min-height:280px}#portfolio-intro .intro-title{margin-top:28px}}
-@media(prefers-reduced-motion:reduce){#portfolio-intro,#portfolio-intro *{animation:none!important;transition:none!important}#portfolio-intro .intro-progress-ring{stroke-dashoffset:0}#portfolio-intro .intro-reveal{display:none}}
-</style>
-<link rel="stylesheet" href="visual-direction-2026.css?v=9605619f2c93"/>
-<link rel="stylesheet" href="hero-profile-director-2026.css?v=70c1b044c145"/>
-<link rel="stylesheet" href="project-cinematic-motion.css?v=372e785c03ff"/>
-<link rel="stylesheet" href="youtube-cinema.css?v=7d2b01981f78"/>
-<link rel="stylesheet" href="static-theme-backgrounds.css?v=e6dc1b917940" />
-<link rel="stylesheet" href="solara-orange-final.css?v=5af68231840d" />
-<link rel="stylesheet" href="admin-theme-harmonized.css?v=b44aa3bd0574" />
-<link rel="stylesheet" href="agency-theme.css?v=787cc5736629"/>
-<link rel="stylesheet" href="homepage-editorial-2026.css?v=1cccc0ab2a47"/>
-<link rel="stylesheet" href="cards-system-2026.css?v=52f1b9c87895"/>
-<link rel="stylesheet" href="portfolio-audit-2026.css?v=cdafc6bbc86c"/>
-<link rel="stylesheet" href="profile-experience-2026.css?v=eca1267df7f3"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </head>
-<body>
-<div id="portfolio-intro" hidden style="display:none!important" role="status" aria-label="Opening Idowu Joshua's portfolio" aria-live="polite">
-  <div class="intro-reveal" aria-hidden="true"></div>
-  <div class="intro-stage">
-    <div class="intro-round" aria-hidden="true">
-      <svg class="intro-orbit" viewBox="0 0 120 120" focusable="false" aria-hidden="true"><circle class="intro-track" cx="60" cy="60" r="48"/><circle class="intro-progress-ring" cx="60" cy="60" r="48"/></svg>
-      <span class="intro-inner-ring"></span><span class="intro-dot"></span><span class="intro-mark">IJ.</span>
-    </div>
-    <div class="intro-title"><span class="intro-name">Idowu Joshua</span><span class="intro-caption">Creative analytics portfolio</span></div>
-    <div class="intro-footer" aria-hidden="true"><span class="intro-footer-line"></span><span>Entering</span><span class="intro-counter">00%</span><span class="intro-footer-line"></span></div>
-  </div>
-</div>
+<body><div class="site-load-indicator" aria-hidden="true"><span></span></div>
 <svg aria-hidden="true" class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol fill="none" id="social-github" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M9 19c-4.2 1.3-4.8-2-6.6-2.4M15 22v-3.9a3.4 3.4 0 0 0-.95-2.68c3.15-.35 6.45-1.56 6.45-6.95A5.4 5.4 0 0 0 19 4.8 5 5 0 0 0 18.91 1S17.72.64 15 3a13.6 13.6 0 0 0-7 0C5.28.64 4.09 1 4.09 1A5 5 0 0 0 4 4.8a5.4 5.4 0 0 0-1.5 3.67c0 5.36 3.27 6.6 6.41 6.95A3.4 3.4 0 0 0 8 18.1V22"></path></symbol><symbol fill="none" id="social-linkedin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="20" rx="3" width="20" x="2" y="2"></rect><path d="M7 10v7M7 7v.01M11 17v-7h3v1a3 3 0 0 1 5 2.4V17M11 13v-3"></path></symbol><symbol fill="none" id="social-whatsapp" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M4 17.4 2.5 22l5-1.4A9.3 9.3 0 1 0 4 17.4Z"></path><path d="M9 8c.4-.6.9-.3 1.1.1l.7 1.7-.7 1.1a8 8 0 0 0 3.1 3.1l1.1-.7 1.7.7c.5.2.7.8.2 1.2-.7.6-1.7 1.1-2.6.8C10 15 8 13 7.5 10c-.1-.8.7-1.6 1.5-2Z"></path></symbol><symbol fill="none" id="social-mail" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="14" rx="2" width="18.6" x="2.7" y="5"></rect><path d="m3 7 9 6 9-6"></path></symbol><symbol fill="none" id="social-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M7.5 2.8H5.1a2 2 0 0 0-2 2C3.1 14 10 21 19.2 21a2 2 0 0 0 2-2v-2.4l-5.1-2-2.3 2.2a15 15 0 0 1-6.5-6.5l2.2-2.3Z"></path></symbol><symbol fill="none" id="social-resume" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M6 2h9l4 4v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"></path><path d="M14 2v5h5M8 12h8M8 16h8"></path></symbol><symbol fill="none" id="social-external" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></symbol></defs></svg>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="progress-bar" id="progressBar"></div>
@@ -935,13 +108,7 @@
 </div>
 <div class="nav-shell">
 <a aria-label="Go to homepage" class="brand" href="#home">
-<span aria-hidden="true" class="brand-mark">
-<img alt="" class="theme-logo theme-logo-wine" decoding="async" height="48" src="assets/portfolio-mark-wine.svg" width="48"/>
-<img alt="" class="theme-logo theme-logo-blue" decoding="async" height="48" src="assets/portfolio-mark-blue.svg" width="48"/>
-<img alt="" class="theme-logo theme-logo-orange" decoding="async" height="48" src="assets/portfolio-mark-orange.svg" width="48"/>
-<img alt="" class="theme-logo theme-logo-solara" decoding="async" height="48" src="assets/portfolio-mark-solara.svg" width="48"/>
-<img alt="" class="theme-logo theme-logo-agency" decoding="async" height="48" src="assets/portfolio-mark-agency.svg" width="48"/>
-</span>
+<span aria-hidden="true" class="brand-mark"><span class="brand-initials" aria-hidden="true">IJ<span class="brand-period">.</span></span></span>
 <span class="brand-copy"><strong data-profile-name="">Idowu Joshua</strong><small data-site-copy="branding.tagline">Data Analysis Portfolio</small></span>
 </a>
 <nav aria-label="Primary navigation" class="nav-links">
@@ -995,46 +162,28 @@
   <div class="home-stat" role="listitem"><strong data-home-stat-value="0">12</strong><span data-home-stat-label="0">Published projects</span></div>
   <div class="home-stat" role="listitem"><strong data-home-stat-value="1">Since 2025</strong><span data-home-stat-label="1">Professional experience</span></div>
   <div class="home-stat" role="listitem"><strong data-home-stat-value="2">8</strong><span data-home-stat-label="2">Industry categories</span></div>
-</div><div aria-label="Specialist services" class="hero-strengths" hidden><div class="strength-lead"><span aria-hidden="true" class="strength-lead-icon">✦</span><span>WHERE I ADD VALUE</span></div><div class="strength-list"><span><strong>BI dashboards</strong></span><span><strong>Semantic models</strong></span><span><strong>Decision support</strong></span></div></div>
+</div>
 </div>
 <div class="hero-right reveal">
-  <div class="hero-visual-label"><span><i aria-hidden="true"></i> PROFESSIONAL PROFILE</span><span class="profile-label-line" aria-hidden="true"></span></div>
-  <div class="profile-card profile-card-v3">
-    <div class="profile-feature">
-      <div class="photo">
-        <div class="avatar-shell"><div class="avatar-ring"><div class="avatar-frame">
-          <img alt="Portrait of Idowu Joshua" decoding="async" id="publicProfileImage" />
-          <div id="publicProfilePlaceholder"><strong>IJ</strong><span>Data analytics &amp; business intelligence.</span></div>
-        </div></div></div>
-        <div class="portrait-ribbon" aria-hidden="true"><span>ANALYTICS &amp; BI</span><span>✳</span></div>
+  <article class="profile-card profile-card-v4" aria-label="Idowu Joshua's professional profile">
+    <div class="profile-portrait-media">
+      <img id="publicProfileImage" alt="Portrait of Idowu Joshua" decoding="async" fetchpriority="high" loading="eager" hidden />
+      <div id="publicProfilePlaceholder" class="profile-portrait-fallback">
+        <span class="portrait-fallback-initials" aria-hidden="true">IJ<span>.</span></span>
+        <span class="portrait-fallback-caption">Data analyst · Power BI developer</span>
       </div>
-      <div class="profile-meta">
-        <div class="profile-eyebrow"><span aria-hidden="true"></span> PROFESSIONAL PROFILE</div>
-        <div class="profile-main"><div>
-          <h2 data-profile-name="">Idowu Joshua</h2>
-          <p data-profile-title="">Data Analyst | Power BI Developer</p>
-        </div></div>
-        <div class="meta-pills">
-          <span class="status-pill" id="profileLocationPill">Based in Nigeria</span>
-          <span class="mini-pill" data-site-copy="hero.profilePill">Power BI • DAX • Storytelling</span>
-        </div>
-        <div class="profile-highlights audited-profile-duplicate" style="display:none!important" hidden>
-          <div class="highlight-chip"><strong data-site-copy="hero.highlight1Title">Dashboard Design</strong><span data-site-copy="hero.highlight1Text">Clean reports built for action.</span></div>
-          <div class="highlight-chip"><strong data-site-copy="hero.highlight2Title">Semantic Models</strong><span data-site-copy="hero.highlight2Text">Structured and reusable analytics.</span></div>
-          <div class="highlight-chip"><strong data-site-copy="hero.highlight3Title">DAX Logic</strong><span data-site-copy="hero.highlight3Text">Insightful KPIs and calculations.</span></div>
-        </div>
+      <span class="profile-photo-watermark" aria-hidden="true">IJ / PORTFOLIO</span>
+    </div>
+    <div class="profile-meta">
+      <div class="profile-meta-topline"><span class="profile-overline"><span aria-hidden="true"></span> THE PERSON BEHIND THE WORK</span><span class="profile-meta-symbol" aria-hidden="true">✳</span></div>
+      <h2 data-profile-name="">Idowu Joshua</h2>
+      <p data-profile-title="">Data Analyst | Power BI Developer</p>
+      <div class="profile-meta-bottom">
+        <span class="status-pill" id="profileLocationPill">Based in Nigeria</span>
+        <a class="profile-about-link" href="#about">Meet the analyst <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="profile-card-footer summary-float audited-profile-duplicate" style="display:none!important" hidden>
-      <div class="profile-footer-copy">
-        <small data-site-copy="hero.focusLabel">Core Focus</small>
-        <h3 data-site-copy="hero.focusTitle">Semantic Models, Power BI Dashboards, Advanced DAX &amp; Insight Communication</h3>
-      </div>
-      <div class="tag-row" id="coreSkillTags">
-        <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">SQL</span>
-      </div>
-    </div>
-  </div>
+  </article>
 </div>
 </section>
 
@@ -1053,7 +202,7 @@
   <div class="spotlight-topline"><span class="featured-project-cover-label">SPOTLIGHT THIS WEEK</span><a class="spotlight-project-hit" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb" data-featured="cover-link" aria-label="Read full case study: DealDeck Sales Performance"></a><span class="spotlight-countdown" id="spotlightCountdown" aria-live="off">New project every Monday</span></div>
 </div>
 <div class="featured-project-content">
-<div class="featured-project-kicker"><span class="chip" data-featured="category">Dashboard</span><span class="uploaded-badge">Portfolio case study</span></div>
+<div class="featured-project-kicker"><span class="chip" data-featured="category">Dashboard</span></div>
 <h3 data-featured="title">DealDeck Sales Performance</h3>
 <p data-featured="summary">A Power BI executive sales dashboard tracking YTD revenue, COGS, gross profit, and margin trends across online, mobile, and marketplace sales channels, with month-over-month growth benchmarking.</p>
 <div class="featured-project-tools" data-featured="tools">Power BI • DAX • Semantic Modeling • SVG</div>
@@ -1244,7 +393,7 @@
         <p id="aboutBio">I am a Data Analyst and Power BI Developer, and a co-lead/facilitator at Zen Analytics Hub Ltd, where I support bootcamps and upskilling programs for data professionals. My work focuses on turning business requirements into practical analytical solutions that combine strong data structure, reliable calculations, and clear presentation.</p>
       </div>
       <button class="about-bio-toggle" id="aboutBioToggle" type="button" aria-controls="aboutBiography" aria-expanded="false" hidden>Read full biography <span aria-hidden="true">↘</span></button>
-      <div class="about-story-actions" hidden>
+      <div class="about-story-actions">
         <a class="about-action-primary" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
         <a class="about-action-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
       </div>
@@ -1264,7 +413,7 @@
         </div>
         <img id="aboutPortraitImage" class="about-portrait-image" alt="" loading="lazy" decoding="async" hidden />
       </div>
-      <div class="about-portrait-identity" hidden>
+      <div class="about-portrait-identity">
         <span class="about-identity-mark" aria-hidden="true">✳</span>
         <div class="about-identity-person"><strong data-profile-name>Idowu Joshua</strong><span data-profile-title>Data Analyst | Power BI Developer</span></div>
         <span class="about-identity-number" aria-hidden="true">↗</span>
@@ -1299,15 +448,15 @@
 </div>
 <div class="skills-layout">
 <div class="skills-industry-grid" id="publicSkillsGrid" aria-label="Tools and capabilities grouped by discipline">
-<section class="skill-industry-group" data-capability-number="01" aria-labelledby="static-skill-bi">
+<section class="skill-industry-group" data-capability-number="01" data-skill-tone="bi" aria-labelledby="static-skill-bi">
   <div class="skill-industry-header"><span class="skill-industry-icon" aria-hidden="true">◫</span><div class="skill-industry-title-wrap"><h3 id="static-skill-bi">Business intelligence &amp; reporting</h3><p class="skill-industry-description">Visualizing performance and making data easier to act on.</p></div><span class="skill-industry-count">2 tools</span></div>
   <div class="skill-industry-items"><article class="skill-industry-item"><strong>Power BI</strong></article><article class="skill-industry-item"><strong>Data Storytelling</strong></article></div>
 </section>
-<section class="skill-industry-group" data-capability-number="02" aria-labelledby="static-skill-engineering">
+<section class="skill-industry-group" data-capability-number="02" data-skill-tone="engineering" aria-labelledby="static-skill-engineering">
   <div class="skill-industry-header"><span class="skill-industry-icon" aria-hidden="true">⌘</span><div class="skill-industry-title-wrap"><h3 id="static-skill-engineering">Data preparation &amp; engineering</h3><p class="skill-industry-description">Turning messy sources into dependable analytical data.</p></div><span class="skill-industry-count">1 tool</span></div>
   <div class="skill-industry-items"><article class="skill-industry-item"><strong>Power Query (M)</strong></article></div>
 </section>
-<section class="skill-industry-group" data-capability-number="03" aria-labelledby="static-skill-modeling">
+<section class="skill-industry-group" data-capability-number="03" data-skill-tone="modeling" aria-labelledby="static-skill-modeling">
   <div class="skill-industry-header"><span class="skill-industry-icon" aria-hidden="true">∑</span><div class="skill-industry-title-wrap"><h3 id="static-skill-modeling">Analytics &amp; modeling</h3><p class="skill-industry-description">Building calculations and models that stand up to scrutiny.</p></div><span class="skill-industry-count">3 tools</span></div>
   <div class="skill-industry-items"><article class="skill-industry-item"><strong>DAX</strong></article><article class="skill-industry-item"><strong>Excel</strong></article><article class="skill-industry-item"><strong>SQL</strong></article></div>
 </section>
@@ -1329,17 +478,6 @@
 <article class="profile-item profile-item--credential reveal"><span>Certification</span><strong id="profileCertification">DataDNA Analysis Certificate</strong><small>Published portfolio credential</small></article>
 <article class="profile-item reveal"><span>Education</span><strong id="profileEducation">Bachelor of Social Work</strong></article>
 </div>
-<article aria-labelledby="professionalContactHeading" class="professional-contact reveal" hidden>
-<div class="professional-contact-header"><div><span class="professional-contact-kicker">LET’S CONNECT</span><h3 id="professionalContactHeading">Contact &amp; professional networks</h3><p>Reach out for collaborations, opportunities, and conversations about data and analytics.</p></div><span aria-hidden="true" class="professional-contact-emblem">↗</span></div>
-<div class="professional-contact-grid">
-<a aria-label="Send an email" class="professional-contact-link" data-profile-link="email" href="#contact"><span class="professional-contact-icon"><svg aria-hidden="true" class="social-icon"><use href="#social-mail"></use></svg></span><span class="professional-contact-info"><strong>Email</strong><small>Email me</small></span><span aria-hidden="true" class="professional-contact-arrow">↗</span></a>
-<a aria-label="Call by phone" class="professional-contact-link" data-profile-link="phone" href="#contact"><span class="professional-contact-icon"><svg aria-hidden="true" class="social-icon"><use href="#social-phone"></use></svg></span><span class="professional-contact-info"><strong>Phone</strong><small>Call me</small></span><span aria-hidden="true" class="professional-contact-arrow">↗</span></a>
-<a aria-label="Chat on WhatsApp" class="professional-contact-link" data-profile-link="whatsapp" href="#contact" rel="noopener noreferrer" target="_blank"><span class="professional-contact-icon"><svg aria-hidden="true" class="social-icon"><use href="#social-whatsapp"></use></svg></span><span class="professional-contact-info"><strong>WhatsApp</strong><small>Start a chat</small></span><span aria-hidden="true" class="professional-contact-arrow">↗</span></a>
-<a aria-label="Open LinkedIn profile" class="professional-contact-link" data-profile-link="linkedin" href="#contact" rel="noopener noreferrer" target="_blank"><span class="professional-contact-icon"><svg aria-hidden="true" class="social-icon"><use href="#social-linkedin"></use></svg></span><span class="professional-contact-info"><strong>LinkedIn</strong><small>View profile</small></span><span aria-hidden="true" class="professional-contact-arrow">↗</span></a>
-<a aria-label="Open GitHub repositories" class="professional-contact-link" data-profile-link="github" href="#contact" rel="noopener noreferrer" target="_blank"><span class="professional-contact-icon"><svg aria-hidden="true" class="social-icon"><use href="#social-github"></use></svg></span><span class="professional-contact-info"><strong>GitHub</strong><small>View projects</small></span><span aria-hidden="true" class="professional-contact-arrow">↗</span></a>
-<a aria-label="Open résumé" class="professional-contact-link" data-profile-link="resume" href="#contact" rel="noopener noreferrer" target="_blank"><span class="professional-contact-icon"><svg aria-hidden="true" class="social-icon"><use href="#social-resume"></use></svg></span><span class="professional-contact-info"><strong>Résumé</strong><small>View résumé</small></span><span aria-hidden="true" class="professional-contact-arrow">↗</span></a>
-</div>
-</article>
 <div class="industries reveal">
 <h3 data-site-copy="profile.industriesHeading">Industry Experience</h3>
 <div class="industry-tags" id="publicIndustryTags">
@@ -1481,9 +619,10 @@
 <div aria-label="Ask the portfolio assistant a question" class="ai-visual ai-interactive reveal">
 <div class="ai-visual-top">
 <span><span aria-hidden="true" class="ai-inline-spark">✳</span> Portfolio assistant</span>
-<span class="ai-live" id="aiInlineStatus" role="status">Portfolio guide ready</span>
+<span class="ai-live" id="aiInlineStatus" role="status">Checking assistant…</span>
 </div>
 <div class="ai-inline-intro">
+<span class="ai-conversation-tag"><span aria-hidden="true">✦</span> Interactive portfolio guide</span>
 <span class="ai-inline-overline">ASK A QUESTION</span>
 <h3>Curious about my work?</h3>
 <p>Type a question about my projects, Power BI, DAX, data analysis, or how we could work together.</p>
@@ -1510,7 +649,17 @@
               I am open to projects involving Power BI dashboard development, DAX measure engineering, semantic modeling, reporting improvement, and business-focused data storytelling.
             </p>
 </div>
-<div class="cta-actions"><p class="social-caption" data-site-copy="contact.directLabel">Or connect directly</p><button class="wine-quick-action" id="copyPortfolioEmail" title="Copy contact email to clipboard" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="17"><rect height="13" rx="2" width="13" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg> <span data-site-copy="contact.copyButton">Copy email</span></button><div aria-label="Contact and social profiles" class="social-links contact-social"><a aria-label="Send email" class="social-link" data-profile-link="email" href="mailto:esoterikjoshua@gmail.com" title="Send email"><svg aria-hidden="true" class="social-icon"><use href="#social-mail"></use></svg></a><a aria-label="Chat on WhatsApp" class="social-link" data-profile-link="whatsapp" href="https://wa.me/2347058551628" rel="noopener noreferrer" target="_blank" title="Chat on WhatsApp"><svg aria-hidden="true" class="social-icon"><use href="#social-whatsapp"></use></svg></a><a aria-label="Call by phone" class="social-link" data-profile-link="phone" href="tel:+2347058551628" title="Call by phone"><svg aria-hidden="true" class="social-icon"><use href="#social-phone"></use></svg></a><a aria-label="View LinkedIn profile" class="social-link" data-profile-link="linkedin" href="https://www.linkedin.com/in/idowu-joshua-data" rel="noopener noreferrer" target="_blank" title="View LinkedIn profile"><svg aria-hidden="true" class="social-icon"><use href="#social-linkedin"></use></svg></a><a aria-label="View GitHub projects" class="social-link" data-profile-link="github" href="https://github.com/IDjosh-Git/Josh" rel="noopener noreferrer" target="_blank" title="View GitHub projects"><svg aria-hidden="true" class="social-icon"><use href="#social-github"></use></svg></a><a aria-label="View résumé" class="social-link" data-profile-link="resume" href="https://drive.google.com/file/d/1iNX_P4rN_y7LkGHTSArCKOixjQhARd3J/view?usp=drivesdk" rel="noopener noreferrer" target="_blank" title="View résumé"><svg aria-hidden="true" class="social-icon"><use href="#social-resume"></use></svg></a></div></div>
+<div class="cta-actions">
+  <a class="contact-email-card" data-profile-link="email" href="mailto:esoterikjoshua@gmail.com" aria-label="Open your email app to contact Idowu Joshua">
+    <span class="contact-email-card__top"><span class="contact-email-icon" aria-hidden="true"><svg class="social-icon"><use href="#social-mail"></use></svg></span><span class="contact-email-eyebrow">DIRECT CONTACT <span aria-hidden="true">↗</span></span></span>
+    <strong>Let's start with an email.</strong>
+    <span class="contact-email-address" data-profile-text="email">esoterikjoshua@gmail.com</span>
+    <span class="contact-email-card__foot">Open email app <span aria-hidden="true">↗</span></span>
+  </a>
+  <div class="contact-direct-links"><span class="social-caption" data-site-copy="contact.directLabel">Or connect directly</span>
+  <button class="wine-quick-action" id="copyPortfolioEmail" title="Copy contact email to clipboard" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="17"><rect height="13" rx="2" width="13" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg> <span data-site-copy="contact.copyButton">Copy email</span></button>
+  <div aria-label="Contact and social profiles" class="social-links contact-social"><a aria-label="Send email" class="social-link" data-profile-link="email" href="mailto:esoterikjoshua@gmail.com" title="Send email"><svg aria-hidden="true" class="social-icon"><use href="#social-mail"></use></svg></a><a aria-label="Chat on WhatsApp" class="social-link" data-profile-link="whatsapp" href="https://wa.me/2347058551628" rel="noopener noreferrer" target="_blank" title="Chat on WhatsApp"><svg aria-hidden="true" class="social-icon"><use href="#social-whatsapp"></use></svg></a><a aria-label="Call by phone" class="social-link" data-profile-link="phone" href="tel:+2347058551628" title="Call by phone"><svg aria-hidden="true" class="social-icon"><use href="#social-phone"></use></svg></a><a aria-label="View LinkedIn profile" class="social-link" data-profile-link="linkedin" href="https://www.linkedin.com/in/idowu-joshua-data" rel="noopener noreferrer" target="_blank" title="View LinkedIn profile"><svg aria-hidden="true" class="social-icon"><use href="#social-linkedin"></use></svg></a><a aria-label="View GitHub projects" class="social-link" data-profile-link="github" href="https://github.com/IDjosh-Git/Josh" rel="noopener noreferrer" target="_blank" title="View GitHub projects"><svg aria-hidden="true" class="social-icon"><use href="#social-github"></use></svg></a><a aria-label="View résumé" class="social-link" data-profile-link="resume" href="https://drive.google.com/file/d/1iNX_P4rN_y7LkGHTSArCKOixjQhARd3J/view?usp=drivesdk" rel="noopener noreferrer" target="_blank" title="View résumé"><svg aria-hidden="true" class="social-icon"><use href="#social-resume"></use></svg></a></div></div>
+</div>
 </div>
 <div class="contact-panel reveal">
 <div class="contact-panel-copy">
@@ -1538,30 +687,34 @@
 </div>
 </section>
 </main>
-<footer>
-<div class="container footer">
-<div class="footer-brand">
-<strong data-profile-name="">Idowu Joshua</strong>
-<span data-profile-title="">Data Analyst | Power BI Developer</span>
-</div>
-<div class="footer-links">
-<a data-site-copy="navigation.about" href="#about">About</a>
-<a data-site-copy="navigation.projects" href="#projects">Projects</a>
-<a data-site-copy="navigation.youtube" href="#youtube">YouTube</a>
-<a data-site-copy="navigation.profile" href="#profile">Profile</a>
-<a data-site-copy="navigation.contact" href="#contact">Contact</a>
-<a href="questions.html">Questions &amp; Answers</a>
-</div>
-<div class="footer-copy">© <span id="copyrightYear">2026</span> <span data-profile-name="">Idowu Joshua</span>. All rights reserved.</div>
-</div>
-<div class="container footer-bottom">
-<span data-site-copy="branding.footerTagline">Designed for clarity. Built around real data.</span>
-<a class="footer-top-link" data-site-copy="navigation.backToTop" href="#home">↑ Back to top</a>
-<a aria-label="Admin login — open the owner dashboard sign-in" class="admin-login" href="owner.html">
-<svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
-        Admin login <span aria-hidden="true">↗</span>
-</a>
-</div>
+<footer class="public-footer" aria-label="Portfolio footer">
+  <div class="container footer">
+    <div class="footer-brand">
+      <span class="footer-eyebrow">THE NEXT CONVERSATION</span>
+      <strong data-profile-name>Idowu Joshua</strong>
+      <span data-profile-title>Data Analyst | Power BI Developer</span>
+      <p data-site-copy="branding.footerTagline">Designed for clarity. Built around real data.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <span class="footer-menu-label">Explore</span>
+      <a data-site-copy="navigation.about" href="#about">About</a>
+      <a data-site-copy="navigation.projects" href="#projects">Projects</a>
+      <a data-site-copy="navigation.youtube" href="#youtube">YouTube</a>
+      <a data-site-copy="navigation.profile" href="#profile">Profile</a>
+      <a data-site-copy="navigation.contact" href="#contact">Contact</a>
+      <a href="questions.html">Questions &amp; Answers</a>
+    </nav>
+    <a aria-label="Owner admin portal — secure sign-in" class="admin-login footer-admin-card" href="owner.html">
+      <span class="footer-admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/></svg></span>
+      <span class="footer-admin-copy"><small>PORTFOLIO MANAGEMENT</small><strong>Owner portal</strong><span>Secure dashboard access</span></span>
+      <span class="footer-admin-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="container footer-bottom">
+    <span class="footer-copy">© <span id="copyrightYear">2026</span> <span data-profile-name>Idowu Joshua</span>. All rights reserved.</span>
+    <span class="footer-signature">Made to make complex ideas clear.</span>
+    <a class="footer-top-link" data-site-copy="navigation.backToTop" href="#home">↑ Back to top</a>
+  </div>
 </footer>
 <button aria-label="Back to top" class="to-top" id="toTop">↑</button>
 <button aria-controls="aiWindow" aria-expanded="false" aria-label="Open portfolio assistant" class="ai-launcher" id="aiLauncher" type="button">
@@ -1587,6 +740,7 @@
 </section>
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
 <script src="experience-years.js?v=f7f05f00b688"></script>
+<script src="skills-taxonomy.js?v=de83c938a105"></script>
 <script>
     (function () {
       const SUPABASE_URL = "https://hotysnqorkqbiconjskl.supabase.co";
@@ -1698,13 +852,7 @@
       }
 
       function setLink(kind, value) {
-        if (!value) {
-          document.querySelectorAll('.professional-contact-link[data-profile-link="' + kind + '"]').forEach(function (el) {
-            el.removeAttribute('href');
-            el.setAttribute('aria-disabled', 'true');
-          });
-          return;
-        }
+        if (!value) return;
         document.querySelectorAll('[data-profile-link="' + kind + '"]').forEach(function (el) {
           if (kind === "email") el.href = "mailto:" + value;
           else if (kind === "phone") el.href = "tel:" + String(value).replace(/[^+0-9]/g, "");
@@ -1731,42 +879,37 @@
         }
       }
 
-      function skillCategory(name) {
-        const value = name.toLowerCase();
-        if (/power bi|tableau|looker|dashboard|visual|storytelling|report/.test(value)) return 'Business intelligence & reporting';
-        if (/sql|python|spark|hive|dremio|pipeline|etl|power query|data clean|data engineer|data integration/.test(value)) return 'Data preparation & engineering';
-        if (/dax|model|tmdl|statistic|forecast|excel|analysis|analytics|kpi|measure/.test(value)) return 'Analytics & modeling';
-        return 'Professional & domain capabilities';
-      }
-
       function renderSkills(skills, descriptions = {}, metadata = {}) {
         if (!Array.isArray(skills) || !skills.length) return;
-        const normalized = [...new Set(skills.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim()))];
+        const seenSkillNames = new Set();
+        const normalized = skills.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim()).filter(name => {
+          const key = name.toLocaleLowerCase();
+          if (seenSkillNames.has(key)) return false;
+          seenSkillNames.add(key);
+          return true;
+        });
         const grid = document.getElementById('publicSkillsGrid');
         if (grid) {
           grid.replaceChildren();
           const groups = new Map();
           normalized.forEach(name => {
-            const category = (typeof metadata?.[name]?.category === "string" && metadata[name].category.trim()) || skillCategory(name);
+            const category = (typeof metadata?.[name]?.category === "string" && metadata[name].category.trim()) || window.PortfolioSkills.infer(name);
             if (!groups.has(category)) groups.set(category, []);
             groups.get(category).push(name);
           });
-          const skillGroupInfo = {
-            'Business intelligence & reporting': { icon: '◫', description: 'Visualizing performance and making data easier to act on.' },
-            'Data preparation & engineering': { icon: '⌘', description: 'Turning messy sources into dependable analytical data.' },
-            'Analytics & modeling': { icon: '∑', description: 'Building calculations and models that stand up to scrutiny.' },
-            'Professional & domain capabilities': { icon: '✳', description: 'Applying domain knowledge, communication and good judgment.' }
-          };
+
           Array.from(groups).forEach(([category, names], index) => {
             const group = document.createElement('section');
             group.className = 'skill-industry-group reveal';
             group.dataset.capabilityNumber = String(index + 1).padStart(2, '0');
+            group.dataset.skillTone = window.PortfolioSkills.info(category).tone;
+            group.style.setProperty('--skill-order', String(index));
             const header = document.createElement('div');
             header.className = 'skill-industry-header';
             const icon = document.createElement('span');
             icon.className = 'skill-industry-icon';
             icon.setAttribute('aria-hidden', 'true');
-            icon.textContent = (skillGroupInfo[category] || {}).icon || '✳';
+            icon.textContent = window.PortfolioSkills.info(category).icon;
             const titleWrap = document.createElement('div');
             titleWrap.className = 'skill-industry-title-wrap';
             const heading = document.createElement('h3');
@@ -1774,7 +917,7 @@
             heading.textContent = category;
             const description = document.createElement('p');
             description.className = 'skill-industry-description';
-            description.textContent = (skillGroupInfo[category] || {}).description || 'Skills and approaches used in my work.';
+            description.textContent = window.PortfolioSkills.info(category).description;
             titleWrap.append(heading, description);
             group.setAttribute('aria-labelledby', heading.id);
             const count = document.createElement('span');
@@ -1786,10 +929,19 @@
             names.forEach(name => {
               const item = document.createElement('article');
               item.className = 'skill-industry-item';
+              item.style.setProperty('--skill-item-order', String(items.children.length));
               const label = document.createElement('strong');
               label.textContent = name;
               item.appendChild(label);
               const meta = metadata?.[name];
+              const iconGlyph = window.PortfolioSkills.icon(meta?.icon_key);
+              if (iconGlyph) {
+                const iconMark = document.createElement('span');
+                iconMark.className = 'skill-item-icon';
+                iconMark.setAttribute('aria-hidden', 'true');
+                iconMark.textContent = iconGlyph;
+                item.prepend(iconMark);
+              }
               if (meta && Number.isInteger(meta.proficiency) && meta.proficiency >= 0 && meta.proficiency <= 100) {
                 const level = document.createElement('span'); level.className = 'skill-level';
                 level.textContent = `${meta.proficiency}% proficiency`; item.append(level);
@@ -1806,16 +958,7 @@
             grid.appendChild(group);
           });
         }
-        const coreTags = document.getElementById('coreSkillTags');
-        if (coreTags) {
-          coreTags.replaceChildren();
-          normalized.slice(0, 4).forEach(name => {
-            const span = document.createElement('span');
-            span.className = 'tag';
-            span.textContent = name;
-            coreTags.appendChild(span);
-          });
-        }
+
       }
 
       function renderIndustries(industries) {
@@ -1957,15 +1100,18 @@
           const placeholder = document.getElementById("publicProfilePlaceholder");
           if (img) {
             img.onload = function () {
-              img.style.display = "block";
+              img.hidden = false;
               img.alt = name + " — professional portrait";
-              if (placeholder) placeholder.style.display = "none";
+              img.closest('.profile-card')?.classList.add('has-profile-photo');
+              if (placeholder) placeholder.hidden = true;
             };
             img.onerror = function () {
-              img.style.display = "none";
-              if (placeholder) placeholder.style.display = "grid";
+              img.hidden = true;
+              img.closest('.profile-card')?.classList.remove('has-profile-photo');
+              if (placeholder) placeholder.hidden = false;
             };
-            img.src = publicStorageUrl(profile.profile_image_path) + "?v=" + Date.now();
+            const imageUrl = publicStorageUrl(profile.profile_image_path);
+            if (img.src !== imageUrl) img.src = imageUrl;
           }
         }
       }
@@ -2076,7 +1222,7 @@
           if (!link) {
             link = document.createElement("a");
             link.className = "project-btn primary solara-case-link";
-            link.textContent = "View case study ↗";
+            link.textContent = "Read case study ↗";
             actions.prepend(link);
           }
           link.href = href;
@@ -2535,19 +1681,19 @@
     };
   </script>
 <script defer="" src="site-headings.js?v=10be2483c8e1"></script>
-<script defer="" src="youtube-gallery.js?v=5ef45acc89a3"></script>
+<script defer="" src="youtube-gallery.js?v=082e9bfcb2f0"></script>
 <script defer="" src="ui-enhancements.js?v=a5dd87ca9de6"></script>
 
 <script defer src="solara-featured.js?v=a191e5540575"></script>
-<script defer="" src="wine-modern.js?v=nav-persistent-20261031"></script>
+<script defer="" src="wine-modern.js?v=1c9820880756"></script>
 <script defer src="navigation-premium-final.js?v=b21dc22a88a3"></script>
 <script defer src="portfolio-qa.js?v=0ae3618bf405"></script>
 <script defer src="portfolio-ai-api.js?v=3484ec66db5d"></script>
-<script defer="" src="portfolio-chat.js?v=3e5d6aa60cb6"></script>
+<script defer src="portfolio-ai-format.js?v=d7921c0d0d3d"></script>
+<script defer="" src="portfolio-chat.js?v=43a2f404d225"></script>
 <script defer="" src="contact.js?v=5aa6b445e57c"></script>
 <script src="about-showcase.js?v=de18674bb226" defer></script>
 <script defer src="solara-exact-layout.js?v=8798fc022c7f"></script>
-<script src="portfolio-intro.js?v=7a1e46547d2c" defer></script>
 <script>
 (() => {
   let lastReload = 0;
@@ -2559,5 +1705,6 @@
 <script defer src="theme-personalities.js?v=87bb16b97517"></script>
 <script defer src="project-cinematic-motion.js?v=fbc51a77c1cd"></script>
 <script src="homepage-stats.js?v=e3847e8d0299" defer></script>
+<script src="portfolio-motion.js?v=e16b6eda8360" defer></script>
 </body>
 </html>

@@ -1,59 +1,71 @@
-> **Latest visual release:** The site now uses the Atelier Wine design system and a searchable quick-navigation panel. See [MODERN_WINE_REDESIGN.md](MODERN_WINE_REDESIGN.md) for the features and deployment steps. No Supabase migration is required for this release.
+# Idowu Joshua — Portfolio & Owner Studio
 
-# Idowu Joshua — responsive data portfolio
+**Release:** 2 November 2026 — admin audit and interface consolidation.
 
-A modern, responsive burgundy/plum/champagne portfolio with a **light/dark switch**, a YouTube gallery and channel/video editor, Supabase-managed profile and projects, AI assistant, and contact functionality. This is an upgrade of the supplied Idowu Joshua project, not a copy of Edmond Nathan's details or database.
+This is the updated source for the existing portfolio. It preserves the current Supabase project, existing published content and authentication rules. It does **not** contain administrator credentials, test passwords or production database records.
 
-## Deployment
+## Run and deploy
 
-Deploy the contents of this ZIP to the **existing Idowu Joshua repository**. Preserve `public/`, `api/`, `lib/`, and `vercel.json` at the repository root. The Vercel output directory remains `public`; use Framework Preset `Other`. Commit your changes and verify Vercel's deployment succeeds. The `site/` folder mirrors `public/` for optional Netlify deployment, alongside `netlify/` and `netlify.toml`.
+- Install Node.js 20+ (22 recommended). No third-party npm dependencies are required to build the CSS bundles or run the source checks.
+- Run `npm run build` to compile CSS, version assets, mirror `public/` to `site/`, and run regression checks.
+- **Vercel:** use the repository root with Framework Preset **Other** and output directory `public/`.
+- **Netlify:** use `netlify.toml`, which publishes the generated `site/` mirror and `netlify/functions/`.
+- Open the owner dashboard at `/owner.html` (or the `/admin/` redirect). Only the configured owner account should have update permissions in Supabase RLS.
+- Set private API keys only in hosting environment variables. `.env.example` documents optional settings.
 
-## Local verification
+## Editing ownership (no competing controls)
 
-Before shipping a change, run the repo checks:
+| Admin area | Updates |
+| --- | --- |
+| Profile | Name, title, portrait, profile bio, contact details and experience start date |
+| About Me | About title, intro, extended biography, services and detail cards |
+| Homepage editor | Hero headline, intro override, main action labels and featured project |
+| Homepage quick stats | Three displayed homepage metrics; experience value is derived from Profile |
+| Section text | Other public section headings, navigation labels and microcopy only |
+| Skills | Ordered skills, descriptions and categories |
+| Project editor | New projects and edits to existing project IDs; uploads, visibility, case-study copy and optional verified testimonial |
+| Manage projects | Select existing projects for editing or delete confirmed records |
+| Visitor Reviews | Moderate real visitor feedback; no manual rating override in Project editor |
+| YouTube videos | Channel URL and individually managed videos; duplicate video URLs are checked |
+| Settings | Connection status, theme controls and manual workspace refresh |
 
-- `npm run sync-site` keeps `site/` aligned with `public/` so the duplicate deployment copies do not drift.
-- `npm run check` validates the JS files and confirms the required deployment configuration is present when a feature is enabled.
+**Project management safety:** Create, update and delete check returned database rows; failed uploads attempt to clean up newly uploaded files. Storage cleanup failures are warnings, not proof of a database rollback.
 
-The existing Supabase project URL and publishable key remain unchanged. The video channel field, video table, and owner policies were already in place; the new skills/About fields are handled separately below. Do not run a full setup SQL or replace the database with Edmond's. If you want to verify the schema, run only the READ-ONLY `youtube-database-check.sql`.
+## Structure
 
-## Owner dashboard
+| Directory | Purpose |
+| --- | --- |
+| `public/` | Canonical deployable frontend; Vercel output |
+| `site/` | Generated mirror for Netlify (do not edit manually) |
+| `styles/modules/` | Maintained CSS source, in ordered bundles declared in `styles/manifest.json` |
+| `scripts/` | Build, audits and regression checks |
+| `api/`, `lib/` | Vercel API routes and shared logic |
+| `netlify/` | Netlify functions |
+| `docs/` | Current release documentation and editing audit |
+| `portfolio-*.sql` | Existing **additive** database migrations, retained for deployments missing those columns |
 
-Sign in at `/owner.html`. The **YouTube videos** tab lets you save your own channel URL and add, edit, reorder, publish/unpublish, or delete individual video cards. The public site's video gallery includes search, category filters, and privacy-aware click-to-play YouTube embeds. It does not automatically pull every channel upload; each video must be added through the owner dashboard.
+Three superseded admin-only CSS modules and four unreferenced image assets have been removed. Historic release notes, browser previews and generated audit logs are intentionally not included in this distribution.
 
-The sun/moon buttons on the public page and owner dashboard remember a visitor's preference. Owner profile Save now checks for a row actually updated and shows a nearby confirmation or useful error. Profile/cover photos must be JPG, PNG or WebP and smaller than 5 MB. The owner sign-in also has a Forgot password option and `/reset-password.html` (requires your domain in Supabase Auth redirect allow-list).
+## Verify
 
-The existing AI assistant and contact serverless functions are preserved, not automatically activated. For live free-tier AI, set server-side `GROQ_API_KEY` from a GroqCloud **Free** account. Never upgrade to a paid plan unless you separately intend to incur charges. For mail delivery, configure the relevant contact email provider settings. Never place a secret key in `public/` or in your repository.
+- `npm run build` — all static and regression checks.
+- `python scripts/audit-assets.py` — local asset reference check (requires BeautifulSoup).
+- `python scripts/browser-admin-audit.py` — optional Chromium/Playwright test with synthetic records; **never contacts your actual Supabase records**. It tests 11 tab views across five palettes, light/dark and 360/768/1280px widths, plus synthetic profile/project edit flows.
 
-Read `YOUTUBE_AND_THEME_GUIDE.md` for step-by-step instructions and troubleshooting.
+See `docs/ADMIN_EDITOR_AND_PACKAGING_AUDIT_20261102.md` for details and remaining production verification requirements. Live sign-in, storage permissions, review moderation and actual deployment must be verified in an authorized staging environment.
 
+## 2 November 2026 — YouTube gallery refinement
 
-## Latest visual update
+The YouTube gallery uses one maintained `styles/modules/youtube-gallery-refined-2026.css` style layer, with accessible 16:9 video cards, CSS-based grid/filmstrip, theme-aware colors, and click-to-load privacy-aware playback. Previous duplicate gallery CSS layers and runtime masonry/tilt code are retired.
 
-See `COLOR_CONTRAST_UPDATE.md` for the full light/dark contrast fixes, verification details, and deployment notes. No database migration is required for this color-only update.
+Run `npm run build` for all project checks and `python scripts/browser-device-gallery-audit.py` for an offline synthetic Chromium responsive audit (requires Playwright and Chromium). See `docs/YOUTUBE_GALLERY_AND_RESPONSIVENESS_AUDIT_20261102.md`.
 
-## New: Editable Skills, full About Me and long biography
+## Skills Studio refresh — 2 November 2026
 
-The **About Me** tab in `owner.html` lets you edit the complete public About page, including a 500+ word full professional biography, services, experience, expertise, education, teaching and more. The **Skills & descriptions** tab saves detailed copy for individual skills and permits reordering. The Profile tab's bio also supports more than 500 words and has a live word count. See `SKILLS_AND_ABOUT_GUIDE.md` for details.
+The public Tools & Capabilities section and the owner **Skills & descriptions** editor now use the shared `public/skills-taxonomy.js` vocabulary and a single final visual module (`styles/modules/skills-studio-2026.css`). Skills retain their stored name, description, category, optional proficiency/icon key and display order. Preset categories receive distinct gradients that blend with the five active palettes and light/dark modes. Unknown saved categories remain editable and receive a deterministic gradient. New skills appear publicly after an authorized, confirmed Supabase write.
 
-Two small additive database columns were already added to the connected Idowu Supabase project and verified. `portfolio-skills-about-upgrade.sql` is retained as a portable migration for other copies; do **not** rerun any original full setup SQL. Existing projects, skills, account and row-level security policies were preserved. Previously empty About fields were initialized with an editable starter draft based on Idowu's existing public profile.
+Run `npm run build` to rebuild, version, synchronize and test both deployment folders. Run `npm run check:skills` for the new regression tests. See `docs/SKILLS_STUDIO_AUDIT_20261102.md` for verification and live-service limitations.
 
-## YouTube duplicate-link fix (latest)
+### AI answer formatting maintenance (2 November 2026)
 
-The owner YouTube editor now checks each video ID before saving, identifies an existing entry, offers **Edit existing video**, and shows the detected ID under the URL field. It also handles database `23505` unique-constraint errors gracefully without removing the unique constraint. Read `VIDEO_DUPLICATE_FIX.md`. **No SQL change is required.** The editor retains its duplicate-link protection without database changes.
-
-## Homepage cleanup and horizontal YouTube carousel
-
-Removed the static Other Strengths homepage card so owner-managed Skills use the full available width. The video gallery is now a responsive scroll-snap carousel with swipe/trackpad scrolling, arrow navigation, progress, dark/light contrast and reduced-motion support. Video editing, category filters and click-to-play embedding remain intact. See `CAROUSEL_UPDATE.md`. No SQL changes are required.
-
-
-## Website Content editor
-Open the **Website Content** tab in `owner.html` to update headings, subheadings, all process steps, cards, YouTube wording, CTAs, footer and SEO (24 groups, 122 fields). See `WEBSITE_CONTENT_EDITOR.md`. The connected Supabase project already has the required `site_copy` field.
-
-### Collapsible Website Content fields
-
-The Website Content tab now has +/− expandable sections **and** independently expandable fields, plus Expand all / Collapse all and search that opens matches. Changes to collapsed fields remain in place until you save. This is a UI-only upgrade—no new SQL migration is required.
-
-## Working portfolio AI assistant
-
-See [`PORTFOLIO_AI_API_SETUP_20261031.md`](PORTFOLIO_AI_API_SETUP_20261031.md) for the existing serverless `/api/portfolio-chat` integration, `GROQ_API_KEY` configuration, public Supabase grounding, abuse controls, and deployment verification. Without a configured server-side key, the website continues to offer its knowledge-base answers; a live provider response cannot be assumed.
+The public chatbot and the Q&A page share `public/portfolio-ai-format.js`, a safe DOM-based Markdown-subset formatter. Adjust this shared renderer rather than introducing separate chat/Q&A string replacements; typography lives in `styles/modules/ai-response-readability-2026.css`. The offline browser regression is `python scripts/browser-ai-answer-audit.py` (requires Playwright and Chromium). See `docs/AI_RESPONSE_FORMATTING_AUDIT_20261102.md` for the verified scope and staging limitations.

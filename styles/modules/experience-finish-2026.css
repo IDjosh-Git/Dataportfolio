@@ -1,0 +1,264 @@
+/* IDOWU / 2026 finishing system — one last palette-aware presentation layer.
+   All gradients are CSS-only; no images, JavaScript loops, heavy libraries or blocking splash. */
+html[data-palette]{
+  --mark-from:#b65786;--mark-mid:#83375e;--mark-to:#351529;--mark-ink:#fff3f8;
+  --finish-glow:#a35082;
+}
+html[data-palette="blue"]{--mark-from:#7b86ff;--mark-mid:#505be9;--mark-to:#202664;--mark-ink:#fbfcff;--finish-glow:#6366f1}
+html[data-palette="orange"]{--mark-from:#ffb173;--mark-mid:#e5672b;--mark-to:#742c12;--mark-ink:#fff8f0;--finish-glow:#ea7e32}
+html[data-palette="solara"]{--mark-from:#d3f68e;--mark-mid:#80ad5f;--mark-to:#1c4335;--mark-ink:#10251c;--finish-glow:#94bd62}
+html[data-palette="agency"]{--mark-from:#73eced;--mark-mid:#5386d5;--mark-to:#302d78;--mark-ink:#ffffff;--finish-glow:#44bfe0}
+
+/* Custom IJ / no duplicate five-image stack, no keyline, brand changes live with palette. */
+html[data-palette] :is(.brand-mark,.owner-login-mark,.qa-brand-monogram,.case-brand-monogram){
+  display:inline-grid!important;place-items:center!important;position:relative!important;
+  flex:none;isolation:isolate;overflow:hidden;
+  border:none!important;outline:none;background:
+    radial-gradient(circle at 16% 9%,rgba(255,255,255,.30),transparent 40%),
+    linear-gradient(140deg,var(--mark-from),var(--mark-mid) 52%,var(--mark-to))!important;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--mark-to) 24%,transparent),inset 0 1px rgba(255,255,255,.16)!important;
+  color:var(--mark-ink)!important;-webkit-text-fill-color:var(--mark-ink)!important;
+  border-radius:clamp(11px,1.3vw,15px)!important;
+  transition:background-color .24s ease,box-shadow .24s ease,transform .24s ease!important;
+}
+html[data-palette] body:not(.owner-body) .site-header .brand-mark{width:44px!important;height:44px!important;min-width:44px!important}
+html[data-palette] .owner-body .owner-login-mark{width:54px!important;height:54px!important;margin:0!important}
+html[data-palette] :is(.qa-brand-monogram,.case-brand-monogram){width:38px;height:38px;border-radius:11px!important}
+html[data-palette] .brand-initials{
+  display:inline-flex!important;align-items:baseline;justify-content:center;
+  font-family:'Space Grotesk',Inter,ui-sans-serif,system-ui,sans-serif!important;
+  font-size:clamp(21px,2vw,26px)!important;font-weight:700!important;
+  font-kerning:normal;letter-spacing:-.105em!important;line-height:1!important;
+  transform:translateX(-1px);white-space:nowrap;
+  text-shadow:0 1px 3px rgba(0,0,0,.09);
+}
+html[data-palette] .brand-initials .brand-period{font-family:inherit!important;font-size:.8em!important;line-height:1!important;letter-spacing:-.08em!important;margin-left:1px;opacity:.95}
+html[data-palette] :is(.brand-mark,.owner-login-mark,.qa-brand-monogram,.case-brand-monogram) .brand-initials{color:var(--mark-ink)!important;-webkit-text-fill-color:var(--mark-ink)!important}
+html[data-palette] .owner-body .owner-login-mark .brand-initials{font-size:29px!important}
+html[data-palette] :is(.qa-brand-monogram,.case-brand-monogram) .brand-initials{font-size:21px!important}
+html[data-palette] body:not(.owner-body) .site-header .brand:hover .brand-mark{transform:translateY(-2px)!important;box-shadow:0 12px 28px color-mix(in srgb,var(--mark-to) 31%,transparent)!important}
+@media(max-width:520px){html[data-palette] body:not(.owner-body) .site-header .brand-mark{width:39px!important;height:39px!important;min-width:39px!important}html[data-palette] .site-header .brand-initials{font-size:22px!important}}
+
+/* Owner stage: luminous, low-noise gradients that follow the selected palette & mode. */
+html[data-palette] body.owner-body{
+  --owner-line-soft:color-mix(in srgb,var(--admin-line) 41%,transparent);
+  --owner-glass:color-mix(in srgb,var(--admin-surface) 93%,transparent);
+  background-color:var(--admin-bg)!important;
+  background-image:
+    radial-gradient(ellipse 90% 53% at 92% -9%,color-mix(in srgb,var(--admin-primary) 28%,transparent),transparent 77%),
+    radial-gradient(ellipse 64% 43% at -14% 54%,color-mix(in srgb,var(--admin-accent) 17%,transparent),transparent 79%),
+    radial-gradient(ellipse 65% 43% at 93% 106%,color-mix(in srgb,var(--admin-primary) 13%,transparent),transparent 85%),
+    linear-gradient(145deg,var(--admin-bg),var(--admin-bg-2) 54%,var(--admin-bg))!important;
+  background-repeat:no-repeat!important;background-size:100% 100%!important;
+}
+html[data-theme="light"][data-palette] body.owner-body{
+  --owner-line-soft:color-mix(in srgb,var(--admin-line) 51%,transparent);
+  --owner-glass:color-mix(in srgb,var(--admin-surface) 94%,transparent);
+  background-image:
+    radial-gradient(ellipse 76% 53% at 96% -4%,color-mix(in srgb,var(--admin-primary) 15%,transparent),transparent 77%),
+    radial-gradient(ellipse 73% 48% at -14% 53%,color-mix(in srgb,var(--admin-accent) 10%,transparent),transparent 75%),
+    radial-gradient(ellipse 62% 38% at 87% 108%,color-mix(in srgb,var(--admin-primary) 7%,transparent),transparent 85%),
+    linear-gradient(155deg,var(--admin-bg),var(--admin-bg-2) 49%,var(--admin-bg))!important;
+}
+/* Prior duplicate fixed glowing spheres are redundant with the page gradient. */
+html[data-palette] body.owner-body > .owner-bg{display:none!important}
+html[data-palette] body.owner-body #authPanel.auth-panel{
+  border-color:var(--owner-line-soft)!important;
+  background:var(--owner-glass)!important;
+  box-shadow:0 25px 85px rgba(0,0,0,.11)!important;
+}
+html[data-palette] body.owner-body #authPanel .auth-aside{
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(255,255,255,.17),transparent 60%),
+    radial-gradient(ellipse at 85% 95%,color-mix(in srgb,var(--admin-accent) 24%,transparent),transparent 67%),
+    var(--admin-hero)!important;
+}
+html[data-palette] body.owner-body #adminPanel.admin-panel{
+  border-color:var(--owner-line-soft)!important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--admin-primary) 5%,var(--admin-bg)),color-mix(in srgb,var(--admin-surface) 26%,var(--admin-bg)) 56%,var(--admin-bg))!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.07)!important;
+}
+html[data-palette] body.owner-body #adminPanel :is(.admin-navigation-rail,.tab-page){
+  border-color:var(--owner-line-soft)!important;
+  background:var(--owner-glass)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.035)!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-top{border-bottom-color:var(--owner-line-soft)!important}
+html[data-palette] body.owner-body #adminPanel .admin-top .eyebrow{letter-spacing:.17em}
+html[data-palette] body.owner-body #adminPanel :is(.studio-kpi,.admin-stat,.overview-case-study,.auth-preview-card,.admin-action-card){
+  border-color:var(--owner-line-soft)!important;
+  background-image:linear-gradient(145deg,color-mix(in srgb,var(--admin-primary) 7%,var(--admin-surface-raised)),var(--admin-surface-raised))!important;
+}
+html[data-palette] body.owner-body #adminPanel .studio-kpi:first-child{
+  background-image:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--admin-primary) 16%,transparent),transparent 75%),linear-gradient(135deg,var(--admin-surface-raised),var(--admin-surface))!important;
+}
+
+/* Quiet architecture: fade separators, panel outlines and card keylines; leave buttons,
+   :focus-visible outlines, validation states and keyboard affordances distinguishable. */
+html[data-palette] body.owner-body :is(
+ .owner-panel,.owner-card,.admin-card,.studio-card,.manage-card,.studio-setting-card,.admin-workspace-card,
+ .dashboard-overview,.admin-section-heading,.owner-section-head,.admin-rail-brand,.admin-rail-footer,
+ .current-file-row,.auth-preview-card,.auth-preview-row,.studio-kpi,.admin-stat,.owner-form,
+ .owner-login-note,.form-section,.admin-overview-head,.overview-case-heading,
+ .admin-workspace-tools,.dashboard-overview .admin-overview-head
+){border-color:var(--owner-line-soft)!important}
+html[data-palette] body.owner-body :is(input:not([type="checkbox"]),select,textarea){
+ border-color:color-mix(in srgb,var(--admin-line) 64%,transparent)!important;
+}
+html[data-palette] body.owner-body #adminPanel #adminTabList .tab-btn[aria-selected="true"]{
+ border-color:color-mix(in srgb,var(--admin-primary) 27%,transparent)!important;
+}
+html[data-palette] body.owner-body #adminPanel #adminTabList .tab-btn:hover:not([aria-selected="true"]){border-color:var(--owner-line-soft)!important}
+html[data-palette] body:not(.owner-body){
+ --finish-line:color-mix(in srgb,var(--site-line,var(--theme-line,#8291a3)) 38%,transparent);
+ --finish-field-line:color-mix(in srgb,var(--site-line,var(--theme-line,#8291a3)) 64%,transparent);
+}
+html[data-palette] body:not(.owner-body) :is(
+ .site-header,.nav-shell,.mobile-panel,.quick-strip,.profile-card,.project-card,.service-card,
+ .skill-card,.contact-card,.case-site-nav,.case-card,.case-content,.qa-ai-card,.qa-toolbar,
+ .qa-search-group,.qa-question,.qa-category,.qa-item,.case-select,.case-mode,.reset-card,
+ .cinema-card,.cinema-library,.bento-card,.quick-card,.about-story-panel,
+ .solara-feature,.solara-project-rail,.solara-runway-intro,.solara-loading
+){border-color:var(--finish-line)!important}
+html[data-palette] body:not(.owner-body) :is(input,textarea,select){border-color:var(--finish-field-line)!important}
+html[data-palette] body:not(.owner-body) :is(hr,.section-divider,.footer-bottom){border-color:var(--finish-line)!important}
+html[data-palette] body:not(.owner-body) :is(.btn,.nav-links a,.filter-btn):focus-visible,
+html[data-palette] body.owner-body :is(input,button,select,textarea,a):focus-visible{
+ outline:3px solid var(--admin-focus,var(--site-accent,#8ab8ef))!important;outline-offset:3px!important;
+}
+
+/* Spotlight: one editorial hierarchy, one badge, typography-led with considered depth. */
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-card{
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:clamp(21px,2.3vw,30px)!important;
+  box-shadow:0 26px 70px rgba(7,13,22,.20),0 3px 13px rgba(7,13,22,.08)!important;
+  transition:box-shadow .42s ease,transform .42s cubic-bezier(.2,.75,.25,1)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-cover::after{
+  background:
+    linear-gradient(90deg,rgba(7,11,19,.91) 0%,rgba(7,11,19,.67) 37%,rgba(7,11,19,.25) 74%,rgba(7,11,19,.06) 100%),
+    linear-gradient(0deg,rgba(7,11,19,.87),rgba(7,11,19,.12) 54%,transparent 76%)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-media-shell img{
+  transform:scale(1)!important;filter:saturate(.95) contrast(1.03)!important;
+  transition:transform .75s cubic-bezier(.18,.67,.26,1),filter .6s ease!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-content{
+  padding-bottom:clamp(29px,4vw,49px)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-content h3{
+  max-width:17ch!important;font-family:'Space Grotesk',Inter,sans-serif!important;
+  font-size:clamp(2.2rem,4.5vw,4.15rem)!important;
+  font-weight:700!important;letter-spacing:-.065em!important;line-height:1.02!important;
+  text-shadow:0 2px 24px rgba(0,0,0,.16);
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-content p{
+  font-size:clamp(.94rem,1.1vw,1.06rem)!important;line-height:1.67!important;
+  color:rgba(255,255,255,.88)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .spotlight-topline{
+  padding:clamp(23px,2.9vw,43px)!important;align-items:flex-start!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-cover-label{
+  border:none!important;background:rgba(13,18,29,.57)!important;
+  border-radius:999px!important;padding:10px 16px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.11)!important;
+  letter-spacing:.16em!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .spotlight-countdown{
+  border:none!important;border-radius:999px!important;
+  background:rgba(13,18,29,.49)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.12)!important;
+  font-size:.72rem!important;padding:10px 14px!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-tools{
+  border-top:1px solid rgba(255,255,255,.19)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-kicker .chip{
+  border-color:color-mix(in srgb,var(--site-accent) 40%,transparent)!important;
+  background:rgba(8,15,24,.49)!important;border-radius:999px!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-actions .btn{
+  border-radius:12px!important;min-height:47px!important;
+  transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-actions .btn-ghost{border-color:rgba(255,255,255,.30)!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-card:hover{transform:translateY(-3px)!important;box-shadow:0 33px 76px rgba(7,13,22,.24)!important}
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-card:hover .featured-project-media-shell img{transform:scale(1.037)!important;filter:saturate(1.05) contrast(1.04)!important}
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-actions .btn:hover{transform:translateY(-2px)!important}
+}
+@media(max-width:700px){
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-card{min-height:535px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-cover::after{
+    background:linear-gradient(0deg,rgba(7,11,19,.97) 0%,rgba(7,11,19,.85) 38%,rgba(7,11,19,.40) 72%,rgba(7,11,19,.12) 100%)!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-content{padding:155px 22px 27px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-content h3{font-size:clamp(1.85rem,7.1vw,2.8rem)!important}
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .spotlight-topline{padding:18px!important;gap:7px!important}
+}
+@media(max-width:380px){
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-cover-label{font-size:.55rem!important;padding:8px 10px!important}
+  html[data-theme][data-palette] body:not(.owner-body) main .featured-work .spotlight-countdown{font-size:.61rem!important;padding:8px 9px!important}
+}
+
+/* Loading: slim non-intercepting progress that disappears as soon as the DOM is ready.
+   No full-screen overlay, no arbitrary 2-second delay, no fake percentage. */
+.site-load-indicator{
+ position:fixed;z-index:100000;inset:0 0 auto 0;height:3px;
+ pointer-events:none;opacity:1;overflow:hidden;contain:layout paint;
+ background:color-mix(in srgb,var(--finish-glow,#8d6ec9) 11%,transparent);
+ transition:opacity .23s ease;
+}
+.site-load-indicator>span{
+ position:absolute;left:0;top:0;height:100%;width:38%;border-radius:0 10px 10px 0;
+ background:linear-gradient(90deg,transparent,var(--mark-from,#86b9eb) 32%,var(--mark-mid,#6d6fe9) 74%,var(--mark-from,#86b9eb));
+ box-shadow:0 0 15px color-mix(in srgb,var(--mark-from,#86b9eb) 40%,transparent);
+ transform:translateX(-110%);animation:site-progress-quick .85s cubic-bezier(.28,.1,.45,1) infinite;
+}
+.site-load-indicator.is-complete{opacity:0}
+@keyframes site-progress-quick{0%{transform:translateX(-110%)}100%{transform:translateX(285%)}}
+/* Light, restrained entrance of the main content, without ever hiding the page. */
+@media(prefers-reduced-motion:no-preference){
+ html.page-ready body:not(.owner-body) :is(.hero,.qa-hero,.case-hero,.reset-card){animation:finish-enter .55s cubic-bezier(.18,.75,.27,1) both}
+ html.page-ready body.owner-body :is(.auth-panel,.admin-top){animation:finish-enter .48s cubic-bezier(.18,.75,.27,1) both}
+ html[data-theme][data-palette] body:not(.owner-body) main .featured-work .featured-project-card.spotlight-enter .featured-project-content{animation:finish-enter .55s cubic-bezier(.18,.75,.27,1) both}
+}
+@keyframes finish-enter{from{opacity:.74;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+/* Real network content loaders get a gentle skeleton shimmer (never hide their text). */
+html[data-palette] body :is(.case-loading,.solara-loading){
+ position:relative;overflow:hidden;
+ background:linear-gradient(100deg,color-mix(in srgb,var(--mark-from) 6%,var(--static-surface,#1c2531)) 8%,color-mix(in srgb,var(--mark-from) 13%,var(--static-surface,#1c2531)) 47%,color-mix(in srgb,var(--mark-from) 6%,var(--static-surface,#1c2531)) 92%)!important;
+ background-size:220% 100%!important;
+ border:1px solid color-mix(in srgb,var(--mark-from) 12%,transparent)!important;
+ border-radius:17px!important;
+ animation:site-skeleton 1.9s ease-in-out infinite;
+}
+@keyframes site-skeleton{0%{background-position:100% 50%}100%{background-position:-100% 50%}}
+@media(prefers-reduced-motion:reduce){
+ .site-load-indicator,.site-load-indicator>span,html.page-ready body :is(.hero,.qa-hero,.case-hero,.reset-card,.auth-panel,.admin-top),
+ html[data-palette] body :is(.case-loading,.solara-loading){animation:none!important;transition:none!important}
+ .site-load-indicator{display:none!important}
+}
+/* Strongest historical header selector used `background:none !important` on the
+   nested brand mark. Explicitly supersede it so the new monogram is gradient, borderless. */
+html[data-theme][data-palette] body:not(.owner-body) .site-header .brand-mark{
+  border:0!important;
+  background:radial-gradient(circle at 18% 9%,rgba(255,255,255,.27),transparent 42%),linear-gradient(142deg,var(--mark-from),var(--mark-mid) 54%,var(--mark-to))!important;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--mark-to) 24%,transparent),inset 0 1px rgba(255,255,255,.16)!important;
+}
+/* Loading labels are temporary and should never split into individual letters. */
+html[data-palette] body.owner-body #adminPanel .studio-kpi .metric-value{
+  font-size:clamp(1.25rem,2.15vw,2.2rem)!important;
+  letter-spacing:-.06em!important;
+  white-space:nowrap!important;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0;
+}
+/* Solara and Agency previously reset the owner logo to transparent.
+   Higher specificity keeps the IJ gradient consistent in all five palettes. */
+html[data-theme][data-palette] body.owner-body #authPanel .owner-login-mark{
+  border:0!important;
+  background:radial-gradient(circle at 17% 8%,rgba(255,255,255,.26),transparent 44%),linear-gradient(142deg,var(--mark-from),var(--mark-mid) 54%,var(--mark-to))!important;
+  color:var(--mark-ink)!important;
+  box-shadow:0 10px 24px color-mix(in srgb,var(--mark-to) 26%,transparent)!important;
+}

@@ -281,7 +281,7 @@
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),31000);
   try{
    const result=await window.PortfolioAI.ask(q,history,controller.signal);
-   reply.textContent=result.answer;
+   window.PortfolioAIFormatting.render(reply,result.answer);
    note(result.portfolioUpdated?'Live AI answer · Grounded in published portfolio records':'Live AI answer · Public portfolio records temporarily unavailable; personal details may need confirmation');
    history.push({role:'user',content:q},{role:'assistant',content:result.answer});
    if(history.length>12)history.splice(0,history.length-12);
@@ -291,7 +291,7 @@
   }catch(err){
    // Preserve the useful local knowledge base without presenting it as an AI response.
    const answer=guide(q);
-   reply.textContent=answer;
+   window.PortfolioAIFormatting.render(reply,answer);
    note('Portfolio knowledge-base answer · Free AI unavailable: '+(err?.message||'Please retry.'));
    mode.textContent='Portfolio guide · Free AI unavailable';
    if(inlineStatus)inlineStatus.textContent='Live AI unavailable; a knowledge-base answer is shown.';

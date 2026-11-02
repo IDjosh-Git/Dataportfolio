@@ -22,7 +22,7 @@
   const timer=setTimeout(()=>controller.abort(),31000);
   try{
    const result=await window.PortfolioAI.ask(q,[],controller.signal);
-   output.textContent=result.answer;
+   window.PortfolioAIFormatting.render(output,result.answer);
    show(result.portfolioUpdated?'Live answer · Grounded in published portfolio data':'Live answer · Public profile unavailable; verify personal details with Idowu','success');
   }catch(err){
    output.textContent='I couldn’t get a live AI answer to that question. The curated answers above remain available. You can also explore Projects or Contact to confirm a detail.';

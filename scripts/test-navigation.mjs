@@ -7,7 +7,7 @@ import path from 'node:path';
 const publicDir = path.resolve('public');
 const index = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
 const code = fs.readFileSync(path.join(publicDir, 'navigation-premium-final.js'), 'utf8');
-const css = fs.readFileSync(path.join(publicDir, 'navigation-premium-final.css'), 'utf8');
+const css = fs.readFileSync(path.resolve('styles/modules/navigation-premium-final.css'), 'utf8');
 const header = index.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] || '';
 
 const links = (html) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]);
@@ -79,7 +79,7 @@ test('one navigation controller replaces the duplicate homepage toggle', () => {
 test('nav controls have 44px targets and entry overlay cannot intercept taps', () => {
   assert.match(css, /max-width:1160px[\s\S]*?min-width:44px!important/);
   assert.match(css, /\.public-mode-toggle \[data-theme-label\]\{display:none!important\}/);
-  assert.match(index, /#portfolio-intro\{[^}]+pointer-events:none/);
+  assert.match(fs.readFileSync('styles/modules/experience-finish-2026.css', 'utf8'), /\.site-load-indicator\{[^}]+pointer-events:none/);
   assert.match(css, /:focus-visible/);
 });
 

@@ -47,8 +47,9 @@ test('external project links use safe protocols and review/source caveats exist'
 });
 
 test('first-screen intro and contact loading cannot indefinitely block the visitor',()=>{
-  assert.match(home,/id="portfolio-intro" hidden style="display:none!important"/);
-  assert.match(read('portfolio-intro.js'),/intro\.remove\(\)/);
+  assert.doesNotMatch(home,/id="portfolio-intro"/);
+  assert.match(home,/class="site-load-indicator"/);
+  assert.match(read('portfolio-motion.js'),/DOMContentLoaded/);
   assert.match(contact,/AbortSignal\.timeout\(7000\)/);
   assert.match(contact,/AbortSignal\.timeout\(12000\)/);
   assert.match(contact,/openEmailApp\(/);
@@ -56,7 +57,7 @@ test('first-screen intro and contact loading cannot indefinitely block the visit
 
 test('public metadata and static assets are present',()=>{
   for(const route of ['index.html','questions.html','case-study.html']) assert.match(read(route),/rel="canonical"/);
-  for(const name of ['assets/portfolio-social-card.png','sitemap.xml','robots.txt','portfolio-audit-2026.css']) assert.ok(fs.existsSync(path.join(dir,name)),`Missing ${name}`);
+  for(const name of ['assets/portfolio-social-card.png','sitemap.xml','robots.txt','portfolio-home.css']) assert.ok(fs.existsSync(path.join(dir,name)),`Missing ${name}`);
   assert.match(home,/property="og:image"/);
   assert.match(read('robots.txt'),/sitemap\.xml/);
 });

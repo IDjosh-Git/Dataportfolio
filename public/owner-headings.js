@@ -1,7 +1,15 @@
 /* Owner-only editor for site-wide headings. Changes are stored in portfolio_profile.site_copy. */
 (() => {
   'use strict';
-  const schema = window.SITE_HEADINGS_SCHEMA;
+  // Dedicated editors own the homepage hero and the About title/intro.
+  // This editor retains microcopy and section headings only: no duplicate writes.
+  const dedicatedKeys = new Set(['hero.title','hero.highlight','hero.subtitle',
+    'hero.workButton','hero.contactButton','about.title','about.subtitle']);
+  const schema = (window.SITE_HEADINGS_SCHEMA || []).map(group => ({
+    ...group,
+    name: group.id === 'hero' ? 'Homepage eyebrow' : group.name,
+    fields: group.fields.filter(field => !dedicatedKeys.has(field.target || `${group.id}.${field.name}`))
+  })).filter(group => group.fields.length > 0);
   const form = document.getElementById('headingsEditorForm');
   const list = document.getElementById('headingsEditorSections');
   const status = document.getElementById('headingsSaveStatus');
@@ -131,14 +139,9 @@
       const key = field.target || `${group.id}.${field.name}`;
       let value = Object.hasOwn(copy, key) && typeof copy[key] === 'string' ? copy[key] : field.fallback;
       if ((key === 'hero.subtitle' || field.optional) && !Object.hasOwn(copy,key)) value = '';
-      if (key === 'about.title') value = profile.about_title || field.fallback;
-      if (key === 'about.subtitle') value = profile.about_intro || field.fallback;
       const input = inputs.get(key);
       input.value = value;
       input.dispatchEvent(new Event('input'));
-      if (key === 'hero.subtitle' && !value.trim()) {
-        input.placeholder = (profile.short_bio || '').trim().slice(0,300) || 'Uses the introduction in the Profile tab unless overridden.';
-      }
     }
     status.hidden = true;
     dirty = false;
@@ -161,14 +164,11 @@
     const config = window.PORTFOLIO_CONFIG;
     if (!client || !config) return show('Supabase has not loaded. Refresh the page and sign in.',true);
     const copy = {...(lastProfile?.site_copy && typeof lastProfile.site_copy === 'object' ? lastProfile.site_copy : {})};
-    const special = {};
     for (const group of schema) for (const field of group.fields) {
       const key = field.target || `${group.id}.${field.name}`;
       const value = inputs.get(key).value.trim();
       if (value.length > field.max) return show(`${group.name}: ${field.label} is too long.`,true);
-      if (key === 'about.title') special.about_title = value;
-      else if (key === 'about.subtitle') special.about_intro = value;
-      else if (value && (field.optional || value !== field.fallback)) copy[key] = value;
+      if (value && (field.optional || value !== field.fallback)) copy[key] = value;
       else delete copy[key];
     }
     if (JSON.stringify(copy).length > 52000) return show('The headings are too long. Shorten some text before saving.',true);
@@ -189,7 +189,7 @@
         if(Object.hasOwn(copy,key))fresh[key]=copy[key];else delete fresh[key];
       }
       const {data,error} = await client.from('portfolio_profile')
-        .update({site_copy:fresh,...special,updated_at:new Date().toISOString()})
+        .update({site_copy:fresh,updated_at:new Date().toISOString()})
         .eq('id','main').eq('updated_at',latest.updated_at).select('id,site_copy,about_title,about_intro');
       if (error) {
         if (error.code === '42703' || error.code === 'PGRST204' || error.code === 'PGRST205') {
@@ -200,11 +200,6 @@
       if (!Array.isArray(data) || data.length !== 1) throw new Error('No profile was updated. Check the main profile record and your access permissions.');
       window.currentProfile = {...(lastProfile || {}), ...data[0]};
       lastProfile = window.currentProfile;
-      // Keep About Me fields in the other tab synchronized in this same session.
-      const aboutTitle = document.getElementById('aboutTitleEditor');
-      const aboutIntro = document.getElementById('aboutIntroEditor');
-      if (aboutTitle) aboutTitle.value = data[0].about_title || '';
-      if (aboutIntro) aboutIntro.value = data[0].about_intro || '';
       dirty = false;
       if (summary) summary.textContent = `${schema.length} sections · ${inputs.size} editable fields`;
       show('Website content saved successfully. Refresh your public website to see the changes.');
