@@ -98,8 +98,8 @@ for (const page of ['index.html','owner.html','reset-password.html','case-study.
 assert(read('public','owner.html').includes('data-palette-choice="agency"'), 'Owner selector missing fifth option');
 assert(read('public','owner-palette.js').includes("'agency'"), 'Palette controller missing Agency Prism');
 assert(!read('public','owner-palette.js').includes('localStorage.setItem'), 'Owner palette and default mode must not be saved locally');
-assert(read('public','owner-palette.js').includes('active_theme_mode'), 'Site-wide default mode must be saved remotely');
-assert(read('public','owner-palette.js').includes(".update({ active_palette: palette })"), 'Owner selector must update shared profile');
+assert(read('public','owner-palette.js').includes("'appearance.mode': mode"), 'Site-wide default mode must be saved in shared site_copy');
+assert(read('public','owner-palette.js').includes(".update({active_palette: palette})"), 'Owner selector must update shared profile');
 assert(read('public','site-palette-bootstrap.js').includes("cache: 'no-store'"), 'Shared palette must be freshly loaded');
 assert(read('public','ui-enhancements.js').includes('agency:'), 'Mode controller missing Agency Prism');
 assert(agencyStyles.includes('html[data-palette="agency"]'), 'Fifth palette CSS is not scoped');

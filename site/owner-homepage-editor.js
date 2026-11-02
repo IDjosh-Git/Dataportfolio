@@ -7,11 +7,16 @@
  const select=document.getElementById('homeFeaturedProject');
  const hint=document.getElementById('homeFeaturedHint');
  const preview=document.getElementById('homeDraftPreview');
- const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId'];
+ const profileKeys = ['homepage.profileName','homepage.profileTitle','homepage.profileLocation',
+  'homepage.profileEyebrow','homepage.profileLink','homepage.profileFallback','homepage.profileWatermark'];
+ const profileLimits = {'homepage.profileName':120,'homepage.profileTitle':160,'homepage.profileLocation':110,
+  'homepage.profileEyebrow':110,'homepage.profileLink':80,'homepage.profileFallback':140,'homepage.profileWatermark':80};
+ const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId',...profileKeys];
  const defaults={
   'hero.title':'Clear analytics.','hero.highlight':'Better decisions.',
   'hero.subtitle':'','hero.workButton':'View Projects ↗', 'hero.contactButton':'Contact Me',
-  'homepage.featuredProjectId':''
+  'homepage.featuredProjectId':'',
+  ...Object.fromEntries(profileKeys.map(key=>[key,'']))
  };
  let loaded=false,busy=false,dirty=false,initial={},projects=[],lastProfile=null;
  function tell(message,error=false){status.textContent=message;status.dataset.error=String(error);}
@@ -22,6 +27,7 @@
   if(!clean(obj['hero.highlight'],160)||!obj['hero.highlight'])throw Error('Enter the highlighted headline (up to 160 characters).');
   if(!clean(obj['hero.subtitle'],1200))throw Error('The introduction cannot exceed 1,200 characters.');
   for(const key of ['hero.workButton','hero.contactButton'])if(!clean(obj[key],80)||!obj[key])throw Error('Both call-to-action buttons need a label (up to 80 characters).');
+  for(const key of profileKeys)if(!clean(obj[key],profileLimits[key]))throw Error('Profile card text is too long or contains unsupported characters.');
   if(obj['homepage.featuredProjectId']&&!projects.some(project=>String(project.id)===obj['homepage.featuredProjectId']&&project.is_published))throw Error('Choose a currently published project or the weekly rotation.');
   return obj;
  }
@@ -77,7 +83,7 @@
   try{
     const client=await ownerClient();
     const [profileResponse,projectResponse]=await Promise.all([
-      withTimeout(client.from('portfolio_profile').select('id,site_copy,short_bio,updated_at').eq('id','main').single(),'Homepage settings'),
+      withTimeout(client.from('portfolio_profile').select('id,site_copy,name,professional_title,location,short_bio,updated_at').eq('id','main').single(),'Homepage settings'),
       withTimeout(client.from('portfolio_projects').select('id,title,summary,is_published,created_at').order('sort_order',{ascending:true}),'Published projects')
     ]);
     if(profileResponse.error||!profileResponse.data)throw profileResponse.error||Error('Homepage profile record not found.');
@@ -102,7 +108,15 @@
   const project=projects.find(p=>String(p.id)===current['homepage.featuredProjectId']);
   const fallback=window.PortfolioFeatureSelection?.resolve(projects,{})?.project;
   document.getElementById('homePreviewFeature').textContent=project?'Featured project: '+project.title:'Weekly rotation: '+(fallback?.title||'No published project');
+  document.getElementById('homePreviewProfileName').textContent=current['homepage.profileName']||lastProfile?.name||'Idowu Joshua';
+  document.getElementById('homePreviewProfileTitle').textContent=current['homepage.profileTitle']||lastProfile?.professional_title||'Data Analyst | Power BI Developer';
+  document.getElementById('homePreviewProfileLocation').textContent=current['homepage.profileLocation']||('Based in '+(lastProfile?.location||'Nigeria'));
+  document.getElementById('homePreviewProfileLink').textContent=(current['homepage.profileLink']||'Meet the analyst')+' ↗';
  }
+ document.getElementById('homeGoToProfilePhoto')?.addEventListener('click',()=>{
+  document.getElementById('tab-profile')?.click();
+  document.getElementById('profilePicture')?.focus();
+ });
  form.addEventListener('input',()=>{dirty=true;});
  form.addEventListener('change',()=>{dirty=true;});
  document.getElementById('homePreviewBtn').addEventListener('click',()=>{try{makePreview();tell('Draft preview updated (not published).');}catch(error){tell(error.message,true);}});
@@ -117,7 +131,7 @@
     const live=currentCopy(fresh);const original=currentCopy(lastProfile);
     for(const key of keys){if((live[key]??'')!==(original[key]??''))throw Error('Homepage was updated in another session. Reload before saving to avoid overwriting changes.');}
     const merged={...live};
-    for(const key of keys){if(key==='hero.subtitle'||key==='homepage.featuredProjectId'){if(chosen[key])merged[key]=chosen[key];else delete merged[key];}
+    for(const key of keys){if(key==='hero.subtitle'||key==='homepage.featuredProjectId'||profileKeys.includes(key)){if(chosen[key])merged[key]=chosen[key];else delete merged[key];}
       else merged[key]=chosen[key];}
     const patch={site_copy:merged,updated_at:new Date().toISOString()};
     const query=client.from('portfolio_profile').update(patch).eq('id','main').eq('updated_at',fresh.updated_at).select('id,site_copy,updated_at').single();

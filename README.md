@@ -80,9 +80,9 @@ The nine editable, public About Me detail cards now render as compact, independe
 
 - The secure `owner.html` sign-in is redesigned with a responsive split layout, clear password recovery, keyboard focus and a palette-driven gradient. Existing Supabase credentials and owner authorization are unchanged.
 - Once signed in, **Website theme** is clearly visible in the admin header. The five palette choices update the existing `public.portfolio_profile.active_palette` setting and become the default on other devices after a confirmed, owner-authorized Supabase update.
-- To publish a shared **Dark / Light** default as well, **first execute `portfolio-global-appearance-upgrade.sql`** in the existing Supabase project's SQL editor. It adds the `active_theme_mode` column and permitted-value constraint without changing existing RLS policies. Then choose Dark or Light in the admin header. The website bootstrap reads both fields; pre-migration sites can still load their saved palette.
+- The admin header **Dark / Light** default saves in the existing `portfolio_profile.site_copy` settings, under `appearance.mode`. **No new SQL migration is required**. The website bootstrap reads the saved JSON setting on every public page.
 - A visitor who has explicitly toggled light/dark on their device retains that personal override. New devices use the owner's published default. This is the distinction between a **site default** and a forced lock; visitors retain their accessibility choice. An owner selecting the shared default also clears the owner browser's local mode override to preview what visitors will see.
-- The new theme defaults are **not active in production until the ZIP is deployed**, and the shared light/dark setting needs the SQL migration. No production database was modified in this offline release.
+- The changes do not become active in production until the ZIP is deployed. No production database was modified during this offline release.
 - Test with `npm run build`, `npm run check:appearance` and `python scripts/browser-auth-theme-audit.py` (the latter uses synthetic/mock data only).
 
 
@@ -98,3 +98,13 @@ without waiting for Supabase, external images, fonts, or other network services.
 The new code is in `public/portfolio-motion.js` and
 `styles/modules/experience-finish-2026.css`. See
 `docs/SITE_LOADING_EXPERIENCE_AUDIT_20261102.md` for tests and limitations.
+
+
+### Website appearance (no additional SQL required)
+The admin header is the single place to publish a palette and a Light/Dark default.
+Palettes are saved in `portfolio_profile.active_palette`; display mode is saved in the
+existing `portfolio_profile.site_copy['appearance.mode']` JSON object. Do not run
+`portfolio-global-appearance-upgrade.sql` for this release. This retains the existing
+Supabase owner-update RLS policy. New visitors and visitors without an explicit device
+preference see the published default; a visitor's intentional local mode override stays
+local. You must deploy the updated `public/site-palette-bootstrap.js` to all pages.

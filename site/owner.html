@@ -6,14 +6,14 @@
   <title>Owner Dashboard | Idowu Joshua Portfolio</title>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
-  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=5b58e7a0a4d7" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=da87f1af4614" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
   <link id="themeFavicon" rel="icon" href="assets/portfolio-mark-wine.svg" type="image/svg+xml" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=8e61a8843da9" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=c3735d2232e3" />
   
   
   
@@ -60,20 +60,6 @@
   <a class="skip-link" href="#adminMain">Skip to page content</a>
 
   <a class="owner-back" href="index.html" aria-label="Return to public portfolio">← Back to portfolio</a>
-  <div class="owner-theme-position">
-    <button class="theme-switch" type="button" data-theme-switch aria-label="Switch color mode" aria-pressed="false" title="Switch color mode"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light mode</span></button>
-    <div class="palette-picker" data-palette-picker>
-      <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" title="Choose website color theme"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span></button>
-      <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="radiogroup" aria-label="Choose website color theme" hidden>
-        <div class="palette-menu-heading">Website color theme</div>
-        <button class="palette-choice" type="button" data-palette-choice="wine" role="radio" aria-checked="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
-        <button class="palette-choice" type="button" data-palette-choice="blue" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"></span><span><strong>Blue</strong><small>Focused and contemporary</small></span></button>
-        <button class="palette-choice" type="button" data-palette-choice="orange" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="orange" aria-hidden="true"></span><span><strong>Orange</strong><small>Warm editorial portfolio theme</small></span></button>
-<button class="palette-choice" type="button" data-palette-choice="solara" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="solara" aria-hidden="true"></span><span><strong>Solara</strong><small>Cinematic obsidian &amp; orange</small></span></button>
-        <button class="palette-choice" type="button" data-palette-choice="agency" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="agency" aria-hidden="true"></span><span><strong>Agency Prism</strong><small>Navy, cyan and violet · editorial</small></span></button>
-      </div>
-    </div>
-  </div>
   <main class="owner-shell" id="adminMain" tabindex="-1">
     <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">
       <aside class="auth-aside" aria-label="Portfolio Studio introduction">
@@ -121,7 +107,27 @@
         <div class="admin-top-actions">
           <div class="admin-appearance-editor" aria-label="Published website appearance">
             <div class="admin-appearance-description"><strong>Website theme</strong><small>Default for every device</small></div>
-            <div class="admin-appearance-controls"><div id="adminAppearanceSlot"></div><div class="admin-default-modes" role="group" aria-label="Site-wide default color mode"><button type="button" data-site-mode-choice="dark" aria-pressed="false">Dark</button><button type="button" data-site-mode-choice="light" aria-pressed="false">Light</button></div></div>
+            <div class="admin-appearance-controls"><div id="adminAppearanceSlot">
+              <div class="palette-picker" data-palette-picker>
+      <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" title="Choose website color theme"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span></button>
+      <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="radiogroup" aria-label="Choose website color theme" hidden>
+        <div class="palette-menu-heading">Website color theme</div>
+        <button class="palette-choice" type="button" data-palette-choice="wine" role="radio" aria-checked="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="blue" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"></span><span><strong>Blue</strong><small>Focused and contemporary</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="orange" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="orange" aria-hidden="true"></span><span><strong>Orange</strong><small>Warm editorial portfolio theme</small></span></button>
+<button class="palette-choice" type="button" data-palette-choice="solara" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="solara" aria-hidden="true"></span><span><strong>Solara</strong><small>Cinematic obsidian &amp; orange</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="agency" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="agency" aria-hidden="true"></span><span><strong>Agency Prism</strong><small>Navy, cyan and violet · editorial</small></span></button>
+      </div>
+              </div>
+              </div><div class="admin-default-modes" role="group" aria-label="Published website display mode" data-mode="dark">
+                <span class="admin-mode-slider" aria-hidden="true"></span>
+                <button type="button" data-site-mode-choice="dark" aria-pressed="false" aria-label="Publish dark mode as the website default" title="Use dark mode by default">
+                  <svg class="admin-mode-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z"/></svg><span>Dark</span>
+                </button>
+                <button type="button" data-site-mode-choice="light" aria-pressed="false" aria-label="Publish light mode as the website default" title="Use light mode by default">
+                  <svg class="admin-mode-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Light</span>
+                </button>
+              </div></div>
             <span class="admin-appearance-status" id="adminAppearanceStatus" role="status" aria-live="polite"></span>
           </div>
           <a href="index.html" class="btn btn-secondary">View Website</a>
@@ -306,10 +312,30 @@
             <label><span>Projects button label</span><input name="hero.workButton" required maxlength="80" /></label>
             <label><span>Contact button label</span><input name="hero.contactButton" required maxlength="80" /></label>
           </div>
+          <section class="owner-homeprofile-editor full-width" aria-labelledby="homeProfileCardHeading">
+            <div class="owner-homeprofile-heading">
+              <div>
+                <span class="eyebrow">HOME PROFILE CARD</span>
+                <h3 id="homeProfileCardHeading">The face behind the work</h3>
+                <p>Personalize every text label displayed on your homepage portrait card. Leave a field blank to use the saved name, job title or location from Public Profile, or the original card wording.</p>
+              </div>
+              <button class="btn btn-secondary" type="button" id="homeGoToProfilePhoto">Change profile photo ↗</button>
+            </div>
+            <div class="owner-homeprofile-grid">
+              <label><span>Name on homepage card</span><input name="homepage.profileName" maxlength="120" placeholder="Use name from Public Profile" autocomplete="off" /></label>
+              <label><span>Professional title on card</span><input name="homepage.profileTitle" maxlength="160" placeholder="Use professional title from Public Profile" autocomplete="off" /></label>
+              <label><span>Location badge</span><input name="homepage.profileLocation" maxlength="110" placeholder="Based in Nigeria" autocomplete="off" /></label>
+              <label><span>Small heading above name</span><input name="homepage.profileEyebrow" maxlength="110" placeholder="THE PERSON BEHIND THE WORK" autocomplete="off" /></label>
+              <label><span>About Me link label</span><input name="homepage.profileLink" maxlength="80" placeholder="Meet the analyst" autocomplete="off" /></label>
+              <label><span>Photo fallback caption</span><input name="homepage.profileFallback" maxlength="140" placeholder="Data analyst · Power BI developer" autocomplete="off" /></label>
+              <label><span>Small image watermark</span><input name="homepage.profileWatermark" maxlength="80" placeholder="IJ / PORTFOLIO" autocomplete="off" /></label>
+            </div>
+            <small class="owner-homeprofile-note">The profile photo is uploaded in Public Profile. These text overrides affect only the homepage card, not the website header, About identity, contact information or search metadata.</small>
+          </section>
           <label class="full-width"><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Rotate published projects weekly (existing behavior)</option></select><small id="homeFeaturedHint">Only published projects are shown publicly. Choose one to pin it until you change the selection.</small></label>
           <div class="owner-homepage-actions"><button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button><button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button><a class="btn btn-secondary" href="index.html#home" target="_blank" rel="noopener noreferrer">Open public homepage ↗</a></div>
           <p id="homeEditorStatus" class="owner-homepage-status" role="status" aria-live="polite">Sign in to load homepage settings.</p>
-          <section class="owner-homepage-preview" aria-label="Draft homepage preview" id="homeDraftPreview" hidden><span class="eyebrow">UNPUBLISHED DRAFT PREVIEW</span><h3 id="homePreviewTitle"></h3><p id="homePreviewIntro"></p><div class="owner-homepage-preview-actions"><span id="homePreviewProjects"></span><span id="homePreviewContact"></span></div><p id="homePreviewFeature"></p></section>
+          <section class="owner-homepage-preview" aria-label="Draft homepage preview" id="homeDraftPreview" hidden><span class="eyebrow">UNPUBLISHED DRAFT PREVIEW</span><h3 id="homePreviewTitle"></h3><p id="homePreviewIntro"></p><div class="owner-homepage-preview-actions"><span id="homePreviewProjects"></span><span id="homePreviewContact"></span></div><p id="homePreviewFeature"></p><div class="owner-homeprofile-draft"><span>PROFILE CARD PREVIEW</span><strong id="homePreviewProfileName"></strong><p id="homePreviewProfileTitle"></p><small id="homePreviewProfileLocation"></small><span id="homePreviewProfileLink"></span></div></section>
         </form>
         <section class="owner-home-stats" aria-labelledby="adminHomeStatsTitle">
           <div class="owner-home-stats-heading"><div><span class="eyebrow">PUBLIC HOMEPAGE</span><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Edit the three metrics displayed beside your homepage introduction. Changes are visible to every visitor.</p></div><a href="index.html#home" target="_blank" rel="noopener noreferrer">View homepage ↗</a></div>
@@ -502,7 +528,7 @@
         <div class="studio-settings-grid">
           <article class="studio-setting-card"><h3>API connection</h3><p id="studioApiDetails">Checking configured backend…</p><span id="studioApiIndicator" class="studio-status">Unverified</span></article>
           <article class="studio-setting-card"><h3>Deployment</h3><p id="studioDeployDetails">Checking this deployment’s server route. Content changes to Supabase do not trigger a new Vercel build.</p><span id="studioDeploySettingsStatus" class="studio-status">Checking route…</span></article>
-          <article class="studio-setting-card"><h3>Appearance</h3><p>Switch between light and dark modes using your current theme controller.</p><button type="button" class="btn btn-secondary" id="studioSettingsTheme">Toggle color mode</button></article>
+          <article class="studio-setting-card"><h3>Appearance</h3><p>Publish your site-wide palette and light/dark default from the Website theme controls above.</p><button type="button" class="btn btn-secondary" id="studioSettingsTheme">Open website appearance</button></article>
           <article class="studio-setting-card"><h3>Local refresh</h3><p>Reload the latest authenticated content. Unsaved changes will be lost.</p><button type="button" class="btn btn-secondary" id="studioRefresh">Refresh workspace</button></article>
         </div>
       </section>
@@ -537,7 +563,7 @@
   <script src="admin-workspace-health.js?v=04318fb544dc" defer></script>
   <script src="admin-experience.js?v=ef22543ace7d" defer></script>
   <script src="admin-navigation-2026.js?v=cda4902f37ad" defer></script>
-  <script src="admin-studio-saas.js?v=8778ff9363d5" defer></script>
+  <script src="admin-studio-saas.js?v=e37042341d76" defer></script>
   <script src="admin-studio.js?v=2767465b6b6d" defer></script>
 <script src="compact-metric-cards.js?v=41f1e2e37f33" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1211,11 +1237,11 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-skills.js?v=b4dc14942440" defer></script>
   <script src="owner-youtube.js?v=19d9cb332283" defer></script>
   <script src="ui-enhancements.js?v=1563fa8d292b" defer></script>
-  <script src="owner-palette.js?v=fa2dffd63c30" defer></script>
+  <script src="owner-palette.js?v=49f1a60af9b4" defer></script>
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
 <script src="experience-years.js?v=f7f05f00b688" defer></script>
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>
-<script src="owner-homepage-editor.js?v=de2b09705c20" defer></script>
+<script src="owner-homepage-editor.js?v=6a513796b396" defer></script>
 <script src="owner-homepage-stats.js?v=734772f54376" defer></script>
 <script src="portfolio-motion.js?v=b69b756ea1b0" defer></script>
 </body>

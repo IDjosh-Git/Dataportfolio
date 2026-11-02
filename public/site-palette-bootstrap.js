@@ -6,8 +6,7 @@
   const valid = new Set(['wine', 'blue', 'orange', 'solara', 'agency']);
   const fallback = valid.has(root.dataset.palette) ? root.dataset.palette : 'solara';
   const profileEndpoint = 'https://hotysnqorkqbiconjskl.supabase.co/rest/v1/portfolio_profile';
-  const endpoint = `${profileEndpoint}?select=active_palette,active_theme_mode&id=eq.main`;
-  const legacyEndpoint = `${profileEndpoint}?select=active_palette&id=eq.main`;
+  const endpoint = `${profileEndpoint}?select=active_palette,site_copy&id=eq.main`;
   const publishableKey = 'sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP';
   const modes = new Set(['light', 'dark']);
   const tabColors = {
@@ -45,7 +44,7 @@
     window.dispatchEvent(new CustomEvent('portfolio-site-mode-change', { detail: { mode, force } }));
     return true;
   }
-  // Legacy DBs without active_theme_mode still return their saved palette.
+  // Display mode lives inside existing site_copy JSON, so no extra DB column is needed.
   const controller = new AbortController();
   const deadline = setTimeout(() => controller.abort(), 2500);
   async function readProfile(endpoint) {
@@ -58,12 +57,11 @@
   }
   const ready = (async () => {
     try {
-      let rows;
-      try { rows = await readProfile(endpoint); }
-      catch (_) { rows = await readProfile(legacyEndpoint); }
+      const rows = await readProfile(endpoint);
       const saved = rows?.[0];
       if (!apply(saved?.active_palette)) apply(fallback);
-      if (modes.has(saved?.active_theme_mode)) applyMode(saved.active_theme_mode);
+      const copy = saved?.site_copy && typeof saved.site_copy === 'object' && !Array.isArray(saved.site_copy) ? saved.site_copy : {};
+      applyMode(modes.has(copy['appearance.mode']) ? copy['appearance.mode'] : 'dark');
     } catch (_) {
       apply(fallback);
     } finally {

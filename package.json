@@ -12,8 +12,8 @@
     "build": "npm run bundle:css && npm run version:assets && npm run sync-site && npm run check",
     "version:assets": "node scripts/version-static-assets.mjs",
     "test:ai": "node --test scripts/test-portfolio-ai.mjs",
-    "check:audit": "node --test scripts/test-site-audit.mjs && node --test scripts/test-review-restoration.mjs && node --test scripts/test-experience-admin.mjs && node --test scripts/test-admin-editor-integrity.mjs",
-    "check:home": "node --test scripts/test-homepage-flow.mjs scripts/test-stat2-experience.mjs scripts/test-home-modern.mjs",
+    "check:audit": "node --test scripts/test-site-audit.mjs && node --test scripts/test-review-restoration.mjs && node --test scripts/test-experience-admin.mjs && node --test scripts/test-admin-editor-integrity.mjs && node --test scripts/test-admin-publishing-paths.mjs",
+    "check:home": "node --test scripts/test-homepage-flow.mjs scripts/test-stat2-experience.mjs scripts/test-home-modern.mjs && node --test scripts/test-home-profile-card-editor.mjs",
     "bundle:css": "node scripts/bundle-styles.mjs",
     "check:styles": "node --test scripts/test-style-architecture.mjs",
     "check:finish": "node --test scripts/test-finish-2026.mjs scripts/test-modern-gallery-case.mjs scripts/test-footer-project-spacing.mjs",
@@ -21,7 +21,7 @@
     "check:youtube": "node --test scripts/test-youtube-gallery-refined.mjs",
     "check:skills": "node --test scripts/test-skills-studio.mjs",
     "check:about": "node --test scripts/test-about-details-2026.mjs",
-    "check:appearance": "node --test scripts/test-global-appearance.mjs",
+    "check:appearance": "node --test scripts/test-global-appearance.mjs scripts/test-mode-toggle.mjs",
     "check:loading": "node --test scripts/test-site-loading-experience.mjs"
   }
 }

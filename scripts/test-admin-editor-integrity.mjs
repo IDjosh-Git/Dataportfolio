@@ -34,6 +34,7 @@ test('single final admin styling, old layers retired and appearance shortcut tar
  assert.deepEqual(manifest['portfolio-owner.css'].slice(-3),['admin-studio-unified-2026.css','skills-studio-2026.css','auth-appearance-studio-2026.css']);
  for(const file of ['owner-modern.css','owner-console.css','owner-redesign.css'])assert(!fs.existsSync('styles/modules/'+file),`${file} still present`);
  const shortcut=fs.readFileSync('public/admin-studio-saas.js','utf8');
- assert(shortcut.includes("querySelector('[data-theme-switch]')"));
- assert(html.includes('data-theme-switch'));
+ assert(shortcut.includes("section.closest('.admin-appearance-editor')"));
+ assert(!html.includes('data-theme-switch'));
+ assert(html.includes('id="adminAppearanceSlot"'));
 });

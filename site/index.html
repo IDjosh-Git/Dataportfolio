@@ -9,7 +9,7 @@
 <meta content="Data Analyst, Power BI Developer, business intelligence, analytics dashboards, DAX" name="keywords"/>
 <meta content="#0b070a" name="theme-color"/>
 <script>if ((new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'||new URLSearchParams(location.search).get('type')==='recovery')&&location.pathname!='/reset-password.html')location.replace('/reset-password.html'+location.search+location.hash);</script>
-<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='solara';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=5b58e7a0a4d7" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='solara';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=da87f1af4614" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
 <link rel="canonical" href="https://idjoshportfolio.vercel.app/"/>
 <meta property="og:url" content="https://idjoshportfolio.vercel.app/"/>
 <meta property="og:image" content="https://idjoshportfolio.vercel.app/assets/portfolio-social-card.png"/>
@@ -28,7 +28,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=23827b01ad43" />
+<link rel="stylesheet" href="portfolio-home.css?v=fdf03975bb8b" />
 
 
 
@@ -181,17 +181,17 @@
       <img id="publicProfileImage" alt="Portrait of Idowu Joshua" decoding="async" fetchpriority="high" loading="eager" hidden />
       <div id="publicProfilePlaceholder" class="profile-portrait-fallback">
         <span class="portrait-fallback-initials" aria-hidden="true">IJ<span>.</span></span>
-        <span class="portrait-fallback-caption">Data analyst · Power BI developer</span>
+        <span class="portrait-fallback-caption" id="homeProfileFallbackCaption">Data analyst · Power BI developer</span>
       </div>
-      <span class="profile-photo-watermark" aria-hidden="true">IJ / PORTFOLIO</span>
+      <span class="profile-photo-watermark" id="homeProfileWatermark" aria-hidden="true">IJ / PORTFOLIO</span>
     </div>
     <div class="profile-meta">
-      <div class="profile-meta-topline"><span class="profile-overline"><span aria-hidden="true"></span> THE PERSON BEHIND THE WORK</span><span class="profile-meta-symbol" aria-hidden="true">✳</span></div>
-      <h2 data-profile-name="">Idowu Joshua</h2>
-      <p data-profile-title="">Data Analyst | Power BI Developer</p>
+      <div class="profile-meta-topline"><span class="profile-overline"><span aria-hidden="true"></span> <span id="homeProfileEyebrow">THE PERSON BEHIND THE WORK</span></span><span class="profile-meta-symbol" aria-hidden="true">✳</span></div>
+      <h2 id="homeProfileName" data-profile-name="">Idowu Joshua</h2>
+      <p id="homeProfileTitle" data-profile-title="">Data Analyst | Power BI Developer</p>
       <div class="profile-meta-bottom">
         <span class="status-pill" id="profileLocationPill">Based in Nigeria</span>
-        <a class="profile-about-link" href="#about">Meet the analyst <span aria-hidden="true">↗</span></a>
+        <a class="profile-about-link" href="#about"><span id="homeProfileLinkLabel">Meet the analyst</span> <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </article>
@@ -1133,8 +1133,27 @@
         const profileGithub = document.getElementById("profileGithub");
 
 
-        const locationPill = document.getElementById("profileLocationPill");
-        if (locationPill) locationPill.textContent = "Based in " + location;
+        // Homepage profile-card overrides are optional; other profile views
+        // continue to use the canonical profile fields above.
+        const homepageCopy = profile.site_copy && typeof profile.site_copy === 'object' && !Array.isArray(profile.site_copy)
+          ? profile.site_copy : {};
+        const homepageLabel = (key, fallback) => {
+          const value = homepageCopy[key];
+          return typeof value === 'string' && value.trim() ? value.trim() : fallback;
+        };
+        const profileCardTexts = {
+          homeProfileEyebrow: ['homepage.profileEyebrow', 'THE PERSON BEHIND THE WORK'],
+          homeProfileName: ['homepage.profileName', name],
+          homeProfileTitle: ['homepage.profileTitle', title],
+          profileLocationPill: ['homepage.profileLocation', 'Based in ' + location],
+          homeProfileLinkLabel: ['homepage.profileLink', 'Meet the analyst'],
+          homeProfileFallbackCaption: ['homepage.profileFallback', 'Data analyst · Power BI developer'],
+          homeProfileWatermark: ['homepage.profileWatermark', 'IJ / PORTFOLIO']
+        };
+        Object.entries(profileCardTexts).forEach(([id, [key, fallback]]) => {
+          const target = document.getElementById(id);
+          if (target) target.textContent = homepageLabel(key, fallback);
+        });
 
         setLink("email", email);
         setLink("phone", phone);
@@ -1159,7 +1178,7 @@
           if (img) {
             img.onload = function () {
               img.hidden = false;
-              img.alt = name + " — professional portrait";
+              img.alt = homepageLabel("homepage.profileName", name) + " — professional portrait";
               img.closest('.profile-card')?.classList.add('has-profile-photo');
               if (placeholder) placeholder.hidden = true;
             };

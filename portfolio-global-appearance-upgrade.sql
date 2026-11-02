@@ -1,3 +1,5 @@
+-- LEGACY OPTIONAL MIGRATION. The current release stores its default mode in site_copy.
+-- Do not run this SQL for the admin Website theme controls.
 -- Publish one shared default color mode for every device (existing admin RLS remains intact).
 -- Execute once in Supabase SQL Editor for this portfolio database.
 ALTER TABLE public.portfolio_profile

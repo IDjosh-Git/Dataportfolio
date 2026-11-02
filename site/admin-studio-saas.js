@@ -16,9 +16,14 @@ function init(){if(!$('adminPanel'))return;
  skills();window.addEventListener('portfolio-admin-session-ready',()=>{skills();void updateReviews()});
  window.addEventListener('portfolio-skills-updated',skills);
  $('studioNewSkill')?.addEventListener('click',()=>{go('skills');$('addSkillRow')?.click();$('skillEditorRows')?.lastElementChild?.querySelector('input')?.focus()});
- const toggle=()=>{const choice=[document.querySelector('[data-theme-switch]')].find(Boolean);
-   if(choice)choice.click();else message('Use the existing light/dark control to change appearance.',true)};
- $('studioToggleTheme')?.addEventListener('click',toggle);$('studioSettingsTheme')?.addEventListener('click',toggle);
+ const showAppearance=()=>{
+   const section=$('adminAppearanceSlot');
+   if(!section)return message('Appearance controls are unavailable.',true);
+   section.closest('.admin-appearance-editor')?.scrollIntoView({behavior:'smooth',block:'center'});
+   section.querySelector('[data-palette-toggle]')?.focus({preventScroll:true});
+ };
+ $('studioToggleTheme')?.addEventListener('click',showAppearance);
+ $('studioSettingsTheme')?.addEventListener('click',showAppearance);
  function refresh(){if(confirm('Reload the workspace? Any unsaved edits will be lost.'))location.reload()}
  $('studioClearCache')?.addEventListener('click',refresh);$('studioRefresh')?.addEventListener('click',refresh);
  $('studioClearCache')?.setAttribute('aria-label','Reload current workspace data without clearing sign-in');
