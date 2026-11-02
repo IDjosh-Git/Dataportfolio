@@ -34,7 +34,7 @@ test('all compiled palettes load final design last and remain synchronized',()=>
  assert.match(css,/html\[data-palette\]\{/); // Wine/default fallback
  for(const name of ['blue','orange','solara','agency']) assert.match(css,new RegExp('data-palette="'+name+'"'));
  for(const [bundle,modules] of Object.entries(bundles)){
-  const last = {'portfolio-home.css':'skills-studio-2026.css','portfolio-case.css':'portfolio-modern-final-2026.css','portfolio-owner.css':'skills-studio-2026.css','portfolio-questions.css':'questions-refined-2026.css'}[bundle] || 'experience-finish-2026.css';
+  const last = {'portfolio-home.css':'skills-studio-2026.css','portfolio-case.css':'portfolio-modern-final-2026.css','portfolio-owner.css':'auth-appearance-studio-2026.css','portfolio-questions.css':'questions-refined-2026.css'}[bundle] || 'experience-finish-2026.css';
   assert.equal(modules.at(-1),last,bundle);
   assert.equal(read('public/'+bundle),read('site/'+bundle),bundle);
  }

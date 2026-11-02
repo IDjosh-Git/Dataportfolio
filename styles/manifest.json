@@ -78,6 +78,7 @@
       "homepage-portrait-2026.css",
       "portfolio-modern-final-2026.css",
       "public-pages-refined-2026.css",
+      "about-detail-cards-2026.css",
       "youtube-gallery-refined-2026.css",
       "ai-response-readability-2026.css",
       "skills-studio-2026.css"
@@ -114,7 +115,8 @@
       "page-owner-review.css",
       "experience-finish-2026.css",
       "admin-studio-unified-2026.css",
-      "skills-studio-2026.css"
+      "skills-studio-2026.css",
+      "auth-appearance-studio-2026.css"
     ],
     "portfolio-questions.css": [
       "site-palette.css",

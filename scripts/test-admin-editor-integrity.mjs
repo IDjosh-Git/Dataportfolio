@@ -31,7 +31,7 @@ test('project writes verify affected rows; duplicate project edits reuse same id
 });
 test('single final admin styling, old layers retired and appearance shortcut targets a real control',()=>{
  const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8')).bundles;
- assert.deepEqual(manifest['portfolio-owner.css'].slice(-2),['admin-studio-unified-2026.css','skills-studio-2026.css']);
+ assert.deepEqual(manifest['portfolio-owner.css'].slice(-3),['admin-studio-unified-2026.css','skills-studio-2026.css','auth-appearance-studio-2026.css']);
  for(const file of ['owner-modern.css','owner-console.css','owner-redesign.css'])assert(!fs.existsSync('styles/modules/'+file),`${file} still present`);
  const shortcut=fs.readFileSync('public/admin-studio-saas.js','utf8');
  assert(shortcut.includes("querySelector('[data-theme-switch]')"));

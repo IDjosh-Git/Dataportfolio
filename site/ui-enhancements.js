@@ -63,10 +63,18 @@
     try { localStorage.setItem('idowu-portfolio-theme', next); } catch (_) { /* storage disabled */ }
   }));
 
-  // Light/dark mode is still per-device. The palette comes only from Supabase.
+  // Visitors can override the shared default display mode on their own device.
   window.addEventListener('storage', (event) => {
     if (event.key === 'idowu-portfolio-theme') {
       setTheme(event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : preferred());
+    }
+  });
+
+  window.addEventListener('portfolio-site-mode-change', (event) => {
+    let personal = null;
+    try { personal = localStorage.getItem('idowu-portfolio-theme'); } catch (_) {}
+    if (event.detail?.force || (personal !== 'light' && personal !== 'dark')) {
+      setTheme(event.detail?.mode === 'light' ? 'light' : 'dark');
     }
   });
 
@@ -78,6 +86,6 @@
   const system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   if (system && system.addEventListener) system.addEventListener('change', () => {
     try { if (localStorage.getItem('idowu-portfolio-theme')) return; } catch (_) { /* use system */ }
-    setTheme(system.matches ? 'light' : 'dark');
+    setTheme(root.dataset.siteMode === 'light' || root.dataset.siteMode === 'dark' ? root.dataset.siteMode : system.matches ? 'light' : 'dark');
   });
 })();

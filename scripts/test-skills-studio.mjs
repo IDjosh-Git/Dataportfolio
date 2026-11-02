@@ -43,7 +43,9 @@ test('admin uses the same tones and retains owner-only verified Supabase writes'
 });
 test('one final CSS layer owns both routes with seven palettes and reduced-motion handling',()=>{
  for(const key of ['portfolio-home.css','portfolio-owner.css']){
-  assert.equal(manifest[key].at(-1),'skills-studio-2026.css');
+  assert(manifest[key].includes('skills-studio-2026.css'));
+  if (key === 'portfolio-owner.css') assert.deepEqual(manifest[key].slice(-2), ['skills-studio-2026.css','auth-appearance-studio-2026.css']);
+  else assert.equal(manifest[key].at(-1), 'skills-studio-2026.css');
   assert(read('public/'+key).includes('/* --- skills-studio-2026.css --- */'));
  }
  for(const tone of ['bi','engineering','modeling','professional','frontend','backend','tools']) assert(style.includes(`[data-skill-tone="${tone}"]`));

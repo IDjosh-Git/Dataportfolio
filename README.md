@@ -69,3 +69,32 @@ Run `npm run build` to rebuild, version, synchronize and test both deployment fo
 ### AI answer formatting maintenance (2 November 2026)
 
 The public chatbot and the Q&A page share `public/portfolio-ai-format.js`, a safe DOM-based Markdown-subset formatter. Adjust this shared renderer rather than introducing separate chat/Q&A string replacements; typography lives in `styles/modules/ai-response-readability-2026.css`. The offline browser regression is `python scripts/browser-ai-answer-audit.py` (requires Playwright and Chromium). See `docs/AI_RESPONSE_FORMATTING_AUDIT_20261102.md` for the verified scope and staging limitations.
+
+
+## About Me detail-card polish — 2 November 2026
+
+The nine editable, public About Me detail cards now render as compact, independently expandable columns with aligned headings, accessible chevrons, theme-aware styling and mobile stacking. Their content is still sourced from `profile.about_sections`; no database changes are required. Run `npm run check:about` or `npm run build` for regression coverage. Details: `docs/ABOUT_ME_CARDS_AUDIT_20261102.md`.
+
+
+## Owner sign-in and published website appearance (2 November 2026)
+
+- The secure `owner.html` sign-in is redesigned with a responsive split layout, clear password recovery, keyboard focus and a palette-driven gradient. Existing Supabase credentials and owner authorization are unchanged.
+- Once signed in, **Website theme** is clearly visible in the admin header. The five palette choices update the existing `public.portfolio_profile.active_palette` setting and become the default on other devices after a confirmed, owner-authorized Supabase update.
+- To publish a shared **Dark / Light** default as well, **first execute `portfolio-global-appearance-upgrade.sql`** in the existing Supabase project's SQL editor. It adds the `active_theme_mode` column and permitted-value constraint without changing existing RLS policies. Then choose Dark or Light in the admin header. The website bootstrap reads both fields; pre-migration sites can still load their saved palette.
+- A visitor who has explicitly toggled light/dark on their device retains that personal override. New devices use the owner's published default. This is the distinction between a **site default** and a forced lock; visitors retain their accessibility choice. An owner selecting the shared default also clears the owner browser's local mode override to preview what visitors will see.
+- The new theme defaults are **not active in production until the ZIP is deployed**, and the shared light/dark setting needs the SQL migration. No production database was modified in this offline release.
+- Test with `npm run build`, `npm run check:appearance` and `python scripts/browser-auth-theme-audit.py` (the latter uses synthetic/mock data only).
+
+
+## Footer and project-image spacing refinement — 2 November 2026
+
+The public footer now uses a single palette-responsive gradient behind transparent text columns (without the previous content-area overlay). The Owner Portal remains a distinct gradient action card. Project-gallery cover images now fill their media area with zero inherited padding; fallback title insets are smaller. `npm run build` includes a regression test, and the offline fixture audit covers five palettes, both modes, and 360/768/1280px widths. See `docs/FOOTER_PROJECT_CARD_SPACING_AUDIT_20261102.md`.
+
+
+## Site loading experience (2 November 2026)
+The five main pages now share a lightweight IJ-branded, theme-responsive entrance.
+Its display is non-interactive (`pointer-events: none`) and it fades at DOM readiness,
+without waiting for Supabase, external images, fonts, or other network services.
+The new code is in `public/portfolio-motion.js` and
+`styles/modules/experience-finish-2026.css`. See
+`docs/SITE_LOADING_EXPERIENCE_AUDIT_20261102.md` for tests and limitations.

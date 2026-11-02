@@ -74,12 +74,12 @@ html[data-theme=light] .status-pill,html[data-theme=light] .mini-pill,html[data-
 .btn-secondary,.btn-outline,.btn-ghost{background:var(--panel-soft)!important;color:var(--ink)!important;border:1px solid var(--stroke)!important;}
 .btn-secondary:hover,.btn-outline:hover,.btn-ghost:hover{background:var(--panel)!important;border-color:var(--primary)!important;}
 .btn,.project-btn,.quick-card,.card,.why-card,.process,.skill-card,.profile-item,.social-link,.youtube-card{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s,background .25s;}
-.quick-card,.card,.skill-card,.why-card,.process,.profile-item,.project,.youtube-card,.about-detail-card{border-color:var(--stroke)!important;}
-.quick-card:hover,.skill-card:hover,.why-card:hover,.process:hover,.about-detail-card:hover{transform:translateY(-5px);border-color:var(--primary)!important;box-shadow:var(--shadow)!important;}
+.quick-card,.card,.skill-card,.why-card,.process,.profile-item,.project,.youtube-card{border-color:var(--stroke)!important;}
+.quick-card:hover,.skill-card:hover,.why-card:hover,.process:hover{transform:translateY(-5px);border-color:var(--primary)!important;box-shadow:var(--shadow)!important;}
 .card-no,.why-card .num,.quick-card .icon{background:var(--theme-surface)!important;color:var(--theme-ink)!important;}
 html[data-theme=light] .card-no,html[data-theme=light] .why-card .num,html[data-theme=light] .quick-card .icon{background:var(--theme-surface)!important;color:var(--theme-accent-2)!important;}
-html[data-theme=light] .quick-card,html[data-theme=light] .card,html[data-theme=light] .skill-card,html[data-theme=light] .why-card,html[data-theme=light] .process,html[data-theme=light] .profile-item,html[data-theme=light] .about-detail-card{background:#fffdfd!important;border-color:var(--theme-line)!important;box-shadow:var(--shadow-soft)!important;color:var(--theme-ink)!important;}
-html[data-theme=light] .quick-card p,html[data-theme=light] .card p,html[data-theme=light] .skill-card p,html[data-theme=light] .why-card p,html[data-theme=light] .process p,html[data-theme=light] .about-detail-card p{color:var(--theme-copy)!important;}
+html[data-theme=light] .quick-card,html[data-theme=light] .card,html[data-theme=light] .skill-card,html[data-theme=light] .why-card,html[data-theme=light] .process,html[data-theme=light] .profile-item{background:#fffdfd!important;border-color:var(--theme-line)!important;box-shadow:var(--shadow-soft)!important;color:var(--theme-ink)!important;}
+html[data-theme=light] .quick-card p,html[data-theme=light] .card p,html[data-theme=light] .skill-card p,html[data-theme=light] .why-card p,html[data-theme=light] .process p{color:var(--theme-copy)!important;}
 html[data-theme=light] .section,html[data-theme=light] .quick-strip,html[data-theme=light] .youtube-section,html[data-theme=light] .projects-zone{background:var(--theme-surface)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important;}
 html[data-theme=light] .section:nth-of-type(even){background:var(--theme-surface)!important;}
 #process .process .step{font-weight:900!important;letter-spacing:.07em;}
@@ -195,7 +195,7 @@ body.wine-dialog-open{overflow:hidden;}
 html[data-theme=light] .wine-command{background:color-mix(in srgb, var(--theme-bg-2) 36.0%, transparent);}
 @media(max-width:1150px){.quick-nav-trigger span,.quick-nav-trigger kbd{display:none;}.quick-nav-trigger{width:44px;padding:9px;justify-content:center;}}
 @media(max-width:650px){.quick-nav-trigger{width:43px;min-height:42px;}.wine-command{padding-top:50px;}.wine-command-box{border-radius:17px;}.wine-command-foot{font-size:.68rem;}.hero{padding-top:62px!important;}.quick-strip{padding-top:38px!important;}}
-@media(prefers-reduced-motion:reduce){.wine-command *, .wine-toast,.quick-nav-trigger,.quick-card,.card,.process,.skill-card,.profile-item{transition:none!important;animation:none!important;}.quick-card:hover,.skill-card:hover,.process:hover,.about-detail-card:hover{transform:none!important;}}
+@media(prefers-reduced-motion:reduce){.wine-command *, .wine-toast,.quick-nav-trigger,.quick-card,.card,.process,.skill-card,.profile-item{transition:none!important;animation:none!important;}.quick-card:hover,.skill-card:hover,.process:hover{transform:none!important;}}
 
 /* Final light-mode buttons: color is deliberately white on solid burgundy (legacy light rules had dark text). */
 html[data-theme="light"] .btn-primary,html[data-theme="light"] .project-btn.primary,html[data-theme="light"] .youtube-channel,html[data-theme="light"] .ai-launcher,html[data-theme="light"] .ai-send,html[data-theme="light"] .to-top{background:var(--theme-accent-2)!important;color:#fff!important;border-color:var(--theme-accent)!important;-webkit-text-fill-color:#fff!important;}

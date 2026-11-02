@@ -31,6 +31,8 @@ html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid>.p
 }
 html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-cover{
   position:relative;flex:none;aspect-ratio:16/9!important;min-height:0;
+  /* Prior page-home-base.css reserved 24px around all project imagery. */
+  padding:0!important;box-sizing:border-box;
   background:
     radial-gradient(circle at 82% 10%,color-mix(in srgb,var(--site-accent-soft) 40%,transparent),transparent 43%),
     radial-gradient(circle at 12% 90%,color-mix(in srgb,var(--site-accent) 38%,transparent),transparent 52%),
@@ -47,7 +49,7 @@ html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .p
   background:linear-gradient(180deg,transparent 36%,rgb(var(--site-shadow-rgb) / .39))!important;
 }
 html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-cover img{
-  position:relative;z-index:0;width:100%;height:100%;object-fit:cover;
+  position:relative;z-index:0;display:block;width:100%;height:100%;object-fit:cover;
   object-position:center;background:var(--site-panel-2);
   filter:saturate(.98) contrast(1.02);
   transition:transform .65s cubic-bezier(.16,.68,.25,1),filter .65s ease;
@@ -55,7 +57,7 @@ html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .p
 html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-cover strong{
   position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:flex-start;
   width:100%;height:100%;max-width:none;text-align:left;
-  padding:clamp(22px,3.1vw,37px)!important;
+  padding:clamp(14px,1.8vw,22px)!important;
   color:#fff!important;-webkit-text-fill-color:#fff!important;
   font:700 clamp(1.45rem,2.25vw,2.45rem)/1.08 'Space Grotesk',Inter,sans-serif!important;
   letter-spacing:-.055em;text-wrap:balance;text-shadow:0 2px 18px rgb(0 0 0 / .32);
