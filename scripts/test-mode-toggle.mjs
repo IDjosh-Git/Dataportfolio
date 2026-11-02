@@ -20,11 +20,18 @@ test('one accessible sliding mode control is located beside the website palette'
 
 test('slider position follows published site mode, without extra persistence handlers',()=>{
  assert(script.includes("modeTrack.dataset.mode = mode"));
- assert(script.includes("modeTrack.setAttribute('aria-busy', String(disabled))"));
+ assert(script.includes("document.querySelector('#adminPanel .admin-default-modes')"));
+ assert(!script.includes("document.querySelector('#adminAppearanceSlot .admin-default-modes')"));
+ assert(script.includes("modeTrack?.setAttribute('aria-busy', 'true')"));
+ assert(script.includes("modeTrack?.setAttribute('aria-busy', 'false')"));
  assert(script.includes("button.setAttribute('aria-pressed', String(selected))"));
  assert(script.includes("'appearance.mode': mode"));
- assert.equal((script.match(/async function saveMode/g)||[]).length,1);
+ assert.equal((script.match(/async function persistMode/g)||[]).length,1);
+ assert.equal((script.match(/async function flushModeChanges/g)||[]).length,1);
  assert.equal((script.match(/modeChoices.forEach\(button => button.addEventListener/g)||[]).length,1);
+ assert(script.includes('requestedMode = mode;'));
+ assert(script.includes('previewMode(mode);'));
+ assert(!script.includes('...modeChoices]) btn.disabled'));
 });
 
 test('mode design is theme responsive, keyboard accessible and motion safe',()=>{
@@ -33,5 +40,6 @@ test('mode design is theme responsive, keyboard accessible and motion safe',()=>
  assert(styles.includes('var(--admin-primary)'));
  assert(styles.includes(':focus-visible'));
  assert(styles.includes('@media(prefers-reduced-motion:reduce)'));
- assert(styles.includes('cursor:progress'));
+ assert(styles.includes('transition:transform .17s'));
+ assert(styles.includes('opacity:1;font-weight:850')); 
 });

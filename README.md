@@ -1,6 +1,6 @@
 # Idowu Joshua — Portfolio & Owner Studio
 
-**Release:** 2 November 2026 — admin audit and interface consolidation.
+**Release:** 2 November 2026 — admin mode toggle responsiveness and selection-highlight correction.
 
 This is the updated source for the existing portfolio. It preserves the current Supabase project, existing published content and authentication rules. It does **not** contain administrator credentials, test passwords or production database records.
 
@@ -108,3 +108,7 @@ existing `portfolio_profile.site_copy['appearance.mode']` JSON object. Do not ru
 Supabase owner-update RLS policy. New visitors and visitors without an explicit device
 preference see the published default; a visitor's intentional local mode override stays
 local. You must deploy the updated `public/site-palette-bootstrap.js` to all pages.
+
+## 2 November 2026: Website mode toggle fix
+
+The Website Dark/Light switch in Admin now responds immediately: the highlight, sun/moon state, and local preview update on click; publishing to Supabase happens asynchronously. Repeated rapid changes are serialized, and failed publishing restores the last confirmed mode. See `docs/WEBSITE_MODE_TOGGLE_RESPONSE_FIX_20261102.md`. No SQL migration required.

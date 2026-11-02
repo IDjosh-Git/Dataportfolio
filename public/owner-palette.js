@@ -5,7 +5,7 @@
   const picker = document.querySelector('#adminAppearanceSlot [data-palette-picker]');
   const slot = document.getElementById('adminAppearanceSlot');
   const modeChoices = [...document.querySelectorAll('[data-site-mode-choice]')];
-  const modeTrack = document.querySelector('#adminAppearanceSlot .admin-default-modes');
+  const modeTrack = document.querySelector('#adminPanel .admin-default-modes');
   if (!picker || !slot) return;
   const allowed = ['wine', 'blue', 'orange', 'solara', 'agency'];
   const labels = { wine: 'Wine', blue: 'Blue', orange: 'Orange', solara: 'Solara', agency: 'Agency Prism' };
@@ -15,7 +15,11 @@
   const menu = picker.querySelector('[data-palette-menu]');
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];
   if (!toggle || !menu || !choices.length) return;
-  let busy = false;
+  let busy = false; // Palette publishing only; mode buttons stay responsive while saving.
+  let publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
+  let requestedMode = publishedMode;
+  let modeSaving = false;
+  let modeTouched = false;
   const normalize = value => value === 'midnight' ? 'blue' : allowed.includes(value) ? value : 'wine';
   const currentCopy = row => row?.site_copy && typeof row.site_copy === 'object' && !Array.isArray(row.site_copy) ? row.site_copy : {};
 
@@ -41,8 +45,8 @@
     const favicon = document.getElementById('themeFavicon');
     if (favicon) favicon.href = `assets/portfolio-mark-${palette}.svg`;
   }
-  function paintMode() {
-    const mode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
+  function paintMode(value) {
+    const mode = value === 'light' || value === 'dark' ? value : (root.dataset.siteMode === 'light' ? 'light' : 'dark');
     if (modeTrack) modeTrack.dataset.mode = mode;
     modeChoices.forEach(button => {
       const selected = button.dataset.siteModeChoice === mode;
@@ -58,7 +62,7 @@
   }
   function disable(disabled) {
     busy = disabled;
-    for (const btn of [toggle, ...choices, ...modeChoices]) btn.disabled = disabled;
+    for (const btn of [toggle, ...choices]) btn.disabled = disabled;
     toggle.setAttribute('aria-busy', String(disabled));
     if (modeTrack) modeTrack.setAttribute('aria-busy', String(disabled));
   }
@@ -87,31 +91,74 @@
     } catch (error) { status(error.message || 'Could not publish palette.', true); }
     finally { disable(false); }
   }
-  async function saveMode(mode) {
-    if (busy || !['dark', 'light'].includes(mode)) return;
-    disable(true);
-    status('Publishing website display mode…');
+  // Optimistic UI: highlight the choice immediately. Database writes are serialized,
+  // so rapid clicks can never leave an older request as the final published value.
+  function previewMode(mode) {
+    root.dataset.siteMode = mode;
+    paintMode(mode); // Update the slider/ARIA before any network work.
+    window.PortfolioSitePalette?.applyMode(mode, true);
+    // Also works if the palette bootstrap has not finished loading.
+    root.dataset.theme = mode;
+    root.style.colorScheme = mode;
+    paintMode(mode);
+  }
+  async function persistMode(mode) {
+    const client = await getOwner();
+    // Merge the latest JSON instead of replacing data from other admin editors.
+    const {data: row, error: readError} = await client.from('portfolio_profile')
+      .select('site_copy,updated_at').eq('id', 'main').single();
+    if (readError || !row) throw readError || Error('Website profile not found.');
+    const patch = {...currentCopy(row), 'appearance.mode': mode};
+    const now = new Date().toISOString();
+    const {data: saved, error: saveError} = await client.from('portfolio_profile')
+      .update({site_copy: patch, updated_at: now}).eq('id', 'main')
+      .eq('updated_at', row.updated_at).select('site_copy,updated_at').single();
+    if (saveError || currentCopy(saved)['appearance.mode'] !== mode) {
+      throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
+    }
+  }
+  async function flushModeChanges() {
+    if (modeSaving) return;
+    modeSaving = true;
+    modeTrack?.setAttribute('aria-busy', 'true');
     try {
-      const client = await getOwner();
-      // Merge the freshest shared site_copy instead of replacing other editors' keys.
-      const {data:row, error:readError} = await client.from('portfolio_profile')
-        .select('site_copy,updated_at').eq('id', 'main').single();
-      if (readError || !row) throw readError || Error('Website profile not found.');
-      const patch = {...currentCopy(row), 'appearance.mode': mode};
-      const now = new Date().toISOString();
-      const {data:saved, error:saveError} = await client.from('portfolio_profile')
-        .update({site_copy: patch, updated_at: now}).eq('id', 'main')
-        .eq('updated_at', row.updated_at).select('site_copy,updated_at').single();
-      if (saveError || currentCopy(saved)['appearance.mode'] !== mode) {
-        throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
+      while (requestedMode !== publishedMode) {
+        const saving = requestedMode;
+        try {
+          await persistMode(saving);
+          publishedMode = saving;
+          if (requestedMode === saving) {
+            // Once published, the owner's old personal preference must not mask it.
+            try { localStorage.removeItem('idowu-portfolio-theme'); } catch (_) { /* unavailable */ }
+            status(`${saving === 'light' ? 'Light' : 'Dark'} is now the default on all devices.`);
+          }
+        } catch (error) {
+          if (requestedMode === saving) {
+            // Only roll back if the failed request is still the selected choice.
+            requestedMode = publishedMode;
+            previewMode(publishedMode);
+            status(`${error.message || 'Could not save the display mode.'} The previous mode was restored.`, true);
+            break;
+          }
+          // An even newer choice was made while this one failed; publish that next.
+        }
       }
-      // This device is also the publisher: clear only its previous personal override.
-      try { localStorage.removeItem('idowu-portfolio-theme'); } catch (_) { /* storage unavailable */ }
-      window.PortfolioSitePalette?.applyMode(mode, true);
-      paintMode();
-      status(`${mode === 'light' ? 'Light' : 'Dark'} is now the published default for new visitors on all devices.`);
-    } catch (error) { status(error.message || 'Could not publish the website display mode.', true); }
-    finally { disable(false); }
+    } finally {
+      modeSaving = false;
+      modeTrack?.setAttribute('aria-busy', 'false');
+    }
+  }
+  function chooseMode(mode) {
+    if (!['dark', 'light'].includes(mode)) return;
+    modeTouched = true;
+    requestedMode = mode;
+    previewMode(mode);
+    if (!modeSaving && mode === publishedMode) {
+      status(`${mode === 'light' ? 'Light' : 'Dark'} is already the published website default.`);
+      return;
+    }
+    status('Saving website display mode…');
+    void flushModeChanges();
   }
 
   toggle.addEventListener('click', () => menu.hidden ? open() : close());
@@ -120,7 +167,7 @@
     close(); toggle.focus();
     void savePalette(palette);
   }));
-  modeChoices.forEach(button => button.addEventListener('click', () => void saveMode(button.dataset.siteModeChoice)));
+  modeChoices.forEach(button => button.addEventListener('click', () => chooseMode(button.dataset.siteModeChoice)));
   document.addEventListener('click', e => { if (!picker.contains(e.target)) close(); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !menu.hidden) { close(); toggle.focus(); }
@@ -135,5 +182,12 @@
   window.addEventListener('owner-theme-updated', () => paintPalette(root.dataset.palette));
   paintPalette(root.dataset.palette);
   paintMode();
-  window.PortfolioSitePalette?.ready.then(() => { paintPalette(root.dataset.palette); paintMode(); });
+  window.PortfolioSitePalette?.ready.then(() => {
+    paintPalette(root.dataset.palette);
+    if (!modeTouched) {
+      publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
+      requestedMode = publishedMode;
+      paintMode();
+    }
+  });
 })();

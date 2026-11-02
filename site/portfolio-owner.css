@@ -5517,7 +5517,7 @@ html[data-palette] body.owner-body #adminPanel .admin-default-modes .admin-mode-
   border-radius:11px;pointer-events:none;z-index:0;
   background:linear-gradient(135deg,#263a70,color-mix(in srgb,var(--admin-primary) 70%,#172c59));
   box-shadow:0 3px 10px color-mix(in srgb,var(--admin-primary) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.22);
-  transform:translateX(0);transition:transform .32s cubic-bezier(.22,1,.36,1),background .25s ease,box-shadow .25s ease;
+  transform:translateX(0);transition:transform .17s cubic-bezier(.2,.85,.2,1),background .16s ease,box-shadow .16s ease;
 }
 html[data-palette] body.owner-body #adminPanel .admin-default-modes[data-mode="light"] .admin-mode-slider{
   transform:translateX(100%);
@@ -5530,17 +5530,17 @@ html[data-palette] body.owner-body #adminPanel .admin-default-modes button{
   border:0!important;border-radius:10px;background:transparent!important;box-shadow:none!important;
   color:var(--admin-copy)!important;font-family:inherit;font-weight:750;font-size:.73rem;line-height:1.15;
   cursor:pointer;white-space:nowrap;
-  transition:color .22s ease,transform .2s ease,opacity .2s ease;
+  transition:color .14s ease,transform .14s ease,opacity .14s ease;opacity:.7;
 }
 html[data-palette] body.owner-body #adminPanel .admin-default-modes .admin-mode-icon{width:15px;height:15px;flex:0 0 15px;stroke:currentColor}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes button[data-active="true"]{color:#fff!important;background:transparent!important;box-shadow:none!important}
+html[data-palette] body.owner-body #adminPanel .admin-default-modes button[data-active="true"]{color:#fff!important;background:transparent!important;box-shadow:none!important;opacity:1;font-weight:850;text-shadow:0 1px 1px rgba(0,0,0,.09)}
 html[data-palette] body.owner-body #adminPanel .admin-default-modes[data-mode="light"] button[data-site-mode-choice="light"][data-active="true"]{color:#192c50!important}
 html[data-palette] body.owner-body #adminPanel .admin-default-modes button:not(:disabled):hover{color:var(--admin-ink)!important;transform:translateY(-1px)}
 html[data-palette] body.owner-body #adminPanel .admin-default-modes button[data-site-mode-choice="dark"][data-active="true"]:hover{color:#fff!important}
 html[data-palette] body.owner-body #adminPanel .admin-default-modes[data-mode="light"] button[data-site-mode-choice="light"][data-active="true"]:hover{color:#192c50!important}
 html[data-palette] body.owner-body #adminPanel .admin-default-modes button:focus-visible{outline:3px solid var(--admin-focus)!important;outline-offset:2px;z-index:2}
 html[data-palette] body.owner-body #adminPanel .admin-default-modes button:disabled{cursor:progress;opacity:.75}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes[aria-busy="true"] .admin-mode-slider{filter:saturate(.8);opacity:.8}
+html[data-palette] body.owner-body #adminPanel .admin-default-modes[aria-busy="true"] .admin-mode-slider{opacity:1}
 @media(prefers-reduced-motion:reduce){
  html[data-palette] body.owner-body #adminPanel .admin-default-modes .admin-mode-slider,
  html[data-palette] body.owner-body #adminPanel .admin-default-modes button{transition:none!important;transform:none}

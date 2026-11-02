@@ -37,7 +37,9 @@ test('one owner-only appearance controller, no floating duplicate or schema migr
  assert(owner.includes('id="adminAppearanceSlot"'));
  for(const value of ['dark','light']) assert(owner.includes(`data-site-mode-choice="${value}"`));
  assert(!owner.includes('data-theme-switch'),'owner floating color switch must be absent');
- assert.equal((palette.match(/async function saveMode/g)||[]).length,1);
+ assert.equal((palette.match(/async function persistMode/g)||[]).length,1);
+ assert.equal((palette.match(/async function flushModeChanges/g)||[]).length,1);
+ assert(palette.includes("paintMode(mode); // Update the slider/ARIA before any network work."));
  assert.equal((palette.match(/async function savePalette/g)||[]).length,1);
  assert(palette.includes(".update({active_palette: palette})"));
  assert(palette.includes("'appearance.mode': mode"));
