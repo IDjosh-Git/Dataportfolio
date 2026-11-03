@@ -52,3 +52,10 @@ test('one owner-only appearance controller, no floating duplicate or schema migr
  assert(shortcut.includes("section.closest('.admin-appearance-editor')"));
  assert(!shortcut.includes("querySelector('[data-theme-switch]')"));
 });
+
+test('admin appearance is above workspace content and spans the mobile actions grid',()=>{
+ const css=readFileSync('styles/modules/auth-appearance-studio-2026.css','utf8');
+ assert.match(css,/#adminPanel \.admin-top\s*\{[^}]*position:relative;z-index:20/);
+ assert.match(css,/#adminPanel \.admin-appearance-editor\s*\{[^}]*grid-column:1 \/ -1;width:100%/);
+ assert.match(css,/#adminPanel \.palette-menu\s*\{[^}]*max-width:min\(252px,calc\(100vw - 56px\)\)/);
+});

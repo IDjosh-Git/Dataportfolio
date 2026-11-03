@@ -5489,6 +5489,11 @@ html[data-palette] body.owner-body #authPanel .owner-login-note{
 html[data-palette] body.owner-body #authPanel .owner-login-note>span{color:var(--admin-muted)!important}
 html[data-palette] body.owner-body #authPanel .owner-login-note a{color:var(--admin-accent)!important;text-decoration:none!important;font-weight:750}
 html[data-palette] body.owner-body #authPanel .owner-login-note a:hover{text-decoration:underline!important}
+/* Keep the header's appearance menu above the navigation and workspace cards.
+   A high z-index on a child alone cannot escape an ancestor stacking context. */
+html[data-palette] body.owner-body #adminPanel .admin-top{
+ position:relative;z-index:20;
+}
 /* The published palette selector is moved into admin header after authentication. */
 html[data-palette] body.owner-body #adminPanel .admin-appearance-editor{
  position:relative;display:grid;gap:8px;min-width:min(100%,300px);padding:11px 14px;
@@ -5568,8 +5573,17 @@ html[data-palette] body.owner-body #adminPanel .admin-top-actions{flex-wrap:wrap
  html[data-palette] body.owner-body #authPanel .auth-content-heading{margin-bottom:25px!important}
  html[data-palette] body.owner-body #authPanel #loginTitle{font-size:clamp(2.3rem,8vw,3rem)!important}
  html[data-palette] body.owner-body #adminPanel .admin-top-actions{width:100%;justify-content:flex-start}
- html[data-palette] body.owner-body #adminPanel .admin-appearance-editor{width:100%;max-width:none;min-width:0}
- html[data-palette] body.owner-body #adminPanel .admin-appearance-controls{gap:9px}
+ /* The mobile admin actions use a two-column grid. The theme card needs
+    the entire first row; otherwise website buttons shrink or cover its modes. */
+ html[data-palette] body.owner-body #adminPanel .admin-appearance-editor{
+   grid-column:1 / -1;width:100%;max-width:none;min-width:0;justify-self:stretch;
+ }
+ html[data-palette] body.owner-body #adminPanel .admin-appearance-controls{
+   gap:7px;min-width:0;
+ }
+ html[data-palette] body.owner-body #adminPanel .palette-menu{
+   max-width:min(252px,calc(100vw - 56px));
+ }
  html[data-palette] body.owner-body #adminPanel .admin-appearance-status{max-width:100%}
 }
 @media(max-width:345px){

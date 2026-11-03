@@ -10459,9 +10459,15 @@ html[data-theme][data-palette] body:not(.owner-body) main #home .profile-overlin
   color:var(--site-muted);font:750 .62rem/1.4 Inter,sans-serif;
   letter-spacing:.12em;
 }
-html[data-theme][data-palette] body:not(.owner-body) main #home .profile-overline span {
+/* Only the decorative dot is a 7px circle. The editable eyebrow text must
+   retain its natural width, otherwise it collapses vertically over the name. */
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-overline > span[aria-hidden="true"] {
   display:block;flex:none;width:7px;height:7px;border-radius:50%;
   background:var(--site-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--site-accent) 14%,transparent);
+}
+html[data-theme][data-palette] body:not(.owner-body) main #home #homeProfileEyebrow {
+  flex:1 1 auto;min-width:0;width:auto;height:auto;line-height:1.4;
+  overflow-wrap:break-word;word-break:normal;
 }
 html[data-theme][data-palette] body:not(.owner-body) main #home .profile-meta-symbol {color:var(--site-accent);font-size:1.1rem;line-height:1;}
 html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card-v4 .profile-meta h2 {

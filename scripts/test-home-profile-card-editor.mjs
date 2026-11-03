@@ -36,3 +36,11 @@ test('About Me portrait has no inner padding, fills its media card and respects 
   assert.equal(fs.readFileSync('site/index.html','utf8'),publicHtml);
   assert.equal(fs.readFileSync('site/portfolio-home.css','utf8'),fs.readFileSync('public/portfolio-home.css','utf8'));
 });
+
+test('profile eyebrow text is not styled as the decorative dot or collapsed over the name',()=>{
+  const css=fs.readFileSync('styles/modules/homepage-portrait-2026.css','utf8');
+  assert.match(css,/\.profile-overline > span\[aria-hidden="true"\]\s*\{/);
+  assert.doesNotMatch(css,/\.profile-overline span\s*\{/);
+  assert.match(css,/#homeProfileEyebrow\s*\{[^}]*width:auto;[^}]*overflow-wrap:break-word/);
+  assert.match(publicHtml,/class="profile-overline"><span aria-hidden="true"><\/span> <span id="homeProfileEyebrow">/);
+});
