@@ -6117,10 +6117,12 @@ html body.owner-body #adminPanel .admin-top h1 {font-size:clamp(1.85rem,3vw,2.6r
 html body.owner-body #adminPanel .admin-top p {line-height:1.55 !important;font-size:.86rem !important;max-width:55ch;}
 html body.owner-body #adminPanel .admin-top-actions {flex:0 0 auto;display:flex !important;align-items:center;gap:9px !important;max-width:100%;justify-content:flex-start;}
 html body.owner-body #adminPanel .admin-top-actions .btn {min-height:42px !important;border-radius:11px !important;white-space:nowrap;}
+/* Keep the desktop admin navigation scroll area compact while retaining access
+   to every section. The mobile accordion continues to expand naturally. */
 html body.owner-body #adminPanel .admin-navigation-rail {
   grid-column:1 !important;grid-row:2 !important;position:sticky !important;top:22px !important;
   display:flex !important;flex-direction:column !important;gap:0 !important;
-  min-width:0 !important;width:100% !important;max-height:calc(100dvh - 44px) !important;
+  min-width:0 !important;width:100% !important;max-height:min(600px, calc(100dvh - 130px)) !important;
   overflow-y:auto !important;overflow-x:hidden !important;padding:15px !important;
   border-radius:19px !important;
 }
