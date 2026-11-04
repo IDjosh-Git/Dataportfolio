@@ -1528,6 +1528,128 @@ html[data-palette] .site-load-id{border-radius:100px}
 @media(prefers-reduced-motion:reduce){html[data-palette] .site-load-indicator::after{animation:none!important}}
 @media(max-width:420px){html[data-palette] .site-load-shell{width:min(92vw,420px)!important;margin-inline:auto!important;border-radius:21px!important}html[data-palette] .site-load-title{font-size:clamp(1.45rem,8vw,2rem)!important}}
 
+/* Premium palette-aware contrast and Portfolio Studio header / November 2026.
+   The shared theme tokens supply all five palettes in both modes. */
+html[data-palette][data-theme="dark"] body:not(.owner-body) #profile .industries h3,
+html[data-palette][data-theme="dark"] body:not(.owner-body) #youtube #youtubeStatus.cinema-status{
+ color:#e3efe7!important;-webkit-text-fill-color:#e3efe7!important;
+}
+html[data-palette][data-theme="dark"] body:not(.owner-body) #about :is(.about-story-panel,.about-details-card) :is(p,small,li){color:#d4e2e1}
+html[data-palette][data-theme="dark"] body:not(.owner-body) #profile .industries .industry-tags span{
+ color:#e7efe8!important;
+}
+html[data-palette][data-theme="light"] body:not(.owner-body) :is(#about,#profile,#capabilities) :is(.section-head p,.profile-item small,.about-editorial-header p){color:#40536a}
+html[data-palette] body:not(.owner-body) :is(button,a,select,input,textarea):focus-visible{outline:3px solid var(--site-accent,var(--theme-accent,#3a64ba));outline-offset:3px}
+/* A clearly bounded, palette-responsive header rather than an unstyled dividing line. */
+html[data-palette] body.owner-body #adminPanel .admin-top{
+ position:relative;isolation:isolate;overflow:visible;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;
+ gap:clamp(16px,2.4vw,30px)!important;
+ min-height:158px!important;
+ padding:clamp(18px,2.3vw,32px)!important;
+ border:1px solid color-mix(in srgb,var(--admin-primary) 22%,var(--admin-line))!important;
+ border-radius:clamp(18px,1.8vw,26px)!important;
+ background:
+  radial-gradient(ellipse at 96% 0%,color-mix(in srgb,var(--admin-primary) 15%,transparent),transparent 46%),
+  radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--admin-accent) 7%,transparent),transparent 52%),
+  linear-gradient(145deg,var(--admin-surface-raised),var(--admin-surface))!important;
+ box-shadow:0 15px 42px color-mix(in srgb,var(--admin-primary) 8%,transparent),inset 0 1px 0 color-mix(in srgb,var(--admin-ink) 7%,transparent)!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-top > div:first-child{
+ flex:1 1 300px!important;min-width:0;max-width:590px;
+}
+html[data-palette] body.owner-body #adminPanel .admin-top .eyebrow{
+ display:inline-flex;align-items:center;gap:8px;
+ color:var(--admin-primary)!important;
+ font-size:.68rem!important;font-weight:850!important;letter-spacing:.12em!important;
+}
+html[data-palette][data-theme="dark"] body.owner-body #adminPanel .admin-top .eyebrow{color:var(--admin-accent)!important}
+html[data-palette] body.owner-body #adminPanel .admin-top h1{
+ color:var(--admin-ink)!important;-webkit-text-fill-color:var(--admin-ink)!important;
+ font-size:clamp(1.75rem,2.7vw,2.65rem)!important;line-height:1.12!important;
+ letter-spacing:-.045em!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-top p{
+ color:var(--admin-copy)!important;-webkit-text-fill-color:var(--admin-copy)!important;
+ font-size:.88rem!important;line-height:1.55!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-top-actions{
+ flex:0 1 auto!important;display:flex!important;align-items:center;justify-content:flex-end;
+ flex-wrap:wrap;gap:10px!important;min-width:0;max-width:100%;
+}
+html[data-palette] body.owner-body #adminPanel .admin-appearance-editor{
+ display:grid;gap:12px;
+ box-sizing:border-box;min-width:min(100%,340px);max-width:100%;
+ padding:16px 18px!important;border-radius:19px!important;
+ border:1px solid color-mix(in srgb,var(--admin-primary) 26%,var(--admin-line))!important;
+ background:linear-gradient(155deg,color-mix(in srgb,var(--admin-primary) 8%,var(--admin-surface-raised)),var(--admin-surface))!important;
+ box-shadow:0 9px 28px color-mix(in srgb,var(--admin-primary) 8%,transparent),inset 0 1px 0 color-mix(in srgb,var(--admin-ink) 8%,transparent)!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-appearance-description{
+ display:grid!important;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;
+ column-gap:12px;row-gap:2px;align-items:center;
+}
+html[data-palette] body.owner-body #adminPanel .admin-appearance-symbol{
+ grid-column:1;grid-row:1/3;display:grid;place-items:center;
+ width:40px;height:40px;border-radius:12px;
+ background:color-mix(in srgb,var(--admin-primary) 14%,var(--admin-surface-raised));
+ border:1px solid color-mix(in srgb,var(--admin-primary) 25%,var(--admin-line));
+ color:var(--admin-primary);box-sizing:border-box;
+}
+html[data-palette][data-theme="dark"] body.owner-body #adminPanel .admin-appearance-symbol{color:var(--admin-accent)}
+html[data-palette] body.owner-body #adminPanel .admin-appearance-symbol svg{width:20px;height:20px;display:block}
+html[data-palette] body.owner-body #adminPanel .admin-appearance-description strong{
+ grid-column:2;grid-row:1;font-size:.86rem!important;color:var(--admin-ink)!important;
+ -webkit-text-fill-color:var(--admin-ink)!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-appearance-description small{
+ grid-column:2;grid-row:2;font-size:.73rem!important;color:var(--admin-copy)!important;
+ -webkit-text-fill-color:var(--admin-copy)!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-appearance-controls{
+ display:flex;align-items:center;flex-wrap:wrap;gap:10px!important;
+ min-width:0;justify-content:flex-start;
+}
+html[data-palette] body.owner-body #adminPanel .palette-toggle{
+ min-height:44px!important;border-radius:12px!important;
+ background:var(--admin-field)!important;color:var(--admin-ink)!important;
+ border:1px solid var(--admin-line)!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-default-modes{
+ border-color:var(--admin-line)!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-appearance-status{
+ color:var(--admin-copy)!important;font-size:.72rem!important;line-height:1.5!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-top-actions > .btn{
+ min-height:44px!important;padding:10px 15px!important;border-radius:12px!important;
+ border-color:var(--admin-line)!important;
+}
+html[data-palette] body.owner-body #adminPanel .admin-top-actions :is(a,button):focus-visible{
+ outline:3px solid var(--admin-focus)!important;outline-offset:3px!important;
+}
+@media(max-width:1050px){
+ html[data-palette] body.owner-body #adminPanel .admin-top{align-items:stretch!important;}
+ html[data-palette] body.owner-body #adminPanel .admin-top > div:first-child{max-width:none;flex:1 1 100%!important}
+ html[data-palette] body.owner-body #adminPanel .admin-top-actions{flex:1 1 100%!important;justify-content:flex-start!important}
+}
+@media(max-width:600px){
+ html[data-palette] body.owner-body #adminPanel .admin-top{padding:20px 16px!important;gap:18px!important;min-height:0!important}
+ html[data-palette] body.owner-body #adminPanel .admin-top-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;width:100%}
+ html[data-palette] body.owner-body #adminPanel .admin-appearance-editor{grid-column:1/-1;width:100%;min-width:0;padding:14px!important;}
+ html[data-palette] body.owner-body #adminPanel .admin-appearance-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px!important}
+ html[data-palette] body.owner-body #adminPanel .palette-picker,
+ html[data-palette] body.owner-body #adminPanel .admin-default-modes{min-width:0;max-width:100%;width:100%}
+ html[data-palette] body.owner-body #adminPanel .palette-toggle{min-width:0!important;width:100%!important;}
+ html[data-palette] body.owner-body #adminPanel .admin-top-actions > .btn{min-width:0;width:100%!important;white-space:normal!important;}
+}
+@media(max-width:360px){
+ html[data-palette] body.owner-body #adminPanel .admin-appearance-controls{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-palette] body.owner-body #adminPanel .admin-top *,html[data-palette] body.owner-body #adminPanel .admin-top{transition:none!important;animation:none!important}
+}
+
 
 
 /* Browser-wide shared accessibility invariants */

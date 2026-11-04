@@ -23,7 +23,7 @@
     "check:about": "node --test scripts/test-about-details-2026.mjs",
     "check:appearance": "node --test scripts/test-global-appearance.mjs scripts/test-mode-toggle.mjs",
     "check:loading": "node --test scripts/test-site-loading-experience.mjs",
-    "check:premium": "node --test scripts/test-premium-portfolio-v7.mjs",
+    "check:premium": "node --test scripts/test-premium-portfolio-v7.mjs && node --test scripts/test-contrast-theme-v10.mjs",
     "check:v8": "node --check public/profile-card-motion.js && node --test scripts/test-profile-footer-v8.mjs"
   }
 }
