@@ -4,9 +4,9 @@
   const sections = [
     {id:'home',label:'Homepage',hint:'Introduction and featured work',glyph:'⌂'},
     {id:'about',label:'About Me',hint:'Professional background and approach',glyph:'✧'},
-    {id:'what-i-do',label:'Services',hint:'Power BI, analytics and training',glyph:'◈'},
+    {id:'what-i-do',label:'What I Do',hint:'Power BI, analytics and training',glyph:'◈'},
     {id:'projects',label:'Projects',hint:'Case studies and dashboards',glyph:'▦'},
-    {id:'capabilities',label:'Tools & Capabilities',hint:'Analytics tools, technical skills and platforms',glyph:'⌘'},
+    {id:'capabilities',label:'Tools & Skills',hint:'Analytics tools, technical skills and platforms',glyph:'⌘'},
     {id:'youtube',label:'YouTube',hint:'Tutorials and video gallery',glyph:'▷'},
     {id:'ai',label:'Portfolio assistant',hint:'Ask a question about my work',glyph:'✳'},
     {id:'process',label:'My process',hint:'How I deliver projects',glyph:'◎'},
@@ -45,69 +45,8 @@
     if(['ArrowDown','ArrowUp'].includes(e.key)&&results.length){e.preventDefault();activeIndex=(activeIndex+(e.key==='ArrowDown'?1:-1)+results.length)%results.length;redraw();list.children[activeIndex]?.scrollIntoView({block:'nearest'})}
     if(e.key==='Enter'&&results.length&&document.activeElement===input){e.preventDefault();go(results[activeIndex].id)}
   });
-  // The active link follows the section actually reached, not an arbitrary
-  // look-ahead distance into the next section. Anchor clicks take precedence
-  // while the browser animates toward their destination.
-  const desktopLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')];
-  const mobileLinks=[...document.querySelectorAll('#mobilePanel>a[href^="#"]')];
-  const allLinks=[...desktopLinks,...mobileLinks];
-  const tracked=[...new Set(allLinks.map(link=>link.getAttribute('href').slice(1)))].map(id=>({id,el:document.getElementById(id)})).filter(item=>item.el).sort((a,b)=>a.el.compareDocumentPosition(b.el)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
-  const header=document.getElementById('siteHeader');
-  let pending=false, targetId=null, targetUntil=0;
-  const headerOffset=()=>Math.max(72,Math.min(160,(header?.getBoundingClientRect().height||88)+14));
-  function setActive(id){
-    for(const link of allLinks){
-      const active=link.getAttribute('href')==='#'+id;
-      if(active) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  function currentSection(){
-    const boundary=headerOffset();
-    let current='home';
-    for(const item of tracked){
-      if(item.el.getBoundingClientRect().top<=boundary) current=item.id;
-    }
-    // At the bottom of the document, allow Contact to be selected even
-    // when the browser cannot scroll its heading fully to the sticky header.
-    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3){
-      const last=tracked[tracked.length-1];
-      if(last && last.el.getBoundingClientRect().top<window.innerHeight) current=last.id;
-    }
-    return current;
-  }
-  function updateCurrent(){
-    pending=false;
-    if(targetId){
-      const target=document.getElementById(targetId);
-      if(target && performance.now()<targetUntil){
-        setActive(targetId);
-        if(Math.abs(target.getBoundingClientRect().top-headerOffset())>35 && window.scrollY>0) return;
-      }
-      targetId=null;
-    }
-    setActive(currentSection());
-  }
-  function scheduleUpdate(){if(!pending){pending=true;requestAnimationFrame(updateCurrent)}}
-  for(const link of allLinks)link.addEventListener('click',()=>{
-    targetId=link.getAttribute('href').slice(1);
-    targetUntil=performance.now()+1800;
-    setActive(targetId);
-    requestAnimationFrame(scheduleUpdate);
-  });
-  for(const type of ['wheel','touchstart'])window.addEventListener(type,()=>{targetId=null;scheduleUpdate()},{passive:true});
-  window.addEventListener('scroll',scheduleUpdate,{passive:true});
-  window.addEventListener('resize',scheduleUpdate);
-  window.addEventListener('scrollend',()=>{targetId=null;scheduleUpdate()});
-  window.addEventListener('hashchange',()=>{
-    const id=decodeURIComponent(location.hash.slice(1));
-    if(tracked.some(section=>section.id===id)){
-      targetId=id;targetUntil=performance.now()+1100;setActive(id);
-    }
-    scheduleUpdate();
-  });
-  window.addEventListener('pageshow',scheduleUpdate);
-  scheduleUpdate();
+  // The active section is owned by viewport-navigation-v9.js. Its dominant
+  // visible-region tracker replaces the previous sticky-header threshold.
   // Contact email is read from the live link, so changes in the owner dashboard are respected.
   const copy=document.getElementById('copyPortfolioEmail');
   if(copy){const toast=document.createElement('div');toast.className='wine-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);let timeout;

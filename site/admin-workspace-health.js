@@ -1,10 +1,35 @@
 /* Neutral deployment and session diagnostics. No private data or secrets are sent. */
 (()=>{'use strict';
   const $=id=>document.getElementById(id);
-  const withTimeout=(promise,ms=9000,operation='Request')=>Promise.race([
-    Promise.resolve(promise),new Promise((_,reject)=>setTimeout(()=>reject(new Error(`${operation} timed out. Check the connection and retry.`)),ms))
-  ]);
-  window.AdminWorkspace={withTimeout};
+  const withTimeout=(promise,ms=9000,operation='Request')=>new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error(`${operation} timed out. Check the connection and retry.`)),ms);
+    Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});
+  });
+  const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const networkIssue=e=>/failed to fetch|networkerror|fetch failed|timed out|aborterror|timeout|connection lost/i.test(String(e?.message||e||''));
+  async function readOwnerProfile(client){
+    if(!client?.from) return {data:null,error:new Error('Database client is unavailable. Reload the page and try again.')};
+    let lastError=null;
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        const result=await withTimeout(client.from('portfolio_profile').select('*').eq('id','main').maybeSingle(),9500,'Profile request');
+        if(!result?.error && result?.data) return {data:result.data,error:null};
+        lastError=result?.error || new Error('The main profile record was not returned.');
+      }catch(e){lastError=e;}
+      if(!networkIssue(lastError)||attempt===2)break;
+      await sleep(350*(attempt+1));
+    }
+    return {data:null,error:lastError};
+  }
+  function explainProfileError(error){
+    const message=String(error?.message||'Profile data was not returned.');
+    const status=Number(error?.status||error?.code||0);
+    if(networkIssue(error))return 'Unable to reach Supabase after retries. Check your internet access, DNS and browser privacy extensions; then select Retry loading.';
+    if(status===401||status===403||/permission denied|row.level.security|unauthorized|jwt|not authorized/i.test(message))return 'Your session does not have permission to read the profile. Sign out and sign in again, then verify the portfolio_profile owner policies in Supabase.';
+    if(status===404||status===406||/main profile record was not returned/i.test(message))return 'The portfolio_profile row with id "main" is missing or inaccessible. Confirm the record exists and the owner role has SELECT access.';
+    return 'Profile request failed: '+message.slice(0,210);
+  }
+  window.AdminWorkspace={withTimeout,readOwnerProfile,explainProfileError};
   function status(id,txt,isError=false){const el=$(id);if(!el)return;el.textContent=txt;el.dataset.error=String(isError);}
   const unavailable=(id,reason='Unavailable')=>status(id,reason,true);
   function loadError(source){

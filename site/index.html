@@ -28,7 +28,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=64ecd9939f48" />
+<link rel="stylesheet" href="portfolio-home.css?v=19d6180c59d4" />
 
 
 
@@ -122,12 +122,12 @@
 <span aria-hidden="true" class="brand-mark"><span class="brand-initials" aria-hidden="true">IJ<span class="brand-period">.</span></span></span>
 <span class="brand-copy"><strong data-profile-name="">Idowu Joshua</strong><small data-site-copy="branding.tagline">Data Analysis Portfolio</small></span>
 </a>
-<nav aria-label="Primary navigation" class="nav-links">
+<nav aria-label="Primary navigation" class="nav-links" data-viewport-navigation>
 <a href="#home"><span class="nav-link-title">Home</span></a>
 <a href="#projects"><span class="nav-link-title" data-site-copy="navigation.projects">Projects</span></a>
-<a href="#what-i-do"><span class="nav-link-title">Services</span></a>
-<a href="#about"><span class="nav-link-title" data-site-copy="navigation.about">About</span></a>
-<a href="#capabilities"><span class="nav-link-title">Toolbox</span></a>
+<a href="#what-i-do"><span class="nav-link-title">What I Do</span></a>
+<a href="#about"><span class="nav-link-title" data-site-copy="navigation.about">About Me</span></a>
+<a href="#capabilities"><span class="nav-link-title">Tools &amp; Skills</span></a>
 <a href="#youtube"><span class="nav-link-title" data-site-copy="navigation.youtube">YouTube</span></a>
 </nav>
 <div class="nav-actions">
@@ -138,13 +138,13 @@
 <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuBtn" type="button"><span aria-hidden="true" class="menu-icon"><i></i><i></i><i></i></span></button>
 </div>
 </div>
-<nav aria-label="Mobile navigation" class="mobile-panel" id="mobilePanel" inert="">
-<div class="mobile-panel-heading"><div><span>EXPLORE THE PORTFOLIO</span><small>Find what you are looking for</small></div><span class="mobile-panel-asterisk" aria-hidden="true">✳</span></div>
+<nav aria-label="Mobile navigation" class="mobile-panel" id="mobilePanel" data-viewport-navigation inert="">
+<div class="mobile-panel-heading"><div><span>EXPLORE THE PORTFOLIO</span><small>Current section follows your scrolling</small></div><span class="mobile-panel-asterisk" aria-hidden="true">✳</span></div>
 <a href="#home"><span class="mobile-link-number" aria-hidden="true">01</span><span class="mobile-link-label">Home</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="#projects"><span class="mobile-link-number" aria-hidden="true">02</span><span class="mobile-link-label" data-site-copy="navigation.projects">Projects</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
-<a href="#what-i-do"><span class="mobile-link-number" aria-hidden="true">03</span><span class="mobile-link-label">Services</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
-<a href="#about"><span class="mobile-link-number" aria-hidden="true">04</span><span class="mobile-link-label" data-site-copy="navigation.about">About</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
-<a href="#capabilities"><span class="mobile-link-number" aria-hidden="true">05</span><span class="mobile-link-label">Tools &amp; Capabilities</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="#what-i-do"><span class="mobile-link-number" aria-hidden="true">03</span><span class="mobile-link-label">What I Do</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="#about"><span class="mobile-link-number" aria-hidden="true">04</span><span class="mobile-link-label" data-site-copy="navigation.about">About Me</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="#capabilities"><span class="mobile-link-number" aria-hidden="true">05</span><span class="mobile-link-label">Tools &amp; Skills</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="#youtube"><span class="mobile-link-number" aria-hidden="true">06</span><span class="mobile-link-label" data-site-copy="navigation.youtube">YouTube</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="#contact"><span class="mobile-link-number" aria-hidden="true">07</span><span class="mobile-link-label" data-site-copy="navigation.contact">Contact</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="questions.html"><span class="mobile-link-number" aria-hidden="true">08</span><span class="mobile-link-label">Questions &amp; Answers</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
@@ -178,11 +178,14 @@
 <div class="hero-right reveal">
   <article class="profile-card profile-card-v4" aria-label="Idowu Joshua's professional profile">
     <div class="profile-portrait-media">
+      <div class="profile-portrait-halo" aria-hidden="true"></div>
+      <span class="profile-portrait-topline" aria-hidden="true"><span class="portrait-topline-dot"></span> PERSONAL PROFILE <span>01 / 01</span></span>
       <img id="publicProfileImage" alt="Portrait of Idowu Joshua" decoding="async" fetchpriority="high" loading="eager" hidden />
       <div id="publicProfilePlaceholder" class="profile-portrait-fallback">
         <span class="portrait-fallback-initials" aria-hidden="true">IJ<span>.</span></span>
         <span class="portrait-fallback-caption" id="homeProfileFallbackCaption">Data analyst · Power BI developer</span>
       </div>
+      <span class="profile-image-signature" aria-hidden="true">INSIGHT <span>✳</span> IMPACT</span>
       <span class="profile-photo-watermark" id="homeProfileWatermark" aria-hidden="true">IJ / PORTFOLIO</span>
     </div>
     <div class="profile-meta">
@@ -363,23 +366,23 @@
     <div class="offer-grid" aria-label="Services and specialties">
       <a class="offer-item offer-item--1" href="#projects">
         <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18M10 10v11M14 15l2-2 2 2"/></svg></span><span class="service-index">01 / 04</span></span>
-        <span class="service-card-body"><strong>Power BI & Semantic Models</strong><span class="service-description">Turn fragmented data into governed, reusable models and reporting systems that scale.</span></span>
-        <span class="service-card-foot"><span class="service-tags"><span>Power BI</span><span>DAX</span><span>Power Query</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
+        <span class="service-card-body"><strong data-service-title="0">Power BI & Semantic Models</strong><span class="service-description" data-service-description="0">Turn fragmented data into governed, reusable models and reporting systems that scale.</span></span>
+        <span class="service-card-foot"><span class="service-tags" data-service-tags="0"><span>Power BI</span><span>DAX</span><span>Power Query</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
       </a>
       <a class="offer-item offer-item--2" href="#projects">
         <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><span class="service-index">02 / 04</span></span>
-        <span class="service-card-body"><strong>Data Analytics & Storytelling</strong><span class="service-description">Find the signal, frame the insight, and translate complexity into decisions.</span></span>
-        <span class="service-card-foot"><span class="service-tags"><span>SQL</span><span>Python</span><span>Insights</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
+        <span class="service-card-body"><strong data-service-title="1">Data Analytics & Storytelling</strong><span class="service-description" data-service-description="1">Find the signal, frame the insight, and translate complexity into decisions.</span></span>
+        <span class="service-card-foot"><span class="service-tags" data-service-tags="1"><span>SQL</span><span>Python</span><span>Insights</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
       </a>
       <a class="offer-item offer-item--3" href="#projects">
         <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-6 4 3 8-9"/><path d="M16 6h5v5M3 22h18"/></svg></span><span class="service-index">03 / 04</span></span>
-        <span class="service-card-body"><strong>Custom Dashboard Engineering</strong><span class="service-description">Purpose-built, interactive dashboards designed around how teams actually work.</span></span>
-        <span class="service-card-foot"><span class="service-tags"><span>Dashboards</span><span>UX</span><span>KPIs</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
+        <span class="service-card-body"><strong data-service-title="2">Custom Dashboard Engineering</strong><span class="service-description" data-service-description="2">Purpose-built, interactive dashboards designed around how teams actually work.</span></span>
+        <span class="service-card-foot"><span class="service-tags" data-service-tags="2"><span>Dashboards</span><span>UX</span><span>KPIs</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
       </a>
       <a class="offer-item offer-item--4" href="#process">
         <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></span><span class="service-index">04 / 04</span></span>
-        <span class="service-card-body"><strong>Reporting Automation</strong><span class="service-description">Reliable pipelines and repeatable workflows that make reporting easier to maintain.</span></span>
-        <span class="service-card-foot"><span class="service-tags"><span>ETL</span><span>Excel</span><span>Automation</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
+        <span class="service-card-body"><strong data-service-title="3">Reporting Automation</strong><span class="service-description" data-service-description="3">Reliable pipelines and repeatable workflows that make reporting easier to maintain.</span></span>
+        <span class="service-card-foot"><span class="service-tags" data-service-tags="3"><span>ETL</span><span>Excel</span><span>Automation</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
       </a>
     </div>
   </div>
@@ -699,6 +702,14 @@
 </section>
 </main>
 <footer class="public-footer" aria-label="Portfolio footer">
+  <div class="container footer-contact-band">
+    <div class="footer-contact-copy">
+      <span class="footer-contact-label"><i aria-hidden="true"></i> HAVE A PROJECT IN MIND?</span>
+      <h2>Let's make the data <em>mean something.</em></h2>
+      <p>Dashboards, clearer reporting and practical analytics—built around the decisions that matter.</p>
+    </div>
+    <a class="footer-contact-action" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+  </div>
   <div class="container footer">
     <div class="footer-brand">
       <span class="footer-eyebrow">THE NEXT CONVERSATION</span>
@@ -717,7 +728,7 @@
     </nav>
     <a aria-label="Owner admin portal — secure sign-in" class="admin-login footer-admin-card" href="owner.html">
       <span class="footer-admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/></svg></span>
-      <span class="footer-admin-copy"><small>PORTFOLIO MANAGEMENT</small><strong>Owner portal</strong><span>Secure dashboard access</span></span>
+      <span class="footer-admin-copy"><small>OWNER ACCESS</small><strong>Admin dashboard</strong><span>Manage portfolio content</span></span>
       <span class="footer-admin-arrow" aria-hidden="true">↗</span>
     </a>
   </div>
@@ -1137,6 +1148,24 @@
         // continue to use the canonical profile fields above.
         const homepageCopy = profile.site_copy && typeof profile.site_copy === 'object' && !Array.isArray(profile.site_copy)
           ? profile.site_copy : {};
+        // The What I Do cards use the same published profile and theme as the rest of the page.
+        for (let i=0; i<4; i++) {
+          const prefix = `services.${i}.`;
+          const title = homepageCopy[prefix+'title'];
+          const description = homepageCopy[prefix+'description'];
+          const tags = homepageCopy[prefix+'tags'];
+          const cardTitle=document.querySelector(`[data-service-title="${i}"]`);
+          const cardDescription=document.querySelector(`[data-service-description="${i}"]`);
+          const tagRow=document.querySelector(`[data-service-tags="${i}"]`);
+          if(cardTitle && typeof title==='string' && title.trim())cardTitle.textContent=title.trim();
+          if(cardDescription && typeof description==='string' && description.trim())cardDescription.textContent=description.trim();
+          if(tagRow && typeof tags==='string' && tags.trim()) {
+            tagRow.replaceChildren(...tags.split(',').map(t=>t.trim()).filter(Boolean).slice(0,5).map(t=>{
+              const badge=document.createElement('span');badge.textContent=t;return badge;
+            }));
+          }
+        }
+
         const homepageLabel = (key, fallback) => {
           const value = homepageCopy[key];
           return typeof value === 'string' && value.trim() ? value.trim() : fallback;
@@ -1762,8 +1791,9 @@
 <script defer="" src="ui-enhancements.js?v=1563fa8d292b"></script>
 
 <script defer src="solara-featured.js?v=a191e5540575"></script>
-<script defer="" src="wine-modern.js?v=1c9820880756"></script>
-<script defer src="navigation-premium-final.js?v=b21dc22a88a3"></script>
+<script defer="" src="wine-modern.js?v=7599235cdbb6"></script>
+<script defer src="navigation-premium-final.js?v=8d9d467f44e5"></script>
+<script defer src="viewport-navigation-v9.js?v=9766ae52b28d"></script>
 <script defer src="portfolio-qa.js?v=0ae3618bf405"></script>
 <script defer src="portfolio-ai-api.js?v=3484ec66db5d"></script>
 <script defer src="portfolio-ai-format.js?v=d7921c0d0d3d"></script>
@@ -1782,6 +1812,7 @@
 <script defer src="theme-personalities.js?v=87bb16b97517"></script>
 <script defer src="project-cinematic-motion.js?v=fbc51a77c1cd"></script>
 <script src="homepage-stats.js?v=e3847e8d0299" defer></script>
+<script src="profile-card-motion.js?v=5973836426b5" defer></script>
 <script src="portfolio-motion.js?v=b69b756ea1b0" defer></script>
 </body>
 </html>

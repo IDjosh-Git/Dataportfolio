@@ -7,7 +7,7 @@
     const status=document.getElementById('adminMessage');
     const toast=document.getElementById('adminToast');
     if (!search || !tabs.length) return;
-    const synonyms={profile:'name email contact photo biography headline',about:'story journey experience introduction',headings:'text website content page labels',homepage:'hero headline introduction buttons statistics featured spotlight',skills:'capabilities professional expertise',project:'add new case study upload portfolio',manage:'existing projects delete edit published',youtube:'video channel learning tutorial'};
+    const synonyms={profile:'name email contact photo biography headline',about:'story journey experience introduction',services:'what i do service cards titles descriptions tags consulting',headings:'text website content page labels',homepage:'hero headline introduction buttons statistics featured spotlight',skills:'capabilities professional expertise',project:'add new case study upload portfolio',manage:'existing projects delete edit published',youtube:'video channel learning tutorial'};
     function filter() {
       const query=search.value.trim().toLowerCase();
       let count=0;
@@ -68,7 +68,7 @@
     }
     // Warn about accidentally abandoning unsaved edits without obstructing normal saves.
     const dirtyForms = new Set();
-    const critical = new Set(['profileForm','projectForm','homepageStatsForm']);
+    const critical = new Set(['profileForm','projectForm','homepageStatsForm','studioServicesForm']);
     window.AdminUnsaved={markSaved(form){if(form)dirtyForms.delete(form)},hasUnsaved(){return dirtyForms.size>0}};
     document.querySelectorAll('#adminPanel form').forEach(form=>{
       form.addEventListener('input',()=>dirtyForms.add(form));

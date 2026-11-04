@@ -18,7 +18,7 @@
     menuBtn.setAttribute('aria-expanded', String(next));
     menuBtn.setAttribute('aria-label', next ? 'Close menu' : 'Open menu');
     document.body.classList.toggle('navigation-menu-open', next);
-    if (focus) (next ? firstLink : menuBtn)?.focus({ preventScroll: true });
+    if (focus) (next ? (panel.querySelector('a[aria-current="location"]') || firstLink) : menuBtn)?.focus({ preventScroll: true });
   }
 
   setOpen(false);

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=3af7115058ee" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=7420f742bf72" />
   
   
   
@@ -115,7 +115,7 @@
         <button class="palette-choice" type="button" data-palette-choice="wine" role="radio" aria-checked="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="blue" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"></span><span><strong>Blue</strong><small>Focused and contemporary</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="orange" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="orange" aria-hidden="true"></span><span><strong>Orange</strong><small>Warm editorial portfolio theme</small></span></button>
-<button class="palette-choice" type="button" data-palette-choice="solara" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="solara" aria-hidden="true"></span><span><strong>Solara</strong><small>Cinematic obsidian &amp; orange</small></span></button>
+<button class="palette-choice" type="button" data-palette-choice="solara" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="solara" aria-hidden="true"></span><span><strong>Solara</strong><small>Botanical green &amp; cinematic teal</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="agency" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="agency" aria-hidden="true"></span><span><strong>Agency Prism</strong><small>Navy, cyan and violet · editorial</small></span></button>
       </div>
               </div>
@@ -146,21 +146,22 @@
       <div class="admin-current-location" aria-live="polite"><span class="admin-location-dot"></span><span id="adminCurrentSection">Overview</span><span class="admin-location-helper">· Website workspace</span></div>
       <div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
         <span class="admin-nav-group-label" role="presentation">WORKSPACE</span>
-        <button class="tab-btn active" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0" data-tab="overview"><span class="admin-nav-icon" aria-hidden="true">▦</span><span class="tab-label">Overview</span></button>
-        <span class="admin-nav-group-label" role="presentation">IDENTITY &amp; CONTENT</span>
-        <button class="tab-btn" id="tab-profile" type="button" role="tab" aria-selected="false" aria-controls="panel-profile" tabindex="-1" data-tab="profile"><span class="admin-nav-icon" aria-hidden="true">♙</span><span class="tab-label">Profile</span></button>
-        <button class="tab-btn" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about"><span class="admin-nav-icon" aria-hidden="true">✧</span><span class="tab-label">About Me</span></button>
-        <button class="tab-btn" id="tab-homepage" type="button" role="tab" aria-selected="false" aria-controls="panel-homepage" tabindex="-1" data-tab="homepage"><span class="admin-nav-icon" aria-hidden="true">⌂</span><span class="tab-label">Homepage editor</span></button>
-        <button class="tab-btn" id="tab-headings" type="button" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings"><span class="admin-nav-icon" aria-hidden="true">☷</span><span class="tab-label">Section text</span></button>
-        <button class="tab-btn" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span class="admin-nav-icon" aria-hidden="true">◈</span><span class="tab-label">Skills &amp; descriptions</span></button>
+        <button class="tab-btn active" id="tab-overview" type="button" title="Workspace health and recent edits" data-public-target="dashboard" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0" data-tab="overview"><span class="admin-nav-icon" aria-hidden="true">▦</span><span class="tab-label">Dashboard</span></button>
+        <span class="admin-nav-group-label" role="presentation">PUBLIC PAGES</span>
+        <button class="tab-btn" id="tab-homepage" type="button" title="Hero, featured project and quick stats" data-public-target="#home" role="tab" aria-selected="false" aria-controls="panel-homepage" tabindex="-1" data-tab="homepage"><span class="admin-nav-icon" aria-hidden="true">⌂</span><span class="tab-label">Homepage</span></button>
+        <button class="tab-btn" id="tab-services" type="button" title="Edit the four cards in What I Do" data-public-target="#what-i-do" role="tab" aria-selected="false" aria-controls="panel-services" tabindex="-1" data-tab="services"><span class="admin-nav-icon" aria-hidden="true">✳</span><span class="tab-label">What I Do</span></button>
+        <button class="tab-btn" id="tab-about" type="button" title="Biography and professional story" data-public-target="#about" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about"><span class="admin-nav-icon" aria-hidden="true">✧</span><span class="tab-label">About Me</span></button>
+        <button class="tab-btn" id="tab-skills" type="button" title="Public toolbox and capabilities" data-public-target="#capabilities" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span class="admin-nav-icon" aria-hidden="true">◈</span><span class="tab-label">Tools & Skills</span></button>
+        <button class="tab-btn" id="tab-profile" type="button" title="Public identity, contact and profile photo" data-public-target="#contact" role="tab" aria-selected="false" aria-controls="panel-profile" tabindex="-1" data-tab="profile"><span class="admin-nav-icon" aria-hidden="true">♙</span><span class="tab-label">Identity & Contact</span></button>
+        <button class="tab-btn" id="tab-headings" type="button" title="Labels and microcopy throughout the site" data-public-target="all" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings"><span class="admin-nav-icon" aria-hidden="true">☷</span><span class="tab-label">Page Headings</span></button>
         <span class="admin-nav-group-label" role="presentation">PROJECT LIBRARY</span>
-        <button class="tab-btn" type="button" id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project"><span class="admin-nav-icon" aria-hidden="true">＋</span><span class="tab-label">Add / Edit Project</span></button>
-        <button class="tab-btn" id="tab-reviews" type="button" role="tab" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" data-tab="reviews"><span class="admin-nav-icon" aria-hidden="true">★</span><span class="tab-label">Visitor Reviews</span><span id="reviewPendingBadge" class="review-pending-badge" hidden></span></button>
-        <button class="tab-btn" id="tab-manage" type="button" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage"><span class="admin-nav-icon" aria-hidden="true">▤</span><span class="tab-label">Manage Projects</span></button>
-        <span class="admin-nav-group-label" role="presentation">SYSTEM</span>
-        <button class="tab-btn" id="tab-settings" type="button" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" data-tab="settings"><span class="admin-nav-icon" aria-hidden="true">⚙</span><span class="tab-label">Settings</span></button>
+        <button class="tab-btn" type="button" title="Create and edit case studies" data-public-target="#projects" id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project"><span class="admin-nav-icon" aria-hidden="true">＋</span><span class="tab-label">Add &amp; Edit Projects</span></button>
+        <button class="tab-btn" id="tab-manage" type="button" title="Publish, edit and archive project cards" data-public-target="#projects" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage"><span class="admin-nav-icon" aria-hidden="true">▤</span><span class="tab-label">Published Projects</span></button>
+        <button class="tab-btn" id="tab-reviews" type="button" title="Moderate feedback on published projects" data-public-target="#projects" role="tab" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" data-tab="reviews"><span class="admin-nav-icon" aria-hidden="true">★</span><span class="tab-label">Visitor Reviews</span><span id="reviewPendingBadge" class="review-pending-badge" hidden></span></button>
         <span class="admin-nav-group-label" role="presentation">MEDIA</span>
-        <button id="youtubeTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube"><span class="admin-nav-icon" aria-hidden="true">▷</span><span class="tab-label">YouTube videos</span></button>
+        <button id="youtubeTab" class="tab-btn" type="button" title="Edit videos on your public YouTube gallery" data-public-target="#youtube" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube"><span class="admin-nav-icon" aria-hidden="true">▷</span><span class="tab-label">YouTube Gallery</span></button>
+        <span class="admin-nav-group-label" role="presentation">SETTINGS</span>
+        <button class="tab-btn" id="tab-settings" type="button" title="Appearance and deployment diagnostics" data-public-target="all" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" data-tab="settings"><span class="admin-nav-icon" aria-hidden="true">⚙</span><span class="tab-label">Site Settings</span></button>
       </div>
       <div class="admin-rail-footer"><span class="admin-rail-footer-dot" aria-hidden="true"></span> Owner workspace</div>
       </aside>
@@ -266,9 +267,18 @@
             <button type="submit" class="btn btn-primary" id="saveProfileButton">Save Profile</button>
           </div>
           <p class="owner-youtube-status full-width" id="profileSaveStatus" role="status" aria-live="polite" hidden></p>
+          <div class="studio-profile-recovery full-width" id="profileRecovery" hidden role="alert"><span aria-hidden="true">◉</span><div><strong>Profile could not be loaded</strong><p id="profileRecoveryDetails">Check your connection and try again.</p></div><button type="button" id="retryProfileLoad" class="btn btn-secondary">Retry loading</button></div>
         </form>
       </section>
 
+
+      <section class="tab-page studio-services-editor" id="panel-services" role="tabpanel" aria-labelledby="tab-services" tabindex="0" data-page="services" hidden>
+        <header class="admin-section-heading"><span class="eyebrow">HOMEPAGE / WHAT I DO</span><h2>Make every service card count.</h2><p>Edit the four public service cards below. Titles, descriptions and tags publish to the What I Do section of your homepage — without creating duplicate editors.</p></header>
+        <form id="studioServicesForm" class="studio-services-form"><div class="studio-service-editor-grid"><fieldset class="studio-service-editor-card"><legend><span>01</span> / Power BI & Semantic Models</legend><label>Card heading<input name="services.0.title" maxlength="90" value="Power BI & Semantic Models" required></label><label>Short description<textarea name="services.0.description" maxlength="260" rows="3" required>Turn fragmented data into governed, reusable models and reporting systems that scale.</textarea></label><label>Tags (comma-separated)<input name="services.0.tags" maxlength="110" value="Power BI, DAX, Power Query"></label></fieldset>
+<fieldset class="studio-service-editor-card"><legend><span>02</span> / Data Analytics & Storytelling</legend><label>Card heading<input name="services.1.title" maxlength="90" value="Data Analytics & Storytelling" required></label><label>Short description<textarea name="services.1.description" maxlength="260" rows="3" required>Find the signal, frame the insight, and translate complexity into decisions.</textarea></label><label>Tags (comma-separated)<input name="services.1.tags" maxlength="110" value="SQL, Python, Insights"></label></fieldset>
+<fieldset class="studio-service-editor-card"><legend><span>03</span> / Custom Dashboard Engineering</legend><label>Card heading<input name="services.2.title" maxlength="90" value="Custom Dashboard Engineering" required></label><label>Short description<textarea name="services.2.description" maxlength="260" rows="3" required>Purpose-built interactive dashboards designed around how teams actually work.</textarea></label><label>Tags (comma-separated)<input name="services.2.tags" maxlength="110" value="Dashboards, UX, KPIs"></label></fieldset>
+<fieldset class="studio-service-editor-card"><legend><span>04</span> / Reporting Automation</legend><label>Card heading<input name="services.3.title" maxlength="90" value="Reporting Automation" required></label><label>Short description<textarea name="services.3.description" maxlength="260" rows="3" required>Reliable pipelines and repeatable workflows that make reporting easier to maintain.</textarea></label><label>Tags (comma-separated)<input name="services.3.tags" maxlength="110" value="ETL, Excel, Automation"></label></fieldset></div><div class="studio-services-actions"><span id="studioServicesStatus" role="status" aria-live="polite">Changes will appear on the public homepage after publishing.</span><button id="studioServicesSave" type="submit" class="btn btn-primary">Publish service cards ↗</button></div></form>
+      </section>
       <section class="tab-page" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" data-page="about" hidden>
         <div class="about-editor-intro">
           <span class="eyebrow">YOUR STORY</span>
@@ -560,8 +570,8 @@
     </section>
   </main>
 
-  <script src="admin-workspace-health.js?v=04318fb544dc" defer></script>
-  <script src="admin-experience.js?v=ef22543ace7d" defer></script>
+  <script src="admin-workspace-health.js?v=932ffe7ad20a"></script>
+  <script src="admin-experience.js?v=882cf6c99e21" defer></script>
   <script src="admin-navigation-2026.js?v=cda4902f37ad" defer></script>
   <script src="admin-studio-saas.js?v=e37042341d76" defer></script>
   <script src="admin-studio.js?v=2767465b6b6d" defer></script>
@@ -769,18 +779,19 @@ adminTabList?.addEventListener("keydown", (event) => {
 });
 
 async function loadProfile() {
-  const { data, error } = await (window.AdminWorkspace?.withTimeout || ((promise)=>promise))(supabaseClient
-    .from("portfolio_profile")
-    .select("*")
-    .eq("id", "main")
-    .single(),10000,'Profile loading');
+  const { data, error } = await window.AdminWorkspace.readOwnerProfile(supabaseClient);
+  const recovery = $("profileRecovery");
+  if (recovery) recovery.hidden = !!data && !error;
 
   if (error || !data) {
-    window.dispatchEvent(new CustomEvent('portfolio-admin-load-error',{detail:{source:'profile'}}));
-    throw error || new Error('Profile data was not returned.');
+    const detail = window.AdminWorkspace.explainProfileError(error);
+    const label = $("profileRecoveryDetails");if(label)label.textContent=detail;
+    window.dispatchEvent(new CustomEvent('portfolio-admin-load-error',{detail:{source:'profile',message:detail}}));
+    throw new Error(detail);
   }
 
   window.currentProfile = data;
+  if (recovery) recovery.hidden = true;
   $("profileName").value = data.name || "";
   $("publicEmail").value = data.email || "";
   $("professionalTitle").value = data.professional_title || "";
@@ -801,6 +812,14 @@ async function loadProfile() {
   window.dispatchEvent(new CustomEvent("portfolio-admin-profile-loaded",{detail:{experience_start_date:data.experience_start_date}}));
   $("industries").value = Array.isArray(data.industries) ? data.industries.join(", ") : "";
 }
+
+$("retryProfileLoad")?.addEventListener("click", async () => {
+  const button = $("retryProfileLoad"); button.disabled = true;
+  setStatus('adminMessage','Reconnecting to your profile…');
+  try { await loadProfile(); setStatus('adminMessage','Profile reloaded successfully.'); }
+  catch(error){setStatus('adminMessage','Profile unavailable: '+error.message,true);}
+  finally {button.disabled = false;}
+});
 
 $("profileForm").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -1243,6 +1262,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>
 <script src="owner-homepage-editor.js?v=6a513796b396" defer></script>
 <script src="owner-homepage-stats.js?v=734772f54376" defer></script>
+<script src="owner-services.js?v=66396d54b95c" defer></script>
 <script src="portfolio-motion.js?v=b69b756ea1b0" defer></script>
 </body>
 </html>

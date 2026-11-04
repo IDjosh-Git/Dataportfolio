@@ -36,7 +36,7 @@ test('legacy profile-only layers retired, deployment mirrors match',()=>{
     assert(!manifest['portfolio-home.css'].includes(name),`stale bundle ${name}`);
   }
   assert(manifest['portfolio-home.css'].includes('homepage-portrait-2026.css'));
-  assert.deepEqual(manifest['portfolio-home.css'].slice(-3),['youtube-gallery-refined-2026.css','ai-response-readability-2026.css','skills-studio-2026.css']);
+  assert.deepEqual(manifest['portfolio-home.css'].slice(-5),['skills-studio-2026.css','portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css']);
   assert.equal(read('site/index.html'),html);
   assert.equal(read('site/portfolio-home.css'),read('public/portfolio-home.css'));
 });
