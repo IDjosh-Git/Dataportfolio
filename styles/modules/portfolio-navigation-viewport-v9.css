@@ -241,3 +241,72 @@ html[data-palette="solara"][data-theme="dark"] body:not(.owner-body) .ai-launche
 html[data-palette="solara"][data-theme="dark"] body:not(.owner-body) #aiLauncher.ai-launcher{
  background:#b1eec7!important;background-image:none!important;color:#102618!important;
 }
+
+
+/* V11 / cinematic homepage motion. All new scenery is decorative and colour-token based. */
+html[data-palette] body:not(.owner-body) main #home.hero{
+  position:relative;isolation:isolate;overflow:clip;
+  background-color:var(--site-bg);
+  background-image:radial-gradient(ellipse at 68% 22%,color-mix(in srgb,var(--site-accent-2) 13%,transparent),transparent 54%),linear-gradient(135deg,color-mix(in srgb,var(--site-accent) 6%,var(--site-bg)),var(--site-bg) 48%,color-mix(in srgb,var(--site-accent-2) 5%,var(--site-bg)))!important;
+}
+html[data-palette] body:not(.owner-body) main #home .hero-motion-scene{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:paint;}
+html[data-palette] body:not(.owner-body) main #home .hero-motion-glow{
+  position:absolute;display:block;aspect-ratio:1;max-width:none;border-radius:50%;filter:blur(1px);opacity:.55;
+  background:radial-gradient(circle at 44% 40%,color-mix(in srgb,var(--site-accent) 26%,transparent),color-mix(in srgb,var(--site-accent-2) 8%,transparent) 43%,transparent 70%);
+  will-change:transform;animation:home-luxe-drift 18s ease-in-out infinite alternate;
+}
+html[data-palette] body:not(.owner-body) main #home .hero-motion-glow--a{width:min(76vw,860px);top:-42%;right:-15%;animation-duration:22s;}
+html[data-palette] body:not(.owner-body) main #home .hero-motion-glow--b{width:min(59vw,660px);bottom:-62%;left:-21%;animation-duration:26s;animation-delay:-9s;opacity:.42;}
+html[data-palette] body:not(.owner-body) main #home .hero-motion-glow--c{width:340px;top:34%;left:39%;animation-duration:17s;animation-delay:-6s;opacity:.24;}
+html[data-palette] body:not(.owner-body) main #home .hero-motion-grid{
+  position:absolute;inset:0;opacity:.14;
+  background-image:linear-gradient(color-mix(in srgb,var(--site-accent) 20%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--site-accent) 20%,transparent) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 67% 40%,black,transparent 69%);
+  transform:translate3d(var(--hero-shift-x,0px),var(--hero-shift-y,0px),0);transition:transform .5s ease-out;
+}
+html[data-palette] body:not(.owner-body) main #home .hero-motion-light{
+  position:absolute;inset:-20%;opacity:.28;
+  background:linear-gradient(110deg,transparent 40%,color-mix(in srgb,var(--site-accent-2) 13%,transparent) 50%,transparent 61%);
+  animation:home-luxe-sweep 16s ease-in-out infinite;
+}
+html[data-palette] body:not(.owner-body) main #home .hero-grid{position:relative;z-index:2;}
+html[data-palette] body:not(.owner-body) main #home .hero-intro{position:relative;}
+html[data-palette] body:not(.owner-body) main #home .hero-intro .gradient{background-size:220% 220%!important;animation:home-luxe-ink 9s ease-in-out infinite alternate;}
+html[data-palette] body:not(.owner-body) main #home .hero-right{position:relative;isolation:isolate;animation:home-luxe-float 8s ease-in-out infinite;}
+html[data-palette] body:not(.owner-body) main #home .hero-profile-stage{position:absolute;inset:-18px;z-index:-1;border-radius:inherit;pointer-events:none;}
+html[data-palette] body:not(.owner-body) main #home .hero-profile-stage-ring{
+  position:absolute;inset:-8px;border:1px solid color-mix(in srgb,var(--site-accent) 17%,transparent);border-radius:34px;
+  box-shadow:0 0 0 10px color-mix(in srgb,var(--site-accent) 2%,transparent),0 0 70px color-mix(in srgb,var(--site-accent-2) 7%,transparent);
+  animation:home-luxe-ring 7s ease-in-out infinite alternate;
+}
+html[data-palette] body:not(.owner-body) main #home .hero-profile-stage-spark{
+  position:absolute;right:7%;top:-13px;width:11px;height:11px;border-radius:50%;background:var(--site-accent-2);
+  box-shadow:0 0 0 7px color-mix(in srgb,var(--site-accent-2) 12%,transparent),0 0 26px color-mix(in srgb,var(--site-accent-2) 45%,transparent);
+  animation:home-luxe-spark 4s ease-in-out infinite;
+}
+html[data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4{
+  box-shadow:0 26px 76px rgb(var(--site-shadow-rgb) / .18),0 0 45px color-mix(in srgb,var(--site-accent) 8%,transparent),inset 0 1px 0 color-mix(in srgb,var(--site-ink) 9%,transparent)!important;
+}
+html[data-palette] body:not(.owner-body) main #home .profile-portrait-media::before{background-position:var(--hero-shift-x,0px) var(--hero-shift-y,0px);}
+html[data-palette] body:not(.owner-body) main #home .home-stat{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease!important;}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[data-palette] body:not(.owner-body) main #home .home-stat:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgb(var(--site-shadow-rgb) / .1);border-color:color-mix(in srgb,var(--site-accent) 35%,var(--site-line));}
+}
+@keyframes home-luxe-drift{0%{transform:translate3d(-3%,0,0) scale(.95)}100%{transform:translate3d(6%,6%,0) scale(1.13)}}
+@keyframes home-luxe-sweep{0%,20%{transform:translate3d(-58%,0,0)}65%,100%{transform:translate3d(58%,0,0)}}
+@keyframes home-luxe-ink{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes home-luxe-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes home-luxe-ring{from{opacity:.5;transform:scale(.986)}to{opacity:.9;transform:scale(1.015)}}
+@keyframes home-luxe-spark{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media(max-width:760px){
+ html[data-palette] body:not(.owner-body) main #home .hero-motion-glow--a{width:105vw;top:-16%;right:-45%}
+ html[data-palette] body:not(.owner-body) main #home .hero-motion-glow--b{width:100vw;bottom:-28%;left:-50%}
+ html[data-palette] body:not(.owner-body) main #home .hero-motion-glow--c{display:none}
+ html[data-palette] body:not(.owner-body) main #home .hero-motion-light{opacity:.16}
+ html[data-palette] body:not(.owner-body) main #home .hero-profile-stage{inset:-7px}
+ html[data-palette] body:not(.owner-body) main #home .hero-profile-stage-ring{inset:0;border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-palette] body:not(.owner-body) main #home :is(.hero-motion-glow,.hero-motion-light,.hero-right,.hero-profile-stage-ring,.hero-profile-stage-spark,.hero-intro .gradient){animation:none!important;transform:none!important}
+ html[data-palette] body:not(.owner-body) main #home .hero-motion-grid{transition:none!important;transform:none!important}
+}
