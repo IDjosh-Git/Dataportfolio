@@ -3,7 +3,7 @@
   'use strict';
   const SCHEMA = [
     { id:'hero', name:'Homepage hero', hint:'The first heading visitors see. Leave the short introduction empty to use the Professional Bio excerpt from Profile.', fields:[
-      {name:'label', label:'Small label', max:110, fallback:'HI, I’M IDOWU JOSHUA · DATA ANALYST'},
+      {name:'label', label:'Small label', max:110, fallback:'PROFESSIONAL PORTFOLIO'},
       {name:'title', label:'Main headline', max:160, fallback:'Making data make sense.'},
       {name:'highlight', label:'Highlighted second line', max:160, fallback:'Building better decisions.'},
       {name:'subtitle', label:'Hero subheading / short introduction (optional override)', max:1200, fallback:''}
@@ -39,7 +39,7 @@
       {name:'subtitle', label:'Subheading', max:800, fallback:'A good portfolio also shows process. This is the typical flow I follow when building dashboards, analysis reports, and business insight solutions.'}
     ]},
     { id:'youtube', name:'YouTube gallery', fields:[
-      {name:'label', label:'Small label', max:110, fallback:'LEARN WITH IDOWU · YOUTUBE'},
+      {name:'label', label:'Small label', max:110, fallback:'PORTFOLIO · YOUTUBE'},
       {name:'title', label:'Heading', max:200, fallback:'Watch. Learn. Build.'},
       {name:'subtitle', label:'Subheading', max:800, fallback:'Practical data analysis, Power BI and business intelligence lessons. Browse published videos or visit my channel.'}
     ]},
@@ -50,7 +50,7 @@
     ]},
     { id:'contact', name:'Contact introduction', fields:[
       {name:'label', label:'Small label', max:110, fallback:'CONTACT'},
-      {name:'title', label:'Heading', max:200, fallback:'Need a Data Analyst or Power BI Developer?'},
+      {name:'title', label:'Heading', max:200, fallback:'Have a project in mind?'},
       {name:'subtitle', label:'Subheading', max:800, fallback:'I am open to projects involving Power BI dashboard development, DAX measure engineering, semantic modeling, reporting improvement, and business-focused data storytelling.'}
     ]},
     { id:'contactForm', name:'Contact form introduction', fields:[
@@ -90,7 +90,7 @@
       {name:'q3',label:'Suggested question 3',max:160,fallback:'How can I contact you?',target:'ai.question3'},
       {name:'start',label:'Start button',max:80,fallback:'Start a conversation ↗',target:'ai.startButton'},
       {name:'launcher',label:'Floating AI launcher',max:80,fallback:'Ask my AI',target:'ai.launcherLabel'},
-      {name:'chatTitle',label:'Chat window heading',max:90,fallback:"Ask Idowu's portfolio",target:'ai.chatTitle'}
+      {name:'chatTitle',label:'Chat window heading',max:90,fallback:"Ask about this portfolio",target:'ai.chatTitle'}
     ]},
     { id:'aboutCards', name:'About Me card headings', hint:'The full text and individual service items are managed in About Me. You can change the public card titles here.', fields:[
       {name:'bio',label:'Full biography card',max:100,fallback:'Professional Bio',target:'about.bioHeading'},
@@ -186,6 +186,8 @@
       const elements = document.querySelectorAll('[data-site-copy="' + key + '"]');
       if (!elements.length) continue;
       let value = typeof copy[key] === 'string' ? copy[key].trim() : '';
+      if (key === 'hero.label' && !value) value = [profile.name, profile.professional_title].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()).join(' · ').toUpperCase();
+      if (key === 'youtube.label' && !value) value = [profile.name, 'YOUTUBE'].filter(x=>typeof x==='string'&&x.trim()).join(' · ').toUpperCase();
       if (group.id === 'about' && field.name === 'title') value = (profile.about_title || '').trim();
       if (group.id === 'about' && field.name === 'subtitle') value = (profile.about_intro || '').trim();
       // The hero introduction belongs to Profile unless expressly overridden here.

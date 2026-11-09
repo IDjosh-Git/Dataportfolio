@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Owner Dashboard | Idowu Joshua Portfolio</title>
+  <title>Owner Dashboard | Portfolio Studio</title>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
   <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=40576e253e5b" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
@@ -212,11 +212,11 @@
           </label>
           <label>
             <span>Full name</span>
-            <input id="profileName" type="text" placeholder="Idowu Joshua" />
+            <input id="profileName" type="text" placeholder="Your public name" />
           </label>
           <label>
             <span>Professional title</span>
-            <input id="professionalTitle" type="text" />
+            <input id="professionalTitle" type="text" maxlength="240" autocomplete="off" aria-describedby="professionalTitleHelp" /><small id="professionalTitleHelp">Enter the complete title exactly as it should appear publicly. All roles and skills will be shown without truncation.</small>
           </label>
           <label>
             <span>Public email</span>
@@ -334,20 +334,20 @@
               <div>
                 <span class="eyebrow">HOME PROFILE CARD</span>
                 <h3 id="homeProfileCardHeading">The face behind the work</h3>
-                <p>Personalize every text label displayed on your homepage portrait card. Leave a field blank to use the saved name, job title or location from Public Profile, or the original card wording.</p>
+                <p>Customize optional labels on your homepage card. The professional title always comes directly from Public Profile; changing it there updates all public appearances.</p>
               </div>
               <button class="btn btn-secondary" type="button" id="homeGoToProfilePhoto">Change profile photo ↗</button>
             </div>
             <div class="owner-homeprofile-grid">
               <label><span>Name on homepage card</span><input name="homepage.profileName" maxlength="120" placeholder="Use name from Public Profile" autocomplete="off" /></label>
-              <label><span>Professional title on card</span><input name="homepage.profileTitle" maxlength="160" placeholder="Use professional title from Public Profile" autocomplete="off" /></label>
+              <p class="owner-profile-source-note"><strong>Professional title</strong><span>Always uses the saved title from <em>Public Profile</em>. Edit it there once to update the homepage, About, profile summary and footer.</span></p>
               <label><span>Location badge</span><input name="homepage.profileLocation" maxlength="110" placeholder="Based in Nigeria" autocomplete="off" /></label>
               <label><span>Small heading above name</span><input name="homepage.profileEyebrow" maxlength="110" placeholder="THE PERSON BEHIND THE WORK" autocomplete="off" /></label>
               <label><span>About Me link label</span><input name="homepage.profileLink" maxlength="80" placeholder="Meet the analyst" autocomplete="off" /></label>
               <label><span>Photo fallback caption</span><input name="homepage.profileFallback" maxlength="140" placeholder="Data analyst · Power BI developer" autocomplete="off" /></label>
               <label><span>Small image watermark</span><input name="homepage.profileWatermark" maxlength="80" placeholder="IJ / PORTFOLIO" autocomplete="off" /></label>
             </div>
-            <small class="owner-homeprofile-note">The profile photo is uploaded in Public Profile. These text overrides affect only the homepage card, not the website header, About identity, contact information or search metadata.</small>
+            <small class="owner-homeprofile-note">The profile photo and professional title are managed in Public Profile. Other optional labels apply to the homepage card only.</small>
           </section>
           <label class="full-width"><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Rotate published projects weekly (existing behavior)</option></select><small id="homeFeaturedHint">Only published projects are shown publicly. Choose one to pin it until you change the selection.</small></label>
           <div class="owner-homepage-actions"><button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button><button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button><a class="btn btn-secondary" href="index.html#home" target="_blank" rel="noopener noreferrer">Open public homepage ↗</a></div>
@@ -872,11 +872,12 @@ $("profileForm").addEventListener("submit", async (event) => {
       .from("portfolio_profile")
       .update(payload)
       .eq("id", "main")
-      .select("id,experience_start_date");
+      .select("id,professional_title,experience_start_date,updated_at");
 
     if (error) throw error;
     if (!data?.length) throw new Error('No profile record was updated. Confirm the main profile exists and you have update permission.');
     if ((data[0].experience_start_date||null)!==(payload.experience_start_date||null)) throw new Error('The saved experience date was not verified. Reload the profile before editing again.');
+    if (data[0].professional_title !== payload.professional_title) throw new Error('The saved professional title differs from your entry. Reload the profile and retry.');
 
     window.AdminUnsaved?.markSaved($("profileForm"));
     window.PortfolioPublishing?.notify("profile");
@@ -1278,7 +1279,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 
 </script>
   <script src="admin-reviews.js?v=7ef86fd3996f" defer></script>
-  <script src="site-headings.js?v=10be2483c8e1" defer></script>
+  <script src="site-headings.js?v=ba68eeeea577" defer></script>
   <script src="owner-headings.js?v=59ab279347bc" defer></script>
   <script src="owner-about.js?v=d686f8fafc2a" defer></script>
   <script src="skills-taxonomy.js?v=de83c938a105" defer></script>
@@ -1289,7 +1290,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
 <script src="experience-years.js?v=f7f05f00b688" defer></script>
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>
-<script src="owner-homepage-editor.js?v=86ef1d8d42c0" defer></script>
+<script src="owner-homepage-editor.js?v=91cc41cf6ae9" defer></script>
 <script src="owner-homepage-stats.js?v=6ea6ccf94efe" defer></script>
 <script src="owner-services.js?v=23d710288c98" defer></script>
 <script src="portfolio-motion.js?v=b69b756ea1b0" defer></script>

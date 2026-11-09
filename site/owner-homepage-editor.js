@@ -7,9 +7,9 @@
  const select=document.getElementById('homeFeaturedProject');
  const hint=document.getElementById('homeFeaturedHint');
  const preview=document.getElementById('homeDraftPreview');
- const profileKeys = ['homepage.profileName','homepage.profileTitle','homepage.profileLocation',
+ const profileKeys = ['homepage.profileName','homepage.profileLocation',
   'homepage.profileEyebrow','homepage.profileLink','homepage.profileFallback','homepage.profileWatermark'];
- const profileLimits = {'homepage.profileName':120,'homepage.profileTitle':160,'homepage.profileLocation':110,
+ const profileLimits = {'homepage.profileName':120,'homepage.profileLocation':110,
   'homepage.profileEyebrow':110,'homepage.profileLink':80,'homepage.profileFallback':140,'homepage.profileWatermark':80};
  const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId',...profileKeys];
  const defaults={
@@ -108,9 +108,9 @@
   const project=projects.find(p=>String(p.id)===current['homepage.featuredProjectId']);
   const fallback=window.PortfolioFeatureSelection?.resolve(projects,{})?.project;
   document.getElementById('homePreviewFeature').textContent=project?'Featured project: '+project.title:'Weekly rotation: '+(fallback?.title||'No published project');
-  document.getElementById('homePreviewProfileName').textContent=current['homepage.profileName']||lastProfile?.name||'Idowu Joshua';
-  document.getElementById('homePreviewProfileTitle').textContent=current['homepage.profileTitle']||lastProfile?.professional_title||'Data Analyst | Power BI Developer';
-  document.getElementById('homePreviewProfileLocation').textContent=current['homepage.profileLocation']||('Based in '+(lastProfile?.location||'Nigeria'));
+  document.getElementById('homePreviewProfileName').textContent=current['homepage.profileName']||lastProfile?.name||'Portfolio owner';
+  document.getElementById('homePreviewProfileTitle').textContent=lastProfile?.professional_title||'Not specified';
+  document.getElementById('homePreviewProfileLocation').textContent=current['homepage.profileLocation']||('Based in '+(lastProfile?.location||''));
   document.getElementById('homePreviewProfileLink').textContent=(current['homepage.profileLink']||'Meet the analyst')+' ↗';
  }
  document.getElementById('homeGoToProfilePhoto')?.addEventListener('click',()=>{
@@ -150,6 +150,7 @@
   finally{busy=false;save.disabled=!loaded;}
  });
  window.addEventListener('portfolio-admin-session-ready',()=>{loaded=false;load();});
+ window.addEventListener('portfolio-content-published',e=>{if(e.detail?.kind==='profile'&&!dirty&&!busy){loaded=false;void load();}});
  window.addEventListener('portfolio-projects-updated',e=>{if(Array.isArray(e.detail?.projects))updateProjects(e.detail.projects);});
  window.addEventListener('portfolio-admin-load-error',e=>{if(e.detail?.source==='projects'){
    projects=null;const metric=document.getElementById('overviewCaseStudyStatus');

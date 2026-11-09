@@ -5,20 +5,22 @@ const publicHtml=fs.readFileSync('public/index.html','utf8');
 const adminHtml=fs.readFileSync('public/owner.html','utf8');
 const editor=fs.readFileSync('public/owner-homepage-editor.js','utf8');
 const aboutCss=fs.readFileSync('styles/modules/public-pages-refined-2026.css','utf8');
-const keys=['profileName','profileTitle','profileLocation','profileEyebrow','profileLink','profileFallback','profileWatermark'];
-test('homepage card has a dedicated editable field for every visible text label',()=>{
+const keys=['profileName','profileLocation','profileEyebrow','profileLink','profileFallback','profileWatermark'];
+test('homepage card has editable custom labels but only one canonical professional title',()=>{
   for(const key of keys){
     assert.ok(adminHtml.includes(`name="homepage.${key}"`),`missing admin input ${key}`);
     assert.ok(editor.includes(`'homepage.${key}'`),`missing save key ${key}`);
     assert.ok(publicHtml.includes(`'homepage.${key}'`),`missing public renderer ${key}`);
   }
+  assert.ok(!adminHtml.includes('name="homepage.profileTitle"'));
+  assert.ok(adminHtml.includes('id="professionalTitle"'));
   assert.ok(adminHtml.includes('id="homeGoToProfilePhoto"'));
   assert.ok(editor.includes("getElementById('tab-profile')?.click()"));
 });
 test('homepage card custom values override only that card, while shared profile data remains intact',()=>{
   assert.match(publicHtml,/homeProfileName: \['homepage\.profileName', name\]/);
-  assert.match(publicHtml,/homeProfileTitle: \['homepage\.profileTitle', title\]/);
-  assert.match(publicHtml,/profileLocationPill: \['homepage\.profileLocation', 'Based in ' \+ location\]/);
+  assert.match(publicHtml,/homeProfileTitle: \[null, title\]/);
+  assert.match(publicHtml,/profileLocationPill: \['homepage\.profileLocation', location \? 'Based in ' \+ location : ''\]/);
   assert.match(publicHtml,/typeof value === 'string' && value\.trim\(\) \? value\.trim\(\) : fallback/);
   assert.match(publicHtml,/setText\('\[data-profile-name\]', name\)/);
   assert.match(publicHtml,/setText\('\[data-profile-title\]', title\)/);

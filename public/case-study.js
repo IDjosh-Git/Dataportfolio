@@ -17,7 +17,7 @@
  }
  function safeImage(container,p){container.replaceChildren();if(p.cover_path){const image=new Image();image.alt=p.title+' — project preview';image.decoding='async';image.loading='eager';image.fetchPriority='high';image.onerror=()=>{image.remove();container.append(create('div','case-media-fallback','DATA / INSIGHT'))};image.src=readURL(p.cover_path);container.append(image)}else container.append(create('div','case-media-fallback','DATA / INSIGHT'))}
  function showDetails(p,projects){
-  document.title=p.title+' | Case study · Idowu Joshua';
+  document.title=p.title+' | Case study · '+(window.PortfolioPageIdentity?.currentName?.()||'Portfolio');
   const canonical=document.querySelector('link[rel=canonical]');
   if(canonical) canonical.href='https://idjoshportfolio.vercel.app/case-study.html?id='+encodeURIComponent(String(p.id));
   $('caseTitle').textContent=p.title;

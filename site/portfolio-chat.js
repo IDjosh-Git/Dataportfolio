@@ -8,16 +8,16 @@
  let busy=false,enabled=false;
 
  const QUESTION_LIBRARY=[
-  {category:'About',popular:true,text:'What does Idowu do?'},
-  {category:'About',popular:true,text:'Tell me about Idowu’s professional background.'},
+  {category:'About',popular:true,text:'What does the portfolio owner do?'},
+  {category:'About',popular:true,text:'Tell me about the portfolio owner’s professional background.'},
   {category:'About',text:'What professional title is listed on the portfolio?'},
-  {category:'About',text:'What industries has Idowu worked across?'},
+  {category:'About',text:'What industries has the portfolio owner worked across?'},
   {category:'About',text:'What certifications are listed on the portfolio?'},
   {category:'About',text:'What education is listed on the portfolio?'},
-  {category:'About',text:'What makes Idowu’s analytics approach different?'},
-  {category:'About',text:'What are Idowu’s strongest analytics capabilities?'},
+  {category:'About',text:'What makes the portfolio owner’s analytics approach different?'},
+  {category:'About',text:'What are the portfolio owner’s strongest analytics capabilities?'},
 
-  {category:'Projects',popular:true,text:'Which Power BI projects has Idowu published?'},
+  {category:'Projects',popular:true,text:'Which Power BI projects has the portfolio owner published?'},
   {category:'Projects',popular:true,text:'Show me projects that demonstrate dashboard design.'},
   {category:'Projects',text:'Which project demonstrates sales analysis?'},
   {category:'Projects',text:'Which project demonstrates logistics or operations analytics?'},
@@ -57,23 +57,23 @@
   {category:'Analytics',text:'How do you balance visual design and analytical accuracy?'},
   {category:'Analytics',text:'What should be included in a good dashboard handover?'},
 
-  {category:'Services',popular:true,text:'What services can I hire Idowu for?'},
-  {category:'Services',popular:true,text:'Can Idowu redesign or improve an existing Power BI dashboard?'},
-  {category:'Services',text:'Can Idowu help improve DAX measures and model performance?'},
-  {category:'Services',text:'Can Idowu build a dashboard from Excel or SQL data?'},
-  {category:'Services',text:'Can Idowu create executive and operational reporting?'},
+  {category:'Services',popular:true,text:'What services can I hire the portfolio owner for?'},
+  {category:'Services',popular:true,text:'Can the portfolio owner redesign or improve an existing Power BI dashboard?'},
+  {category:'Services',text:'Can the portfolio owner help improve DAX measures and model performance?'},
+  {category:'Services',text:'Can the portfolio owner build a dashboard from Excel or SQL data?'},
+  {category:'Services',text:'Can the portfolio owner create executive and operational reporting?'},
   {category:'Services',text:'What should I prepare before requesting a dashboard project?'},
   {category:'Services',text:'How can I request a project quote?'},
-  {category:'Services',popular:true,text:'How can I contact Idowu?'},
+  {category:'Services',popular:true,text:'How can I contact the portfolio owner?'},
 
-  {category:'Learning',popular:true,text:'What can I learn from Idowu’s YouTube section?'},
+  {category:'Learning',popular:true,text:'What can I learn from the portfolio owner’s YouTube section?'},
   {category:'Learning',text:'What should a beginner learn first in Power BI?'},
   {category:'Learning',text:'What should I learn after basic Power BI?'},
   {category:'Learning',text:'How can I practice DAX effectively?'},
   {category:'Learning',text:'What is a good learning path for data analysis?'},
   {category:'Learning',text:'How can I practice dashboard design with portfolio projects?'},
   {category:'Learning',text:'What topics should I study to become better at data storytelling?'},
-  {category:'Learning',text:'Where can I see Idowu’s tutorials and video content?'}
+  {category:'Learning',text:'Where can I see the portfolio owner’s tutorials and video content?'}
  ];
 
  const quickQuestions=QUESTION_LIBRARY.filter(q=>q.popular).slice(0,12).map(q=>q.text);
@@ -101,7 +101,7 @@
  $('aiClear')?.addEventListener('click',()=>{
   history.length=0;
   stream.replaceChildren();
-  bubble('Hello! I’m the portfolio assistant. Ask me about Idowu’s background, published projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to get in touch.','bot');
+  bubble('Hello! I’m the portfolio assistant. Ask me about the portfolio owner’s background, published projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to get in touch.','bot');
  });
 
  const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
@@ -110,8 +110,8 @@
  const bullets=(items,limit=8)=>items.slice(0,limit).map(x=>'• '+x).join('\n');
 
  function publicInfo(){
-  const name=clean(document.querySelector('[data-profile-name]')?.textContent)||'Idowu Joshua';
-  const role=clean($('profileProfessionalTitle')?.textContent)||'Data Analyst and Power BI Developer';
+  const name=clean(window.portfolioProfile?.name)||clean(document.querySelector('[data-profile-name]')?.textContent)||'Portfolio owner';
+  const role=clean(window.portfolioProfile?.professional_title)||clean($('profileProfessionalTitle')?.textContent)||'Not specified in public profile';
   const location=clean($('profileLocation')?.textContent)||'';
   const bio=clean($('aboutBio')?.textContent)||clean($('heroBio')?.textContent)||'';
   const skills=[...document.querySelectorAll('#publicSkillsGrid .skill-card')].map(card=>({
@@ -372,7 +372,7 @@
  attachAutocomplete(inlineInput,$('aiInlineAutocomplete'));
  attachAutocomplete(input,$('aiChatAutocomplete'));
 
- bubble('Welcome! Ask me about Idowu’s work, projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to contact him. I can also explain how I would approach common analytics problems step by step.','bot');
+ bubble('Welcome! Ask me about the portfolio owner’s work, projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to contact the portfolio owner. I can also explain how I would approach common analytics problems step by step.','bot');
 
  // Never block the visitor while checking whether a private AI endpoint is deployed.
  mode.textContent='Portfolio assistant ready · Checking free AI';

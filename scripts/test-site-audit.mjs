@@ -12,8 +12,8 @@ const ui = read('ui-enhancements.js');
 
 test('primary story, destinations and services use valid sections',()=>{
   const hero=home.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0]||'';
-  assert.match(hero,/IDOWU JOSHUA/);
-  assert.match(hero,/POWER BI DEVELOPER/);
+  assert.match(hero,/data-site-copy="hero.label"/);
+  assert.doesNotMatch(hero,/IDOWU JOSHUA · DATA ANALYST/);
   assert.match(hero,/View Projects/);
   assert.match(hero,/Contact Me/);
   assert.ok(home.indexOf('id="projects"') < home.indexOf('id="what-i-do"'), 'Selected projects should appear before service repetition');
