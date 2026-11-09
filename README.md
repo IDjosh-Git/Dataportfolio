@@ -161,3 +161,16 @@ The public homepage profile card is slightly shorter without removing content or
 CSS source: `styles/modules/responsive-layout-final.css`. Bundled CSS is already updated in both `public/` and `site/`. No Supabase migration or data edit is necessary.
 
 Verification: `npm run check:v20`; the existing full `npm run check` suite is retained. Production deployment is not part of this package.
+
+
+## V21 — A contained, centered homepage profile photo
+
+The published portrait on the homepage now fits **entirely inside** the actual `.profile-portrait-media` frame, with deliberate top and bottom space. It no longer grows taller than the portrait panel or clips the top/bottom of an uploaded image. The change works on desktop, tablet, and mobile, preserves the compact card from V20, and uses the existing nine theme palettes (both Light and Dark).
+
+- Source: `styles/modules/homepage-photo-contain-v21.css`, included as the final home CSS module.
+- Fixed the **actual V4 portrait container**, rather than the retired `.photo` element targeted by older CSS.
+- The image uses an absolutely bounded inset, `object-fit: contain`, centered alignment, and mobile-specific margins; no image data or Supabase profile field changes.
+- The portrait fallback respects `[hidden]`; all text, hover effects, and publishing controls remain unchanged.
+- Verification: `npm run check:v21` plus the full `npm run build`; local Chromium smoke checks can be performed with a mocked portrait, without requiring live user data.
+
+**Deployment:** Upload/push V21 to the current Vercel project to make this CSS change live. This package is source-only; production has not been redeployed.

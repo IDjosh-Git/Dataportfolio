@@ -26,7 +26,7 @@ test('theme is available without removing previous eight choices',()=>{
 });
 test('new override is last on every route, compiled and mirrored',()=>{
   for(const [filename,parts] of Object.entries(manifest)){
-    assert.equal(parts.at(-1),'monochrome-v19.css',`${filename}: V19 layer is not last`);
+    assert.equal(parts.at(filename==='portfolio-home.css'?-2:-1),'monochrome-v19.css',`${filename}: V19 must be the final palette layer`);
     assert(parts.indexOf('reference-palettes-v18.css')<parts.indexOf('monochrome-v19.css'));
     const bundled=read(`public/${filename}`);
     assert(bundled.includes('/* --- monochrome-v19.css --- */'),`${filename} lacks V19 CSS`);

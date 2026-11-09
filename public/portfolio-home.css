@@ -14075,6 +14075,56 @@ html[data-palette="monochrome"][data-theme="light"] .site-load-indicator{
 }
 
 
+/* --- homepage-photo-contain-v21.css --- */
+/* V21 — A genuinely contained homepage profile photo.
+   The live card uses .profile-portrait-media, not the retired .photo wrapper.
+   Position the published image inside a bounded inset so a tall portrait can
+   never enlarge its CSS grid track and be clipped despite object-fit: contain.
+   Keep the palette-owned frame colors and both mode variants unchanged. */
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4 .profile-portrait-media {
+  position:relative!important;
+  display:block!important;
+  height:clamp(285px,29vw,370px)!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
+  isolation:isolate;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4 #publicProfileImage {
+  position:absolute!important;
+  inset:53px 16px 32px!important;
+  width:calc(100% - 32px)!important;
+  height:calc(100% - 85px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:calc(100% - 32px)!important;
+  max-height:calc(100% - 85px)!important;
+  padding:0!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  border:0!important;
+  border-radius:0!important;
+  transform:none!important;
+}
+/* The editor can intentionally display the fallback instead of an image. */
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4 #publicProfileImage[hidden] {
+  display:none!important;
+}
+@media(max-width:760px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4 .profile-portrait-media {
+    height:clamp(280px,76vw,330px)!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4 #publicProfileImage {
+    inset:46px 13px 27px!important;
+    width:calc(100% - 26px)!important;
+    height:calc(100% - 73px)!important;
+    max-width:calc(100% - 26px)!important;
+    max-height:calc(100% - 73px)!important;
+  }
+}
+
+
 
 /* Browser-wide shared accessibility invariants */
 [hidden]{display:none!important}

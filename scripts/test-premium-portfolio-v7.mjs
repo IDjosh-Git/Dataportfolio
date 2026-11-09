@@ -16,7 +16,7 @@ test('premium design has one semantic foundation across five deployment bundles'
  for(const [name,layers] of Object.entries(manifest)){
   assert(layers.includes('portfolio-premium-foundation-2026.css'),name);
   assert.equal(layers.filter(x=>x==='portfolio-premium-foundation-2026.css').length,1,name);
-  if(name==='portfolio-home.css'){assert.deepEqual(layers.slice(-6,-1),['portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);}
+  if(name==='portfolio-home.css'){assert.deepEqual(layers.filter(x=>x!=='homepage-photo-contain-v21.css').slice(-6,-1),['portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);}
   if(name==='portfolio-owner.css')assert.equal(layers.at(-2),'portfolio-premium-v12.css');
  }
  for(const name of ['portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-premium-admin-2026.css','portfolio-premium-v12.css']){
