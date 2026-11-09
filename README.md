@@ -1,3 +1,11 @@
+## V22 — Homepage portrait fills its frame (9 November 2026)
+
+- The published homepage profile photo now uses `object-fit: cover` and occupies 100% of the portrait frame; V21 top/bottom insets and letterboxing were removed.
+- The crop is horizontally centered with a slightly elevated (`center 30%`) focal point to favor faces while the photo covers the frame.
+- The V20 compact card dimensions, profile metadata, all nine palette themes, and light/dark modes are retained.
+- No profile database fields or admin publishing paths were changed; the same uploaded picture remains the source of truth.
+- `npm run check:v22` validates the source module and deployment bundles. Additional Chromium computed-layout checks confirm no image/frame gaps at desktop, tablet, and mobile sizes in both modes for all nine themes.
+
 ## V18 · Galactic Pulse + Alpine Dusk (9 November 2026)
 
 Two screenshot-reference palettes have been added to **Admin → Website theme**.

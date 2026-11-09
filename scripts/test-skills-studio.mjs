@@ -45,7 +45,7 @@ test('one final CSS layer owns both routes with seven palettes and reduced-motio
  for(const key of ['portfolio-home.css','portfolio-owner.css']){
   assert(manifest[key].includes('skills-studio-2026.css'));
   if (key === 'portfolio-owner.css') assert.deepEqual(manifest[key].slice(-4,-1), ['portfolio-premium-foundation-2026.css','portfolio-premium-admin-2026.css','portfolio-premium-v12.css']);
-  else assert.deepEqual(manifest[key].filter(x=>x!=='homepage-photo-contain-v21.css').slice(-6,-1), ['portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
+  else assert.deepEqual(manifest[key].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css'].includes(x)).slice(-6,-1), ['portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
   assert(read('public/'+key).includes('/* --- skills-studio-2026.css --- */'));
  }
  for(const tone of ['bi','engineering','modeling','professional','frontend','backend','tools']) assert(style.includes(`[data-skill-tone="${tone}"]`));

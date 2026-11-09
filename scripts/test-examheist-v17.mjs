@@ -6,7 +6,7 @@ const bundles=JSON.parse(read('styles/manifest.json')).bundles;
 test('all five public/private routes inherit the new ExamHeist-inspired palette without replacing the other five',()=>{
  for(const [bundle,layers] of Object.entries(bundles)){
   assert(layers.includes('mint-circuit-theme.css'),bundle);
-  assert.equal(layers.filter(x=>x!=='homepage-photo-contain-v21.css').at(-2),'portfolio-premium-v12.css',bundle);
+  assert.equal(layers.filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css'].includes(x)).at(-2),'portfolio-premium-v12.css',bundle);
   const css=read('public/'+bundle);
   for(const token of ['--exam-green: #00a67a','--exam-border: #e7eced','--site-bg:#fafbfc','--site-ink:#1e2933','--admin-primary:#00a67a','exam-v17-rise','prefers-reduced-motion:reduce'])
    assert(css.includes(token),`${bundle}: ${token}`);
