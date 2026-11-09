@@ -1,3 +1,5 @@
+> **Reviews database repair (9 November 2026):** In the connected Supabase project, the `project_reviews` table had owner-only RLS policies but was missing authenticated SELECT and moderation grants. The permissions were repaired directly without changing stored reviews. An idempotent, RLS-guarded SQL repair is included as `portfolio-review-permissions-fix-20261109.sql`. The owner Reviews tab now reports permission, session and connectivity issues more clearly. No redeployment is necessary for the live database permission repair; a redeployment is needed only to get the improved admin diagnostics.
+
 > **Latest visual release (9 November 2026):** Unified Premium V12 for public and owner pages, soft project-card borders, local vector iconography and click-to-play YouTube dialogs. See `docs/PREMIUM_PORTFOLIO_V12_20261109.md`.
 
 # Idowu Joshua — Portfolio & Owner Studio
