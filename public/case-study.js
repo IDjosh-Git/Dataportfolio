@@ -11,10 +11,9 @@
  function create(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
  function toggleNotFound(message){$('caseLoading').hidden=true;$('caseNotFound').hidden=false; if(message) $('caseNotFound').querySelector('p').textContent=message}
  async function loadData(){
-  let fallback=[];try{const r=await fetch('projects-fallback.json');if(r.ok)fallback=await r.json()}catch(_){/* cached static file unavailable */}
-  let published=[];
-  try{const response=await fetch(api+'/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc,created_at.asc',{headers:{apikey:key,Accept:'application/json'},signal:AbortSignal.timeout(9000)});if(response.ok){const data=await response.json();if(Array.isArray(data))published=data}}catch(_){/* fallback shown */}
-  return {projects:published.length?published:fallback,remoteAvailable:published.length>0};
+  let published=null;
+  try{const response=await fetch(api+'/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc,created_at.asc',{headers:{apikey:key,Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(9000)});if(response.ok){const data=await response.json();if(Array.isArray(data))published=data}}catch(_){/* fallback shown */}
+  return {projects:published||[],remoteAvailable:published!==null};
  }
  function safeImage(container,p){container.replaceChildren();if(p.cover_path){const image=new Image();image.alt=p.title+' — project preview';image.decoding='async';image.loading='eager';image.fetchPriority='high';image.onerror=()=>{image.remove();container.append(create('div','case-media-fallback','DATA / INSIGHT'))};image.src=readURL(p.cover_path);container.append(image)}else container.append(create('div','case-media-fallback','DATA / INSIGHT'))}
  function showDetails(p,projects){
@@ -94,5 +93,15 @@
  // The monogram is styled through shared palette tokens; no redundant image swapping.
  window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;if(max>0)$('caseProgress').style.width=Math.min(100,scrollY/max*100)+'%'},{passive:true});
  if(!/^[0-9a-f-]{36}$/i.test(id)){toggleNotFound('This project link is invalid. Return to the portfolio to choose a project.');return}
- loadData().then(({projects})=>{const p=projects.find(q=>String(q.id)===id);if(p)showDetails(p,projects);else toggleNotFound()}).catch(()=>toggleNotFound('Could not load this case study right now. Please return to the portfolio and try again.'));
+ async function refreshCase(){
+  try {
+    const {projects,remoteAvailable}=await loadData();
+    if (!remoteAvailable) {toggleNotFound('Could not verify the latest published project. Please try again.');$('caseDetail').hidden=true;return;}
+    const project=projects.find(q=>String(q.id)===id);
+    if(project){$('caseNotFound').hidden=true;showDetails(project,projects);}
+    else {$('caseDetail').hidden=true;toggleNotFound('This project is no longer published. Return to the portfolio to choose another.');}
+  } catch(_) {toggleNotFound('Could not load this case study right now. Please try again.');}
+}
+window.PortfolioCaseStudy=Object.freeze({refresh:refreshCase});
+void refreshCase();
 })();

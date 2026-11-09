@@ -415,7 +415,7 @@
     const timeout = setTimeout(()=>controller.abort(),12000);
     try {
       const url = new URL(`rest/v1/${path}`, `${String(config.url).replace(/\/$/,'')}/`);
-      const response = await fetch(url,{headers:{apikey:config.key,Accept:'application/json'},signal:controller.signal});
+      const response = await fetch(url,{headers:{apikey:config.key,Accept:'application/json'},cache:'no-store',signal:controller.signal});
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return await response.json();
     } finally {clearTimeout(timeout);}
@@ -447,5 +447,5 @@
     console.warn('[YouTube showcase] Could not initialize:',error);
     videos=[];drawFilters();render();section.dataset.cinemaReady='true';
   });
-  window.PortfolioYouTube = Object.freeze({videoId,channelUrl,version:scriptVersion});
+  window.PortfolioYouTube = Object.freeze({videoId,channelUrl,version:scriptVersion,refresh:initialize});
 })();

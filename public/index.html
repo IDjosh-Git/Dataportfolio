@@ -9,7 +9,7 @@
 <meta content="Data Analyst, Power BI Developer, business intelligence, analytics dashboards, DAX" name="keywords"/>
 <meta content="#0b070a" name="theme-color"/>
 <script>if ((new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'||new URLSearchParams(location.search).get('type')==='recovery')&&location.pathname!='/reset-password.html')location.replace('/reset-password.html'+location.search+location.hash);</script>
-<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='solara';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=da87f1af4614" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='solara';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=40576e253e5b" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
 <link rel="canonical" href="https://idjoshportfolio.vercel.app/"/>
 <meta property="og:url" content="https://idjoshportfolio.vercel.app/"/>
 <meta property="og:image" content="https://idjoshportfolio.vercel.app/assets/portfolio-social-card.png"/>
@@ -28,7 +28,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=aec91d213187" />
+<link rel="stylesheet" href="portfolio-home.css?v=d4dde432496e" />
 
 
 
@@ -879,15 +879,15 @@
       }
 
       function setText(selector, value) {
-        if (value === undefined || value === null || value === "") return;
         document.querySelectorAll(selector).forEach(function (el) {
-          el.textContent = value;
+          el.textContent = value == null ? '' : String(value);
         });
       }
 
       function setLink(kind, value) {
-        if (!value) return;
         document.querySelectorAll('[data-profile-link="' + kind + '"]').forEach(function (el) {
+          if (!value) { el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); return; }
+          el.removeAttribute('aria-disabled');
           if (kind === "email") el.href = "mailto:" + value;
           else if (kind === "phone") el.href = "tel:" + String(value).replace(/[^+0-9]/g, "");
           else if (kind === "whatsapp") {
@@ -914,7 +914,7 @@
       }
 
       function renderSkills(skills, descriptions = {}, metadata = {}) {
-        if (!Array.isArray(skills) || !skills.length) return;
+        if (!Array.isArray(skills)) return;
         const seenSkillNames = new Set();
         const normalized = skills.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim()).filter(name => {
           const key = name.toLocaleLowerCase();
@@ -996,7 +996,7 @@
       }
 
       function renderIndustries(industries) {
-        if (!Array.isArray(industries) || !industries.length) return;
+        if (!Array.isArray(industries)) return;
         const wrap = document.getElementById("publicIndustryTags");
         if (wrap) {
           wrap.innerHTML = "";
@@ -1045,10 +1045,10 @@
         const bio = document.getElementById('aboutBio');
         const services = document.getElementById('publicAboutServices');
         const value = document.getElementById('publicAboutValue');
-        if (title && typeof profile.about_title === 'string' && profile.about_title.trim()) title.textContent = profile.about_title;
-        if (intro && typeof profile.about_intro === 'string' && profile.about_intro.trim()) intro.textContent = profile.about_intro;
-        if (bio) bio.textContent = (typeof profile.about_bio === 'string' && profile.about_bio.trim()) || fallbackBio || bio.textContent;
-        if (services && Array.isArray(profile.about_services) && profile.about_services.length) {
+        if (title) title.textContent = (typeof profile.about_title === 'string' && profile.about_title.trim()) || 'About me';
+        if (intro) intro.textContent = (typeof profile.about_intro === 'string' && profile.about_intro.trim()) || '';
+        if (bio) bio.textContent = (typeof profile.about_bio === 'string' && profile.about_bio.trim()) || fallbackBio || '';
+        if (services && Array.isArray(profile.about_services)) {
           services.replaceChildren();
           profile.about_services.filter(item => typeof item === 'string' && item.trim()).forEach(item => {
             const li = document.createElement('li');
@@ -1056,7 +1056,7 @@
             services.append(li);
           });
         }
-        if (value && typeof profile.about_value === 'string' && profile.about_value.trim()) value.textContent = profile.about_value;
+        if (value) value.textContent = typeof profile.about_value === 'string' ? profile.about_value.trim() : '';
         const labels = {
           journey: 'Professional Journey & Experience',
           expertise: 'Technical Expertise',
@@ -1129,11 +1129,12 @@
 
         const heroBio = document.getElementById("heroBio");
         // Preserve the concise, editable hero introduction; the full bio belongs in About.
-        if (heroBio && !heroBio.textContent.trim() && bio) heroBio.textContent = bio.slice(0, 180);
+        if (heroBio) heroBio.textContent = bio.slice(0, 180); // Subsequent edits replace the old hard-coded introduction.
+
         const fullBioLink = document.getElementById("fullBioLink");
         if (fullBioLink) fullBioLink.hidden = true;
         const aboutBio = document.getElementById("aboutBio");
-        if (aboutBio && bio) aboutBio.textContent = bio;
+        if (aboutBio) aboutBio.textContent = bio;
         renderDetailedAbout(profile, bio);
 
         const profileTitle = document.getElementById("profileProfessionalTitle");
@@ -1146,9 +1147,9 @@
           if(featured?.project){renderFeaturedProject(featured.project);setFeaturedMode(featured.mode);}
         }
         const profileCertification = document.getElementById("profileCertification");
-        if (profileCertification && profile.certification) profileCertification.textContent = profile.certification;
+        if (profileCertification) profileCertification.textContent = profile.certification || 'Not listed';
         const profileEducation = document.getElementById("profileEducation");
-        if (profileEducation && profile.education) profileEducation.textContent = profile.education;
+        if (profileEducation) profileEducation.textContent = profile.education || 'Not listed';
         const profilePhone = document.getElementById("profilePhone");
 
         const profileEmail = document.getElementById("profileEmail");
@@ -1160,7 +1161,7 @@
         // continue to use the canonical profile fields above.
         const homepageCopy = profile.site_copy && typeof profile.site_copy === 'object' && !Array.isArray(profile.site_copy)
           ? profile.site_copy : {};
-        // The What I Do cards use the same published profile and theme as the rest of the page.
+        // The What I Do cards use the published profile; blank tags clear previously rendered tags.
         for (let i=0; i<4; i++) {
           const prefix = `services.${i}.`;
           const title = homepageCopy[prefix+'title'];
@@ -1169,9 +1170,9 @@
           const cardTitle=document.querySelector(`[data-service-title="${i}"]`);
           const cardDescription=document.querySelector(`[data-service-description="${i}"]`);
           const tagRow=document.querySelector(`[data-service-tags="${i}"]`);
-          if(cardTitle && typeof title==='string' && title.trim())cardTitle.textContent=title.trim();
-          if(cardDescription && typeof description==='string' && description.trim())cardDescription.textContent=description.trim();
-          if(tagRow && typeof tags==='string' && tags.trim()) {
+          if (cardTitle && typeof title==='string') cardTitle.textContent=title.trim();
+          if (cardDescription && typeof description==='string') cardDescription.textContent=description.trim();
+          if (tagRow && typeof tags==='string') {
             tagRow.replaceChildren(...tags.split(',').map(t=>t.trim()).filter(Boolean).slice(0,5).map(t=>{
               const badge=document.createElement('span');badge.textContent=t;return badge;
             }));
@@ -1234,9 +1235,9 @@
         }
       }
 
-      let profileLoading=false;
+      let profileLoading=false, profileRefreshQueued=false;
       async function loadPublicProfile() {
-        if(profileLoading)return;
+        if (profileLoading) { profileRefreshQueued=true; return; }
         profileLoading=true;
         try {
           const response = await fetch(
@@ -1249,7 +1250,10 @@
           else throw new Error('Published profile not found');
         } catch (error) {
           console.warn("Live profile load skipped; static fallback remains visible.", error);
-        } finally { profileLoading=false; }
+        } finally {
+          profileLoading=false;
+          if (profileRefreshQueued) { profileRefreshQueued=false; void loadPublicProfile(); }
+        }
       }
       let lastProfileReturn=0;
       function refreshProfileOnReturn(){
@@ -1594,7 +1598,7 @@
         try {
           const response = await fetch(
             SUPABASE_URL + "/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc,created_at.asc",
-            { headers: apiHeaders(), signal: AbortSignal.timeout(8500) }
+            { headers: apiHeaders(), cache: 'no-store', signal: AbortSignal.timeout(8500) }
           );
           if (!response.ok) throw new Error("Project service returned " + response.status);
           const projects = await response.json();
@@ -1603,9 +1607,12 @@
           const grid = document.getElementById("publicProjectsGrid");
           if (!grid) return;
           document.getElementById("projectDataNotice")?.setAttribute("hidden", "");
+          document.getElementById('featured-work')?.removeAttribute('data-public-feed-unavailable');
           window.portfolioPublishedProjects=projects;
           const spotlight=window.PortfolioFeatureSelection?.resolve(projects,window.portfolioProfile?.site_copy)
             || {project:selectWeeklySpotlight(projects),mode:'weekly'};
+          const featuredSection=document.getElementById('featured-work');
+          if (featuredSection) featuredSection.style.display=spotlight.project?'':'none';
           if(spotlight.project)renderFeaturedProject(spotlight.project);
           setFeaturedMode(spotlight.mode);
           setMetricCounterValue(document.getElementById("heroProjectCount"), projects.length);
@@ -1643,8 +1650,19 @@
           filterProjects(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
           updateProjectCountFromGrid();
         } catch (error) {
-          console.warn("Published projects unavailable; saved entries are shown.", error);
-          document.getElementById("projectDataNotice")?.removeAttribute("hidden");
+          console.warn('Published projects unavailable; no unverified static projects will be presented as live.', error);
+          // A static build must not resurrect projects that the owner unpublished.
+          // Retain a previously verified live set only during a transient outage.
+          if (!Array.isArray(window.portfolioPublishedProjects)) {
+            document.getElementById('publicProjectsGrid')?.replaceChildren();
+            const featuredSection=document.getElementById('featured-work');
+            if (featuredSection) { featuredSection.setAttribute('data-public-feed-unavailable','true');featuredSection.style.display='none'; }
+          }
+          const notice=document.getElementById('projectDataNotice');
+          if (notice) {
+            notice.firstChild.textContent='Live projects could not be verified. Retry when your connection returns. ';
+            notice.removeAttribute('hidden');
+          }
         } finally {
           publishedProjectsFetchInFlight = false;
           if (publishedProjectsRefreshQueued) {
@@ -1788,6 +1806,10 @@
       const copyrightYear = document.getElementById("copyrightYear");
       if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
       filterProjects("all");
+      window.PortfolioPublicData = Object.freeze({
+        refresh: () => Promise.allSettled([loadPublicProfile(), loadPublishedProjects()]),
+        profile: loadPublicProfile, projects: loadPublishedProjects
+      });
       loadPublicProfile();
       loadPublishedProjects();
     })();
@@ -1799,7 +1821,7 @@
     };
   </script>
 <script defer="" src="site-headings.js?v=10be2483c8e1"></script>
-<script defer="" src="youtube-gallery.js?v=83f850ecd302"></script>
+<script defer="" src="youtube-gallery.js?v=542608cb8ce1"></script>
 <script defer="" src="ui-enhancements.js?v=1563fa8d292b"></script>
 
 <script defer src="solara-featured.js?v=a191e5540575"></script>
@@ -1808,17 +1830,15 @@
 <script defer src="viewport-navigation-v9.js?v=9766ae52b28d"></script>
 <script defer src="portfolio-qa.js?v=0ae3618bf405"></script>
 <script defer src="portfolio-ai-api.js?v=3484ec66db5d"></script>
-<script defer src="portfolio-ai-format.js?v=d7921c0d0d3d"></script>
+<script defer src="portfolio-ai-format.js?v=b71441069a52"></script>
 <script defer="" src="portfolio-chat.js?v=43a2f404d225"></script>
 <script defer="" src="contact.js?v=5aa6b445e57c"></script>
 <script src="about-showcase.js?v=de18674bb226" defer></script>
 <script defer src="solara-exact-layout.js?v=8798fc022c7f"></script>
 <script>
 (() => {
-  let lastReload = 0;
-  const refresh = () => { if (Date.now() - lastReload > 1500) { lastReload = Date.now(); location.reload(); } };
-  window.addEventListener('storage', event => { if (event.key === 'portfolio-skills-updated') refresh(); });
-  try { const channel = new BroadcastChannel('portfolio-skills'); channel.addEventListener('message', event => { if (event.data?.type === 'skills-updated') refresh(); }); } catch (_) {}
+  // Older skills editor notifications also use the shared, in-place refresh.
+  window.addEventListener('storage', event => { if (event.key === 'portfolio-skills-updated') window.PortfolioPublicData?.profile(); });
 })();
 </script><script defer src="services-bento-motion.js?v=dfd0236f38cb"></script>
 <script defer src="theme-personalities.js?v=87bb16b97517"></script>
@@ -1827,6 +1847,8 @@
 <script src="profile-card-motion.js?v=f19903873934" defer></script>
 <script src="home-kinetic.js?v=6806cb096ab6" defer></script>
 <script src="portfolio-motion.js?v=b69b756ea1b0" defer></script>
+  <script src="portfolio-publishing.js?v=5c0510ff215c" defer></script>
+  <script src="portfolio-live-refresh.js?v=1b69551f4738" defer></script>
   <script src="premium-icons-v12.js?v=f79b5c0ea8dc" defer></script>
 </body>
 </html>

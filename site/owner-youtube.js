@@ -141,7 +141,7 @@
         const {data:deleted,error:deleteError}=await client.from('portfolio_videos').delete().eq('id',video.id).select('id');
         if(deleteError) status('youtubeVideoStatus',deleteError.message,true);
         else if(!deleted?.length) status('youtubeVideoStatus','No video was deleted. Refresh the page and check your access.',true);
-        else {status('youtubeVideoStatus','Video deleted.');await loadVideos();}
+        else {window.PortfolioPublishing?.notify('videos');status('youtubeVideoStatus','Video deleted.');await loadVideos();}
         remove.disabled=false;
       });
       article.append(preview,text,edit,remove);list.append(article);
@@ -179,6 +179,7 @@
       if(error) throw error;
       if(!data?.length) throw new Error('No profile was updated. Check that the main profile exists and you have update permission.');
       $('youtubeChannelInput').value=data[0].youtube_channel_url;
+      window.PortfolioPublishing?.notify('videos');
       status('youtubeChannelStatus','YouTube channel link saved. The public website now uses it.');
     }catch(error){status('youtubeChannelStatus',error.message,true);}finally{button.disabled=false;}
   });
@@ -205,6 +206,7 @@
       if(error) throw error;
       if(!data?.length) throw new Error('No video was saved. Confirm your administrator permissions.');
       editing=null;form.hidden=true;hideDuplicate();
+      window.PortfolioPublishing?.notify('videos');
       await loadVideos();status('youtubeVideoStatus','Video saved successfully. Published videos now appear on your website.');
     } catch(error) {
       if (error?.code === '23505' || /portfolio_videos_youtube_id_key/.test(error?.message || '')) {

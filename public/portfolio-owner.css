@@ -3481,6 +3481,32 @@ html body.owner-body #adminPanel .admin-mobile-nav-toggle:focus-visible {outline
 }
 
 
+/* --- admin-public-health-v14.css --- */
+/* V14: publication health without a competing visual language. */
+.public-sync-audit{
+  padding:clamp(18px,2.4vw,28px);
+  border:1px solid color-mix(in srgb,var(--admin-border,#94a3b8) 30%,transparent);
+  border-radius:22px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--admin-surface,#151b26) 96%,transparent),color-mix(in srgb,var(--admin-surface,#151b26) 85%,transparent));
+  box-shadow:0 16px 45px rgba(0,0,0,.06);
+  margin-block:20px 28px;
+}
+.public-sync-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.public-sync-heading h3{margin:6px 0;font-size:clamp(1.1rem,2vw,1.4rem)}
+.public-sync-heading p,.public-sync-note{max-width:68ch;opacity:.78;line-height:1.55}
+.public-sync-audit #publicSyncStatus{padding-block:10px;margin:10px 0;font-weight:550}
+.public-sync-audit #publicSyncStatus[data-error="true"]{color:var(--admin-error,#d36d62)}
+.public-sync-results{padding:0!important;margin:0!important;list-style:none!important;display:grid;gap:8px}
+.public-sync-results .publish-health-line{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:12px 14px;border:1px solid color-mix(in srgb,currentColor 10%,transparent);border-radius:13px;background:color-mix(in srgb, currentColor 3%,transparent)}
+.publish-health-line span{font-weight:600;min-width:0}
+.publish-health-line strong{white-space:nowrap;font-size:.81rem;font-weight:700}
+.publish-health-line strong[data-status="ok"]{color:#399f77}
+.publish-health-line strong[data-status="error"]{color:var(--admin-error,#d36d62)}
+.publish-health-line small{grid-column:1 / -1;opacity:.76;line-height:1.4}
+.public-sync-note{font-size:.8rem;margin:13px 0 0}
+@media(max-width:640px){.public-sync-results .publish-health-line{grid-template-columns:1fr}.publish-health-line strong{justify-self:start}}
+
+
 /* --- theme-unified-final.css --- */
 /* Unified theme foundation for Wine, Blue and Orange.
    Six modes: light/dark across all three palettes.

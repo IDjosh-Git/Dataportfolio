@@ -87,6 +87,7 @@
       if (error || data?.active_palette !== palette) throw error || Error('Palette change was not confirmed by the server.');
       window.PortfolioSitePalette?.apply(palette);
       paintPalette(palette);
+      window.PortfolioPublishing?.notify('appearance');
       status(`${labels[palette]} is now the default color palette across devices.`);
     } catch (error) { status(error.message || 'Could not publish palette.', true); }
     finally { disable(false); }
@@ -127,6 +128,7 @@
         try {
           await persistMode(saving);
           publishedMode = saving;
+          window.PortfolioPublishing?.notify('appearance');
           if (requestedMode === saving) {
             // Once published, the owner's old personal preference must not mask it.
             try { localStorage.removeItem('idowu-portfolio-theme'); } catch (_) { /* unavailable */ }

@@ -45,30 +45,31 @@
     return true;
   }
   // Display mode lives inside existing site_copy JSON, so no extra DB column is needed.
-  const controller = new AbortController();
-  const deadline = setTimeout(() => controller.abort(), 2500);
-  async function readProfile(endpoint) {
-    const response = await fetch(endpoint, {
-      headers: { apikey: publishableKey, Accept: 'application/json' },
-      cache: 'no-store', signal: controller.signal
-    });
-    if (!response.ok) throw Error(`Theme settings returned ${response.status}`);
-    return response.json();
-  }
-  const ready = (async () => {
+  async function refresh() {
+    const controller = new AbortController();
+    const deadline = setTimeout(() => controller.abort(), 4500);
     try {
-      const rows = await readProfile(endpoint);
+      const response = await fetch(endpoint, {
+        headers: {apikey:publishableKey, Accept:'application/json'},
+        cache: 'no-store', signal:controller.signal
+      });
+      if (!response.ok) throw Error(`Theme settings returned ${response.status}`);
+      const rows = await response.json();
       const saved = rows?.[0];
-      if (!apply(saved?.active_palette)) apply(fallback);
-      const copy = saved?.site_copy && typeof saved.site_copy === 'object' && !Array.isArray(saved.site_copy) ? saved.site_copy : {};
-      applyMode(modes.has(copy['appearance.mode']) ? copy['appearance.mode'] : 'dark');
-    } catch (_) {
-      apply(fallback);
+      if (saved) {
+        if (!apply(saved.active_palette)) apply(fallback);
+        const copy = saved.site_copy && typeof saved.site_copy==='object' && !Array.isArray(saved.site_copy) ? saved.site_copy : {};
+        applyMode(modes.has(copy['appearance.mode']) ? copy['appearance.mode'] : 'dark');
+      }
+      return Boolean(saved);
+    } catch (error) {
+      console.warn('Published appearance could not be refreshed:', error);
+      return false;
     } finally {
       clearTimeout(deadline);
       root.classList.remove('site-palette-pending');
     }
-    return root.dataset.palette;
-  })();
-  window.PortfolioSitePalette = Object.freeze({ ready, apply, applyMode });
+  }
+  const ready = refresh();
+  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh});
 })();

@@ -100,6 +100,7 @@
         throw error || new Error('Could not verify the saved statistics.');
       display(data.homepage_stats, data);
       window.AdminUnsaved?.markSaved(form);
+      window.PortfolioPublishing?.notify('stats');
       tell('Homepage statistics saved. Experience is automatically calculated from your saved Public Profile start date.');
     } catch(error) {tell(error.message || 'Save failed; your last published values remain unchanged.',true);}
     finally {busy=false;button.disabled=!ownerReady;}

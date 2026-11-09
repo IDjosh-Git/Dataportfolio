@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.02.admin-editor-and-appearance-fix",
-  "changes": "Consolidated owner appearance controls, removed floating mode switch, persisted global light/dark default in site_copy without an additional SQL migration, audited save bindings.",
-  "notes": "Retains all prior improvements; owner RLS and database schema unchanged. Production integration and cross-device mode persistence require deployed staging verification."
+  "release": "2026.11.09.v14-admin-public-sync-and-ai-format",
+  "changes": "Publishing audit; automatic public content revalidation; owner-to-public preview links; strict approved-public feed checks; consistent floating AI message formatting and safe rendering.",
+  "notes": "Owner changes require saving and publishing, and deployment of V14 is required for browser fixes. Database schema unchanged."
 }

@@ -6,14 +6,14 @@
   <title>Owner Dashboard | Idowu Joshua Portfolio</title>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
-  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=da87f1af4614" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=40576e253e5b" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
   <link id="themeFavicon" rel="icon" href="assets/portfolio-mark-wine.svg" type="image/svg+xml" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=eadf80dbcc3f" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=d6c3e815246c" />
   
   
   
@@ -59,7 +59,7 @@
 </div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
 
-  <a class="owner-back" href="index.html" aria-label="Return to public portfolio">← Back to portfolio</a>
+  <a class="owner-back" href="/" aria-label="Return to public portfolio">← Back to portfolio</a>
   <main class="owner-shell" id="adminMain" tabindex="-1">
     <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">
       <aside class="auth-aside" aria-label="Portfolio Studio introduction">
@@ -93,7 +93,7 @@
           <button type="submit" id="ownerSignIn" class="btn btn-primary"><span>Enter Portfolio Studio</span><span aria-hidden="true">↗</span></button>
         </form>
         <p id="authMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="owner-login-note"><span><span class="auth-lock" aria-hidden="true">◇</span> Protected portfolio owner access</span><a href="index.html">View public portfolio <span aria-hidden="true">↗</span></a></div>
+        <div class="owner-login-note"><span><span class="auth-lock" aria-hidden="true">◇</span> Protected portfolio owner access</span><a href="/">View public portfolio <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
@@ -130,7 +130,7 @@
               </div></div>
             <span class="admin-appearance-status" id="adminAppearanceStatus" role="status" aria-live="polite"></span>
           </div>
-          <a href="index.html" class="btn btn-secondary">View Website</a>
+          <a href="/" target="_blank" rel="noopener noreferrer" data-public-preview class="btn btn-secondary">View Public Website ↗</a>
           <button id="logoutBtn" class="btn btn-secondary" type="button">Sign Out</button>
         </div>
       </div>
@@ -178,7 +178,14 @@
           <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">↗</span><span class="metric-label">Homepage case study</span><strong class="metric-value" id="overviewCaseStudyStatus" aria-live="polite">Loading…</strong><small id="overviewCaseStudyLabel">Checking the published project selection</small></article>
           <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">★</span><span class="metric-label">Pending reviews</span><strong id="overviewPendingReviews" class="metric-value" aria-live="polite">Loading</strong></article>
         </div>
-        <section class="overview-case-study" aria-labelledby="overviewCaseStudyHeading"><div class="overview-case-heading"><div><h3 id="overviewCaseStudyHeading">Featured case study</h3><p id="overviewCaseStudyMode">Loading homepage selection…</p></div><button class="btn btn-secondary" type="button" data-admin-go="homepage">Edit homepage feature</button></div><p id="overviewCaseStudyDescription" role="status" aria-live="polite">Checking published projects…</p><div class="owner-homepage-actions"><a id="overviewCaseStudyPublicLink" class="btn btn-secondary" href="index.html#featured-work" target="_blank" rel="noopener noreferrer">View public spotlight ↗</a><button class="btn btn-secondary" type="button" data-admin-go="manage">Manage projects</button></div><small>View counts are not tracked. This panel shows the case study selected on the public homepage, not visitor analytics.</small></section>
+        <section id="publicSyncAudit" class="public-sync-audit" aria-labelledby="publicSyncTitle">
+          <div class="public-sync-heading"><div><span class="eyebrow">PUBLISHING INTEGRITY</span><h3 id="publicSyncTitle">Admin to public data audit</h3><p>Checks that saved content is readable through the same anonymous API used by public visitors.</p></div>
+          <button type="button" id="publicSyncCheck" class="btn btn-secondary">Check public feeds</button></div>
+          <p id="publicSyncStatus" role="status" aria-live="polite">Run a public feed check to verify your last published changes.</p>
+          <ul id="publicSyncResults" class="public-sync-results" aria-label="Publication checks"></ul>
+          <p class="public-sync-note">This validates public database visibility, not whether an older website deployment has been replaced. If these checks pass but the page still looks old, deploy this complete release and refresh the public tab.</p>
+        </section>
+        <section class="overview-case-study" aria-labelledby="overviewCaseStudyHeading"><div class="overview-case-heading"><div><h3 id="overviewCaseStudyHeading">Featured case study</h3><p id="overviewCaseStudyMode">Loading homepage selection…</p></div><button class="btn btn-secondary" type="button" data-admin-go="homepage">Edit homepage feature</button></div><p id="overviewCaseStudyDescription" role="status" aria-live="polite">Checking published projects…</p><div class="owner-homepage-actions"><a id="overviewCaseStudyPublicLink" class="btn btn-secondary" href="/#featured-work" target="_blank" rel="noopener noreferrer">View public spotlight ↗</a><button class="btn btn-secondary" type="button" data-admin-go="manage">Manage projects</button></div><small>View counts are not tracked. This panel shows the case study selected on the public homepage, not visitor analytics.</small></section>
         <div class="studio-command-bar" role="group" aria-label="Quick workspace actions">
           <span class="studio-command-title">QUICK ACTIONS</span>
           <button type="button" class="btn btn-primary" data-admin-go="project">＋ New project</button>
@@ -188,7 +195,7 @@
         <div class="studio-workspace-strip"><span>Workspace status</span><span id="studioConnection" class="studio-status" role="status">Verifying owner session…</span><span id="studioDeployStatus" class="studio-status" role="status">Checking server route…</span></div>
         <div class="admin-overview-foot">
           <div><span class="eyebrow">RECENT PROJECT ACTIVITY</span><h3>Recently updated work</h3><div id="overviewRecentProjects" class="admin-recent-projects" aria-live="polite">Projects are being loaded…</div></div>
-          <aside class="admin-overview-tip"><span class="eyebrow">PUBLISHING WORKFLOW</span><h3>Keep it consistent.</h3><p>Give each project a clear title, concise summary, strong cover image and a genuine business outcome. Published projects can become the weekly Spotlight automatically.</p><a href="index.html#featured-work" target="_blank" rel="noopener noreferrer">Preview weekly spotlight ↗</a></aside>
+          <aside class="admin-overview-tip"><span class="eyebrow">PUBLISHING WORKFLOW</span><h3>Keep it consistent.</h3><p>Give each project a clear title, concise summary, strong cover image and a genuine business outcome. Published projects can become the weekly Spotlight automatically.</p><a href="/#featured-work" target="_blank" rel="noopener noreferrer">Preview weekly spotlight ↗</a></aside>
         </div>
       </section>
 
@@ -872,7 +879,8 @@ $("profileForm").addEventListener("submit", async (event) => {
     if ((data[0].experience_start_date||null)!==(payload.experience_start_date||null)) throw new Error('The saved experience date was not verified. Reload the profile before editing again.');
 
     window.AdminUnsaved?.markSaved($("profileForm"));
-    setStatus("adminMessage", "Profile updated successfully. Refresh the public page to see the latest details.");
+    window.PortfolioPublishing?.notify("profile");
+    setStatus("adminMessage", "Profile published successfully. Open the public preview to verify the update.");
     $("profilePicture").value = "";
     try { await loadProfile(); }
     catch(error) { setStatus('adminMessage','Profile saved, but the latest values could not be reloaded: '+(error.message||'Check your connection.'),true); }
@@ -916,6 +924,17 @@ function switchAdminTab(tabName) {
     page.classList.toggle("active", active);
     page.hidden = !active;
   });
+  const preview = document.querySelector('[data-public-preview]');
+  if (preview) {
+    const sections = {
+      overview:'/', profile:'/#home', homepage:'/#featured-work', projects:'/#projects',
+      manage:'/#projects', about:'/#about', services:'/#what-i-do',
+      skills:'/#capabilities', experience:'/#experience', appearance:'/',
+      headings:'/', videos:'/#youtube', reviews:'/#projects'
+    };
+    preview.href = sections[tabName] || '/';
+    preview.setAttribute('aria-label', 'Open the matching public section in a new tab');
+  }
   targetTab.focus();
 }
 
@@ -1143,6 +1162,7 @@ $("projectForm").addEventListener("submit", async (event) => {
 
     if (dbError) throw dbError;
     persisted = true;
+    window.PortfolioPublishing?.notify("projects");
 
     setStatus(
       "adminMessage",
@@ -1186,6 +1206,7 @@ async function deleteProject(projectId) {
     clearProjectEditMode();
   }
 
+  window.PortfolioPublishing?.notify("projects");
   setStatus("adminMessage", "Project deleted successfully.");
   await loadProjects();
 }
@@ -1229,6 +1250,14 @@ async function loadProjects() {
       </div>
     `;
     card.querySelector(".admin-project-summary").textContent = project.summary || "No short summary added.";
+    if (project.is_published) {
+      const link=document.createElement('a');
+      link.className='btn btn-secondary';
+      link.href='/case-study.html?id='+encodeURIComponent(project.id);
+      link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent='View public ↗';
+      card.querySelector('.manage-actions').prepend(link);
+    }
     container.appendChild(card);
   });
 
@@ -1248,22 +1277,24 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
-  <script src="admin-reviews.js?v=3b30bf9609e0" defer></script>
+  <script src="admin-reviews.js?v=7ef86fd3996f" defer></script>
   <script src="site-headings.js?v=10be2483c8e1" defer></script>
-  <script src="owner-headings.js?v=06ba7aca8a24" defer></script>
-  <script src="owner-about.js?v=a6235daf3edc" defer></script>
+  <script src="owner-headings.js?v=59ab279347bc" defer></script>
+  <script src="owner-about.js?v=d686f8fafc2a" defer></script>
   <script src="skills-taxonomy.js?v=de83c938a105" defer></script>
-  <script src="owner-skills.js?v=b4dc14942440" defer></script>
-  <script src="owner-youtube.js?v=97d49c20dd2f" defer></script>
+  <script src="owner-skills.js?v=3cae1829c7ca" defer></script>
+  <script src="owner-youtube.js?v=ac37dd1530ce" defer></script>
   <script src="ui-enhancements.js?v=1563fa8d292b" defer></script>
-  <script src="owner-palette.js?v=6c163220e1f6" defer></script>
+  <script src="owner-palette.js?v=6d3686916a77" defer></script>
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
 <script src="experience-years.js?v=f7f05f00b688" defer></script>
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>
-<script src="owner-homepage-editor.js?v=6a513796b396" defer></script>
-<script src="owner-homepage-stats.js?v=734772f54376" defer></script>
-<script src="owner-services.js?v=66396d54b95c" defer></script>
+<script src="owner-homepage-editor.js?v=86ef1d8d42c0" defer></script>
+<script src="owner-homepage-stats.js?v=6ea6ccf94efe" defer></script>
+<script src="owner-services.js?v=23d710288c98" defer></script>
 <script src="portfolio-motion.js?v=b69b756ea1b0" defer></script>
+  <script src="portfolio-publishing.js?v=5c0510ff215c" defer></script>
+  <script src="admin-public-health.js?v=1ba12c2f59ce" defer></script>
   <script src="premium-icons-v12.js?v=f79b5c0ea8dc" defer></script>
 </body>
 </html>

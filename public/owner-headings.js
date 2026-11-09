@@ -202,7 +202,8 @@
       lastProfile = window.currentProfile;
       dirty = false;
       if (summary) summary.textContent = `${schema.length} sections · ${inputs.size} editable fields`;
-      show('Website content saved successfully. Refresh your public website to see the changes.');
+      window.PortfolioPublishing?.notify('headings');
+      show('Website content saved successfully. Public pages will revalidate on return.');
     } catch (error) { show(error?.message || 'Could not save website content.',true); }
     finally { save.disabled = false; }
   });

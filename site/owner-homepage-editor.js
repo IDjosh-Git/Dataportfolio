@@ -143,7 +143,8 @@
     if(window.currentProfile)window.currentProfile={...window.currentProfile,site_copy:saved,updated_at:data.updated_at};
     window.AdminUnsaved?.markSaved(form);
     window.refreshOwnerHeadingsIfClean?.();
-    updateOverview();tell('Homepage saved. All visitors will see the changes on their next page load.');
+    window.PortfolioPublishing?.notify('homepage');
+    updateOverview();tell('Homepage saved. Public pages will revalidate the new settings.');
     preview.hidden=true;
   }catch(error){tell(error.message||'Save failed. No changes were confirmed.',true);}
   finally{busy=false;save.disabled=!loaded;}

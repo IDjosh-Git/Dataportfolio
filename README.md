@@ -1,10 +1,12 @@
+> **V14 publishing & AI formatting release (9 November 2026):** Fixed owner edits that were not reliably reflected in public hero, skills, services, projects, case studies, media and videos; added fresh revalidation and an owner publishing integrity panel that compares complete public API payloads against owner records; corrected floating AI response formatting. Deploy the entire V14 package for these fixes. Database permissions were verified, with no new V14 schema changes. See `docs/PORTFOLIO_V14_PUBLICATION_AI_AUDIT_20261109.md` for the complete test matrix, deployment verification steps and limitations.
+
 > **Reviews database repair (9 November 2026):** In the connected Supabase project, the `project_reviews` table had owner-only RLS policies but was missing authenticated SELECT and moderation grants. The permissions were repaired directly without changing stored reviews. An idempotent, RLS-guarded SQL repair is included as `portfolio-review-permissions-fix-20261109.sql`. The owner Reviews tab now reports permission, session and connectivity issues more clearly. No redeployment is necessary for the live database permission repair; a redeployment is needed only to get the improved admin diagnostics.
 
 > **Latest visual release (9 November 2026):** Unified Premium V12 for public and owner pages, soft project-card borders, local vector iconography and click-to-play YouTube dialogs. See `docs/PREMIUM_PORTFOLIO_V12_20261109.md`.
 
 # Idowu Joshua — Portfolio & Owner Studio
 
-**Release:** 2 November 2026 — admin mode toggle responsiveness and selection-highlight correction.
+**Release:** 9 November 2026 — V14 admin/public publishing integrity and safe AI answer formatting.
 
 This is the updated source for the existing portfolio. It preserves the current Supabase project, existing published content and authentication rules. It does **not** contain administrator credentials, test passwords or production database records.
 

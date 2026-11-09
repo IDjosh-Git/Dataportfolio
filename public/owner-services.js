@@ -5,6 +5,7 @@
   const save=document.getElementById('studioServicesSave');
   if(!form||!status||!save)return;
   const fields=[...form.querySelectorAll('[name^="services."]')];
+  const initialValues=new Map(fields.map(input=>[input.name,input.value]));
   let dirty=false,loaded=false;
   const tell=(text,error=false)=>{status.textContent=text;status.dataset.error=String(error);};
   const val=(name)=>form.elements.namedItem(name)?.value.trim()||'';
@@ -26,7 +27,7 @@
       const {data,error}=await withTimeout(client.from('portfolio_profile').select('site_copy').eq('id','main').single(),'Loading services');
       if(error)throw error;
       const settings=copy(data);
-      for(const input of fields){if(typeof settings[input.name]==='string'&&settings[input.name].trim())input.value=settings[input.name];}
+      for(const input of fields){input.value=typeof settings[input.name]==='string' ? settings[input.name] : initialValues.get(input.name)||'';}
       dirty=false;loaded=true;tell('You are viewing the latest saved card descriptions.');
     }catch(e){tell('Service settings could not be loaded: '+e.message,true);}
   }
@@ -43,7 +44,7 @@
         for(const key of ['title','description','tags']){
           const value=val(`services.${i}.${key}`);
           if(key!=='tags'&&!value)throw Error('Every service needs a title and description.');
-          if(value)next[`services.${i}.${key}`]=value;
+          if(value || key==='tags')next[`services.${i}.${key}`]=value;
           else delete next[`services.${i}.${key}`];
         }
       }
@@ -52,7 +53,7 @@
       const {data:saved,error}=await withTimeout(result.select('site_copy').single(),'Saving service cards');
       if(error)throw error;
       if(!saved?.site_copy||!Object.keys(next).filter(k=>k.startsWith('services.')).every(k=>saved.site_copy[k]===next[k]))throw Error('Service card changes were not confirmed. Another editor may have updated the profile; reload and try again.');
-      dirty=false;window.AdminUnsaved?.markSaved(form);tell('Published successfully. The public What I Do cards are updated.');
+      dirty=false;window.AdminUnsaved?.markSaved(form);window.PortfolioPublishing?.notify('services');tell('Published successfully. The public What I Do cards are updated.');
     }catch(error){tell('Could not publish: '+(error.message||'Please retry.'),true);}
     finally{save.disabled=false;save.removeAttribute('aria-busy');}
   });
