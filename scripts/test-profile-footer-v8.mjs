@@ -27,6 +27,6 @@ test('responsive, reduced-motion and theme contracts',()=>{
  assert.match(js,/pointerType!=='mouse'/);
  assert.match(js,/requestAnimationFrame/);
  assert(!js.includes('innerHTML'));
- assert.deepEqual(manifest['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css'].includes(x)).slice(-5,-1),['portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
+ assert.deepEqual(manifest['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).slice(-5,-1),['portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
  assert.match(html,/src="profile-card-motion\.js(?:\?v=[0-9a-f]+)?" defer/);
 });

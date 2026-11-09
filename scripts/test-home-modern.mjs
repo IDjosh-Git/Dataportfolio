@@ -36,7 +36,7 @@ test('legacy profile-only layers retired, deployment mirrors match',()=>{
     assert(!manifest['portfolio-home.css'].includes(name),`stale bundle ${name}`);
   }
   assert(manifest['portfolio-home.css'].includes('homepage-portrait-2026.css'));
-  assert.deepEqual(manifest['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css'].includes(x)).slice(-8,-1),['skills-studio-2026.css','portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
+  assert.deepEqual(manifest['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).slice(-8,-1),['skills-studio-2026.css','portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
   assert.equal(read('site/index.html'),html);
   assert.equal(read('site/portfolio-home.css'),read('public/portfolio-home.css'));
 });

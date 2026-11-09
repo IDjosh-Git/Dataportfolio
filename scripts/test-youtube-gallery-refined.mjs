@@ -9,7 +9,7 @@ const html = read('public/index.html');
 test('one canonical gallery style and no old carousel skin',()=>{
  const old = ['youtube-carousel.css','youtube-modern.css','youtube-cinema.css'];
  for(const name of old){assert(!fs.existsSync('styles/modules/'+name));assert(!manifest['portfolio-home.css'].includes(name));}
- assert.deepEqual(manifest['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css'].includes(x)).slice(-8,-1),['skills-studio-2026.css','portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
+ assert.deepEqual(manifest['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).slice(-8,-1),['skills-studio-2026.css','portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
  assert(html.includes('id="youtubeVideoGrid"'));
  assert(html.includes('id="cinemaDialog"'));
  for(const name of ['wine','blue','orange','solara','agency']) assert(read('public/portfolio-home.css').includes(`data-palette="${name}"`));

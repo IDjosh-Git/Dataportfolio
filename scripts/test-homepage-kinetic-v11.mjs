@@ -12,7 +12,7 @@ test('kinetic homepage is scoped to the existing public hero only', () => {
   for(const name of ['home-kinetic-scene','home-scene-grid','home-scene-orb','home-card-aura','profile-live-sheen','profile-live-spark']) assert(hero.includes(name), name);
   assert.equal((html.match(/class="home-kinetic-scene"/g)||[]).length,1);
   assert.equal((html.match(/class="profile-card profile-card-v4"/g)||[]).length,1);
-  assert.equal(manifest.bundles['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css'].includes(x)).at(-3),'homepage-kinetic-v11.css');
+  assert.equal(manifest.bundles['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).at(-3),'homepage-kinetic-v11.css');
 });
 test('animation controls are functional, accessible, and respect user preferences', () => {
   assert.match(html,/data-home-motion-toggle aria-label="Pause homepage animations" aria-pressed="false"/);
