@@ -7,10 +7,10 @@
   const modeChoices = [...document.querySelectorAll('[data-site-mode-choice]')];
   const modeTrack = document.querySelector('#adminPanel .admin-default-modes');
   if (!picker || !slot) return;
-  const allowed = ['wine', 'blue', 'orange', 'solara', 'agency', 'mint'];
-  const labels = { wine: 'Wine', blue: 'Blue', orange: 'Orange', solara: 'Solara', agency: 'Agency Prism', mint: 'Mint Circuit' };
-  const darkMeta = { wine: '#0b070a', blue: '#080b22', orange: '#15120f', solara: '#0b0f19', agency: '#090e1b', mint: '#071715' };
-  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f8fafc', agency: '#f6f8fc', mint: '#fafbfc' };
+  const allowed = ['wine', 'blue', 'orange', 'solara', 'agency', 'mint', 'galactic', 'alpine', 'monochrome'];
+  const labels = { wine: 'Wine', blue: 'Blue', orange: 'Orange', solara: 'Solara', agency: 'Agency Prism', mint: 'Mint Circuit', galactic: 'Galactic Pulse', alpine: 'Alpine Dusk', monochrome: 'Monochrome' };
+  const darkMeta = { wine: '#0b070a', blue: '#080b22', orange: '#15120f', solara: '#0b0f19', agency: '#090e1b', mint: '#071715', galactic: '#0f1a2f', alpine: '#1a2032', monochrome: '#000000' };
+  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f8fafc', agency: '#f6f8fc', mint: '#fafbfc', galactic: '#e9e9f0', alpine: '#f5f5fa', monochrome: '#ffffff' };
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];
@@ -92,6 +92,10 @@
       // publishes light as the default too; owners can still switch back to dark.
       if (palette === 'mint' && requestedMode !== 'light') {
         chooseMode('light');
+      } else if (['galactic', 'alpine'].includes(palette) && requestedMode !== 'dark') {
+        // Both supplied reference boards use deep-navy canvases. Publish Dark by
+        // default when selected; the owner can switch Light on independently.
+        chooseMode('dark');
       } else {
         status(`${labels[palette]} is now the default color palette across devices.`);
       }

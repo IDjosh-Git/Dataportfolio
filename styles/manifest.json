@@ -15,8 +15,10 @@
       "experience-finish-2026.css",
       "portfolio-modern-final-2026.css",
       "mint-circuit-theme.css",
+      "reference-palettes-v18.css",
       "portfolio-premium-foundation-2026.css",
-      "portfolio-premium-v12.css"
+      "portfolio-premium-v12.css",
+      "monochrome-v19.css"
     ],
     "portfolio-home.css": [
       "page-home-base.css",
@@ -85,13 +87,15 @@
       "youtube-gallery-refined-2026.css",
       "ai-response-readability-2026.css",
       "mint-circuit-theme.css",
+      "reference-palettes-v18.css",
       "skills-studio-2026.css",
       "portfolio-premium-foundation-2026.css",
       "portfolio-premium-public-2026.css",
       "portfolio-profile-footer-v8.css",
       "portfolio-navigation-viewport-v9.css",
       "homepage-kinetic-v11.css",
-      "portfolio-premium-v12.css"
+      "portfolio-premium-v12.css",
+      "monochrome-v19.css"
     ],
     "portfolio-owner.css": [
       "page-owner-base.css",
@@ -126,12 +130,14 @@
       "page-owner-review.css",
       "experience-finish-2026.css",
       "mint-circuit-theme.css",
+      "reference-palettes-v18.css",
       "admin-studio-unified-2026.css",
       "skills-studio-2026.css",
       "auth-appearance-studio-2026.css",
       "portfolio-premium-foundation-2026.css",
       "portfolio-premium-admin-2026.css",
-      "portfolio-premium-v12.css"
+      "portfolio-premium-v12.css",
+      "monochrome-v19.css"
     ],
     "portfolio-questions.css": [
       "site-palette.css",
@@ -141,8 +147,10 @@
       "ai-response-readability-2026.css",
       "questions-refined-2026.css",
       "mint-circuit-theme.css",
+      "reference-palettes-v18.css",
       "portfolio-premium-foundation-2026.css",
-      "portfolio-premium-v12.css"
+      "portfolio-premium-v12.css",
+      "monochrome-v19.css"
     ],
     "portfolio-reset.css": [
       "enhancements.css",
@@ -158,8 +166,10 @@
       "page-reset.css",
       "experience-finish-2026.css",
       "mint-circuit-theme.css",
+      "reference-palettes-v18.css",
       "portfolio-premium-foundation-2026.css",
-      "portfolio-premium-v12.css"
+      "portfolio-premium-v12.css",
+      "monochrome-v19.css"
     ]
   }
 }

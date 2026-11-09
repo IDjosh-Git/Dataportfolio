@@ -1,3 +1,17 @@
+## V18 · Galactic Pulse + Alpine Dusk (9 November 2026)
+
+Two screenshot-reference palettes have been added to **Admin → Website theme**.
+Galactic Pulse uses Deep Space / Teal / Plasma Pink / Moon Dust; Alpine Dusk uses
+white / lavender / indigo / peach and Raleway. Both have Light and Dark variants
+and publish Dark by default when chosen. No existing theme has been changed.
+
+See [V18 implementation & deployment notes](docs/PORTFOLIO_V18_TWO_REFERENCE_THEMES.md).
+The `portfolio-reference-palettes-v18.sql` migration has been applied to the
+connected Supabase project; theme selection remains unchanged until you choose
+one in the Studio. Run `npm run build` to regenerate `site/` before deployment.
+
+---
+
 > **V17 — ExamHeist reference theme refinement (9 November 2026):** The existing Mint Circuit theme is substantially restyled to match ExamHeist’s crisp white/emerald interface: quiet near-white canvas, white cards, hairline gray borders, charcoal typography, solid emerald CTAs, restrained hover and entry motion, coordinated admin/public pages, and light-first selection. The compact 3D loader remains. This is an original visual adaptation, not a reproduction of ExamHeist assets or source code. See `docs/PORTFOLIO_V17_EXAMHEIST_VISUAL_REFERENCE.md`. No production deployment or live theme selection has been performed.
 
 > **V16 — Mint Circuit theme and simple 3D motion loader (9 November 2026):** Adds a sixth original, ExamHeist-inspired color theme to the admin's published Website theme controls, with coordinated light/dark styling for both public and private pages. Replaces the old large glass-card loader on five entry pages with a compact CSS 3D cube, orbit and progress sweep, with reduced-motion and failure-safe behavior. The connected Supabase CHECK constraint has been safely extended to permit `mint` without changing the active theme. No live hosting deployment was performed. See `docs/PORTFOLIO_V16_MINT_CIRCUIT_AND_3D_LOADER.md`.
@@ -128,3 +142,22 @@ The Website Dark/Light switch in Admin now responds immediately: the highlight, 
 ## 6 November 2026 — Kinetic homepage motion (V11)
 
 The homepage now includes subtle animated palette gradients, a floating portrait card with mouse tilt, interactive metric highlights, and a **Motion on / Motion paused** control. Animations are paused when the page is offscreen or in a background tab, and disabled under reduced-motion preferences. All existing owner editing controls, profile image behavior, palettes, and responsive layouts are retained. See `docs/HOMEPAGE_KINETIC_V11_20261106.md`.
+
+
+## V19 — Monochrome (neutral grayscale, 9th theme)
+
+The V19 release preserves all eight prior palettes and adds **Monochrome** as a true dual-mode option.
+Its Light scale is `#FFFFFF, #FAFAFA, #F5F5F5, #E5E5E5, #D4D4D4, #A3A3A3, #737373, #525252, #404040, #262626, #171717, #0A0A0A`;
+its Dark scale reverses from `#000000` through `#0A0A0A, #171717, #262626, #373737, #525252, #8A8A8A, #A3A3A3, #D4D4D4, #E5E5E5, #F5F5F5, #FAFAFA`.
+High-contrast reading text, neutral panels, icon, AI launcher, card shadows, fields, tabs, and 3D loader are coordinated. Selecting Monochrome does not force an owner Light or Dark setting.
+
+**Publishing:** After deploying the source, choose **Website theme → Monochrome** in Portfolio Studio. The database constraint must allow the new value; `portfolio-monochrome-theme-v19.sql` contains the safe check-constraint addition. The existing selection is preserved until the owner changes it. Use `npm run build` to check all routes and `npm run check:v19` for the dedicated regression suite.
+
+
+## V20 — A more compact homepage profile card
+
+The public homepage profile card is slightly shorter without removing content or changing the theme selection. The portrait display height was reduced from a maximum of **305px to 270px** on desktop, **260px to 235px** on tablet, and **214px to 195px** on mobile. The avatar and internal card spacing were adjusted proportionally to keep the design balanced.
+
+CSS source: `styles/modules/responsive-layout-final.css`. Bundled CSS is already updated in both `public/` and `site/`. No Supabase migration or data edit is necessary.
+
+Verification: `npm run check:v20`; the existing full `npm run check` suite is retained. Production deployment is not part of this package.

@@ -6,7 +6,7 @@ const manifest = JSON.parse(read('styles/manifest.json')).bundles;
 
 test('V12 premium finish is the last token-driven layer on all five routes',()=>{
  for(const [bundle,layers] of Object.entries(manifest)){
-  assert.equal(layers.at(-1),'portfolio-premium-v12.css',bundle);
+  assert.equal(layers.at(-2),'portfolio-premium-v12.css',bundle);
   assert.equal(layers.filter(s=>s==='portfolio-premium-v12.css').length,1,bundle);
   assert(read('public/'+bundle).includes('/* --- portfolio-premium-v12.css --- */'));
  }

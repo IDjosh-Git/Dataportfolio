@@ -10,7 +10,7 @@ const caseCode=read('public/case-study.js');
 
 test('one canonical finishing layer, obsolete case / navigation skins retired',()=>{
  for(const name of ['portfolio-home.css','portfolio-case.css']) {
-  assert.equal(manifest[name].at(-1), 'portfolio-premium-v12.css');
+  assert.equal(manifest[name].at(-2), 'portfolio-premium-v12.css');
   assert(read('public/'+name).includes('/* --- portfolio-modern-final-2026.css --- */'));
   assert.equal(read('public/'+name),read('site/'+name));
  }

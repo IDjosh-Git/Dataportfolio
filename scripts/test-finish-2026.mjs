@@ -35,7 +35,7 @@ test('all compiled palettes load final design last and remain synchronized',()=>
  for(const name of ['blue','orange','solara','agency']) assert.match(css,new RegExp('data-palette="'+name+'"'));
  for(const [bundle,modules] of Object.entries(bundles)){
   const last = 'portfolio-premium-v12.css';
-  assert.equal(modules.at(-1),last,bundle);
+  assert.equal(modules.at(-2),last,bundle);
   assert.equal(read('public/'+bundle),read('site/'+bundle),bundle);
  }
 });
