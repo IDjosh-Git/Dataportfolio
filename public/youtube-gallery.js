@@ -173,12 +173,16 @@
     const video = visible[activeIndex];
     if (!video) return;
     screen.replaceChildren(); // stop earlier playback before loading the next film
+    const loading = el('div','cinema-dialog__loading','Preparing your video…');
+    loading.setAttribute('role','status');
+    screen.append(loading);
     const frame = el('iframe', 'cinema-dialog__iframe');
     frame.title = `YouTube player: ${video.title}`;
     frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`;
     frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.addEventListener('load', () => { loading.remove(); }, {once:true});
     screen.append(frame);
     dialogTitle.textContent = video.title;
     dialogCategory.textContent = `${categoryText(video)} / ${twoDigits(activeIndex + 1)} OF ${twoDigits(visible.length)}`;
@@ -269,12 +273,19 @@
     visual.addEventListener('click', () => play(video, index, visual));
     const copy = el('div', 'cinema-tile__copy');
     const number = el('span','cinema-tile__index',`${twoDigits(index+1)} / ${twoDigits(visible.length)}`);
-    const title = el('h4','cinema-tile__title',video.title);
+    const title = el('h4','cinema-tile__title');
+    const titleButton = el('button','cinema-tile__title-button',video.title);
+    titleButton.type='button'; titleButton.setAttribute('aria-label',`Play ${video.title} in pop-up player`);
+    titleButton.addEventListener('click',()=>play(video,index,titleButton));
+    title.append(titleButton);
     const description = el('p','cinema-tile__description',video.description || 'A new lesson from the creator studio.');
+    const watch = el('button','cinema-tile__watch','Play video');
+    watch.type='button'; watch.setAttribute('aria-label',`Open ${video.title} in video player`);
+    watch.addEventListener('click',()=>play(video,index,watch));
     const external = el('a','cinema-tile__external','WATCH ON YOUTUBE ↗');
     external.href = ytWatch(video.id);
     external.target = '_blank'; external.rel = 'noopener noreferrer';
-    copy.append(number,title,description,external);
+    copy.append(number,title,description,watch,external);
     inside.append(visual,copy);
     article.append(inside);
     return article;

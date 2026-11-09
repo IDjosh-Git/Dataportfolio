@@ -16,10 +16,10 @@ test('premium design has one semantic foundation across five deployment bundles'
  for(const [name,layers] of Object.entries(manifest)){
   assert(layers.includes('portfolio-premium-foundation-2026.css'),name);
   assert.equal(layers.filter(x=>x==='portfolio-premium-foundation-2026.css').length,1,name);
-  if(name==='portfolio-home.css'){assert.deepEqual(layers.slice(-3),['portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css']);}
-  if(name==='portfolio-owner.css')assert.equal(layers.at(-1),'portfolio-premium-admin-2026.css');
+  if(name==='portfolio-home.css'){assert.deepEqual(layers.slice(-5),['portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);}
+  if(name==='portfolio-owner.css')assert.equal(layers.at(-1),'portfolio-premium-v12.css');
  }
- for(const name of ['portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-premium-admin-2026.css']){
+ for(const name of ['portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-premium-admin-2026.css','portfolio-premium-v12.css']){
   const css=read('styles/modules/'+name);
   assert.match(css,/var\(--/);
   assert.match(css,/max-width:/);

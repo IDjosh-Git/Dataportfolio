@@ -1,3 +1,5 @@
+> **Latest visual release (9 November 2026):** Unified Premium V12 for public and owner pages, soft project-card borders, local vector iconography and click-to-play YouTube dialogs. See `docs/PREMIUM_PORTFOLIO_V12_20261109.md`.
+
 # Idowu Joshua — Portfolio & Owner Studio
 
 **Release:** 2 November 2026 — admin mode toggle responsiveness and selection-highlight correction.
@@ -112,3 +114,7 @@ local. You must deploy the updated `public/site-palette-bootstrap.js` to all pag
 ## 2 November 2026: Website mode toggle fix
 
 The Website Dark/Light switch in Admin now responds immediately: the highlight, sun/moon state, and local preview update on click; publishing to Supabase happens asynchronously. Repeated rapid changes are serialized, and failed publishing restores the last confirmed mode. See `docs/WEBSITE_MODE_TOGGLE_RESPONSE_FIX_20261102.md`. No SQL migration required.
+
+## 6 November 2026 — Kinetic homepage motion (V11)
+
+The homepage now includes subtle animated palette gradients, a floating portrait card with mouse tilt, interactive metric highlights, and a **Motion on / Motion paused** control. Animations are paused when the page is offscreen or in a background tab, and disabled under reduced-motion preferences. All existing owner editing controls, profile image behavior, palettes, and responsive layouts are retained. See `docs/HOMEPAGE_KINETIC_V11_20261106.md`.

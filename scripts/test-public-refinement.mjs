@@ -21,8 +21,8 @@ test('public AI, About, Contact, footer each have one working region',()=>{
  assert(!fs.existsSync('styles/modules/about-editorial-showcase.css'));
 });
 test('theme palettes and accessible components inherit semantic colors, no literal gradient brand colors',()=>{
- assert.deepEqual(manifest['portfolio-home.css'].slice(-5),['skills-studio-2026.css','portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css']);
- assert.equal(manifest['portfolio-questions.css'].at(-1),'portfolio-premium-foundation-2026.css');
+ assert.deepEqual(manifest['portfolio-home.css'].slice(-7),['skills-studio-2026.css','portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
+ assert.equal(manifest['portfolio-questions.css'].at(-1),'portfolio-premium-v12.css');
  for(const css of [homeCss,qaCss]){
   for(const token of ['--site-accent','--site-panel','--site-bg','--site-ink','--site-copy']) assert(css.includes(`var(${token}`),`missing ${token}`);
   assert.match(css,/linear-gradient\(/);

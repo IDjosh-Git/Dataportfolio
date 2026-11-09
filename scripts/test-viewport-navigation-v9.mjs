@@ -23,7 +23,7 @@ test('public links match actual section names and mobile equivalents',()=>{
  }
 });
 test('both public and mobile links respect palette and accessibility',()=>{
- assert.equal(manifest.at(-1),'portfolio-navigation-viewport-v9.css');
+ assert.deepEqual(manifest.slice(-3),['portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
  assert.match(css,/\[aria-current="location"\]/);
  assert.match(css,/var\(--site-accent\)/);
  assert.match(css,/prefers-reduced-motion:reduce/);

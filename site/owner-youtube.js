@@ -11,6 +11,51 @@
   let rows = [];
   let editing = null;
   let duplicateRow = null;
+  let previewOpener = null;
+  const previewDialog = document.createElement('dialog');
+  previewDialog.id = 'ownerVideoDialog';
+  previewDialog.setAttribute('aria-label','Preview YouTube video');
+  const previewHead = document.createElement('div'); previewHead.className='owner-video-dialog-head';
+  const previewHeading = document.createElement('strong'); previewHeading.textContent='Video preview';
+  const previewClose = document.createElement('button'); previewClose.type='button'; previewClose.textContent='Close ✕';
+  const previewScreen = document.createElement('div'); previewScreen.className='owner-video-dialog-screen';
+  const previewFoot = document.createElement('div'); previewFoot.className='owner-video-dialog-foot';
+  const previewHint = document.createElement('p'); previewHint.textContent='The YouTube player loads only when you choose to preview a video.';
+  const previewExternal = document.createElement('a');previewExternal.target='_blank';previewExternal.rel='noopener noreferrer';previewExternal.textContent='Open on YouTube ↗';
+  previewHead.append(previewHeading,previewClose); previewFoot.append(previewHint,previewExternal);
+  previewDialog.append(previewHead,previewScreen,previewFoot); document.body.append(previewDialog);
+  function closePreview(){
+    previewScreen.replaceChildren(); // removes iframe, halts audio and playback
+    if(typeof previewDialog.close==='function' && previewDialog.open)previewDialog.close();
+    else previewDialog.removeAttribute('open');
+    if(previewOpener?.isConnected)previewOpener.focus({preventScroll:true});
+    previewOpener=null;
+  }
+  previewClose.addEventListener('click',closePreview);
+  previewDialog.addEventListener('cancel',event=>{event.preventDefault();closePreview();});
+  previewDialog.addEventListener('click',event=>{if(event.target===previewDialog)closePreview();});
+  function openPreview(id,title,opener){
+    if(!/^[\w-]{11}$/.test(id||''))return;
+    previewOpener=opener;
+    previewScreen.replaceChildren();
+    previewHeading.textContent=title||'YouTube preview';
+    previewExternal.href=`https://www.youtube.com/watch?v=${id}`;
+    const frame=document.createElement('iframe');frame.title=`YouTube preview: ${title||'Video'}`;
+    frame.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+    previewScreen.append(frame);
+    if(typeof previewDialog.showModal==='function')previewDialog.showModal();else previewDialog.setAttribute('open','');
+    previewClose.focus({preventScroll:true});
+  }
+  const previewPasted = document.createElement('button'); previewPasted.type='button';
+  previewPasted.className='btn btn-secondary owner-video-preview-pasted';
+  previewPasted.textContent='▶ Preview this video';previewPasted.hidden=true;
+  $('youtubeVideoIdPreview')?.insertAdjacentElement('afterend',previewPasted);
+  previewPasted.addEventListener('click',()=>{
+    const id=validVideo($('youtubeVideoUrl').value.trim());
+    if(id)openPreview(id,$('youtubeVideoTitle').value.trim()||'New video',previewPasted);
+  });
   function status(id, text, error = false) {
     const element = $(id); if (!element) return;
     element.textContent = text; element.dataset.error = String(error);
@@ -53,6 +98,7 @@
     const id = value ? validVideo(value) : null;
     const preview = $('youtubeVideoIdPreview');
     if (preview) preview.textContent = !value ? 'Paste a different video URL for each new entry.' : id ? `Detected video ID: ${id}` : 'Enter a valid YouTube watch, Shorts, live, or youtu.be link.';
+    previewPasted.hidden=!id;
     if (duplicateRow?.youtube_id !== id) {
       hideDuplicate();
       if ($('youtubeVideoStatus').dataset.error === 'true') status('youtubeVideoStatus', '');
@@ -72,6 +118,15 @@
     if (!rows.length) { const p=document.createElement('p');p.textContent='No videos yet. Add a YouTube link to get started.';list.append(p);return; }
     for (const video of rows) {
       const article = document.createElement('article'); article.className='owner-video-card';
+      const preview=document.createElement('button');preview.type='button';preview.className='owner-video-preview';
+      preview.setAttribute('aria-label',`Play ${video.title} in a pop-up preview`);
+      if(/^[\w-]{11}$/.test(video.youtube_id||'')){
+        const thumb=document.createElement('img');thumb.alt='';thumb.loading='lazy';thumb.decoding='async';
+        thumb.src=`https://i.ytimg.com/vi/${video.youtube_id}/mqdefault.jpg`;
+        thumb.addEventListener('error',()=>thumb.remove(),{once:true});preview.append(thumb);
+      }
+      const mark=window.PortfolioPremiumIcons?.icon('play')||document.createTextNode('▶');
+      preview.append(mark);preview.addEventListener('click',()=>openPreview(video.youtube_id,video.title,preview));
       const text = document.createElement('div');
       const heading=document.createElement('strong');heading.textContent=video.title;
       const meta=document.createElement('small');meta.textContent=`${video.category||'Tutorial'} · ${video.is_published?'Published':'Draft'} · Order ${video.sort_order ?? 100}`;
@@ -89,7 +144,8 @@
         else {status('youtubeVideoStatus','Video deleted.');await loadVideos();}
         remove.disabled=false;
       });
-      article.append(text,edit,remove);list.append(article);
+      article.append(preview,text,edit,remove);list.append(article);
+      window.PortfolioPremiumIcons?.apply(article);
     }
   }
   function openEditor(row=null) {

@@ -2658,6 +2658,156 @@ html[data-palette] body.owner-body #adminPanel .admin-top-actions :is(a,button):
 }
 
 
+/* --- portfolio-premium-v12.css --- */
+/* V12 · Precision finish. One restrained, token-driven layer across the entire site.
+   Design only: existing content, theme persistence, API calls and RLS stay untouched. */
+html[data-palette]{
+  --v12-edge:color-mix(in srgb,var(--site-line,var(--admin-line,#8995a5)) 30%,transparent);
+  --v12-edge-strong:color-mix(in srgb,var(--site-line,var(--admin-line,#8995a5)) 48%,transparent);
+  --v12-shadow:0 17px 54px rgb(var(--site-shadow-rgb,0 0 0) / .085);
+  --v12-ease:cubic-bezier(.22,.8,.22,1);
+}
+html[data-palette] body{font-synthesis:none}
+html[data-palette] :is(.premium-icon,.premium-icon svg){display:inline-block;flex:none;width:1.12em;height:1.12em;vertical-align:middle}
+html[data-palette] .premium-icon{line-height:0;pointer-events:none}
+html[data-palette] .premium-icon svg{overflow:visible;stroke-width:1.85}
+html[data-palette] :is(button,a,input,select,textarea):focus-visible{outline-offset:3px!important}
+html[data-palette] button:disabled{cursor:not-allowed}
+html[data-palette] :is(.project,.studio-kpi,.owner-video-card,.cinema-tile){min-width:0}
+/* Public navigation, readable across every published palette. */
+html[data-palette] body:not(.owner-body) .site-header{box-shadow:0 6px 22px rgb(var(--site-shadow-rgb,0 0 0) / .035)!important}
+html[data-palette] body:not(.owner-body) .site-header .nav-links>a{gap:7px!important;white-space:nowrap}
+html[data-palette] body:not(.owner-body) .site-header .nav-links .premium-icon{font-size:14px;opacity:.74}
+html[data-palette] body:not(.owner-body) .site-header .nav-links>a:hover .premium-icon,
+html[data-palette] body:not(.owner-body) .site-header .nav-links>a[aria-current] .premium-icon{opacity:1;color:var(--site-accent)}
+html[data-palette] body:not(.owner-body) .header-topline{border-color:var(--v12-edge)!important}
+html[data-palette] body:not(.owner-body) :is(.nav-contact,.hero-actions .btn,.featured-project-actions .btn,.project-actions .project-btn){gap:9px;display:inline-flex;align-items:center;justify-content:center}
+html[data-palette] body:not(.owner-body) .hero-actions{gap:12px!important}
+html[data-palette] body:not(.owner-body) .hero-actions .btn{min-height:49px;padding:12px 20px!important;border-radius:14px!important;box-shadow:0 8px 24px rgb(var(--site-shadow-rgb,0 0 0) / .065)}
+html[data-palette] body:not(.owner-body) .hero-actions .premium-icon{font-size:17px}
+html[data-palette] body:not(.owner-body) .project-toolbar{border-color:var(--v12-edge)!important;border-radius:20px!important;box-shadow:0 12px 36px rgb(var(--site-shadow-rgb,0 0 0) / .055)!important}
+html[data-palette] body:not(.owner-body) #projects .filter-btn{border-radius:11px!important;transition:background .2s,color .2s,transform .2s}
+html[data-palette] body:not(.owner-body) #projects .filter-btn:hover{transform:translateY(-1px)}
+html[data-palette] body:not(.owner-body) #projects :is(.project-search,.project-search input){border-radius:12px!important}
+/* The requested softer project cards: luminous hairline instead of hard outlines. */
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid>.project{
+  overflow:hidden;isolation:isolate;
+  border:1px solid color-mix(in srgb,var(--site-line) 26%,transparent)!important;
+  border-radius:clamp(19px,2.2vw,27px)!important;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--site-accent) 2.5%,var(--site-panel)),var(--site-panel) 72%)!important;
+  box-shadow:0 10px 36px rgb(var(--site-shadow-rgb,0 0 0) / .055)!important;
+  transition:transform .33s var(--v12-ease),box-shadow .33s var(--v12-ease),border-color .33s ease!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid>.project::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:2px;opacity:0;
+  background:linear-gradient(180deg,transparent,var(--site-accent),transparent);transition:opacity .25s;pointer-events:none;z-index:3;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid>.project:hover{
+  transform:translateY(-5px)!important;border-color:color-mix(in srgb,var(--site-accent) 18%,var(--v12-edge))!important;
+  box-shadow:0 23px 58px rgb(var(--site-shadow-rgb,0 0 0) / .12)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid>.project:hover::before{opacity:1}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-cover{border-bottom:1px solid color-mix(in srgb,var(--site-line) 17%,transparent)!important;overflow:hidden}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-cover img{transition:transform .55s var(--v12-ease),filter .35s ease}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-body{gap:12px}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-body h3{letter-spacing:-.035em;text-wrap:balance}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-body>p{line-height:1.66!important;color:var(--site-copy)!important}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-tools{color:var(--site-copy)!important;opacity:.92}
+html[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .chip{border:1px solid color-mix(in srgb,var(--site-accent) 15%,transparent)!important;border-radius:9px!important}
+html[data-theme][data-palette] body:not(.owner-body) #projects .solara-runway :is(.solara-runway-intro,.solara-project-rail){border-color:var(--v12-edge)!important}
+html[data-theme][data-palette] body:not(.owner-body) #featuredProjectCard{border-color:var(--v12-edge)!important;box-shadow:0 20px 58px rgb(var(--site-shadow-rgb,0 0 0) / .07)!important}
+html[data-theme][data-palette] body:not(.owner-body) :is(.offer-item,.about-detail-card,.about-story-panel,.skill-card,.home-stat,.contact-card){border-color:var(--v12-edge)!important}
+/* Videos: cards are the affordance; modal is a genuine dialog, never a redirect. */
+html[data-palette] body:not(.owner-body) #youtube .cinema-tile__inside{border:1px solid var(--v12-edge)!important;border-radius:22px!important;box-shadow:0 11px 36px rgb(var(--site-shadow-rgb,0 0 0) / .065)!important}
+html[data-palette] body:not(.owner-body) #youtube .cinema-tile__title-button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;line-height:inherit;letter-spacing:inherit}
+html[data-palette] body:not(.owner-body) #youtube .cinema-tile__title-button:hover{text-decoration:underline;text-decoration-color:var(--site-accent);text-underline-offset:4px}
+html[data-palette] body:not(.owner-body) #youtube .cinema-tile__copy{cursor:default}
+html[data-palette] body:not(.owner-body) #youtube .cinema-tile__watch{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:10px 14px;border:1px solid color-mix(in srgb,var(--site-accent) 26%,transparent);border-radius:11px;background:color-mix(in srgb,var(--site-accent) 11%,var(--site-panel));color:var(--site-ink);font-weight:750;font-size:.77rem;cursor:pointer}
+html[data-palette] body:not(.owner-body) #youtube .cinema-tile__watch:hover{border-color:var(--site-accent);background:color-mix(in srgb,var(--site-accent) 17%,var(--site-panel))}
+html[data-palette] body:not(.owner-body) #youtube .cinema-tile__external{margin-top:0!important;font-size:.69rem}
+#cinemaDialog.cinema-dialog{border:1px solid color-mix(in srgb,var(--cx-line) 55%,transparent)!important;border-radius:clamp(16px,2vw,26px)!important;box-shadow:0 42px 130px rgb(0 0 0 / .48);scrollbar-width:thin;overscroll-behavior:contain}
+#cinemaDialog .cinema-dialog__screen{background:radial-gradient(ellipse at center,#15202c,#030508 65%)}
+#cinemaDialog .cinema-dialog__loading{display:grid;place-items:center;gap:12px;position:absolute;inset:0;color:#f5f6fa;font-size:.79rem;font-weight:650;letter-spacing:.02em;pointer-events:none}
+#cinemaDialog .cinema-dialog__loading::before{content:"";width:36px;height:36px;border:2px solid rgb(255 255 255 / .16);border-top-color:var(--cx-accent,#a9d7f2);border-radius:50%;animation:v12-spin .85s linear infinite}
+#cinemaDialog .cinema-dialog__iframe{z-index:1}
+#cinemaDialog .cinema-dialog__close{display:inline-flex;align-items:center;gap:10px;min-height:42px}
+#cinemaDialog .cinema-dialog__close .premium-icon{width:17px;height:17px}
+#cinemaDialog .cinema-dialog__details{min-width:0}
+#cinemaDialog .cinema-dialog__pager button:disabled{opacity:.35;cursor:not-allowed}
+@keyframes v12-spin{to{transform:rotate(360deg)}}
+/* Owner studio: softer panels, stronger hierarchy, clear actions and iconography. */
+html[data-palette] body.owner-body{--v12-studio-edge:color-mix(in srgb,var(--admin-line,#667384) 30%,transparent);--v12-studio-ink:var(--admin-ink)}
+html[data-palette] body.owner-body #adminPanel.admin-panel{border-color:var(--v12-studio-edge)!important;box-shadow:0 26px 85px rgb(0 0 0 / .075)!important;overflow:visible}
+html[data-palette] body.owner-body #adminPanel .admin-top{border-bottom-color:var(--v12-studio-edge)!important}
+html[data-palette] body.owner-body #adminPanel .admin-navigation-rail{border-color:var(--v12-studio-edge)!important;box-shadow:0 16px 45px rgb(0 0 0 / .055)!important}
+html[data-palette] body.owner-body #adminPanel .admin-rail-brand{border-color:var(--v12-studio-edge)!important}
+html[data-palette] body.owner-body #adminPanel .admin-rail-mark .premium-icon{font-size:18px}
+html[data-palette] body.owner-body #adminPanel #adminTabList .admin-nav-icon{font-size:17px!important}
+html[data-palette] body.owner-body #adminPanel #adminTabList .tab-btn[aria-selected="true"]{border-color:color-mix(in srgb,var(--admin-primary) 23%,transparent)!important}
+html[data-palette] body.owner-body #adminPanel #adminTabList .tab-btn:hover:not([aria-selected="true"]){transform:translateX(2px)}
+html[data-palette] body.owner-body #adminPanel .tab-page{border-color:var(--v12-studio-edge)!important;box-shadow:0 15px 40px rgb(0 0 0 / .035)!important}
+html[data-palette] body.owner-body #adminPanel .tab-page :is(.admin-section-heading,.about-editor-intro,.skills-editor-intro,.headings-editor-intro){border-color:var(--v12-studio-edge)!important}
+html[data-palette] body.owner-body #adminPanel :is(.studio-kpi,.overview-case-study,.studio-command-bar,.studio-workspace-strip,.admin-overview-tip,.manage-card,.studio-setting-card,.owner-video-card,.headings-editor-card,.about-editor-columns>label){border-color:var(--v12-studio-edge)!important}
+html[data-palette] body.owner-body #adminPanel :is(.studio-kpi,.manage-card,.owner-video-card,.studio-setting-card){box-shadow:0 8px 28px rgb(0 0 0 / .045)!important}
+html[data-palette] body.owner-body #adminPanel .studio-kpi-icon{display:grid;place-items:center;width:43px;height:43px;border:1px solid color-mix(in srgb,var(--admin-primary) 17%,transparent);border-radius:13px;background:color-mix(in srgb,var(--admin-primary) 10%,var(--admin-surface));color:var(--admin-primary)}
+html[data-palette] body.owner-body #adminPanel .studio-kpi-icon .premium-icon{font-size:20px}
+html[data-palette] body.owner-body #adminPanel :is(.btn,.edit-btn,.danger-btn,.secondary-btn){display:inline-flex;align-items:center;justify-content:center;gap:9px}
+html[data-palette] body.owner-body #adminPanel :is(.btn,.edit-btn,.danger-btn,.secondary-btn) .premium-icon{font-size:16px}
+html[data-palette] body.owner-body #adminPanel :is(input,textarea,select){border-color:color-mix(in srgb,var(--admin-line) 55%,transparent)!important}
+html[data-palette] body.owner-body #adminPanel :is(input,textarea,select):focus-visible{border-color:var(--admin-primary)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--admin-primary) 14%,transparent)!important}
+html[data-palette] body.owner-body .auth-panel{box-shadow:0 28px 90px rgb(0 0 0 / .11)!important}
+html[data-palette] body.owner-body .auth-field-icon .premium-icon{font-size:17px}
+html[data-palette] body.owner-body .auth-preview-card{border-color:var(--v12-studio-edge)!important}
+html[data-palette] body.owner-body #adminPanel .owner-video-card{display:grid;grid-template-columns:100px minmax(0,1fr) auto auto;gap:12px;align-items:center}
+html[data-palette] body.owner-body #adminPanel .owner-video-card>div{min-width:0}
+html[data-palette] body.owner-body #adminPanel .owner-video-card strong{display:block;line-height:1.4;overflow-wrap:anywhere}
+html[data-palette] body.owner-body #adminPanel .owner-video-preview{position:relative;display:grid;place-items:center;width:100px;aspect-ratio:16/10;padding:0;border:1px solid var(--v12-studio-edge);border-radius:12px;overflow:hidden;background:#101820;color:white;cursor:pointer}
+html[data-palette] body.owner-body #adminPanel .owner-video-preview img{width:100%;height:100%;object-fit:cover}
+html[data-palette] body.owner-body #adminPanel .owner-video-preview .premium-icon{position:absolute;display:grid;place-items:center;width:32px;height:32px;padding:7px;border-radius:50%;background:rgb(0 0 0 / .64);color:white;box-shadow:0 5px 16px rgb(0 0 0 / .28)}
+html[data-palette] body.owner-body #adminPanel .owner-video-preview:hover img{filter:brightness(.78)}
+/* Private preview uses the same true click-to-play behavior as the public showcase. */
+#ownerVideoDialog{position:fixed;inset:0;width:min(900px,calc(100vw - 26px));max-width:none;max-height:calc(100dvh - 26px);margin:auto;padding:0;overflow:auto;border:1px solid var(--v12-studio-edge,#545c68);border-radius:22px;background:var(--admin-surface,#111a26);color:var(--admin-ink,#f8fafc);box-shadow:0 35px 110px rgb(0 0 0 / .5)}
+#ownerVideoDialog::backdrop{background:rgb(4 8 15 / .79);backdrop-filter:blur(10px)}
+#ownerVideoDialog .owner-video-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 24px}
+#ownerVideoDialog .owner-video-dialog-head strong{font:700 1rem/1.3 'Space Grotesk',Inter,sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}
+#ownerVideoDialog .owner-video-dialog-head button{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--v12-studio-edge,#38475a);border-radius:11px;background:var(--admin-surface-raised,#212b39);color:inherit;cursor:pointer}
+#ownerVideoDialog .owner-video-dialog-screen{position:relative;width:100%;aspect-ratio:16/9;background:#020407}
+#ownerVideoDialog .owner-video-dialog-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ownerVideoDialog .owner-video-dialog-foot{padding:17px 24px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#ownerVideoDialog .owner-video-dialog-foot p{margin:0;color:var(--admin-copy,#adbccd);font-size:.83rem;line-height:1.5}
+#ownerVideoDialog .owner-video-dialog-foot a{color:var(--admin-primary,#8accfa);font-weight:700;font-size:.83rem}
+/* Case studies and supporting public pages should feel like the same product. */
+html[data-palette] body:not(.owner-body) :is(.case-review-card,.case-facts-grid>div,.visitor-summary,.visitor-review-form,.case-prompt-drawer,.case-related-card){border-color:var(--v12-edge)!important;border-radius:18px}
+html[data-palette] body:not(.owner-body) :is(.case-action,.visitor-submit,.visitor-more){border-radius:12px!important}
+/* Tight screens: never trade usable space for visual flourish. */
+@media(max-width:1100px){html[data-palette] body:not(.owner-body) .site-header .nav-links>a{gap:5px!important}}
+@media(max-width:760px){
+  html[data-palette] body:not(.owner-body) #publicProjectsGrid{gap:16px!important}
+  html[data-palette] body:not(.owner-body) .hero-actions .btn{min-width:0}
+  html[data-palette] body.owner-body #adminPanel .owner-video-card{grid-template-columns:86px minmax(0,1fr);gap:11px}
+  html[data-palette] body.owner-body #adminPanel .owner-video-card .owner-video-preview{width:86px}
+  html[data-palette] body.owner-body #adminPanel .owner-video-card>button:not(.owner-video-preview){min-width:0;width:100%}
+  #cinemaDialog.cinema-dialog{max-height:calc(100dvh - 16px);width:calc(100vw - 14px);border-radius:16px!important}
+  #cinemaDialog .cinema-dialog__details{gap:14px;flex-wrap:wrap}
+  #cinemaDialog .cinema-dialog__actions{width:100%;flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  #ownerVideoDialog{width:calc(100vw - 14px);max-height:calc(100dvh - 14px);border-radius:15px}
+}
+@media(max-width:390px){
+  html[data-palette] body:not(.owner-body) .hero-actions{flex-wrap:wrap}
+  html[data-palette] body:not(.owner-body) .hero-actions .btn{width:100%;justify-content:center}
+  html[data-palette] body.owner-body #adminPanel .owner-video-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  html[data-palette] body.owner-body #adminPanel .owner-video-card>.owner-video-preview{grid-column:1;grid-row:1}
+  html[data-palette] body.owner-body #adminPanel .owner-video-card>div{grid-column:2;grid-row:1}
+  #ownerVideoDialog .owner-video-dialog-head,#ownerVideoDialog .owner-video-dialog-foot{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){html[data-palette] body .premium-icon,html[data-palette] body .premium-icon svg{animation:none!important}html[data-palette] body:not(.owner-body) main #publicProjectsGrid>.project{transition:none!important}#cinemaDialog .cinema-dialog__loading::before{animation:none;border-top-color:transparent}}
+/* Desktop middle widths: retain balanced brand and actions instead of squeezing capsules. */
+@media(min-width:1161px) and (max-width:1390px){
+  html[data-palette] body:not(.owner-body) .site-header .nav-links>a>.premium-icon{display:none}
+  html[data-palette] body:not(.owner-body) .site-header .nav-links>a{padding-inline:9px!important}
+}
+
+
 
 /* Browser-wide shared accessibility invariants */
 [hidden]{display:none!important}
