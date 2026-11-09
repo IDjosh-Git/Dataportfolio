@@ -68,6 +68,6 @@ test('fresh visitor receives saved Mint Circuit even if document originally uses
  vm.runInNewContext(script,context);
  await win.PortfolioSitePalette.ready;
  assert.equal(root.dataset.palette,'mint');assert.equal(root.dataset.theme,'light');
- assert.equal(meta.content,'#f6fbf9');assert.match(icon.href,/portfolio-mark-mint\.svg/);
+ assert.equal(meta.content,'#fafbfc');assert.match(icon.href,/portfolio-mark-mint\.svg/);
  assert(events.includes('portfolio-palette-change'));
 });

@@ -15,7 +15,7 @@
     orange: { dark: '#15120f', light: '#fffaf3' },
     solara: { dark: '#0d1311', light: '#f7f8f2' },
     agency: { dark: '#090e1b', light: '#f6f8fc' },
-    mint: { dark: '#071715', light: '#f6fbf9' }
+    mint: { dark: '#101b20', light: '#fafbfc' }
   };
 
   function apply(palette) {

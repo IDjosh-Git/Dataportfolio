@@ -10,7 +10,7 @@
   const allowed = ['wine', 'blue', 'orange', 'solara', 'agency', 'mint'];
   const labels = { wine: 'Wine', blue: 'Blue', orange: 'Orange', solara: 'Solara', agency: 'Agency Prism', mint: 'Mint Circuit' };
   const darkMeta = { wine: '#0b070a', blue: '#080b22', orange: '#15120f', solara: '#0b0f19', agency: '#090e1b', mint: '#071715' };
-  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f8fafc', agency: '#f6f8fc', mint: '#f6fbf9' };
+  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f8fafc', agency: '#f6f8fc', mint: '#fafbfc' };
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];
@@ -88,7 +88,13 @@
       window.PortfolioSitePalette?.apply(palette);
       paintPalette(palette);
       window.PortfolioPublishing?.notify('appearance');
-      status(`${labels[palette]} is now the default color palette across devices.`);
+      // ExamHeist's reference treatment is a light-surface design. Selecting it
+      // publishes light as the default too; owners can still switch back to dark.
+      if (palette === 'mint' && requestedMode !== 'light') {
+        chooseMode('light');
+      } else {
+        status(`${labels[palette]} is now the default color palette across devices.`);
+      }
     } catch (error) { status(error.message || 'Could not publish palette.', true); }
     finally { disable(false); }
   }
