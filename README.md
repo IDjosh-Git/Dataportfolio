@@ -1,3 +1,5 @@
+> **V16 — Mint Circuit theme and simple 3D motion loader (9 November 2026):** Adds a sixth original, ExamHeist-inspired color theme to the admin's published Website theme controls, with coordinated light/dark styling for both public and private pages. Replaces the old large glass-card loader on five entry pages with a compact CSS 3D cube, orbit and progress sweep, with reduced-motion and failure-safe behavior. The connected Supabase CHECK constraint has been safely extended to permit `mint` without changing the active theme. No live hosting deployment was performed. See `docs/PORTFOLIO_V16_MINT_CIRCUIT_AND_3D_LOADER.md`.
+
 > **V15 canonical publishing title repair (9 November 2026):** Eliminates the public homepage's `professional_title.split("|").slice(0, 2)` truncation. Profile > Professional title is the single authoritative source across homepage, About, footer, Q&A and case study identity. Removes conflicting homepage title editing, dynamically reads the public owner's identity, and verifies exact read-back after saving. The active production V14 deployment still requires a new Git/Vercel deployment for the permanent code fix. See `docs/PORTFOLIO_V15_CANONICAL_TITLE_AUDIT.md`.
 
 > **V14 publishing & AI formatting release (9 November 2026):** Fixed owner edits that were not reliably reflected in public hero, skills, services, projects, case studies, media and videos; added fresh revalidation and an owner publishing integrity panel that compares complete public API payloads against owner records; corrected floating AI response formatting. Deploy the entire V14 package for these fixes. Database permissions were verified, with no new V14 schema changes. See `docs/PORTFOLIO_V14_PUBLICATION_AI_AUDIT_20261109.md` for the complete test matrix, deployment verification steps and limitations.
@@ -8,7 +10,7 @@
 
 # Idowu Joshua — Portfolio & Owner Studio
 
-**Release:** 9 November 2026 — V15 canonical professional title and public/admin publishing repair.
+**Release:** 9 November 2026 — V16 Mint Circuit palette and premium 3D motion loader.
 
 This is the updated source for the existing portfolio. It preserves the current Supabase project, existing published content and authentication rules. It does **not** contain administrator credentials, test passwords or production database records.
 

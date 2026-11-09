@@ -3,7 +3,7 @@
   // The selected palette belongs to the site, not to a visitor's browser.
   // Run in <head>, before the stylesheets can paint the wrong palette.
   const root = document.documentElement;
-  const valid = new Set(['wine', 'blue', 'orange', 'solara', 'agency']);
+  const valid = new Set(['wine', 'blue', 'orange', 'solara', 'agency', 'mint']);
   const fallback = valid.has(root.dataset.palette) ? root.dataset.palette : 'solara';
   const profileEndpoint = 'https://hotysnqorkqbiconjskl.supabase.co/rest/v1/portfolio_profile';
   const endpoint = `${profileEndpoint}?select=active_palette,site_copy&id=eq.main`;
@@ -14,7 +14,8 @@
     blue: { dark: '#080b22', light: '#f7f8ff' },
     orange: { dark: '#15120f', light: '#fffaf3' },
     solara: { dark: '#0d1311', light: '#f7f8f2' },
-    agency: { dark: '#090e1b', light: '#f6f8fc' }
+    agency: { dark: '#090e1b', light: '#f6f8fc' },
+    mint: { dark: '#071715', light: '#f6fbf9' }
   };
 
   function apply(palette) {

@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.09.v14-admin-public-sync-and-ai-format",
-  "changes": "Publishing audit; automatic public content revalidation; owner-to-public preview links; strict approved-public feed checks; consistent floating AI message formatting and safe rendering.",
-  "notes": "Owner changes require saving and publishing, and deployment of V14 is required for browser fixes. Database schema unchanged."
+  "release": "2026.11.09.v16-mint-circuit-3d-loader",
+  "changes": "Sixth published Mint Circuit palette (inspired by ExamHeist design patterns) for public/owner pages; lightweight CSS 3D motion loader across five entry pages; legacy glass-loader overrides removed.",
+  "notes": "Supabase active_palette CHECK safely expanded to include mint without changing current saved selection. Deploy V16 to hosting, then choose Mint Circuit in Owner Studio."
 }

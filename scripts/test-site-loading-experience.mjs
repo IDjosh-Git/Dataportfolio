@@ -21,6 +21,6 @@ test('loading is themed, nonblocking, and has motion-safe fallback', () => {
 });
 test('loader finishes on DOM ready, never waits for APIs', () => {
  const js=read('public/portfolio-motion.js');
- for(const name of ['DOMContentLoaded','page-ready','is-complete','pageshow','550 -']) assert.ok(js.includes(name),name);
+ for(const name of ['DOMContentLoaded','page-ready','is-complete','pageshow','420 -']) assert.ok(js.includes(name),name);
  assert.doesNotMatch(js,/fetch\(|addEventListener\('load'/);
 });

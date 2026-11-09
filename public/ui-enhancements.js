@@ -6,12 +6,13 @@
     blue: { dark: '#080b22', light: '#f7f8ff' },
     orange: { dark: '#15120f', light: '#fffaf3' },
     solara: { dark: '#0d1311', light: '#f7f8f2' },
-    agency: { dark: '#090e1b', light: '#f6f8fc' }
+    agency: { dark: '#090e1b', light: '#f6f8fc' },
+    mint: { dark: '#071715', light: '#f6fbf9' }
   };
 
   function normalizedPalette(value) {
     if (value === 'midnight') return 'blue';
-    return ['wine','blue','orange','solara','agency'].includes(value) ? value : 'wine';
+    return ['wine','blue','orange','solara','agency','mint'].includes(value) ? value : 'wine';
   }
 
   function preferred() {

@@ -1,7 +1,7 @@
 /* Progressive-enhancement theme personalities. Failure leaves the base theme untouched. */
 (()=>{'use strict';
  const root=document.documentElement;
- const styles={solara:'solara',wine:'wine',orange:'hercules',blue:'unified',midnight:'unified',agency:'unified'};
+ const styles={solara:'solara',wine:'wine',orange:'hercules',blue:'unified',midnight:'unified',agency:'unified',mint:'unified'};
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
  let active='',frame=0,queued=null,observer=null,parallaxFrame=0;

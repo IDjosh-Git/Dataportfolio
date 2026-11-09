@@ -1,0 +1,99 @@
+/* V16 — Mint Circuit. An original interpretation of ExamHeist's crisp, high-contrast,
+   metrics-led interface. Brand assets, typography and content remain this portfolio's own.
+   A sixth palette, selected through the same Supabase active_palette field. */
+html[data-palette="mint"]{
+  --mark-from:#afffe0;--mark-mid:#28c89a;--mark-to:#066a55;--mark-ink:#052b24;--finish-glow:#39d9ae;
+  --portrait-a:#26ce9f;--portrait-rgb:38,206,159;--portrait-dark:#071f1c;--portrait-light:#edfff7;
+}
+html[data-palette="mint"] body:not(.owner-body){
+  --site-bg:#071715;--site-bg-2:#0b2420;--site-panel:#0e2a25;
+  --site-panel-2:#12372f;--site-panel-3:#194a3e;--site-field:#09211c;
+  --site-line:#2a554a;--site-line-strong:#4c8475;
+  --site-accent:#7cf3c6;--site-accent-soft:#b8ffe1;--site-accent-2:#32d1a4;
+  --site-accent-strong:#18b98b;--site-copy:#d2eae1;--site-muted:#a9c8be;
+  --site-ink:#f2fff9;--site-hero:#071715;--site-on-accent:#06261e;
+  --site-shadow-rgb:2 27 22;
+  --mint-chart:#7cf3c6;--mint-surface:rgb(11 36 32 / .93);
+}
+html[data-theme="light"][data-palette="mint"] body:not(.owner-body){
+  --site-bg:#f6fbf9;--site-bg-2:#e9f5ee;--site-panel:#ffffff;
+  --site-panel-2:#ecf8f1;--site-panel-3:#d7f1e3;--site-field:#ffffff;
+  --site-line:#c8e5d9;--site-line-strong:#93bcaa;
+  --site-accent:#126b53;--site-accent-soft:#13785c;--site-accent-2:#168b68;
+  --site-accent-strong:#0b7658;--site-copy:#38574b;--site-muted:#516e61;
+  --site-ink:#10382d;--site-hero:#f6fbf9;--site-on-accent:#ffffff;
+  --site-shadow-rgb:23 75 58;
+  --mint-chart:#178b6b;--mint-surface:rgb(255 255 255 / .94);
+}
+/* Dashboard-grade rhythm without copying ExamHeist's logo, illustration or layout. */
+html[data-palette="mint"][data-theme] body:not(.owner-body){
+  background-color:var(--site-bg)!important;
+  background-image:
+   radial-gradient(ellipse 48% 36% at 100% 0%,color-mix(in srgb,var(--site-accent-2) 12%,transparent),transparent 92%),
+   radial-gradient(ellipse 50% 32% at 0% 42%,color-mix(in srgb,var(--site-accent-2) 6%,transparent),transparent 90%)!important;
+}
+html[data-palette="mint"][data-theme] body:not(.owner-body) :is(.site-header,.nav-shell,.mobile-panel){
+  border-color:color-mix(in srgb,var(--site-line) 50%,transparent)!important;
+}
+html[data-palette="mint"][data-theme] body:not(.owner-body) :is(
+  .project-card,.project,.service-card,.skill-card,.about-story-panel,.quick-card,.bento-card,
+  .cinema-card,.contact-card,.case-card,.qa-ai-card,.qa-question,.case-content,.visitor-review-card
+){
+  border-color:color-mix(in srgb,var(--site-line) 56%,transparent)!important;
+  box-shadow:0 10px 34px rgb(var(--site-shadow-rgb) / .085),inset 0 1px 0 color-mix(in srgb,var(--site-ink) 3%,transparent)!important;
+}
+html[data-palette="mint"][data-theme] body:not(.owner-body) :is(.btn-primary,.case-action-primary,.visitor-submit){
+  background:linear-gradient(135deg,var(--site-accent),var(--site-accent-2))!important;
+  color:var(--site-on-accent)!important;
+  border-color:color-mix(in srgb,var(--site-accent-2) 46%,transparent)!important;
+  box-shadow:0 10px 25px color-mix(in srgb,var(--site-accent-2) 17%,transparent)!important;
+}
+html[data-theme="light"][data-palette="mint"] body:not(.owner-body) :is(.btn-primary,.case-action-primary,.visitor-submit){
+  background:linear-gradient(135deg,#157c5c,#09634e)!important;color:#fff!important;
+}
+html[data-palette="mint"][data-theme] body:not(.owner-body) :is(.eyebrow,.section-kicker,.case-section-label){
+  color:var(--site-accent)!important;
+}
+html[data-palette="mint"][data-theme] body:not(.owner-body) :is(.project-card,.service-card,.cinema-card){
+  transition:transform .28s cubic-bezier(.2,.7,.24,1),box-shadow .28s ease,border-color .28s ease!important;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  html[data-palette="mint"][data-theme] body:not(.owner-body) :is(.project-card,.service-card,.cinema-card):hover{
+    transform:translateY(-4px);
+    box-shadow:0 19px 42px rgb(var(--site-shadow-rgb) / .16),0 0 0 1px color-mix(in srgb,var(--site-accent-2) 22%,transparent)!important;
+  }
+}
+/* Owner Studio gets the exact same palette (not a public-only skin). */
+html[data-palette="mint"] body.owner-body{
+  --admin-bg:#071715;--admin-bg-2:#0b2420;
+  --admin-surface:rgb(15 41 35 / .97);--admin-surface-raised:#16382f;
+  --admin-field:#091f1b;--admin-accent:#85f0c7;--admin-focus:#b0ffe0;
+  --admin-line:rgb(108 205 166 / .23);--admin-copy:#d5e9e0;
+  --admin-muted:#a8c5b8;--admin-ink:#f1fff8;
+  --admin-primary:#22b78b;--admin-primary-hover:#14936e;
+  --admin-hero:linear-gradient(148deg,#0b6351,#0b342e 57%,#09231e);
+  --admin-shadow-rgb:0 23 18;
+}
+html[data-theme="light"][data-palette="mint"] body.owner-body{
+  --admin-bg:#f5faf7;--admin-bg-2:#e6f4eb;
+  --admin-surface:rgb(255 255 255 / .98);--admin-surface-raised:#eef9f2;
+  --admin-field:#fff;--admin-accent:#107654;--admin-focus:#107654;
+  --admin-line:rgb(17 111 78 / .18);--admin-copy:#38584b;
+  --admin-muted:#5e776a;--admin-ink:#153a2d;
+  --admin-primary:#116c50;--admin-primary-hover:#0a503b;
+  --admin-hero:linear-gradient(148deg,#16745b,#0e4939 58%,#082e25);
+  --admin-shadow-rgb:24 78 51;
+}
+html[data-palette="mint"][data-theme] body.owner-body :is(.owner-panel,.admin-panel,.studio-card,.studio-kpi,.manage-card,.studio-setting-card){
+  border-color:color-mix(in srgb,var(--admin-line) 57%,transparent)!important;
+  box-shadow:0 12px 34px rgb(var(--admin-shadow-rgb) / .09)!important;
+}
+html[data-palette="mint"][data-theme] body.owner-body :is(.btn-primary,.tab-btn[aria-selected="true"]){
+  background:var(--admin-primary)!important;
+  color:#fff!important;
+  border-color:var(--admin-primary)!important;
+}
+/* Accessible two-tone swatch and compact picker row. */
+.palette-swatch[data-swatch="mint"]{background:linear-gradient(135deg,#e8fff5 0 40%,#6cdbb2 41% 68%,#0b5f4c 69% 100%)!important}
+html[data-palette="mint"] .palette-toggle-icon{background:linear-gradient(135deg,#e5fff4,#21b98d 55%,#085743)!important}
+@media(prefers-reduced-motion:reduce){html[data-palette="mint"] body :is(.project-card,.service-card,.cinema-card){transition:none!important;transform:none!important}}
