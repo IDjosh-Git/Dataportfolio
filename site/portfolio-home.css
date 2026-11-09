@@ -14184,16 +14184,16 @@ html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form
   }
 }
 
-/* V24 — Let the message fields sit directly on the contact section. */
-html[data-theme][data-palette] body:not(.owner-body) main #contact :is(.contact-panel, .contact-form) {
+/* V25 — Preserve the main contact card; remove only the inner form overlay. */
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-html[data-theme][data-palette] body:not(.owner-body) main #contact :is(.contact-panel, .contact-form)::before,
-html[data-theme][data-palette] body:not(.owner-body) main #contact :is(.contact-panel, .contact-form)::after {
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form::before,
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form::after {
   content: none !important;
 }
 
