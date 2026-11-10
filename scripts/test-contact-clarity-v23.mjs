@@ -6,7 +6,8 @@ const manifest = JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));
 const html = fs.readFileSync('site/index.html','utf8');
 test('contact clarity module loads after previous themes', () => {
   const modules = manifest.bundles['portfolio-home.css'];
-  assert.equal(modules.at(-1),'contact-clarity-v23.css');
+  assert.ok(modules.indexOf('contact-clarity-v23.css') > modules.indexOf('monochrome-v19.css'));
+  assert.equal(modules.at(-1),'premium-cards-contact-v26.css');
 });
 test('direct contact card uses palette-backed surface without overlay', () => {
   assert.match(css,/\.contact-email-card\s*\{[\s\S]*?background-image:\s*none\s*!important/);
@@ -21,3 +22,4 @@ test('inputs and text area use stronger borders and focus state', () => {
   assert.match(css,/\.contact-form :is\(input:not\(\[type="hidden"\]\), textarea\)[\s\S]*?border:\s*1\.5px/);
   assert.match(css,/\.contact-form :is\(input, textarea\):focus-visible/);
 });
+
