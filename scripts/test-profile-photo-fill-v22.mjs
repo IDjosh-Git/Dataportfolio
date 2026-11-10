@@ -35,9 +35,10 @@ test('mobile keeps V20 compact height; hidden fallback image stays hidden', () =
 });
 
 test('V22 is the last homepage module and identical in both deployable bundles', () => {
-  assert.equal(manifest.bundles['portfolio-home.css'].at(-2),'homepage-photo-fill-v22.css');
+  assert.equal(manifest.bundles['portfolio-home.css'].at(-3),'homepage-photo-fill-v22.css');
   assert.equal(manifest.bundles['portfolio-home.css'].includes('homepage-photo-contain-v21.css'),false);
   assert.match(deployedPublic,/\/\* --- homepage-photo-fill-v22\.css --- \*\//);
   assert.ok(deployedPublic.includes('object-fit: cover !important'));
   assert.equal(deployedPublic,deployedSite);
 });
+

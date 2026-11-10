@@ -16,7 +16,7 @@ test('premium design has one semantic foundation across five deployment bundles'
  for(const [name,layers] of Object.entries(manifest)){
   assert(layers.includes('portfolio-premium-foundation-2026.css'),name);
   assert.equal(layers.filter(x=>x==='portfolio-premium-foundation-2026.css').length,1,name);
-  if(name==='portfolio-home.css'){assert.deepEqual(layers.filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).slice(-6,-1),['portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);}
+  if(name==='portfolio-home.css'){assert.deepEqual(layers.filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css','premium-cards-contact-v26.css'].includes(x)).slice(-6,-1),['portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);}
   if(name==='portfolio-owner.css')assert.equal(layers.at(-2),'portfolio-premium-v12.css');
  }
  for(const name of ['portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-premium-admin-2026.css','portfolio-premium-v12.css']){
@@ -65,3 +65,4 @@ test('permission failures are not blindly retried and are explained',async()=>{
  assert.equal(count,1);assert.equal(r.error.status,403);
  assert.match(workspace.explainProfileError(r.error),/permission|sign in/i);
 });
+

@@ -6,7 +6,7 @@ const manifest = JSON.parse(read('styles/manifest.json')).bundles;
 
 test('V12 premium finish is the last token-driven layer on all five routes',()=>{
  for(const [bundle,layers] of Object.entries(manifest)){
-  assert.equal(layers.filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).at(-2),'portfolio-premium-v12.css',bundle);
+  assert.equal(layers.filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css','premium-cards-contact-v26.css'].includes(x)).at(-2),'portfolio-premium-v12.css',bundle);
   assert.equal(layers.filter(s=>s==='portfolio-premium-v12.css').length,1,bundle);
   assert(read('public/'+bundle).includes('/* --- portfolio-premium-v12.css --- */'));
  }
@@ -39,3 +39,4 @@ test('local icon system loads with all pages and does not load an icon CDN',()=>
   assert.equal(read('public/'+page),read('site/'+page),page);
  }
 });
+

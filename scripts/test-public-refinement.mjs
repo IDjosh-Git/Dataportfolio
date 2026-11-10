@@ -21,7 +21,7 @@ test('public AI, About, Contact, footer each have one working region',()=>{
  assert(!fs.existsSync('styles/modules/about-editorial-showcase.css'));
 });
 test('theme palettes and accessible components inherit semantic colors, no literal gradient brand colors',()=>{
- assert.deepEqual(manifest['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).slice(-8,-1),['skills-studio-2026.css','portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
+ assert.deepEqual(manifest['portfolio-home.css'].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css','premium-cards-contact-v26.css'].includes(x)).slice(-8,-1),['skills-studio-2026.css','portfolio-premium-foundation-2026.css','portfolio-premium-public-2026.css','portfolio-profile-footer-v8.css','portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
  assert.equal(manifest['portfolio-questions.css'].at(-2),'portfolio-premium-v12.css');
  for(const css of [homeCss,qaCss]){
   for(const token of ['--site-accent','--site-panel','--site-bg','--site-ink','--site-copy']) assert(css.includes(`var(${token}`),`missing ${token}`);
@@ -50,3 +50,4 @@ test('AI and contact forms still have the required live controllers and safe fal
 test('Netlify and Vercel files remain identical',()=>{
  for(const file of ['index.html','questions.html','portfolio-home.css','portfolio-questions.css']) assert.equal(read('site/'+file),read('public/'+file),file);
 });
+

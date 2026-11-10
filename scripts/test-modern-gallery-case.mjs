@@ -10,7 +10,7 @@ const caseCode=read('public/case-study.js');
 
 test('one canonical finishing layer, obsolete case / navigation skins retired',()=>{
  for(const name of ['portfolio-home.css','portfolio-case.css']) {
-  assert.equal(manifest[name].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).at(-2), 'portfolio-premium-v12.css');
+  assert.equal(manifest[name].filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css','premium-cards-contact-v26.css'].includes(x)).at(-2), 'portfolio-premium-v12.css');
   assert(read('public/'+name).includes('/* --- portfolio-modern-final-2026.css --- */'));
   assert.equal(read('public/'+name),read('site/'+name));
  }
@@ -54,3 +54,4 @@ test('new visual rules are isolated from the owner and support every palette, mo
  assert.match(modern,/var\(--site-on-accent\)/);
  for(const page of ['index.html','owner.html','case-study.html','questions.html','reset-password.html']) assert.equal(read('public/'+page),read('site/'+page));
 });
+

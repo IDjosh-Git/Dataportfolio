@@ -23,9 +23,10 @@ test('public links match actual section names and mobile equivalents',()=>{
  }
 });
 test('both public and mobile links respect palette and accessibility',()=>{
- assert.deepEqual(manifest.filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).slice(-4,-1),['portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
+ assert.deepEqual(manifest.filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css','premium-cards-contact-v26.css'].includes(x)).slice(-4,-1),['portfolio-navigation-viewport-v9.css','homepage-kinetic-v11.css','portfolio-premium-v12.css']);
  assert.match(css,/\[aria-current="location"\]/);
  assert.match(css,/var\(--site-accent\)/);
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(css,/:focus-visible/);
 });
+

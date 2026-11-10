@@ -35,7 +35,7 @@ test('all compiled palettes load final design last and remain synchronized',()=>
  for(const name of ['blue','orange','solara','agency']) assert.match(css,new RegExp('data-palette="'+name+'"'));
  for(const [bundle,modules] of Object.entries(bundles)){
   const last = 'portfolio-premium-v12.css';
-  assert.equal(modules.filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css'].includes(x)).at(-2),last,bundle);
+  assert.equal(modules.filter(x=>!['homepage-photo-contain-v21.css','homepage-photo-fill-v22.css','contact-clarity-v23.css','premium-cards-contact-v26.css'].includes(x)).at(-2),last,bundle);
   assert.equal(read('public/'+bundle),read('site/'+bundle),bundle);
  }
 });
@@ -46,3 +46,4 @@ test('spotlight has one status badge, one countdown, and a working case link',()
  assert.match(html,/data-featured="primary-action"/);
  assert(!fs.existsSync('styles/modules/spotlight-weekly.css'));
 });
+

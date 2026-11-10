@@ -26,7 +26,7 @@ test('theme is available without removing previous eight choices',()=>{
 });
 test('new override is last on every route, compiled and mirrored',()=>{
   for(const [filename,parts] of Object.entries(manifest)){
-    assert.equal(parts.at(filename==='portfolio-home.css'?-3:-1),'monochrome-v19.css',`${filename}: V19 must precede later home-only refinements`);
+    assert.equal(parts.at(filename==='portfolio-home.css'?-4:-1),'monochrome-v19.css',`${filename}: V19 must precede later home-only refinements`);
     assert(parts.indexOf('reference-palettes-v18.css')<parts.indexOf('monochrome-v19.css'));
     const bundled=read(`public/${filename}`);
     assert(bundled.includes('/* --- monochrome-v19.css --- */'),`${filename} lacks V19 CSS`);
@@ -38,3 +38,4 @@ test('new override is last on every route, compiled and mirrored',()=>{
   }
   assert.match(read('portfolio-monochrome-theme-v19.sql'),/galactic.*alpine.*monochrome/s);
 });
+
