@@ -1,8 +1,4 @@
-/**
- * Builds the five maintained, page-specific CSS bundles in declaration order.
- * The original 2026 theme modules live under styles/modules instead of being
- * deployed as dozens of blocking CSS requests on public pages.
- */
+/** Build the five maintained page stylesheets from styles/pages. */
 import fs from 'node:fs';
 import path from 'node:path';
 const manifest = JSON.parse(fs.readFileSync('styles/manifest.json','utf8')).bundles;
@@ -13,7 +9,7 @@ for(const [bundle, modules] of Object.entries(manifest)) {
   // only when their selector, declarations and media scope match and there
   // is no different same-selector block between them.
   for(const name of modules) {
-    const filename = path.join('styles','modules',name);
+    const filename = path.join('styles','pages',name);
     if(!fs.existsSync(filename)) throw Error(`Missing style module ${filename}`);
     const css = fs.readFileSync(filename,'utf8');
     combined.push(`/* --- ${name} --- */\n${css}\n`);
