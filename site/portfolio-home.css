@@ -6784,10 +6784,11 @@ html[data-theme="dark"][data-palette] body:not(.owner-body) main #publicProjects
 html[data-theme="dark"][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-actions a[data-featured="primary-action"]:hover,
 html[data-theme="dark"][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-actions > a.project-btn.solara-case-link:hover {background:#ffffff!important;color:#111827!important;-webkit-text-fill-color:#111827!important;border-color:#ffffff!important;}
 
-/* Secondary selected-work action: readable dark-mode outline button. */
-html[data-theme="dark"][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-actions a.btn-ghost {background:#111827!important;color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important;border:1px solid #94a3b8!important;text-shadow:none!important;opacity:1!important;}
-html[data-theme="dark"][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-actions a.btn-ghost :is(span,svg) {color:inherit!important;-webkit-text-fill-color:inherit!important;}
-html[data-theme="dark"][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-actions a.btn-ghost:hover {background:#1e293b!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border-color:#f1f5f9!important;}
+/* Secondary selected-work action follows the published palette in both modes. */
+html[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-actions a.btn.btn-ghost[href="#projects"] {background:var(--site-panel)!important;color:var(--site-ink)!important;-webkit-text-fill-color:var(--site-ink)!important;border:1px solid var(--site-ink)!important;text-shadow:none!important;opacity:1!important;}
+html[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-actions a.btn.btn-ghost[href="#projects"] :is(span,svg) {color:inherit!important;-webkit-text-fill-color:inherit!important;}
+html[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-actions a.btn.btn-ghost[href="#projects"]:hover {background:var(--site-ink)!important;color:var(--site-panel)!important;-webkit-text-fill-color:var(--site-panel)!important;border-color:var(--site-ink)!important;}
+html[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-actions a.btn.btn-ghost[href="#projects"]:focus-visible {outline:2px solid var(--site-ink)!important;outline-offset:4px!important;}
 
 
 
