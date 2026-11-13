@@ -1,0 +1,27 @@
+/* Calm administrative workspace refinements — no changes to public content or authorization. */
+.owner-body .dashboard-overview .admin-overview-head {margin-bottom:20px;}
+.owner-body .dashboard-overview .admin-overview-head h2 {margin-top:4px;}
+.owner-body .studio-kpi-grid {gap:clamp(10px,1.6vw,17px);}
+.owner-body .studio-kpi {min-width:0;min-height:135px;justify-content:space-between;border-radius:17px!important;
+ background:var(--admin-surface-raised)!important;border:1px solid var(--admin-line)!important;box-shadow:none!important;}
+.owner-body .studio-kpi .metric-value {font-size:clamp(1.15rem,2.6vw,2.2rem)!important;letter-spacing:-.045em;
+ overflow-wrap:anywhere;color:var(--admin-ink)!important;}
+.owner-body .studio-kpi .metric-label {font-size:clamp(.74rem,.8vw,.84rem)!important;color:var(--admin-copy)!important;}
+.owner-body #adminPanel .studio-workspace-strip {border:1px solid var(--admin-line);background:var(--admin-surface-raised);border-radius:12px;
+ flex-wrap:wrap;gap:9px;padding:12px 15px;margin-top:16px;min-width:0;}
+.owner-body .studio-status {max-width:100%;overflow-wrap:anywhere;font-size:.76rem;}
+.owner-body #experienceDateHelp {display:block;font-size:.75rem;line-height:1.5;color:var(--admin-muted);margin-top:6px;}
+.owner-body #experienceStartDate {min-height:46px;color-scheme:inherit;}
+.owner-body .admin-recent-project {min-width:0;overflow-wrap:anywhere;}
+.owner-body .tab-page :is(button,a):focus-visible {outline:3px solid var(--admin-focus)!important;outline-offset:2px;}
+.owner-body #adminPanel .owner-form :is(input,textarea,select){min-width:0;max-width:100%;}
+@media(max-width:850px){.owner-body .studio-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:520px){.owner-body .studio-kpi-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;}
+ .owner-body #adminPanel .studio-kpi{padding:14px!important;min-height:115px;}
+ .owner-body #adminPanel .studio-kpi .metric-value{font-size:clamp(1rem,5vw,1.5rem)!important;}
+ .owner-body #adminPanel .admin-top-actions .btn{min-width:0;white-space:normal;}
+ .owner-body #adminPanel .studio-workspace-strip{align-items:flex-start;}}
+@media(prefers-reduced-motion:reduce){.owner-body .studio-kpi{animation:none!important;transition:none!important;}}
+
+.owner-body #adminPanel .studio-kpi .metric-value[title="No case-study analytics integration is configured"] {font-size:clamp(.8rem,1.2vw,1.04rem)!important;letter-spacing:0!important;overflow-wrap:normal!important;}
+@media(max-width:520px){.owner-body #adminPanel .studio-kpi .metric-value[title="No case-study analytics integration is configured"]{font-size:.80rem!important;}}

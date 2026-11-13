@@ -1,0 +1,42 @@
+/* V22 — Fill the homepage portrait frame edge-to-edge.
+   Unlike V21's contain/inset treatment, the photo covers the entire media
+   region without letterboxing or top/bottom gutters. The V20 compact
+   portrait dimensions and the existing card/metadata remain untouched.
+   A centered horizontal crop with a raised focal point keeps faces visible
+   on narrow mobile frames. The fallback remains hidden when not needed. */
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4 .profile-portrait-media {
+  position: relative !important;
+  display: block !important;
+  height: clamp(285px, 29vw, 370px) !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  isolation: isolate;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4 #publicProfileImage {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center 30% !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  transform: none !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4 #publicProfileImage[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #home .profile-card.profile-card-v4 .profile-portrait-media {
+    height: clamp(280px, 76vw, 330px) !important;
+  }
+}

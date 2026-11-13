@@ -1,0 +1,147 @@
+/* Portfolio Studio — final unified admin layer.
+   Token-driven across all six combinations: 3 palettes × light/dark. */
+html[data-palette] body.owner-body{
+ --admin-error:#e98074; --studio-radius:16px;
+ min-height:100dvh;background:var(--admin-bg)!important;color:var(--admin-ink)!important;
+ font-family:Inter,system-ui,sans-serif;
+}
+html[data-theme="light"] body.owner-body{--admin-error:#ab3028}
+.owner-body #adminPanel.admin-panel{
+ width:100%;min-width:0;margin-inline:auto;max-width:1510px;
+ display:grid;grid-template-columns:clamp(214px,19vw,254px) minmax(0,1fr);
+ grid-template-rows:auto minmax(0,1fr);column-gap:18px;row-gap:20px;
+ align-items:start;padding:clamp(15px,2vw,28px)!important;
+ border:1px solid var(--admin-line)!important;border-radius:22px!important;
+ box-shadow:none!important;background:var(--admin-bg)!important;
+}
+.owner-body #adminPanel.hidden{display:none!important}
+.owner-body .owner-shell{width:min(1550px,calc(100% - 36px));align-content:start;min-height:100svh;padding:91px 0 45px}
+.owner-body #adminPanel .admin-top{
+ grid-column:1/-1;grid-row:1;min-height:82px;display:flex;align-items:center;
+ justify-content:space-between;gap:14px;padding:2px 3px 17px!important;
+ border-bottom:1px solid var(--admin-line)!important;
+}
+.owner-body #adminPanel .admin-top .eyebrow{color:var(--admin-accent)!important;letter-spacing:.15em;font-size:.63rem}
+.owner-body #adminPanel .admin-top h1{font-size:clamp(1.65rem,2.5vw,2.4rem)!important;line-height:1.1;letter-spacing:-.052em;margin:7px 0 3px}
+.owner-body #adminPanel .admin-top p{font-size:.82rem;line-height:1.5;margin:0;max-width:63ch;color:var(--admin-muted)!important}
+.owner-body #adminPanel .admin-top-actions{display:flex;align-items:center;gap:8px}
+.owner-body #adminPanel .admin-top-actions .btn{min-height:39px;padding:9px 13px;border-radius:10px;font-size:.78rem}
+.owner-body #adminPanel .admin-navigation-rail{
+ grid-column:1;grid-row:2;display:flex;position:sticky;top:16px;
+ max-height:calc(100dvh - 34px);overflow:auto;min-width:0;
+ padding:12px!important;border-radius:17px!important;
+ border:1px solid var(--admin-line)!important;background:var(--admin-surface)!important;
+ box-shadow:none!important;scrollbar-width:thin;
+}
+.owner-body #adminPanel .admin-rail-brand{margin:0 0 12px;padding:8px 7px 15px;border-bottom:1px solid var(--admin-line)}
+.owner-body #adminPanel .admin-rail-mark{background:var(--admin-primary)!important;border-radius:11px;color:white}
+.owner-body #adminPanel .admin-rail-caption{display:none}
+.owner-body #adminPanel .admin-workspace-search{min-height:44px;border-radius:10px;background:var(--admin-field);margin:0 0 8px}
+.owner-body #adminPanel .admin-workspace-search:focus-within{border-color:var(--admin-focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--admin-focus) 16%,transparent)}
+.owner-body #adminPanel #adminTabList{
+ display:flex;flex-direction:column;gap:2px;border:0!important;
+ padding:0!important;margin:0!important;overflow:visible;
+ background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;
+}
+.owner-body #adminPanel #adminTabList .admin-nav-group-label{
+ display:block;margin:12px 7px 5px;padding:0;color:var(--admin-muted);
+ font-size:.60rem;font-weight:850;letter-spacing:.15em;line-height:1.5;
+}
+.owner-body #adminPanel #adminTabList .tab-btn{
+ width:100%;min-height:43px;display:flex;align-items:center;gap:10px;
+ padding:7px 10px!important;border-radius:10px!important;border:1px solid transparent!important;
+ background:transparent!important;color:var(--admin-copy)!important;text-align:left;transform:none!important;
+ font-size:.81rem;font-weight:700;letter-spacing:0;box-shadow:none!important;
+}
+.owner-body #adminPanel #adminTabList .tab-btn .admin-nav-icon{
+ flex:0 0 29px;width:29px;height:29px;display:grid;place-items:center;
+ border-radius:8px;background:color-mix(in srgb,var(--admin-ink) 7%,transparent);
+ color:var(--admin-copy)!important;font-size:15px;
+}
+.owner-body #adminPanel #adminTabList .tab-btn:hover{
+ background:var(--admin-surface-raised)!important;border-color:var(--admin-line)!important;
+}
+.owner-body #adminPanel #adminTabList .tab-btn[aria-selected="true"]{
+ background:color-mix(in srgb,var(--admin-primary) 16%,var(--admin-surface))!important;
+ border-color:color-mix(in srgb,var(--admin-primary) 58%,var(--admin-line))!important;
+ color:var(--admin-ink)!important;
+}
+.owner-body #adminPanel #adminTabList .tab-btn[aria-selected="true"] .admin-nav-icon{
+ background:var(--admin-primary)!important;color:#fff!important;
+}
+.owner-body #adminPanel .admin-rail-footer{margin-top:12px;padding:15px 7px 5px;border-top:1px solid var(--admin-line)}
+.owner-body #adminPanel .tab-page{
+ grid-column:2;grid-row:2;min-width:0;margin:0!important;padding:clamp(21px,2.8vw,35px)!important;
+ border:1px solid var(--admin-line)!important;border-radius:18px!important;
+ background:var(--admin-surface)!important;box-shadow:none!important;
+}
+.owner-body #adminPanel .tab-page[hidden]{display:none!important}
+.owner-body #adminPanel .tab-page .admin-section-heading h2{font-size:clamp(1.45rem,2.4vw,2.2rem);line-height:1.16;letter-spacing:-.05em;margin:8px 0 9px;color:var(--admin-ink)!important}
+.owner-body #adminPanel .tab-page :is(input,select,textarea){max-width:100%;min-width:0;color:var(--admin-ink)}
+.owner-body #adminPanel .tab-page :is(input,select,textarea):focus-visible{outline:3px solid var(--admin-focus)!important;outline-offset:1px}
+.owner-body #adminPanel .admin-section-heading p{font-size:.88rem;line-height:1.65;margin-bottom:18px}
+/* Overview — connected to the same authenticated project data as Manage Projects. */
+.owner-body .dashboard-overview{display:grid;gap:0}
+.owner-body .dashboard-overview .admin-overview-head{padding-bottom:16px;margin-bottom:12px;border-bottom:1px solid var(--admin-line)}
+.owner-body .dashboard-overview .admin-overview-head p{max-width:65ch;color:var(--admin-muted)}
+.owner-body .admin-stat{
+ min-width:0;display:flex;flex-direction:column;align-items:flex-start;
+ padding:clamp(16px,2vw,22px);border-radius:14px;
+ border:1px solid var(--admin-line);background:var(--admin-surface-raised);
+}
+.owner-body .admin-stat>span{font-size:.75rem;font-weight:700;color:var(--admin-copy)}
+.owner-body .admin-stat strong{font-size:clamp(2rem,3.5vw,3rem);line-height:1.1;letter-spacing:-.07em;color:var(--admin-ink)!important;margin:8px 0}
+.owner-body .admin-stat small{font-size:.72rem;line-height:1.35;color:var(--admin-muted)}
+.owner-body .admin-action-card:hover{border-color:var(--admin-accent);background:var(--admin-surface-raised)}
+.owner-body .admin-action-card:focus-visible{outline:3px solid var(--admin-focus);outline-offset:2px}
+.owner-body .admin-action-card>span:nth-last-of-type(1){color:var(--admin-muted);font-size:.77rem;line-height:1.45}
+.owner-body .admin-overview-foot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:15px;margin-top:25px}
+.owner-body .admin-overview-foot h3{font-size:1.12rem;letter-spacing:-.025em;color:var(--admin-ink)!important;margin:8px 0 12px}
+.owner-body .admin-recent-projects{display:grid;gap:7px;font-size:.79rem;color:var(--admin-muted)}
+.owner-body .admin-recent-project{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--admin-line);border-radius:10px;padding:10px 12px;background:var(--admin-bg-2)}
+.owner-body .admin-recent-project strong{font-size:.79rem;color:var(--admin-ink);font-weight:750;overflow-wrap:anywhere}
+.owner-body .admin-recent-project span{font-size:.69rem;color:var(--admin-muted);white-space:nowrap}
+.owner-body .admin-overview-tip{background:color-mix(in srgb,var(--admin-accent) 8%,var(--admin-surface));border:1px solid var(--admin-line);padding:19px;border-radius:14px}
+.owner-body .admin-overview-tip p{font-size:.79rem;line-height:1.6;color:var(--admin-copy);margin:0 0 14px}
+.owner-body .admin-overview-tip a{color:var(--admin-focus);font-weight:800;font-size:.79rem;text-decoration:underline;text-underline-offset:4px}
+/* Cross-theme sign-in: never reintroduce fixed wine-colored highlights. */
+.owner-body .auth-panel{background:var(--admin-surface)!important;border:1px solid var(--admin-line)!important}
+.owner-body .auth-content{background:var(--admin-surface)!important}
+.owner-body .auth-aside{background:var(--admin-hero)!important}
+.owner-body .auth-content :is(.owner-form input,.owner-form textarea){background:var(--admin-field)!important;color:var(--admin-ink)!important;border-color:var(--admin-line)!important}
+.owner-body .auth-content .btn-primary,
+.owner-body #adminPanel .btn-primary{background:var(--admin-primary)!important;border-color:var(--admin-primary)!important;color:#fff!important}
+.owner-body .auth-content .btn-primary:hover,.owner-body #adminPanel .btn-primary:hover{background:var(--admin-primary-hover)!important}
+.owner-body :is(.palette-picker,.owner-theme-position){z-index:500}
+.owner-body .palette-swatch[data-swatch="orange"]{background:linear-gradient(135deg,#ffae5c,#d96819 55%,#87370b)!important}
+.owner-body .owner-back{border-color:var(--admin-line)!important;color:var(--admin-copy)!important;background:var(--admin-surface-raised)!important}
+.owner-body .owner-back:hover{color:var(--admin-ink)!important}
+.owner-body #adminPanel .admin-mobile-nav-toggle{display:none}
+@media(max-width:1080px){
+ .owner-body #adminPanel.admin-panel{grid-template-columns:206px minmax(0,1fr);gap:14px}
+ .owner-body .admin-overview-foot{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+ .owner-body #adminPanel.admin-panel{display:flex;flex-direction:column;padding:14px!important;gap:12px}
+ .owner-body #adminPanel .admin-top{width:100%;flex-wrap:wrap;padding-bottom:12px!important}
+ .owner-body #adminPanel .admin-mobile-nav-toggle{display:flex;align-items:center;width:100%;min-height:50px;border:1px solid var(--admin-line);background:var(--admin-surface-raised);color:var(--admin-ink);border-radius:12px;padding:10px 14px}
+ .owner-body #adminPanel .admin-navigation-rail{display:none;position:static;max-height:none;overflow:visible;width:100%;padding:12px!important}
+ .owner-body #adminPanel .admin-navigation-rail.is-open{display:flex}
+ .owner-body #adminPanel .tab-page{width:100%;min-width:0;padding:clamp(17px,4vw,28px)!important}
+ .owner-body #adminPanel #adminTabList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .owner-body #adminPanel #adminTabList .admin-nav-group-label{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .owner-body .owner-shell{width:calc(100% - 22px);padding-top:78px}
+ .owner-body #adminPanel .admin-top-actions{width:100%;justify-content:space-between}
+ .owner-body .admin-stat{padding:11px}
+ .owner-body .admin-stat small{font-size:.64rem}
+ .owner-body #adminPanel #adminTabList{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){}
+
+/* Consistent text contrast on the dark brand panel in both color modes. */
+.owner-body .auth-aside :is(h2,p,strong,span){color:#fffaf3!important}
+.owner-body .auth-aside .auth-aside-kicker{color:#ffd8ab!important}
+.owner-body .auth-aside .auth-preview-card{border-color:rgb(255 255 255 / .21)!important;background:rgb(0 0 0 / .16)!important}
+.owner-body .auth-aside .auth-preview-row{border-color:rgb(255 255 255 / .15)!important}

@@ -1,0 +1,28 @@
+{
+  "total": 100,
+  "passed": 100,
+  "failed": [],
+  "surfaces": [
+    "public",
+    "owner"
+  ],
+  "viewports": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "palettes": [
+    "wine",
+    "blue",
+    "orange",
+    "solara",
+    "agency"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "method": "Offline Chromium fixtures using actual bundled styles and synthetic skills; Supabase calls mocked"
+}

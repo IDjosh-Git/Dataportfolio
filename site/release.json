@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.09.v16-mint-circuit-3d-loader",
-  "changes": "Sixth published Mint Circuit palette (inspired by ExamHeist design patterns) for public/owner pages; lightweight CSS 3D motion loader across five entry pages; legacy glass-loader overrides removed.",
-  "notes": "Supabase active_palette CHECK safely expanded to include mint without changing current saved selection. Deploy V16 to hosting, then choose Mint Circuit in Owner Studio."
+  "release": "2026.11.13.v24-premium-theme-system",
+  "changes": "V24 shared final theme/contrast layer on all five pages in nine palettes and light/dark; image-first project cards, featured runway and spotlight; premium project inquiry, owner sign-in and password reset",
+  "notes": "Built and regression-tested; not deployed. Does not change active website palette, user mode, database permissions or project records. Legacy source styles retained as compatibility until full route-by-route browser verification."
 }

@@ -1,0 +1,145 @@
+/* Light-mode consistency layer: remove inherited dark/wine leftovers and use the active palette tokens. */
+
+html[data-theme="light"] body:not(.owner-body) {
+  --site-heading: color-mix(in srgb, var(--site-accent) 72%, #1f2933);
+  --site-copy-strong: color-mix(in srgb, var(--site-copy) 86%, #1f2933);
+  color: var(--site-copy) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .hero h1,
+html[data-theme="light"] body:not(.owner-body) main .featured-work-head h2,
+html[data-theme="light"] body:not(.owner-body) main .section-head h2,
+html[data-theme="light"] body:not(.owner-body) main .ai-copy h2,
+html[data-theme="light"] body:not(.owner-body) main .card h3,
+html[data-theme="light"] body:not(.owner-body) main .skill-card h3,
+html[data-theme="light"] body:not(.owner-body) main .why-card h3,
+html[data-theme="light"] body:not(.owner-body) main .process h3,
+html[data-theme="light"] body:not(.owner-body) main .project h3,
+html[data-theme="light"] body:not(.owner-body) main .youtube-card h3,
+html[data-theme="light"] body:not(.owner-body) main .contact-panel h3,
+html[data-theme="light"] body:not(.owner-body) main .industries h3 {
+  color: var(--site-heading) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .hero p,
+html[data-theme="light"] body:not(.owner-body) main .featured-work-head p,
+html[data-theme="light"] body:not(.owner-body) main .section-head p,
+html[data-theme="light"] body:not(.owner-body) main .ai-copy p,
+html[data-theme="light"] body:not(.owner-body) main .card p,
+html[data-theme="light"] body:not(.owner-body) main .card ul,
+html[data-theme="light"] body:not(.owner-body) main .skill-card p,
+html[data-theme="light"] body:not(.owner-body) main .why-card p,
+html[data-theme="light"] body:not(.owner-body) main .process p,
+html[data-theme="light"] body:not(.owner-body) main .project p,
+html[data-theme="light"] body:not(.owner-body) main .youtube-card p,
+html[data-theme="light"] body:not(.owner-body) main .contact-panel p {
+  color: var(--site-copy-strong) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .featured-work,
+html[data-theme="light"] body:not(.owner-body) main .ai-section,
+html[data-theme="light"] body:not(.owner-body) main .quick-strip,
+html[data-theme="light"] body:not(.owner-body) main .section,
+html[data-theme="light"] body:not(.owner-body) main .youtube-section,
+html[data-theme="light"] body:not(.owner-body) main .projects-zone {
+  color: var(--site-copy) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .profile-main h2,
+html[data-theme="light"] body:not(.owner-body) main .profile-main p,
+html[data-theme="light"] body:not(.owner-body) main .highlight-chip strong,
+html[data-theme="light"] body:not(.owner-body) main .summary-float h3,
+html[data-theme="light"] body:not(.owner-body) main .featured-project-content h3,
+html[data-theme="light"] body:not(.owner-body) main .featured-project-content p {
+  color: var(--site-heading) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .profile-main p,
+html[data-theme="light"] body:not(.owner-body) main .highlight-chip span,
+html[data-theme="light"] body:not(.owner-body) main .summary-float p {
+  color: var(--site-copy-strong) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .status-pill,
+html[data-theme="light"] body:not(.owner-body) main .mini-pill,
+html[data-theme="light"] body:not(.owner-body) main .highlight-chip,
+html[data-theme="light"] body:not(.owner-body) main .summary-float .tag,
+html[data-theme="light"] body:not(.owner-body) main .project .chip,
+html[data-theme="light"] body:not(.owner-body) main .project .uploaded-badge,
+html[data-theme="light"] body:not(.owner-body) main .card-no,
+html[data-theme="light"] body:not(.owner-body) main .why-card .num,
+html[data-theme="light"] body:not(.owner-body) main .quick-card .icon {
+  background: var(--site-panel-2) !important;
+  border-color: var(--site-line) !important;
+  color: var(--site-accent) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .quick-card h3,
+html[data-theme="light"] body:not(.owner-body) main .quick-card p,
+html[data-theme="light"] body:not(.owner-body) main .quick-card .icon {
+  color: var(--site-heading) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .project-search,
+html[data-theme="light"] body:not(.owner-body) main .projects-zone .filters,
+html[data-theme="light"] body:not(.owner-body) main .youtube-filter,
+html[data-theme="light"] body:not(.owner-body) main .filter-btn,
+html[data-theme="light"] body:not(.owner-body) main .youtube-search,
+html[data-theme="light"] body:not(.owner-body) main .contact-form input,
+html[data-theme="light"] body:not(.owner-body) main .contact-form textarea,
+html[data-theme="light"] body:not(.owner-body) main .ai-inline-form textarea {
+  background: var(--site-panel) !important;
+  border-color: var(--site-line) !important;
+  color: var(--site-heading) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .project-search::placeholder,
+html[data-theme="light"] body:not(.owner-body) main .youtube-search::placeholder,
+html[data-theme="light"] body:not(.owner-body) main .contact-form input::placeholder,
+html[data-theme="light"] body:not(.owner-body) main .contact-form textarea::placeholder,
+html[data-theme="light"] body:not(.owner-body) main .ai-inline-form textarea::placeholder {
+  color: var(--site-muted) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) footer,
+html[data-theme="light"] body:not(.owner-body) footer .footer-copy,
+html[data-theme="light"] body:not(.owner-body) footer .footer-bottom,
+html[data-theme="light"] body:not(.owner-body) footer .footer-links a {
+  color: var(--site-copy) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) footer .footer-brand strong {
+  color: var(--site-heading) !important;
+}
+
+
+/* Contact CTA correction: the light surface must not keep the old white-on-wine text pair. */
+html[data-theme="light"] body:not(.owner-body) main .cta-card {
+  background: linear-gradient(135deg, var(--site-panel-2), var(--site-panel)) !important;
+  border-color: var(--site-line) !important;
+  color: var(--site-copy) !important;
+  box-shadow: 0 20px 54px color-mix(in srgb, var(--site-accent) 12%, transparent) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .cta-card h2,
+html[data-theme="light"] body:not(.owner-body) main .cta-card .social-caption {
+  color: var(--site-heading) !important;
+  -webkit-text-fill-color: var(--site-heading) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .cta-card p {
+  color: var(--site-copy-strong) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .cta-card .social-link,
+html[data-theme="light"] body:not(.owner-body) main .cta-card .wine-quick-action {
+  background: var(--site-panel) !important;
+  color: var(--site-accent) !important;
+  border-color: var(--site-line) !important;
+}
+
+html[data-theme="light"] body:not(.owner-body) main .cta-card .social-link:hover,
+html[data-theme="light"] body:not(.owner-body) main .cta-card .wine-quick-action:hover {
+  background: var(--site-panel-2) !important;
+  border-color: var(--site-accent) !important;
+}

@@ -1,0 +1,21 @@
+/* Palette-only hero accents retained from the retired pre-2026 navigation layer. */
+/* Final palette accents — kept last so older embedded theme rules cannot reintroduce wine colors. */
+html[data-palette] body:not(.owner-body) main .hero .gradient {
+  background: linear-gradient(104deg, var(--site-accent) 8%, color-mix(in srgb, var(--site-accent) 72%, white) 58%, var(--site-accent) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html[data-palette] body:not(.owner-body) main .hero .eyebrow,
+html[data-palette] body:not(.owner-body) main .eyebrow {
+  color: var(--site-accent) !important;
+}
+
+html[data-palette] body:not(.owner-body) main .hero-art,
+html[data-palette] body:not(.owner-body) main .photo {
+  border-color: var(--site-line) !important;
+  background:
+    radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--site-accent) 26%, transparent), transparent 32%),
+    linear-gradient(145deg, var(--site-panel-2), var(--site-bg)) !important;
+}

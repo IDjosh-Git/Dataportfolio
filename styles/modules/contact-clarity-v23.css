@@ -1,0 +1,62 @@
+/* V23 — Contact panel refinement. All colors follow the currently selected palette. */
+/* Remove the layered tinted overlay below the displayed email address. */
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-email-card {
+  background: var(--site-panel) !important;
+  background-image: none !important;
+  border: 1px solid color-mix(in srgb, var(--site-ink) 17%, var(--site-panel)) !important;
+  box-shadow: 0 12px 34px rgb(var(--site-shadow-rgb) / .11) !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-email-card:hover {
+  box-shadow: 0 18px 42px rgb(var(--site-shadow-rgb) / .17) !important;
+}
+/* Present the email directly on the card surface without an inset overlay. */
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-email-address {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--site-ink) !important;
+}
+/* A recognizable envelope icon and separate external-action indicator. */
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-email-icon {
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--site-accent) 13%, var(--site-panel)) !important;
+  color: var(--site-accent) !important;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 28%, transparent);
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-email-icon .social-icon {
+  width: 25px; height: 25px;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-email-card__foot .contact-email-action-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; flex: 0 0 auto;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--site-accent) 12%, var(--site-panel));
+  color: var(--site-accent);
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-email-action-icon svg {
+  width: 17px; height: 17px;
+}
+/* Visible but refined borders for all message fields, including email and textarea. */
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form :is(input:not([type="hidden"]), textarea) {
+  border: 1.5px solid color-mix(in srgb, var(--site-ink) 36%, var(--site-panel)) !important;
+  background-color: var(--site-field) !important;
+  box-shadow: 0 1px 2px rgb(var(--site-shadow-rgb) / .04) !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form :is(input, textarea):hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--site-ink) 55%, var(--site-panel)) !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form :is(input, textarea):focus-visible {
+  border-color: var(--site-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-accent) 20%, transparent) !important;
+  outline: 2px solid transparent !important;
+  outline-offset: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form :is(input, textarea) {
+    transition: none !important;
+  }
+}
