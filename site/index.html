@@ -28,7 +28,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=ae07e068c6d2" />
+<link rel="stylesheet" href="portfolio-home.css?v=b23585637b45" />
 
 
 
@@ -257,18 +257,38 @@
   <div class="solara-runway-intro"><span class="solara-section-tag">01 / FEATURED WORK</span><h3>Work that tells the <em>whole story.</em></h3><p>Selected dashboards and analytics projects, presented as immersive case studies. Open any project to explore its full details.</p></div>
   <div class="solara-runway-shell"><aside class="solara-project-rail" aria-label="Featured project progress"><span class="solara-rail-label">SELECTED WORK</span><strong><span id="solaraActiveNumber">01</span> <span class="solara-rail-slash">/</span> <span id="solaraProjectTotal">04</span></strong><div class="solara-rail-progress" id="solaraRailProgress"></div><span class="solara-rail-hint">SCROLL TO EXPLORE ↓</span></aside><div class="solara-runway-list" id="solaraRunwayList"><p class="solara-loading">Loading featured projects…</p></div></div>
 </div>
-<div class="project-toolbar reveal">
-<div class="toolbar-label" hidden aria-hidden="true">FILTER YOUR VIEW <span>↘</span></div>
-<div class="filters" role="group" aria-label="Filter projects by type">
-<button type="button" class="filter-btn active" data-filter="all" data-site-copy="projectTools.all">All</button>
-<button type="button" class="filter-btn" data-filter="dashboard" data-site-copy="projectTools.dashboards">Dashboards</button>
-<button type="button" class="filter-btn" data-filter="analysis" data-site-copy="projectTools.analysis">Analysis</button>
-<button type="button" class="filter-btn" data-filter="report" data-site-copy="projectTools.reports">Reports</button>
-</div>
-<label class="project-search" for="projectSearch">
-<span aria-hidden="true" class="search-glyph">⌕</span>
-<input aria-label="Search portfolio projects" autocomplete="off" id="projectSearch" placeholder="Search projects or tools…" type="search"/>
-</label>
+<div class="project-toolbar reveal" aria-label="Explore and filter portfolio projects">
+  <div class="project-toolbar-top">
+    <div class="project-toolbar-heading">
+      <span class="project-toolbar-eyebrow"><span class="project-toolbar-pulse" aria-hidden="true"></span> PROJECT DISCOVERY</span>
+      <strong>Find your next case study</strong>
+      <p>Browse curated work, or search by project name and tool.</p>
+    </div>
+    <span class="project-toolbar-monogram" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 17h7m-3.5-3.5v7"/></svg>
+    </span>
+  </div>
+  <div class="project-toolbar-controls">
+    <div class="project-filter-field">
+      <span class="project-control-caption" id="projectCategoryLabel">Categories</span>
+      <div class="filters" role="group" aria-labelledby="projectCategoryLabel">
+        <button type="button" class="filter-btn active" data-filter="all" data-site-copy="projectTools.all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="dashboard" data-site-copy="projectTools.dashboards" aria-pressed="false">Dashboards</button>
+        <button type="button" class="filter-btn" data-filter="analysis" data-site-copy="projectTools.analysis" aria-pressed="false">Analysis</button>
+        <button type="button" class="filter-btn" data-filter="report" data-site-copy="projectTools.reports" aria-pressed="false">Reports</button>
+      </div>
+    </div>
+    <div class="project-search-field">
+      <span class="project-control-caption">Search library</span>
+      <div class="project-search-wrap">
+        <label class="project-search" for="projectSearch">
+          <svg class="search-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.75" cy="10.75" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input aria-label="Search portfolio projects" autocomplete="off" id="projectSearch" placeholder="Project title, tools, keywords..." type="search"/>
+        </label>
+        <button type="button" id="projectSearchClear" class="project-search-clear" aria-label="Clear project search" hidden><span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+  </div>
 </div>
 <div class="project-results-bar"><p aria-live="polite" class="project-result-count" id="projectResultCount" role="status"></p><button type="button" class="project-reset-inline" id="projectResetInline">Reset filters <span aria-hidden="true">↺</span></button></div>
 <div class="project-empty" hidden="" id="projectEmpty">
@@ -277,7 +297,6 @@
 <button class="btn btn-secondary" data-site-copy="projectTools.reset" id="clearProjectSearch" type="button">Show all projects</button>
 </div>
 <p class="portfolio-data-notice" id="projectDataNotice" role="status" hidden>Showing saved portfolio entries because live updates are unavailable. <button type="button" id="retryProjectLoad">Retry loading</button></p>
-<p class="project-data-context">Figures and dates in project summaries describe the published portfolio datasets, not independently verified live business outcomes. Individual case studies note where data provenance is unavailable.</p>
 <div class="projects-grid" id="publicProjectsGrid">
 <article class="project reveal" data-category="dashboard" data-project-id="e80638f6-e739-4a74-a29a-7966a99c11cb" data-static-title="DealDeck Sales Performance">
 <div class="project-cover"><strong>DealDeck Sales Performance</strong></div>
@@ -696,11 +715,6 @@
 <span class="eyebrow" data-site-copy="contactForm.label">SEND A MESSAGE</span>
 <h3 data-site-copy="contactForm.title">Tell me about your project.</h3>
 <p data-site-copy="contactForm.subtitle">Send a message without leaving this website. Share what you need help with, the timeline, and how I can reach you.</p>
-<div class="contact-brief-guide" aria-label="What to include in your project inquiry">
-  <div><span class="contact-brief-step" aria-hidden="true">01</span><span><strong>The challenge</strong><small>What needs to improve or be built?</small></span></div>
-  <div><span class="contact-brief-step" aria-hidden="true">02</span><span><strong>The outcome</strong><small>What would a successful result look like?</small></span></div>
-  <div><span class="contact-brief-step" aria-hidden="true">03</span><span><strong>The timeline</strong><small>Any deadline or important milestone?</small></span></div>
-</div>
 <p class="contact-note" data-site-copy="contactForm.note">The form sends your message to my inbox when the email service is configured. No account required.</p>
 </div>
 <form class="contact-form" id="contactForm" novalidate="">
@@ -1752,7 +1766,15 @@
         const isFiltered = Boolean((projectSearch?.value || "").trim()) ||
           !document.querySelector('.filter-btn[data-filter="all"]')?.classList.contains("active");
         if (reset) reset.hidden = !isFiltered;
+        const clearSearch = document.getElementById("projectSearchClear");
+        if (clearSearch) clearSearch.hidden = !(projectSearch?.value || "").trim();
       }
+      document.getElementById("projectSearchClear")?.addEventListener("click", function () {
+        if (!projectSearch) return;
+        projectSearch.value = "";
+        projectSearch.dispatchEvent(new Event("input", { bubbles: true }));
+        projectSearch.focus();
+      });
       document.getElementById("projectResetInline")?.addEventListener("click", function () {
         document.getElementById("clearProjectSearch")?.click();
       });
