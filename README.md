@@ -1,12 +1,16 @@
 # Portfolio
 
+## Current release
+
+**Portfolio V33** — the Professional Profile uses a distinct editorial running-experience label from Home, both derived from the same verified start date. The direct-email section is followed by a borderless premium enquiry layout. See `PORTFOLIO_V33_PROFILE_CONTACT_RELEASE_NOTES.md` for changes and testing limits.
+
 ## Build and deploy
 
 Run `npm run build`. Vercel serves `public/`; Netlify serves the generated `site/` mirror. The build bundles styles, fingerprints local assets, synchronizes the mirror and validates the site.
 
 ## Edit the design
 
-The five maintained stylesheets are in `styles/pages/`, one per page type. Edit those sources and rebuild; do not edit generated CSS in `public/` or `site/`. Shared theme rules remain in each page stylesheet so existing palette and light/dark settings keep working.
+The five primary page stylesheets are in `styles/pages/`, one per page type. The final scoped design refinements are in `styles/shared/` and listed in `styles/manifest.json`. Edit those sources and rebuild; do not edit generated CSS in `public/` or `site/`. Shared theme rules remain in each page stylesheet so existing palette and light/dark settings keep working.
 
 ## Features and setup
 

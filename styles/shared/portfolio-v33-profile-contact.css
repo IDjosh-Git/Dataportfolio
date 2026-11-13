@@ -1,0 +1,324 @@
+/* V33 – experience editorial type + borderless, palette-aware project enquiry.
+   This source layer intentionally follows V24/V32 and owns only the affected
+   public components. No hard-coded black slab or theme-specific colour. */
+
+/* A distinguished Professional Profile layout; the homepage retains its
+   abbreviated running-years statistic. Both use the same saved source date. */
+html[data-theme][data-palette] body:not(.owner-body) main #profile .profile-item--experience {
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate;
+  padding:clamp(24px,2.6vw,34px)!important;
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--site-accent) 6%,var(--site-panel)) 0%,
+    var(--site-panel) 72%)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #profile .profile-item--experience>strong {
+  font:780 clamp(1.65rem,2.4vw,2.45rem)/1.1 'Space Grotesk',Inter,sans-serif!important;
+  letter-spacing:-.055em!important;
+  color:var(--site-ink)!important;
+  -webkit-text-fill-color:var(--site-ink)!important;
+  margin:12px 0 9px!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #profile #profileExperienceNote {
+  font-size:.83rem!important;
+  color:var(--site-copy)!important;
+  -webkit-text-fill-color:var(--site-copy)!important;
+  line-height:1.5!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #profile .profile-item--experience::after {
+  width:38px;height:4px;border-radius:99px;
+  background:var(--site-accent)!important;
+  opacity:.88;
+}
+
+/* The entire section UNDER the direct-email card now sits on the page itself,
+   with no black box, enclosing border, pseudo-overlay or block shadow. */
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel {
+  display:grid!important;
+  grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr)!important;
+  align-items:start!important;
+  gap:clamp(32px,5vw,88px)!important;
+  margin-top:clamp(42px,6vw,82px)!important;
+  padding:0!important;
+  background:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  overflow:visible!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel::before,
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel::after {
+  content:none!important;
+  display:none!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel-copy {
+  padding:clamp(12px,1.8vw,26px) 0 0!important;
+  gap:0!important;
+  max-width:540px;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel-copy .eyebrow {
+  background:color-mix(in srgb,var(--site-accent) 11%,transparent)!important;
+  border:0!important;
+  border-radius:99px!important;
+  color:var(--site-ink)!important;
+  -webkit-text-fill-color:var(--site-ink)!important;
+  padding:10px 15px!important;
+  font-size:.71rem!important;
+  font-weight:760!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel-copy h3 {
+  font:750 clamp(2.6rem,5vw,4.9rem)/1.035 'Space Grotesk',Inter,sans-serif!important;
+  letter-spacing:-.065em!important;
+  max-width:12ch!important;
+  text-wrap:balance;
+  margin:30px 0 23px!important;
+  color:var(--site-ink)!important;
+  -webkit-text-fill-color:var(--site-ink)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel-copy > p:not(.contact-note) {
+  max-width:42ch!important;
+  margin:0 0 24px!important;
+  color:var(--site-copy)!important;
+  -webkit-text-fill-color:var(--site-copy)!important;
+  font-size:1rem!important;
+  line-height:1.8!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-brief-guide {
+  display:grid!important;
+  gap:3px!important;
+  width:100%!important;
+  max-width:480px!important;
+  margin:8px 0 22px!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-brief-guide > div {
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr)!important;
+  gap:15px!important;
+  align-items:center!important;
+  padding:12px 0!important;
+  border:0!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-brief-step {
+  display:grid;place-items:center;
+  width:40px;height:40px;
+  border:0!important;
+  border-radius:13px!important;
+  background:color-mix(in srgb,var(--site-accent) 11%,var(--site-panel-2))!important;
+  color:var(--site-ink)!important;
+  font-size:.78rem;font-weight:800;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-brief-guide strong {
+  display:block;margin:0 0 3px!important;
+  color:var(--site-ink)!important;
+  font-size:.89rem!important;
+  line-height:1.45!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-brief-guide small {
+  display:block;
+  color:var(--site-copy)!important;
+  font-size:.81rem!important;
+  line-height:1.5!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-note {
+  display:block!important;
+  max-width:46ch!important;
+  margin:16px 0 0!important;
+  padding:13px 0!important;
+  background:transparent!important;
+  color:var(--site-copy)!important;
+  -webkit-text-fill-color:var(--site-copy)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:.78rem!important;
+  line-height:1.65!important;
+}
+
+/* Premium editorial form: no enclosing dark background or outer border.
+   Hierarchy comes from spacing, a gentle colour wash, and tactile inputs. */
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm {
+  position:relative!important;
+  isolation:isolate;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:clamp(18px,2.3vw,24px)!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:clamp(22px,3.2vw,38px)!important;
+  background:linear-gradient(155deg,
+    color-mix(in srgb,var(--site-accent) 6%,transparent),
+    transparent 49%)!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:clamp(20px,2.8vw,32px)!important;
+  box-shadow:0 22px 65px rgb(var(--site-shadow-rgb) / .08)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  color:var(--site-ink)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm::before,
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm::after {content:none!important;display:none!important;}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form__intro {margin:0 0 3px!important;}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form__eyebrow {
+  display:inline-flex;align-items:center;gap:9px;
+  font:790 .72rem/1.3 Inter,system-ui,sans-serif;
+  letter-spacing:.15em;color:var(--site-ink)!important;
+  -webkit-text-fill-color:var(--site-ink)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form__dot {
+  display:inline-block;width:9px;height:9px;flex:none;
+  border-radius:50%;background:var(--site-accent);
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--site-accent) 14%,transparent);
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form__intro h4 {
+  font:740 clamp(1.45rem,2.3vw,2.25rem)/1.15 'Space Grotesk',Inter,sans-serif;
+  letter-spacing:-.045em;
+  margin:17px 0 8px;
+  color:var(--site-ink)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form__intro p {
+  margin:0;
+  font-size:.88rem;
+  line-height:1.6;
+  color:var(--site-copy)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm .contact-row {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(12px,1.7vw,20px)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm label {
+  display:flex!important;flex-direction:column!important;
+  gap:10px!important;min-width:0!important;
+  color:var(--site-ink)!important;
+  -webkit-text-fill-color:var(--site-ink)!important;
+  font:740 .79rem/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:.01em!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm :is(input:not([type="hidden"]),textarea) {
+  box-sizing:border-box!important;
+  min-height:56px!important;
+  width:100%!important;
+  padding:15px 17px!important;
+  border:1px solid var(--site-line-strong)!important;
+  border-radius:14px!important;
+  color:var(--site-ink)!important;
+  -webkit-text-fill-color:var(--site-ink)!important;
+  caret-color:var(--site-accent);
+  background:var(--site-field)!important;
+  box-shadow:0 2px 4px rgb(var(--site-shadow-rgb) / .035)!important;
+  font:520 1rem/1.5 Inter,system-ui,sans-serif!important;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease,background-color .2s ease!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm :is(input,textarea)::placeholder {
+  color:var(--site-muted)!important;
+  -webkit-text-fill-color:var(--site-muted)!important;
+  opacity:1!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm :is(input,textarea):hover:not(:disabled) {
+  border-color:color-mix(in srgb,var(--site-accent) 46%,var(--site-line-strong))!important;
+  box-shadow:0 5px 15px rgb(var(--site-shadow-rgb) / .08)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm :is(input,textarea):focus-visible {
+  border-color:var(--site-accent)!important;
+  outline:2px solid transparent!important;
+  outline-offset:0!important;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--site-accent) 20%,transparent),0 9px 23px rgb(var(--site-shadow-rgb) / .11)!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm textarea {
+  min-height:154px!important;
+  max-height:450px;
+  resize:vertical!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm .contact-submit-row {
+  display:flex!important;
+  gap:16px!important;align-items:center!important;
+  flex-wrap:wrap!important;
+  padding-top:2px!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactSubmit {
+  display:inline-flex!important;
+  justify-content:center!important;align-items:center!important;
+  gap:10px!important;min-height:55px!important;
+  padding:14px 25px!important;
+  border:0!important;border-radius:13px!important;
+  background:var(--site-accent)!important;
+  color:var(--site-on-accent)!important;
+  -webkit-text-fill-color:var(--site-on-accent)!important;
+  box-shadow:0 12px 24px color-mix(in srgb,var(--site-accent) 20%,transparent)!important;
+  font-weight:800!important;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactSubmit:hover:not(:disabled) {
+  transform:translateY(-2px)!important;
+  box-shadow:0 18px 30px color-mix(in srgb,var(--site-accent) 27%,transparent)!important;
+  filter:brightness(1.07);
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact #contactSubmit:focus-visible {outline:3px solid var(--site-ink)!important;outline-offset:4px!important;}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-status,
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-fallback {
+  color:var(--site-copy)!important;
+  -webkit-text-fill-color:var(--site-copy)!important;
+  font-size:.78rem!important;line-height:1.6!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-fallback {
+  border:0!important;
+  border-top:1px solid var(--site-line)!important;
+  padding:17px 0 0!important;
+  margin:2px 0 0!important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-fallback a {
+  color:var(--site-ink)!important;
+  -webkit-text-fill-color:var(--site-ink)!important;
+  text-decoration:underline!important;
+  text-decoration-color:var(--site-accent)!important;
+  text-decoration-thickness:2px!important;
+  text-underline-offset:4px!important;
+}
+@media(max-width:900px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:clamp(18px,4vw,34px)!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel-copy {
+    max-width:none!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel-copy h3 {
+    max-width:17ch!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-brief-guide {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    max-width:none!important;gap:14px!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-brief-guide > div {
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  }
+}
+@media(max-width:620px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-panel {margin-top:42px!important;}
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-brief-guide {grid-template-columns:minmax(0,1fr)!important;gap:3px!important;}
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-brief-guide > div {
+    display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;align-items:center!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm {
+    padding:18px 0!important;
+    box-shadow:none!important;
+    background:none!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm .contact-row {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:18px!important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #contact #contactSubmit {width:100%!important;}
+  html[data-theme][data-palette] body:not(.owner-body) main #contact .contact-submit-row {align-items:stretch!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme][data-palette] body:not(.owner-body) main #contact #contactForm :is(input,textarea),
+  html[data-theme][data-palette] body:not(.owner-body) main #contact #contactSubmit {transition:none!important;transform:none!important;}
+}

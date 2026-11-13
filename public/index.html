@@ -28,7 +28,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=b23585637b45" />
+<link rel="stylesheet" href="portfolio-home.css?v=016426db175b" />
 
 
 
@@ -523,7 +523,7 @@
 <div class="profile-grid">
 <article class="profile-item reveal"><span>Professional Title</span><strong id="profileProfessionalTitle">Loading professional title…</strong></article>
 <article class="profile-item reveal"><span>Location</span><strong id="profileLocation">Loading…</strong></article>
-<article class="profile-item profile-item--experience reveal"><span>Experience</span><strong id="profileExperience">Since 2025</strong><small id="profileExperienceNote">Exact start date not confirmed.</small></article>
+<article class="profile-item profile-item--experience reveal"><span>Experience</span><strong id="profileExperience">Since 2025</strong><small id="profileExperienceNote">Experience is calculated from the published start date.</small></article>
 <article class="profile-item profile-item--credential reveal"><span>Certification</span><strong id="profileCertification">DataDNA Analysis Certificate</strong><small>Published portfolio credential</small></article>
 <article class="profile-item reveal"><span>Education</span><strong id="profileEducation">Bachelor of Social Work</strong></article>
 </div>
@@ -715,9 +715,19 @@
 <span class="eyebrow" data-site-copy="contactForm.label">SEND A MESSAGE</span>
 <h3 data-site-copy="contactForm.title">Tell me about your project.</h3>
 <p data-site-copy="contactForm.subtitle">Send a message without leaving this website. Share what you need help with, the timeline, and how I can reach you.</p>
-<p class="contact-note" data-site-copy="contactForm.note">The form sends your message to my inbox when the email service is configured. No account required.</p>
+<div class="contact-brief-guide" aria-label="How to start your project">
+  <div><span class="contact-brief-step" aria-hidden="true">01</span><span><strong>Outline your goal</strong><small>What problem should this project solve?</small></span></div>
+  <div><span class="contact-brief-step" aria-hidden="true">02</span><span><strong>Share the essentials</strong><small>Describe the scope, tools and priorities.</small></span></div>
+  <div><span class="contact-brief-step" aria-hidden="true">03</span><span><strong>Start the conversation</strong><small>Send your brief and make the next step easier.</small></span></div>
+</div>
+<p class="contact-note" data-site-copy="contactForm.note">No account needed. Direct delivery depends on the configured email service; otherwise the form opens your email app.</p>
 </div>
 <form class="contact-form" id="contactForm" novalidate="">
+<div class="contact-form__intro">
+  <span class="contact-form__eyebrow"><span class="contact-form__dot" aria-hidden="true"></span> YOUR PROJECT BRIEF</span>
+  <h4>Start with a few details.</h4>
+  <p>Tell me what you have in mind.</p>
+</div>
 <div class="contact-row">
 <label>Full name <input autocomplete="name" id="contactName" maxlength="90" name="name" placeholder="Your name" required=""/></label>
 <label>Email address <input autocomplete="email" id="contactEmail" maxlength="254" name="email" placeholder="you@example.com" required="" type="email"/></label>
@@ -796,7 +806,7 @@
 <small class="ai-privacy">AI answers use public portfolio information and general analytics knowledge. Please do not share sensitive information.</small>
 </section>
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
-<script src="experience-years.js?v=f7f05f00b688"></script>
+<script src="experience-years.js?v=0205a51df0f6"></script>
 <script src="skills-taxonomy.js?v=de83c938a105"></script>
 <script>
     (function () {

@@ -35,7 +35,8 @@ test('all selected themes inherit the compact three-column image-first gallery',
   assert.match(css,/article\.project:focus-within/);
 });
 test('final CSS layers use theme-aware contrasting ink and surfaces',()=>{
-  assert.deepEqual(manifest.shared_final_layers,['portfolio-v24-premium-system.css','portfolio-v32-gallery-refinement.css']);
+  assert.deepEqual(manifest.shared_final_layers.slice(0,2),['portfolio-v24-premium-system.css','portfolio-v32-gallery-refinement.css']);
+  assert.equal(manifest.shared_final_layers.at(-1),'portfolio-v33-profile-contact.css');
   assert.ok(published.indexOf('Portfolio V32')>published.indexOf('Portfolio V24'));
   assert.match(css,/background:var\(--site-ink\)!important;background-image:none!important/);
   assert.match(css,/color:var\(--site-panel\)!important;-webkit-text-fill-color:var\(--site-panel\)!important/);

@@ -44,16 +44,31 @@
     const suffix=today===lastAnniversary?'':'+';
     return {value:`${years} ${years===1?'year':'years'}${suffix}`,detail:`Professional experience from ${start}; ${years} completed ${years===1?'year':'years'}.`};
   }
+  // A distinct editorial label for the Profile card, backed by the identical
+  // verified start date and running-years calculation used by Home quick stats.
+  function professionalDisplay(start,experienceText,now=new Date()){
+    const running=runningDisplay(start,experienceText,now);
+    const years=completeYears(start,now);
+    if(years===null||years<1)return running;
+    const afterAnniversary=running.value.endsWith('+');
+    const unit=years===1?'year':'years';
+    const date=readDate(start);
+    const monthYear=new Intl.DateTimeFormat('en',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(date.year,date.month-1,date.day)));
+    return {
+      value:afterAnniversary?`Over ${years} ${unit}`:`${years} full ${unit}`,
+      detail:`Since ${monthYear} · ongoing`,
+    };
+  }
   let current={startDate:null,experienceText:'2025 till date'};
   const element=()=>root.document?.getElementById('profileExperience');
   function render(profile){
     if(profile)current={startDate:profile.startDate??profile.experience_start_date??null,experienceText:profile.experienceText??profile.experience_text??''};
-    const result=display(current.startDate,current.experienceText);
+    const result=professionalDisplay(current.startDate,current.experienceText);
     const el=element();if(el){el.textContent=result.value;el.title=result.detail;el.setAttribute('aria-label',`Experience: ${result.value}. ${result.detail}`)}
     const note=root.document?.getElementById('profileExperienceNote');if(note)note.textContent=result.detail;
     return result;
   }
-  const api={readDate,completeYears,display,runningDisplay,render};
+  const api={readDate,completeYears,display,runningDisplay,professionalDisplay,render};
   root.PortfolioExperience=api;
   if(root.document){
     if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>render(),{once:true});else render();
