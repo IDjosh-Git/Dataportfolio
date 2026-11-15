@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.15.v34-portfolio-clarity",
-  "changes": "Sentence-aware hero introduction, verified start-year hero statistic, curated project gallery with exhaustive search and filters, one restrained hover/focus interaction, and simplified hero decoration.",
-  "notes": "Based on Portfolio V33. No database migration. Existing brand palettes and light/dark settings retained; build before deployment."
+  "release": "2026.11.15.v36-ai-panel",
+  "changes": "Full-screen borderless mobile AI chat with visual-viewport keyboard handling, taller desktop/tablet window, scroll-contained conversation, and accessible green/grey service status dot.",
+  "notes": "Based on Portfolio V35. No database migration or admin-edit changes. Build before deployment."
 }

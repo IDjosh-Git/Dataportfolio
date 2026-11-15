@@ -28,7 +28,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=48047a8b9eeb" />
+<link rel="stylesheet" href="portfolio-home.css?v=6e33e6207d8d" />
 
 
 
@@ -679,7 +679,7 @@
 </div>
 <form class="ai-inline-form" id="aiInlineForm">
 <label for="aiInlineInput">Your question</label>
-<textarea autocomplete="off" id="aiInlineInput" maxlength="800" name="question" placeholder="Ask anything about the portfolio…" required="" rows="3"></textarea>
+<textarea autocomplete="off" id="aiInlineInput" maxlength="800" name="question" placeholder="Ask anything about the portfolio…" required="" rows="1"></textarea>
 <div aria-label="Suggested questions" class="ai-autocomplete" hidden="" id="aiInlineAutocomplete" role="listbox"></div>
 <div class="ai-inline-actions">
 <span>Enter to send · Shift + Enter for a new line</span>
@@ -789,19 +789,20 @@
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 2.5 14 9l6.5 3-6.5 3-2 6.5L9 15l-6.5-3L9 9z"></path><path d="m19 3 .6 2.4L22 6l-2.4.6L19 9l-.6-2.4L16 6l2.4-.6z"></path></svg>
 <span class="ai-launcher-label" data-site-copy="ai.launcherLabel">Ask my AI</span>
 </button>
-<section aria-label="Portfolio assistant" aria-modal="false" class="ai-window" hidden="" id="aiWindow" role="dialog">
+<section aria-label="Portfolio assistant" aria-modal="false" class="ai-window" hidden="" id="aiWindow" role="dialog" tabindex="-1">
 <div class="ai-window-head">
 <span aria-hidden="true" class="ai-orb">✳</span>
-<div class="ai-title"><strong data-site-copy="ai.chatTitle">Ask about this portfolio</strong><small id="aiMode" role="status">Checking assistant…</small></div>
+<div class="ai-title"><strong data-site-copy="ai.chatTitle">Ask about this portfolio</strong><small class="ai-availability" id="aiMode" data-state="checking" role="status" aria-label="Checking AI availability" title="Checking AI availability"><span class="sr-only">Checking AI availability</span></small></div>
 <button aria-label="Clear conversation" class="ai-clear" id="aiClear" title="Clear conversation" type="button">↺</button>
 <button aria-label="Close assistant" class="ai-close" id="aiClose" type="button">✕</button>
 </div>
-<div aria-live="polite" aria-relevant="additions text" class="ai-stream" id="aiStream" role="log"></div>
+<div aria-live="polite" aria-relevant="additions text" class="ai-stream" id="aiStream" role="log">
 <div aria-label="Sample questions" class="ai-chiprow" id="aiSuggestionRow"></div>
+</div>
 <div aria-label="Suggested questions" class="ai-autocomplete ai-autocomplete-chat" hidden="" id="aiChatAutocomplete" role="listbox"></div>
 <form class="ai-compose" id="aiForm">
 <label class="sr-only" for="aiInput">Your question</label>
-<textarea id="aiInput" maxlength="800" placeholder="Ask about a project or skill…" required="" rows="2"></textarea>
+<textarea id="aiInput" maxlength="800" placeholder="Ask about a project or skill…" required="" rows="1"></textarea>
 <button aria-label="Send message" class="ai-send" id="aiSend" type="submit">↗</button>
 </form>
 <small class="ai-privacy">AI answers use public portfolio information and general analytics knowledge. Please do not share sensitive information.</small>
@@ -1173,7 +1174,11 @@
           // Only repeat a teaching credential when the saved biography confirms it.
           const teaching = /Zen Analytics Hub/i.test(source) && /co[- ]lead|facilitator|instructor/i.test(source);
           const specialist = /semantic model/i.test(source) && /\bDAX\b/i.test(source);
-          supportingFact.textContent = teaching ? 'Teaching & mentoring · Zen Analytics Hub' : specialist ? 'Specialty · Semantic models & DAX' : '';
+          const copy = profile.site_copy && typeof profile.site_copy === 'object' && !Array.isArray(profile.site_copy) ? profile.site_copy : {};
+          const mode = copy['homepage.profileSupportingMode'];
+          const custom = typeof copy['homepage.profileSupportingFact'] === 'string' ? copy['homepage.profileSupportingFact'].trim() : '';
+          const automatic = teaching ? 'Teaching & mentoring · Zen Analytics Hub' : specialist ? 'Specialty · Semantic models & DAX' : '';
+          supportingFact.textContent = mode === 'hidden' ? '' : mode === 'custom' ? custom : automatic;
           supportingFact.hidden = !supportingFact.textContent;
         }
         const heroBio = document.getElementById("heroBio");
@@ -1927,7 +1932,7 @@
 <script defer src="portfolio-qa.js?v=321a658ae819"></script>
 <script defer src="portfolio-ai-api.js?v=3484ec66db5d"></script>
 <script defer src="portfolio-ai-format.js?v=b71441069a52"></script>
-<script defer="" src="portfolio-chat.js?v=7a096070d0b5"></script>
+<script defer="" src="portfolio-chat.js?v=358b5308ed9d"></script>
 <script defer="" src="contact.js?v=5aa6b445e57c"></script>
 <script src="about-showcase.js?v=de18674bb226" defer></script>
 <script defer src="solara-exact-layout.js?v=8798fc022c7f"></script>

@@ -4,8 +4,53 @@
  const launcher=$('aiLauncher'),panel=$('aiWindow'),close=$('aiClose'),stream=$('aiStream'),input=$('aiInput'),form=$('aiForm'),send=$('aiSend'),mode=$('aiMode');
  if(!launcher||!panel||!stream||!input||!form)return;
 
+ // Keep both entry fields one-column and grow only as text requires.
+ // Cap their height to preserve the visible conversation when the keyboard opens.
+ function autoSizeQuestion(field){
+  if(!field)return;
+  field.style.height='auto';
+  const limit=field.id==='aiInput'
+   ? Math.min(154,Math.max(60,Math.round((window.visualViewport?.height||innerHeight)*.25)))
+   : 180;
+  const natural=Math.max(field.id==='aiInput'?46:52,field.scrollHeight);
+  field.style.height=Math.min(limit,natural)+'px';
+  field.style.overflowY=natural>limit?'auto':'hidden';
+ }
+ function installAutoSizing(field){
+  if(!field)return;
+  field.addEventListener('input',()=>autoSizeQuestion(field));
+  autoSizeQuestion(field);
+ }
+
  const history=[];
  let busy=false,enabled=false;
+ const smallScreen=()=>window.matchMedia('(max-width: 760px)').matches;
+ let savedScrollY=0;
+ function setAvailability(state,description){
+  enabled=state==='active';
+  if(!mode)return;
+  const label=description||(enabled?'AI service available':'AI service unavailable; portfolio guide available');
+  mode.dataset.state=state;
+  mode.setAttribute('aria-label',label);
+  mode.title=label;
+  const accessibleText=mode.querySelector('.sr-only');
+  if(accessibleText)accessibleText.textContent=label;
+ }
+ function syncVisibleViewport(){
+  if(panel.hidden||!smallScreen()){
+   panel.style.removeProperty('--ai-visible-height');
+   panel.style.removeProperty('--ai-visible-top');
+   return;
+  }
+  // The visual viewport shrinks when a virtual keyboard opens. Match the
+  // panel to that viewport so the fixed composer never sits underneath it.
+  const viewport=window.visualViewport;
+  const visibleHeight=Math.max(180,Math.round(viewport?.height||window.innerHeight));
+  const visibleTop=Math.round(viewport?.offsetTop||0);
+  panel.style.setProperty('--ai-visible-height',visibleHeight+'px');
+  panel.style.setProperty('--ai-visible-top',visibleTop+'px');
+ }
+
 
  const QUESTION_LIBRARY=[
   {category:'About',popular:true,text:'What does the portfolio owner do?'},
@@ -93,15 +138,56 @@
   stream.appendChild(n);
   stream.scrollTop=stream.scrollHeight;
  }
- function open(){panel.hidden=false;document.body.classList.add('ai-chat-open');launcher.setAttribute('aria-expanded','true');input.focus({preventScroll:true});}
- function hide(){panel.hidden=true;document.body.classList.remove('ai-chat-open');launcher.setAttribute('aria-expanded','false');launcher.focus({preventScroll:true});}
+ function open(){
+  if(!panel.hidden)return;
+  savedScrollY=window.scrollY;
+  panel.hidden=false;
+  if(smallScreen())document.body.style.setProperty('--ai-page-scroll',-savedScrollY+'px');
+  document.body.classList.add('ai-chat-open');
+  panel.setAttribute('aria-modal',String(smallScreen()));
+  launcher.setAttribute('aria-expanded','true');
+  syncVisibleViewport();
+  // Opening a mobile chat should not unexpectedly summon the keyboard.
+  (smallScreen()?panel:input).focus({preventScroll:true});
+ }
+ function hide(){
+  if(panel.hidden)return;
+  input.blur();
+  panel.hidden=true;
+  document.body.classList.remove('ai-chat-open');
+  document.body.style.removeProperty('--ai-page-scroll');
+  launcher.setAttribute('aria-expanded','false');
+  syncVisibleViewport();
+  if(smallScreen())window.scrollTo({top:savedScrollY,behavior:'instant'});
+  launcher.focus({preventScroll:true});
+ }
+ window.visualViewport?.addEventListener('resize',syncVisibleViewport);
+ window.visualViewport?.addEventListener('scroll',syncVisibleViewport);
+ window.addEventListener('resize',syncVisibleViewport);
+
  launcher.addEventListener('click',()=>panel.hidden?open():hide());
  close?.addEventListener('click',hide);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)hide();});
+ document.addEventListener('keydown',e=>{
+  if(panel.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();hide();return;}
+  if(e.key==='Tab'&&smallScreen()){
+   const controls=[...panel.querySelectorAll('button:not([disabled]),textarea:not([disabled]),a[href]')]
+    .filter(el=>!el.hidden&&el.getClientRects().length>0);
+   if(!controls.length){e.preventDefault();panel.focus({preventScroll:true});return;}
+   const first=controls[0],last=controls[controls.length-1];
+   if(e.shiftKey&&(document.activeElement===first||document.activeElement===panel)){
+    e.preventDefault();last.focus({preventScroll:true});
+   }else if(!e.shiftKey&&(document.activeElement===last||document.activeElement===panel)){
+    e.preventDefault();first.focus({preventScroll:true});
+   }
+  }
+ });
  $('aiClear')?.addEventListener('click',()=>{
   history.length=0;
+  const suggestionRow=$('aiSuggestionRow');
   stream.replaceChildren();
   bubble('Hello! I’m the portfolio assistant. Ask me about the portfolio owner’s background, published projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to get in touch.','bot');
+  if(suggestionRow)stream.appendChild(suggestionRow);
  });
 
  const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
@@ -266,17 +352,17 @@
   if(busy)return;
   const q=String(question||'').trim();
   if(!q){
-   mode.textContent='Enter a question before sending.';
+   note('Please enter a question before sending.');
    if(inlineStatus)inlineStatus.textContent='Enter a question before sending.';
    return;
   }
   if(q.length>800){
-   mode.textContent='Keep the question within 800 characters.';
+   note('Keep the question within 800 characters.');
    return;
   }
-  open();busy=true;send.disabled=true;input.disabled=true;input.value='';bubble(q,'user');
+  open();busy=true;send.disabled=true;input.disabled=true;input.value='';autoSizeQuestion(input);bubble(q,'user');
   if(inlineStatus)inlineStatus.textContent='Generating an answer…';
-  mode.textContent='Thinking…';
+  // Availability dot continues to show the last known service status.
   const reply=bubble('Thinking through that…','bot');reply.classList.add('pending');
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),31000);
   try{
@@ -285,15 +371,14 @@
    note(result.portfolioUpdated?'Live AI answer · Grounded in published portfolio records':'Live AI answer · Public portfolio records temporarily unavailable; personal details may need confirmation');
    history.push({role:'user',content:q},{role:'assistant',content:result.answer});
    if(history.length>12)history.splice(0,history.length-12);
-   mode.textContent='Free AI assistant';
+   setAvailability('active','AI service available');
    if(inlineStatus)inlineStatus.textContent='Answer received';
-   enabled=true;
   }catch(err){
    // Preserve the useful local knowledge base without presenting it as an AI response.
    const answer=guide(q);
    window.PortfolioAIFormatting.render(reply,answer);
    note('Portfolio knowledge-base answer · Free AI unavailable: '+(err?.message||'Please retry.'));
-   mode.textContent='Portfolio guide · Free AI unavailable';
+   setAvailability('inactive','AI service unavailable; portfolio guide available');
    if(inlineStatus)inlineStatus.textContent='Live AI unavailable; a knowledge-base answer is shown.';
    if(!['not_configured','rate_limited','free_quota_exhausted','free_tier_unavailable','empty_question','too_long'].includes(err?.code)){
     const retry=document.createElement('button');retry.type='button';retry.className='ai-retry-button';
@@ -332,7 +417,7 @@
     const category=document.createElement('small');category.textContent=item.category;
     b.append(icon,content,category);
     b.addEventListener('mousedown',e=>e.preventDefault());
-    b.addEventListener('click',()=>{field.value=item.text;close();field.focus();});
+    b.addEventListener('click',()=>{field.value=item.text;field.dispatchEvent(new Event('input',{bubbles:true}));close();field.focus();});
     return b;
    }));list.hidden=false;
   }
@@ -342,7 +427,7 @@
    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+results.length)%results.length;highlight();}
    else if(e.key==='Escape'){e.preventDefault();close();}
    else if(e.key==='Tab'){close();}
-   else if(e.key==='Enter'&&active>=0){e.preventDefault();field.value=results[active].text;close();}
+   else if(e.key==='Enter'&&active>=0){e.preventDefault();field.value=results[active].text;field.dispatchEvent(new Event('input',{bubbles:true}));close();}
   });
   field.addEventListener('blur',()=>setTimeout(()=>{if(!list.contains(document.activeElement))close();},130));
   return close;
@@ -355,6 +440,7 @@
    const question=inlineInput.value.trim();
    if(!question){if(inlineStatus)inlineStatus.textContent='Enter a question before sending.';inlineInput.focus();return;}
    inlineInput.value='';
+   autoSizeQuestion(inlineInput);
    ask(question);
  }
  inlineForm?.addEventListener('submit',event=>{event.preventDefault();submitInline();});
@@ -369,20 +455,26 @@
  $('aiSuggestionRow')?.replaceChildren(...quickQuestions.map(text=>{
    const b=document.createElement('button');b.type='button';b.textContent=text;b.title=text;b.addEventListener('click',()=>ask(text));return b;
  }));
+ installAutoSizing(input);
+ installAutoSizing(inlineInput);
+ window.visualViewport?.addEventListener('resize',()=>autoSizeQuestion(input));
  attachAutocomplete(inlineInput,$('aiInlineAutocomplete'));
  attachAutocomplete(input,$('aiChatAutocomplete'));
 
  bubble('Welcome! Ask me about the portfolio owner’s work, projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to contact the portfolio owner. I can also explain how I would approach common analytics problems step by step.','bot');
+ // Sample questions travel with the conversation instead of consuming a fixed panel row.
+ const suggestionRow=$('aiSuggestionRow');
+ if(suggestionRow)stream.appendChild(suggestionRow);
 
  // Never block the visitor while checking whether a private AI endpoint is deployed.
- mode.textContent='Portfolio assistant ready · Checking free AI';
+ setAvailability('checking','Checking AI availability');
  if(inlineStatus)inlineStatus.textContent='Checking free AI…';
  window.PortfolioAI.status().then(data=>{
-  enabled=Boolean(data?.aiEnabled);
-  mode.textContent=enabled?'Free AI assistant':'Portfolio guide · Free AI not configured';
-  if(inlineStatus)inlineStatus.textContent=enabled?'Free AI configured':'Portfolio guide available · Free AI not configured';
+  const available=Boolean(data?.aiEnabled);
+  setAvailability(available?'active':'inactive',available?'AI service configured':'AI service not configured; portfolio guide available');
+  if(inlineStatus)inlineStatus.textContent=available?'Free AI configured':'Portfolio guide available · Free AI not configured';
  }).catch(()=>{
-  enabled=false;mode.textContent='Portfolio guide · AI status unavailable';
+  setAvailability('inactive','AI status unavailable; portfolio guide available');
   if(inlineStatus)inlineStatus.textContent='Portfolio guide available · AI status unavailable';
  });
 })();

@@ -19,6 +19,7 @@
   "shared_final_layers": [
     "portfolio-v24-premium-system.css",
     "portfolio-v32-gallery-refinement.css",
-    "portfolio-v33-profile-contact.css"
+    "portfolio-v33-profile-contact.css",
+    "portfolio-v36-ai-panel.css"
   ]
 }

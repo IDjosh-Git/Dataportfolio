@@ -1,3 +1,7 @@
+> **Latest release: Portfolio V37.** See [`PORTFOLIO_V37_EDITABLE_PROFILE_AI_COMPOSERS_RELEASE_NOTES.md`](PORTFOLIO_V37_EDITABLE_PROFILE_AI_COMPOSERS_RELEASE_NOTES.md) for the profile-card editor, shorter Studio guidance, and responsive one-column AI text entry.
+
+> Latest refinement: **Portfolio V36**. See [`PORTFOLIO_V36_AI_PANEL_RELEASE_NOTES.md`](PORTFOLIO_V36_AI_PANEL_RELEASE_NOTES.md) for full-screen mobile AI chat, keyboard-safe composer and status indicators.
+
 > Latest refinement: **Portfolio V35**. See [`PORTFOLIO_V35_PUBLIC_STUDIO_CLARITY_RELEASE_NOTES.md`](PORTFOLIO_V35_PUBLIC_STUDIO_CLARITY_RELEASE_NOTES.md) for changes, validation, and limits.
 
 # Portfolio V34 — clarity, scannability and interaction refinement
