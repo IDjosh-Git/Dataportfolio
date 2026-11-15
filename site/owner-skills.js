@@ -233,6 +233,7 @@
       if (!data || data.length !== 1) throw new Error('No profile was updated. Check your Supabase owner permissions.');
       window.currentProfile = { ...(window.currentProfile || {}), ...data[0] };
       load(window.currentProfile);
+      window.AdminUnsaved?.markSaved(form);
       window.PortfolioPublishing?.notify('skills');
       announce(`Saved ${names.length} ${names.length === 1 ? 'skill' : 'skills'} successfully. The portfolio will reflect the update automatically.`);
       try { localStorage.setItem('portfolio-skills-updated', String(Date.now())); } catch (_) {}

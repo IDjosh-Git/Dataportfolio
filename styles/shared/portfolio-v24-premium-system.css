@@ -143,7 +143,7 @@ html[data-palette][data-theme] body:not(.owner-body) main #publicProjectsGrid .p
   margin:0!important;
   text-shadow:none!important;
   background:linear-gradient(140deg,color-mix(in srgb,var(--site-panel-2) 85%,transparent),transparent)!important;
-  font:750 clamp(1.5rem,2.8vw,2.6rem)/1.11 'Space Grotesk',Inter,sans-serif!important;
+  font:750 clamp(1.5rem,2.8vw,2.6rem)/1.11 "Space Grotesk",Inter,sans-serif!important;
   letter-spacing:-.055em!important;
   color:var(--site-ink)!important;
   -webkit-text-fill-color:var(--site-ink)!important;
@@ -166,7 +166,7 @@ html[data-palette][data-theme] body:not(.owner-body) main #publicProjectsGrid .p
 }
 html[data-palette][data-theme] body:not(.owner-body) main #publicProjectsGrid .project-body h3 {
   margin:18px 0 11px!important;
-  font:750 clamp(1.25rem,1.8vw,1.6rem)/1.22 'Space Grotesk',Inter,sans-serif!important;
+  font:750 clamp(1.25rem,1.8vw,1.6rem)/1.22 "Space Grotesk",Inter,sans-serif!important;
   letter-spacing:-.043em!important;
   color:var(--site-ink)!important;-webkit-text-fill-color:var(--site-ink)!important;
   text-wrap:balance!important;
@@ -226,14 +226,7 @@ html[data-palette][data-theme] body:not(.owner-body) main #publicProjectsGrid .p
 html[data-palette][data-theme] body:not(.owner-body) main #publicProjectsGrid .solara-cover-link:focus-visible {
   outline:3px solid var(--site-accent)!important;outline-offset:-3px!important;
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
- html[data-palette][data-theme] body:not(.owner-body) main #publicProjectsGrid > article.project:hover {
-  transform:translateY(-5px)!important;
-  border-color:var(--site-accent)!important;
-  box-shadow:0 35px 82px rgb(var(--site-shadow-rgb) / .22)!important;
- }
- html[data-palette][data-theme] body:not(.owner-body) main #publicProjectsGrid > article.project:hover .project-cover > img {transform:scale(1.035)!important;}
-}
+/* The gallery hover interaction is owned exclusively by portfolio-v32-gallery-refinement.css. */
 
 /* SPOTLIGHT — no artwork used as a text backdrop; the complete brief sits underneath. */
 html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featuredProjectCard.featured-project-card {
@@ -277,7 +270,7 @@ html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featur
 }
 html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featuredProjectCard .featured-project-content h3 {
   margin:12px 0!important;max-width:32ch!important;
-  font:750 clamp(1.8rem,3vw,2.9rem)/1.13 'Space Grotesk',Inter,sans-serif!important;
+  font:750 clamp(1.8rem,3vw,2.9rem)/1.13 "Space Grotesk",Inter,sans-serif!important;
   letter-spacing:-.053em!important;
   color:var(--site-ink)!important;-webkit-text-fill-color:var(--site-ink)!important;
 }
@@ -337,7 +330,7 @@ html[data-palette][data-theme] body:not(.owner-body) main #projects .solara-runw
   color:var(--site-muted)!important;
 }
 html[data-palette][data-theme] body:not(.owner-body) main #projects .solara-runway .solara-feature h4 {
-  font:750 clamp(1.45rem,3vw,2.4rem)/1.15 'Space Grotesk',Inter,sans-serif!important;
+  font:750 clamp(1.45rem,3vw,2.4rem)/1.15 "Space Grotesk",Inter,sans-serif!important;
   color:var(--site-ink)!important;-webkit-text-fill-color:var(--site-ink)!important;
 }
 html[data-palette][data-theme] body:not(.owner-body) main #projects .solara-runway .solara-feature-content > p {
@@ -382,7 +375,7 @@ html[data-palette][data-theme] body:not(.owner-body) main #contact .contact-pane
 html[data-palette][data-theme] body:not(.owner-body) main #contact .contact-panel-copy h3 {
   margin:26px 0 17px!important;
   max-width:13ch!important;
-  font:750 clamp(2.2rem,4.4vw,4.5rem)/1.06 'Space Grotesk',Inter,sans-serif!important;
+  font:750 clamp(2.2rem,4.4vw,4.5rem)/1.06 "Space Grotesk",Inter,sans-serif!important;
   letter-spacing:-.065em!important;
   text-wrap:balance!important;
   color:var(--site-ink)!important;
@@ -442,7 +435,7 @@ html[data-palette][data-theme] body:not(.owner-body) main #contact .contact-form
   box-shadow:0 13px 34px rgb(var(--site-shadow-rgb) / .08)!important;
 }
 html[data-palette][data-theme] body:not(.owner-body) main #contact .contact-form::before {
-  content:'YOUR PROJECT BRIEF';
+  content:"YOUR PROJECT BRIEF";
   display:block;margin:0 0 5px;
   padding-bottom:16px;border-bottom:1px solid var(--site-line);
   font-size:.72rem;line-height:1.5;font-weight:850;letter-spacing:.14em;

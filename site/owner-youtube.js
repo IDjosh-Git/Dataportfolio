@@ -165,7 +165,7 @@
     if (!row) $('youtubeVideoUrl').focus();
   }
   $('ownerAddVideo').addEventListener('click',()=>openEditor());
-  $('ownerCancelVideo').addEventListener('click',()=>{form.hidden=true;editing=null;hideDuplicate();status('youtubeVideoStatus','');});
+  $('ownerCancelVideo').addEventListener('click',()=>{form.hidden=true;editing=null;hideDuplicate();window.AdminUnsaved?.markSaved(form);status('youtubeVideoStatus','');});
   $('youtubeVideoUrl').addEventListener('input',previewVideo);
   duplicateButton.addEventListener('click',()=>{if(duplicateRow) openEditor(duplicateRow);});
   channelForm.addEventListener('submit',async event=>{
@@ -179,6 +179,7 @@
       if(error) throw error;
       if(!data?.length) throw new Error('No profile was updated. Check that the main profile exists and you have update permission.');
       $('youtubeChannelInput').value=data[0].youtube_channel_url;
+      window.AdminUnsaved?.markSaved(channelForm);
       window.PortfolioPublishing?.notify('videos');
       status('youtubeChannelStatus','YouTube channel link saved. The public website now uses it.');
     }catch(error){status('youtubeChannelStatus',error.message,true);}finally{button.disabled=false;}
@@ -206,6 +207,7 @@
       if(error) throw error;
       if(!data?.length) throw new Error('No video was saved. Confirm your administrator permissions.');
       editing=null;form.hidden=true;hideDuplicate();
+      window.AdminUnsaved?.markSaved(form);
       window.PortfolioPublishing?.notify('videos');
       await loadVideos();status('youtubeVideoStatus','Video saved successfully. Published videos now appear on your website.');
     } catch(error) {

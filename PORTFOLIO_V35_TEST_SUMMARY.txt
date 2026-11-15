@@ -1,0 +1,21 @@
+Portfolio V35 — Verification (local source + mocked database)
+
+Build & automated checks: PASS (60/60)
+Public responsive browser runs: PASS (1440px / 900px / 390px)
+Admin responsive browser runs: PASS (1440px / 900px / 390px)
+Public theme variants sampled: 18 (9 palettes × 2 modes)
+Public project search and category filters: PASS
+Curated view/show all: PASS
+Project card hover, keyboard-focus, touch and reduced motion: PASS
+Admin section search and responsive sidebar: PASS
+Admin blank intro fallback and copy-to-draft: PASS
+Unsaved section navigation confirmation (cancel path): PASS
+Admin homepage save failure preserves dirty state: PASS
+Admin homepage save success clears dirty state: PASS
+Separate quick-stats save: PASS
+Admin owner-session versus anonymous-public error guidance: PASS
+No JS page errors in simulated browser runs
+
+Not executed against the real deployment: authenticated admin writes, production
+Supabase permission policies, outbound contact email delivery, network traversal
+of every external project link. The live Vercel deployment was not changed.

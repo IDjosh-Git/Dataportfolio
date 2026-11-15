@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=d4db4443b653" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=2e12786ffe76" />
   
   
   
@@ -154,7 +154,7 @@
         <span id="adminSearchHint" class="admin-search-hint">Choose a section below to edit your website</span>
       </div>
       <div class="admin-current-location" aria-live="polite"><span class="admin-location-dot"></span><span id="adminCurrentSection">Overview</span><span class="admin-location-helper">· Website workspace</span></div>
-      <div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
+      <div class="admin-nav-scroll" id="adminNavScroll"><div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
         <span class="admin-nav-group-label" role="presentation">WORKSPACE</span>
         <button class="tab-btn active" id="tab-overview" type="button" title="Workspace health and recent edits" data-public-target="dashboard" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0" data-tab="overview"><span class="admin-nav-icon" aria-hidden="true">▦</span><span class="tab-label">Dashboard</span></button>
         <span class="admin-nav-group-label" role="presentation">PUBLIC PAGES</span>
@@ -173,7 +173,7 @@
         <span class="admin-nav-group-label" role="presentation">SETTINGS</span>
         <button class="tab-btn" id="tab-settings" type="button" title="Appearance and deployment diagnostics" data-public-target="all" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" data-tab="settings"><span class="admin-nav-icon" aria-hidden="true">⚙</span><span class="tab-label">Site Settings</span></button>
       </div>
-      <div class="admin-rail-footer"><span class="admin-rail-footer-dot" aria-hidden="true"></span> Owner workspace</div>
+      <div class="admin-rail-footer"><span class="admin-rail-footer-dot" aria-hidden="true"></span> Owner workspace</div></div>
       </aside>
 
       <section class="tab-page active dashboard-overview" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" data-page="overview">
@@ -192,6 +192,7 @@
           <div class="public-sync-heading"><div><span class="eyebrow">PUBLISHING INTEGRITY</span><h3 id="publicSyncTitle">Admin to public data audit</h3><p>Checks that saved content is readable through the same anonymous API used by public visitors.</p></div>
           <button type="button" id="publicSyncCheck" class="btn btn-secondary">Check public feeds</button></div>
           <p id="publicSyncStatus" role="status" aria-live="polite">Run a public feed check to verify your last published changes.</p>
+          <p class="public-audit-explain">These checks compare owner records with what visitors can read. A public-data failure is different from a sign-in problem; neither test changes or republishes your work.</p>
           <ul id="publicSyncResults" class="public-sync-results" aria-label="Publication checks"></ul>
           <p class="public-sync-note">This validates public database visibility, not whether an older website deployment has been replaced. If these checks pass but the page still looks old, deploy this complete release and refresh the public tab.</p>
         </section>
@@ -334,7 +335,8 @@
         <form id="homepageEditorForm" class="owner-form owner-homepage-copy" autocomplete="off">
           <label class="full-width"><span>Hero headline · first line</span><input name="hero.title" maxlength="160" required /></label>
           <label class="full-width"><span>Hero headline · highlighted line</span><input name="hero.highlight" maxlength="160" required /></label>
-          <label class="full-width"><span>Short introduction</span><textarea name="hero.subtitle" rows="4" maxlength="1200" aria-describedby="homeIntroHint"></textarea><small id="homeIntroHint">Leave empty to retain the existing homepage introduction. Profile biography is edited separately.</small></label>
+          <label class="full-width"><span>Optional introduction override</span><textarea name="hero.subtitle" rows="4" maxlength="1200" aria-describedby="homeIntroHint homeIntroEffective"></textarea><small id="homeIntroHint">This is an optional override, not a missing field. Leave empty to use a complete summary of your saved Public Profile biography. Entering text here replaces that summary after you save the homepage.</small></label>
+          <div class="home-intro-effective" id="homeIntroEffective" role="note"><div class="home-intro-effective-heading"><strong id="homeIntroSource">Current public introduction · checking published profile…</strong><button type="button" id="homeIntroCopy" class="home-intro-copy" title="Copy effective introduction to editor">Use this wording</button></div><p id="homeIntroEffectiveText">Sign in to view the introduction currently shown to visitors.</p><small>Preview only — this does not change your published text or save an override.</small></div>
           <div class="owner-homepage-grid">
             <label><span>Projects button label</span><input name="hero.workButton" required maxlength="80" /></label>
             <label><span>Contact button label</span><input name="hero.contactButton" required maxlength="80" /></label>
@@ -360,19 +362,19 @@
             <small class="owner-homeprofile-note">The profile photo and professional title are managed in Public Profile. Other optional labels apply to the homepage card only.</small>
           </section>
           <label class="full-width"><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Rotate published projects weekly (existing behavior)</option></select><small id="homeFeaturedHint">Only published projects are shown publicly. Choose one to pin it until you change the selection.</small></label>
-          <div class="owner-homepage-actions"><button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button><button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button><a class="btn btn-secondary" href="index.html#home" target="_blank" rel="noopener noreferrer">Open public homepage ↗</a></div>
+          <p class="admin-save-scope"><strong>Save homepage</strong> publishes this headline, introduction override, buttons, profile-card labels and featured project selection immediately after the database confirms the save. It does <strong>not</strong> save Quick stats below.</p><div class="owner-homepage-actions"><span id="homeDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved homepage changes</span><button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button><button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button><a class="btn btn-secondary" href="index.html#home" target="_blank" rel="noopener noreferrer">Open public homepage ↗</a></div>
           <p id="homeEditorStatus" class="owner-homepage-status" role="status" aria-live="polite">Sign in to load homepage settings.</p>
           <section class="owner-homepage-preview" aria-label="Draft homepage preview" id="homeDraftPreview" hidden><span class="eyebrow">UNPUBLISHED DRAFT PREVIEW</span><h3 id="homePreviewTitle"></h3><p id="homePreviewIntro"></p><div class="owner-homepage-preview-actions"><span id="homePreviewProjects"></span><span id="homePreviewContact"></span></div><p id="homePreviewFeature"></p><div class="owner-homeprofile-draft"><span>PROFILE CARD PREVIEW</span><strong id="homePreviewProfileName"></strong><p id="homePreviewProfileTitle"></p><small id="homePreviewProfileLocation"></small><span id="homePreviewProfileLink"></span></div></section>
         </form>
         <section class="owner-home-stats" aria-labelledby="adminHomeStatsTitle">
           <div class="owner-home-stats-heading"><div><span class="eyebrow">PUBLIC HOMEPAGE</span><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Edit the three metrics displayed beside your homepage introduction. Changes are visible to every visitor.</p></div><a href="index.html#home" target="_blank" rel="noopener noreferrer">View homepage ↗</a></div>
-          <form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
+          <p class="admin-save-scope"><strong>Save homepage stats</strong> publishes only the editable quick-stat values and labels. The experience value comes from the start date saved separately in <strong>Public Profile</strong>.</p><form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
             <div class="owner-stats-grid">
               <fieldset class="owner-stat-edit"><legend>Statistic 01</legend><label>Value <input name="value0" value="12" maxlength="24" required autocomplete="off" aria-label="First statistic value"></label><label>Label <input name="label0" value="Published projects" maxlength="64" required autocomplete="off" aria-label="First statistic label"></label></fieldset>
               <fieldset class="owner-stat-edit"><legend>Statistic 02 · Automatic</legend><label>Calculated value <input name="value1" value="Since 2025" maxlength="24" readonly aria-readonly="true" autocomplete="off" aria-label="Automatically calculated professional experience" aria-describedby="homepageStatExperienceHelp"></label><small id="homepageStatExperienceHelp">Calculated from the exact start date in Public Profile. Edit that date to update this statistic.</small><label>Label <input name="label1" value="Experience since" maxlength="64" required autocomplete="off" aria-label="Second statistic label"></label></fieldset>
               <fieldset class="owner-stat-edit"><legend>Statistic 03</legend><label>Value <input name="value2" value="8" maxlength="24" required autocomplete="off" aria-label="Third statistic value"></label><label>Label <input name="label2" value="Industry categories" maxlength="64" required autocomplete="off" aria-label="Third statistic label"></label></fieldset>
             </div>
-            <div class="owner-stats-actions"><button type="submit" class="btn btn-primary" id="saveHomepageStats" disabled>Save homepage stats</button><p id="homepageStatsStatus" role="status" aria-live="polite">Loading shared homepage statistics…</p></div>
+            <div class="owner-stats-actions"><span id="statsDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved stats changes</span><button type="submit" class="btn btn-primary" id="saveHomepageStats" disabled>Save homepage stats</button><p id="homepageStatsStatus" role="status" aria-live="polite">Loading shared homepage statistics…</p></div>
           </form>
         </section>
       </section>
@@ -588,8 +590,8 @@
   </main>
 
   <script src="admin-workspace-health.js?v=932ffe7ad20a"></script>
-  <script src="admin-experience.js?v=882cf6c99e21" defer></script>
-  <script src="admin-navigation-2026.js?v=cda4902f37ad" defer></script>
+  <script src="admin-experience.js?v=2e2c2df9c95a" defer></script>
+  <script src="admin-navigation-2026.js?v=5b95e7860d7a" defer></script>
   <script src="admin-studio-saas.js?v=e37042341d76" defer></script>
   <script src="admin-studio.js?v=2767465b6b6d" defer></script>
 <script src="compact-metric-cards.js?v=41f1e2e37f33" defer></script>
@@ -755,9 +757,11 @@ $("togglePassword").addEventListener("click", () => {
 });
 
 $("logoutBtn").addEventListener("click", async () => {
+  if (window.AdminUnsaved?.hasUnsaved() && !window.confirm('You have unsaved changes. Signing out will discard these drafts. Sign out anyway?')) return;
+  window.AdminUnsaved?.setSignOutConfirmed(true);
   const button=$("logoutBtn"); button.disabled=true;
   try { const {error}=await supabaseClient.auth.signOut(); if(error)throw error; location.reload(); }
-  catch(err){setStatus('adminMessage','Sign out failed: '+(err.message||'Please retry.'),true);button.disabled=false;}
+  catch(err){window.AdminUnsaved?.setSignOutConfirmed(false);setStatus('adminMessage','Sign out failed: '+(err.message||'Please retry.'),true);button.disabled=false;}
 });
 
 const adminTabList = document.getElementById("adminTabList");
@@ -924,6 +928,8 @@ function switchAdminTab(tabName) {
   const tabs = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
   const targetTab = tabs.find((item) => item.dataset.tab === tabName);
   if (!targetTab) return;
+  const currentTab = tabs.find(item=>item.getAttribute('aria-selected')==='true');
+  if (currentTab && currentTab!==targetTab && window.AdminUnsaved?.confirmTabChange && !window.AdminUnsaved.confirmTabChange()) return;
   tabs.forEach((item) => {
     const active = item.dataset.tab === tabName;
     item.classList.toggle("active", active);
@@ -1289,23 +1295,24 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 
 </script>
   <script src="admin-reviews.js?v=7ef86fd3996f" defer></script>
-  <script src="site-headings.js?v=ba68eeeea577" defer></script>
-  <script src="owner-headings.js?v=59ab279347bc" defer></script>
-  <script src="owner-about.js?v=d686f8fafc2a" defer></script>
+  <script src="site-headings.js?v=f2821198bbbf" defer></script>
+  <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>
+  <script src="owner-about.js?v=dcb80dcedb03" defer></script>
   <script src="skills-taxonomy.js?v=de83c938a105" defer></script>
-  <script src="owner-skills.js?v=3cae1829c7ca" defer></script>
-  <script src="owner-youtube.js?v=ac37dd1530ce" defer></script>
+  <script src="owner-skills.js?v=f3de8cbda862" defer></script>
+  <script src="owner-youtube.js?v=de1999249718" defer></script>
   <script src="ui-enhancements.js?v=bc4ce3a7b322" defer></script>
   <script src="owner-palette.js?v=cb96475afee2" defer></script>
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
 <script src="experience-years.js?v=0205a51df0f6" defer></script>
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>
-<script src="owner-homepage-editor.js?v=91cc41cf6ae9" defer></script>
-<script src="owner-homepage-stats.js?v=6ea6ccf94efe" defer></script>
+<script src="hero-introduction.js?v=e4d7850e1a31" defer></script>
+<script src="owner-homepage-editor.js?v=45dc653f7694" defer></script>
+<script src="owner-homepage-stats.js?v=a6aa2cf9a5d8" defer></script>
 <script src="owner-services.js?v=23d710288c98" defer></script>
 <script src="portfolio-motion.js?v=b724cfc6d8d5" defer></script>
   <script src="portfolio-publishing.js?v=5c0510ff215c" defer></script>
-  <script src="admin-public-health.js?v=1ba12c2f59ce" defer></script>
+  <script src="admin-public-health.js?v=40b8d58f02d9" defer></script>
   <script src="premium-icons-v12.js?v=f79b5c0ea8dc" defer></script>
 </body>
 </html>

@@ -7,6 +7,26 @@
  const select=document.getElementById('homeFeaturedProject');
  const hint=document.getElementById('homeFeaturedHint');
  const preview=document.getElementById('homeDraftPreview');
+ const badge=document.getElementById('homeDirtyBadge');
+ const introText=document.getElementById('homeIntroEffectiveText');
+ const introSource=document.getElementById('homeIntroSource');
+ const introCopy=document.getElementById('homeIntroCopy');
+ function effectiveIntroduction(override='') {
+   return window.PortfolioHeroIntro?.resolve(override,lastProfile?.short_bio) ||
+     override || 'I build Power BI dashboards, semantic models and DAX measures that turn complex data into clear decisions.';
+ }
+ function showEffectiveIntro(){
+   if(!lastProfile)return;
+   const override=String(initial['hero.subtitle']||'');
+   introText.textContent=effectiveIntroduction(override);
+   introSource.textContent=override && !window.PortfolioHeroIntro?.isIncomplete(override)
+     ? 'Published introduction · custom homepage text'
+     : 'Published introduction · derived from Public Profile';
+   introCopy.hidden = !!form.elements.namedItem('hero.subtitle').value.trim();
+ }
+ function showDirty(){
+   if(badge){badge.textContent=busy?'Saving homepage…':dirty?'Unsaved homepage changes':'Homepage is up to date';badge.dataset.state=busy?'saving':dirty?'dirty':'saved';}
+ }
  const profileKeys = ['homepage.profileName','homepage.profileLocation',
   'homepage.profileEyebrow','homepage.profileLink','homepage.profileFallback','homepage.profileWatermark'];
  const profileLimits = {'homepage.profileName':120,'homepage.profileLocation':110,
@@ -95,14 +115,14 @@
       initial[key]=current;form.elements.namedItem(key).value=current;
     }
     updateProjects(projectResponse.data||[]);
-    dirty=false;loaded=true;tell('Homepage settings loaded. Preview changes, then save to publish.');
+    dirty=false;loaded=true;showEffectiveIntro();showDirty();tell('Published homepage loaded. The introduction below shows the effective public text. Saving here publishes immediately.');
   }catch(error){loaded=false;tell((error.message||'Homepage data unavailable')+' — existing public content has not been changed.',true);}
   finally{busy=false;save.disabled=!loaded;}
  }
  function makePreview(){
   const current=values();preview.hidden=false;
   document.getElementById('homePreviewTitle').textContent=current['hero.title']+' '+current['hero.highlight'];
-  document.getElementById('homePreviewIntro').textContent=current['hero.subtitle']||lastProfile?.short_bio?.slice(0,180)||'The existing public introduction will be used.';
+  document.getElementById('homePreviewIntro').textContent=effectiveIntroduction(current['hero.subtitle']);
   document.getElementById('homePreviewProjects').textContent=current['hero.workButton'];
   document.getElementById('homePreviewContact').textContent=current['hero.contactButton'];
   const project=projects.find(p=>String(p.id)===current['homepage.featuredProjectId']);
@@ -117,13 +137,19 @@
   document.getElementById('tab-profile')?.click();
   document.getElementById('profilePicture')?.focus();
  });
- form.addEventListener('input',()=>{dirty=true;});
- form.addEventListener('change',()=>{dirty=true;});
+ form.addEventListener('input',()=>{dirty=true;showDirty();});
+ form.addEventListener('change',()=>{dirty=true;showDirty();});
+ introCopy?.addEventListener('click',()=>{
+   form.elements.namedItem('hero.subtitle').value=effectiveIntroduction(initial['hero.subtitle']);
+   form.elements.namedItem('hero.subtitle').dispatchEvent(new Event('input',{bubbles:true}));
+   form.elements.namedItem('hero.subtitle').focus();
+   tell('Introduction copied into your draft. It is not published until you save the homepage.');
+ });
  document.getElementById('homePreviewBtn').addEventListener('click',()=>{try{makePreview();tell('Draft preview updated (not published).');}catch(error){tell(error.message,true);}});
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(busy||!loaded)return;
   let chosen;try{chosen=values();}catch(error){tell(error.message,true);return;}
-  busy=true;save.disabled=true;tell('Saving homepage settings…');
+  busy=true;save.disabled=true;showDirty();tell('Saving homepage settings…');
   try{
     const client=await ownerClient();
     const {data:fresh,error:readError}=await withTimeout(client.from('portfolio_profile').select('id,site_copy,updated_at').eq('id','main').single(),'Checking latest homepage settings');
@@ -139,15 +165,15 @@
     if(error||!data)throw error||Error('The homepage changed while saving. Reload and try again.');
     const saved=currentCopy(data);
     for(const key of keys)if((saved[key]??'')!==(chosen[key]??''))throw Error('Could not verify saved homepage data. Reload the editor.');
-    lastProfile=data;initial=chosen;dirty=false;
+    lastProfile=data;initial=chosen;dirty=false;showEffectiveIntro();
     if(window.currentProfile)window.currentProfile={...window.currentProfile,site_copy:saved,updated_at:data.updated_at};
     window.AdminUnsaved?.markSaved(form);
     window.refreshOwnerHeadingsIfClean?.();
     window.PortfolioPublishing?.notify('homepage');
-    updateOverview();tell('Homepage saved. Public pages will revalidate the new settings.');
+    updateOverview();tell('Homepage saved and published to the public database. Quick stats are saved separately below.');
     preview.hidden=true;
   }catch(error){tell(error.message||'Save failed. No changes were confirmed.',true);}
-  finally{busy=false;save.disabled=!loaded;}
+  finally{busy=false;save.disabled=!loaded;showDirty();}
  });
  window.addEventListener('portfolio-admin-session-ready',()=>{loaded=false;load();});
  window.addEventListener('portfolio-content-published',e=>{if(e.detail?.kind==='profile'&&!dirty&&!busy){loaded=false;void load();}});

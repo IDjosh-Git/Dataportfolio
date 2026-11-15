@@ -92,6 +92,7 @@
       }
       window.currentProfile = { ...(window.currentProfile || {}), ...data[0] };
       if (typeof window.syncOwnerAboutHeadings === 'function') window.syncOwnerAboutHeadings(window.currentProfile);
+      window.AdminUnsaved?.markSaved(form);
       window.PortfolioPublishing?.notify('about');
       report('About Me saved successfully. Your public biography and sections are now updated.');
     } catch (error) {

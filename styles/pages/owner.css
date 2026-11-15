@@ -3097,3 +3097,75 @@ html[data-palette="monochrome"][data-theme="light"] .site-load-indicator{--load-
 @media(prefers-reduced-motion:reduce){
   html[data-palette="monochrome"] body :is(.project,.project-card,.service-card,.skill-card,.quick-card,.ai-launcher){transition:none!important;transform:none!important;}
 }
+
+/* V35 | The search stays visible; only dashboard destinations scroll. */
+html[data-palette] body.owner-body #adminPanel .admin-navigation-rail{
+  display:flex!important;flex-direction:column!important;min-height:0!important;
+  overflow:hidden!important;overscroll-behavior:contain;
+}
+html[data-palette] body.owner-body #adminPanel .admin-workspace-tools{
+  position:relative;z-index:2;flex:none;background:var(--admin-surface);border-radius:14px;
+}
+html[data-palette] body.owner-body #adminPanel .admin-nav-scroll{
+  min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:thin;scrollbar-color:var(--admin-line) transparent;
+  overscroll-behavior:contain;padding-inline:2px;
+}
+html[data-palette] body.owner-body #adminPanel #adminTabList .tab-btn[aria-selected="true"]{
+  box-shadow:inset 3px 0 var(--admin-primary)!important;
+}
+html[data-palette] body.owner-body #adminPanel #adminTabList .tab-btn:focus-visible,
+html[data-palette] body.owner-body #adminPanel :is(button,a,input,textarea,select):focus-visible{
+  outline:3px solid var(--admin-focus)!important;outline-offset:3px!important;
+}
+html[data-palette] body.owner-body #adminPanel .home-intro-effective{
+  grid-column:1/-1;padding:17px 19px;border-radius:15px;background:var(--admin-surface-raised);
+  border:1px solid var(--admin-line);color:var(--admin-ink);
+}
+html[data-palette] body.owner-body #adminPanel .home-intro-effective-heading{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+html[data-palette] body.owner-body #adminPanel .home-intro-effective p{max-width:70ch;overflow-wrap:anywhere;margin:9px 0;color:var(--admin-copy);line-height:1.7;white-space:pre-wrap}
+html[data-palette] body.owner-body #adminPanel .home-intro-effective small{color:var(--admin-muted)}
+html[data-palette] body.owner-body #adminPanel .home-intro-copy{
+  min-height:34px;padding:7px 11px;border:1px solid var(--admin-line);border-radius:10px;
+  color:var(--admin-ink);background:var(--admin-field);font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;
+}
+html[data-palette] body.owner-body #adminPanel .admin-save-scope{
+  padding:12px 15px;margin:12px 0;color:var(--admin-copy);line-height:1.55;
+  border-left:3px solid var(--admin-primary);border-radius:0 10px 10px 0;
+  background:color-mix(in srgb,var(--admin-primary) 6%,var(--admin-surface));
+}
+html[data-palette] body.owner-body #adminPanel .admin-form-state{
+  display:inline-flex;align-items:center;gap:7px;min-height:34px;font-size:.78rem;
+  color:var(--admin-muted);font-weight:700;
+}
+html[data-palette] body.owner-body #adminPanel .admin-form-state::before{
+  content:"";width:7px;height:7px;border-radius:100%;background:var(--admin-muted);
+}
+html[data-palette] body.owner-body #adminPanel .admin-form-state[data-state="dirty"]{color:var(--admin-ink)}
+html[data-palette] body.owner-body #adminPanel .admin-form-state[data-state="dirty"]::before{background:#d88a36}
+html[data-palette] body.owner-body #adminPanel .admin-form-state[data-state="saved"]::before{background:#36916e}
+html[data-palette] body.owner-body #adminPanel .public-audit-explain{color:var(--admin-copy);line-height:1.6}
+html[data-palette] body.owner-body #adminPanel .public-sync-actions{display:flex;gap:9px;flex-wrap:wrap;grid-column:1/-1}
+html[data-palette] body.owner-body #adminPanel .public-sync-actions button{
+  min-height:36px;padding:8px 12px;border-radius:10px;background:var(--admin-field);
+  border:1px solid var(--admin-line);color:var(--admin-ink);font-weight:700;cursor:pointer;
+}
+html[data-palette] body.owner-body #adminPanel .public-sync-technical{grid-column:1/-1;max-width:100%;font-size:.8rem;overflow-wrap:anywhere;color:var(--admin-muted)}
+html[data-palette] body.owner-body #adminPanel .public-sync-technical summary{cursor:pointer;padding:4px 0}
+html[data-palette] body.owner-body #adminPanel .public-sync-technical code{display:block;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px){
+ html[data-palette] body.owner-body #adminPanel .admin-navigation-rail{position:static!important;max-height:min(74dvh,680px)!important;overflow:hidden!important;display:none!important}
+ html[data-palette] body.owner-body #adminPanel .admin-navigation-rail.is-open{display:flex!important}
+ html[data-palette] body.owner-body #adminPanel .admin-nav-scroll{max-height:min(52dvh,430px);overflow-y:auto}
+ html[data-palette] body.owner-body #adminPanel .admin-workspace-tools{flex:none}
+}
+@media(max-width:560px){
+ html[data-palette] body.owner-body #adminPanel .admin-navigation-rail{padding:12px!important}
+ html[data-palette] body.owner-body #adminPanel .owner-homepage-actions,
+ html[data-palette] body.owner-body #adminPanel .owner-stats-actions{display:flex;flex-wrap:wrap;gap:10px}
+ html[data-palette] body.owner-body #adminPanel :is(#homeSaveBtn,#saveHomepageStats){min-height:48px;flex:1 1 100%;position:relative}
+ html[data-palette] body.owner-body #adminPanel .home-intro-effective{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-palette] body.owner-body #adminPanel :is(.tab-btn,.btn,.admin-mobile-nav-toggle){transition:none!important;animation:none!important;transform:none!important}
+}

@@ -5,6 +5,13 @@
   if (!form) return;
   const button = document.getElementById('saveHomepageStats');
   const status = document.getElementById('homepageStatsStatus');
+  const badge=document.getElementById('statsDirtyBadge');
+  let savedSnapshot='';
+  function uiDirty(){
+    const dirty=ownerReady && JSON.stringify([...form.querySelectorAll('input:not([readonly])')].map(input=>input.value))!==savedSnapshot;
+    if(badge){badge.textContent=busy?'Saving stats…':dirty?'Unsaved stats changes':'Quick stats are up to date';badge.dataset.state=busy?'saving':dirty?'dirty':'saved';}
+    return dirty;
+  }
   const defaults = [
     {label:'Published projects',value:'12'},
     {label:'Experience since',value:'2025'},
@@ -43,6 +50,7 @@
       form.elements.namedItem(`label${i}`).value=entry.label;
     });
     updateCalculatedExperience();
+    savedSnapshot=JSON.stringify([...form.querySelectorAll('input:not([readonly])')].map(input=>input.value));uiDirty();
   }
   function snapshot() {
     const entries = Array.from({length:3},(_,i)=>({
@@ -78,7 +86,7 @@
       if (error || !data) throw error || new Error('Homepage settings could not be loaded.');
       display(data.homepage_stats, data);
       ownerReady = true;
-      tell('Saved site-wide values loaded. Edit labels or values, then save to publish.');
+      tell('Published quick stats loaded. Saving here publishes these labels and values immediately; the experience start date is saved in Public Profile.');uiDirty();
     } catch (error) {
       tell(`${error.message || 'Could not load statistics.'} Existing form values were preserved; no changes have been published.`,true);
     } finally { busy=false; button.disabled=!ownerReady; }
@@ -90,7 +98,7 @@
     try { entries=snapshot(); }
     catch (error) {tell(error.message,true);return;}
     busy=true;button.disabled=true;
-    tell('Publishing the new homepage statistics…');
+    tell('Publishing quick stats…');uiDirty();
     try {
       const client=await getOwnerClient();
       const timed=window.AdminWorkspace?.withTimeout || ((request)=>request);
@@ -105,6 +113,7 @@
     } catch(error) {tell(error.message || 'Save failed; your last published values remain unchanged.',true);}
     finally {busy=false;button.disabled=!ownerReady;}
   });
+  form.addEventListener('input',uiDirty);form.addEventListener('change',uiDirty);
   // Reflect an edited profile date immediately as a read-only preview; the date
   // itself is published only when the owner saves the Public Profile form.
   document.getElementById('experienceStartDate')?.addEventListener('input', event => {

@@ -191,7 +191,15 @@
       if (group.id === 'about' && field.name === 'title') value = (profile.about_title || '').trim();
       if (group.id === 'about' && field.name === 'subtitle') value = (profile.about_intro || '').trim();
       // The hero introduction belongs to Profile unless expressly overridden here.
-      if (key === 'hero.subtitle' && !value) continue;
+      if (key === 'hero.subtitle') {
+        // A broken legacy override must never render as an unfinished clause.
+        // Keep the saved value untouched; show a complete profile-derived sentence.
+        if (window.PortfolioHeroIntro?.isIncomplete(value)) {
+          const hero = document.getElementById('heroBio');
+          if (hero) hero.textContent = window.PortfolioHeroIntro.resolve('',profile.short_bio);
+          continue;
+        }
+      }
       for (const element of elements) {
         if (!value || value === field.fallback) {
           if (group.id === 'about' && value) element.textContent = value;

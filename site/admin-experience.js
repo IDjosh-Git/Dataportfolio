@@ -68,18 +68,30 @@
     }
     // Warn about accidentally abandoning unsaved edits without obstructing normal saves.
     const dirtyForms = new Set();
-    const critical = new Set(['profileForm','projectForm','homepageStatsForm','studioServicesForm']);
-    window.AdminUnsaved={markSaved(form){if(form)dirtyForms.delete(form)},hasUnsaved(){return dirtyForms.size>0}};
+    let allowConfirmedSignOut=false;
+    const critical = new Set(['profileForm','projectForm','homepageStatsForm','homepageEditorForm','studioServicesForm']);
+    window.AdminUnsaved={
+      markSaved(form){if(form){dirtyForms.delete(form);form.dataset.unsaved='false';}},
+      hasUnsaved(){return dirtyForms.size>0},
+      setSignOutConfirmed(value){allowConfirmedSignOut=Boolean(value)},
+      isDirty(form){return !!form&&dirtyForms.has(form)},
+      confirmTabChange(){
+        const current=document.querySelector('#adminPanel .tab-page.active');
+        const dirtyHere=[...dirtyForms].filter(form=>current?.contains(form));
+        if(!dirtyHere.length)return true;
+        return window.confirm('There are unsaved changes in this section. Switching sections will keep your draft, but it is NOT published. Continue?');
+      }
+    };
     document.querySelectorAll('#adminPanel form').forEach(form=>{
-      form.addEventListener('input',()=>dirtyForms.add(form));
-      form.addEventListener('change',()=>dirtyForms.add(form));
+      form.addEventListener('input',()=>{dirtyForms.add(form);form.dataset.unsaved='true';});
+      form.addEventListener('change',()=>{dirtyForms.add(form);form.dataset.unsaved='true';});
       // Critical forms clear ONLY after confirmed backend success.
       // Other existing form handlers retain their original save lifecycle.
-      if(!critical.has(form.id))form.addEventListener('submit',()=>dirtyForms.delete(form));
-      form.addEventListener('reset',()=>dirtyForms.delete(form));
+      if(!critical.has(form.id))form.addEventListener('submit',()=>{ /* Keep warning until backend confirms; other editors use their existing lifecycle. */ });
+      form.addEventListener('reset',()=>{dirtyForms.delete(form);form.dataset.unsaved='false';});
     });
     window.addEventListener('beforeunload',e=>{
-      if(dirtyForms.size&&!document.getElementById('adminPanel')?.classList.contains('hidden')){e.preventDefault();e.returnValue='';}
+      if(!allowConfirmedSignOut&&dirtyForms.size&&!document.getElementById('adminPanel')?.classList.contains('hidden')){e.preventDefault();e.returnValue='';}
     });
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();

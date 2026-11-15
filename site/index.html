@@ -28,7 +28,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=016426db175b" />
+<link rel="stylesheet" href="portfolio-home.css?v=48047a8b9eeb" />
 
 
 
@@ -175,7 +175,7 @@
 <span data-site-copy="hero.title">Clear analytics.</span>
 <span class="gradient" data-site-copy="hero.highlight">Better decisions.</span>
 </h1>
-<p data-site-copy="hero.subtitle" id="heroBio">Loading the published introduction…</p>
+<p data-site-copy="hero.subtitle" id="heroBio">I build Power BI dashboards, semantic models and DAX measures that turn complex data into clear decisions.</p>
 <a class="full-bio-link" data-site-copy="navigation.fullBio" hidden="" href="#about" id="fullBioLink">Read my full professional bio ↓</a>
 <div class="hero-actions">
 <a class="btn btn-primary" data-site-copy="hero.workButton" href="#projects">View Projects ↗</a>
@@ -208,6 +208,7 @@
       <div class="profile-meta-topline"><span class="profile-overline"><span aria-hidden="true"></span> <span id="homeProfileEyebrow">THE PERSON BEHIND THE WORK</span></span><span class="profile-meta-symbol" aria-hidden="true">✳</span></div>
       <h2 id="homeProfileName" data-profile-name="">Loading…</h2>
       <p id="homeProfileTitle" data-profile-title="">Loading professional title…</p>
+      <p class="profile-supporting-fact" id="homeProfileSupportingFact" hidden></p>
       <div class="profile-meta-bottom">
         <span class="status-pill" id="profileLocationPill">Loading location…</span>
         <a class="profile-about-link" href="#about"><span id="homeProfileLinkLabel">Meet the analyst</span> <span aria-hidden="true">↗</span></a>
@@ -290,7 +291,7 @@
     </div>
   </div>
 </div>
-<div class="project-results-bar"><p aria-live="polite" class="project-result-count" id="projectResultCount" role="status"></p><button type="button" class="project-reset-inline" id="projectResetInline">Reset filters <span aria-hidden="true">↺</span></button></div>
+<div class="project-results-bar"><p aria-live="polite" class="project-result-count" id="projectResultCount" role="status"></p><div class="project-results-actions"><button type="button" class="project-show-all" id="projectShowAll" aria-controls="publicProjectsGrid" aria-expanded="false" hidden>Show all projects <span aria-hidden="true">↗</span></button><button type="button" class="project-reset-inline" id="projectResetInline">Reset filters <span aria-hidden="true">↺</span></button></div></div>
 <div class="project-empty" hidden="" id="projectEmpty">
 <span aria-hidden="true">⌕</span>
 <h3 data-site-copy="projectTools.emptyTitle">No projects found</h3><p data-site-copy="projectTools.emptyText">Try a different term or category.</p>
@@ -807,6 +808,7 @@
 </section>
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
 <script src="experience-years.js?v=0205a51df0f6"></script>
+<script src="hero-introduction.js?v=e4d7850e1a31"></script>
 <script src="skills-taxonomy.js?v=de83c938a105"></script>
 <script>
     (function () {
@@ -1163,9 +1165,22 @@
         setText('[data-profile-text="email"]', email);
         setText('[data-profile-text="phone"]', phone);
 
+        const portrait = document.getElementById('publicProfileImage');
+        if (portrait && name) portrait.alt = `Portrait of ${name}`;
+        const supportingFact = document.getElementById('homeProfileSupportingFact');
+        if (supportingFact) {
+          const source = [bio, profile.about_bio || ''].join(' ');
+          // Only repeat a teaching credential when the saved biography confirms it.
+          const teaching = /Zen Analytics Hub/i.test(source) && /co[- ]lead|facilitator|instructor/i.test(source);
+          const specialist = /semantic model/i.test(source) && /\bDAX\b/i.test(source);
+          supportingFact.textContent = teaching ? 'Teaching & mentoring · Zen Analytics Hub' : specialist ? 'Specialty · Semantic models & DAX' : '';
+          supportingFact.hidden = !supportingFact.textContent;
+        }
         const heroBio = document.getElementById("heroBio");
-        // Preserve the concise, editable hero introduction; the full bio belongs in About.
-        if (heroBio) heroBio.textContent = bio.slice(0, 180); // Subsequent edits replace the old hard-coded introduction.
+        // Use complete published sentences rather than cutting a word or clause at 180 characters.
+        // An explicit admin hero subtitle still takes precedence in applySiteHeadings below.
+        if (heroBio) heroBio.textContent = window.PortfolioHeroIntro?.fromBio(bio)
+          || 'I build Power BI dashboards, semantic models and DAX measures that turn complex data into clear decisions.';
 
         const fullBioLink = document.getElementById("fullBioLink");
         if (fullBioLink) fullBioLink.hidden = true;
@@ -1311,7 +1326,9 @@
         const tools = card.querySelector('.project-tools');
         if (tools && !tools.dataset.pillsReady) {
           const raw = tools.textContent.trim();
-          const entries = raw.split(/\s*[•,]\s*/).map(s => s.trim()).filter(Boolean);
+          const toolNames = { 'powerbi':'Power BI', 'power bi':'Power BI', 'power query':'Power Query', 'dax':'DAX', 'tmdl':'TMDL', 'sql':'SQL', 'svg':'SVG' };
+          const entries = raw.split(/\s*[•,]\s*/).map(s => s.trim()).filter(Boolean)
+            .map(label => toolNames[label.toLowerCase()] || label);
           if (entries.length && raw !== 'Tools not listed') {
             tools.replaceChildren(...entries.map(label => {
               const pill = document.createElement('span');
@@ -1332,8 +1349,8 @@
           icon.innerHTML = isCase
             ? '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 18a2.5 2.5 0 0 1 2.5-2.5H20"/></svg>'
             : '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/><path d="M19 13v6H5V5h6"/></svg>';
-          link.replaceChildren(document.createTextNode(isCase ? 'Case Study' : label), icon);
-          link.dataset.actionPolished = isCase ? 'Case Study' : label;
+          link.replaceChildren(document.createTextNode(isCase ? 'View case study' : label), icon);
+          link.dataset.actionPolished = isCase ? 'View case study' : label;
         });
       }
 
@@ -1386,7 +1403,7 @@
           if (!link) {
             link = document.createElement("a");
             link.className = "project-btn primary solara-case-link";
-            link.textContent = "Read case study ↗";
+            link.textContent = "View case study ↗";
             actions.prepend(link);
           }
           link.href = href;
@@ -1397,7 +1414,8 @@
       document.querySelectorAll("#publicProjectsGrid .project").forEach(card => setProjectDetails(card, {}));
 
       function clarifyProjectSummary(text) {
-        return String(text || '').replace(/\breal-time\s+/gi, '').replace(/\blive shipment mapping\b/gi, 'shipment mapping').replace(/\blive completion-rate\b/gi, 'completion-rate');
+        // The published summary is author-controlled: do not silently rewrite claims or wording.
+        return String(text || '');
       }
       function attachProjectImageFallback(cover, title) {
         const image = cover?.querySelector('img');
@@ -1406,7 +1424,7 @@
           image.remove();
           if (cover.querySelector('strong')) return;
           const fallback = document.createElement('strong');
-          fallback.textContent = title || 'Project preview unavailable';
+          fallback.textContent = 'Project overview';
           cover.append(fallback);
         }, { once: true });
       }
@@ -1430,6 +1448,10 @@
           toolsEl.textContent = project.tools.join(" • ");
           delete toolsEl.dataset.pillsReady;
         }
+        if (coverEl && !project.cover_path) {
+          const fallback = coverEl.querySelector('strong');
+          if (fallback) fallback.textContent = 'Project overview';
+        }
         if (coverEl && project.cover_path) {
           coverEl.innerHTML = '<img loading="lazy" decoding="async" src="' + publicStorageUrl(project.cover_path) + '" alt="' + escapeHtml(project.title || "Project") + ' cover image">';
           attachProjectImageFallback(coverEl, project.title);
@@ -1445,10 +1467,10 @@
         if (actionsEl) {
           actionsEl.innerHTML = "";
           if (project.report_path) {
-            actionsEl.appendChild(createActionButton("Open Report ↗", publicStorageUrl(project.report_path), "secondary"));
+            actionsEl.appendChild(createActionButton("View report ↗", publicStorageUrl(project.report_path), "secondary"));
           }
           if (project.external_url) {
-            actionsEl.appendChild(createActionButton("Live Project ↗", project.external_url, "secondary"));
+            actionsEl.appendChild(createActionButton("Open live project ↗", project.external_url, "secondary"));
           }
         }
         setProjectDetails(card, project);
@@ -1463,7 +1485,7 @@
 
         const cover = project.cover_path
           ? '<img loading="lazy" decoding="async" src="' + publicStorageUrl(project.cover_path) + '" alt="' + escapeHtml(project.title || "Project") + ' cover image">'
-          : '<strong>' + escapeHtml(project.title || "Project") + '</strong>';
+          : '<strong>Project overview</strong>';
 
         const tools = Array.isArray(project.tools) && project.tools.length
           ? project.tools.join(" • ")
@@ -1487,10 +1509,10 @@
         attachProjectImageFallback(article.querySelector('.project-cover'), project.title);
         const actionsEl = article.querySelector(".project-actions");
         if (project.report_path) {
-          actionsEl.appendChild(createActionButton("Open Report ↗", publicStorageUrl(project.report_path), "primary"));
+          actionsEl.appendChild(createActionButton("View report ↗", publicStorageUrl(project.report_path), "secondary"));
         }
         if (project.external_url) {
-          actionsEl.appendChild(createActionButton("Live Project ↗", project.external_url, "secondary"));
+          actionsEl.appendChild(createActionButton("Open live project ↗", project.external_url, "secondary"));
         }
 
         polishProjectFooter(article);
@@ -1729,24 +1751,48 @@
         if (!document.hidden) refreshProjectsWhenReturning();
       });
 
+      const INITIAL_PROJECTS = 6;
+      let projectLibraryExpanded = false;
+      const showAllProjectsButton = document.getElementById("projectShowAll");
       function filterProjects(filter) {
         const input = document.getElementById("projectSearch");
         const query = (input?.value || "").trim().toLocaleLowerCase();
         const cards = Array.from(document.querySelectorAll("#publicProjectsGrid .project"));
-        let visible = 0;
+        const isBrowsing = filter !== "all" || Boolean(query);
+        let matches = 0;
+        let shown = 0;
         cards.forEach(function (card) {
           const category = (card.dataset.category || "").toLowerCase();
           const content = (card.textContent || "").toLocaleLowerCase();
-          const show = (filter === "all" || filter === category) && (!query || content.includes(query));
+          const match = (filter === "all" || filter === category) && (!query || content.includes(query));
+          if (match) matches++;
+          // Limit only the default All view. Search and categories cover EVERY published project.
+          const show = match && (isBrowsing || projectLibraryExpanded || shown < INITIAL_PROJECTS);
           card.hidden = !show;
           card.style.display = show ? "" : "none";
-          if (show) visible++;
+          if (show) shown++;
         });
         const count = document.getElementById("projectResultCount");
-        if (count) count.textContent = visible + (visible === 1 ? " project" : " projects") + " shown";
+        if (count) count.textContent = isBrowsing || projectLibraryExpanded || matches <= INITIAL_PROJECTS
+          ? matches + (matches === 1 ? " project" : " projects") + " shown"
+          : "Showing " + shown + " of " + matches + " projects";
         const empty = document.getElementById("projectEmpty");
-        if (empty) empty.hidden = visible > 0;
+        if (empty) empty.hidden = matches > 0;
+        if (showAllProjectsButton) {
+          showAllProjectsButton.hidden = isBrowsing || cards.length <= INITIAL_PROJECTS;
+          showAllProjectsButton.setAttribute("aria-expanded", String(projectLibraryExpanded));
+          showAllProjectsButton.firstChild.textContent = projectLibraryExpanded ? "Show fewer projects " : "Show all " + cards.length + " projects ";
+        }
       }
+      showAllProjectsButton?.addEventListener("click", function () {
+        projectLibraryExpanded = !projectLibraryExpanded;
+        filterProjects(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
+        if (!projectLibraryExpanded) {
+          const grid = document.getElementById("publicProjectsGrid");
+          // Collapse without moving keyboard focus to an element that has been hidden.
+          if (grid?.contains(document.activeElement)) showAllProjectsButton.focus();
+        }
+      });
       const projectSearch = document.getElementById("projectSearch");
       if (projectSearch) projectSearch.addEventListener("input", function () {
         filterProjects(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
@@ -1870,7 +1916,7 @@
       key: "sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP"
     };
   </script>
-<script defer="" src="site-headings.js?v=ba68eeeea577"></script>
+<script defer="" src="site-headings.js?v=f2821198bbbf"></script>
 <script defer="" src="youtube-gallery.js?v=542608cb8ce1"></script>
 <script defer="" src="ui-enhancements.js?v=bc4ce3a7b322"></script>
 
@@ -1892,8 +1938,8 @@
 })();
 </script><script defer src="services-bento-motion.js?v=dfd0236f38cb"></script>
 <script defer src="theme-personalities.js?v=ca573549fba0"></script>
-<script defer src="project-cinematic-motion.js?v=fbc51a77c1cd"></script>
-<script src="homepage-stats.js?v=e3847e8d0299" defer></script>
+
+<script src="homepage-stats.js?v=49005eac24e4" defer></script>
 <script src="profile-card-motion.js?v=f19903873934" defer></script>
 <script src="home-kinetic.js?v=6806cb096ab6" defer></script>
 <script src="portfolio-motion.js?v=b724cfc6d8d5" defer></script>

@@ -3,7 +3,7 @@
 function setOpen(open){rail.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));}
 function sync(){const selected=tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs.find(t=>t.classList.contains('active'))||tabs[0];if(current&&selected)current.textContent=selected.querySelector('.tab-label')?.textContent.trim()||selected.textContent.trim();}
 toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
-tabs.forEach(t=>t.addEventListener('click',()=>{sync();if(window.matchMedia('(max-width:850px)').matches)setOpen(false);}));
+tabs.forEach(t=>t.addEventListener('click',()=>{requestAnimationFrame(()=>{sync();if(window.matchMedia('(max-width:850px)').matches&&t.getAttribute('aria-selected')==='true')setOpen(false);});}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
 document.addEventListener('click',e=>{if(window.matchMedia('(max-width:850px)').matches&&toggle.getAttribute('aria-expanded')==='true'&&!rail.contains(e.target)&&!toggle.contains(e.target))setOpen(false);});
 window.matchMedia('(min-width:851px)').addEventListener('change',e=>{if(e.matches)setOpen(false);});
