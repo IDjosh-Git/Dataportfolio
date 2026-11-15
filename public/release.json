@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.15.v36-ai-panel",
-  "changes": "Full-screen borderless mobile AI chat with visual-viewport keyboard handling, taller desktop/tablet window, scroll-contained conversation, and accessible green/grey service status dot.",
-  "notes": "Based on Portfolio V35. No database migration or admin-edit changes. Build before deployment."
+  "release": "2026.11.15.v38-ai-composer",
+  "changes": "Concise floating AI welcome, no floating suggestions, side-by-side 90/10 send composers with equal heights in both AI entry points.",
+  "notes": "Based on Portfolio V37. Admin/content and AI API unchanged; build and deploy to publish."
 }

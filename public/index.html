@@ -28,7 +28,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=6e33e6207d8d" />
+<link rel="stylesheet" href="portfolio-home.css?v=98463b48a4f7" />
 
 
 
@@ -679,12 +679,12 @@
 </div>
 <form class="ai-inline-form" id="aiInlineForm">
 <label for="aiInlineInput">Your question</label>
+<div class="ai-inline-composer-row">
 <textarea autocomplete="off" id="aiInlineInput" maxlength="800" name="question" placeholder="Ask anything about the portfolio…" required="" rows="1"></textarea>
-<div aria-label="Suggested questions" class="ai-autocomplete" hidden="" id="aiInlineAutocomplete" role="listbox"></div>
-<div class="ai-inline-actions">
-<span>Enter to send · Shift + Enter for a new line</span>
-<button class="btn btn-primary ai-inline-send" id="aiInlineSend" type="submit">Send question <span aria-hidden="true">↗</span></button>
+<button class="btn btn-primary ai-inline-send" id="aiInlineSend" aria-label="Send question" type="submit"><span aria-hidden="true">↗</span></button>
 </div>
+<div aria-label="Suggested questions" class="ai-autocomplete" hidden="" id="aiInlineAutocomplete" role="listbox"></div>
+<div class="ai-inline-actions"><span>Enter to send · Shift + Enter for a new line</span></div>
 </form>
 </div>
 </div>
@@ -796,10 +796,7 @@
 <button aria-label="Clear conversation" class="ai-clear" id="aiClear" title="Clear conversation" type="button">↺</button>
 <button aria-label="Close assistant" class="ai-close" id="aiClose" type="button">✕</button>
 </div>
-<div aria-live="polite" aria-relevant="additions text" class="ai-stream" id="aiStream" role="log">
-<div aria-label="Sample questions" class="ai-chiprow" id="aiSuggestionRow"></div>
-</div>
-<div aria-label="Suggested questions" class="ai-autocomplete ai-autocomplete-chat" hidden="" id="aiChatAutocomplete" role="listbox"></div>
+<div aria-live="polite" aria-relevant="additions text" class="ai-stream" id="aiStream" role="log"></div>
 <form class="ai-compose" id="aiForm">
 <label class="sr-only" for="aiInput">Your question</label>
 <textarea id="aiInput" maxlength="800" placeholder="Ask about a project or skill…" required="" rows="1"></textarea>
@@ -1932,7 +1929,7 @@
 <script defer src="portfolio-qa.js?v=321a658ae819"></script>
 <script defer src="portfolio-ai-api.js?v=3484ec66db5d"></script>
 <script defer src="portfolio-ai-format.js?v=b71441069a52"></script>
-<script defer="" src="portfolio-chat.js?v=358b5308ed9d"></script>
+<script defer="" src="portfolio-chat.js?v=c0e7c52070c6"></script>
 <script defer="" src="contact.js?v=5aa6b445e57c"></script>
 <script src="about-showcase.js?v=de18674bb226" defer></script>
 <script defer src="solara-exact-layout.js?v=8798fc022c7f"></script>

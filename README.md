@@ -1,3 +1,5 @@
+> **Latest release: Portfolio V38.** See [`PORTFOLIO_V38_AI_WELCOME_AND_COMPOSER_RELEASE_NOTES.md`](PORTFOLIO_V38_AI_WELCOME_AND_COMPOSER_RELEASE_NOTES.md) for the shorter floating welcome, removed floating suggestions, and 90/10 horizontal AI composers.
+
 > **Latest release: Portfolio V37.** See [`PORTFOLIO_V37_EDITABLE_PROFILE_AI_COMPOSERS_RELEASE_NOTES.md`](PORTFOLIO_V37_EDITABLE_PROFILE_AI_COMPOSERS_RELEASE_NOTES.md) for the profile-card editor, shorter Studio guidance, and responsive one-column AI text entry.
 
 > Latest refinement: **Portfolio V36**. See [`PORTFOLIO_V36_AI_PANEL_RELEASE_NOTES.md`](PORTFOLIO_V36_AI_PANEL_RELEASE_NOTES.md) for full-screen mobile AI chat, keyboard-safe composer and status indicators.

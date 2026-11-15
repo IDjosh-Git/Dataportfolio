@@ -30,9 +30,10 @@ test('AI composer tracks keyboard-visible viewport and restores background scrol
   assert.match(js,/window\.scrollTo\(\{top:savedScrollY,behavior:'instant'\}\)/);
   assert.match(js,/\(smallScreen\(\)\?panel:input\)\.focus/);
 });
-test('suggestions scroll with messages, not as a separate fixed footer strip',()=>{
-  assert.match(html,/id="aiStream" role="log">\s*<div aria-label="Sample questions" class="ai-chiprow" id="aiSuggestionRow"/);
-  assert.match(js,/if\(suggestionRow\)stream\.appendChild\(suggestionRow\)/);
+test('floating chat leaves its message log free of suggested-question chips',()=>{
+  assert.match(html,/id="aiStream" role="log"><\/div>/);
+  assert.doesNotMatch(html,/id="aiSuggestionRow"/);
+  assert.doesNotMatch(js,/aiSuggestionRow/);
 });
 test('mobile full-screen dialog keeps keyboard focus within its controls',()=>{
   assert.match(js,/e.key==='Tab'&&smallScreen\(\)/);

@@ -3102,13 +3102,14 @@ html[data-palette] body:not(.owner-body) .ai-compose textarea {
   min-width: 0;
   font-size: 16px;
 }
-/* Both assistant inputs use a single column: editor above, action below.
-   The JS sets an inline height for each textarea as text grows. */
+/* Shared 90/10 composer: input and send action are a single row.
+   At narrow widths the 44px touch target takes priority over the ratio.
+   Auto-growing textareas set their own height; the button stretches to match. */
 html[data-palette] body:not(.owner-body) .ai-window .ai-compose {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-columns: minmax(0, 9fr) minmax(44px, 1fr) !important;
   align-items: stretch !important;
-  gap: 10px !important;
+  gap: 8px !important;
   padding: 13px 14px !important;
 }
 html[data-palette] body:not(.owner-body) .ai-window .ai-compose textarea {
@@ -3123,12 +3124,15 @@ html[data-palette] body:not(.owner-body) .ai-window .ai-compose textarea {
   line-height: 1.45;
 }
 html[data-palette] body:not(.owner-body) .ai-window .ai-compose .ai-send {
-  grid-column: 1 / -1;
-  justify-self: end;
-  width: auto;
-  min-width: 116px;
-  padding: 0 22px;
-  height: 42px;
+  grid-column: 2;
+  align-self: stretch;
+  justify-self: stretch;
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 44px !important;
+  height: 100% !important;
+  min-height: 46px;
+  padding: 0 !important;
   font-size: 18px;
 }
 html[data-palette] body:not(.owner-body) #ai .ai-inline-form {
@@ -3147,22 +3151,43 @@ html[data-palette] body:not(.owner-body) #ai #aiInlineInput {
   box-sizing: border-box;
   line-height: 1.5;
 }
-html[data-palette] body:not(.owner-body) #ai .ai-inline-actions {
+html[data-palette] body:not(.owner-body) #ai .ai-inline-composer-row {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  align-items: start;
-  gap: 9px;
+  grid-template-columns: minmax(0, 9fr) minmax(44px, 1fr) !important;
+  align-items: stretch !important;
+  gap: 8px;
+  min-width: 0;
+}
+html[data-palette] body:not(.owner-body) #ai .ai-inline-composer-row #aiInlineInput {
+  grid-column: 1;
+  width: 100% !important;
+  height: auto;
+}
+html[data-palette] body:not(.owner-body) #ai .ai-inline-composer-row .ai-inline-send {
+  grid-column: 2;
+  align-self: stretch;
+  justify-self: stretch;
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 44px !important;
+  height: 100% !important;
+  min-height: 52px;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  font-size: 21px !important;
+}
+html[data-palette] body:not(.owner-body) #ai .ai-inline-composer-row .ai-inline-send span {
+  margin: 0;
+  font-size: inherit;
+}
+html[data-palette] body:not(.owner-body) #ai .ai-inline-actions {
+  display: block !important;
+  margin-top: 1px;
 }
 html[data-palette] body:not(.owner-body) #ai .ai-inline-actions > span {
-  grid-column: 1;
+  display: block;
   font-size: .7rem;
   line-height: 1.5;
-}
-html[data-palette] body:not(.owner-body) #ai .ai-inline-actions .ai-inline-send {
-  grid-column: 1;
-  justify-self: end;
-  width: max-content;
-  max-width: 100%;
 }
 /* Accessible single status indicator, not a changing marketing tagline. */
 html[data-palette] body:not(.owner-body) .ai-title .ai-availability {
@@ -3248,11 +3273,6 @@ html[data-palette] body:not(.owner-body) .ai-compose textarea:focus-visible {
     scrollbar-gutter: auto;
     scroll-behavior: auto;
   }
-  html[data-palette] body:not(.owner-body) .ai-window .ai-stream .ai-chiprow {
-    flex: 0 0 auto;
-    max-height: 42px;
-    padding: 8px 0 3px;
-  }
   html[data-palette] body:not(.owner-body) .ai-compose {
     border: 0 !important;
     padding: 9px 12px 10px;
@@ -3271,18 +3291,10 @@ html[data-palette] body:not(.owner-body) .ai-compose textarea:focus-visible {
   html[data-palette] body:not(.owner-body) .ai-window .ai-compose .ai-send {
     min-height: 42px;
   }
-  html[data-palette] body:not(.owner-body) #ai .ai-inline-actions .ai-inline-send {
-    width: 100%;
-    justify-self: stretch;
-  }
   html[data-palette] body:not(.owner-body) .ai-privacy {
     padding: 0 14px calc(9px + env(safe-area-inset-bottom, 0px));
     margin: 0;
     line-height: 1.35;
-  }
-  html[data-palette] body:not(.owner-body) .ai-autocomplete-chat:not([hidden]) {
-    max-height: min(170px, 28dvh);
-    bottom: calc(108px + env(safe-area-inset-bottom, 0px));
   }
   body.ai-chat-open .ai-launcher {
     opacity: 0;

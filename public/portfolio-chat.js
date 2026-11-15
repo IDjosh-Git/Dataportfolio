@@ -4,7 +4,7 @@
  const launcher=$('aiLauncher'),panel=$('aiWindow'),close=$('aiClose'),stream=$('aiStream'),input=$('aiInput'),form=$('aiForm'),send=$('aiSend'),mode=$('aiMode');
  if(!launcher||!panel||!stream||!input||!form)return;
 
- // Keep both entry fields one-column and grow only as text requires.
+ // Keep both entry fields auto-growing inside horizontal, touch-friendly send rows.
  // Cap their height to preserve the visible conversation when the keyboard opens.
  function autoSizeQuestion(field){
   if(!field)return;
@@ -22,6 +22,7 @@
   autoSizeQuestion(field);
  }
 
+ const WELCOME_NOTE='Welcome! Ask about projects, skills, or how to get in touch.';
  const history=[];
  let busy=false,enabled=false;
  const smallScreen=()=>window.matchMedia('(max-width: 760px)').matches;
@@ -121,7 +122,6 @@
   {category:'Learning',text:'Where can I see the portfolio owner’s tutorials and video content?'}
  ];
 
- const quickQuestions=QUESTION_LIBRARY.filter(q=>q.popular).slice(0,12).map(q=>q.text);
 
  function bubble(message,who){
   const n=document.createElement('div');
@@ -184,10 +184,8 @@
  });
  $('aiClear')?.addEventListener('click',()=>{
   history.length=0;
-  const suggestionRow=$('aiSuggestionRow');
   stream.replaceChildren();
-  bubble('Hello! I’m the portfolio assistant. Ask me about the portfolio owner’s background, published projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to get in touch.','bot');
-  if(suggestionRow)stream.appendChild(suggestionRow);
+  bubble(WELCOME_NOTE,'bot');
  });
 
  const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
@@ -452,19 +450,12 @@
  document.querySelectorAll('[data-ai-prompt]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.aiPrompt)));
  $('aiOpenSection')?.addEventListener('click',open);
  document.querySelectorAll('[data-ai-open]').forEach(b=>b.addEventListener('click',open));
- $('aiSuggestionRow')?.replaceChildren(...quickQuestions.map(text=>{
-   const b=document.createElement('button');b.type='button';b.textContent=text;b.title=text;b.addEventListener('click',()=>ask(text));return b;
- }));
  installAutoSizing(input);
  installAutoSizing(inlineInput);
  window.visualViewport?.addEventListener('resize',()=>autoSizeQuestion(input));
  attachAutocomplete(inlineInput,$('aiInlineAutocomplete'));
- attachAutocomplete(input,$('aiChatAutocomplete'));
 
- bubble('Welcome! Ask me about the portfolio owner’s work, projects, services, Power BI, DAX, SQL, Excel, data modelling, dashboard design, or how to contact the portfolio owner. I can also explain how I would approach common analytics problems step by step.','bot');
- // Sample questions travel with the conversation instead of consuming a fixed panel row.
- const suggestionRow=$('aiSuggestionRow');
- if(suggestionRow)stream.appendChild(suggestionRow);
+ bubble(WELCOME_NOTE,'bot');
 
  // Never block the visitor while checking whether a private AI endpoint is deployed.
  setAvailability('checking','Checking AI availability');

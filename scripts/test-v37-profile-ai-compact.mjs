@@ -28,7 +28,7 @@ test('owner tabs use concise descriptions without duplicative native hover toolt
  assert.doesNotMatch(nav, /<button[^>]*\btitle=/);
  assert.match(nav,/aria-description=/);
 });
-test('floating and inline AI use one-column text entry and auto-resize as the user types',()=>{
+test('floating and inline AI retain auto-growing text entry with side-by-side send actions',()=>{
  const h=src('index.html'),js=src('portfolio-chat.js');
  assert.match(h,/id="aiInput"[^>]*rows="1"/);
  assert.match(h,/id="aiInlineInput"[^>]*rows="1"/);
@@ -36,6 +36,6 @@ test('floating and inline AI use one-column text entry and auto-resize as the us
  assert.match(js,/field\.scrollHeight/);
  assert.match(js,/installAutoSizing\(input\)/);
  assert.match(js,/installAutoSizing\(inlineInput\)/);
- assert.match(css,/\.ai-window \.ai-compose \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
- assert.match(css,/#ai \.ai-inline-actions \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+ assert.match(css,/\.ai-window \.ai-compose \{[\s\S]*?grid-template-columns: minmax\(0, 9fr\) minmax\(44px, 1fr\)/);
+ assert.match(css,/#ai \.ai-inline-composer-row \{[\s\S]*?grid-template-columns: minmax\(0, 9fr\) minmax\(44px, 1fr\)/);
 });
