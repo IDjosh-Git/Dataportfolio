@@ -13,7 +13,9 @@
   const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f8fafc', agency: '#f6f8fc', mint: '#fafbfc', galactic: '#e9e9f0', alpine: '#f5f5fa', monochrome: '#ffffff' };
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
+  const backdrop = picker.querySelector('[data-palette-backdrop]');
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];
+  const closeButton = document.getElementById('studioAppearanceClose');
   if (!toggle || !menu || !choices.length) return;
   let busy = false; // Palette publishing only; mode buttons stay responsive while saving.
   let publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
@@ -54,11 +56,21 @@
       button.setAttribute('aria-pressed', String(selected));
     });
   }
-  function close() { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
+  function close() {
+    menu.hidden = true;
+    if (backdrop) backdrop.hidden = true;
+    document.body.classList.remove('admin-palette-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-modal', 'false');
+  }
   function open() {
+    const mobile = window.matchMedia('(max-width: 700px)').matches;
     menu.hidden = false;
+    if (backdrop) backdrop.hidden = !mobile;
+    document.body.classList.toggle('admin-palette-open', mobile);
+    menu.setAttribute('aria-modal', String(mobile));
     toggle.setAttribute('aria-expanded', 'true');
-    choices.find(choice => choice.dataset.active === 'true')?.focus();
+    (mobile ? closeButton : choices.find(choice => choice.dataset.active === 'true'))?.focus({preventScroll: true});
   }
   function disable(disabled) {
     busy = disabled;
@@ -174,13 +186,23 @@
   }
 
   toggle.addEventListener('click', () => menu.hidden ? open() : close());
+  backdrop?.addEventListener('click', () => {close();toggle.focus();});
+  closeButton?.addEventListener('click', () => {close();toggle.focus();});
+  window.matchMedia('(min-width: 701px)').addEventListener('change', () => {if (!menu.hidden) close();});
+  picker.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || menu.hidden || !window.matchMedia('(max-width: 700px)').matches) return;
+    const focusable=[closeButton,...choices,...modeChoices].filter(Boolean).filter(node=>!node.disabled && node.getClientRects().length);
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if (e.shiftKey && document.activeElement === first) {e.preventDefault();last.focus();}
+    else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}
+  });
   choices.forEach(choice => choice.addEventListener('click', () => {
     const palette = choice.dataset.paletteChoice;
     close(); toggle.focus();
     void savePalette(palette);
   }));
   modeChoices.forEach(button => button.addEventListener('click', () => chooseMode(button.dataset.siteModeChoice)));
-  document.addEventListener('click', e => { if (!picker.contains(e.target)) close(); });
+  document.addEventListener('click', e => { if (!picker.contains(e.target) && !e.target.closest?.('#studioSettingsTheme,#studioToggleTheme')) close(); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !menu.hidden) { close(); toggle.focus(); }
     if (['ArrowDown', 'ArrowUp'].includes(e.key) && choices.includes(document.activeElement)) {

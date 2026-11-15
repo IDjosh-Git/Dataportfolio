@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.15.v38-ai-composer",
-  "changes": "Concise floating AI welcome, no floating suggestions, side-by-side 90/10 send composers with equal heights in both AI entry points.",
-  "notes": "Based on Portfolio V37. Admin/content and AI API unchanged; build and deploy to publish."
+  "release": "2026.11.15.v40-studio",
+  "changes": "Unified responsive Portfolio Studio across twelve admin sections, one Appearance selector, single public-site navigation link and mobile save dock.",
+  "notes": "Based on V39; no published portfolio records, data schema, authentication, API routes or production settings changed. Requires deployment."
 }

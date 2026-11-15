@@ -45,9 +45,9 @@ test('admin intro editor explains empty override and previews computed published
 });
 
 test('homepage and stats saves retain separate scope and dirty status',()=>{
-  assert.match(owner,/Save homepage<\/strong> publishes the hero, profile card and featured project/);
-  assert.match(owner,/Save Quick stats separately/);
-  assert.match(owner,/Save homepage stats<\/strong> publishes only the editable quick-stat/);
+  assert.match(owner,/Saves hero, profile card and featured project/);
+  assert.match(owner,/Quick stats save separately/);
+  assert.match(owner,/Saves quick stats only/);
   assert.match(owner,/id="homeDirtyBadge"/);
   assert.match(owner,/id="statsDirtyBadge"/);
   assert.match(ownerEditor,/window\.AdminUnsaved\?\.markSaved\(form\)/);

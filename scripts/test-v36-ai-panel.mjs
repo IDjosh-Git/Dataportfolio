@@ -14,7 +14,7 @@ test('AI assistant has an accessible green/grey availability dot instead of a fr
   assert.match(css,/\.ai-availability\[data-state="active"\]/);
 });
 test('V36 ends the shared CSS stack and makes the message log the only vertically scrolling chat region',()=>{
-  assert.equal(manifest.shared_final_layers.at(-1),'portfolio-v36-ai-panel.css');
+  assert.equal(manifest.bundle_layers['portfolio-home.css'].at(-1),'portfolio-v36-ai-panel.css');
   assert.match(css,/\.ai-window \.ai-stream\s*\{[\s\S]*?overflow-y: auto/);
   assert.match(css,/\.ai-window-head,[\s\S]*?\.ai-compose,[\s\S]*?flex: 0 0 auto/);
   assert.match(css,/@media \(max-width: 760px\)/);

@@ -4,7 +4,6 @@
     const search=document.getElementById('adminSectionSearch');
     const tabs=[...document.querySelectorAll('#adminTabList [data-tab]')];
     const current=document.getElementById('adminCurrentSection');
-    const status=document.getElementById('adminMessage');
     const toast=document.getElementById('adminToast');
     if (!search || !tabs.length) return;
     const synonyms={profile:'name email contact photo biography headline',about:'story journey experience introduction',services:'what i do service cards titles descriptions tags consulting',headings:'text website content page labels',homepage:'hero headline introduction buttons statistics featured spotlight',skills:'capabilities professional expertise',project:'add new case study upload portfolio',manage:'existing projects delete edit published',youtube:'video channel learning tutorial'};
@@ -57,21 +56,16 @@
       });
       if(!toast.hidden && toast.textContent.trim())presentToast();
     }
-    if(status&&toast){
-      new MutationObserver(()=>{
-        const message=status.textContent.trim();
-        if(!message)return;
-        toast.dataset.error=status.dataset.error||'false';
-        toast.textContent=message;
-        // The toast text observer handles duration and entrance animation.
-      }).observe(status,{childList:true,characterData:true,subtree:true});
-    }
+    // The dashboard's setStatus helper owns actionable toast messages.
+    // Do not observe every status update: delayed data-loading feedback should
+    // remain inline and must not cover an editor while the owner is scrolling.
     // Warn about accidentally abandoning unsaved edits without obstructing normal saves.
     const dirtyForms = new Set();
+    const announce=()=>window.dispatchEvent(new Event('portfolio-admin-dirty-change'));
     let allowConfirmedSignOut=false;
     const critical = new Set(['profileForm','projectForm','homepageStatsForm','homepageEditorForm','studioServicesForm']);
     window.AdminUnsaved={
-      markSaved(form){if(form){dirtyForms.delete(form);form.dataset.unsaved='false';}},
+      markSaved(form){if(form){dirtyForms.delete(form);form.dataset.unsaved='false';announce();}},
       hasUnsaved(){return dirtyForms.size>0},
       setSignOutConfirmed(value){allowConfirmedSignOut=Boolean(value)},
       isDirty(form){return !!form&&dirtyForms.has(form)},
@@ -83,12 +77,12 @@
       }
     };
     document.querySelectorAll('#adminPanel form').forEach(form=>{
-      form.addEventListener('input',()=>{dirtyForms.add(form);form.dataset.unsaved='true';});
-      form.addEventListener('change',()=>{dirtyForms.add(form);form.dataset.unsaved='true';});
+      form.addEventListener('input',()=>{dirtyForms.add(form);form.dataset.unsaved='true';announce();});
+      form.addEventListener('change',()=>{dirtyForms.add(form);form.dataset.unsaved='true';announce();});
       // Critical forms clear ONLY after confirmed backend success.
       // Other existing form handlers retain their original save lifecycle.
       if(!critical.has(form.id))form.addEventListener('submit',()=>{ /* Keep warning until backend confirms; other editors use their existing lifecycle. */ });
-      form.addEventListener('reset',()=>{dirtyForms.delete(form);form.dataset.unsaved='false';});
+      form.addEventListener('reset',()=>{dirtyForms.delete(form);form.dataset.unsaved='false';announce();});
     });
     window.addEventListener('beforeunload',e=>{
       if(!allowConfirmedSignOut&&dirtyForms.size&&!document.getElementById('adminPanel')?.classList.contains('hidden')){e.preventDefault();e.returnValue='';}

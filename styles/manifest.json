@@ -16,10 +16,25 @@
       "reset.css"
     ]
   },
-  "shared_final_layers": [
-    "portfolio-v24-premium-system.css",
-    "portfolio-v32-gallery-refinement.css",
-    "portfolio-v33-profile-contact.css",
-    "portfolio-v36-ai-panel.css"
-  ]
+  "bundle_layers": {
+    "portfolio-case.css": [
+      "portfolio-v24-premium-system.css"
+    ],
+    "portfolio-home.css": [
+      "portfolio-v24-premium-system.css",
+      "portfolio-v32-gallery-refinement.css",
+      "portfolio-v33-profile-contact.css",
+      "portfolio-v36-ai-panel.css"
+    ],
+    "portfolio-owner.css": [
+      "portfolio-v24-premium-system.css",
+      "portfolio-v40-studio-system.css"
+    ],
+    "portfolio-questions.css": [
+      "portfolio-v24-premium-system.css"
+    ],
+    "portfolio-reset.css": [
+      "portfolio-v24-premium-system.css"
+    ]
+  }
 }

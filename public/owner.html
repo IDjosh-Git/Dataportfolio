@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="owner-admin-page">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=2508174b1d53" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=1a62bf6a779d" />
   
   
   
@@ -64,8 +64,6 @@
   </div>
 </div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
-
-  <a class="owner-back" href="/" aria-label="Return to public portfolio">← Back to portfolio</a>
   <main class="owner-shell" id="adminMain" tabindex="-1">
     <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">
       <aside class="auth-aside" aria-label="Portfolio Studio introduction">
@@ -76,7 +74,7 @@
         <div class="auth-aside-copy">
           <span class="auth-aside-kicker"><span class="auth-live-dot" aria-hidden="true"></span> YOUR PRIVATE CREATIVE SPACE</span>
           <h2>Every great project deserves a beautiful home<span class="auth-title-period">.</span></h2>
-          <p>A considered space to shape the story, work and experience behind your portfolio.</p>
+          <p>Manage your work and published content.</p>
         </div>
         <div class="auth-preview-card" aria-hidden="true">
           <div class="auth-preview-head"><span class="auth-preview-dots"><i></i><i></i><i></i></span><span>PORTFOLIO STUDIO</span><span class="auth-preview-private">PRIVATE</span></div>
@@ -108,16 +106,19 @@
         <div>
           <span class="eyebrow">PRIVATE CONTENT WORKSPACE · ADMIN</span>
           <h1 id="adminTitle">Portfolio Studio</h1>
-          <p>Manage your profile, projects, and published content.</p>
+          <p>Edit your portfolio and manage publishing.</p>
         </div>
         <div class="admin-top-actions">
           <div class="admin-appearance-editor" aria-label="Published website appearance">
-            <div class="admin-appearance-description"><span class="admin-appearance-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8c-.6-.7-.2-1.7.7-1.7h1.8A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="17.5" cy="11" r=".8"/></svg></span><strong>Website theme</strong><small>Published colours &amp; display mode</small></div>
+            <div class="admin-appearance-description" aria-hidden="true"><span class="admin-appearance-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8c-.6-.7-.2-1.7.7-1.7h1.8A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="17.5" cy="11" r=".8"/></svg></span><strong>Website theme</strong><small>Published colours &amp; display mode</small></div>
             <div class="admin-appearance-controls"><div id="adminAppearanceSlot">
               <div class="palette-picker" data-palette-picker>
-      <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" title="Choose website color theme"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span></button>
-      <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="radiogroup" aria-label="Choose website color theme" hidden>
-        <div class="palette-menu-heading">Website color theme</div>
+      <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" aria-label="Open website appearance"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span><span class="studio-appearance-chevron" aria-hidden="true">⌄</span></button>
+      <div class="admin-palette-backdrop" data-palette-backdrop hidden></div>
+      <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="dialog" aria-modal="false" aria-labelledby="studioAppearanceTitle" hidden>
+        <div class="studio-appearance-sheet-head"><div><span class="studio-sheet-kicker">WEBSITE APPEARANCE</span><h2 id="studioAppearanceTitle">Choose your theme</h2><p>Choose a palette and display mode.</p></div><button type="button" class="studio-appearance-close" id="studioAppearanceClose" aria-label="Close appearance panel">×</button></div>
+        <div class="studio-appearance-group-title" id="studioPaletteChoicesTitle">Colour palette</div>
+        <div class="studio-palette-choice-grid" role="radiogroup" aria-labelledby="studioPaletteChoicesTitle">
         <button class="palette-choice" type="button" data-palette-choice="wine" role="radio" aria-checked="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="blue" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"></span><span><strong>Blue</strong><small>Focused and contemporary</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="orange" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="orange" aria-hidden="true"></span><span><strong>Orange</strong><small>Warm editorial portfolio theme</small></span></button>
@@ -127,9 +128,10 @@
         <button class="palette-choice" type="button" data-palette-choice="galactic" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="galactic" aria-hidden="true"></span><span><strong>Galactic Pulse</strong><small>Deep Space · teal · plasma pink</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="alpine" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="alpine" aria-hidden="true"></span><span><strong>Alpine Dusk</strong><small>Indigo · lavender · peach · Raleway</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="monochrome" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="monochrome" aria-hidden="true"></span><span><strong>Monochrome</strong><small>True neutral · AAA-contrast grayscale · Light &amp; Dark</small></span></button>
-      </div>
-              </div>
-              </div><div class="admin-default-modes" role="group" aria-label="Published website display mode" data-mode="dark">
+      
+        </div>
+        <div class="studio-mode-section"><span class="studio-appearance-group-title">Display mode</span>
+<div class="admin-default-modes" role="group" aria-label="Published website display mode" data-mode="dark">
                 <span class="admin-mode-slider" aria-hidden="true"></span>
                 <button type="button" data-site-mode-choice="dark" aria-pressed="false" aria-label="Publish dark mode as the website default" title="Use dark mode by default">
                   <svg class="admin-mode-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z"/></svg><span>Dark</span>
@@ -137,21 +139,28 @@
                 <button type="button" data-site-mode-choice="light" aria-pressed="false" aria-label="Publish light mode as the website default" title="Use light mode by default">
                   <svg class="admin-mode-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Light</span>
                 </button>
+              </div>
+        </div>
+        <p class="studio-appearance-help">Changes publish immediately to the public website.</p>
+</div>
+              </div>
               </div></div>
             <span class="admin-appearance-status" id="adminAppearanceStatus" role="status" aria-live="polite"></span>
           </div>
-          <a href="/" target="_blank" rel="noopener noreferrer" data-public-preview class="btn btn-secondary">View Public Website ↗</a>
+          <a href="/" target="_blank" rel="noopener noreferrer" data-public-preview class="btn btn-secondary">View public site ↗</a>
           <button id="logoutBtn" class="btn btn-secondary" type="button">Sign Out</button>
         </div>
       </div>
 
-      <button class="admin-mobile-nav-toggle" id="adminMobileNavToggle" type="button" aria-expanded="false" aria-controls="adminNavigationRail"><span aria-hidden="true">☰</span> <span>Browse dashboard sections</span><span class="admin-mobile-current" id="adminMobileCurrent">Overview</span><span class="admin-mobile-chevron" aria-hidden="true">⌄</span></button>
+      <button class="admin-mobile-nav-toggle" id="adminMobileNavToggle" type="button" aria-expanded="false" aria-controls="adminNavigationRail" aria-haspopup="dialog"><span class="admin-mobile-nav-symbol" aria-hidden="true">☰</span><span class="admin-mobile-nav-copy"><strong>Sections</strong><small id="adminMobileCurrent">Dashboard</small></span><span class="admin-mobile-chevron" aria-hidden="true">⌄</span></button>
+      <div class="admin-mobile-nav-backdrop" id="adminMobileNavBackdrop" hidden></div>
       <aside class="admin-navigation-rail" id="adminNavigationRail" aria-label="Admin navigation">
+        <div class="admin-mobile-drawer-header"><div><strong>Navigate Studio</strong><small>Find a section to edit</small></div><button type="button" class="admin-mobile-nav-close" id="adminMobileNavClose" aria-label="Close sections">✕</button></div>
         <div class="admin-rail-brand"><span class="admin-rail-mark" aria-hidden="true">◈</span><div><strong>Workspace</strong><small>Manage your portfolio</small></div></div>
         <div class="admin-rail-caption">NAVIGATION</div>
       <div class="admin-workspace-tools" aria-label="Dashboard shortcuts">
-        <div class="admin-workspace-search"><span aria-hidden="true">⌕</span><label class="sr-only" for="adminSectionSearch">Find a dashboard section</label><input id="adminSectionSearch" type="search" placeholder="Find a section… (e.g. projects, skills, videos)" autocomplete="off" aria-describedby="adminSearchHint"><kbd>/</kbd></div>
-        <span id="adminSearchHint" class="admin-search-hint">Choose a section below to edit your website</span>
+        <div class="admin-workspace-search"><span aria-hidden="true">⌕</span><label class="sr-only" for="adminSectionSearch">Find a dashboard section</label><input id="adminSectionSearch" type="search" placeholder="Search sections…" autocomplete="off" aria-describedby="adminSearchHint"><kbd>/</kbd></div>
+        <span id="adminSearchHint" class="admin-search-hint">Find a section</span>
       </div>
       <div class="admin-current-location" aria-live="polite"><span class="admin-location-dot"></span><span id="adminCurrentSection">Overview</span><span class="admin-location-helper">· Website workspace</span></div>
       <div class="admin-nav-scroll" id="adminNavScroll"><div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
@@ -180,7 +189,7 @@
         <header class="admin-section-heading admin-overview-head">
           <span class="eyebrow">PORTFOLIO MANAGEMENT</span>
           <h2>Dashboard overview</h2>
-          <p>Review published work and pending feedback.</p>
+          <p>Your portfolio at a glance.</p>
         </header>
         <div class="studio-kpi-grid" aria-label="Portfolio metrics">
           <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">▦</span><span class="metric-label">Total projects</span><strong id="overviewAllProjects" class="metric-value" aria-live="polite">Loading</strong></article>
@@ -189,24 +198,23 @@
           <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">★</span><span class="metric-label">Pending reviews</span><strong id="overviewPendingReviews" class="metric-value" aria-live="polite">Loading</strong></article>
         </div>
         <section id="publicSyncAudit" class="public-sync-audit" aria-labelledby="publicSyncTitle">
-          <div class="public-sync-heading"><div><span class="eyebrow">PUBLISHING INTEGRITY</span><h3 id="publicSyncTitle">Admin to public data audit</h3><p>Checks whether visitors can read your published data.</p></div>
+          <div class="public-sync-heading"><div><span class="eyebrow">PUBLISHING INTEGRITY</span><h3 id="publicSyncTitle">Admin to public data audit</h3><p>Checks public data visibility.</p></div>
           <button type="button" id="publicSyncCheck" class="btn btn-secondary">Check public feeds</button></div>
-          <p id="publicSyncStatus" role="status" aria-live="polite">Run a public feed check to verify your last published changes.</p>
-          <p class="public-audit-explain">A public-feed error differs from a sign-in issue. This check does not publish changes.</p>
+          <p id="publicSyncStatus" role="status" aria-live="polite">Check whether updates are visible to visitors.</p>
+          <p class="public-audit-explain">Feed errors affect visitors; sign-in errors affect access. This check does not publish.</p>
           <ul id="publicSyncResults" class="public-sync-results" aria-label="Publication checks"></ul>
-          <p class="public-sync-note">If feeds pass but the site looks outdated, deploy the latest build and refresh the page.</p>
+          <p class="public-sync-note">If the site looks outdated, deploy and refresh.</p>
         </section>
         <section class="overview-case-study" aria-labelledby="overviewCaseStudyHeading"><div class="overview-case-heading"><div><h3 id="overviewCaseStudyHeading">Featured case study</h3><p id="overviewCaseStudyMode">Loading homepage selection…</p></div><button class="btn btn-secondary" type="button" data-admin-go="homepage">Edit homepage feature</button></div><p id="overviewCaseStudyDescription" role="status" aria-live="polite">Checking published projects…</p><div class="owner-homepage-actions"><a id="overviewCaseStudyPublicLink" class="btn btn-secondary" href="/#featured-work" target="_blank" rel="noopener noreferrer">View public spotlight ↗</a><button class="btn btn-secondary" type="button" data-admin-go="manage">Manage projects</button></div><small>Shows the homepage feature, not visitor analytics.</small></section>
         <div class="studio-command-bar" role="group" aria-label="Quick workspace actions">
           <span class="studio-command-title">QUICK ACTIONS</span>
           <button type="button" class="btn btn-primary" data-admin-go="project">＋ New project</button>
           <button type="button" class="btn btn-secondary" id="studioNewSkill">＋ New skill</button>
-          <button type="button" class="btn btn-secondary" id="studioClearCache">↻ Reload dashboard</button>
         </div>
         <div class="studio-workspace-strip"><span>Workspace status</span><span id="studioConnection" class="studio-status" role="status">Verifying owner session…</span><span id="studioDeployStatus" class="studio-status" role="status">Checking server route…</span></div>
         <div class="admin-overview-foot">
           <div><span class="eyebrow">RECENT PROJECT ACTIVITY</span><h3>Recently updated work</h3><div id="overviewRecentProjects" class="admin-recent-projects" aria-live="polite">Projects are being loaded…</div></div>
-          <aside class="admin-overview-tip"><span class="eyebrow">PUBLISHING WORKFLOW</span><h3>Keep it consistent.</h3><p>Use clear titles, useful images, and verified outcomes.</p><a href="/#featured-work" target="_blank" rel="noopener noreferrer">Preview weekly spotlight ↗</a></aside>
+          <aside class="admin-overview-tip"><span class="eyebrow">PUBLISHING WORKFLOW</span><h3>Publish with confidence.</h3><p>Keep your projects accurate and current.</p></aside>
         </div>
       </section>
 
@@ -214,7 +222,7 @@
         <div class="admin-section-heading">
           <span class="eyebrow">PROFILE</span>
           <h2>Public profile</h2>
-          <p>Edit your public identity and contact details.</p>
+          <p>Update your public profile.</p>
         </div>
         <form id="profileForm" class="owner-form">
           <label>
@@ -291,7 +299,7 @@
 
 
       <section class="tab-page studio-services-editor" id="panel-services" role="tabpanel" aria-labelledby="tab-services" tabindex="0" data-page="services" hidden>
-        <header class="admin-section-heading"><span class="eyebrow">HOMEPAGE / WHAT I DO</span><h2>Make every service card count.</h2><p>Edit and publish the four homepage service cards.</p></header>
+        <header class="admin-section-heading"><span class="eyebrow">HOMEPAGE / WHAT I DO</span><h2>What I Do</h2><p>Manage four service cards.</p></header>
         <form id="studioServicesForm" class="studio-services-form"><div class="studio-service-editor-grid"><fieldset class="studio-service-editor-card"><legend><span>01</span> / Power BI & Semantic Models</legend><label>Card heading<input name="services.0.title" maxlength="90" value="Power BI & Semantic Models" required></label><label>Short description<textarea name="services.0.description" maxlength="260" rows="3" required>Turn fragmented data into governed, reusable models and reporting systems that scale.</textarea></label><label>Tags (comma-separated)<input name="services.0.tags" maxlength="110" value="Power BI, DAX, Power Query"></label></fieldset>
 <fieldset class="studio-service-editor-card"><legend><span>02</span> / Data Analytics & Storytelling</legend><label>Card heading<input name="services.1.title" maxlength="90" value="Data Analytics & Storytelling" required></label><label>Short description<textarea name="services.1.description" maxlength="260" rows="3" required>Find the signal, frame the insight, and translate complexity into decisions.</textarea></label><label>Tags (comma-separated)<input name="services.1.tags" maxlength="110" value="SQL, Python, Insights"></label></fieldset>
 <fieldset class="studio-service-editor-card"><legend><span>03</span> / Custom Dashboard Engineering</legend><label>Card heading<input name="services.2.title" maxlength="90" value="Custom Dashboard Engineering" required></label><label>Short description<textarea name="services.2.description" maxlength="260" rows="3" required>Purpose-built interactive dashboards designed around how teams actually work.</textarea></label><label>Tags (comma-separated)<input name="services.2.tags" maxlength="110" value="Dashboards, UX, KPIs"></label></fieldset>
@@ -300,19 +308,19 @@
       <section class="tab-page" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" data-page="about" hidden>
         <div class="about-editor-intro">
           <span class="eyebrow">YOUR STORY</span>
-          <h2>Edit your About Me</h2>
-          <p>Edit your full biography and optional sections. Blank sections stay hidden.</p>
+          <h2>About Me</h2>
+          <p>Update your story. Empty sections stay hidden.</p>
         </div>
         <form id="aboutEditorForm" class="about-editor-form">
           <label class="about-field"><span>About section headline</span><input id="aboutTitleEditor" type="text" maxlength="200" placeholder="A clear headline about what you do and who you help"></label>
           <label class="about-field"><span>Short About introduction</span><textarea id="aboutIntroEditor" rows="4" placeholder="A compelling introduction to your approach, specialization, and the people you help."></textarea></label>
-          <label class="about-field"><span>Full professional biography</span><textarea id="aboutBioEditor" rows="17" aria-describedby="aboutBioCount aboutBioHint" placeholder="Tell your professional story in detail: background, work, specialisms, methods, outcomes, and what you want to build next. Separate paragraphs with blank lines."></textarea><small id="aboutBioHint">500 words or more are supported, with no fixed word limit. This appears in full on the public About page.</small><small id="aboutBioCount" role="status" aria-live="polite">0 words</small><button class="btn btn-secondary about-copy" type="button" id="copyProfileBio">Use bio from Profile as a starting point</button></label>
+          <label class="about-field"><span>Full professional biography</span><textarea id="aboutBioEditor" rows="17" aria-describedby="aboutBioCount aboutBioHint" placeholder="Tell your professional story in detail: background, work, specialisms, methods, outcomes, and what you want to build next. Separate paragraphs with blank lines."></textarea><small id="aboutBioHint">Write as much as needed. Your full biography appears on About.</small><small id="aboutBioCount" role="status" aria-live="polite">0 words</small><button class="btn btn-secondary about-copy" type="button" id="copyProfileBio">Use bio from Profile as a starting point</button></label>
           <div class="about-editor-columns">
             <label class="about-field"><span>Services offered</span><textarea id="aboutServicesEditor" rows="7" placeholder="Enter one service per line"></textarea><small>One service per line. The public service list uses this order.</small></label>
             <label class="about-field"><span>What makes your work different</span><textarea id="aboutValueEditor" rows="7" placeholder="What do you prioritize when delivering projects?"></textarea></label>
           </div>
-          <h3 class="about-editor-subheading">Detailed story sections</h3>
-          <p class="about-editor-explainer">Add only verified, nonconfidential details.</p>
+          <details class="studio-optional-fold about-detailed-fold"><summary>Detailed story sections <span>Optional · 9 fields</span></summary>
+          <p class="about-editor-explainer">Use verified, nonconfidential details.</p>
           <div id="aboutSectionFields" class="about-editor-columns">
             <label class="about-field"><span>Professional journey &amp; experience</span><textarea data-about-key="journey" rows="6" placeholder="How your career evolved, what you worked on, and what shaped your expertise."></textarea></label>
             <label class="about-field"><span>Technical expertise</span><textarea data-about-key="expertise" rows="6" placeholder="Your tools, modeling skills, platforms, and practical areas of expertise."></textarea></label>
@@ -324,19 +332,20 @@
             <label class="about-field"><span>Teaching &amp; mentoring</span><textarea data-about-key="teaching" rows="6" placeholder="Training, workshops, mentoring, knowledge sharing, or YouTube content."></textarea></label>
             <label class="about-field"><span>Let's work together</span><textarea data-about-key="collaboration" rows="6" placeholder="The projects you are open to and how visitors can get in touch."></textarea></label>
           </div>
-          <div class="about-save-row"><button class="btn btn-primary" id="saveAboutButton" type="submit">Save About Me</button><a class="btn btn-secondary" href="index.html#about" target="_blank" rel="noopener noreferrer">View public About Me ↗</a></div>
+          </details>
+          <div class="about-save-row"><button class="btn btn-primary" id="saveAboutButton" type="submit">Save About Me</button></div>
           <p id="aboutSaveStatus" class="owner-youtube-status" role="status" aria-live="polite" hidden></p>
         </form>
       </section>
 
 
       <section class="tab-page owner-homepage-editor" id="panel-homepage" role="tabpanel" aria-labelledby="tab-homepage" tabindex="0" data-page="homepage" hidden>
-        <div class="admin-section-heading"><span class="eyebrow">PUBLIC HOMEPAGE</span><h2>Homepage editor</h2><p>Edit the hero, featured project, and homepage statistics.</p></div>
+        <div class="admin-section-heading"><span class="eyebrow">PUBLIC HOMEPAGE</span><h2>Homepage editor</h2><p>Edit your hero, featured work and quick stats.</p></div>
         <form id="homepageEditorForm" class="owner-form owner-homepage-copy" autocomplete="off">
           <label class="full-width"><span>Hero headline · first line</span><input name="hero.title" maxlength="160" required /></label>
           <label class="full-width"><span>Hero headline · highlighted line</span><input name="hero.highlight" maxlength="160" required /></label>
           <label class="full-width"><span>Optional introduction override</span><textarea name="hero.subtitle" rows="4" maxlength="1200" aria-describedby="homeIntroHint homeIntroEffective"></textarea><small id="homeIntroHint">This is an optional override, not a missing field. Leave empty to use your Public Profile biography.</small></label>
-          <div class="home-intro-effective" id="homeIntroEffective" role="note"><div class="home-intro-effective-heading"><strong id="homeIntroSource">Current public introduction · checking published profile…</strong><button type="button" id="homeIntroCopy" class="home-intro-copy" title="Copy effective introduction to editor">Use this wording</button></div><p id="homeIntroEffectiveText">Sign in to view the introduction currently shown to visitors.</p><small>Preview only; no changes are published.</small></div>
+          <div class="home-intro-effective" id="homeIntroEffective" role="note"><div class="home-intro-effective-heading"><strong id="homeIntroSource">Current public introduction · checking published profile…</strong><button type="button" id="homeIntroCopy" class="home-intro-copy" title="Copy effective introduction to editor">Use this wording</button></div><p id="homeIntroEffectiveText">Sign in to view the published introduction.</p><small>Preview only; no changes are published.</small></div>
           <div class="owner-homepage-grid">
             <label><span>Projects button label</span><input name="hero.workButton" required maxlength="80" /></label>
             <label><span>Contact button label</span><input name="hero.contactButton" required maxlength="80" /></label>
@@ -346,7 +355,7 @@
               <div>
                 <span class="eyebrow">HOME PROFILE CARD</span>
                 <h3 id="homeProfileCardHeading">The face behind the work</h3>
-                <p>Edit homepage card labels here; change your title in Public Profile.</p>
+                <p>Edit card labels here; edit your title in Public Profile.</p>
               </div>
               <button class="btn btn-secondary" type="button" id="homeGoToProfilePhoto">Change profile photo ↗</button>
             </div>
@@ -365,13 +374,13 @@
             <small class="owner-homeprofile-note">Photo and professional title: Public Profile. Other labels: Homepage.</small>
           </section>
           <label class="full-width"><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Rotate published projects weekly (existing behavior)</option></select><small id="homeFeaturedHint">Pin a published project, or keep weekly rotation.</small></label>
-          <p class="admin-save-scope"><strong>Save homepage</strong> publishes the hero, profile card and featured project. Save Quick stats separately.</p><div class="owner-homepage-actions"><span id="homeDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved homepage changes</span><button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button><button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button><a class="btn btn-secondary" href="index.html#home" target="_blank" rel="noopener noreferrer">Open public homepage ↗</a></div>
+          <p class="admin-save-scope">Saves hero, profile card and featured project. Quick stats save separately.</p><div class="owner-homepage-actions"><span id="homeDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved homepage changes</span><button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button><button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button></div>
           <p id="homeEditorStatus" class="owner-homepage-status" role="status" aria-live="polite">Sign in to load homepage settings.</p>
           <section class="owner-homepage-preview" aria-label="Draft homepage preview" id="homeDraftPreview" hidden><span class="eyebrow">UNPUBLISHED DRAFT PREVIEW</span><h3 id="homePreviewTitle"></h3><p id="homePreviewIntro"></p><div class="owner-homepage-preview-actions"><span id="homePreviewProjects"></span><span id="homePreviewContact"></span></div><p id="homePreviewFeature"></p><div class="owner-homeprofile-draft"><span>PROFILE CARD PREVIEW</span><strong id="homePreviewProfileName"></strong><p id="homePreviewProfileTitle"></p><small id="homePreviewProfileLocation"></small><small id="homePreviewProfileFact"></small><span id="homePreviewProfileLink"></span></div></section>
         </form>
         <section class="owner-home-stats" aria-labelledby="adminHomeStatsTitle">
-          <div class="owner-home-stats-heading"><div><span class="eyebrow">PUBLIC HOMEPAGE</span><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Edit the homepage statistics displayed to visitors.</p></div><a href="index.html#home" target="_blank" rel="noopener noreferrer">View homepage ↗</a></div>
-          <p class="admin-save-scope"><strong>Save homepage stats</strong> publishes only the editable quick-stat values and labels; experience comes from <strong>Public Profile</strong>.</p><form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
+          <div class="owner-home-stats-heading"><div><span class="eyebrow">PUBLIC HOMEPAGE</span><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Edit the public homepage stats.</p></div></div>
+          <p class="admin-save-scope">Saves quick stats only. Experience comes from Public Profile.</p><form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
             <div class="owner-stats-grid">
               <fieldset class="owner-stat-edit"><legend>Statistic 01</legend><label>Value <input name="value0" value="12" maxlength="24" required autocomplete="off" aria-label="First statistic value"></label><label>Label <input name="label0" value="Published projects" maxlength="64" required autocomplete="off" aria-label="First statistic label"></label></fieldset>
               <fieldset class="owner-stat-edit"><legend>Statistic 02 · Automatic</legend><label>Calculated value <input name="value1" value="Since 2025" maxlength="24" readonly aria-readonly="true" autocomplete="off" aria-label="Automatically calculated professional experience" aria-describedby="homepageStatExperienceHelp"></label><small id="homepageStatExperienceHelp">Update this value using Public Profile → Experience start date.</small><label>Label <input name="label1" value="Experience since" maxlength="64" required autocomplete="off" aria-label="Second statistic label"></label></fieldset>
@@ -385,7 +394,7 @@
         <div class="headings-editor-intro">
           <span class="eyebrow">WEBSITE CONTENT</span>
           <h2>Section titles &amp; microcopy</h2>
-          <p>Edit public headings and labels. Use each page editor for its content.</p>
+          <p>Edit headings and page labels.</p>
           <label class="headings-search-label" for="headingsSearch">Find something to edit <input id="headingsSearch" type="search" placeholder="Search sections, headings or labels…" autocomplete="off"></label>
           <p class="headings-editor-summary" id="headingsEditorSummary" role="status" aria-live="polite"></p>
           <div class="headings-editor-actions"><button type="button" id="headingsExpandAll">+ Expand all</button><button type="button" id="headingsCollapseAll">− Collapse all</button></div>
@@ -394,7 +403,7 @@
           <div id="headingsEditorSections" class="headings-editor-grid"></div>
           <div class="headings-save-bar">
             <button type="submit" id="saveHeadingsButton" class="btn btn-primary">Save section text</button>
-            <a class="btn btn-secondary" href="index.html" target="_blank" rel="noopener noreferrer">View public website ↗</a>
+            
           </div>
           <p class="owner-youtube-status" id="headingsSaveStatus" role="status" aria-live="polite" hidden></p>
         </form>
@@ -402,11 +411,11 @@
 
       <section class="tab-page" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" data-page="skills" hidden>
         <div class="skills-editor-intro">
-          <h2>Professional skills &amp; capabilities</h2>
-          <p>Add and order your skills with brief descriptions.</p>
+          <h2>Tools &amp; skills</h2>
+          <p>Add, edit and order skills.</p>
         </div>
         <form id="skillsEditorForm" class="skills-editor-form">
-          <div class="skills-editor-guide"><div class="skill-guide-icon" aria-hidden="true">✦</div><div><strong>A clear, credible capability profile</strong><span>Add a focused title, choose a category, and explain what you deliver with the skill. Changes appear publicly after you save.</span></div></div>
+          <div class="skills-editor-guide"><div class="skill-guide-icon" aria-hidden="true">✦</div><div><strong>A clear, credible capability profile</strong><span>Name the skill, choose its category and add a short description.</span></div></div>
           <div class="skills-editor-summary" id="skillsEditorSummary" role="status" aria-live="polite"><span><strong id="skillsCount">0</strong> skills</span><span><strong id="skillsCategoryCount">0</strong> categories</span><span class="skills-summary-caption">Edit and reorder below</span></div>
           <div id="skillEditorRows" class="skill-editor-rows"></div>
           <datalist id="skillSuggestions">
@@ -438,7 +447,7 @@
         <div class="admin-section-heading">
           <span class="eyebrow">PROJECTS</span>
           <h2>Project editor</h2>
-          <p>Share a clear summary, useful context, and the files or links visitors need.</p>
+          <p>Add a concise summary, files and links.</p>
         </div>
         <div id="editBanner" class="edit-banner">
           <strong id="editBannerTitle">Editing project</strong>
@@ -472,14 +481,15 @@
           </label>
           <section class="project-admin-preview full-width" aria-label="Project copy preview">
             <h3>Content preview</h3>
-            <p class="muted-note">Review your complete summary and full description before saving. This preview does not publish changes.</p>
+            <p class="muted-note">Review your draft before saving. Preview does not publish.</p>
             <strong id="projectPreviewTitle">Project title</strong>
             <div id="projectPreviewSummary" class="project-preview-copy">Your short summary appears here.</div>
             <details><summary>Preview full project description</summary><div id="projectPreviewDescription" class="project-preview-copy">Your full project description appears here.</div></details>
           </section>
+          <details class="studio-optional-fold full-width project-testimonial-fold"><summary>Client testimonial <span>Optional</span></summary>
           <fieldset class="full-width review-editor" aria-describedby="reviewEditorHelp">
             <legend>Client testimonial (optional)</legend>
-            <p id="reviewEditorHelp" class="muted-note">Add only verified client quotations; manage ratings in Visitor Reviews.</p>
+            <p id="reviewEditorHelp" class="muted-note">Add verified quotations; manage ratings in Reviews.</p>
             <div class="review-editor-grid">
               <label><span>Client full name</span><input id="projectClientName" type="text" maxlength="160" placeholder="Name of reviewer" /></label>
               <label><span>Role / title</span><input id="projectClientRole" type="text" maxlength="160" placeholder="e.g. Head of Analytics" /></label>
@@ -489,6 +499,7 @@
             </div>
             <p id="projectReviewValidation" role="alert" class="review-validation" hidden></p>
           </fieldset>
+          </details>
           <label>
             <span>Tools used</span>
             <input id="projectTools" type="text" placeholder="Comma-separated tools" />
@@ -512,7 +523,7 @@
             <h4>Current project files</h4>
             <div id="currentCoverRow" class="current-file-row"></div>
             <div id="currentReportRow" class="current-file-row"></div>
-            <p class="muted-note">Selecting a new file replaces the current one. You can also remove the current file completely using the options below.</p>
+            <p class="muted-note">Upload to replace the current file, or remove it below.</p>
             <label class="checkbox-row">
               <input id="removeCurrentCover" type="checkbox">
               <span>Remove current cover image</span>
@@ -548,7 +559,7 @@
 
       <section class="tab-page" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" data-page="reviews" hidden>
         <header class="admin-section-heading"><span class="eyebrow">PROJECT FEEDBACK</span><h2>Visitor Reviews</h2><p>Approve or hide feedback shown on case studies.</p></header>
-        <p class="muted-note">Approve only authentic feedback; hide anything unverified.</p>
+        
         <div class="review-admin-stats" id="reviewAdminStats" aria-label="Review totals"></div>
         <div class="review-admin-toolbar"><label>Search reviews <input id="reviewSearch" type="search" placeholder="Name, project, or feedback…" autocomplete="off"></label><label>Review status <select id="reviewStatusFilter"><option value="all">All reviews</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Hidden</option><option value="five">5-Stars</option></select></label><label>Project <select id="reviewProjectFilter"><option value="all">All projects</option></select></label><button type="button" id="refreshVisitorReviews" class="secondary-btn">↻ Refresh</button></div>
         <p id="reviewAdminMessage" role="status" aria-live="polite"></p>
@@ -556,16 +567,16 @@
         <button type="button" id="reviewLoadMore" class="secondary-btn" hidden>Load more</button>
       </section>
       <section class="tab-page studio-settings" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" data-page="settings" hidden>
-        <header class="admin-section-heading"><span class="eyebrow">WORKSPACE CONFIGURATION</span><h2>System settings</h2><p>Check connections and website appearance.</p></header>
+        <header class="admin-section-heading"><span class="eyebrow">WORKSPACE CONFIGURATION</span><h2>Site settings</h2><p>Manage appearance and connections.</p></header>
         <div class="studio-settings-grid">
           <article class="studio-setting-card"><h3>API connection</h3><p id="studioApiDetails">Checking configured backend…</p><span id="studioApiIndicator" class="studio-status">Unverified</span></article>
-          <article class="studio-setting-card"><h3>Deployment</h3><p id="studioDeployDetails">Checking this deployment’s server route. Content changes to Supabase do not trigger a new Vercel build.</p><span id="studioDeploySettingsStatus" class="studio-status">Checking route…</span></article>
-          <article class="studio-setting-card"><h3>Appearance</h3><p>Publish your site-wide palette and light/dark default from the Website theme controls above.</p><button type="button" class="btn btn-secondary" id="studioSettingsTheme">Open website appearance</button></article>
-          <article class="studio-setting-card"><h3>Local refresh</h3><p>Reload the latest authenticated content. Unsaved changes will be lost.</p><button type="button" class="btn btn-secondary" id="studioRefresh">Refresh workspace</button></article>
+          <article class="studio-setting-card"><h3>Deployment</h3><p id="studioDeployDetails">Checking the server route. Content edits do not trigger a deployment.</p><span id="studioDeploySettingsStatus" class="studio-status">Checking route…</span></article>
+          <article class="studio-setting-card"><h3>Appearance</h3><p>Use the theme button in the Studio header to publish a palette and display mode.</p></article>
+          <article class="studio-setting-card"><h3>Local refresh</h3><p>Reload content. Unsaved edits will be lost.</p><button type="button" class="btn btn-secondary" id="studioRefresh">Refresh workspace</button></article>
         </div>
       </section>
       <section class="tab-page" id="panel-youtube" role="tabpanel" aria-labelledby="youtubeTab" tabindex="0" data-page="youtube" hidden>
-        <div class="section-head-light"><span class="eyebrow">YOUTUBE STUDIO</span><h2>Share your learning content</h2><p>Save your channel once, then add and publish individual tutorials. Your public gallery updates automatically.</p></div>
+        <div class="section-head-light"><span class="eyebrow">YOUTUBE STUDIO</span><h2>YouTube gallery</h2><p>Manage your channel and tutorials.</p></div>
         <form id="youtubeChannelForm" class="owner-youtube-form">
           <label class="full-width">YouTube channel link <input id="youtubeChannelInput" type="url" required maxlength="300" autocomplete="url" placeholder="https://www.youtube.com/@yourhandle"><small>Use your YouTube channel URL, not a video URL.</small></label>
           <div class="full-width"><button id="youtubeChannelSave" class="btn btn-primary" type="submit">Save channel link</button></div>
@@ -588,14 +599,15 @@
       </section>
 
       <p id="adminMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="studioSaveDock" class="studio-save-dock" role="region" aria-label="Unsaved changes and save controls" hidden><span class="studio-save-dock-state" id="studioSaveDockStatus" role="status" aria-live="polite">Unsaved changes</span><div class="studio-save-dock-actions" id="studioSaveDockActions"></div></div>
       <div id="adminToast" class="admin-toast" role="status" aria-live="polite" hidden></div>
     </section>
   </main>
 
   <script src="admin-workspace-health.js?v=932ffe7ad20a"></script>
-  <script src="admin-experience.js?v=2e2c2df9c95a" defer></script>
-  <script src="admin-navigation-2026.js?v=5b95e7860d7a" defer></script>
-  <script src="admin-studio-saas.js?v=e37042341d76" defer></script>
+  <script src="admin-experience.js?v=c54d344d13ed" defer></script>
+  <script src="admin-navigation-2026.js?v=55d263a0b732" defer></script>
+  <script src="admin-studio-saas.js?v=7606027b16f0" defer></script>
   <script src="admin-studio.js?v=2767465b6b6d" defer></script>
 <script src="compact-metric-cards.js?v=41f1e2e37f33" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -631,9 +643,15 @@ function setStatus(targetId, message, isError = false) {
   if (targetId === 'adminMessage' && !$('adminPanel')?.classList.contains('hidden')) {
     const toast = $('adminToast');
     if (toast) {
-      toast.textContent=message; toast.dataset.error=String(isError); toast.hidden=false;
       clearTimeout(window.__adminToastTimer);
-      window.__adminToastTimer=setTimeout(()=>{toast.hidden=true;},6500);
+      const actionable = /\b(saved|published|deleted|failed|unavailable|could not|error)\b/i.test(message);
+      const onSmallScreen = window.matchMedia('(max-width: 700px)').matches;
+      // Edits and background loading never create a floating message. On phones,
+      // successful saves use the persistent inline status; errors remain visible.
+      if (actionable && (isError || !onSmallScreen)) {
+        toast.textContent=message; toast.dataset.error=String(isError); toast.hidden=false;
+        window.__adminToastTimer=setTimeout(()=>{toast.hidden=true;},isError?5000:3200);
+      } else toast.hidden=true;
     }
   }
   if (targetId === 'adminMessage' && /profile/i.test(message)) {
@@ -964,6 +982,7 @@ function clearProjectEditMode() {
   $("projectForm").reset();
   refreshProjectPreview();
   $("projectReviewValidation").hidden = true;
+  document.querySelector(".project-testimonial-fold").open = false;
   $("projectPublished").checked = true;
   $("projectSubmitBtn").textContent = "Upload & Add Project";
   $("cancelEditBtn").classList.remove("show");
@@ -1035,6 +1054,7 @@ function startEditingProject(projectId) {
   $("projectClientQuote").value = clientReview.quote || "";
   $("projectClientVerified").checked = clientReview.verified === true;
   $("projectReviewValidation").hidden = true;
+  document.querySelector(".project-testimonial-fold").open = Boolean(clientReview.name || clientReview.quote);
   $("projectUrl").value = project.external_url || "";
   $("projectPublished").checked = Boolean(project.is_published);
   $("projectCover").value = "";
@@ -1112,7 +1132,7 @@ $("projectForm").addEventListener("submit", async (event) => {
     const reviewMessage = $("projectReviewValidation");
     reviewMessage.textContent = validationMessage;
     reviewMessage.hidden = !validationMessage;
-    if (validationMessage) { setStatus("adminMessage", validationMessage, true); reviewMessage.scrollIntoView({block:"center",behavior:"smooth"}); return; }
+    if (validationMessage) { document.querySelector(".project-testimonial-fold").open = true; setStatus("adminMessage", validationMessage, true); reviewMessage.scrollIntoView({block:"center",behavior:window.matchMedia("(max-width: 1000px)").matches ? "auto" : "smooth"}); return; }
     const newCoverFile = $("projectCover").files[0];
     const newReportFile = $("projectReport").files[0];
 
@@ -1302,10 +1322,10 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>
   <script src="owner-about.js?v=dcb80dcedb03" defer></script>
   <script src="skills-taxonomy.js?v=de83c938a105" defer></script>
-  <script src="owner-skills.js?v=f3de8cbda862" defer></script>
+  <script src="owner-skills.js?v=1acdf8a53475" defer></script>
   <script src="owner-youtube.js?v=de1999249718" defer></script>
   <script src="ui-enhancements.js?v=bc4ce3a7b322" defer></script>
-  <script src="owner-palette.js?v=cb96475afee2" defer></script>
+  <script src="owner-palette.js?v=60cce832c1ab" defer></script>
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
 <script src="experience-years.js?v=0205a51df0f6" defer></script>
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>
@@ -1315,6 +1335,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 <script src="owner-services.js?v=23d710288c98" defer></script>
 <script src="portfolio-motion.js?v=b724cfc6d8d5" defer></script>
   <script src="portfolio-publishing.js?v=5c0510ff215c" defer></script>
+  <script src="studio-v40.js?v=4d3c9aa18230" defer></script>
   <script src="admin-public-health.js?v=40b8d58f02d9" defer></script>
   <script src="premium-icons-v12.js?v=f79b5c0ea8dc" defer></script>
 </body>

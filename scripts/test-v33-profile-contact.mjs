@@ -31,7 +31,7 @@ test('the contact form retains working contract and has an editorial header and 
   assert.match(html,/class="contact-note"/);
 });
 test('every theme inherits a transparent borderless contact wrapper and accessible inputs',()=>{
-  assert.ok(manifest.shared_final_layers.includes('portfolio-v33-profile-contact.css'));
+  assert.ok(manifest.bundle_layers['portfolio-home.css'].includes('portfolio-v33-profile-contact.css'));
   assert.match(css,/#contact \.contact-panel \{[\s\S]*?background:none!important;[\s\S]*?border:0!important;[\s\S]*?box-shadow:none!important;/);
   assert.match(css,/#contact #contactForm \{[\s\S]*?border:0!important;/);
   assert.match(css,/#contact #contactForm :is\(input,textarea\):focus-visible/);

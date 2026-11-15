@@ -1,11 +1,61 @@
-/* Enhances the existing tab controller; does not replace save/auth/database code. */
-(()=>{function init(){const panel=document.getElementById('adminPanel'),toggle=document.getElementById('adminMobileNavToggle'),rail=document.getElementById('adminNavigationRail'),tabs=[...document.querySelectorAll('#adminTabList [role="tab"]')],current=document.getElementById('adminMobileCurrent');if(!panel||!toggle||!rail||!tabs.length)return;
-function setOpen(open){rail.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));}
-function sync(){const selected=tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs.find(t=>t.classList.contains('active'))||tabs[0];if(current&&selected)current.textContent=selected.querySelector('.tab-label')?.textContent.trim()||selected.textContent.trim();}
-toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
-tabs.forEach(t=>t.addEventListener('click',()=>{requestAnimationFrame(()=>{sync();if(window.matchMedia('(max-width:850px)').matches&&t.getAttribute('aria-selected')==='true')setOpen(false);});}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
-document.addEventListener('click',e=>{if(window.matchMedia('(max-width:850px)').matches&&toggle.getAttribute('aria-expanded')==='true'&&!rail.contains(e.target)&&!toggle.contains(e.target))setOpen(false);});
-window.matchMedia('(min-width:851px)').addEventListener('change',e=>{if(e.matches)setOpen(false);});
-new MutationObserver(sync).observe(document.getElementById('adminTabList'),{attributes:true,attributeFilter:['aria-selected','class'],subtree:true});sync();}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
+/* Mobile Studio navigation; does not touch data editors or publishing. */
+(()=>{
+  function init(){
+    const panel=document.getElementById('adminPanel');
+    const toggle=document.getElementById('adminMobileNavToggle');
+    const rail=document.getElementById('adminNavigationRail');
+    const overlay=document.getElementById('adminMobileNavBackdrop');
+    const closeButton=document.getElementById('adminMobileNavClose');
+    const search=document.getElementById('adminSectionSearch');
+    const tabs=[...document.querySelectorAll('#adminTabList [role="tab"]')];
+    const current=document.getElementById('adminMobileCurrent');
+    if(!panel||!toggle||!rail||!tabs.length)return;
+    const compact=window.matchMedia('(max-width:1000px)');
+    let previouslyFocused=null;
+    function setOpen(open,restoreFocus=true){
+      const isOpen=Boolean(open && compact.matches && !panel.classList.contains('hidden'));
+      if(isOpen===rail.classList.contains('is-open'))return;
+      if(isOpen)previouslyFocused=document.activeElement;
+      rail.classList.toggle('is-open',isOpen);
+      if(overlay)overlay.hidden=!isOpen;
+      toggle.setAttribute('aria-expanded',String(isOpen));
+      document.body.classList.toggle('admin-drawer-open',isOpen);
+      if(isOpen){rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');rail.setAttribute('aria-label','Dashboard sections');search?.focus({preventScroll:true});}
+      else{
+        rail.removeAttribute('role');rail.removeAttribute('aria-modal');rail.setAttribute('aria-label','Admin navigation');
+        if(restoreFocus && compact.matches) (previouslyFocused?.isConnected ? previouslyFocused : toggle)?.focus({preventScroll:true});
+      }
+    }
+    function sync(){
+      const selected=tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs.find(t=>t.classList.contains('active'))||tabs[0];
+      if(current&&selected)current.textContent=selected.querySelector('.tab-label')?.textContent.trim()||selected.textContent.trim();
+    }
+    toggle.addEventListener('click',()=>setOpen(!rail.classList.contains('is-open')));
+    overlay?.addEventListener('click',()=>setOpen(false));
+    closeButton?.addEventListener('click',()=>setOpen(false));
+    tabs.forEach(t=>t.addEventListener('click',()=>requestAnimationFrame(()=>{
+      sync();
+      // Close even if the editor vetoes navigation for unsaved drafts.
+      // The active section remains selected and its Save button stays reachable.
+      if(compact.matches)setOpen(false);
+    })));
+    document.addEventListener('keydown',e=>{
+      if(!rail.classList.contains('is-open'))return;
+      if(e.key==='Escape'){e.preventDefault();setOpen(false);return;}
+      if(e.key!=='Tab')return;
+      const items=[...rail.querySelectorAll('button:not([disabled]):not([hidden]),input:not([disabled]),a[href]')]
+        .filter(el=>el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
+      if(!items.length)return;
+      const first=items[0],last=items[items.length-1];
+      if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+    });
+    compact.addEventListener('change',e=>{if(!e.matches)setOpen(false,false);});
+    new MutationObserver(()=>{sync();if(panel.classList.contains('hidden'))setOpen(false,false);})
+      .observe(panel,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(sync).observe(document.getElementById('adminTabList'),
+      {attributes:true,attributeFilter:['aria-selected','class'],subtree:true});
+    sync();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();

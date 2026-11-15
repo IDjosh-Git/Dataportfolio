@@ -35,9 +35,11 @@ test('all selected themes inherit the compact three-column image-first gallery',
   assert.match(css,/article\.project:focus-within/);
 });
 test('final CSS layers use theme-aware contrasting ink and surfaces',()=>{
-  assert.deepEqual(manifest.shared_final_layers.slice(0,2),['portfolio-v24-premium-system.css','portfolio-v32-gallery-refinement.css']);
-  assert.ok(manifest.shared_final_layers.includes('portfolio-v33-profile-contact.css'));
-  assert.ok(published.indexOf('Portfolio V32')>published.indexOf('Portfolio V24'));
+  assert.deepEqual(manifest.bundle_layers['portfolio-home.css'].slice(0,2),['portfolio-v24-premium-system.css','portfolio-v32-gallery-refinement.css']);
+  assert.ok(manifest.bundle_layers['portfolio-home.css'].includes('portfolio-v33-profile-contact.css'));
+  assert.ok(published.includes('grid-template-columns:repeat(3,minmax(0,1fr))!important'));
+  // Delivery CSS is compacted, so verify cascade order at its source of truth.
+  assert.ok(manifest.bundle_layers['portfolio-home.css'].indexOf('portfolio-v32-gallery-refinement.css') > manifest.bundle_layers['portfolio-home.css'].indexOf('portfolio-v24-premium-system.css'));
   assert.match(css,/background:var\(--site-ink\)!important;background-image:none!important/);
   assert.match(css,/color:var\(--site-panel\)!important;-webkit-text-fill-color:var\(--site-panel\)!important/);
 });

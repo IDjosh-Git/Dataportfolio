@@ -173,7 +173,7 @@
 
   byId('goToSkills')?.addEventListener('click', () => {
     document.querySelector('[data-tab="skills"]')?.click();
-    byId('skillsEditorForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    byId('skillsEditorForm')?.scrollIntoView({ behavior: window.matchMedia('(max-width: 1000px)').matches ? 'auto' : 'smooth', block: 'start' });
   });
 
   form.addEventListener('submit', async (event) => {

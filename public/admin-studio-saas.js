@@ -16,17 +16,8 @@ function init(){if(!$('adminPanel'))return;
  skills();window.addEventListener('portfolio-admin-session-ready',()=>{skills();void updateReviews()});
  window.addEventListener('portfolio-skills-updated',skills);
  $('studioNewSkill')?.addEventListener('click',()=>{go('skills');$('addSkillRow')?.click();$('skillEditorRows')?.lastElementChild?.querySelector('input')?.focus()});
- const showAppearance=()=>{
-   const section=$('adminAppearanceSlot');
-   if(!section)return message('Appearance controls are unavailable.',true);
-   section.closest('.admin-appearance-editor')?.scrollIntoView({behavior:'smooth',block:'center'});
-   section.querySelector('[data-palette-toggle]')?.focus({preventScroll:true});
- };
- $('studioToggleTheme')?.addEventListener('click',showAppearance);
- $('studioSettingsTheme')?.addEventListener('click',showAppearance);
  function refresh(){if(confirm('Reload the workspace? Any unsaved edits will be lost.'))location.reload()}
- $('studioClearCache')?.addEventListener('click',refresh);$('studioRefresh')?.addEventListener('click',refresh);
- $('studioClearCache')?.setAttribute('aria-label','Reload current workspace data without clearing sign-in');
+ $('studioRefresh')?.addEventListener('click',refresh);
  const panel=$('panel-overview');if(panel)new MutationObserver(()=>{if(!panel.hidden){skills();void updateReviews()}}).observe(panel,{attributes:true,attributeFilter:['hidden','class']});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
