@@ -1,3 +1,7 @@
+# Portfolio V49.2 — Vercel Build Reliability Fix
+
+**V49.2** fixes the Vercel `npm run build` failure in the archived-SQL test (`scripts/test-v46-maintenance.mjs`). It retains V49.1 Gemini-assisted projects and the 15 MB/file, 40 MB total AI upload limit. See `PORTFOLIO_V49_2_VERCEL_BUILD_REGRESSION_FIX.md` for the verified cause and deployment instructions.
+
 # Portfolio V49.1 — AI-Powered Project Studio (Vercel build and upload fixes)
 
 Built from V47. V48 adds optional, owner-editable project-review sections without changing the project identity, deleting existing descriptions, or fabricating metrics. It preserves V47’s AI, FAQ, YouTube, Contact and responsive improvements, administrator authentication, existing published content, and nine palettes. The existing protected Portfolio Studio remains at `/owner.html`.
