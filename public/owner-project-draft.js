@@ -118,7 +118,8 @@
   }
   $('aiDraftReviewHeading').textContent=`Review suggestions · ${available} pending`;
   $('aiDraftApplyEmpty').disabled=!available||busy;
-  if(!available)list.append(el('p','muted-note','No pending suggestions. You can edit the applied fields below or analyse the sources again.'));
+  if(!available)list.append(el('p','muted-note','No pending suggestions. Applied suggestions are in the editable fields below. If narrative fields are empty, regenerate those fields individually or analyse the source again.'));
+  if(latest&&!['summary','description','solution'].every(f=>String(inputFor(f)?.value||latest.suggestions?.[f]||'').trim())){const missing=['summary','description','solution'].filter(f=>!String(inputFor(f)?.value||latest.suggestions?.[f]||'').trim());const note=el('p','ai-draft-no-source',`Narrative still missing: ${missing.map(f=>labels[f]).join(', ')}. Use Regenerate narrative below to request each missing field.`);list.append(note);const retry=el('button','btn btn-secondary','Regenerate missing narrative');retry.type='button';retry.disabled=busy;retry.addEventListener('click',()=>regenerateNarrative());list.append(retry);}
   const warnings=$('aiDraftWarnings');warnings.replaceChildren();for(const warning of latest.warnings||[])warnings.append(el('li','',warning));
   warnings.hidden=!warnings.children.length;
   $('aiDraftReview').hidden=false;
@@ -167,7 +168,7 @@
   if(!chosen.length||chosen.length>4){status('Select 1–4 documents or images.','error');return;}
   if(chosen.reduce((sum,f)=>sum+f.size,0)>MAX_REMOTE_COMBINED_BYTES){status('Select at most 40 MB combined.','error');return;}
   busy=true;const thisRun=++run;controller=new AbortController();const signal=controller.signal;
-  const button=$('aiDraftAnalyze'),previous=button.textContent;button.disabled=true;button.textContent='Analysing files…';
+  const button=$('aiDraftAnalyze'),previous=button.textContent;const generateButton=$('aiDraftGenerate');button.disabled=true;generateButton.disabled=true;generateButton.textContent='Generating suggestions…';button.textContent='Analysing files…';
   const context=$('aiDraftContext').value.slice(0,600),results=[],failures=[];
   try{
    for(const [index,file] of chosen.entries()){
@@ -217,7 +218,16 @@
     status(signal.aborted?'Analysis cancelled. Completed suggestions are retained.':failures.length?`Completed with issues. ${failures.join(' ')} Retry analysis to retry incomplete files; successful files are retained.`:onlyField?'Suggestion regenerated. Review before applying.':'Suggestions ready. Review source evidence before applying. Successful files are retained for retries.',failures.length?'warn':'success');
    }
   }catch(error){if(run===thisRun)status(error.message,'error');}
-  finally{busy=false;button.disabled=false;button.textContent=previous;controller=null;$('aiDraftApplyEmpty').disabled=!keys.some(key=>String(latest?.suggestions?.[key]||'').trim());}
+  finally{busy=false;button.disabled=false;button.textContent=previous;generateButton.disabled=false;generateButton.textContent='Generate suggestions from reviewed evidence';controller=null;$('aiDraftApplyEmpty').disabled=!keys.some(key=>String(latest?.suggestions?.[key]||'').trim());}
+ }
+
+ async function regenerateNarrative(){
+  if(busy)return;
+  for(const field of ['summary','description','solution']){
+   if(String(inputFor(field)?.value||latest?.suggestions?.[field]||'').trim())continue;
+   await analyze(field);
+  }
+  if(!['summary','description','solution'].some(f=>String(inputFor(f)?.value||latest?.suggestions?.[f]||'').trim()))status('The source did not support narrative suggestions. Review the extracted text or add documented project context.','warn');
  }
 
  function reset(){reviewedText=null;$('aiDraftExtraction').hidden=true;$('aiDraftExtractionConfirmed').checked=false;run++;if(controller)controller.abort();cache.clear();latest=null;$('aiDraftReview').hidden=true;$('aiDraftSuggestions').replaceChildren();$('aiDraftWarnings').replaceChildren();$('aiDraftFiles').value='';$('aiDraftContext').value='';$('aiDraftConsent').checked=false;status('Select files to begin. Large files are held temporarily in private storage and deleted after analysis.');}
@@ -227,7 +237,7 @@
   $('aiDraftGenerate').addEventListener('click',()=>{
    if(!$('aiDraftExtractionConfirmed').checked){status('Verify and confirm the extracted text before generating suggestions.','warn');return;}
    reviewedText=$('aiDraftExtractionText').value.slice(0,3400);
-   analyze();
+   analyze().then(()=>regenerateNarrative());
   });
   $('aiDraftApplyEmpty').addEventListener('click',()=>{
    if(!latest)return;
