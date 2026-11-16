@@ -463,6 +463,14 @@
             </div>
             <div class="ai-draft-actions"><button id="aiDraftAnalyze" type="button" class="btn btn-primary">✦ Analyse &amp; prepare draft</button><button id="aiDraftClear" type="button" class="btn btn-secondary">Clear AI suggestions</button></div>
             <p id="aiDraftStatus" role="status" aria-live="polite" class="ai-draft-status">Select documents to begin. Large files use temporary private storage and are removed after analysis. Nothing is published.</p>
+            <div id="aiDraftExtraction" class="ai-draft-review" hidden>
+              <h4>Step 1 — Verify extracted source text</h4>
+              <p class="muted-note">Check the OCR/transcription against your original file. Correct errors here, then confirm before generating project suggestions. For multi-page documents, this preview covers the first section only; later sections are processed during analysis.</p>
+              <label class="full-width"><span id="aiDraftExtractionLabel">Source transcription</span><textarea id="aiDraftExtractionText" rows="9" maxlength="12000" spellcheck="false" style="width:100%;min-height:180px"></textarea></label>
+              <ul id="aiDraftExtractionWarnings" class="ai-draft-warnings"></ul>
+              <label class="ai-draft-consent"><input type="checkbox" id="aiDraftExtractionConfirmed"><span>I have checked this transcription against the uploaded source and corrected any errors I noticed.</span></label>
+              <button id="aiDraftGenerate" type="button" class="btn btn-primary">Generate suggestions from reviewed evidence</button>
+            </div>
             <div id="aiDraftReview" class="ai-draft-review" hidden><div class="ai-draft-review-title"><h4 id="aiDraftReviewHeading">Review suggestions by section</h4><button id="aiDraftApplyEmpty" type="button" class="btn btn-secondary">Fill empty fields only</button></div><p class="muted-note">Every field is optional. The form is unchanged until you choose Use suggestion. Source locations are AI-generated leads; verify them against the original documents.</p><div id="aiDraftSuggestions" class="ai-draft-suggestions"></div><ul id="aiDraftWarnings" class="ai-draft-warnings" hidden></ul></div>
           </section>
 <section id="projectSection_overview" class="project-editor-section full-width " aria-labelledby="projectHeading_overview"><h3 id="projectHeading_overview">Project Overview</h3><p class="muted-note">Introduce the project, its purpose and goals.</p><div class="project-section-fields"><label>
@@ -1454,7 +1462,7 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
-  <script src="owner-project-draft.js?v=ed049c831985" defer></script>
+  <script src="owner-project-draft.js?v=daf775a8ead4" defer></script>
   <script src="admin-reviews.js?v=7ef86fd3996f" defer></script>
   <script src="site-headings.js?v=f2821198bbbf" defer></script>
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>
