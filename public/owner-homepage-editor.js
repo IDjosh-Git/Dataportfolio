@@ -33,11 +33,11 @@
  const profileLimits = {'homepage.profileName':120,'homepage.profileLocation':110,
   'homepage.profileEyebrow':110,'homepage.profileLink':80,'homepage.profileFallback':140,'homepage.profileWatermark':80,
   'homepage.profileSupportingMode':6,'homepage.profileSupportingFact':120};
- const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId',...profileKeys];
+ const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId','homepage.featuredVisible',...profileKeys];
  const defaults={
   'hero.title':'Clear analytics.','hero.highlight':'Better decisions.',
   'hero.subtitle':'','hero.workButton':'View Projects ↗', 'hero.contactButton':'Contact Me',
-  'homepage.featuredProjectId':'',
+  'homepage.featuredProjectId':'', 'homepage.featuredVisible':'show',
   ...Object.fromEntries(profileKeys.map(key=>[key,key==='homepage.profileSupportingMode'?'auto':'']))
  };
  let loaded=false,busy=false,dirty=false,initial={},projects=[],lastProfile=null;
@@ -52,7 +52,8 @@
   for(const key of profileKeys)if(!clean(obj[key],profileLimits[key]))throw Error('Profile card text is too long or contains unsupported characters.');
   if(!['auto','custom','hidden'].includes(obj['homepage.profileSupportingMode']))throw Error('Select how the supporting line should appear.');
   if(obj['homepage.profileSupportingMode']==='custom'&&!obj['homepage.profileSupportingFact'])throw Error('Enter a custom supporting line, or choose Automatic or Hidden.');
-  if(obj['homepage.featuredProjectId']&&!projects.some(project=>String(project.id)===obj['homepage.featuredProjectId']&&project.is_published))throw Error('Choose a currently published project or the weekly rotation.');
+  if(obj['homepage.featuredProjectId']!=='__weekly__' && obj['homepage.featuredProjectId']&&!projects.some(project=>String(project.id)===obj['homepage.featuredProjectId']&&project.is_published))throw Error('Choose a currently published project or the weekly rotation.');
+  if(!['show','hide'].includes(obj['homepage.featuredVisible']))throw Error('Choose whether to show or hide the featured project.');
   return obj;
  }
  async function withTimeout(request,title){
@@ -93,13 +94,13 @@
  function updateProjects(items){
   projects=Array.isArray(items)?items:[];
   const previous=select.value||initial['homepage.featuredProjectId']||'';
-  select.replaceChildren(new Option('Rotate published projects weekly (existing behavior)',''));
+  select.replaceChildren(new Option('Feature first published project (stable default)',''),new Option('Rotate published projects weekly','__weekly__'));
   for(const project of projects.filter(p=>p.is_published&&p.id&&p.title))select.add(new Option(project.title,String(project.id)));
-  if(previous&&!projects.some(p=>String(p.id)===previous&&p.is_published)){
+  if(previous && previous!=='__weekly__' && !projects.some(p=>String(p.id)===previous&&p.is_published)){
     select.add(new Option('Previously selected project is missing or unpublished',previous));
-    hint.textContent='The saved selection is unavailable or unpublished. Choose another published project or weekly rotation before saving.';
+    hint.textContent='The saved selection is unavailable or unpublished. Choose another published project, or select the stable default.';
     hint.dataset.error='true';
-  } else {hint.textContent='Pin a published project or use weekly rotation.';hint.dataset.error='false';}
+  } else {hint.textContent='Pin your strongest published project; weekly rotation is optional.';hint.dataset.error='false';}
   select.value=previous;
   updateOverview();
  }
@@ -116,7 +117,11 @@
   if(answer?.status==='missing'||answer?.status==='unpublished'){
     mode.textContent=answer.status==='unpublished'?'Pinned project is unpublished':'Pinned project was removed';
     description.textContent='The saved selection cannot be displayed publicly. Choose a published project in Homepage editor or enable weekly rotation.';
-  }else mode.textContent=answer?.mode==='manual'?'Manually selected for the public homepage':'Automatically rotated each week';
+  }else mode.textContent=answer?.mode==='manual'?'Featured project remains stable':'Automatically rotated each week';
+  if(currentCopy(lastProfile)['homepage.featuredVisible']==='hide'){
+    mode.textContent='Spotlight is hidden in homepage settings';
+    description.textContent='The homepage spotlight will not appear publicly until you choose Show featured project.';
+  }
   if(!answer?.project){metric.textContent='No published projects';label.textContent='Select or publish an existing project';description.textContent='There is no published project to feature yet. Publish an existing project in Manage Projects.';return;}
   metric.textContent=answer?.status==='published'?'Published':'Needs attention';
   label.textContent=answer.project.title;
@@ -153,9 +158,9 @@
   document.getElementById('homePreviewIntro').textContent=effectiveIntroduction(current['hero.subtitle']);
   document.getElementById('homePreviewProjects').textContent=current['hero.workButton'];
   document.getElementById('homePreviewContact').textContent=current['hero.contactButton'];
-  const project=projects.find(p=>String(p.id)===current['homepage.featuredProjectId']);
+  const project=window.PortfolioFeatureSelection?.resolve(projects,current)?.project;
   const fallback=window.PortfolioFeatureSelection?.resolve(projects,{})?.project;
-  document.getElementById('homePreviewFeature').textContent=project?'Featured project: '+project.title:'Weekly rotation: '+(fallback?.title||'No published project');
+  document.getElementById('homePreviewFeature').textContent=current['homepage.featuredVisible']==='hide'?'Spotlight is hidden':project?'Featured project: '+project.title:'No published project to feature';
   document.getElementById('homePreviewProfileName').textContent=current['homepage.profileName']||lastProfile?.name||'Portfolio owner';
   document.getElementById('homePreviewProfileTitle').textContent=lastProfile?.professional_title||'Not specified';
   document.getElementById('homePreviewProfileLocation').textContent=current['homepage.profileLocation']||('Based in '+(lastProfile?.location||''));

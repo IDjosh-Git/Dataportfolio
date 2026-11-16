@@ -27,9 +27,9 @@
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=937f3aea222a" />
+<link rel="stylesheet" href="portfolio-home.css?v=6af27ee9e22d" />
 
 </head>
 <body><div class="site-load-indicator" aria-hidden="true">
@@ -165,13 +165,13 @@
 <article aria-live="polite" class="featured-project-card reveal" id="featuredProjectCard">
 <div class="featured-project-cover" data-featured="cover">
   <div class="featured-project-media-shell"><img alt="DealDeck Sales Performance project cover" class="featured-project-image" data-featured="image" decoding="async" hidden loading="lazy"/></div>
-  <div class="spotlight-topline"><span class="featured-project-cover-label">SPOTLIGHT THIS WEEK</span><a class="spotlight-project-hit" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb" data-featured="cover-link" aria-label="Read full case study: DealDeck Sales Performance"></a><span class="spotlight-countdown" id="spotlightCountdown" aria-live="off">New project every Monday</span></div>
+  <div class="spotlight-topline"><span class="featured-project-cover-label">FEATURED CASE STUDY</span><a class="spotlight-project-hit" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb" data-featured="cover-link" aria-label="Read full case study: DealDeck Sales Performance"></a></div>
 </div>
 <div class="featured-project-content">
 <div class="featured-project-kicker"><span class="chip" data-featured="category">Dashboard</span></div>
 <h3 data-featured="title">DealDeck Sales Performance</h3>
 <p data-featured="summary">A Power BI executive sales dashboard tracking YTD revenue, COGS, gross profit, and margin trends across online, mobile, and marketplace sales channels, with month-over-month growth benchmarking.</p>
-<div class="featured-project-tools" data-featured="tools">Power BI • DAX • Semantic Modeling • SVG</div>
+<div class="featured-project-impact" id="featuredProjectImpact" hidden><span>VERIFIED PROJECT OUTCOME</span><p id="featuredProjectImpactText"></p></div><div class="featured-project-tools" data-featured="tools">Power BI • DAX • Semantic Modeling • SVG</div>
 <div class="featured-project-actions"><a class="btn btn-primary btn-small" data-featured="primary-action" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb">Read full case study ↗</a><a class="btn btn-ghost btn-small" href="#projects">Explore all projects ↗</a></div>
 </div>
 </article>
@@ -378,6 +378,9 @@
         <p id="aboutBio">Loading the published biography…</p>
       </div>
       <button class="about-bio-toggle" id="aboutBioToggle" type="button" aria-controls="aboutBiography" aria-expanded="false" hidden>Read full biography <span aria-hidden="true">↘</span></button>
+      <div class="about-approach-highlight" id="aboutApproachHighlight" hidden>
+        <span>MY APPROACH</span><p id="aboutApproachPublic"></p>
+      </div>
       <div class="about-story-actions">
         <a class="about-action-primary" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
         <a class="about-action-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
@@ -431,22 +434,16 @@
 </div>
 <p data-site-copy="skills.subtitle">A practical toolkit for transforming raw information into reliable, decision-ready analytics.</p>
 </div>
-<div class="skills-layout">
-<div class="skills-industry-grid" id="publicSkillsGrid" aria-label="Tools and capabilities grouped by discipline">
-<section class="skill-industry-group" data-capability-number="01" data-skill-tone="bi" aria-labelledby="static-skill-bi">
-  <div class="skill-industry-header"><span class="skill-industry-icon" aria-hidden="true">◫</span><div class="skill-industry-title-wrap"><h3 id="static-skill-bi">Business intelligence &amp; reporting</h3><p class="skill-industry-description">Visualizing performance and making data easier to act on.</p></div><span class="skill-industry-count">2 tools</span></div>
-  <div class="skill-industry-items"><article class="skill-industry-item"><strong>Power BI</strong></article><article class="skill-industry-item"><strong>Data Storytelling</strong></article></div>
-</section>
-<section class="skill-industry-group" data-capability-number="02" data-skill-tone="engineering" aria-labelledby="static-skill-engineering">
-  <div class="skill-industry-header"><span class="skill-industry-icon" aria-hidden="true">⌘</span><div class="skill-industry-title-wrap"><h3 id="static-skill-engineering">Data preparation &amp; engineering</h3><p class="skill-industry-description">Turning messy sources into dependable analytical data.</p></div><span class="skill-industry-count">1 tool</span></div>
-  <div class="skill-industry-items"><article class="skill-industry-item"><strong>Power Query (M)</strong></article></div>
-</section>
-<section class="skill-industry-group" data-capability-number="03" data-skill-tone="modeling" aria-labelledby="static-skill-modeling">
-  <div class="skill-industry-header"><span class="skill-industry-icon" aria-hidden="true">∑</span><div class="skill-industry-title-wrap"><h3 id="static-skill-modeling">Analytics &amp; modeling</h3><p class="skill-industry-description">Building calculations and models that stand up to scrutiny.</p></div><span class="skill-industry-count">3 tools</span></div>
-  <div class="skill-industry-items"><article class="skill-industry-item"><strong>DAX</strong></article><article class="skill-industry-item"><strong>Excel</strong></article><article class="skill-industry-item"><strong>SQL</strong></article></div>
-</section>
-</div>
-</div>
+<div class="skills-layout v50-skills-layout">
+  <section class="v50-toolkit-section" aria-labelledby="v50ToolsHeading">
+    <div class="v50-skills-heading"><span>01 / TECHNICAL TOOLKIT</span><h3 id="v50ToolsHeading">Technologies I work with</h3></div>
+    <div class="v50-technical-grid" id="publicTechnicalTools" aria-label="Technical tools"></div>
+  </section>
+  <section class="v50-capability-section" aria-labelledby="v50CapabilitiesHeading">
+    <div class="v50-skills-heading"><span>02 / PROFESSIONAL CAPABILITIES</span><h3 id="v50CapabilitiesHeading">How I put them to work</h3></div>
+    <div class="v50-capability-grid" id="publicCapabilities" aria-label="Capabilities and areas of expertise"></div>
+  </section>
+  <p class="v50-skills-hint" id="v50SkillsHint" hidden>Select a skill to explore related published projects.</p>
 </div>
 <div class="about-profile" id="profile">
 <div class="section-head reveal">
@@ -463,6 +460,12 @@
 <article class="profile-item profile-item--credential reveal"><span>Certification</span><strong id="profileCertification">DataDNA Analysis Certificate</strong><small>Published portfolio credential</small></article>
 <article class="profile-item reveal"><span>Education</span><strong id="profileEducation">Bachelor of Social Work</strong></article>
 </div>
+<section class="v50-credentials" id="v50Credentials" aria-labelledby="v50CredentialsTitle" hidden>
+  <div class="v50-credentials-head"><div><span class="eyebrow">CREDENTIALS</span><h3 id="v50CredentialsTitle">Professional certifications</h3></div>
+  <button id="v50CredentialsToggle" class="v50-credentials-toggle" type="button" aria-expanded="false" aria-controls="v50CredentialsExtra" hidden>View all certifications <span aria-hidden="true">↓</span></button></div>
+  <div class="v50-certifications-grid" id="v50CredentialsFeatured"></div>
+  <div class="v50-certifications-grid v50-credentials-extra" id="v50CredentialsExtra" hidden></div>
+</section>
 <div class="industries reveal">
 <h3 data-site-copy="profile.industriesHeading">Industry Experience</h3>
 <div class="industry-tags" id="publicIndustryTags">
@@ -602,7 +605,7 @@
 </section>
 <section class="section v47-contact-section" id="contact" aria-labelledby="contactHeading">
 <div class="container"><div class="v47-contact-layout">
-  <div class="cta-card v47-contact-intro reveal">
+  <div class="v47-contact-intro reveal">
     <span class="eyebrow" data-site-copy="contact.label">CONTACT</span>
     <h2 id="contactHeading" data-site-copy="contact.title">Have a project in mind? Let's talk.</h2>
     <p data-site-copy="contact.subtitle">Need help with dashboards, reporting, data modelling or analytics? Send a short brief to start the conversation.</p>
@@ -690,9 +693,10 @@
 </form>
 <small class="ai-privacy">AI answers use public portfolio information and general analytics knowledge. Please do not share sensitive information.</small>
 </section>
-<script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
+<script src="portfolio-feature-selection.js?v=35c028d369a8" defer></script>
 <script src="experience-years.js?v=0205a51df0f6"></script>
 <script src="hero-introduction.js?v=e4d7850e1a31"></script>
+<script src="portfolio-case-study-fields.js?v=3b0c77a55e18" defer></script>
 <script src="skills-taxonomy.js?v=de83c938a105"></script>
 <script>
     (function () {
@@ -834,84 +838,44 @@
 
       function renderSkills(skills, descriptions = {}, metadata = {}) {
         if (!Array.isArray(skills)) return;
-        const seenSkillNames = new Set();
-        const normalized = skills.filter(name => typeof name === 'string' && name.trim()).map(name => name.trim()).filter(name => {
-          const key = name.toLocaleLowerCase();
-          if (seenSkillNames.has(key)) return false;
-          seenSkillNames.add(key);
-          return true;
-        });
-        const grid = document.getElementById('publicSkillsGrid');
-        if (grid) {
-          grid.replaceChildren();
-          const groups = new Map();
-          normalized.forEach(name => {
-            const category = (typeof metadata?.[name]?.category === "string" && metadata[name].category.trim()) || window.PortfolioSkills.infer(name);
-            if (!groups.has(category)) groups.set(category, []);
-            groups.get(category).push(name);
+        const tools = document.getElementById('publicTechnicalTools');
+        const capabilities = document.getElementById('publicCapabilities');
+        if (!tools || !capabilities) return;
+        tools.replaceChildren(); capabilities.replaceChildren();
+        const seen = new Set();
+        const entries = skills.filter(name=>typeof name==='string' && name.trim()).map(name=>name.trim())
+          .filter(name=>{const id=name.toLocaleLowerCase();if(seen.has(id))return false;seen.add(id);return true;});
+        const defaultCapabilities = /storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication/i;
+        for (const name of entries) {
+          const meta = metadata?.[name] || {};
+          if(meta.visible===false)continue;
+          const kind = meta.kind === 'capability' || meta.kind === 'tool' ? meta.kind : (defaultCapabilities.test(name)?'capability':'tool');
+          const detail = String(descriptions?.[name]||'').trim();
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = kind==='tool'?'v50-technical-item':'v50-capability-item';
+          card.setAttribute('aria-label',`Find projects related to ${name}`);
+          const icon=document.createElement('span');icon.className='v50-skill-icon';icon.setAttribute('aria-hidden','true');
+          icon.textContent=window.PortfolioSkills?.icon(meta.icon_key) || (kind==='tool'?'⌘':'✦');
+          const copy=document.createElement('span');copy.className='v50-skill-copy';
+          const title=document.createElement('strong');title.textContent=name;copy.append(title);
+          if(detail){const p=document.createElement('small');p.textContent=detail;copy.append(p);}
+          const arrow=document.createElement('span');arrow.className='v50-skill-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+          card.append(icon,copy,arrow);
+          const keyword=String(meta.project_keyword||name).trim();
+          card.addEventListener('click',()=>{
+            const search=document.getElementById('projectSearch');
+            const all=document.querySelector('.filter-btn[data-filter="all"]');
+            all?.click();
+            if(search){search.value=keyword;search.dispatchEvent(new Event('input',{bubbles:true}));}
+            const section=document.getElementById('projects');
+            section?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+            const message=document.getElementById('v50SkillsHint');if(message)message.hidden=false;
           });
-
-          Array.from(groups).forEach(([category, names], index) => {
-            const group = document.createElement('section');
-            group.className = 'skill-industry-group reveal';
-            group.dataset.capabilityNumber = String(index + 1).padStart(2, '0');
-            group.dataset.skillTone = window.PortfolioSkills.info(category).tone;
-            group.style.setProperty('--skill-order', String(index));
-            const header = document.createElement('div');
-            header.className = 'skill-industry-header';
-            const icon = document.createElement('span');
-            icon.className = 'skill-industry-icon';
-            icon.setAttribute('aria-hidden', 'true');
-            icon.textContent = window.PortfolioSkills.info(category).icon;
-            const titleWrap = document.createElement('div');
-            titleWrap.className = 'skill-industry-title-wrap';
-            const heading = document.createElement('h3');
-            heading.id = 'skill-group-' + (index + 1);
-            heading.textContent = category;
-            const description = document.createElement('p');
-            description.className = 'skill-industry-description';
-            description.textContent = window.PortfolioSkills.info(category).description;
-            titleWrap.append(heading, description);
-            group.setAttribute('aria-labelledby', heading.id);
-            const count = document.createElement('span');
-            count.className = 'skill-industry-count';
-            count.textContent = `${names.length} ${names.length === 1 ? 'capability' : 'capabilities'}`;
-            header.append(icon, titleWrap, count);
-            const items = document.createElement('div');
-            items.className = 'skill-industry-items';
-            names.forEach(name => {
-              const item = document.createElement('article');
-              item.className = 'skill-industry-item';
-              item.style.setProperty('--skill-item-order', String(items.children.length));
-              const label = document.createElement('strong');
-              label.textContent = name;
-              item.appendChild(label);
-              const meta = metadata?.[name];
-              const iconGlyph = window.PortfolioSkills.icon(meta?.icon_key);
-              if (iconGlyph) {
-                const iconMark = document.createElement('span');
-                iconMark.className = 'skill-item-icon';
-                iconMark.setAttribute('aria-hidden', 'true');
-                iconMark.textContent = iconGlyph;
-                item.prepend(iconMark);
-              }
-              if (meta && Number.isInteger(meta.proficiency) && meta.proficiency >= 0 && meta.proficiency <= 100) {
-                const level = document.createElement('span'); level.className = 'skill-level';
-                level.textContent = `${meta.proficiency}% proficiency`; item.append(level);
-              }
-              const detail = typeof descriptions?.[name] === 'string' ? descriptions[name].trim() : '';
-              if (detail) {
-                const paragraph = document.createElement('p');
-                paragraph.textContent = detail;
-                item.appendChild(paragraph);
-              }
-              items.appendChild(item);
-            });
-            group.append(header, items);
-            grid.appendChild(group);
-          });
+          (kind==='tool'?tools:capabilities).append(card);
         }
-
+        tools.parentElement.hidden=!tools.children.length;
+        capabilities.parentElement.hidden=!capabilities.children.length;
       }
 
       function renderIndustries(industries) {
@@ -993,6 +957,7 @@
         const details = profile.about_sections && typeof profile.about_sections === 'object' && !Array.isArray(profile.about_sections)
           ? profile.about_sections : {};
         Object.entries(labels).forEach(([key, label], i) => {
+          if (key==='certifications' && Array.isArray(profile.site_copy?.['profile.certifications'])) return;
           if (typeof details[key] !== 'string' || !details[key].trim()) return;
           const card = document.createElement('details');
           card.className = 'about-detail-card reveal';
@@ -1029,6 +994,57 @@
         layoutPublicAboutCards();
         container.hidden = !container.querySelector('.about-detail-card');
       }
+
+      function renderCertifications(profile){
+        const root=document.getElementById('v50Credentials');
+        const primary=document.getElementById('v50CredentialsFeatured');
+        const extra=document.getElementById('v50CredentialsExtra');
+        const toggle=document.getElementById('v50CredentialsToggle');
+        if(!root||!primary||!extra||!toggle)return;
+        const copy=profile?.site_copy&&typeof profile.site_copy==='object'?profile.site_copy:{};
+        const saved=Array.isArray(copy['profile.certifications'])?copy['profile.certifications']:[];
+        const entries=saved.filter(x=>x && typeof x.name==='string' && x.name.trim() && x.visible!==false);
+        const legacy=String(profile?.certification||'').trim();
+        if(!Array.isArray(copy['profile.certifications']) && !entries.length && legacy)entries.push({name:legacy,issuer:'',featured:true,visible:true});
+        entries.sort((a,b)=>Number(b.featured===true)-Number(a.featured===true));
+        primary.replaceChildren();extra.replaceChildren();
+        const open=toggle.getAttribute('aria-expanded')==='true';
+        entries.forEach((entry,index)=>{
+          const card=document.createElement('article');card.className='v50-certification-card';
+          const emblem=document.createElement('span');emblem.className='v50-certification-mark';emblem.textContent='✦';emblem.setAttribute('aria-hidden','true');
+          if(entry.badge_path){
+            const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';
+            img.src=publicStorageUrl(entry.badge_path);
+            img.onerror=()=>{img.remove();emblem.textContent='✦';};emblem.replaceChildren(img);
+          }
+          const main=document.createElement('div');main.className='v50-certification-copy';
+          const title=document.createElement('strong');title.textContent=entry.name;main.append(title);
+          if(entry.issuer){const issuer=document.createElement('span');issuer.textContent=entry.issuer;main.append(issuer);}
+          if(entry.issue_date){const date=document.createElement('small');date.textContent='Issued '+entry.issue_date;main.append(date);}
+          if(entry.expires){const expiry=document.createElement('small');
+            expiry.textContent=(entry.expires<new Date().toISOString().slice(0,7)?'Expired ':'Expires ')+entry.expires;
+            main.append(expiry);}
+          const verify=String(entry.url||'').trim();
+          const link=verify?document.createElement('a'):null;
+          if(link){try{const url=new URL(verify);if(url.protocol==='https:'||url.protocol==='http:'){
+            link.className='v50-certification-link';link.textContent='Verify ↗';link.href=url.href;
+            link.target='_blank';link.rel='noopener noreferrer';
+          }}catch(e){/* Ignore unverified legacy URLs. */}}
+          card.append(emblem,main);
+          if(link?.href)card.append(link);
+          (index<3?primary:extra).append(card);
+        });
+        root.hidden=!entries.length;
+        toggle.hidden=entries.length<=3;
+        extra.hidden=!open;
+        toggle.firstChild.textContent=open?'Show featured certifications ':'View all certifications ';
+      }
+      document.getElementById('v50CredentialsToggle')?.addEventListener('click',event=>{
+        const button=event.currentTarget;const open=button.getAttribute('aria-expanded')==='true';
+        button.setAttribute('aria-expanded',String(!open));
+        document.getElementById('v50CredentialsExtra').hidden=open;
+        button.firstChild.textContent=open?'View all certifications ':'Show featured certifications ';
+      });
 
       function applyProfile(profile) {
         window.portfolioProfile = profile;
@@ -1076,6 +1092,9 @@
         const aboutBio = document.getElementById("aboutBio");
         if (aboutBio) aboutBio.textContent = bio;
         renderDetailedAbout(profile, bio);
+        const approachText=typeof profile.about_value==='string'?profile.about_value.trim():'';
+        const aboutApproach=document.getElementById('aboutApproachHighlight');
+        if(aboutApproach){aboutApproach.hidden=!approachText;document.getElementById('aboutApproachPublic').textContent=approachText;}
 
         const profileTitle = document.getElementById("profileProfessionalTitle");
         if (profileTitle) profileTitle.textContent = title;
@@ -1085,9 +1104,14 @@
         if (Array.isArray(window.portfolioPublishedProjects)) {
           const featured=window.PortfolioFeatureSelection?.resolve(window.portfolioPublishedProjects,profile.site_copy);
           if(featured?.project){renderFeaturedProject(featured.project);setFeaturedMode(featured.mode);}
+          const featureSection=document.getElementById('featured-work');
+          if(featureSection)featureSection.style.display=featured?.project && profile.site_copy?.['homepage.featuredVisible']!=='hide'?'':'none';
         }
         const profileCertification = document.getElementById("profileCertification");
-        if (profileCertification) profileCertification.textContent = profile.certification || 'Not listed';
+        if (profileCertification) profileCertification.textContent = profile.certification || 'See credentials below';
+        renderCertifications(profile);
+        const certificateSummary=document.querySelector('.profile-item--credential');
+        if(certificateSummary)certificateSummary.hidden=Array.isArray(profile.site_copy?.['profile.certifications']);
         const profileEducation = document.getElementById("profileEducation");
         if (profileEducation) profileEducation.textContent = profile.education || 'Not listed';
         const profilePhone = document.getElementById("profilePhone");
@@ -1445,27 +1469,13 @@
         return eligible[currentIndex === previousIndex ? (currentIndex + 1) % eligible.length : currentIndex];
       }
 
-      let featuredMode='weekly';
+      let featuredMode='manual';
       function setFeaturedMode(mode){
-        featuredMode=mode==='manual'?'manual':'weekly';
+        featuredMode=mode==='weekly'?'weekly':'manual';
         const label=document.querySelector('.featured-project-cover-label');
-        if(label)label.textContent=featuredMode==='manual'?'FEATURED CASE STUDY':'SPOTLIGHT THIS WEEK';
-        if(featuredMode==='manual'){
-          const countdown=document.getElementById('spotlightCountdown');
-          if(countdown)countdown.textContent='Selected by portfolio owner';
-        } else updateSpotlightSchedule();
+        if(label)label.textContent='FEATURED CASE STUDY';
       }
-      function updateSpotlightSchedule() {
-        if(featuredMode==='manual')return;
-        const now = new Date();
-        const nextMonday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-        nextMonday.setUTCDate(nextMonday.getUTCDate() + (8 - (nextMonday.getUTCDay() || 7)) % 7 || 7);
-        const ms = Math.max(0, nextMonday.getTime() - now.getTime());
-        const days = Math.floor(ms / 86400000);
-        const hours = Math.floor((ms % 86400000) / 3600000);
-        const label = document.getElementById("spotlightCountdown");
-        if (label) label.textContent = "Next in " + days + "d " + hours + "h";
-      }
+      function updateSpotlightSchedule() { /* V50: no public countdown; rotation remains optional. */ }
 
       function renderFeaturedProject(project) {
         if (!project) return;
@@ -1493,6 +1503,13 @@
         }
         const summaryEl = card.querySelector('[data-featured="summary"]');
         if (summaryEl) summaryEl.textContent = summary;
+        const verifiedImpact = window.PortfolioCaseStudyFields?.publicImpact(project.case_study) || '';
+        const impactBox = document.getElementById('featuredProjectImpact');
+        const impactText = document.getElementById('featuredProjectImpactText');
+        if (impactBox && impactText) {
+          impactText.textContent = verifiedImpact;
+          impactBox.hidden = !verifiedImpact;
+        }
         const toolsEl = card.querySelector('[data-featured="tools"]');
         if (toolsEl) toolsEl.textContent = tools;
         const primaryAction = card.querySelector('[data-featured="primary-action"]');
@@ -1530,13 +1547,11 @@
           }
         }
       }
-      updateSpotlightSchedule();
       window.__spotlightWeekKey = spotlightWeekKey(new Date());
       setInterval(function () {
         const previousWeek = window.__spotlightWeekKey || spotlightWeekKey(new Date());
         const currentWeek = spotlightWeekKey(new Date());
         window.__spotlightWeekKey = currentWeek;
-        updateSpotlightSchedule();
         if (previousWeek && previousWeek !== currentWeek && featuredMode==='weekly') loadPublishedProjects();
       }, 60000);
       let publishedProjectsFetchInFlight = false;
@@ -1563,9 +1578,9 @@
           document.getElementById('featured-work')?.removeAttribute('data-public-feed-unavailable');
           window.portfolioPublishedProjects=projects;
           const spotlight=window.PortfolioFeatureSelection?.resolve(projects,window.portfolioProfile?.site_copy)
-            || {project:selectWeeklySpotlight(projects),mode:'weekly'};
+            || {project:projects[0]||null,mode:'manual'};
           const featuredSection=document.getElementById('featured-work');
-          if (featuredSection) featuredSection.style.display=spotlight.project?'':'none';
+          if (featuredSection) featuredSection.style.display=spotlight.project && window.portfolioProfile?.site_copy?.['homepage.featuredVisible']!=='hide'?'':'none';
           if(spotlight.project)renderFeaturedProject(spotlight.project);
           setFeaturedMode(spotlight.mode);
           setMetricCounterValue(document.getElementById("heroProjectCount"), projects.length);

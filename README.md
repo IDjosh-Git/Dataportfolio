@@ -1,3 +1,19 @@
+# Portfolio V50.3 — Owner Sign-In Refinement
+
+Improves the Portfolio Studio sign-in layout, readability and feedback on mobile and desktop while preserving Supabase owner authentication, password recovery and V50.2 typography. Fixes a hidden-dashboard display conflict across themes. No new Supabase migration is needed. See `PORTFOLIO_V50_3_OWNER_SIGN_IN_REFINEMENT_RELEASE_NOTES.md`.
+
+# Portfolio V50.2 — Typography & Readability Refinement
+
+Space Grotesk for headings, Inter for body and Studio. Shared responsive typography layer across all five page bundles, cleaned font requests and improved form readability; preserves V50.1 Contact, V50 Spotlight/Certifications/Skills, and V49 Gemini integration. No schema change required. See `PORTFOLIO_V50_2_TYPOGRAPHY_RELEASE_NOTES.md`.
+
+# Portfolio V50.1 — Contact Introduction Cleanup
+
+**V50.1** removes the legacy gradient/card overlay behind **“Have a project in mind? Let's talk.”** and refines contact heading and supporting paragraph spacing across desktop and mobile. The contact form, Email / WhatsApp / LinkedIn shortcuts, AI link and existing themes remain unchanged. No database migration is required. See `PORTFOLIO_V50_1_CONTACT_CLEANUP_RELEASE_NOTES.md`.
+
+# Portfolio V50 — Professional Identity & Featured Tutorial Refinement
+
+**V50** improves Spotlight, About Me, certifications, Tools & Capabilities, and the featured video width while preserving V49.2's Gemini-assisted project drafting and large-file uploader. The new **Certifications Manager** is in Studio → Public Profile; the toolkit/capabilities editor is in Studio → Tools & Skills. This version reuses existing `portfolio_profile.site_copy` and `skill_metadata` fields and introduces **no new Supabase migration**. The earlier V48 and V49.1 migrations remain needed for their respective features. Full documentation: `PORTFOLIO_V50_PROFESSIONAL_IDENTITY_AND_TUTORIAL_RELEASE_NOTES.md`.
+
 # Portfolio V49.2 — Vercel Build Reliability Fix
 
 **V49.2** fixes the Vercel `npm run build` failure in the archived-SQL test (`scripts/test-v46-maintenance.mjs`). It retains V49.1 Gemini-assisted projects and the 15 MB/file, 40 MB total AI upload limit. See `PORTFOLIO_V49_2_VERCEL_BUILD_REGRESSION_FIX.md` for the verified cause and deployment instructions.
@@ -54,7 +70,7 @@ npm run build
 
 The existing project is `dataportfolio`, at `https://idjoshportfolio.vercel.app/`. `vercel.json` keeps `outputDirectory: "public"`; do **not** create a new project or deploy the `site/` mirror. Use **one** of the following paths after verifying the project ownership in Vercel:
 
-**Existing Git deployment:** transfer this V49.1 source into the connected `Dataportfolio` Git repository, commit, and push to the production branch. Vercel's existing Git integration will deploy to the same project. Keep the previous V49 ZIP as a rollback source.
+**Existing Git deployment:** transfer this V50 source into the connected `Dataportfolio` Git repository, commit, and push to the production branch. Vercel's existing Git integration will deploy to the same project. Keep the previous V49 ZIP as a rollback source.
 
 **CLI deployment:** from this folder, use an authenticated local Vercel CLI:
 

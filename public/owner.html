@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Owner Dashboard | Portfolio Studio</title>
+  <title>Portfolio Studio | Owner Sign In</title>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
   <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=ffef8b6c3494" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
@@ -12,9 +12,9 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=d87237d68ea1" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=12af12649a61" />
 
 </head>
 <body class="owner-body"><div class="site-load-indicator" aria-hidden="true">
@@ -44,32 +44,36 @@
           <div class="auth-brand-wordmark"><strong>IDOWU JOSHUA</strong><span>PORTFOLIO STUDIO</span></div>
         </div>
         <div class="auth-aside-copy">
-          <span class="auth-aside-kicker"><span class="auth-live-dot" aria-hidden="true"></span> YOUR PRIVATE CREATIVE SPACE</span>
-          <h2>Every great project deserves a beautiful home<span class="auth-title-period">.</span></h2>
-          <p>Manage your work and published content.</p>
+          <span class="auth-aside-kicker"><span class="auth-live-dot" aria-hidden="true"></span> YOUR PRIVATE WORKSPACE</span>
+          <h2>Thoughtful work. One organised studio<span class="auth-title-period">.</span></h2>
+          <p>Manage your projects, professional profile and published content from one place.</p>
         </div>
-        <div class="auth-preview-card" aria-hidden="true">
-          <div class="auth-preview-head"><span class="auth-preview-dots"><i></i><i></i><i></i></span><span>PORTFOLIO STUDIO</span><span class="auth-preview-private">PRIVATE</span></div>
-          <div class="auth-preview-feature"><span class="auth-preview-feature-kicker">YOUR WORKSPACE</span><strong>Design. Refine.<br>Publish.</strong><div class="auth-preview-orbit" aria-hidden="true">✳</div></div>
-          <div class="auth-preview-bottom"><span>Profile · Projects · Stories</span><span aria-hidden="true">↗</span></div>
+        <div class="auth-workflow" aria-label="Portfolio Studio workspace areas">
+          <div class="auth-workflow-heading"><span>INSIDE YOUR STUDIO</span><span aria-hidden="true">↗</span></div>
+          <div class="auth-workflow-list">
+            <div><span class="auth-workflow-number">01</span><span>Projects &amp; case studies</span></div>
+            <div><span class="auth-workflow-number">02</span><span>Professional profile &amp; credentials</span></div>
+            <div><span class="auth-workflow-number">03</span><span>Content &amp; publishing</span></div>
+          </div>
         </div>
-        <div class="auth-aside-footer"><span>CRAFTED FOR YOUR NEXT CHAPTER</span><span class="auth-aside-decor" aria-hidden="true">✦ ✦ ✦</span></div>
+        <div class="auth-aside-footer"><span>PERSONAL PORTFOLIO WORKSPACE</span></div>
       </aside>
       <div class="auth-content">
         <div class="auth-content-heading">
-          <span class="eyebrow"><span class="auth-heading-dot" aria-hidden="true"></span> SECURE OWNER ACCESS</span>
+          <span class="eyebrow"><span class="auth-heading-dot" aria-hidden="true"></span> OWNER SIGN IN</span>
           <h1 id="loginTitle">Welcome back<span class="auth-title-period">.</span></h1>
-          <p>Sign in to your personal studio and pick up right where you left off.</p>
+          <p>Sign in to manage your portfolio, review drafts and update your published work.</p>
         </div>
-        <form id="loginForm" class="owner-form compact-form">
+        <form id="loginForm" class="owner-form compact-form" aria-describedby="loginFormHelp">
           <label for="loginEmail"><span>Email address</span></label>
-          <div class="auth-field-wrap"><span class="auth-field-icon" aria-hidden="true">@</span><input id="loginEmail" type="email" value="esoterikjoshua@gmail.com" autocomplete="username" readonly /></div>
+          <div class="auth-field-wrap"><span class="auth-field-icon" aria-hidden="true">@</span><input id="loginEmail" name="email" type="email" value="esoterikjoshua@gmail.com" autocomplete="username" autocapitalize="none" spellcheck="false" readonly aria-label="Studio owner email address" /></div>
           <div class="auth-password-heading"><label for="loginPassword">Password</label><button type="button" class="owner-forgot" id="requestPasswordReset">Forgot password?</button></div>
-          <span class="password-field auth-field-wrap"><span class="auth-field-icon" aria-hidden="true">◈</span><input id="loginPassword" type="password" minlength="8" required autocomplete="current-password" placeholder="Enter your password" /><button type="button" id="togglePassword" class="password-toggle" aria-controls="loginPassword" aria-pressed="false">Show</button></span>
-          <button type="submit" id="ownerSignIn" class="btn btn-primary"><span>Enter Portfolio Studio</span><span aria-hidden="true">↗</span></button>
+          <span class="password-field auth-field-wrap"><span class="auth-field-icon" aria-hidden="true">◇</span><input id="loginPassword" name="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Enter your password" /><button type="button" id="togglePassword" class="password-toggle" aria-controls="loginPassword" aria-pressed="false" aria-label="Show password">Show</button></span>
+          <button type="submit" id="ownerSignIn" class="btn btn-primary"><span>Sign in to Studio</span><span aria-hidden="true">↗</span></button>
+          <p id="loginFormHelp" class="auth-form-help">Use your existing portfolio owner credentials.</p>
         </form>
         <p id="authMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="owner-login-note"><span><span class="auth-lock" aria-hidden="true">◇</span> Protected portfolio owner access</span><a href="/" target="_self">View public portfolio <span aria-hidden="true">→</span></a></div>
+        <div class="owner-login-note"><span><span class="auth-lock" aria-hidden="true">◇</span> Private owner workspace</span><a href="/" target="_self">View public portfolio <span aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
@@ -263,7 +267,7 @@
             <small id="experienceDateHelp">Use your verified start date; otherwise, the year-only fallback remains.</small><output id="experienceCalculatedYears" for="experienceStartDate" aria-live="polite">Checking saved date…</output>
           </label>
           <label>
-            <span>Certification</span>
+            <span>Legacy certification headline</span><small>For compatibility with older portfolio versions. Manage your full credential list below.</small>
             <input id="certification" type="text" />
           </label>
           <label>
@@ -281,6 +285,13 @@
           <p class="owner-youtube-status full-width" id="profileSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="studio-profile-recovery full-width" id="profileRecovery" hidden role="alert"><span aria-hidden="true">◉</span><div><strong>Profile could not be loaded</strong><p id="profileRecoveryDetails">Check your connection and try again.</p></div><button type="button" id="retryProfileLoad" class="btn btn-secondary">Retry loading</button></div>
         </form>
+        <section class="v50-cert-manager" aria-labelledby="certManagerTitle">
+          <div class="v50-cert-manager-head"><div><span class="eyebrow">PROFESSIONAL CREDENTIALS</span><h3 id="certManagerTitle">Certifications Manager</h3><p>Add, reorder, feature or hide credentials. Three featured certifications appear first on your public profile.</p></div><button class="btn btn-secondary" id="v50AddCertification" type="button">+ Add certification</button></div>
+          <form id="v50CertificationsForm" autocomplete="off">
+            <div id="v50CertificationRows" class="v50-certification-editor"></div>
+            <div class="v50-cert-manager-actions"><span id="v50CertificationStatus" role="status" aria-live="polite">Credentials are saved separately from the profile details above.</span><button type="submit" class="btn btn-primary" id="v50SaveCertifications">Save certifications</button></div>
+          </form>
+        </section>
       </section>
 
 
@@ -300,7 +311,7 @@
         <form id="aboutEditorForm" class="about-editor-form">
           <label class="about-field"><span>About section headline</span><input id="aboutTitleEditor" type="text" maxlength="200" placeholder="A clear headline about what you do and who you help"></label>
           <label class="about-field"><span>Short About introduction</span><textarea id="aboutIntroEditor" rows="4" placeholder="A compelling introduction to your approach, specialization, and the people you help."></textarea></label>
-          <label class="about-field"><span>Full professional biography</span><textarea id="aboutBioEditor" rows="17" aria-describedby="aboutBioCount aboutBioHint" placeholder="Tell your professional story in detail: background, work, specialisms, methods, outcomes, and what you want to build next. Separate paragraphs with blank lines."></textarea><small id="aboutBioHint">Write as much as needed. Your full biography appears on About.</small><small id="aboutBioCount" role="status" aria-live="polite">0 words</small><button class="btn btn-secondary about-copy" type="button" id="copyProfileBio">Use bio from Profile as a starting point</button></label>
+          <label class="about-field"><span>Full professional biography</span><textarea id="aboutBioEditor" rows="17" aria-describedby="aboutBioCount aboutBioHint" placeholder="Tell your professional story in detail: background, work, specialisms, methods, outcomes, and what you want to build next. Separate paragraphs with blank lines."></textarea><small id="aboutBioHint">Write as much as needed. Show the story, motivations and how you work; avoid repeating the services and tools listed elsewhere. Visitors can expand the full biography.</small><small id="aboutBioCount" role="status" aria-live="polite">0 words</small><button class="btn btn-secondary about-copy" type="button" id="copyProfileBio">Use bio from Profile as a starting point</button></label>
           <div class="about-editor-columns">
             <label class="about-field"><span>Services offered</span><textarea id="aboutServicesEditor" rows="7" placeholder="Enter one service per line"></textarea><small>One service per line. The public service list uses this order.</small></label>
             <label class="about-field"><span>What makes your work different</span><textarea id="aboutValueEditor" rows="7" placeholder="What do you prioritize when delivering projects?"></textarea></label>
@@ -313,7 +324,7 @@
             <label class="about-field"><span>Industries &amp; business problems</span><textarea data-about-key="industries" rows="6" placeholder="Industries you have worked with and the challenges you help solve."></textarea></label>
             <label class="about-field"><span>How I work</span><textarea data-about-key="approach" rows="6" placeholder="Discovery, data cleaning, modeling, validation, design, and delivery."></textarea></label>
             <label class="about-field"><span>Selected work &amp; outcomes</span><textarea data-about-key="impact" rows="6" placeholder="Discuss real, verifiable project outcomes; omit confidential figures."></textarea></label>
-            <label class="about-field"><span>Certifications &amp; credentials</span><textarea data-about-key="certifications" rows="6" placeholder="Enter certifications you actually hold, with their official names."></textarea></label>
+            <label class="about-field"><span>Credentials narrative (legacy; optional)</span><textarea data-about-key="certifications" rows="6" placeholder="Enter certifications you actually hold, with their official names."></textarea></label>
             <label class="about-field"><span>Education &amp; continuous learning</span><textarea data-about-key="learning" rows="6" placeholder="Qualifications, ongoing studies, and learning interests."></textarea></label>
             <label class="about-field"><span>Teaching &amp; mentoring</span><textarea data-about-key="teaching" rows="6" placeholder="Training, workshops, mentoring, knowledge sharing, or YouTube content."></textarea></label>
             <label class="about-field"><span>Let's work together</span><textarea data-about-key="collaboration" rows="6" placeholder="The projects you are open to and how visitors can get in touch."></textarea></label>
@@ -359,7 +370,8 @@
             </div>
             <small class="owner-homeprofile-note">Photo and professional title: Public Profile. Other labels: Homepage.</small>
           </section>
-          <label class="full-width"><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Rotate published projects weekly (existing behavior)</option></select><small id="homeFeaturedHint">Pin a published project, or keep weekly rotation.</small></label>
+          <label class="full-width"><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Feature first published project (stable default)</option><option value="__weekly__">Rotate published projects weekly</option></select><small id="homeFeaturedHint">Select a published project for best results. Rotation is optional.</small></label>
+          <label class="full-width"><span>Showcase visibility</span><select name="homepage.featuredVisible"><option value="show">Show featured project</option><option value="hide">Hide Spotlight until ready</option></select></label>
           <p class="admin-save-scope">Saves hero, profile card and featured project. Quick stats save separately.</p><div class="owner-homepage-actions"><span id="homeDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved homepage changes</span><button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button><button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button></div>
           <p id="homeEditorStatus" class="owner-homepage-status" role="status" aria-live="polite">Sign in to load homepage settings.</p>
           <section class="owner-homepage-preview" aria-label="Draft homepage preview" id="homeDraftPreview" hidden><span class="eyebrow">UNPUBLISHED DRAFT PREVIEW</span><h3 id="homePreviewTitle"></h3><p id="homePreviewIntro"></p><div class="owner-homepage-preview-actions"><span id="homePreviewProjects"></span><span id="homePreviewContact"></span></div><p id="homePreviewFeature"></p><div class="owner-homeprofile-draft"><span>PROFILE CARD PREVIEW</span><strong id="homePreviewProfileName"></strong><p id="homePreviewProfileTitle"></p><small id="homePreviewProfileLocation"></small><small id="homePreviewProfileFact"></small><span id="homePreviewProfileLink"></span></div></section>
@@ -639,6 +651,8 @@
   <script>
 
 const cfg = window.PORTFOLIO_CONFIG;
+const ownerEmailField = document.getElementById("loginEmail");
+if (ownerEmailField) ownerEmailField.value = cfg.ownerEmail || "";
 const supabaseClient = supabase.createClient(cfg.url, cfg.key);
 window.supabaseClient = supabaseClient;
 
@@ -748,7 +762,7 @@ async function checkSessionInner() {
 }
 
 $("requestPasswordReset").addEventListener("click", async () => {
-  const btn=$("requestPasswordReset");btn.disabled=true;
+  const btn=$("requestPasswordReset");btn.disabled=true;btn.setAttribute('aria-busy','true');
   setStatus('authMessage','Sending password-recovery email…');
   try {
     const {error}=await supabaseClient.auth.resetPasswordForEmail(cfg.ownerEmail,{
@@ -757,13 +771,16 @@ $("requestPasswordReset").addEventListener("click", async () => {
     if(error)throw error;
     setStatus('authMessage','If your account exists, a password-recovery email has been sent. Use the newest email.');
   }catch(error){setStatus('authMessage',error.message||'Could not request a recovery email.',true);}
-  finally{btn.disabled=false;}
+  finally{btn.disabled=false;btn.removeAttribute('aria-busy');}
 });
 
 $("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   setStatus("authMessage", "Signing in...");
   const submit = $("ownerSignIn");
+  if (submit.disabled) return;
+  $("loginPassword").removeAttribute("aria-invalid");
+  $("loginForm").setAttribute("aria-busy", "true");
   submit.disabled = true;
   const originalButtonContent = submit.innerHTML;
   submit.setAttribute('aria-busy', 'true');
@@ -775,10 +792,16 @@ $("loginForm").addEventListener("submit", async (event) => {
   catch (err) {error=err;}
 
   submit.disabled = false;
+  $("loginForm").removeAttribute("aria-busy");
   submit.removeAttribute('aria-busy');
   submit.innerHTML = originalButtonContent;
   if (error) {
-    setStatus("authMessage", error.message, true);
+    const details = String(error.message || "");
+    const message = /invalid login credentials|invalid credentials/i.test(details)
+      ? "The password was not accepted. Check it and try again, or use Forgot password."
+      : (details || "Unable to sign in. Please try again.");
+    $("loginPassword").setAttribute("aria-invalid", "true");
+    setStatus("authMessage", message, true);
     return;
   }
 
@@ -787,12 +810,19 @@ $("loginForm").addEventListener("submit", async (event) => {
   await checkSession();
 });
 
+$("loginPassword").addEventListener("input", () => {
+  $("loginPassword").removeAttribute("aria-invalid");
+  const message = $("authMessage");
+  if (message?.dataset.error === "true") setStatus("authMessage", "");
+});
+
 $("togglePassword").addEventListener("click", () => {
   const input = $("loginPassword");
   const showing = input.type === "password";
   input.type = showing ? "text" : "password";
   $("togglePassword").textContent = showing ? "Hide" : "Show";
   $("togglePassword").setAttribute("aria-pressed", String(showing));
+  $("togglePassword").setAttribute("aria-label", showing ? "Hide password" : "Show password");
 });
 
 $("logoutBtn").addEventListener("click", async () => {
@@ -908,6 +938,7 @@ async function loadProfile() {
   $("certification").value = data.certification || "";
   $("education").value = data.education || "";
   if (typeof window.setOwnerSkillsFromProfile === "function") window.setOwnerSkillsFromProfile(data);
+  if (typeof window.setOwnerCertificationsFromProfile === "function") window.setOwnerCertificationsFromProfile(data);
   if (typeof window.setOwnerAboutFromProfile === "function") window.setOwnerAboutFromProfile(data);
   if (typeof window.setOwnerHeadingsFromProfile === "function") window.setOwnerHeadingsFromProfile(data);
   window.dispatchEvent(new CustomEvent("portfolio-admin-profile-loaded",{detail:{experience_start_date:data.experience_start_date}}));
@@ -1461,15 +1492,16 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>
   <script src="owner-about.js?v=dcb80dcedb03" defer></script>
   <script src="skills-taxonomy.js?v=de83c938a105" defer></script>
-  <script src="owner-skills.js?v=1acdf8a53475" defer></script>
+  <script src="owner-certifications.js?v=9c3611c60400" defer></script>
+  <script src="owner-skills.js?v=f72be4a73812" defer></script>
   <script src="owner-youtube.js?v=de1999249718" defer></script>
   <script src="ui-enhancements.js?v=bc4ce3a7b322" defer></script>
   <script src="owner-palette.js?v=c9bfc0040a3d" defer></script>
-<script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
+<script src="portfolio-feature-selection.js?v=35c028d369a8" defer></script>
 <script src="experience-years.js?v=0205a51df0f6" defer></script>
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>
 <script src="hero-introduction.js?v=e4d7850e1a31" defer></script>
-<script src="owner-homepage-editor.js?v=d834ff058435" defer></script>
+<script src="owner-homepage-editor.js?v=a0d8497e4007" defer></script>
 <script src="owner-homepage-stats.js?v=a6aa2cf9a5d8" defer></script>
 <script src="owner-services.js?v=23d710288c98" defer></script>
 <script src="portfolio-motion.js?v=b724cfc6d8d5" defer></script>

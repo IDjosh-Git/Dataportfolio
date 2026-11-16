@@ -3388,3 +3388,252 @@ html[data-palette] body.owner-body #adminPanel .public-sync-technical code{displ
     background:var(--admin-field)!important;
   }
 }
+
+/* V50: integrated certifications manager and aligned skills controls. */
+html[data-palette] body.owner-body #adminPanel .v50-cert-manager{margin-top:28px;padding:clamp(16px,2.5vw,26px);border:1px solid var(--studio-edge);border-radius:18px;background:var(--admin-surface)}
+html[data-palette] body.owner-body #adminPanel .v50-cert-manager-head{display:flex;justify-content:space-between;align-items:start;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--studio-edge);margin-bottom:18px;padding-bottom:16px}
+.v50-cert-manager-head h3{margin:5px 0 7px;font-size:clamp(1.1rem,2vw,1.5rem);color:var(--admin-ink)}.v50-cert-manager-head p{margin:0;max-width:65ch;line-height:1.6;color:var(--admin-copy);font-size:.85rem}
+.v50-certification-editor{display:grid;gap:14px}
+html[data-palette] body.owner-body #adminPanel .v50-cert-editor-row{border:1px solid var(--studio-edge);border-radius:14px;padding:16px;min-width:0;background:var(--admin-field)}
+.v50-cert-editor-row legend{font-weight:750;padding:0 5px}.v50-cert-editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.v50-cert-number{font-size:1.2rem;color:var(--admin-ink)}.v50-cert-row-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.v50-cert-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}.v50-cert-field{display:grid;gap:6px;min-width:0}.v50-cert-field>span{font-weight:700;color:var(--admin-copy);font-size:.82rem}
+.v50-cert-flags{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:15px}
+html[data-palette] body.owner-body #adminPanel .v50-cert-check{display:inline-flex;align-items:center;gap:9px;min-width:0;color:var(--admin-ink);font-size:.82rem;font-weight:650}
+.v50-cert-manager-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}.v50-cert-manager-actions>span{font-size:.83rem;color:var(--admin-copy);flex:1;min-width:200px}.v50-cert-manager-actions [data-error="true"]{color:var(--admin-danger,#c74d41)}
+html[data-palette] body.owner-body #adminPanel #panel-skills .skill-visible-row{display:flex!important;align-items:center;flex-direction:row;gap:10px;font-weight:650}
+html[data-palette] body.owner-body #adminPanel #panel-skills .skill-visible-row input[type=checkbox]{width:18px;min-height:18px;margin:0}
+html[data-palette] body.owner-body #adminPanel #panel-skills .skill-primary-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.v50-cert-fields{grid-template-columns:1fr}.v50-cert-manager-head #v50AddCertification{width:100%}html[data-palette] body.owner-body #adminPanel #panel-skills .skill-primary-fields{grid-template-columns:1fr}}
+
+
+/* V50.3 — Owner sign-in alignment, legibility and feedback. No authenticated Studio layout changes. */
+html[data-palette] body.owner-body #authPanel.auth-panel {
+  width: min(100%, 1040px) !important;
+  max-width: 1040px !important;
+  grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr) !important;
+  min-height: 590px !important;
+  margin: clamp(12px, 4vh, 44px) auto !important;
+  border-radius: clamp(20px, 2.4vw, 28px) !important;
+  box-shadow: 0 22px 74px color-mix(in srgb, var(--admin-shadow-rgb, #090d20) 11%, transparent) !important;
+}
+html[data-palette] body.owner-body #authPanel .auth-aside {
+  min-height: 590px !important;
+  padding: clamp(30px, 3.3vw, 48px) !important;
+  gap: 24px;
+}
+html[data-palette] body.owner-body #authPanel .auth-aside::before {
+  width: 260px;
+  height: 260px;
+  inset: auto -115px -120px auto;
+  box-shadow: 0 0 0 45px rgba(255,255,255,.025);
+}
+html[data-palette] body.owner-body #authPanel .auth-aside-copy {
+  margin-top: auto;
+}
+html[data-palette] body.owner-body #authPanel .auth-aside-copy h2 {
+  font-family: var(--type-display, 'Space Grotesk', sans-serif) !important;
+  font-size: clamp(2.1rem, 3.45vw, 3.3rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.052em !important;
+  line-height: 1.12 !important;
+  max-width: 13.5ch;
+  margin: 16px 0 14px !important;
+}
+html[data-palette] body.owner-body #authPanel .auth-aside-copy p {
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: 1rem !important;
+  line-height: 1.58 !important;
+  max-width: 34ch;
+}
+html[data-palette] body.owner-body #authPanel .auth-aside-kicker {
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: .76rem !important;
+  letter-spacing: .08em;
+}
+html[data-palette] body.owner-body #authPanel .auth-brand-wordmark span {font-size: .78rem !important;letter-spacing: .1em;}
+html[data-palette] body.owner-body #authPanel .auth-workflow {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 16px;
+  background: rgba(255,255,255,.07);
+  padding: 18px 20px;
+  backdrop-filter: blur(7px);
+}
+html[data-palette] body.owner-body #authPanel .auth-workflow-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 11px;
+  font-family: var(--type-body, Inter, sans-serif);
+  font-weight: 750;
+  font-size: .76rem;
+  letter-spacing: .08em;
+  color: rgba(255,255,255,.9);
+}
+html[data-palette] body.owner-body #authPanel .auth-workflow-list {display: grid; gap: 0;}
+html[data-palette] body.owner-body #authPanel .auth-workflow-list > div {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255,255,255,.11);
+  font-family: var(--type-body, Inter, sans-serif);
+  font-size: .9rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,.91);
+}
+html[data-palette] body.owner-body #authPanel .auth-workflow-number {
+  font-variant-numeric: tabular-nums;
+  color: rgba(255,255,255,.69);
+  font-size: .78rem;
+}
+html[data-palette] body.owner-body #authPanel .auth-aside-footer {
+  font-family: var(--type-body, Inter, sans-serif);
+  font-size: .72rem !important;
+  letter-spacing: .075em;
+}
+html[data-palette] body.owner-body #authPanel .auth-content {
+  padding: clamp(32px, 4.8vw, 66px) !important;
+  background: var(--admin-surface) !important;
+}
+html[data-palette] body.owner-body #authPanel .auth-content-heading {margin-bottom: 26px !important;}
+html[data-palette] body.owner-body #authPanel .auth-content-heading .eyebrow {
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: .79rem !important;
+  font-weight: 750 !important;
+  letter-spacing: .075em;
+}
+html[data-palette] body.owner-body #authPanel #loginTitle {
+  font-family: var(--type-display, 'Space Grotesk', sans-serif) !important;
+  font-size: clamp(2.5rem, 3.75vw, 3.5rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.048em !important;
+  margin: 13px 0 12px !important;
+}
+html[data-palette] body.owner-body #authPanel .auth-content-heading p {
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: 1rem !important;
+  line-height: 1.62 !important;
+  max-width: 42ch;
+}
+html[data-palette] body.owner-body #authPanel #loginForm {gap: 10px !important;max-width: 100%;}
+html[data-palette] body.owner-body #authPanel #loginForm > label,
+html[data-palette] body.owner-body #authPanel .auth-password-heading label {
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: .9rem !important;
+  font-weight: 650 !important;
+  line-height: 1.4 !important;
+}
+html[data-palette] body.owner-body #authPanel .auth-password-heading {margin-top: 9px;}
+html[data-palette] body.owner-body #authPanel .owner-forgot {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0 !important;
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: .875rem !important;
+  line-height: 1.3 !important;
+}
+html[data-palette] body.owner-body #authPanel .auth-field-wrap {min-height: 56px !important;border-radius: 12px !important;}
+html[data-palette] body.owner-body #authPanel #loginForm :is(#loginEmail,#loginPassword) {
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  min-height: 54px !important;
+}
+html[data-palette] body.owner-body #authPanel .auth-field-wrap:has(input[aria-invalid='true']) {
+  border-color: var(--admin-error, #c34635) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--admin-error, #c34635) 12%, transparent);
+}
+html[data-palette] body.owner-body #authPanel .password-toggle {
+  min-width: 52px;
+  min-height: 42px;
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: .875rem !important;
+}
+html[data-palette] body.owner-body #authPanel #ownerSignIn {
+  min-height: 54px !important;
+  margin-top: 11px !important;
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: 1rem !important;
+  border-radius: 12px !important;
+  letter-spacing: -.01em;
+}
+html[data-palette] body.owner-body #authPanel .auth-form-help {
+  margin: 1px 0 0 !important;
+  font-family: var(--type-body, Inter, sans-serif);
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--admin-muted);
+}
+html[data-palette] body.owner-body #authPanel #authMessage {
+  font-family: var(--type-body, Inter, sans-serif) !important;
+  font-size: .9rem !important;
+  line-height: 1.5 !important;
+  min-height: 0;
+  margin: 16px 0 0 !important;
+  padding: 11px 13px;
+  border: 1px solid color-mix(in srgb, var(--admin-primary) 18%, var(--admin-line));
+  background: color-mix(in srgb, var(--admin-primary) 6%, var(--admin-surface));
+  border-radius: 11px;
+  color: var(--admin-ink);
+}
+html[data-palette] body.owner-body #authPanel #authMessage:empty {display: none !important;}
+html[data-palette] body.owner-body #authPanel #authMessage[data-error='true'] {
+  border-color: color-mix(in srgb, var(--admin-error, #c34635) 30%, var(--admin-line));
+  background: color-mix(in srgb, var(--admin-error, #c34635) 7%, var(--admin-surface));
+}
+html[data-palette] body.owner-body #authPanel .owner-login-note {
+  margin-top: 20px !important;
+  padding-top: 19px !important;
+  font-family: var(--type-body, Inter, sans-serif);
+  font-size: .84rem !important;
+  line-height: 1.45;
+}
+html[data-palette] body.owner-body #authPanel .owner-login-note a {font-size: .875rem !important;}
+html[data-palette] body.owner-body #authPanel :is(#loginPassword,#ownerSignIn,#togglePassword,#requestPasswordReset,.owner-login-note a):focus-visible {
+  outline: 3px solid var(--admin-focus) !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 900px) {
+  html[data-palette] body.owner-body #authPanel.auth-panel {grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr) !important;min-height: 0 !important;}
+  html[data-palette] body.owner-body #authPanel .auth-aside {min-height: 555px !important;padding: 28px !important;}
+  html[data-palette] body.owner-body #authPanel .auth-aside-copy h2 {font-size: clamp(2rem,3.8vw,2.8rem) !important;}
+  html[data-palette] body.owner-body #authPanel .auth-workflow {padding: 15px !important;}
+  html[data-palette] body.owner-body #authPanel .auth-content {padding: 30px !important;}
+}
+@media (max-width: 700px) {
+  html[data-palette] body.owner-body #authPanel.auth-panel {
+    max-width: 500px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    margin: 0 auto 20px !important;
+    border-radius: 19px !important;
+  }
+  html[data-palette] body.owner-body #authPanel .auth-aside {
+    min-height: 0 !important;
+    padding: 19px 22px !important;
+    gap: 0 !important;
+  }
+  html[data-palette] body.owner-body #authPanel :is(.auth-aside-copy,.auth-workflow,.auth-aside-footer) {display: none !important;}
+  html[data-palette] body.owner-body #authPanel .auth-content {padding: 28px 22px !important;}
+  html[data-palette] body.owner-body #authPanel #loginTitle {font-size: clamp(2.25rem,8vw,2.8rem) !important;}
+  html[data-palette] body.owner-body #authPanel .owner-login-note {gap: 13px;}
+}
+@media (max-width: 345px) {
+  html[data-palette] body.owner-body #authPanel .auth-content {padding: 25px 17px !important;}
+  html[data-palette] body.owner-body #authPanel .auth-password-heading {flex-wrap: wrap;gap: 4px 12px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette] body.owner-body #authPanel :is(#ownerSignIn,.auth-field-wrap) {transition: none !important;}
+}
+
+/* V50.3: the dashboard must remain fully hidden until the verified owner session reveals it.
+   Previous palette rules could override the original .hidden selector. */
+html[data-palette][data-theme] body.owner-body #adminPanel.admin-panel.hidden {
+  display: none !important;
+  visibility: hidden !important;
+}

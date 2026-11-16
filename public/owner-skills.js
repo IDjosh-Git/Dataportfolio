@@ -119,7 +119,19 @@
     }
     categoryInput.value = metadata.category || '';
     categoryLabel.append(categoryInput);
-    const proficiencyLabel = document.createElement('label'); proficiencyLabel.textContent = 'Proficiency (0–100, optional)';
+    const kindLabel=document.createElement('label');kindLabel.textContent='Type';
+    const kindInput=document.createElement('select');kindInput.className='skill-kind';
+    for(const [value,label] of [['auto','Automatic (legacy)','auto'],['tool','Technical tool'],['capability','Professional capability']]){
+      const option=document.createElement('option');option.value=value;option.textContent=label;kindInput.append(option);
+    }
+    kindInput.value=metadata.kind||'auto';kindLabel.append(kindInput);
+    const keywordLabel=document.createElement('label');keywordLabel.textContent='Related project search term (optional)';
+    const keywordInput=document.createElement('input');keywordInput.className='skill-project-keyword';keywordInput.maxLength=100;
+    keywordInput.placeholder='e.g. Power BI';keywordInput.value=metadata.project_keyword||'';keywordLabel.append(keywordInput);
+    const visibleLabel=document.createElement('label');visibleLabel.className='skill-visible-row';
+    const visibleInput=document.createElement('input');visibleInput.type='checkbox';visibleInput.className='skill-visible';visibleInput.checked=metadata.visible!==false;
+    const visibleText=document.createElement('span');visibleText.textContent='Show publicly';visibleLabel.append(visibleInput,visibleText);
+    const proficiencyLabel = document.createElement('label'); proficiencyLabel.textContent = 'Proficiency (legacy, not displayed publicly)';
     const proficiencyInput = document.createElement('input'); proficiencyInput.className = 'skill-proficiency';
     proficiencyInput.type = 'number'; proficiencyInput.min = '0'; proficiencyInput.max = '100'; proficiencyInput.step = '1';
     proficiencyInput.value = Number.isInteger(metadata.proficiency) ? String(metadata.proficiency) : '';
@@ -133,10 +145,12 @@
     }
     const primaryFields = document.createElement('div');
     primaryFields.className = 'skill-primary-fields';
-    primaryFields.append(nameLabel, categoryLabel);
+    primaryFields.append(nameLabel, kindLabel, categoryLabel, keywordLabel);
     const detailFields = document.createElement('div');
     detailFields.className = 'skill-detail-fields';
-    detailFields.append(proficiencyLabel, iconLabel);
+    detailFields.append(iconLabel, visibleLabel);
+    // Preserve legacy proficiency values during edits without displaying arbitrary skill percentages.
+    proficiencyInput.type='hidden';detailFields.append(proficiencyInput);
     row.append(heading, primaryFields, descriptionLabel, detailFields);
     nameInput.addEventListener('input', () => { updateCategory(row); updateSummary(); });
     categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
@@ -202,6 +216,9 @@
       if (description) descriptions[name] = description;
       const category = row.querySelector('.skill-category').value;
       const rawProficiency = row.querySelector('.skill-proficiency').value.trim();
+      const kind=row.querySelector('.skill-kind').value;
+      const visible=row.querySelector('.skill-visible').checked;
+      const project_keyword=row.querySelector('.skill-project-keyword').value.trim();
       const icon_key = row.querySelector('.skill-icon-key').value.trim();
       if (rawProficiency && (!/^\d{1,3}$/.test(rawProficiency) || Number(rawProficiency) > 100)) {
         announce(`Proficiency for ${name} must be a whole number from 0 to 100.`, true);
@@ -211,7 +228,7 @@
         announce(`Icon key for ${name} may only contain letters, numbers, dashes and underscores.`, true);
         row.querySelector('.skill-icon-key').focus(); return;
       }
-      metadata[name] = { category, proficiency: rawProficiency === '' ? null : Number(rawProficiency), icon_key };
+      metadata[name] = { category, proficiency: rawProficiency === '' ? null : Number(rawProficiency), icon_key, kind, visible, project_keyword };
     }
     if (!window.supabaseClient || !window.PORTFOLIO_CONFIG?.ownerEmail) { announce('Admin configuration is missing. Check your Supabase settings.', true); return; }
     saveButton.disabled = true;

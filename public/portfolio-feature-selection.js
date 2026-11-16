@@ -20,11 +20,14 @@
     return eligible[i===j?(i+1)%eligible.length:i];
   }
   function resolve(projects,copy,now=new Date()){
+    const published=(Array.isArray(projects)?projects:[]).filter(p=>p?.is_published!==false && p?.title);
     const selected=typeof copy?.[key]==='string'?copy[key].trim():'';
-    const requested=selected?projects.find(p=>String(p.id)===selected):null;
-    if(selected && requested?.is_published!==false && requested?.title)return {project:requested,mode:'manual',status:'published'};
-    const reason=selected?(requested?'unpublished':'missing'):null;
-    return {project:weekly(projects,now),mode:'weekly',status:reason||'published',requestedId:selected};
+    if(selected==='__weekly__')return {project:weekly(published,now),mode:'weekly',status:'published',requestedId:selected};
+    const requested=selected?published.find(p=>String(p.id)===selected):null;
+    if(requested)return {project:requested,mode:'manual',status:'published'};
+    const fallback=published[0]||null;
+    const missing=selected&&(!requested);
+    return {project:fallback,mode:'manual',status:missing?'missing':'published',requestedId:selected};
   }
   root.PortfolioFeatureSelection=Object.freeze({weekly,resolve,key});
   if(typeof module!=='undefined'&&module.exports)module.exports={weekly,resolve,key};

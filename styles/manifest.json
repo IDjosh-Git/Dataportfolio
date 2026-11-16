@@ -22,7 +22,8 @@
       "portfolio-v42-branding.css",
       "portfolio-v45-calm-surfaces.css",
       "portfolio-v47-responsive-experience.css",
-      "portfolio-v48-project-impact.css"
+      "portfolio-v48-project-impact.css",
+      "portfolio-v50-2-typography.css"
     ],
     "portfolio-home.css": [
       "portfolio-v24-premium-system.css",
@@ -31,7 +32,8 @@
       "portfolio-v36-ai-panel.css",
       "portfolio-v42-branding.css",
       "portfolio-v45-calm-surfaces.css",
-      "portfolio-v47-responsive-experience.css"
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v50-2-typography.css"
     ],
     "portfolio-owner.css": [
       "portfolio-v24-premium-system.css",
@@ -40,19 +42,22 @@
       "portfolio-v45-calm-surfaces.css",
       "portfolio-v47-responsive-experience.css",
       "portfolio-v48-project-impact.css",
-      "portfolio-v49-ai-studio.css"
+      "portfolio-v49-ai-studio.css",
+      "portfolio-v50-2-typography.css"
     ],
     "portfolio-questions.css": [
       "portfolio-v24-premium-system.css",
       "portfolio-v42-branding.css",
       "portfolio-v45-calm-surfaces.css",
-      "portfolio-v47-responsive-experience.css"
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v50-2-typography.css"
     ],
     "portfolio-reset.css": [
       "portfolio-v24-premium-system.css",
       "portfolio-v42-branding.css",
       "portfolio-v45-calm-surfaces.css",
-      "portfolio-v47-responsive-experience.css"
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v50-2-typography.css"
     ]
   }
 }

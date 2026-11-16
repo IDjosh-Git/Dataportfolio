@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.16.v42-branding-nav",
-  "changes": "Editable uploaded website logo using existing admin Profile save, safe initials fallback, favicon and cross-page brand rendering; redundant header backdrop removed.",
-  "notes": "Based on V41. Preserves themes, published portfolio data, profile save semantics, and admin editing. Requires deployment."
+  "release": "2026.11.16.v50.2-typography",
+  "changes": "Unified Space Grotesk headings and Inter text; responsive font scale, readable labels and Studio controls across nine palettes and five pages; V50.1 contact overlay fix retained.",
+  "notes": "Based on V50.1. All existing published portfolio, theme, admin, AI and project features preserved. Requires deployment."
 }
