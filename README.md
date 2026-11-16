@@ -1,3 +1,9 @@
+# Portfolio V50.6 — Gemini File Reliability
+
+Built on the local `Portfolio_V50_5_Consolidated_Edition_20261116.zip`. Preserves the consolidated project form, individual AI approvals and existing site features. See [changelog, setup and verification](PORTFOLIO_V50_6_FILE_RELIABILITY.md).
+
+Use Node 24 and `npm ci --include=dev`, then `npm run build`. For private uploads of large DOCX, XLSX or text files, rerun the updated `docs/migrations/portfolio-v49-private-ai-inputs.sql` in the existing Supabase project (or use the existing Studio migration tool). It updates the private bucket MIME allowlist while preserving owner-folder policies. No project schema change is required. Existing API keys remain server-side; `GEMINI_MODEL` is optional.
+
 # Portfolio V50.5 — Consolidated Edition
 
 The Add/Edit Project form and AI review now share logical content sections. Existing data, authentication, deployment and themes are preserved; no new database migration is required. See [release notes and validation](PORTFOLIO_V50_5_CONSOLIDATED_EDITION.md).

@@ -457,7 +457,7 @@
           <section class="ai-draft-box full-width" aria-labelledby="aiDraftTitle">
             <div class="ai-draft-title"><span class="ai-draft-spark" aria-hidden="true">✦</span><div><span class="eyebrow">OPTIONAL / OWNER-ONLY</span><h3 id="aiDraftTitle">Create with AI</h3><p>Turn a report or dashboard screenshots into a draft. You decide which suggestions to use.</p></div></div>
             <div class="ai-draft-grid">
-              <label class="full-width"><span>Report or dashboard screenshots</span><input id="aiDraftFiles" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple aria-describedby="aiDraftFileHelp"><small id="aiDraftFileHelp">Up to 4 files: 15 MB each, 40 MB combined. Larger PDFs and screenshots upload to a private temporary Supabase bucket, then are removed after analysis. Files are never attached or published automatically.</small></label>
+              <label class="full-width"><span>Project documents or screenshots</span><input id="aiDraftFiles" type="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.jpg,.jpeg,.png,.webp" multiple aria-describedby="aiDraftFileHelp"><small id="aiDraftFileHelp">Up to 4 files: 15 MB each, 40 MB combined. PDF, DOCX, XLSX, CSV, TXT, Markdown and images. Each file is analysed separately; successful results are retained when another file fails. Larger files upload to a private temporary Supabase bucket, then are removed after analysis. Files are never attached or published automatically.</small></label>
               <label class="full-width"><span>Optional context for the AI</span><textarea id="aiDraftContext" rows="2" maxlength="600" placeholder="Example: This is a sample sales dashboard; please do not claim I implemented the source system."></textarea></label>
               <label class="ai-draft-consent full-width"><input type="checkbox" id="aiDraftConsent"><span>I confirm these materials may be processed by Google Gemini, and I have removed sensitive client or personal data. Google may use free-tier submissions to improve its products. I understand AI findings are suggestions, not independently verified facts.</span></label>
             </div>
@@ -496,7 +496,7 @@
             <small id="coverHelp">Choose a cover image for this project.</small>
           </label><label>
             <span>Report file</span>
-            <input id="projectReport" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
+            <input id="projectReport" type="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.jpg,.jpeg,.png,.webp" />
             <small id="reportHelp">Upload the report file visitors should be able to open.</small>
           </label><div id="currentFiles" class="current-files full-width">
             <h4>Current project files</h4>
@@ -1454,7 +1454,7 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
-  <script src="owner-project-draft.js?v=c7445cd1336c" defer></script>
+  <script src="owner-project-draft.js?v=ed049c831985" defer></script>
   <script src="admin-reviews.js?v=7ef86fd3996f" defer></script>
   <script src="site-headings.js?v=f2821198bbbf" defer></script>
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>

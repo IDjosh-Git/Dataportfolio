@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.16.v50.5-consolidated",
-  "changes": "Six project editor sections and grouped AI review; existing schema, authentication, deployment and themes preserved.",
-  "notes": "Based on the latest uploaded V50.4 archive. No migration required."
+  "release": "2026.11.16.v50.6-file-reliability",
+  "changes": "V50.5 consolidation plus document extraction, incremental Gemini batches, bounded retries, evidence checks and preserved partial results.",
+  "notes": "Based on V50.5 Consolidated Edition. Install locked dependencies; rerun the updated private storage migration for large Office/text files."
 }

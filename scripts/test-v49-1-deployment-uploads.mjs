@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {PDFDocument,StandardFonts} from 'pdf-lib';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {handleProjectDraft,internal} from '../lib/project-draft.mjs';
@@ -32,20 +33,21 @@ test('V49.1 rejects forged storage paths and caps remote file sizes',()=>{
  assert.equal(internal.MAX_REMOTE_FILE_BYTES,15_000_000);
  assert.equal(internal.MAX_REMOTE_COMBINED_BYTES,40_000_000);
 });
-test('V49.1 sends private signed URL to Gemini, checks actual Supabase metadata, and deletes temp files',async()=>{
+test('V49.1 downloads private bytes for extraction before sending Gemini, checks actual Supabase metadata, and deletes temp files',async()=>{
  const restore=env(),original=globalThis.fetch,seen=[];
+ const pdf=await PDFDocument.create();const page=pdf.addPage();page.drawText('Dashboard report',{font:await pdf.embedFont(StandardFonts.Helvetica)});const bytes=Buffer.from(await pdf.save());
  globalThis.fetch=async(url,opts={})=>{
   const u=String(url);seen.push({url:u,method:opts.method||'GET'});
   if(u.endsWith('/auth/v1/user'))return Response.json(authUser);
-  if(u.includes('/object/info/authenticated/'))return Response.json({metadata:{size:7_000_000,mimetype:'application/pdf'}});
-  if(u.includes('/object/sign/portfolio-ai-private/'))return Response.json({signedURL:'/object/sign/portfolio-ai-private/'+path+'?token=fake-signed-token'});
+  if(u.includes('/object/info/authenticated/'))return Response.json({metadata:{size:bytes.length,mimetype:'application/pdf'}});
+  if(u.includes('/object/authenticated/portfolio-ai-private/'))return new Response(bytes);
   if(u.includes('/object/portfolio-ai-private/'))return new Response(null,{status:204});
   if(u.includes('generativelanguage.googleapis.com')){
    const payload=JSON.parse(opts.body);
-   const part=payload.contents[0].parts.find(p=>p.fileData);
-   assert.equal(part.fileData.mimeType,'application/pdf');
-   assert.match(part.fileData.fileUri,/token=fake-signed-token/);
-   assert(!opts.body.includes('inlineData'));
+   const part=payload.contents[0].parts.find(p=>p.inlineData);
+   assert.equal(part.inlineData.mimeType,'application/pdf');
+   assert(!opts.body.includes('fileUri'));
+   assert(payload.contents[0].parts.some(p=>p.text?.includes('Dashboard report')));
    return Response.json({candidates:[{content:{parts:[{text:JSON.stringify(result)}]}}]});
   }
   throw Error('Unexpected request '+u);
@@ -69,14 +71,14 @@ test('V49.1 refuses large files beyond limit before calling Gemini',async()=>{
   if(u.includes('generativelanguage.googleapis.com'))geminiCount++;
   throw Error('Unexpected request '+u);
  };
- try{const r=await handleProjectDraft(request());assert.equal(r.status,400);assert.equal(geminiCount,0);assert.match((await r.json()).error,/15 MB/);}finally{restore();globalThis.fetch=original;}
+ try{const r=await handleProjectDraft(request());assert.equal(r.status,422);assert.equal(geminiCount,0);assert.match((await r.json()).error,/15 MB/);}finally{restore();globalThis.fetch=original;}
 });
 test('V49.1 client transfers large files using private storage, never via oversized Vercel JSON body',()=>{
  const client=fs.readFileSync('public/owner-project-draft.js','utf8');
  assert.match(client,/storage\.upload\(path,file/);
  assert.match(client,/const path=`\$\{userId\}\/\$\{crypto\.randomUUID\(\)\}/);
  assert.match(client,/storageFiles/);
- assert.match(client,/clearPrivateUploads\(temporaryPaths\)/);
+ assert.match(client,/clearPrivateUploads\(paths\)/);
  assert.match(client,/2_650_000/);
  assert.match(client,/15_000_000/);
 });

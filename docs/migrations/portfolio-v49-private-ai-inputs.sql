@@ -4,7 +4,7 @@
 -- Existing media, projects, users and case-study data are untouched.
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES ('portfolio-ai-private','portfolio-ai-private',false,15000000,
-        ARRAY['application/pdf','image/jpeg','image/png','image/webp']::text[])
+        ARRAY['application/pdf','image/jpeg','image/png','image/webp','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','text/csv','text/plain','text/markdown']::text[])
 ON CONFLICT (id) DO UPDATE SET
   public=false,
   file_size_limit=EXCLUDED.file_size_limit,

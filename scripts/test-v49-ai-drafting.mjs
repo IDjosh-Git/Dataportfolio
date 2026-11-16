@@ -11,7 +11,7 @@ const request=(data=input,token='token')=>new Request('https://portfolio.example
 const envKeys=['SUPABASE_URL','SUPABASE_ANON_KEY','STUDIO_OWNER_EMAIL','STUDIO_OWNER_USER_ID','GEMINI_API_KEY'];
 function env(){const prev=Object.fromEntries(envKeys.map(k=>[k,process.env[k]]));Object.assign(process.env,{SUPABASE_URL:'https://supabase.example',SUPABASE_ANON_KEY:'publishable-test',STUDIO_OWNER_EMAIL:'owner@example.com',GEMINI_API_KEY:'test-gemini'});delete process.env.STUDIO_OWNER_USER_ID;return()=>{for(const [key,value]of Object.entries(prev))if(value===undefined)delete process.env[key];else process.env[key]=value;};}
 const user={id:'01-test-owner',email:'owner@example.com',email_confirmed_at:'2026-01-01T00:00:00Z'};
-const aiResult={suggestions:{title:'Sample dashboard',category:'dashboard',summary:'A sample dashboard.',impact:'Helped reduce effort by 90%'},evidence:[{field:'summary',source_index:1,location:'Dashboard screenshot',excerpt:'Sales revenue table',status:'supported'},{field:'impact',source_index:9,location:'not real',excerpt:'90%',status:'supported'}],warnings:[]};
+const aiResult={suggestions:{title:'Sample dashboard',category:'dashboard',summary:'A sample dashboard.',impact:'Helped reduce effort by 90%'},evidence:[{field:'title',source_index:1,location:'Screenshot',excerpt:'Sample dashboard',status:'supported'},{field:'category',source_index:1,location:'Screenshot',excerpt:'dashboard',status:'supported'},{field:'summary',source_index:1,location:'Dashboard screenshot',excerpt:'Sales revenue table',status:'supported'},{field:'impact',source_index:9,location:'not real',excerpt:'90%',status:'supported'}],warnings:[]};
 const mockFetch=handler=>async(url,options)=>{if(String(url).includes('/auth/v1/user'))return new Response(JSON.stringify(handler?.user||user),{status:handler?.authStatus||200});if(String(url).includes('generativelanguage.googleapis.com'))return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify(handler?.gemini||aiResult)}]}}]}),{status:200});throw new Error('Unexpected external network call '+url);};
 test('V49 Studio exposes one optional AI uploader and makes new projects private drafts by default',()=>{
  for(const key of ['aiDraftFiles','aiDraftAnalyze','aiDraftConsent','aiDraftReview','aiDraftApplyEmpty','aiDraftSuggestions'])assert.match(owner,new RegExp('id="'+key+'"'));
@@ -37,7 +37,7 @@ test('V49 output normalization removes unverifiable source positions and truncat
  const clean=internal.normalizeModel(aiResult,1);
  assert.equal(clean.suggestions.title,'Sample dashboard');
  assert.equal(clean.suggestions.impact,'Helped reduce effort by 90%');
- assert.equal(clean.evidence.length,1);
+ assert.equal(clean.evidence.length,3);
  assert.match(clean.warnings[0],/independent confirmation/);
  assert.equal(internal.normalizeModel(aiResult,1,'summary').suggestions.impact,'');
 });
@@ -53,7 +53,7 @@ test('V49 API refuses anonymous requests, unconfirmed nonowners and missing Gemi
 });
 test('V49 authenticated report analysis calls Gemini only on server and returns evidence-labelled editable suggestions',async()=>{
  const restore=env(),saved=globalThis.fetch;let called=false;globalThis.fetch=async(url,opts)=>{if(String(url).includes('generativelanguage.googleapis.com')){called=true;const payload=JSON.parse(opts.body);assert.equal(payload.contents[0].parts[2].inlineData.mimeType,'image/png');assert.equal(opts.headers['x-goog-api-key'],'test-gemini');assert.ok(payload.generationConfig.responseJsonSchema);return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify(aiResult)}]}}]}),{status:200});}return new Response(JSON.stringify(user),{status:200});};
- try{const response=await handleProjectDraft(request());assert.equal(response.status,200);const data=await response.json();assert.equal(data.suggestions.title,'Sample dashboard');assert.equal(data.suggestions.category,'dashboard');assert.equal(data.sources[0].name,'test-dashboard.png');assert.equal(data.evidence.length,1);assert.equal('impact_verified' in data.suggestions,false);assert(called);}
+ try{const response=await handleProjectDraft(request());assert.equal(response.status,200);const data=await response.json();assert.equal(data.suggestions.title,'Sample dashboard');assert.equal(data.suggestions.category,'dashboard');assert.equal(data.sources[0].name,'test-dashboard.png');assert.equal(data.evidence.length,3);assert.equal('impact_verified' in data.suggestions,false);assert(called);}
  finally{restore();globalThis.fetch=saved;}
 });
 test('V49 files never reach public Supabase media and there is no API key in frontend',()=>{
@@ -62,5 +62,5 @@ test('V49 files never reach public Supabase media and there is no API key in fro
  assert.match(api,/SUPABASE_URL/);
  assert.match(api,/email_confirmed_at/);
  assert.match(api,/sameOrigin\(request\)/);
- assert.match(api,/responseMimeType:'application\/json'/);
+ assert.match(fs.readFileSync('lib/project-analysis.mjs','utf8'),/responseMimeType:'application\/json'/);
 });
