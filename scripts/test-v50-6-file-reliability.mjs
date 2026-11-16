@@ -105,15 +105,30 @@ async function browser(files,fetcher){
  await new Promise(r=>{if(w.document.readyState==='loading')w.document.addEventListener('DOMContentLoaded',r,{once:true});else r();});
  w.eval(fs.readFileSync('public/owner-project-draft.js','utf8'));w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
  Object.defineProperty(w.document.getElementById('aiDraftFiles'),'files',{value:files,configurable:true});w.document.getElementById('aiDraftConsent').checked=true;
+ const waitFor=async(predicate,message)=>{
+  for(let i=0;i<2000;i++){
+   if(predicate())return;
+   await new Promise(r=>setTimeout(r,5));
+  }
+  assert.fail(`${message}; status: ${w.document.getElementById('aiDraftStatus')?.textContent}`);
+ };
  return {w,dom,click:async()=>{
+  // Preview requires exactly one source; the generation flow still supports multiple files.
+  const picker=w.document.getElementById('aiDraftFiles');
+  Object.defineProperty(picker,'files',{configurable:true,value:[files[0]]});
   w.document.getElementById('aiDraftAnalyze').click();
-  for(let i=0;i<500&&w.document.getElementById('aiDraftExtraction').hidden;i++)await new Promise(r=>setTimeout(r,2));
-  assert.equal(w.document.getElementById('aiDraftExtraction').hidden,false,'extraction preview did not open');
+  await waitFor(()=>!w.document.getElementById('aiDraftExtraction').hidden,'extraction preview did not open');
+  await waitFor(()=>!w.document.getElementById('aiDraftAnalyze').disabled,'extraction did not finish');
+  Object.defineProperty(picker,'files',{configurable:true,value:files});
   w.document.getElementById('aiDraftExtractionConfirmed').checked=true;
   w.document.getElementById('aiDraftGenerate').click();
- },done:async()=>{for(let i=0;i<500;i++){if(!w.document.getElementById('aiDraftAnalyze').disabled)return;await new Promise(r=>setTimeout(r,2));}assert.fail('analysis did not finish');}};
+ },done:async()=>{
+  await waitFor(()=>!w.document.getElementById('aiDraftAnalyze').disabled &&
+   !w.document.getElementById('aiDraftAnalyze').textContent.includes('Analysing files'),
+   'analysis did not finish');
+ }};
 }
-const section=(text,nextChunk=null,partial=false)=>({ok:true,partial,nextChunk,...draft(text),sources:[{index:1,name:'source'}]});
+const section=(text,nextChunk=null,partial=false)=>({ok:true,partial,nextChunk,...draft(text),sources:[{index:1,name:'source'}],fileResults:[{index:1,status:'success'}]});
 test('browser retries failed files while retaining success, evidence mapping and manual form values',async()=>{
  const calls=[];let fail=true;
  const ui=await browser([new File(['one'],'one.txt'),new File(['two'],'two.txt')],async(_url,opts)=>{const b=JSON.parse(opts.body),name=b.files[0].name;calls.push(name);if(name==='two.txt'&&fail)return Response.json({error:'Quota unavailable'},{status:429});return Response.json(section(name));});
@@ -134,7 +149,7 @@ test('reset during an in-flight response discards late suggestions',async()=>{
 test('suggestion approval preserves replacement confirmation, draft reset and accepted-card removal across cached retries',async()=>{
  const ui=await browser([new File(['one'],'one.txt')],async()=>Response.json(section('Suggested summary')));await ui.click();await ui.done();
  const target=ui.w.document.getElementById('projectSummary'),published=ui.w.document.getElementById('projectPublished');target.value='Manual text';published.checked=true;
- const use=()=>ui.w.document.querySelector('#aiDraftSuggestions .ai-draft-field-actions button').click();
+ const use=()=>{const button=ui.w.document.querySelector('#aiDraftSuggestions .ai-draft-field-actions button');assert.ok(button,'Expected a Use suggestion button after successful analysis; check mock fileResults and UI workflow');button.click();};
  ui.w.confirm=()=>false;use();assert.equal(target.value,'Manual text');assert.equal(published.checked,true);
  ui.w.confirm=()=>true;use();assert.equal(target.value,'Suggested summary');assert.equal(published.checked,false);assert.equal(ui.w.document.querySelectorAll('#aiDraftSuggestions .ai-draft-field').length,0);
  await ui.click();await ui.done();assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,undefined);ui.dom.window.close();
