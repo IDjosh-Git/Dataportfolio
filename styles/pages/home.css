@@ -6723,3 +6723,37 @@ html[data-theme][data-palette] body:not(.owner-body) .v50-skills-layout{display:
 
 
 .v50-certification-mark img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+
+/* V51.4: the portrait follows the source image ratio, not the biography height.
+   A fully visible image can fill both dimensions only when their ratios match. */
+html[data-palette] body:not(.owner-body) main #about .about-feature-layout,
+html[data-palette="solara"] body:not(.owner-body) main #about .about-feature-layout {
+  align-items: start !important;
+}
+html[data-palette] body:not(.owner-body) main #about .about-portrait-panel,
+html[data-palette="solara"] body:not(.owner-body) main #about .about-portrait-panel {
+  align-self: start !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+html[data-palette] body:not(.owner-body) main #about .about-portrait-art,
+html[data-palette="solara"] body:not(.owner-body) main #about .about-portrait-art {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+html[data-palette] body:not(.owner-body) main #about .about-portrait-image,
+html[data-palette="solara"] body:not(.owner-body) main #about .about-portrait-image {
+  display: block;
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100%;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+html[data-palette] body:not(.owner-body) main #about .about-portrait-image[hidden] { display: none !important; }
+/* The fallback retains a purposeful size when no profile photo is uploaded. */
+html[data-palette] body:not(.owner-body) main #about .about-portrait-fallback:not([hidden]) { min-height: clamp(320px, 38vw, 520px); }
