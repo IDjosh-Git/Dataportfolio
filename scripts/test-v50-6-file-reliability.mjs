@@ -89,7 +89,7 @@ test('Office MIME types survive endpoint validation and XLSX contents reach Gemi
 test('fatal API-key errors stop subsequent sections and surface useful recovery guidance',async()=>{
  let calls=0;
  await withApi({provider:async()=>{calls++;return Response.json({error:{message:'API key not valid'}},{status:400});},run:async()=>{
-  const response=await handleProjectDraft(request({incremental:true,files:[{name:'large.txt',mime:MIME.txt,base64:Buffer.from('x'.repeat(20000)).toString('base64')}]}));const data=await response.json();assert.equal(data.partial,true);assert.equal(data.nextChunk,null);assert.match(data.warnings.join(' '),/API key is invalid/);assert.equal(calls,1);
+  const response=await handleProjectDraft(request({incremental:true,files:[{name:'large.txt',mime:MIME.txt,base64:Buffer.from('x'.repeat(20000)).toString('base64')}]}));const data=await response.json();assert.equal(response.status,422,JSON.stringify(data));assert.equal(data.ok,false);assert.equal(data.code,'analysis_incomplete');assert.equal(data.nextChunk,0);assert.match(data.error,/Gemini API key is invalid or expired/);assert.equal(calls,1);
  }});
 });
 async function browser(files,fetcher){
