@@ -2,9 +2,10 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id);
- const keys=['title','category','summary','description','tools','project_date','problem','objectives','role','data_sources','approach','solution','impact','evidence','limitations','learnings'];
- const ids={title:'projectTitle',category:'projectCategory',summary:'projectSummary',description:'projectDescription',tools:'projectTools',project_date:'projectDate'};
- const labels={title:'Project title',category:'Category',summary:'Short summary',description:'Detailed description',tools:'Tools used',project_date:'Project month',problem:'Business problem',objectives:'Objectives',role:'Your contribution',data_sources:'Data and provenance',approach:'Approach',solution:'Solution',impact:'Results and impact',evidence:'Supporting evidence',limitations:'Limitations',learnings:'Key learnings'};
+ const keys=['title','category','summary','description','tools','project_date','problem','objectives','role','data_sources','approach','solution','impact','evidence','limitations','learnings','project_url','client_name','client_role','client_company','client_quote'];
+ const ids={title:'projectTitle',category:'projectCategory',summary:'projectSummary',description:'projectDescription',tools:'projectTools',project_date:'projectDate',project_url:'projectUrl',client_name:'projectClientName',client_role:'projectClientRole',client_company:'projectClientCompany',client_quote:'projectClientQuote'};
+ const labels={title:'Project title',category:'Category',summary:'Short summary',description:'Detailed description',tools:'Tools used',project_date:'Project month',problem:'Business problem',objectives:'Objectives',role:'Your contribution',data_sources:'Data and provenance',approach:'Approach',solution:'Solution',impact:'Results and impact',evidence:'Supporting evidence',limitations:'Limitations',learnings:'Key learnings',project_url:'Project link',client_name:'Client name',client_role:'Client role',client_company:'Client company',client_quote:'Client testimonial (verbatim only)'};
+ const groups=[['overview','Project Overview',['title','category','summary','project_date','description','problem','objectives']],['execution','Execution',['tools','role','data_sources','approach','solution']],['results','Results & Impact',['impact','evidence','limitations','learnings']],['media','Media & Links',['project_url']],['feedback','Client Feedback',['client_name','client_role','client_company','client_quote']]];
  let latest=null,busy=false,controller=null;
  const PRIVATE_BUCKET='portfolio-ai-private';
  const MAX_REMOTE_FILE_BYTES=15_000_000;
@@ -66,25 +67,35 @@
  }
  function markReviewedInput(target){target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}));}
  function useField(field,replace=false){
+  if(busy)return;
   if(!latest?.suggestions||!keys.includes(field))return;
   const target=inputFor(field);if(!target)return;
   const value=latest.suggestions[field]||'';if(!value)return;
   if(target.value.trim()&&target.value.trim()!==value&&!replace){
-   status(`${labels[field]} already contains manual content; use its individual Replace action if you want to overwrite it.`,'warn');return;
+   status(`${labels[field]} already contains manual content; choose Use suggestion and confirm replacement if you want to overwrite it.`,'warn');return;
   }
   if(target.value.trim()&&target.value.trim()!==value&&replace&&!confirm(`Replace your existing ${labels[field].toLowerCase()} with the AI suggestion?`))return;
   target.value=value;
   if(field==='impact'){$('caseField_impact_verified').checked=false;markReviewedInput($('caseField_impact_verified'));}
-  if(['problem','objectives','role','data_sources','approach','solution','impact','evidence','limitations','learnings'].includes(field))document.querySelector('.project-impact-editor')?.setAttribute('open','');
+  for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
   if($('projectPublished')?.checked){$('projectPublished').checked=false;markReviewedInput($('projectPublished'));status('Suggestion applied. Publication was switched to Draft. Reconfirm publication only after checking every claim.','warn');}
   else status(`${labels[field]} added to the editable form. Review before saving.`,'success');
   markReviewedInput(target);
+  // An accepted suggestion is no longer pending review. Keep other cards intact.
+  delete latest.suggestions[field];
+  latest.evidence=(latest.evidence||[]).filter(x=>x.field!==field);
+  showSuggestions();
+  inputFor(field)?.focus();
  }
  function showSuggestions(){
   const list=$('aiDraftSuggestions');list.replaceChildren();
   const suggestions=latest?.suggestions||{};
   let available=0;
-  for(const field of keys){
+  for(const [groupKey,groupLabel,fields] of groups){
+   const pending=fields.filter(field=>String(suggestions[field]||'').trim());if(!pending.length)continue;
+   const group=el('details','ai-draft-group');group.open=true;group.dataset.section=groupKey;
+   group.append(el('summary','',`${groupLabel} · ${pending.length} pending`));list.append(group);
+  for(const field of pending){
    const value=String(suggestions[field]||'').trim();if(!value)continue;available++;
    const citations=(latest.evidence||[]).filter(x=>x.field===field);
    const item=el('article','ai-draft-field');const top=el('div','ai-draft-field-top');
@@ -93,14 +104,17 @@
    const regen=el('button','ai-draft-regenerate','Regenerate');regen.type='button';regen.title=`Regenerate only ${labels[field]}`;regen.addEventListener('click',()=>analyze(field));actions.append(regen);
    top.append(actions);item.append(top);
    item.append(el('p','ai-draft-field-copy',value));
-   if(citations.length){const sources=el('div','ai-draft-field-sources');for(const c of citations){
+   if(citations.length){const sources=el('details','ai-draft-field-sources');sources.append(el('summary','','Source evidence'));for(const c of citations){
     const statusName=c.status==='supported'?'Source indicated':c.status==='inferred'?'Inferred—verify':'Not found';
     const src=latest.sources?.find(s=>s.index===c.source_index)?.name||`Source ${c.source_index}`;
     sources.append(el('p','',`${statusName} · ${src}${c.location?' · '+c.location:''}${c.excerpt?' — “'+c.excerpt+'”':''}`));
    }item.append(sources);}else item.append(el('p','ai-draft-no-source','No specific source reference provided. Check the original file.'));
-   list.append(item);
+   group.append(item);
   }
-  if(!available)list.append(el('p','muted-note','The model could not identify supported project details. Add information manually.'));
+  }
+  $('aiDraftReviewHeading').textContent=`Review suggestions · ${available} pending`;
+  $('aiDraftApplyEmpty').disabled=!available||busy;
+  if(!available)list.append(el('p','muted-note','No pending suggestions. You can edit the applied fields below or analyse the sources again.'));
   const warnings=$('aiDraftWarnings');warnings.replaceChildren();for(const warning of latest.warnings||[])warnings.append(el('li','',warning));
   warnings.hidden=!warnings.children.length;
   $('aiDraftReview').hidden=false;
@@ -124,7 +138,7 @@
    else latest=data;
    showSuggestions();status(onlyField?'Updated that suggestion. It has not overwritten your form.':'AI suggestions are ready. Review evidence, then choose which fields to apply.','success');
   }catch(error){status(error?.name==='AbortError'?'Analysis cancelled.':error.message||'Could not analyse the files.','error');}
-  finally{await clearPrivateUploads(temporaryPaths);busy=false;button.disabled=false;button.textContent=previous;controller=null;}
+  finally{await clearPrivateUploads(temporaryPaths);busy=false;button.disabled=false;button.textContent=previous;controller=null;$('aiDraftApplyEmpty').disabled=!keys.some(key=>String(latest?.suggestions?.[key]||'').trim());}
  }
  function reset(){if(controller)controller.abort();latest=null;$('aiDraftReview').hidden=true;$('aiDraftSuggestions').replaceChildren();$('aiDraftWarnings').replaceChildren();$('aiDraftFiles').value='';$('aiDraftContext').value='';$('aiDraftConsent').checked=false;status('Select files to begin. Large files are held temporarily in private storage and deleted after analysis.');}
  document.addEventListener('DOMContentLoaded',()=>{

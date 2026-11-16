@@ -1,3 +1,7 @@
+# Portfolio V50.5 — Consolidated Edition
+
+The Add/Edit Project form and AI review now share logical content sections. Existing data, authentication, deployment and themes are preserved; no new database migration is required. See [release notes and validation](PORTFOLIO_V50_5_CONSOLIDATED_EDITION.md).
+
 # Portfolio V50.3 — Owner Sign-In Refinement
 
 Improves the Portfolio Studio sign-in layout, readability and feedback on mobile and desktop while preserving Supabase owner authentication, password recovery and V50.2 typography. Fixes a hidden-dashboard display conflict across themes. No new Supabase migration is needed. See `PORTFOLIO_V50_3_OWNER_SIGN_IN_REFINEMENT_RELEASE_NOTES.md`.

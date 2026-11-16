@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=12af12649a61" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=d9b5355dedd0" />
 
 </head>
 <body class="owner-body"><div class="site-load-indicator" aria-hidden="true">
@@ -463,92 +463,42 @@
             </div>
             <div class="ai-draft-actions"><button id="aiDraftAnalyze" type="button" class="btn btn-primary">✦ Analyse &amp; prepare draft</button><button id="aiDraftClear" type="button" class="btn btn-secondary">Clear AI suggestions</button></div>
             <p id="aiDraftStatus" role="status" aria-live="polite" class="ai-draft-status">Select documents to begin. Large files use temporary private storage and are removed after analysis. Nothing is published.</p>
-            <div id="aiDraftReview" class="ai-draft-review" hidden><div class="ai-draft-review-title"><h4>Review the suggested fields</h4><button id="aiDraftApplyEmpty" type="button" class="btn btn-secondary">Fill empty fields only</button></div><p class="muted-note">Every field is optional. The form is unchanged until you choose Use suggestion. Source locations are AI-generated leads; verify them against the original documents.</p><div id="aiDraftSuggestions" class="ai-draft-suggestions"></div><ul id="aiDraftWarnings" class="ai-draft-warnings" hidden></ul></div>
+            <div id="aiDraftReview" class="ai-draft-review" hidden><div class="ai-draft-review-title"><h4 id="aiDraftReviewHeading">Review suggestions by section</h4><button id="aiDraftApplyEmpty" type="button" class="btn btn-secondary">Fill empty fields only</button></div><p class="muted-note">Every field is optional. The form is unchanged until you choose Use suggestion. Source locations are AI-generated leads; verify them against the original documents.</p><div id="aiDraftSuggestions" class="ai-draft-suggestions"></div><ul id="aiDraftWarnings" class="ai-draft-warnings" hidden></ul></div>
           </section>
-          <div class="ai-draft-form-heading full-width"><span class="eyebrow">STEP 2 / EDIT &amp; REVIEW</span><h3>Project details</h3><p>Fill these manually or apply AI suggestions above. Your edits always take priority.</p></div>
-          <label>
+<section id="projectSection_overview" class="project-editor-section full-width " aria-labelledby="projectHeading_overview"><h3 id="projectHeading_overview">Project Overview</h3><p class="muted-note">Introduce the project, its purpose and goals.</p><div class="project-section-fields"><label>
             <span>Project title</span>
             <input id="projectTitle" type="text" required />
-          </label>
-          <label>
+          </label><label>
             <span>Category</span>
             <select id="projectCategory">
               <option value="dashboard">Dashboard</option>
               <option value="analysis">Analysis</option>
               <option value="report">Report</option>
             </select>
-          </label>
-          <label class="full-width">
+          </label><label class="full-width">
             <span>Short summary</span>
             <textarea id="projectSummary" rows="5" maxlength="5000" aria-describedby="projectSummaryHelp" placeholder="Write a clear overview of the problem, what you delivered, and the outcome. This text is shown fully on the public project card." required></textarea>
             <small id="projectSummaryHelp">Your complete short summary will appear on the project card. <span id="projectSummaryCount">0 / 5,000 characters</span></small>
-          </label>
-          <label class="full-width">
+          </label><label>
+            <span>Project date</span>
+            <input id="projectDate" type="month" />
+          </label><label class="full-width"><span>Business problem</span><textarea id="caseField_problem" data-case-field="problem" rows="4" maxlength="2400" placeholder="What business issue or decision prompted this work?"></textarea></label><label class="full-width"><span>Objectives</span><textarea id="caseField_objectives" data-case-field="objectives" rows="3" maxlength="1500" placeholder="What did the project aim to achieve?"></textarea></label><details class="full-width project-narrative-fold"><summary>Detailed narrative / existing description <span>Optional</span></summary><p class="muted-note">Keep a comprehensive narrative here when needed. The structured fields below provide separate case-study sections; avoid repeating the same copy.</p><label class="full-width">
             <span>Detailed project description</span>
             <textarea id="projectDescription" rows="14" maxlength="30000" aria-describedby="projectDescriptionHelp" placeholder="Use the prompts below to build a clear project case study."></textarea>
             <small id="projectDescriptionHelp">Explain the problem, your approach, and verified outcome. <span id="projectDescriptionCount">0 / 30,000 characters</span></small>
             <button id="insertProjectOutline" type="button" class="project-outline-btn">Insert case-study outline</button>
-          </label>
-          <details class="project-impact-editor full-width" open>
-            <summary>Structured case study <span>Optional · shown only when completed</span></summary>
-            <p class="muted-note">Tell the project story in clear sections. Empty sections stay hidden on the public case study. Existing project descriptions remain available.</p>
-            <div class="project-impact-fields">
-              <label class="full-width"><span>Business problem</span><textarea id="caseField_problem" data-case-field="problem" rows="4" maxlength="2400" placeholder="What business issue or decision prompted this work?"></textarea></label>
-              <label class="full-width"><span>Objectives</span><textarea id="caseField_objectives" data-case-field="objectives" rows="3" maxlength="1500" placeholder="What did the project aim to achieve?"></textarea></label>
-              <label class="full-width"><span>My role and contribution</span><textarea id="caseField_role" data-case-field="role" rows="3" maxlength="1800" placeholder="Specify what you personally built, analysed or delivered."></textarea></label>
-              <label class="full-width"><span>Data and provenance</span><textarea id="caseField_data_sources" data-case-field="data_sources" rows="3" maxlength="1600" placeholder="Explain the input data, preparation and whether data was synthetic or approved."></textarea></label>
-              <label class="full-width"><span>Approach and methodology</span><textarea id="caseField_approach" data-case-field="approach" rows="5" maxlength="3200" placeholder="Describe the analytical process, design decisions and methods."></textarea></label>
-              <label class="full-width"><span>Solution and deliverables</span><textarea id="caseField_solution" data-case-field="solution" rows="4" maxlength="2400" placeholder="What did the final solution do or include?"></textarea></label>
-              <label class="full-width"><span>Results and business impact</span><textarea id="caseField_impact" data-case-field="impact" rows="4" maxlength="2400" placeholder="Describe actual observed outcomes. Never invent performance figures."></textarea></label>
-              <label class="case-impact-confirm"><input id="caseField_impact_verified" type="checkbox" /> <span>I confirm that the outcome statements above are accurate, supported by project evidence, and permitted for publication. You must confirm this before saving an outcome; unconfirmed claims will not be stored in the publicly readable project record.</span></label>
-              <label class="full-width"><span>Supporting evidence and context</span><textarea id="caseField_evidence" data-case-field="evidence" rows="3" maxlength="1600" placeholder="Explain what the screenshots, report or demo substantiate."></textarea></label>
-              <label class="full-width"><span>Limitations</span><textarea id="caseField_limitations" data-case-field="limitations" rows="3" maxlength="1600" placeholder="Note what has not been tested, proven or deployed."></textarea></label>
-              <label class="full-width"><span>Key learnings</span><textarea id="caseField_learnings" data-case-field="learnings" rows="3" maxlength="1600" placeholder="What changed in your approach or what would you improve?"></textarea></label>
-            </div>
-            <p class="case-impact-note" id="caseImpactEditorStatus" role="status" aria-live="polite">Only the fields you complete will appear in this project's case study.</p>
-          </details>
-          <section class="project-admin-preview full-width" aria-label="Project copy preview">
-            <h3>Content preview</h3>
-            <p class="muted-note">Review your draft before saving. Preview does not publish.</p>
-            <strong id="projectPreviewTitle">Project title</strong>
-            <div id="projectPreviewSummary" class="project-preview-copy">Your short summary appears here.</div>
-            <details><summary>Preview full project description</summary><div id="projectPreviewDescription" class="project-preview-copy">Your full project description appears here.</div></details>
-            <details><summary>Preview structured case study</summary><div id="caseStructuredPreview" class="project-preview-copy">Complete the case-study fields to preview the published section headings.</div></details>
-          </section>
-          <details class="studio-optional-fold full-width project-testimonial-fold"><summary>Client testimonial <span>Optional</span></summary>
-          <fieldset class="full-width review-editor" aria-describedby="reviewEditorHelp">
-            <legend>Client testimonial (optional)</legend>
-            <p id="reviewEditorHelp" class="muted-note">Add verified quotations; manage ratings in Reviews.</p>
-            <div class="review-editor-grid">
-              <label><span>Client full name</span><input id="projectClientName" type="text" maxlength="160" placeholder="Name of reviewer" /></label>
-              <label><span>Role / title</span><input id="projectClientRole" type="text" maxlength="160" placeholder="e.g. Head of Analytics" /></label>
-              <label><span>Company</span><input id="projectClientCompany" type="text" maxlength="160" /></label>
-              <label class="review-editor-wide"><span>Client testimonial</span><textarea id="projectClientQuote" maxlength="2000" rows="4" placeholder="Paste a client-approved testimonial"></textarea></label>
-              <label class="review-editor-wide"><input id="projectClientVerified" type="checkbox"> <span>I confirm that this is genuine client feedback and I have permission to display the client’s name and quotation publicly.</span></label>
-            </div>
-            <p id="projectReviewValidation" role="alert" class="review-validation" hidden></p>
-          </fieldset>
-          </details>
-          <label>
+          </label></details></div></section><section id="projectSection_execution" class="project-editor-section full-width project-impact-editor" aria-labelledby="projectHeading_execution"><h3 id="projectHeading_execution">Execution</h3><p class="muted-note">Explain your contribution, methods and deliverables.</p><div class="project-section-fields"><label>
             <span>Tools used</span>
             <input id="projectTools" type="text" placeholder="Comma-separated tools" />
-          </label>
-          <label>
-            <span>Project date</span>
-            <input id="projectDate" type="month" />
-          </label>
-          <label>
+          </label><label class="full-width"><span>My role and contribution</span><textarea id="caseField_role" data-case-field="role" rows="3" maxlength="1800" placeholder="Specify what you personally built, analysed or delivered."></textarea></label><label class="full-width"><span>Data and provenance</span><textarea id="caseField_data_sources" data-case-field="data_sources" rows="3" maxlength="1600" placeholder="Explain the input data, preparation and whether data was synthetic or approved."></textarea></label><label class="full-width"><span>Approach and methodology</span><textarea id="caseField_approach" data-case-field="approach" rows="5" maxlength="3200" placeholder="Describe the analytical process, design decisions and methods."></textarea></label><label class="full-width"><span>Solution and deliverables</span><textarea id="caseField_solution" data-case-field="solution" rows="4" maxlength="2400" placeholder="What did the final solution do or include?"></textarea></label></div></section><section id="projectSection_results" class="project-editor-section full-width " aria-labelledby="projectHeading_results"><h3 id="projectHeading_results">Results &amp; Impact</h3><p class="muted-note">Separate observed results from evidence, limitations and learnings.</p><div class="project-section-fields"><label class="full-width"><span>Results and business impact</span><textarea id="caseField_impact" data-case-field="impact" rows="4" maxlength="2400" placeholder="Describe actual observed outcomes. Never invent performance figures."></textarea></label><label class="case-impact-confirm"><input id="caseField_impact_verified" type="checkbox" /> <span>I confirm that the outcome statements above are accurate, supported by project evidence, and permitted for publication. You must confirm this before saving an outcome; unconfirmed claims will not be stored in the publicly readable project record.</span></label><label class="full-width"><span>Supporting evidence and context</span><textarea id="caseField_evidence" data-case-field="evidence" rows="3" maxlength="1600" placeholder="Explain what the screenshots, report or demo substantiate."></textarea></label><label class="full-width"><span>Limitations</span><textarea id="caseField_limitations" data-case-field="limitations" rows="3" maxlength="1600" placeholder="Note what has not been tested, proven or deployed."></textarea></label><label class="full-width"><span>Key learnings</span><textarea id="caseField_learnings" data-case-field="learnings" rows="3" maxlength="1600" placeholder="What changed in your approach or what would you improve?"></textarea></label><p class="case-impact-note full-width" id="caseImpactEditorStatus" role="status" aria-live="polite">Only the fields you complete will appear in this project's case study.</p></div></section><section id="projectSection_media" class="project-editor-section full-width " aria-labelledby="projectHeading_media"><h3 id="projectHeading_media">Media &amp; Links</h3><p class="muted-note">Manage public attachments and the live project link in one place.</p><div class="project-section-fields"><label>
             <span>Cover image</span>
             <input id="projectCover" type="file" accept="image/*" />
             <small id="coverHelp">Choose a cover image for this project.</small>
-          </label>
-          <label>
+          </label><label>
             <span>Report file</span>
             <input id="projectReport" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
             <small id="reportHelp">Upload the report file visitors should be able to open.</small>
-          </label>
-
-          <div id="currentFiles" class="current-files full-width">
+          </label><div id="currentFiles" class="current-files full-width">
             <h4>Current project files</h4>
             <div id="currentCoverRow" class="current-file-row"></div>
             <div id="currentReportRow" class="current-file-row"></div>
@@ -565,15 +515,33 @@
           <label class="full-width">
             <span>External / live report URL</span>
             <input id="projectUrl" type="url" placeholder="https://..." />
-          </label>
-          <label class="checkbox-row full-width">
+          </label></div></section><section id="projectSection_feedback" class="project-editor-section full-width " aria-labelledby="projectHeading_feedback"><h3 id="projectHeading_feedback">Client Feedback</h3><p class="muted-note">Use approved client quotations; visitor ratings remain in Reviews.</p><div class="project-section-fields"><details class="studio-optional-fold full-width project-testimonial-fold"><summary>Verified testimonial <span>Optional</span></summary>
+          <fieldset class="full-width review-editor" aria-describedby="reviewEditorHelp">
+            <legend>Client testimonial (optional)</legend>
+            <p id="reviewEditorHelp" class="muted-note">Add verified quotations; manage ratings in Reviews.</p>
+            <div class="review-editor-grid">
+              <label><span>Client full name</span><input id="projectClientName" type="text" maxlength="160" placeholder="Name of reviewer" /></label>
+              <label><span>Role / title</span><input id="projectClientRole" type="text" maxlength="160" placeholder="e.g. Head of Analytics" /></label>
+              <label><span>Company</span><input id="projectClientCompany" type="text" maxlength="160" /></label>
+              <label class="review-editor-wide"><span>Client testimonial</span><textarea id="projectClientQuote" maxlength="2000" rows="4" placeholder="Paste a client-approved testimonial"></textarea></label>
+              <label class="review-editor-wide"><input id="projectClientVerified" type="checkbox"> <span>I confirm that this is genuine client feedback and I have permission to display the client’s name and quotation publicly.</span></label>
+            </div>
+            <p id="projectReviewValidation" role="alert" class="review-validation" hidden></p>
+          </fieldset>
+          </details></div></section><section id="projectSection_publishing" class="project-editor-section full-width " aria-labelledby="projectHeading_publishing"><h3 id="projectHeading_publishing">Publishing &amp; Visibility</h3><p class="muted-note">Preview your content, then choose whether to publish.</p><div class="project-section-fields"><details class="full-width project-preview-fold"><summary>Preview project content</summary><section class="project-admin-preview full-width" aria-label="Project copy preview">
+            <h3>Content preview</h3>
+            <p class="muted-note">Review your draft before saving. Preview does not publish.</p>
+            <strong id="projectPreviewTitle">Project title</strong>
+            <div id="projectPreviewSummary" class="project-preview-copy">Your short summary appears here.</div>
+            <details><summary>Preview full project description</summary><div id="projectPreviewDescription" class="project-preview-copy">Your full project description appears here.</div></details>
+            <details><summary>Preview structured case study</summary><div id="caseStructuredPreview" class="project-preview-copy">Complete the case-study fields to preview the published section headings.</div></details>
+          </section></details><label class="checkbox-row full-width">
             <input id="projectPublished" type="checkbox" />
             <span>Publish this project publicly (off by default for new projects)</span>
-          </label>
-          <div class="full-width form-actions">
+          </label><div class="full-width form-actions">
             <button id="cancelEditBtn" type="button" class="btn btn-secondary cancel-edit-btn">Cancel Edit</button>
             <button id="projectSubmitBtn" type="submit" class="btn btn-primary">Upload & Add Project</button>
-          </div>
+          </div></div></section>
         </form>
       </section>
 
@@ -1291,7 +1259,7 @@ $("projectForm").addEventListener("submit", async (event) => {
     const structured = collectCaseStudy();
     const structuredHasContent = window.PortfolioCaseStudyFields.hasContent(structured);
     if (structured.impact && !structured.impact_verified) {
-      document.querySelector('.project-impact-editor').open = true;
+      $('caseField_impact_verified').closest('section').scrollIntoView({block:'center'});
       $("caseField_impact_verified").focus({preventScroll:false});
       throw new Error('Please confirm the accuracy and publication permission of your results, or clear the impact field before saving. Unconfirmed outcome claims cannot be stored publicly.');
     }
@@ -1486,7 +1454,7 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
-  <script src="owner-project-draft.js?v=8c4257be5a7a" defer></script>
+  <script src="owner-project-draft.js?v=c7445cd1336c" defer></script>
   <script src="admin-reviews.js?v=7ef86fd3996f" defer></script>
   <script src="site-headings.js?v=f2821198bbbf" defer></script>
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>

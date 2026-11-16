@@ -3637,3 +3637,20 @@ html[data-palette][data-theme] body.owner-body #adminPanel.admin-panel.hidden {
   display: none !important;
   visibility: hidden !important;
 }
+
+/* V50.5 consolidated project editor; inherit existing theme tokens. */
+#adminPanel #projectForm .project-editor-section{padding:clamp(16px,3vw,28px);border:1px solid var(--site-line);border-radius:16px;min-width:0;background:var(--site-panel)}
+#projectForm .project-section-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#projectForm .project-section-fields>.full-width,#projectForm .case-impact-confirm{grid-column:1/-1}
+#projectForm .project-section-fields label{min-width:0}
+#projectForm .project-section-fields input:not([type=checkbox]),#projectForm .project-section-fields textarea,#projectForm .project-section-fields select{max-width:100%;box-sizing:border-box}
+#projectForm .project-editor-section h3{margin:0 0 8px}
+#projectForm .project-narrative-fold>label{display:flex;flex-direction:column;margin-top:16px}
+#projectForm summary{cursor:pointer}
+#projectForm .ai-draft-suggestions{display:block}
+#projectForm .ai-draft-group{margin:16px 0;min-width:0}
+#projectForm .ai-draft-group>summary{font-weight:650;padding:12px 0}
+#projectForm .ai-draft-field{margin:12px 0}
+#projectForm .ai-draft-field-copy{white-space:pre-wrap;overflow-wrap:anywhere}
+#projectForm .ai-draft-field-sources summary{font-size:.875rem}
+@media(max-width:640px){#projectForm .project-section-fields{grid-template-columns:minmax(0,1fr)}#projectForm .ai-draft-field-top{flex-wrap:wrap;gap:10px}}

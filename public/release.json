@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.16.v50.2-typography",
-  "changes": "Unified Space Grotesk headings and Inter text; responsive font scale, readable labels and Studio controls across nine palettes and five pages; V50.1 contact overlay fix retained.",
-  "notes": "Based on V50.1. All existing published portfolio, theme, admin, AI and project features preserved. Requires deployment."
+  "release": "2026.11.16.v50.5-consolidated",
+  "changes": "Six project editor sections and grouped AI review; existing schema, authentication, deployment and themes preserved.",
+  "notes": "Based on the latest uploaded V50.4 archive. No migration required."
 }
