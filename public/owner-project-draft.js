@@ -107,7 +107,7 @@
    const use=el('button','btn btn-secondary','Use suggestion');use.type='button';use.addEventListener('click',()=>useField(field,true));actions.append(use);
    const regen=el('button','ai-draft-regenerate','Regenerate');regen.type='button';regen.title=`Regenerate only ${labels[field]}`;regen.addEventListener('click',()=>analyze(field));actions.append(regen);
    top.append(actions);item.append(top);
-   item.append(el('p','ai-draft-field-copy',value));
+   if(field==='description'){const formatted=el('div','ai-draft-field-copy project-narrative-formatted');window.ProjectNarrativeFormat?.render(formatted,value);item.append(formatted);}else item.append(el('p','ai-draft-field-copy',value));
    if(citations.length){const sources=el('details','ai-draft-field-sources');sources.append(el('summary','','Source evidence'));for(const c of citations){
     const statusName=c.status==='supported'?'Source indicated':c.status==='inferred'?'Inferred—verify':'Not found';
     const src=latest.sources?.find(s=>s.index===c.source_index)?.name||`Source ${c.source_index}`;
@@ -168,7 +168,7 @@
   if(chosen.reduce((sum,f)=>sum+f.size,0)>MAX_REMOTE_COMBINED_BYTES){status('Select at most 40 MB combined.','error');return;}
   busy=true;const thisRun=++run;controller=new AbortController();const signal=controller.signal;
   const button=$('aiDraftAnalyze'),previous=button.textContent;button.disabled=true;button.textContent='Analysing files…';
-  const context=[reviewedText||'',$('aiDraftContext').value.slice(0,600)].filter(Boolean).join("\nOwner notes: ").slice(0,4000),results=[],failures=[];
+  const context=$('aiDraftContext').value.slice(0,600),results=[],failures=[];
   try{
    for(const [index,file] of chosen.entries()){
     if(signal.aborted||run!==thisRun)break;
@@ -186,7 +186,7 @@
      do{
       if(sections[chunkOffset]&&!sections[chunkOffset].partial&&sections[chunkOffset].fileResults?.[0]?.status==='success'){chunkOffset=sections[chunkOffset].nextChunk;continue;}
       status(`Analysing ${file.name}, section ${chunkOffset+1}. Completed suggestions remain available.`);
-      const response=await fetch('/api/project-draft',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({...('files' in input?{files:input.files}:{storageFiles:input.storageFiles}),onlyField,context,incremental:true,chunkOffset}),signal,cache:'no-store'});
+      const response=await fetch('/api/project-draft',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({...('files' in input?{files:input.files}:{storageFiles:input.storageFiles}),onlyField,context,reviewedText:reviewedText||'',incremental:true,chunkOffset}),signal,cache:'no-store'});
       const section=await response.json().catch(()=>null);
       if(!response.ok||!section?.ok)throw Error(section?.error||`Analysis request failed (${response.status}). Retry this file.`);
       if(run!==thisRun||signal.aborted)break;

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=d9b5355dedd0" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=3a1cf7088dbd" />
 
 </head>
 <body class="owner-body"><div class="site-load-indicator" aria-hidden="true">
@@ -1199,7 +1199,7 @@ function refreshProjectPreview() {
   $("projectDescriptionCount").textContent = `${description.length.toLocaleString()} / 30,000 characters`;
   $("projectPreviewTitle").textContent = $("projectTitle").value.trim() || "Project title";
   $("projectPreviewSummary").textContent = summary.trim() || "Your short summary appears here.";
-  $("projectPreviewDescription").textContent = description.trim() || "Your full project description appears here.";
+  window.ProjectNarrativeFormat?.render($("projectPreviewDescription"), description.trim() || "Your full project description appears here.");
 }
 ["projectTitle", "projectSummary", "projectDescription"].forEach(id => $(id).addEventListener("input", refreshProjectPreview));
 $("insertProjectOutline").addEventListener("click", () => {
@@ -1462,7 +1462,7 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
-  <script src="owner-project-draft.js?v=daf775a8ead4" defer></script>
+  <script src="project-narrative-format.js?v=daa4189c8c81" defer></script><script src="owner-project-draft.js?v=45d18ebbd509" defer></script>
   <script src="admin-reviews.js?v=7ef86fd3996f" defer></script>
   <script src="site-headings.js?v=f2821198bbbf" defer></script>
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>

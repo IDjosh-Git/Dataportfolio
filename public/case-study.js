@@ -90,7 +90,7 @@
   $('caseStack').hidden=!tools.length;
   const story=String(p.description||'').trim();
   const description=$('caseDescription');description.replaceChildren();
-  if(story){story.split(/\n\s*\n/).filter(Boolean).forEach(part=>description.append(create('p','',clarify(part.trim()))))}
+  if(story){window.ProjectNarrativeFormat?.render(description,clarify(story));}
   if(p.outcome && !fields.impact){
     description.append(create('h3','','Project-reported outcome'));
     description.append(create('p','',clarify(p.outcome)));

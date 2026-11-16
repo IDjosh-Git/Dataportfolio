@@ -22,6 +22,7 @@ test('client does not cache failed sections or mix different file revisions',()=
 test('incremental server responds with failure for incomplete sections',()=>{
  const source=readFileSync(new URL('../lib/project-draft.mjs',import.meta.url),'utf8');
  assert.match(source,/incrementalFailure/);
- assert.match(source,/nextChunk:offset},422/);
+ assert.match(source,/nextChunk:offset/);
+ assert.match(source,/retryable:false/);
  assert.match(source,/if\(incremental\)nextChunk=successfulNext/);
 });

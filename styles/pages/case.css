@@ -1301,3 +1301,12 @@ html[data-palette="monochrome"][data-theme="light"] .site-load-indicator{--load-
 @media(prefers-reduced-motion:reduce){
   html[data-palette="monochrome"] body :is(.project,.project-card,.service-card,.skill-card,.quick-card,.ai-launcher){transition:none!important;transform:none!important;}
 }
+
+/* V51.3 safe narrative formatting */
+.project-narrative-formatted, #caseDescription, #projectPreviewDescription {text-align:left;line-height:1.75;overflow-wrap:anywhere;}
+.project-narrative-formatted p, #caseDescription p, #projectPreviewDescription p {margin:0 0 1.05em;}
+.project-narrative-formatted h3, #caseDescription h3, #projectPreviewDescription h3 {font-size:1.16em;font-weight:750;line-height:1.35;margin:1.6em 0 .65em;}
+.project-narrative-formatted h4, #caseDescription h4, #projectPreviewDescription h4 {font-size:1.04em;font-weight:700;margin:1.25em 0 .55em;}
+.project-narrative-formatted ul, #caseDescription ul, #projectPreviewDescription ul {padding-left:1.5em;margin:.4em 0 1.1em;}
+.project-narrative-formatted li, #caseDescription li, #projectPreviewDescription li {margin:.3em 0;}
+.project-narrative-formatted strong, #caseDescription strong, #projectPreviewDescription strong {font-weight:750;}
