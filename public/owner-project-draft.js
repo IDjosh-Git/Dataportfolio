@@ -6,6 +6,9 @@
  const ids={title:'projectTitle',category:'projectCategory',summary:'projectSummary',description:'projectDescription',tools:'projectTools',project_date:'projectDate'};
  const labels={title:'Project title',category:'Category',summary:'Short summary',description:'Detailed description',tools:'Tools used',project_date:'Project month',problem:'Business problem',objectives:'Objectives',role:'Your contribution',data_sources:'Data and provenance',approach:'Approach',solution:'Solution',impact:'Results and impact',evidence:'Supporting evidence',limitations:'Limitations',learnings:'Key learnings'};
  let latest=null,busy=false,controller=null;
+ const PRIVATE_BUCKET='portfolio-ai-private';
+ const MAX_REMOTE_FILE_BYTES=15_000_000;
+ const MAX_REMOTE_COMBINED_BYTES=40_000_000;
  const status=(value,kind='info')=>{const el=$('aiDraftStatus');if(el){el.textContent=value;el.dataset.state=kind;}};
  const inputFor=key=>$(ids[key]||`caseField_${key}`);
  const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
@@ -25,13 +28,41 @@
   }catch{}
   return file;
  }
- async function packFiles(){
-  const files=Array.from($('aiDraftFiles')?.files||[]);
-  if(!files.length||files.length>4)throw new Error('Select 1–4 PDFs or screenshots.');
-  if(files.some(f=>!['application/pdf','image/png','image/jpeg','image/webp'].includes(f.type)))throw new Error('Only PDF, PNG, JPEG and WebP files are accepted.');
-  const prepared=await Promise.all(files.map(optimizeImage));
-  if(prepared.some(f=>f.size>2_600_000)||prepared.reduce((sum,f)=>sum+f.size,0)>2_650_000)throw new Error('The combined analysis limit is 2.65 MB. Compress PDFs or select fewer images. Originals remain on your device.');
-  return Promise.all(prepared.map(async f=>({name:f.name,mime:f.type,base64:await readAsBase64(f)})));
+ async function prepareFiles(){
+  const chosen=Array.from($('aiDraftFiles')?.files||[]);
+  if(!chosen.length||chosen.length>4)throw new Error('Select 1–4 PDFs or screenshots.');
+  if(chosen.some(f=>!['application/pdf','image/png','image/jpeg','image/webp'].includes(f.type)))throw new Error('Only PDF, PNG, JPEG and WebP files are accepted.');
+  const prepared=await Promise.all(chosen.map(optimizeImage));
+  if(prepared.some(f=>f.size>MAX_REMOTE_FILE_BYTES)||prepared.reduce((a,f)=>a+f.size,0)>MAX_REMOTE_COMBINED_BYTES)throw new Error('AI supports files up to 15 MB each and 40 MB combined after optional image optimisation.');
+  if(prepared.every(f=>f.size<=2_600_000)&&prepared.reduce((a,f)=>a+f.size,0)<=2_650_000){
+   return {files:await Promise.all(prepared.map(async f=>({name:f.name,mime:f.type,base64:await readAsBase64(f)}))),paths:[]};
+  }
+  // Large documents go directly from browser to a PRIVATE owner-scoped Supabase bucket.
+  // The serverless analysis request contains short paths, not base64 file bodies.
+  const session=await window.supabaseClient.auth.getSession();
+  const userId=session.data?.session?.user?.id;
+  if(!userId)throw new Error('Sign in to Portfolio Studio before uploading private source files.');
+  const storage=window.supabaseClient.storage.from(PRIVATE_BUCKET);
+  const paths=[];const storageFiles=[];
+  try {
+   for(let i=0;i<prepared.length;i++){
+    const file=prepared[i];
+    const basename=file.name.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_.-]/g,'_').slice(0,50)||'source';
+    const ext=({'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp'})[file.type];
+    const path=`${userId}/${crypto.randomUUID()}/${basename}.${ext}`;
+    status(`Uploading source ${i+1} of ${prepared.length} to private storage…`);
+    const {error}=await storage.upload(path,file,{contentType:file.type,upsert:false,cacheControl:'0'});
+    if(error)throw new Error(`Private upload failed: ${error.message}. Run the V49.1 Supabase Storage migration first.`);
+    paths.push(path);
+    storageFiles.push({path,mime:file.type,name:file.name});
+   }
+   return {storageFiles,paths};
+  }catch(error){if(paths.length)await storage.remove(paths).catch(()=>{});throw error;}
+ }
+ async function clearPrivateUploads(paths){
+  if(!paths?.length)return;
+  try{const {error}=await window.supabaseClient.storage.from(PRIVATE_BUCKET).remove(paths);if(error)console.warn('Temporary AI source cleanup did not complete. Check private storage in Supabase.');}
+  catch{console.warn('Temporary AI source cleanup could not be completed.');}
  }
  function markReviewedInput(target){target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}));}
  function useField(field,replace=false){
@@ -80,21 +111,22 @@
   busy=true;const button=$('aiDraftAnalyze');button.disabled=true;
   const previous=button.textContent;button.textContent=onlyField?'Regenerating field…':'Analysing files…';
   status('Checking files and authenticated Studio session…');
+  let temporaryPaths=[];
   try{
-   const files=await packFiles();
+   const input=await prepareFiles();temporaryPaths=input.paths;
    const session=await window.supabaseClient.auth.getSession();const token=session.data?.session?.access_token;
    if(!token)throw new Error('Please sign in to Portfolio Studio again.');
    controller=new AbortController();
-   const response=await fetch('/api/project-draft',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({files,onlyField,context:$('aiDraftContext').value.slice(0,600)}),signal:controller.signal,cache:'no-store'});
+   const response=await fetch('/api/project-draft',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({...('files' in input?{files:input.files}:{storageFiles:input.storageFiles}),onlyField,context:$('aiDraftContext').value.slice(0,600)}),signal:controller.signal,cache:'no-store'});
    const data=await response.json().catch(()=>null);
    if(!response.ok||!data?.ok)throw new Error(data?.error||'Project analysis failed. Try again.');
    if(onlyField&&latest){latest.suggestions[onlyField]=data.suggestions?.[onlyField]||'';latest.evidence=latest.evidence.filter(x=>x.field!==onlyField).concat(data.evidence||[]);latest.warnings=data.warnings||latest.warnings;}
    else latest=data;
    showSuggestions();status(onlyField?'Updated that suggestion. It has not overwritten your form.':'AI suggestions are ready. Review evidence, then choose which fields to apply.','success');
   }catch(error){status(error?.name==='AbortError'?'Analysis cancelled.':error.message||'Could not analyse the files.','error');}
-  finally{busy=false;button.disabled=false;button.textContent=previous;controller=null;}
+  finally{await clearPrivateUploads(temporaryPaths);busy=false;button.disabled=false;button.textContent=previous;controller=null;}
  }
- function reset(){if(controller)controller.abort();latest=null;$('aiDraftReview').hidden=true;$('aiDraftSuggestions').replaceChildren();$('aiDraftWarnings').replaceChildren();$('aiDraftFiles').value='';$('aiDraftContext').value='';$('aiDraftConsent').checked=false;status('Select documents to begin. Nothing is published or stored by the AI service.');}
+ function reset(){if(controller)controller.abort();latest=null;$('aiDraftReview').hidden=true;$('aiDraftSuggestions').replaceChildren();$('aiDraftWarnings').replaceChildren();$('aiDraftFiles').value='';$('aiDraftContext').value='';$('aiDraftConsent').checked=false;status('Select files to begin. Large files are held temporarily in private storage and deleted after analysis.');}
  document.addEventListener('DOMContentLoaded',()=>{
   if(!$('aiDraftAnalyze'))return;
   $('aiDraftAnalyze').addEventListener('click',()=>analyze());

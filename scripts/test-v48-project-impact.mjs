@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {V48_PROJECT_CASE_STUDY_MIGRATION} from '../lib/v48-migration.mjs';
 import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
 const fields=require('../public/portfolio-case-study-fields.js');
@@ -49,7 +50,9 @@ test('V48 Studio edits all structured fields, previews them, confirms impact, an
 });
 
 test('V48 migration is idempotent, optional, and retains project RLS, ratings and review data',()=>{
- const migration=source('docs/migrations/portfolio-v48-structured-case-study.sql');
+ const migration=V48_PROJECT_CASE_STUDY_MIGRATION;
+ const path='docs/migrations/portfolio-v48-structured-case-study.sql';
+ if(fs.existsSync(path))assert.equal(source(path),migration,'Bundled SQL documentation must match the shipped schema contract');
  assert.match(migration,/ADD COLUMN IF NOT EXISTS case_study jsonb/);
  assert.doesNotMatch(migration,/DROP TABLE|DROP COLUMN|DELETE FROM|UPDATE public/);
  assert.match(casePage,/id="visitorReviews"/,'Existing public rating/review feature remains unchanged');
