@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.15.v40-studio",
-  "changes": "Unified responsive Portfolio Studio across twelve admin sections, one Appearance selector, single public-site navigation link and mobile save dock.",
-  "notes": "Based on V39; no published portfolio records, data schema, authentication, API routes or production settings changed. Requires deployment."
+  "release": "2026.11.16.v42-branding-nav",
+  "changes": "Editable uploaded website logo using existing admin Profile save, safe initials fallback, favicon and cross-page brand rendering; redundant header backdrop removed.",
+  "notes": "Based on V41. Preserves themes, published portfolio data, profile save semantics, and admin editing. Requires deployment."
 }

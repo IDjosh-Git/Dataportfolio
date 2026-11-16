@@ -2670,23 +2670,23 @@ html[data-palette] body.owner-body #adminPanel .palette-picker{z-index:9999!impo
 html[data-palette] body.owner-body #adminPanel .palette-toggle{min-height:41px;width:auto!important;min-width:119px;justify-content:center;gap:8px;}
 html[data-palette] body.owner-body #adminPanel .palette-toggle-label{display:inline!important;font-size:.75rem;}
 html[data-palette] body.owner-body #adminPanel .palette-menu{top:calc(100% + 7px);z-index:99999!important;right:auto;left:0;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes{--mode-pad:4px;position:relative;isolation:isolate;display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));width:184px;max-width:100%;min-height:43px;align-items:stretch;gap:0;padding:var(--mode-pad);border-radius:15px;border:1px solid color-mix(in srgb,var(--admin-primary) 17%,var(--admin-line));background:linear-gradient(130deg,color-mix(in srgb,var(--admin-primary) 7%,var(--admin-field)),color-mix(in srgb,var(--admin-surface) 90%,var(--admin-primary)));box-shadow:inset 0 1px 4px color-mix(in srgb,var(--admin-primary) 7%,transparent),0 1px 2px rgba(0,0,0,.04);}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes .admin-mode-slider{position:absolute;inset:var(--mode-pad) auto var(--mode-pad) var(--mode-pad);width:calc((100% - 2 * var(--mode-pad)) / 2);border-radius:11px;pointer-events:none;z-index:0;background:linear-gradient(135deg,#263a70,color-mix(in srgb,var(--admin-primary) 70%,#172c59));box-shadow:0 3px 10px color-mix(in srgb,var(--admin-primary) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.22);transform:translateX(0);transition:transform .17s cubic-bezier(.2,.85,.2,1),background .16s ease,box-shadow .16s ease;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes[data-mode="light"] .admin-mode-slider{transform:translateX(100%);background:linear-gradient(135deg,#fffdf6,#e4edff);box-shadow:0 3px 10px color-mix(in srgb,var(--admin-primary) 13%,transparent),inset 0 1px 0 rgba(255,255,255,.95);}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes button{position:relative;z-index:1;min-width:0;min-height:35px;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0!important;padding:6px 9px!important;flex:1;border:0!important;border-radius:10px;background:transparent!important;box-shadow:none!important;color:var(--admin-copy)!important;font-family:inherit;font-weight:750;font-size:.73rem;line-height:1.15;cursor:pointer;white-space:nowrap;transition:color .14s ease,transform .14s ease,opacity .14s ease;opacity:.7;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes .admin-mode-icon{width:15px;height:15px;flex:0 0 15px;stroke:currentColor;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes button[data-active="true"]{color:#fff!important;background:transparent!important;box-shadow:none!important;opacity:1;font-weight:850;text-shadow:0 1px 1px rgba(0,0,0,.09);}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes[data-mode="light"] button[data-site-mode-choice="light"][data-active="true"]{color:#192c50!important;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes button:not(:disabled):hover{color:var(--admin-ink)!important;transform:translateY(-1px);}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes button[data-site-mode-choice="dark"][data-active="true"]:hover{color:#fff!important;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes[data-mode="light"] button[data-site-mode-choice="light"][data-active="true"]:hover{color:#192c50!important;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes button:focus-visible{outline:3px solid var(--admin-focus)!important;outline-offset:2px;z-index:2;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes button:disabled{cursor:progress;opacity:.75;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes[aria-busy="true"] .admin-mode-slider{opacity:1;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes{--mode-pad:4px;position:relative;isolation:isolate;display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));width:184px;max-width:100%;min-height:43px;align-items:stretch;gap:0;padding:var(--mode-pad);border-radius:15px;border:1px solid color-mix(in srgb,var(--admin-primary) 17%,var(--admin-line));background:linear-gradient(130deg,color-mix(in srgb,var(--admin-primary) 7%,var(--admin-field)),color-mix(in srgb,var(--admin-surface) 90%,var(--admin-primary)));box-shadow:inset 0 1px 4px color-mix(in srgb,var(--admin-primary) 7%,transparent),0 1px 2px rgba(0,0,0,.04);}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes .admin-mode-slider{position:absolute;inset:var(--mode-pad) auto var(--mode-pad) var(--mode-pad);width:calc((100% - 2 * var(--mode-pad)) / 2);border-radius:11px;pointer-events:none;z-index:0;background:linear-gradient(135deg,#263a70,color-mix(in srgb,var(--admin-primary) 70%,#172c59));box-shadow:0 3px 10px color-mix(in srgb,var(--admin-primary) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.22);transform:translateX(0);transition:transform .17s cubic-bezier(.2,.85,.2,1),background .16s ease,box-shadow .16s ease;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes[data-mode="light"] .admin-mode-slider{transform:translateX(100%);background:linear-gradient(135deg,#fffdf6,#e4edff);box-shadow:0 3px 10px color-mix(in srgb,var(--admin-primary) 13%,transparent),inset 0 1px 0 rgba(255,255,255,.95);}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes button{position:relative;z-index:1;min-width:0;min-height:35px;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0!important;padding:6px 9px!important;flex:1;border:0!important;border-radius:10px;background:transparent!important;box-shadow:none!important;color:var(--admin-copy)!important;font-family:inherit;font-weight:750;font-size:.73rem;line-height:1.15;cursor:pointer;white-space:nowrap;transition:color .14s ease,transform .14s ease,opacity .14s ease;opacity:.7;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes .admin-mode-icon{width:15px;height:15px;flex:0 0 15px;stroke:currentColor;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes button[data-active="true"]{color:#fff!important;background:transparent!important;box-shadow:none!important;opacity:1;font-weight:850;text-shadow:0 1px 1px rgba(0,0,0,.09);}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes[data-mode="light"] button[data-site-mode-choice="light"][data-active="true"]{color:#192c50!important;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes button:not(:disabled):hover{color:var(--admin-ink)!important;transform:translateY(-1px);}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes button[data-site-mode-choice="dark"][data-active="true"]:hover{color:#fff!important;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes[data-mode="light"] button[data-site-mode-choice="light"][data-active="true"]:hover{color:#192c50!important;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes button:focus-visible{outline:3px solid var(--admin-focus)!important;outline-offset:2px;z-index:2;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes button:disabled{cursor:progress;opacity:.75;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes[aria-busy="true"] .admin-mode-slider{opacity:1;}
 @media(prefers-reduced-motion:reduce){
- html[data-palette] body.owner-body #adminPanel .admin-default-modes .admin-mode-slider,
- html[data-palette] body.owner-body #adminPanel .admin-default-modes button{transition:none!important;transform:none;}
- html[data-palette] body.owner-body #adminPanel .admin-default-modes[data-mode="light"] .admin-mode-slider{transform:translateX(100%);}
+ html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes .admin-mode-slider,
+ html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes button{transition:none!important;transform:none;}
+ html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes[data-mode="light"] .admin-mode-slider{transform:translateX(100%);}
 }
 html[data-palette] body.owner-body #adminPanel .admin-appearance-status{display:block;min-height:0;max-width:270px;color:var(--admin-muted)!important;}
 html[data-palette] body.owner-body #adminPanel .admin-appearance-status:empty{display:none;}
@@ -2844,7 +2844,7 @@ html[data-palette] body.owner-body #adminPanel .admin-appearance-description str
 html[data-palette] body.owner-body #adminPanel .admin-appearance-description small{grid-column:2;grid-row:2;font-size:.73rem!important;color:var(--admin-copy)!important;-webkit-text-fill-color:var(--admin-copy)!important;}
 html[data-palette] body.owner-body #adminPanel .admin-appearance-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px!important;min-width:0;justify-content:flex-start;}
 html[data-palette] body.owner-body #adminPanel .palette-toggle{min-height:44px!important;border-radius:12px!important;background:var(--admin-field)!important;color:var(--admin-ink)!important;border:1px solid var(--admin-line)!important;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes{border-color:var(--admin-line)!important;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes{border-color:var(--admin-line)!important;}
 html[data-palette] body.owner-body #adminPanel .admin-appearance-status{color:var(--admin-copy)!important;font-size:.72rem!important;line-height:1.5!important;}
 html[data-palette] body.owner-body #adminPanel .admin-top-actions > .btn{min-height:44px!important;padding:10px 15px!important;border-radius:12px!important;border-color:var(--admin-line)!important;}
 html[data-palette] body.owner-body #adminPanel .admin-top-actions :is(a,button):focus-visible{outline:3px solid var(--admin-focus)!important;outline-offset:3px!important;}
@@ -2859,7 +2859,7 @@ html[data-palette] body.owner-body #adminPanel .admin-top-actions :is(a,button):
  html[data-palette] body.owner-body #adminPanel .admin-appearance-editor{grid-column:1/-1;width:100%;min-width:0;padding:14px!important;}
  html[data-palette] body.owner-body #adminPanel .admin-appearance-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px!important;}
  html[data-palette] body.owner-body #adminPanel .palette-picker,
- html[data-palette] body.owner-body #adminPanel .admin-default-modes{min-width:0;max-width:100%;width:100%;}
+ html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes{min-width:0;max-width:100%;width:100%;}
  html[data-palette] body.owner-body #adminPanel .palette-toggle{min-width:0!important;width:100%!important;}
  html[data-palette] body.owner-body #adminPanel .admin-top-actions > .btn{min-width:0;width:100%!important;white-space:normal!important;}
 }
@@ -2869,8 +2869,8 @@ html[data-palette] body.owner-body #adminPanel .admin-top-actions :is(a,button):
 @media(prefers-reduced-motion:reduce){
  html[data-palette] body.owner-body #adminPanel .admin-top *,html[data-palette] body.owner-body #adminPanel .admin-top{transition:none!important;animation:none!important;}
 }
-html[data-palette] body.owner-body #adminPanel .admin-default-modes[data-mode="dark"] button[data-site-mode-choice="dark"]{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important;}
-html[data-palette] body.owner-body #adminPanel .admin-default-modes[data-mode="light"] button[data-site-mode-choice="light"]{color:#182b46!important;-webkit-text-fill-color:#182b46!important;opacity:1!important;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes[data-mode="dark"] button[data-site-mode-choice="dark"]{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important;}
+html[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes[data-mode="light"] button[data-site-mode-choice="light"]{color:#182b46!important;-webkit-text-fill-color:#182b46!important;opacity:1!important;}
 html[data-palette]{--v12-edge:color-mix(in srgb,var(--site-line,var(--admin-line,#8995a5)) 30%,transparent);--v12-edge-strong:color-mix(in srgb,var(--site-line,var(--admin-line,#8995a5)) 48%,transparent);--v12-shadow:0 17px 54px rgb(var(--site-shadow-rgb,0 0 0) / .085);--v12-ease:cubic-bezier(.22,.8,.22,1);}
 html[data-palette] body{font-synthesis:none;}
 html[data-palette] :is(.premium-icon,.premium-icon svg){display:inline-block;flex:none;width:1.12em;height:1.12em;vertical-align:middle;}
@@ -3271,11 +3271,11 @@ html[data-palette] body.owner-body #adminPanel .public-sync-technical code{displ
   html.owner-admin-page body.owner-body #adminPanel .admin-appearance-controls #adminAppearanceSlot {min-width:0;max-width:100%}
   html.owner-admin-page body.owner-body #adminPanel .palette-picker,
   html.owner-admin-page body.owner-body #adminPanel .palette-toggle,
-  html.owner-admin-page body.owner-body #adminPanel .admin-default-modes {width:100%!important;min-width:0!important;max-width:100%!important;}
+  html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes {width:100%!important;min-width:0!important;max-width:100%!important;}
   html.owner-admin-page body.owner-body #adminPanel .palette-toggle {justify-content:flex-start!important;gap:7px!important;min-height:44px!important;padding:7px 9px!important;font-size:.76rem!important;}
   html.owner-admin-page body.owner-body #adminPanel .palette-toggle-label {display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  html.owner-admin-page body.owner-body #adminPanel .admin-default-modes {min-height:44px!important;}
-  html.owner-admin-page body.owner-body #adminPanel .admin-default-modes button {font-size:.72rem!important;min-width:0!important;padding-inline:2px!important}
+  html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes {min-height:44px!important;}
+  html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .admin-default-modes button {font-size:.72rem!important;min-width:0!important;padding-inline:2px!important}
   html.owner-admin-page body.owner-body #adminPanel .admin-appearance-status {font-size:.68rem!important;line-height:1.3!important;overflow-wrap:break-word;}
   html.owner-admin-page body.owner-body #adminPanel .admin-top-actions > .btn {min-height:40px!important;padding:8px 7px!important;font-size:.72rem!important;}
   html.owner-admin-page body.owner-body #adminPanel .admin-palette-backdrop:not([hidden]) {

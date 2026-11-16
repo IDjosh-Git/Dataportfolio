@@ -6,43 +6,15 @@
   <title>Owner Dashboard | Portfolio Studio</title>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
-  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=229dc00eede9" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=ffef8b6c3494" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+  <script src="portfolio-branding.js?v=57862df80275"></script>
   <link id="themeFavicon" rel="icon" href="assets/portfolio-mark-wine.svg" type="image/svg+xml" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=1a62bf6a779d" />
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-  
-
-
-
-  
-
-
-
-
-
-
-
+  <link rel="stylesheet" href="portfolio-owner.css?v=d87237d68ea1" />
 
 </head>
 <body class="owner-body"><div class="site-load-indicator" aria-hidden="true">
@@ -68,7 +40,7 @@
     <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">
       <aside class="auth-aside" aria-label="Portfolio Studio introduction">
         <div class="auth-brand">
-          <div class="owner-login-mark" aria-hidden="true"><span class="brand-initials">IJ<span class="brand-period">.</span></span></div>
+          <div class="owner-login-mark" aria-hidden="true"><span class="brand-initials" data-brand-fallback>IJ<span class="brand-period">.</span></span><img data-brand-logo alt="" hidden decoding="async" /></div>
           <div class="auth-brand-wordmark"><strong>IDOWU JOSHUA</strong><span>PORTFOLIO STUDIO</span></div>
         </div>
         <div class="auth-aside-copy">
@@ -97,7 +69,7 @@
           <button type="submit" id="ownerSignIn" class="btn btn-primary"><span>Enter Portfolio Studio</span><span aria-hidden="true">↗</span></button>
         </form>
         <p id="authMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="owner-login-note"><span><span class="auth-lock" aria-hidden="true">◇</span> Protected portfolio owner access</span><a href="/">View public portfolio <span aria-hidden="true">↗</span></a></div>
+        <div class="owner-login-note"><span><span class="auth-lock" aria-hidden="true">◇</span> Protected portfolio owner access</span><a href="/" target="_self">View public portfolio <span aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
@@ -147,7 +119,7 @@
               </div></div>
             <span class="admin-appearance-status" id="adminAppearanceStatus" role="status" aria-live="polite"></span>
           </div>
-          <a href="/" target="_blank" rel="noopener noreferrer" data-public-preview class="btn btn-secondary">View public site ↗</a>
+          <a href="/" target="_self" data-public-preview class="btn btn-secondary">View public site →</a>
           <button id="logoutBtn" class="btn btn-secondary" type="button">Sign Out</button>
         </div>
       </div>
@@ -205,7 +177,7 @@
           <ul id="publicSyncResults" class="public-sync-results" aria-label="Publication checks"></ul>
           <p class="public-sync-note">If the site looks outdated, deploy and refresh.</p>
         </section>
-        <section class="overview-case-study" aria-labelledby="overviewCaseStudyHeading"><div class="overview-case-heading"><div><h3 id="overviewCaseStudyHeading">Featured case study</h3><p id="overviewCaseStudyMode">Loading homepage selection…</p></div><button class="btn btn-secondary" type="button" data-admin-go="homepage">Edit homepage feature</button></div><p id="overviewCaseStudyDescription" role="status" aria-live="polite">Checking published projects…</p><div class="owner-homepage-actions"><a id="overviewCaseStudyPublicLink" class="btn btn-secondary" href="/#featured-work" target="_blank" rel="noopener noreferrer">View public spotlight ↗</a><button class="btn btn-secondary" type="button" data-admin-go="manage">Manage projects</button></div><small>Shows the homepage feature, not visitor analytics.</small></section>
+        <section class="overview-case-study" aria-labelledby="overviewCaseStudyHeading"><div class="overview-case-heading"><div><h3 id="overviewCaseStudyHeading">Featured case study</h3><p id="overviewCaseStudyMode">Loading homepage selection…</p></div><button class="btn btn-secondary" type="button" data-admin-go="homepage">Edit homepage feature</button></div><p id="overviewCaseStudyDescription" role="status" aria-live="polite">Checking published projects…</p><div class="owner-homepage-actions"><a id="overviewCaseStudyPublicLink" class="btn btn-secondary" href="/#featured-work" target="_self">View public spotlight →</a><button class="btn btn-secondary" type="button" data-admin-go="manage">Manage projects</button></div><small>Shows the homepage feature, not visitor analytics.</small></section>
         <div class="studio-command-bar" role="group" aria-label="Quick workspace actions">
           <span class="studio-command-title">QUICK ACTIONS</span>
           <button type="button" class="btn btn-primary" data-admin-go="project">＋ New project</button>
@@ -225,6 +197,20 @@
           <p>Update your public profile.</p>
         </div>
         <form id="profileForm" class="owner-form">
+          <section class="studio-brand-editor full-width" aria-labelledby="studioBrandHeading">
+            <div class="studio-brand-preview" aria-hidden="true">
+              <div class="studio-brand-logo-preview"><img id="studioLogoPreview" alt="" hidden /><span id="studioLogoFallback">IJ.</span></div>
+            </div>
+            <div class="studio-brand-fields">
+              <h3 id="studioBrandHeading">Website logo</h3>
+              <p>Shown in the site header and browser tab.</p>
+              <label for="websiteLogo">Choose your logo</label>
+              <input id="websiteLogo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="websiteLogoHelp" />
+              <small id="websiteLogoHelp">PNG, JPG or WebP · 2 MB max. Save Profile to publish.</small>
+              <label class="studio-brand-remove"><input id="removeWebsiteLogo" type="checkbox" /> <span>Use initials instead</span></label>
+              <p id="websiteLogoStatus" class="studio-brand-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
           <label>
             <span>Profile picture</span>
             <input id="profilePicture" type="file" accept="image/*" />
@@ -447,7 +433,7 @@
         <div class="admin-section-heading">
           <span class="eyebrow">PROJECTS</span>
           <h2>Project editor</h2>
-          <p>Add a concise summary, files and links.</p>
+          <p>Document the challenge, your actual contribution, the solution and evidence-backed results.</p>
         </div>
         <div id="editBanner" class="edit-banner">
           <strong id="editBannerTitle">Editing project</strong>
@@ -456,6 +442,18 @@
 
         <form id="projectForm" class="owner-form">
           <input id="editingProjectId" type="hidden" value="">
+          <section class="ai-draft-box full-width" aria-labelledby="aiDraftTitle">
+            <div class="ai-draft-title"><span class="ai-draft-spark" aria-hidden="true">✦</span><div><span class="eyebrow">OPTIONAL / OWNER-ONLY</span><h3 id="aiDraftTitle">Create with AI</h3><p>Turn a report or dashboard screenshots into a draft. You decide which suggestions to use.</p></div></div>
+            <div class="ai-draft-grid">
+              <label class="full-width"><span>Report or dashboard screenshots</span><input id="aiDraftFiles" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple aria-describedby="aiDraftFileHelp"><small id="aiDraftFileHelp">Up to 4 files. PDFs and PNG/JPG/WebP screenshots; 2.65 MB combined after optional image compression. Files are analysed in memory and are not automatically published or attached to the project.</small></label>
+              <label class="full-width"><span>Optional context for the AI</span><textarea id="aiDraftContext" rows="2" maxlength="600" placeholder="Example: This is a sample sales dashboard; please do not claim I implemented the source system."></textarea></label>
+              <label class="ai-draft-consent full-width"><input type="checkbox" id="aiDraftConsent"><span>I confirm these materials may be processed by Google Gemini, and I have removed sensitive client or personal data. Google may use free-tier submissions to improve its products. I understand AI findings are suggestions, not independently verified facts.</span></label>
+            </div>
+            <div class="ai-draft-actions"><button id="aiDraftAnalyze" type="button" class="btn btn-primary">✦ Analyse &amp; prepare draft</button><button id="aiDraftClear" type="button" class="btn btn-secondary">Clear AI suggestions</button></div>
+            <p id="aiDraftStatus" role="status" aria-live="polite" class="ai-draft-status">Select documents to begin. Nothing is published or stored by the AI service.</p>
+            <div id="aiDraftReview" class="ai-draft-review" hidden><div class="ai-draft-review-title"><h4>Review the suggested fields</h4><button id="aiDraftApplyEmpty" type="button" class="btn btn-secondary">Fill empty fields only</button></div><p class="muted-note">Every field is optional. The form is unchanged until you choose Use suggestion. Source locations are AI-generated leads; verify them against the original documents.</p><div id="aiDraftSuggestions" class="ai-draft-suggestions"></div><ul id="aiDraftWarnings" class="ai-draft-warnings" hidden></ul></div>
+          </section>
+          <div class="ai-draft-form-heading full-width"><span class="eyebrow">STEP 2 / EDIT &amp; REVIEW</span><h3>Project details</h3><p>Fill these manually or apply AI suggestions above. Your edits always take priority.</p></div>
           <label>
             <span>Project title</span>
             <input id="projectTitle" type="text" required />
@@ -479,12 +477,31 @@
             <small id="projectDescriptionHelp">Explain the problem, your approach, and verified outcome. <span id="projectDescriptionCount">0 / 30,000 characters</span></small>
             <button id="insertProjectOutline" type="button" class="project-outline-btn">Insert case-study outline</button>
           </label>
+          <details class="project-impact-editor full-width" open>
+            <summary>Structured case study <span>Optional · shown only when completed</span></summary>
+            <p class="muted-note">Tell the project story in clear sections. Empty sections stay hidden on the public case study. Existing project descriptions remain available.</p>
+            <div class="project-impact-fields">
+              <label class="full-width"><span>Business problem</span><textarea id="caseField_problem" data-case-field="problem" rows="4" maxlength="2400" placeholder="What business issue or decision prompted this work?"></textarea></label>
+              <label class="full-width"><span>Objectives</span><textarea id="caseField_objectives" data-case-field="objectives" rows="3" maxlength="1500" placeholder="What did the project aim to achieve?"></textarea></label>
+              <label class="full-width"><span>My role and contribution</span><textarea id="caseField_role" data-case-field="role" rows="3" maxlength="1800" placeholder="Specify what you personally built, analysed or delivered."></textarea></label>
+              <label class="full-width"><span>Data and provenance</span><textarea id="caseField_data_sources" data-case-field="data_sources" rows="3" maxlength="1600" placeholder="Explain the input data, preparation and whether data was synthetic or approved."></textarea></label>
+              <label class="full-width"><span>Approach and methodology</span><textarea id="caseField_approach" data-case-field="approach" rows="5" maxlength="3200" placeholder="Describe the analytical process, design decisions and methods."></textarea></label>
+              <label class="full-width"><span>Solution and deliverables</span><textarea id="caseField_solution" data-case-field="solution" rows="4" maxlength="2400" placeholder="What did the final solution do or include?"></textarea></label>
+              <label class="full-width"><span>Results and business impact</span><textarea id="caseField_impact" data-case-field="impact" rows="4" maxlength="2400" placeholder="Describe actual observed outcomes. Never invent performance figures."></textarea></label>
+              <label class="case-impact-confirm"><input id="caseField_impact_verified" type="checkbox" /> <span>I confirm that the outcome statements above are accurate, supported by project evidence, and permitted for publication. You must confirm this before saving an outcome; unconfirmed claims will not be stored in the publicly readable project record.</span></label>
+              <label class="full-width"><span>Supporting evidence and context</span><textarea id="caseField_evidence" data-case-field="evidence" rows="3" maxlength="1600" placeholder="Explain what the screenshots, report or demo substantiate."></textarea></label>
+              <label class="full-width"><span>Limitations</span><textarea id="caseField_limitations" data-case-field="limitations" rows="3" maxlength="1600" placeholder="Note what has not been tested, proven or deployed."></textarea></label>
+              <label class="full-width"><span>Key learnings</span><textarea id="caseField_learnings" data-case-field="learnings" rows="3" maxlength="1600" placeholder="What changed in your approach or what would you improve?"></textarea></label>
+            </div>
+            <p class="case-impact-note" id="caseImpactEditorStatus" role="status" aria-live="polite">Only the fields you complete will appear in this project's case study.</p>
+          </details>
           <section class="project-admin-preview full-width" aria-label="Project copy preview">
             <h3>Content preview</h3>
             <p class="muted-note">Review your draft before saving. Preview does not publish.</p>
             <strong id="projectPreviewTitle">Project title</strong>
             <div id="projectPreviewSummary" class="project-preview-copy">Your short summary appears here.</div>
             <details><summary>Preview full project description</summary><div id="projectPreviewDescription" class="project-preview-copy">Your full project description appears here.</div></details>
+            <details><summary>Preview structured case study</summary><div id="caseStructuredPreview" class="project-preview-copy">Complete the case-study fields to preview the published section headings.</div></details>
           </section>
           <details class="studio-optional-fold full-width project-testimonial-fold"><summary>Client testimonial <span>Optional</span></summary>
           <fieldset class="full-width review-editor" aria-describedby="reviewEditorHelp">
@@ -538,8 +555,8 @@
             <input id="projectUrl" type="url" placeholder="https://..." />
           </label>
           <label class="checkbox-row full-width">
-            <input id="projectPublished" type="checkbox" checked />
-            <span>Publish immediately</span>
+            <input id="projectPublished" type="checkbox" />
+            <span>Publish this project publicly (off by default for new projects)</span>
           </label>
           <div class="full-width form-actions">
             <button id="cancelEditBtn" type="button" class="btn btn-secondary cancel-edit-btn">Cancel Edit</button>
@@ -610,6 +627,7 @@
   <script src="admin-studio-saas.js?v=7606027b16f0" defer></script>
   <script src="admin-studio.js?v=2767465b6b6d" defer></script>
 <script src="compact-metric-cards.js?v=41f1e2e37f33" defer></script>
+  <script src="portfolio-case-study-fields.js?v=3b0c77a55e18"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     window.PORTFOLIO_CONFIG = {
@@ -687,9 +705,9 @@ async function uploadToBucket(file, folder) {
     if (!allowed.includes(file.type)) throw new Error('Report files must be PDF, JPG, PNG or WebP.');
     if (file.size > 20 * 1024 * 1024) throw new Error('Report file must be no larger than 20 MB.');
   }
-  if (folder === 'profile' || folder === 'covers') {
+  if (folder === 'profile' || folder === 'covers' || folder === 'branding') {
     if (!['image/png','image/jpeg','image/webp'].includes(file.type)) throw new Error('Upload a JPG, PNG or WebP image.');
-    if (file.size > 5 * 1024 * 1024) throw new Error('Image must be smaller than 5 MB.');
+    if (file.size > (folder === 'branding' ? 2 : 5) * 1024 * 1024) throw new Error(folder === 'branding' ? 'Logo must be no larger than 2 MB.' : 'Image must be smaller than 5 MB.');
   }
   const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}${extension(file.name)}`;
   const { error } = await supabaseClient.storage
@@ -820,6 +838,41 @@ adminTabList?.addEventListener("keydown", (event) => {
   switchAdminTab(tabs[nextIndex].dataset.tab);
 });
 
+let studioLogoObjectUrl = null;
+function logoPathFromProfile(profile) {
+  return window.PortfolioBranding?.getPath(profile) || '';
+}
+function paintStudioLogoPreview(path, temporaryUrl = '') {
+  const preview = $('studioLogoPreview');
+  const fallback = $('studioLogoFallback');
+  const status = $('websiteLogoStatus');
+  if (!preview || !fallback) return;
+  const src = temporaryUrl || (path ? publicStorageUrl(path) : '');
+  preview.onload = () => { preview.hidden = false; fallback.hidden = true; };
+  preview.onerror = () => { preview.hidden = true; fallback.hidden = false; if(status)status.textContent='Logo preview unavailable. Initials will remain visible.'; };
+  if (src) { preview.hidden = true; fallback.hidden = false; preview.src = src; }
+  else { preview.removeAttribute('src'); preview.hidden = true; fallback.hidden = false; }
+}
+$('websiteLogo')?.addEventListener('change', () => {
+  if (studioLogoObjectUrl) URL.revokeObjectURL(studioLogoObjectUrl);
+  studioLogoObjectUrl = null;
+  const file = $('websiteLogo').files?.[0];
+  if (file) {
+    $('removeWebsiteLogo').checked = false;
+    studioLogoObjectUrl = URL.createObjectURL(file);
+    paintStudioLogoPreview('', studioLogoObjectUrl);
+    $('websiteLogoStatus').textContent = 'Ready to upload. Save Profile to publish.';
+  } else {
+    paintStudioLogoPreview($('removeWebsiteLogo').checked ? '' : logoPathFromProfile(window.currentProfile));
+  }
+});
+$('removeWebsiteLogo')?.addEventListener('change', () => {
+  const remove = $('removeWebsiteLogo').checked;
+  if (remove) { $('websiteLogo').value = ''; paintStudioLogoPreview(''); }
+  else paintStudioLogoPreview(logoPathFromProfile(window.currentProfile));
+  $('websiteLogoStatus').textContent = remove ? 'Initials will replace the logo after Save Profile.' : '';
+});
+
 async function loadProfile() {
   const { data, error } = await window.AdminWorkspace.readOwnerProfile(supabaseClient);
   const recovery = $("profileRecovery");
@@ -833,6 +886,12 @@ async function loadProfile() {
   }
 
   window.currentProfile = data;
+  window.PortfolioBranding?.apply(data);
+  // Do not discard a logo selection while reloading the saved profile.
+  if (!$('websiteLogo').files?.length && !$('removeWebsiteLogo').checked) {
+    paintStudioLogoPreview(logoPathFromProfile(data));
+    $('websiteLogoStatus').textContent = logoPathFromProfile(data) ? 'Custom logo is published.' : 'Using profile initials.';
+  }
   if (recovery) recovery.hidden = true;
   $("profileName").value = data.name || "";
   $("publicEmail").value = data.email || "";
@@ -884,7 +943,29 @@ $("profileForm").addEventListener("submit", async (event) => {
       imagePath = await uploadToBucket(selectedFile, "profile");
     }
 
+    // Ordinary profile saves never modify site_copy. Only an explicit logo edit does.
+    const selectedLogo = $('websiteLogo').files?.[0] || null;
+    const logoChanged = Boolean(selectedLogo || $('removeWebsiteLogo').checked);
+    if (selectedLogo && (!['image/png','image/jpeg','image/webp'].includes(selectedLogo.type) || !/\.(?:png|jpe?g|webp)$/i.test(selectedLogo.name)))
+      throw new Error('Choose a PNG, JPG or WebP logo.');
+    if (selectedLogo && selectedLogo.size > 2 * 1024 * 1024)
+      throw new Error('Logo must be no larger than 2 MB.');
+    let nextLogoPath = logoPathFromProfile(window.currentProfile);
+    let updatedSiteCopy = null;
+    if (logoChanged) {
+      // Merge with the latest site settings; do not overwrite the saved theme or homepage copy.
+      const {data:latestCopy,error:copyError} = await supabaseClient.from('portfolio_profile')
+        .select('site_copy').eq('id','main').single();
+      if (copyError) throw copyError;
+      updatedSiteCopy = {...((latestCopy?.site_copy && typeof latestCopy.site_copy==='object' && !Array.isArray(latestCopy.site_copy)) ? latestCopy.site_copy : {})};
+      nextLogoPath = $('removeWebsiteLogo').checked ? '' : nextLogoPath;
+      if (selectedLogo) nextLogoPath = await uploadToBucket(selectedLogo, 'branding');
+      if (nextLogoPath) updatedSiteCopy['branding.logoPath'] = nextLogoPath;
+      else delete updatedSiteCopy['branding.logoPath'];
+    }
+
     const payload = {
+      ...(logoChanged ? {site_copy: updatedSiteCopy} : {}),
       name: $("profileName").value.trim(),
       email: $("publicEmail").value.trim(),
       professional_title: $("professionalTitle").value.trim(),
@@ -907,17 +988,25 @@ $("profileForm").addEventListener("submit", async (event) => {
       .from("portfolio_profile")
       .update(payload)
       .eq("id", "main")
-      .select("id,professional_title,experience_start_date,updated_at");
+      .select("id,professional_title,experience_start_date,site_copy,updated_at");
 
     if (error) throw error;
     if (!data?.length) throw new Error('No profile record was updated. Confirm the main profile exists and you have update permission.');
     if ((data[0].experience_start_date||null)!==(payload.experience_start_date||null)) throw new Error('The saved experience date was not verified. Reload the profile before editing again.');
     if (data[0].professional_title !== payload.professional_title) throw new Error('The saved professional title differs from your entry. Reload the profile and retry.');
+    if (logoChanged && (data[0].site_copy?.['branding.logoPath'] || '') !== nextLogoPath) throw new Error('The saved logo could not be verified. Reload and try again.');
 
-    window.AdminUnsaved?.markSaved($("profileForm"));
     window.PortfolioPublishing?.notify("profile");
     setStatus("adminMessage", "Profile published successfully. Open the public preview to verify the update.");
+    $('websiteLogo').value = '';
+    $('removeWebsiteLogo').checked = false;
+    if (studioLogoObjectUrl) { URL.revokeObjectURL(studioLogoObjectUrl); studioLogoObjectUrl = null; }
+    if (logoChanged) {
+      $('websiteLogoStatus').textContent = nextLogoPath ? 'Logo published.' : 'Initials restored.';
+      window.PortfolioBranding?.apply({site_copy:updatedSiteCopy});
+    }
     $("profilePicture").value = "";
+    window.AdminUnsaved?.markSaved($("profileForm"));
     try { await loadProfile(); }
     catch(error) { setStatus('adminMessage','Profile saved, but the latest values could not be reloaded: '+(error.message||'Check your connection.'),true); }
   } catch (error) {
@@ -971,7 +1060,7 @@ function switchAdminTab(tabName) {
       headings:'/', videos:'/#youtube', reviews:'/#projects'
     };
     preview.href = sections[tabName] || '/';
-    preview.setAttribute('aria-label', 'Open the matching public section in a new tab');
+    preview.setAttribute('aria-label', 'Open the matching public section in this tab');
   }
   targetTab.focus();
 }
@@ -980,11 +1069,13 @@ function clearProjectEditMode() {
   editingProject = null;
   $("editingProjectId").value = "";
   $("projectForm").reset();
+  updateCaseImpactStatus();
   refreshProjectPreview();
   $("projectReviewValidation").hidden = true;
   document.querySelector(".project-testimonial-fold").open = false;
-  $("projectPublished").checked = true;
-  $("projectSubmitBtn").textContent = "Upload & Add Project";
+  $("projectPublished").checked = false;
+  $("projectSubmitBtn").textContent = "Save Project Draft";
+  window.dispatchEvent(new Event("portfolio-project-editor-reset"));
   $("cancelEditBtn").classList.remove("show");
   $("editBanner").classList.remove("show");
   $("currentFiles").classList.remove("show");
@@ -1038,12 +1129,17 @@ function startEditingProject(projectId) {
     return;
   }
 
+  window.dispatchEvent(new Event("portfolio-project-editor-reset"));
   editingProject = project;
   $("editingProjectId").value = project.id;
   $("projectTitle").value = project.title || "";
   $("projectCategory").value = project.category || "dashboard";
   $("projectSummary").value = project.summary || "";
   $("projectDescription").value = project.description || "";
+  const caseFields = window.PortfolioCaseStudyFields.fromProject(project);
+  for (const key of window.PortfolioCaseStudyFields.keys) $("caseField_" + key).value = caseFields[key] || "";
+  $("caseField_impact_verified").checked = caseFields.impact_verified;
+  updateCaseImpactStatus();
   refreshProjectPreview();
   $("projectTools").value = Array.isArray(project.tools) ? project.tools.join(", ") : "";
   $("projectDate").value = /^\d{4}-(0[1-9]|1[0-2])/.test(project.project_date || "") ? String(project.project_date).slice(0,7) : "";
@@ -1109,6 +1205,34 @@ $("insertProjectOutline").addEventListener("click", () => {
 });
 refreshProjectPreview();
 
+function collectCaseStudy() {
+  const fields = {};
+  for (const key of window.PortfolioCaseStudyFields.keys) fields[key] = $("caseField_" + key).value;
+  fields.impact_verified = $("caseField_impact_verified").checked;
+  return window.PortfolioCaseStudyFields.normalize(fields);
+}
+function updateCaseImpactStatus() {
+  const draft = collectCaseStudy();
+  const preview = $("caseStructuredPreview");
+  if (preview) {
+    const labels = {problem:'Business problem',objectives:'Objectives',role:'My contribution',data_sources:'Data and sources',approach:'Approach',solution:'Solution',impact:'Results and impact',evidence:'Supporting evidence',limitations:'Limitations',learnings:'Learnings'};
+    const shown = window.PortfolioCaseStudyFields.keys.filter(key => draft[key] && (key !== 'impact' || draft.impact_verified));
+    const pending = Boolean(draft.impact && !draft.impact_verified);
+    preview.textContent = shown.length ? shown.map(key => labels[key]).join(' · ') + (pending ? ' · Impact requires confirmation' : '')
+      : pending ? 'Impact requires confirmation' : 'No structured case-study sections completed yet.';
+  }
+  const impact = $("caseField_impact").value.trim();
+  const confirmed = $("caseField_impact_verified").checked;
+  $("caseImpactEditorStatus").textContent = impact && !confirmed
+    ? "Impact has not been confirmed. Confirm its accuracy and publication permission, or remove the text before saving."
+    : impact && confirmed
+      ? "Confirmed impact can appear publicly after saving. This is owner-confirmed information, not independent third-party verification."
+      : "Only completed sections will appear; leave any irrelevant field empty.";
+}
+for (const field of document.querySelectorAll('[data-case-field]')) field.addEventListener('input', updateCaseImpactStatus);
+$("caseField_impact_verified").addEventListener('change', updateCaseImpactStatus);
+updateCaseImpactStatus();
+
 $("projectForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const submit=$("projectSubmitBtn");if(submit.disabled)return;
@@ -1133,6 +1257,19 @@ $("projectForm").addEventListener("submit", async (event) => {
     reviewMessage.textContent = validationMessage;
     reviewMessage.hidden = !validationMessage;
     if (validationMessage) { document.querySelector(".project-testimonial-fold").open = true; setStatus("adminMessage", validationMessage, true); reviewMessage.scrollIntoView({block:"center",behavior:window.matchMedia("(max-width: 1000px)").matches ? "auto" : "smooth"}); return; }
+    const structured = collectCaseStudy();
+    const structuredHasContent = window.PortfolioCaseStudyFields.hasContent(structured);
+    if (structured.impact && !structured.impact_verified) {
+      document.querySelector('.project-impact-editor').open = true;
+      $("caseField_impact_verified").focus({preventScroll:false});
+      throw new Error('Please confirm the accuracy and publication permission of your results, or clear the impact field before saving. Unconfirmed outcome claims cannot be stored publicly.');
+    }
+    const hadStructuredColumn = isEditing && Object.prototype.hasOwnProperty.call(editingProject, 'case_study');
+    if (structuredHasContent || hadStructuredColumn) {
+      // Fail before storage upload; normal project editing remains available even before the migration.
+      const probe = await supabaseClient.from('portfolio_projects').select('case_study').limit(1);
+      if (probe.error) throw new Error('Structured case studies require the V48 Supabase migration (docs/migrations/portfolio-v48-structured-case-study.sql). Apply it before publishing these fields. Your other project information was not changed.');
+    }
     const newCoverFile = $("projectCover").files[0];
     const newReportFile = $("projectReport").files[0];
 
@@ -1169,6 +1306,7 @@ $("projectForm").addEventListener("submit", async (event) => {
       is_published: $("projectPublished").checked,
       updated_at: new Date().toISOString()
     };
+    if (structuredHasContent || hadStructuredColumn) payload.case_study = structuredHasContent ? structured : null;
 
     let dbError = null;
 
@@ -1208,7 +1346,7 @@ $("projectForm").addEventListener("submit", async (event) => {
       "adminMessage",
       isEditing
         ? "Project changes saved successfully. The public page will show the updated version."
-        : "Project uploaded and added successfully."
+        : payload.is_published ? "Project published successfully." : "Project saved as a private draft."
     );
 
     window.AdminUnsaved?.markSaved($("projectForm"));
@@ -1294,8 +1432,8 @@ async function loadProjects() {
       const link=document.createElement('a');
       link.className='btn btn-secondary';
       link.href='/case-study.html?id='+encodeURIComponent(project.id);
-      link.target='_blank';link.rel='noopener noreferrer';
-      link.textContent='View public ↗';
+      link.target='_self';
+      link.textContent='View public →';
       card.querySelector('.manage-actions').prepend(link);
     }
     container.appendChild(card);
@@ -1317,6 +1455,7 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
+  <script src="owner-project-draft.js?v=84d63d67a988" defer></script>
   <script src="admin-reviews.js?v=7ef86fd3996f" defer></script>
   <script src="site-headings.js?v=f2821198bbbf" defer></script>
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>
@@ -1325,7 +1464,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-skills.js?v=1acdf8a53475" defer></script>
   <script src="owner-youtube.js?v=de1999249718" defer></script>
   <script src="ui-enhancements.js?v=bc4ce3a7b322" defer></script>
-  <script src="owner-palette.js?v=60cce832c1ab" defer></script>
+  <script src="owner-palette.js?v=c9bfc0040a3d" defer></script>
 <script src="portfolio-feature-selection.js?v=527791936a55" defer></script>
 <script src="experience-years.js?v=0205a51df0f6" defer></script>
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>

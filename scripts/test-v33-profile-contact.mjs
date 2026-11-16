@@ -24,11 +24,12 @@ test('anniversary boundary never overclaims and remains uniquely formatted',()=>
   assert.equal(exp.professionalDisplay('','2025 till date',day).value,'Since 2025');
   assert.equal(exp.professionalDisplay('2027-01-01','',day).value,'Start date pending');
 });
-test('the contact form retains working contract and has an editorial header and brief guide',()=>{
+test('the contact form retains delivery contract and uses one concise contact layout',()=>{
   for(const id of ['contactForm','contactName','contactEmail','contactSubject','contactMessage','contactCaptcha','contactSubmit','contactStatus'])assert.match(html,new RegExp(`id="${id}"`));
   assert.match(html,/class="contact-form__intro"/);
-  assert.match(html,/class="contact-brief-guide"/);
-  assert.match(html,/class="contact-note"/);
+  assert.match(html,/class="v47-contact-layout"/);
+  assert.doesNotMatch(html,/class="contact-brief-guide"/);
+  assert.match(html,/class="v47-contact-options"/);
 });
 test('every theme inherits a transparent borderless contact wrapper and accessible inputs',()=>{
   assert.ok(manifest.bundle_layers['portfolio-home.css'].includes('portfolio-v33-profile-contact.css'));

@@ -40,28 +40,43 @@
     $('caseReviewAttribution').textContent = [review.role, review.company].filter(Boolean).join(' · ') || 'Client testimonial — publication permission confirmed';
     $('caseReviewAvatar').textContent = name.charAt(0).toUpperCase();
   }
+  const fields = window.PortfolioCaseStudyFields.fromProject(p);
   const facts = $('caseFactsList');
   facts.replaceChildren();
-  const narrative = String(p.description || '');
-  const sourceEvidence = /\b(synthetic|fictional|sample|simulated|mock)\b/i.test(narrative + ' ' + (p.summary || ''));
-  const provenance = sourceEvidence
-    ? 'The published project description identifies sample, synthetic or fictional data; see the narrative for context.'
-    : 'The published record does not identify a verified source. This should not be interpreted as live client data.';
-  const items = [
-    ['Problem / context', p.summary || 'Not separately documented.'],
-    ['Objective', 'Not separately specified in the published project record.'],
-    ['My role', 'The detailed responsibilities are not separately documented.'],
-    ['Data / source', provenance],
-    ['Tools', Array.isArray(p.tools) && p.tools.length ? p.tools.join(' · ') : 'Not specified.'],
-    ['Approach', narrative.trim() ? 'See the published methodology and project narrative below.' : 'Not separately documented.'],
-    ['Findings / results', 'See the project narrative for documented observations. Independently verified business outcomes have not been provided.'],
-    ['Limitations', 'Source provenance and production deployment have not been independently verified.']
-  ];
-  for (const [term, value] of items) {
-    const item = create('div', 'case-fact');
-    item.append(create('dt', '', term), create('dd', '', value));
-    facts.append(item);
+  const factsData = [
+    ['Category',p.category],
+    ['Date',p.project_date],
+    ['My contribution',fields.role],
+    ['Data / provenance',fields.data_sources],
+    ['Tools',Array.isArray(p.tools) && p.tools.length ? p.tools.join(' · ') : '']
+  ].filter(([,value]) => String(value || '').trim());
+  for(const [term, value] of factsData){const item=create('div','case-fact');item.append(create('dt','',term),create('dd','',String(value)));facts.append(item)}
+  $('caseFacts').hidden = factsData.length===0;
+  function fillText(id, value) {
+    const el=$(id);el.replaceChildren();
+    const content=String(value||'').trim();
+    if(!content) return false;
+    content.split(/\n\s*\n/).filter(Boolean).forEach(part=>el.append(create('p','',clarify(part.trim()))));
+    return true;
   }
+  const problem=fillText('caseProblemText',fields.problem || p.challenge);
+  const objectives=fillText('caseObjectivesText',fields.objectives);
+  $('caseObjectivesWrap').hidden=!objectives;
+  $('caseProblem').hidden=!(problem||objectives);
+  const approach=fillText('caseApproachText',fields.approach || p.approach);
+  const role=fillText('caseRoleText',fields.role);
+  const data=fillText('caseDataText',fields.data_sources);
+  $('caseRoleWrap').hidden=!role;
+  $('caseDataWrap').hidden=!data;
+  $('caseApproach').hidden=!(approach||role||data);
+  $('caseSolution').hidden=!fillText('caseSolutionText',fields.solution);
+  $('caseImpact').hidden=!fillText('caseImpactText',window.PortfolioCaseStudyFields.publicImpact(fields));
+  const evidenceNotes=fillText('caseEvidenceText',fields.evidence);
+  const limitations=fillText('caseLimitationsText',fields.limitations);
+  const learnings=fillText('caseLearningsText',fields.learnings);
+  $('caseLimitationsWrap').hidden=!limitations;
+  $('caseLearningsWrap').hidden=!learnings;
+  $('caseLearnings').hidden=!(limitations||learnings);
   const prompt=typeof p.project_prompt === 'string' ? p.project_prompt.trim() : '';
   $('casePromptSection').hidden = !prompt;
   if(prompt) $('casePromptText').textContent=prompt;
@@ -72,18 +87,24 @@
   const tools=Array.isArray(p.tools)?p.tools:[];
   $('caseToolSummary').textContent=tools.slice(0,3).join(' • ');
   const stack=$('caseTools');stack.replaceChildren();tools.forEach(t=>stack.append(create('span','',t)));
-  if(!tools.length)stack.append(create('span','','Data analytics'));
-  const description=$('caseDescription');description.replaceChildren();
+  $('caseStack').hidden=!tools.length;
   const story=String(p.description||'').trim();
+  const description=$('caseDescription');description.replaceChildren();
   if(story){story.split(/\n\s*\n/).filter(Boolean).forEach(part=>description.append(create('p','',clarify(part.trim()))))}
-  else description.append(create('div','case-empty','A detailed project narrative has not yet been published. The available project overview and supporting links are shown here.'));
-  for(const [name,title] of [['challenge','Challenge'],['approach','Approach'],['outcome','Outcome']]){
-   if(p[name]){description.append(create('h3','',title));description.append(create('p','',clarify(p[name])))}
+  if(p.outcome && !fields.impact){
+    description.append(create('h3','','Project-reported outcome'));
+    description.append(create('p','',clarify(p.outcome)));
   }
+  $('caseNarrative').hidden=!description.childElementCount;
   const links=$('caseLinks');links.replaceChildren();
-  const actions=[[p.report_path?readURL(p.report_path):'', 'View report ↗'],[p.external_url||'', 'View live project ↗']];
+  const actions=[[p.report_path?readURL(p.report_path):'', 'View report ↗'],[p.external_url||'', 'View project / demo ↗']];
   actions.forEach(([url,label])=>{const dest=hrefExternal(url);if(!dest)return;const link=create('a','case-action case-action-outline',label);link.href=dest;link.target='_blank';link.rel='noopener noreferrer';links.append(link)});
-  if(!links.children.length)links.append(create('p','case-empty','Report or live demo links have not been added to this project.'));
+  $('caseEvidence').hidden=!(evidenceNotes||links.childElementCount);
+  // Sidebar links match the visible sections: no broken anchors to unpublished material.
+  for (const link of $('caseSectionNav').querySelectorAll('a[href^="#"]')) {
+    const section=$(link.getAttribute('href').slice(1));
+    link.hidden=!section||section.hidden;
+  }
   safeImage($('caseHeroMedia'),p);
   const other=projects.filter(q=>q.id!==p.id).slice(0,3);const list=$('caseRelatedList');list.replaceChildren();list.className='case-related-list';
   other.forEach((q,index)=>{const card=create('a');card.href='case-study.html?id='+encodeURIComponent(String(q.id));card.append(create('span','',String(index+1).padStart(2,'0')+' / '+(q.category||'PROJECT').toUpperCase()),create('strong','',q.title),create('span','','OPEN CASE STUDY ↗'));list.append(card)});
@@ -91,7 +112,12 @@
   $('caseDetail').hidden=false;$('caseLoading').hidden=true;
  }
  // The monogram is styled through shared palette tokens; no redundant image swapping.
- window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;if(max>0)$('caseProgress').style.width=Math.min(100,scrollY/max*100)+'%'},{passive:true});
+ let progressFrame=0;
+ const updateProgress=()=>{progressFrame=0;const max=document.documentElement.scrollHeight-innerHeight;if(max>0){const progress=$('caseProgress');if(progress)progress.style.width=Math.min(100,scrollY/max*100)+'%';}};
+ const scheduleProgress=()=>{if(!progressFrame)progressFrame=requestAnimationFrame(updateProgress);};
+ window.addEventListener('scroll',scheduleProgress,{passive:true});
+ window.addEventListener('resize',scheduleProgress,{passive:true});
+ scheduleProgress();
  if(!/^[0-9a-f-]{36}$/i.test(id)){toggleNotFound('This project link is invalid. Return to the portfolio to choose a project.');return}
  async function refreshCase(){
   try {

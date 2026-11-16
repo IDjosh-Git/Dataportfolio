@@ -88,7 +88,10 @@
     const clear=document.getElementById('qaClear');
     const expand=document.getElementById('qaExpand');
     let active='All',query='',expanded=false;
-    const categoryNames=['All',...new Set(questions.map(x=>x.category))];
+    // Keep the full 60-question knowledge base; expose 12 non-duplicative FAQ entries to visitors.
+    const featuredIndices=[0,1,8,9,12,15,44,45,49,50,51,52];
+    const faqItems=featuredIndices.map(i=>({...questions[i],i}));
+    const categoryNames=['All',...new Set(faqItems.map(x=>x.category))];
     const renderCategory=()=>categories.replaceChildren(...categoryNames.map(c=>{
       const btn=document.createElement('button');btn.type='button';btn.className='qa-category';btn.textContent=c==='All'?'All questions':c;btn.dataset.category=c;
       btn.setAttribute('aria-pressed',String(active===c));btn.addEventListener('click',()=>{active=c;expanded=false;render();});return btn;
@@ -96,12 +99,12 @@
     function render(){
       [...categories.children].forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.category||'All')===active)));
       const search=query.toLocaleLowerCase().trim();
-      const items=questions.map((q,i)=>({...q,i})).filter(q=>(active==='All'||q.category===active)&&(!search||(q.text+' '+q.category+' '+getAnswer(q.i)).toLowerCase().includes(search)));
+      const items=faqItems.filter(q=>(active==='All'||q.category===active)&&(!search||(q.text+' '+q.category+' '+getAnswer(q.i)).toLowerCase().includes(search)));
       list.replaceChildren(...items.map(q=>{
         const article=document.createElement('article');article.className='qa-entry';article.id='question-'+(q.i+1);
         const details=document.createElement('details');details.className='qa-details';details.open=expanded;
         const summary=document.createElement('summary');summary.className='qa-prompt';
-        const number=document.createElement('span');number.className='qa-number';number.textContent=String(q.i+1).padStart(2,'0');
+        const number=document.createElement('span');number.className='qa-number';number.textContent=String(featuredIndices.indexOf(q.i)+1).padStart(2,'0');
         const question=document.createElement('span');question.className='qa-prompt-text';question.textContent=q.text;
         const chevron=document.createElement('span');chevron.className='qa-chevron';chevron.textContent='+';chevron.setAttribute('aria-hidden','true');
         summary.append(number,question,chevron);
@@ -110,7 +113,7 @@
         const body=document.createElement('p');body.textContent=getAnswer(q.i);
         answer.append(badge,body);details.append(summary,answer);article.append(details);return article;
       }));
-      status.textContent=`${items.length} of ${questions.length} questions${active==='All'?'':' in '+active}`;
+      status.textContent=`${items.length} of ${faqItems.length} frequently asked questions${active==='All'?'':' in '+active}`;
       clear.hidden=!search;
       expand.disabled=!items.length;expand.textContent=expanded?'Collapse all':'Expand all';
       if(!items.length){const empty=document.createElement('p');empty.className='qa-empty';empty.textContent='No matching questions. Try a broader term or another category.';list.append(empty);}

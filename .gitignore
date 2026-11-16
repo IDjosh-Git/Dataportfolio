@@ -1,0 +1,11 @@
+# Local secrets and dependencies
+.env
+.env.local
+.env.*.local
+node_modules/
+# Site mirror is generated from public/ by npm run build.
+site/
+# Local visual diagnostics
+V*_*.png
+*.log
+__pycache__/

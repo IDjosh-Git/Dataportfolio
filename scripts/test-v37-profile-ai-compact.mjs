@@ -28,14 +28,14 @@ test('owner tabs use concise descriptions without duplicative native hover toolt
  assert.doesNotMatch(nav, /<button[^>]*\btitle=/);
  assert.match(nav,/aria-description=/);
 });
-test('floating and inline AI retain auto-growing text entry with side-by-side send actions',()=>{
+test('single floating assistant retains auto-growing composer and accessible send action',()=>{
  const h=src('index.html'),js=src('portfolio-chat.js');
  assert.match(h,/id="aiInput"[^>]*rows="1"/);
- assert.match(h,/id="aiInlineInput"[^>]*rows="1"/);
+ assert.doesNotMatch(h,/id="aiInlineInput"|id="aiInlineForm"/);
+ assert.match(h,/id="aiOpenSection"/);
  assert.match(js,/function autoSizeQuestion\(field\)/);
  assert.match(js,/field\.scrollHeight/);
  assert.match(js,/installAutoSizing\(input\)/);
- assert.match(js,/installAutoSizing\(inlineInput\)/);
+ assert.doesNotMatch(js,/installAutoSizing\(inlineInput\)/);
  assert.match(css,/\.ai-window \.ai-compose \{[\s\S]*?grid-template-columns: minmax\(0, 9fr\) minmax\(44px, 1fr\)/);
- assert.match(css,/#ai \.ai-inline-composer-row \{[\s\S]*?grid-template-columns: minmax\(0, 9fr\) minmax\(44px, 1fr\)/);
 });

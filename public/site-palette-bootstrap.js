@@ -28,7 +28,7 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = tabColors[palette][mode];
     const icon = document.getElementById('themeFavicon');
-    if (icon) icon.href = `assets/portfolio-mark-${palette}.svg`;
+    if (icon && icon.dataset.customLogo !== "true") icon.href = `assets/portfolio-mark-${palette}.svg`;
     window.dispatchEvent(new CustomEvent('portfolio-palette-change', { detail: { palette } }));
     return true;
   }
@@ -63,6 +63,7 @@
       if (saved) {
         if (!apply(saved.active_palette)) apply(fallback);
         const copy = saved.site_copy && typeof saved.site_copy==='object' && !Array.isArray(saved.site_copy) ? saved.site_copy : {};
+        window.PortfolioBranding?.apply(saved);
         applyMode(modes.has(copy['appearance.mode']) ? copy['appearance.mode'] : 'dark');
       }
       return Boolean(saved);

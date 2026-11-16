@@ -8,13 +8,14 @@
   async function refresh(){
     if(inFlight)return inFlight;
     inFlight=(async()=>{
-      const response=await fetch(url+'/rest/v1/portfolio_profile?id=eq.main&select=name,professional_title',
+      const response=await fetch(url+'/rest/v1/portfolio_profile?id=eq.main&select=name,professional_title,site_copy',
         {headers:{apikey:key,Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(8000)});
       if(!response.ok)throw Error('Published profile could not load: HTTP '+response.status);
       const rows=await response.json(),profile=rows?.[0];
       if(!profile)throw Error('Published profile is unavailable');
       const name=typeof profile.name==='string'?profile.name.trim():'';
       publishedName=name;
+      window.PortfolioBranding?.apply(profile);
       const title=typeof profile.professional_title==='string'?profile.professional_title.trim():'';
       const initials=(name.split(/\s+/).filter(Boolean).map(s=>s[0]).slice(0,2).join('').toUpperCase()||'P');
       for(const [selector,value] of [['[data-public-name]',name],['[data-public-title]',title],['[data-public-initials]',initials]])

@@ -1,40 +1,88 @@
-# Portfolio V40 — Unified Premium Studio
+# Portfolio V49 — AI-Powered Project Studio
 
-A responsive public portfolio and authenticated Portfolio Studio editor. This release builds on V39 without changing published records, authentication, AI endpoints, database schemas, or the existing save/publish workflow.
+Built from V47. V48 adds optional, owner-editable project-review sections without changing the project identity, deleting existing descriptions, or fabricating metrics. It preserves V47’s AI, FAQ, YouTube, Contact and responsive improvements, administrator authentication, existing published content, and nine palettes. The existing protected Portfolio Studio remains at `/owner.html`.
 
-## Run and deploy
+## V49 private Gemini drafting (new)
+
+Portfolio Studio's Project editor now includes optional **Create with AI** from small PDFs/screenshots. This does not replace manual creation and never publishes automatically. Groq remains the existing public AI. A separate Vercel function `api/project-draft.mjs` verifies owner Supabase Auth and calls the Gemini API server-side. Owner confirmation is required for impact claims.
+
+**After uploading this release to Vercel, set `GEMINI_API_KEY`, `STUDIO_OWNER_EMAIL` (and preferably `STUDIO_OWNER_USER_ID`), `SUPABASE_URL`, and `SUPABASE_ANON_KEY` in Vercel Settings → Environment Variables, then redeploy.** Do not copy API keys into client-side HTML, source files or chat. See `PORTFOLIO_V49_AI_PROJECT_STUDIO_RELEASE_NOTES.md` for detailed instructions, free-tier privacy limitations, and the 2.65MB combined-file size limit. No new Supabase migration is required for AI drafting itself.
+
+## V48 structured project case studies
+
+Each project now has a clear **Problem → Approach → Solution → Impact → Evidence** sequence, with optional objectives, personal contribution, data provenance, limitations and learnings. Empty sections are hidden on the public page. Existing descriptions remain visible in an additional narrative section, so older projects require no rewrite.
+
+In **Portfolio Studio → Project editor → Structured case study**, the owner can edit every field, preview the headings, and save using the original project identity. Results may be published only when the owner confirms their accuracy, supporting evidence and publication permission. The website labels these as owner-confirmed, not independently audited. Cover images, report files and project/demo links already attached to projects remain available.
+
+### Required Supabase migration for new fields
+
+Before saving structured case-study fields, execute **`docs/migrations/portfolio-v48-structured-case-study.sql`** in the SQL editor of the **existing** Supabase project. It adds one nullable `jsonb` column (`portfolio_projects.case_study`) and is idempotent. It does not alter current project data, permissions, testimonials or RLS policies. No production database changes were performed while preparing this package.
+
+Without that migration, all existing projects continue displaying correctly, and regular project editing remains functional when no structured fields are supplied. Attempting to save the new fields displays a clear setup error **before** uploading project files; it does not silently discard edits.
+
+### Existing reviews
+
+The existing approved visitor review system and verified client testimonials are preserved. V48 introduces **no new anonymous rating mechanism**; the project-impact narrative is separated from visitor opinions. No outcomes, screenshots, testimonials, project descriptions or scores were invented.
+
+## V47 visitor experience (retained)
+
+- One floating portfolio assistant. The homepage includes one concise launch card; the old duplicate inline composer and FAQ AI form are removed.
+- A focused FAQ displays 12 selected questions. All 60 original questions and their answers remain in `public/portfolio-qa.js`, enabling future reuse without deleting their knowledge.
+- A featured YouTube lesson plus a responsive video gallery. Search, category filters, published videos, the player, and channel links remain. The competing filmstrip switch and visual up-next queue are retired.
+- One contact section with a concise intro, email/WhatsApp/LinkedIn shortcuts and the original validated message form. Its API integration, spam checks, and email-app fallback are intact.
+- Improved touch sizing and mobile-friendly responsive columns. The AI launcher moves out of the way over the contact section on small screens, where an in-flow AI launch button stays available; footer docking remains intact.
+
+**Email delivery configuration:** Direct email submission will only be enabled when the existing `/api/contact` endpoint reports configured. Configure the production Resend integration and optional Turnstile secrets through Vercel Environment Variables; no credentials are bundled or invented. If direct delivery is unavailable, the form clearly opens the visitor's email app for manual sending.
+
+**Validation:** `npm run build` runs the regression suite. Offline browser checks also cover mobile/tablet/desktop widths and interactive FAQ, chat, and YouTube flows. Real-device and production Supabase/contact email delivery require checks after deployment.
+
+## Build and validate
+
+Requires Node.js 22 or newer. No package installation is required for the included build scripts.
 
 ```bash
 npm run build
 ```
 
-- **Vercel:** deploy `public/` using the existing `vercel.json` configuration.
-- **Netlify:** deploy the generated `site/` mirror using `netlify.toml`.
-- **Portfolio Studio:** `/owner.html`. Publishing still requires the authenticated owner and uses the existing Supabase handlers.
-- Configure credentials from `.env.example`. Never commit secrets.
+`npm run build` produces the five CSS bundles, updates their asset fingerprints, mirrors `public/` into `site/` for Netlify compatibility, and runs all runtime/configuration checks plus regression tests. It is the same command used by `vercel.json` for Vercel's static deployment.
 
-The two generated deployment directories remain in the package to preserve both deployment workflows. Do not edit `site/` or generated `portfolio-*.css` directly; run `npm run build` after source edits.
+## Deploy to the existing Vercel project
 
-## Edit and maintain
+The existing project is `dataportfolio`, at `https://idjoshportfolio.vercel.app/`. `vercel.json` keeps `outputDirectory: "public"`; do **not** create a new project or deploy the `site/` mirror. Use **one** of the following paths after verifying the project ownership in Vercel:
 
-- `public/*.html`, `public/*.js`: page structure, editors, and interactions.
-- `styles/pages/*.css`: page-level maintained CSS.
-- `styles/shared/portfolio-v40-studio-system.css`: unified V40 owner-only component styles.
-- `styles/manifest.json`: page-to-layer mapping. Owner styles do not leak onto the public page.
-- `scripts/bundle-styles.mjs`: stylesheet bundler and delivery compaction.
-- `scripts/test-*.mjs`: automated regressions. Run `npm run check` after edits.
+**Existing Git deployment:** transfer this V48 source into the connected `Dataportfolio` Git repository, commit, and push to the production branch. Vercel's existing Git integration will deploy to the same project. Keep the V47 ZIP as a rollback source.
 
-## V40 changes
+**CLI deployment:** from this folder, use an authenticated local Vercel CLI:
 
-- Premium responsive layouts across all twelve Studio sections, with consistent card, field, header, and form spacing.
-- One compact Appearance selector with the nine retained palettes and published Light/Dark modes, including a phone-friendly bottom sheet.
-- A shared mobile save dock that submits existing forms while keeping per-section save scope and unsaved-change warnings intact.
-- Optional detailed story and client-testimonial fields can collapse to shorten editors without removing data.
-- Removed duplicate public-site, theme, and workspace-refresh actions. The authenticated header now contains the single context-aware **View public site** link.
-- Updated dashboard KPI labels to prevent overlaps at desktop and mobile sizes.
+```bash
+npm run build
+npx vercel link --project dataportfolio
+npx vercel deploy --prod
+```
 
-## Validation and limitations
+Log in through Vercel's official authentication flow when prompted. Never paste a Vercel token into chat or commit secrets. The `.vercelignore` file excludes generated mirrors, historical docs and local development artifacts while retaining the CSS sources, tests and API handlers required by the build. The Supabase SQL migration is for manual administration and is not automatically executed by Vercel.
 
-**83 automated tests passed.** Browser checks covered 12 Studio sections at five viewport widths, all nine palettes in light/dark Appearance sheet states, and simulated save/error interactions. Production Supabase edits and physical device performance still require live verification after deployment.
+After release, verify `/`, `/owner.html`, one published case study, one saved profile edit, theme switching, and AI/contact handlers. The production Vercel project may contain environment variables not present in this ZIP; preserve the existing Vercel environment settings.
 
-See `PORTFOLIO_V40_PREMIUM_STUDIO_RELEASE_NOTES.md` for detailed coverage. Previous release history remains under `docs/history/`.
+## Clean structure
+
+- `public/`: single maintained runtime directory, including HTML, JS and generated page CSS.
+- `styles/pages/`: maintained page-specific CSS.
+- `styles/shared/`: theme-aware common CSS layers used by the manifest; older layers remain only where actively referenced.
+- `styles/manifest.json`: page-specific CSS composition, avoiding unnecessary cross-page styles.
+- `scripts/`: local build, fingerprinting, validations, and regression tests.
+- `api/`, `lib/`: existing serverless endpoints and helpers (unchanged).
+- `docs/history/`: previous version release notes.
+- `docs/migrations/`: historical SQL migrations. These were **not run** against production.
+- `site/`: Netlify mirror generated by `npm run build`. Excluded from Vercel upload and the compact V48 source ZIP.
+
+### V46 maintenance changes
+
+1. Removed obsolete root-level release notes, review screenshots and redundant environment documentation (original V45 backup remains untouched).
+2. Archived all historical SQL migrations and release notes while preserving their source content.
+3. Added `.vercelignore` and `.gitignore` to prevent unnecessary upload of the Netlify mirror, local artifacts and secrets.
+4. Improved CSS delivery compaction without deleting any used rule or changing its cascade order.
+5. Reduced touch-device scroll work by skipping theme parallax on coarse pointers and scheduling case-study progress updates once per animation frame.
+6. Kept all other JavaScript, database handlers, HTML pages, palette layers, accessibility states and save flows intact.
+
+**Testing limits:** automated and offline browser checks do not confirm live Supabase writes, external AI/email provider delivery or physical-device responsiveness. These should be checked after deployment.

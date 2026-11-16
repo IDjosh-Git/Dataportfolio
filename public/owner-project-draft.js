@@ -1,0 +1,114 @@
+/* Portfolio Studio V49 — private, owner-reviewed AI project drafting. */
+(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const keys=['title','category','summary','description','tools','project_date','problem','objectives','role','data_sources','approach','solution','impact','evidence','limitations','learnings'];
+ const ids={title:'projectTitle',category:'projectCategory',summary:'projectSummary',description:'projectDescription',tools:'projectTools',project_date:'projectDate'};
+ const labels={title:'Project title',category:'Category',summary:'Short summary',description:'Detailed description',tools:'Tools used',project_date:'Project month',problem:'Business problem',objectives:'Objectives',role:'Your contribution',data_sources:'Data and provenance',approach:'Approach',solution:'Solution',impact:'Results and impact',evidence:'Supporting evidence',limitations:'Limitations',learnings:'Key learnings'};
+ let latest=null,busy=false,controller=null;
+ const status=(value,kind='info')=>{const el=$('aiDraftStatus');if(el){el.textContent=value;el.dataset.state=kind;}};
+ const inputFor=key=>$(ids[key]||`caseField_${key}`);
+ const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+ const readAsBase64=async file=>{
+  const bytes=new Uint8Array(await file.arrayBuffer());let string='';const chunk=16384;
+  for(let pos=0;pos<bytes.length;pos+=chunk)string+=String.fromCharCode(...bytes.subarray(pos,pos+chunk));
+  return btoa(string);
+ };
+ async function optimizeImage(file){
+  if(file.size<=380_000||file.type==='application/pdf')return file;
+  try{
+   const bmp=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);
+   const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close();
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.84));
+   if(blob&&blob.size<file.size)return new File([blob],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});
+  }catch{}
+  return file;
+ }
+ async function packFiles(){
+  const files=Array.from($('aiDraftFiles')?.files||[]);
+  if(!files.length||files.length>4)throw new Error('Select 1–4 PDFs or screenshots.');
+  if(files.some(f=>!['application/pdf','image/png','image/jpeg','image/webp'].includes(f.type)))throw new Error('Only PDF, PNG, JPEG and WebP files are accepted.');
+  const prepared=await Promise.all(files.map(optimizeImage));
+  if(prepared.some(f=>f.size>2_600_000)||prepared.reduce((sum,f)=>sum+f.size,0)>2_650_000)throw new Error('The combined analysis limit is 2.65 MB. Compress PDFs or select fewer images. Originals remain on your device.');
+  return Promise.all(prepared.map(async f=>({name:f.name,mime:f.type,base64:await readAsBase64(f)})));
+ }
+ function markReviewedInput(target){target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}));}
+ function useField(field,replace=false){
+  if(!latest?.suggestions||!keys.includes(field))return;
+  const target=inputFor(field);if(!target)return;
+  const value=latest.suggestions[field]||'';if(!value)return;
+  if(target.value.trim()&&target.value.trim()!==value&&!replace){
+   status(`${labels[field]} already contains manual content; use its individual Replace action if you want to overwrite it.`,'warn');return;
+  }
+  if(target.value.trim()&&target.value.trim()!==value&&replace&&!confirm(`Replace your existing ${labels[field].toLowerCase()} with the AI suggestion?`))return;
+  target.value=value;
+  if(field==='impact'){$('caseField_impact_verified').checked=false;markReviewedInput($('caseField_impact_verified'));}
+  if(['problem','objectives','role','data_sources','approach','solution','impact','evidence','limitations','learnings'].includes(field))document.querySelector('.project-impact-editor')?.setAttribute('open','');
+  if($('projectPublished')?.checked){$('projectPublished').checked=false;markReviewedInput($('projectPublished'));status('Suggestion applied. Publication was switched to Draft. Reconfirm publication only after checking every claim.','warn');}
+  else status(`${labels[field]} added to the editable form. Review before saving.`,'success');
+  markReviewedInput(target);
+ }
+ function showSuggestions(){
+  const list=$('aiDraftSuggestions');list.replaceChildren();
+  const suggestions=latest?.suggestions||{};
+  let available=0;
+  for(const field of keys){
+   const value=String(suggestions[field]||'').trim();if(!value)continue;available++;
+   const citations=(latest.evidence||[]).filter(x=>x.field===field);
+   const item=el('article','ai-draft-field');const top=el('div','ai-draft-field-top');
+   top.append(el('strong','',labels[field]));const actions=el('div','ai-draft-field-actions');
+   const use=el('button','btn btn-secondary','Use suggestion');use.type='button';use.addEventListener('click',()=>useField(field,true));actions.append(use);
+   const regen=el('button','ai-draft-regenerate','Regenerate');regen.type='button';regen.title=`Regenerate only ${labels[field]}`;regen.addEventListener('click',()=>analyze(field));actions.append(regen);
+   top.append(actions);item.append(top);
+   item.append(el('p','ai-draft-field-copy',value));
+   if(citations.length){const sources=el('div','ai-draft-field-sources');for(const c of citations){
+    const statusName=c.status==='supported'?'Source indicated':c.status==='inferred'?'Inferred—verify':'Not found';
+    const src=latest.sources?.find(s=>s.index===c.source_index)?.name||`Source ${c.source_index}`;
+    sources.append(el('p','',`${statusName} · ${src}${c.location?' · '+c.location:''}${c.excerpt?' — “'+c.excerpt+'”':''}`));
+   }item.append(sources);}else item.append(el('p','ai-draft-no-source','No specific source reference provided. Check the original file.'));
+   list.append(item);
+  }
+  if(!available)list.append(el('p','muted-note','The model could not identify supported project details. Add information manually.'));
+  const warnings=$('aiDraftWarnings');warnings.replaceChildren();for(const warning of latest.warnings||[])warnings.append(el('li','',warning));
+  warnings.hidden=!warnings.children.length;
+  $('aiDraftReview').hidden=false;
+ }
+ async function analyze(onlyField=''){
+  if(busy)return;
+  if(!$('aiDraftConsent').checked){status('Confirm that these files can be shared with the Gemini API before analysing.','error');return;}
+  busy=true;const button=$('aiDraftAnalyze');button.disabled=true;
+  const previous=button.textContent;button.textContent=onlyField?'Regenerating field…':'Analysing files…';
+  status('Checking files and authenticated Studio session…');
+  try{
+   const files=await packFiles();
+   const session=await window.supabaseClient.auth.getSession();const token=session.data?.session?.access_token;
+   if(!token)throw new Error('Please sign in to Portfolio Studio again.');
+   controller=new AbortController();
+   const response=await fetch('/api/project-draft',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({files,onlyField,context:$('aiDraftContext').value.slice(0,600)}),signal:controller.signal,cache:'no-store'});
+   const data=await response.json().catch(()=>null);
+   if(!response.ok||!data?.ok)throw new Error(data?.error||'Project analysis failed. Try again.');
+   if(onlyField&&latest){latest.suggestions[onlyField]=data.suggestions?.[onlyField]||'';latest.evidence=latest.evidence.filter(x=>x.field!==onlyField).concat(data.evidence||[]);latest.warnings=data.warnings||latest.warnings;}
+   else latest=data;
+   showSuggestions();status(onlyField?'Updated that suggestion. It has not overwritten your form.':'AI suggestions are ready. Review evidence, then choose which fields to apply.','success');
+  }catch(error){status(error?.name==='AbortError'?'Analysis cancelled.':error.message||'Could not analyse the files.','error');}
+  finally{busy=false;button.disabled=false;button.textContent=previous;controller=null;}
+ }
+ function reset(){if(controller)controller.abort();latest=null;$('aiDraftReview').hidden=true;$('aiDraftSuggestions').replaceChildren();$('aiDraftWarnings').replaceChildren();$('aiDraftFiles').value='';$('aiDraftContext').value='';$('aiDraftConsent').checked=false;status('Select documents to begin. Nothing is published or stored by the AI service.');}
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(!$('aiDraftAnalyze'))return;
+  $('aiDraftAnalyze').addEventListener('click',()=>analyze());
+  $('aiDraftApplyEmpty').addEventListener('click',()=>{
+   if(!latest)return;
+   let applied=0;
+   for(const key of keys)if(!inputFor(key)?.value.trim()&&latest.suggestions[key]){useField(key);applied++;}
+   status(applied?`Added ${applied} empty fields. Verify the project details before saving as a draft.`:'No empty fields with AI suggestions were available.',applied?'success':'warn');
+  });
+  $('aiDraftClear').addEventListener('click',reset);
+  $('projectForm').addEventListener('reset',()=>queueMicrotask(()=>{reset();}));
+  window.addEventListener('portfolio-project-editor-reset',reset);
+  $('aiDraftFiles').addEventListener('change',()=>{latest=null;$('aiDraftReview').hidden=true;const items=Array.from($('aiDraftFiles').files||[]);status(items.length?`${items.length} file(s) selected. Files stay on your device until you request analysis.`:'Select documents to begin.');});
+  $('projectPublished').addEventListener('change',()=>{if($('projectPublished').checked&&latest)status('Publishing AI-assisted content requires your own review and explicit confirmation of any impact claims.','warn');});
+ });
+ window.PortfolioProjectDraft=Object.freeze({getLatest:()=>latest});
+})();

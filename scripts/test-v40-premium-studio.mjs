@@ -46,7 +46,7 @@ test('long auxiliary content collapses without losing any editor fields',()=>{
 });
 test('Studio design module is scoped to owner page and dedicated bundle',()=>{
   const manifest=JSON.parse(get('styles/manifest.json'));
-  assert.equal(manifest.bundle_layers['portfolio-owner.css'].at(-1),'portfolio-v40-studio-system.css');
+  assert.ok(manifest.bundle_layers['portfolio-owner.css'].includes('portfolio-v40-studio-system.css')); 
   for(const [name,layers] of Object.entries(manifest.bundle_layers)) if(name!=='portfolio-owner.css')assert.ok(!layers.includes('portfolio-v40-studio-system.css'));
   assert.match(css,/html\.owner-admin-page\[data-palette\]/);
   assert.match(css,/prefers-reduced-motion/);

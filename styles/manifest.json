@@ -18,23 +18,41 @@
   },
   "bundle_layers": {
     "portfolio-case.css": [
-      "portfolio-v24-premium-system.css"
+      "portfolio-v24-premium-system.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v48-project-impact.css"
     ],
     "portfolio-home.css": [
       "portfolio-v24-premium-system.css",
       "portfolio-v32-gallery-refinement.css",
       "portfolio-v33-profile-contact.css",
-      "portfolio-v36-ai-panel.css"
+      "portfolio-v36-ai-panel.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css"
     ],
     "portfolio-owner.css": [
       "portfolio-v24-premium-system.css",
-      "portfolio-v40-studio-system.css"
+      "portfolio-v40-studio-system.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v48-project-impact.css",
+      "portfolio-v49-ai-studio.css"
     ],
     "portfolio-questions.css": [
-      "portfolio-v24-premium-system.css"
+      "portfolio-v24-premium-system.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css"
     ],
     "portfolio-reset.css": [
-      "portfolio-v24-premium-system.css"
+      "portfolio-v24-premium-system.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css"
     ]
   }
 }

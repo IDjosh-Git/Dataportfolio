@@ -45,6 +45,32 @@ function compactCss(source) {
   return result.join('').trim();
 }
 
+
+/** Remove terminators immediately before closing declaration blocks.
+ *  CSS permits the final declaration to omit `;`; quoted strings and
+ *  functions (including data URLs) are intentionally left untouched.
+ */
+function stripFinalSemicolons(source) {
+  let result = '';
+  let quote = null;
+  let parens = 0;
+  for (let i = 0; i < source.length; i++) {
+    const c = source[i];
+    if (quote) {
+      result += c;
+      if (c === '\\' && i + 1 < source.length) result += source[++i];
+      else if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'") { quote = c; result += c; continue; }
+    if (c === '(') { parens++; result += c; continue; }
+    if (c === ')') { parens = Math.max(0, parens - 1); result += c; continue; }
+    if (c === ';' && !parens && source[i + 1] === '}') continue;
+    result += c;
+  }
+  return result;
+}
+
 let total = 0;
 for(const [bundle, modules] of Object.entries(manifest)) {
   const combined = [];
@@ -66,7 +92,7 @@ for(const [bundle, modules] of Object.entries(manifest)) {
   combined.push(`\n/* Browser-wide shared accessibility invariants */\n[hidden]{display:none!important}\n:focus-visible{outline:3px solid var(--site-accent,#2953b8);outline-offset:3px}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}\n`);
   const output=path.join('public',bundle);
   const plain = combined.join('\n');
-  const compact = compactCss(plain);
+  const compact = stripFinalSemicolons(compactCss(plain));
   fs.writeFileSync(output,compact);
   console.log(`  Reduced delivery CSS ${((1-compact.length/plain.length)*100).toFixed(1)}% without altering source formatting`);
   total+=fs.statSync(output).size;

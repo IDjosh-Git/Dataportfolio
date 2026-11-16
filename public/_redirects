@@ -2,3 +2,5 @@
 /api/contact       /.netlify/functions/contact        200
 /owner             /owner.html                         200
 /admin             /owner.html                         200
+
+/api/project-draft   /.netlify/functions/project-draft  200

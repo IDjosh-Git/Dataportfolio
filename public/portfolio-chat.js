@@ -4,7 +4,7 @@
  const launcher=$('aiLauncher'),panel=$('aiWindow'),close=$('aiClose'),stream=$('aiStream'),input=$('aiInput'),form=$('aiForm'),send=$('aiSend'),mode=$('aiMode');
  if(!launcher||!panel||!stream||!input||!form)return;
 
- // Keep both entry fields auto-growing inside horizontal, touch-friendly send rows.
+ // Keep the single message composer auto-growing inside its touch-friendly send row.
  // Cap their height to preserve the visible conversation when the keyboard opens.
  function autoSizeQuestion(field){
   if(!field)return;
@@ -53,74 +53,7 @@
  }
 
 
- const QUESTION_LIBRARY=[
-  {category:'About',popular:true,text:'What does the portfolio owner do?'},
-  {category:'About',popular:true,text:'Tell me about the portfolio owner’s professional background.'},
-  {category:'About',text:'What professional title is listed on the portfolio?'},
-  {category:'About',text:'What industries has the portfolio owner worked across?'},
-  {category:'About',text:'What certifications are listed on the portfolio?'},
-  {category:'About',text:'What education is listed on the portfolio?'},
-  {category:'About',text:'What makes the portfolio owner’s analytics approach different?'},
-  {category:'About',text:'What are the portfolio owner’s strongest analytics capabilities?'},
 
-  {category:'Projects',popular:true,text:'Which Power BI projects has the portfolio owner published?'},
-  {category:'Projects',popular:true,text:'Show me projects that demonstrate dashboard design.'},
-  {category:'Projects',text:'Which project demonstrates sales analysis?'},
-  {category:'Projects',text:'Which project demonstrates logistics or operations analytics?'},
-  {category:'Projects',text:'Which projects use DAX and semantic modeling?'},
-  {category:'Projects',text:'What business problems do the published projects solve?'},
-  {category:'Projects',text:'Summarize the most relevant projects for an executive audience.'},
-  {category:'Projects',text:'Which project should I review if I need a similar dashboard?'},
-
-  {category:'Power BI',popular:true,text:'How would you approach building a Power BI dashboard from scratch?'},
-  {category:'Power BI',popular:true,text:'How do you design a strong Power BI semantic model?'},
-  {category:'Power BI',text:'What is the difference between a DAX measure and a calculated column?'},
-  {category:'Power BI',text:'How do you create reliable KPIs in Power BI?'},
-  {category:'Power BI',text:'How do you improve a slow Power BI report?'},
-  {category:'Power BI',text:'How should a star schema be structured in Power BI?'},
-  {category:'Power BI',text:'How do you handle time intelligence in DAX?'},
-  {category:'Power BI',text:'How do you validate DAX measures before publishing a report?'},
-  {category:'Power BI',text:'How do you design a Power BI dashboard for executives?'},
-  {category:'Power BI',text:'How do you make a Power BI report easier to navigate?'},
-
-  {category:'Data prep',popular:true,text:'How do you clean messy data with Power Query?'},
-  {category:'Data prep',text:'How do you combine many Excel files with Power Query?'},
-  {category:'Data prep',text:'How do you handle duplicates and missing values before reporting?'},
-  {category:'Data prep',text:'How would SQL fit into a Power BI reporting solution?'},
-  {category:'Data prep',text:'When should I use Excel instead of Power BI?'},
-  {category:'Data prep',text:'How do you decide the grain of a fact table?'},
-  {category:'Data prep',text:'How do you avoid many-to-many relationship problems?'},
-  {category:'Data prep',text:'How do you prepare a date table for reporting?'},
-  {category:'Data prep',text:'What checks should be done before loading data into a dashboard?'},
-  {category:'Data prep',text:'How do you make data-cleaning steps repeatable?'},
-
-  {category:'Analytics',popular:true,text:'How do you turn dashboard numbers into business insights?'},
-  {category:'Analytics',text:'How do you gather requirements for an analytics project?'},
-  {category:'Analytics',text:'How do you choose the right KPIs for a dashboard?'},
-  {category:'Analytics',text:'How do you validate that dashboard numbers are correct?'},
-  {category:'Analytics',text:'What makes an executive dashboard effective?'},
-  {category:'Analytics',text:'How do you tell a clear story with data?'},
-  {category:'Analytics',text:'How do you balance visual design and analytical accuracy?'},
-  {category:'Analytics',text:'What should be included in a good dashboard handover?'},
-
-  {category:'Services',popular:true,text:'What services can I hire the portfolio owner for?'},
-  {category:'Services',popular:true,text:'Can the portfolio owner redesign or improve an existing Power BI dashboard?'},
-  {category:'Services',text:'Can the portfolio owner help improve DAX measures and model performance?'},
-  {category:'Services',text:'Can the portfolio owner build a dashboard from Excel or SQL data?'},
-  {category:'Services',text:'Can the portfolio owner create executive and operational reporting?'},
-  {category:'Services',text:'What should I prepare before requesting a dashboard project?'},
-  {category:'Services',text:'How can I request a project quote?'},
-  {category:'Services',popular:true,text:'How can I contact the portfolio owner?'},
-
-  {category:'Learning',popular:true,text:'What can I learn from the portfolio owner’s YouTube section?'},
-  {category:'Learning',text:'What should a beginner learn first in Power BI?'},
-  {category:'Learning',text:'What should I learn after basic Power BI?'},
-  {category:'Learning',text:'How can I practice DAX effectively?'},
-  {category:'Learning',text:'What is a good learning path for data analysis?'},
-  {category:'Learning',text:'How can I practice dashboard design with portfolio projects?'},
-  {category:'Learning',text:'What topics should I study to become better at data storytelling?'},
-  {category:'Learning',text:'Where can I see the portfolio owner’s tutorials and video content?'}
- ];
 
 
  function bubble(message,who){
@@ -351,7 +284,6 @@
   const q=String(question||'').trim();
   if(!q){
    note('Please enter a question before sending.');
-   if(inlineStatus)inlineStatus.textContent='Enter a question before sending.';
    return;
   }
   if(q.length>800){
@@ -359,7 +291,6 @@
    return;
   }
   open();busy=true;send.disabled=true;input.disabled=true;input.value='';autoSizeQuestion(input);bubble(q,'user');
-  if(inlineStatus)inlineStatus.textContent='Generating an answer…';
   // Availability dot continues to show the last known service status.
   const reply=bubble('Thinking through that…','bot');reply.classList.add('pending');
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),31000);
@@ -370,14 +301,12 @@
    history.push({role:'user',content:q},{role:'assistant',content:result.answer});
    if(history.length>12)history.splice(0,history.length-12);
    setAvailability('active','AI service available');
-   if(inlineStatus)inlineStatus.textContent='Answer received';
   }catch(err){
    // Preserve the useful local knowledge base without presenting it as an AI response.
    const answer=guide(q);
    window.PortfolioAIFormatting.render(reply,answer);
    note('Portfolio knowledge-base answer · Free AI unavailable: '+(err?.message||'Please retry.'));
    setAvailability('inactive','AI service unavailable; portfolio guide available');
-   if(inlineStatus)inlineStatus.textContent='Live AI unavailable; a knowledge-base answer is shown.';
    if(!['not_configured','rate_limited','free_quota_exhausted','free_tier_unavailable','empty_question','too_long'].includes(err?.code)){
     const retry=document.createElement('button');retry.type='button';retry.className='ai-retry-button';
     retry.textContent='Retry with AI';retry.addEventListener('click',()=>{retry.remove();ask(q);});
@@ -390,82 +319,23 @@
   }
  }
 
- function attachAutocomplete(field, list){
-  if(!field||!list)return;
-  let active=-1,results=[];
-  field.setAttribute('aria-autocomplete','list');
-  field.setAttribute('aria-controls',list.id);
-  const close=()=>{list.hidden=true;list.replaceChildren();field.removeAttribute('aria-activedescendant');active=-1;};
-  const match=query=>{
-   const words=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-   if(!words.length)return [];
-   return QUESTION_LIBRARY.map((item,i)=>({...item,i})).filter(item=>words.every(w=>(item.text+' '+item.category).toLocaleLowerCase().includes(w))).sort((a,b)=>(Number(b.popular)-Number(a.popular))||(a.text.length-b.text.length)).slice(0,5);
-  };
-  function highlight(){
-   [...list.children].forEach((el,i)=>{el.setAttribute('aria-selected',String(i===active));if(i===active)field.setAttribute('aria-activedescendant',el.id);});
-   if(active<0)field.removeAttribute('aria-activedescendant');
-  }
-  function draw(){
-   results=match(field.value);active=-1;
-   if(!results.length){close();return;}
-   list.replaceChildren(...results.map((item,i)=>{
-    const b=document.createElement('button');b.type='button';b.className='ai-auto-option';b.id=list.id+'-option-'+i;b.setAttribute('role','option');b.setAttribute('aria-selected','false');
-    const icon=document.createElement('span');icon.className='ai-auto-icon';icon.setAttribute('aria-hidden','true');icon.textContent='↗';
-    const content=document.createElement('span');content.className='ai-auto-text';content.textContent=item.text;
-    const category=document.createElement('small');category.textContent=item.category;
-    b.append(icon,content,category);
-    b.addEventListener('mousedown',e=>e.preventDefault());
-    b.addEventListener('click',()=>{field.value=item.text;field.dispatchEvent(new Event('input',{bubbles:true}));close();field.focus();});
-    return b;
-   }));list.hidden=false;
-  }
-  field.addEventListener('input',draw);
-  field.addEventListener('keydown',e=>{
-   if(list.hidden)return;
-   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+results.length)%results.length;highlight();}
-   else if(e.key==='Escape'){e.preventDefault();close();}
-   else if(e.key==='Tab'){close();}
-   else if(e.key==='Enter'&&active>=0){e.preventDefault();field.value=results[active].text;field.dispatchEvent(new Event('input',{bubbles:true}));close();}
-  });
-  field.addEventListener('blur',()=>setTimeout(()=>{if(!list.contains(document.activeElement))close();},130));
-  return close;
- }
 
- // The large page composer and floating chat window both use the same answer engine.
- const inlineForm=$('aiInlineForm'),inlineInput=$('aiInlineInput'),inlineStatus=$('aiInlineStatus');
- function submitInline(){
-   if(!inlineInput||busy)return;
-   const question=inlineInput.value.trim();
-   if(!question){if(inlineStatus)inlineStatus.textContent='Enter a question before sending.';inlineInput.focus();return;}
-   inlineInput.value='';
-   autoSizeQuestion(inlineInput);
-   ask(question);
- }
- inlineForm?.addEventListener('submit',event=>{event.preventDefault();submitInline();});
- inlineInput?.addEventListener('keydown',event=>{
-   if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();submitInline();}
- });
  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(input.value);}});
  document.querySelectorAll('[data-ai-prompt]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.aiPrompt)));
  $('aiOpenSection')?.addEventListener('click',open);
  document.querySelectorAll('[data-ai-open]').forEach(b=>b.addEventListener('click',open));
  installAutoSizing(input);
- installAutoSizing(inlineInput);
  window.visualViewport?.addEventListener('resize',()=>autoSizeQuestion(input));
- attachAutocomplete(inlineInput,$('aiInlineAutocomplete'));
 
  bubble(WELCOME_NOTE,'bot');
 
  // Never block the visitor while checking whether a private AI endpoint is deployed.
  setAvailability('checking','Checking AI availability');
- if(inlineStatus)inlineStatus.textContent='Checking free AI…';
  window.PortfolioAI.status().then(data=>{
   const available=Boolean(data?.aiEnabled);
   setAvailability(available?'active':'inactive',available?'AI service configured':'AI service not configured; portfolio guide available');
-  if(inlineStatus)inlineStatus.textContent=available?'Free AI configured':'Portfolio guide available · Free AI not configured';
  }).catch(()=>{
   setAvailability('inactive','AI status unavailable; portfolio guide available');
-  if(inlineStatus)inlineStatus.textContent='Portfolio guide available · AI status unavailable';
  });
 })();

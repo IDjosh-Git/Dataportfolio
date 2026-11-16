@@ -9,18 +9,16 @@ test('AI greeting is brief and reused after clearing history',()=>{
  assert.equal((js.match(/bubble\(WELCOME_NOTE,'bot'\)/g)||[]).length,2);
  assert.doesNotMatch(js,/Welcome! Ask me about the portfolio owner’s work, projects/);
 });
-test('floating panel has no suggested-question strip or autocomplete',()=>{
- assert.doesNotMatch(html,/id="aiSuggestionRow"|id="aiChatAutocomplete"/);
+test('single floating panel contains no secondary composer or autocomplete',()=>{
+ assert.doesNotMatch(html,/id="aiSuggestionRow"|id="aiChatAutocomplete"|id="aiInlineAutocomplete"|id="aiInlineForm"/);
  assert.doesNotMatch(js,/attachAutocomplete\(input|quickQuestions|aiSuggestionRow/);
- assert.match(html,/id="aiInlineAutocomplete"/);
+ assert.match(html,/id="aiLauncher"/);
+ assert.match(html,/id="aiOpenSection"/);
 });
-test('both send controls share a row with text entry and use 9:1 tracks with accessible touch minimum',()=>{
- assert.match(html,/class="ai-inline-composer-row">[\s\S]*?id="aiInlineInput"[\s\S]*?id="aiInlineSend"/);
- assert.match(html,/id="aiInlineSend" aria-label="Send question"/);
+test('floating composer uses accessible 9:1 layout and auto-grow behavior',()=>{
+ assert.match(html,/id="aiInput"[^>]*rows="1"/);
+ assert.match(html,/id="aiSend" type="submit"/);
  assert.match(css,/\.ai-window \.ai-compose \{[\s\S]*?grid-template-columns: minmax\(0, 9fr\) minmax\(44px, 1fr\)/);
- assert.match(css,/#ai \.ai-inline-composer-row \{[\s\S]*?grid-template-columns: minmax\(0, 9fr\) minmax\(44px, 1fr\)/);
  assert.match(css,/\.ai-window \.ai-compose \.ai-send \{[\s\S]*?height: 100% !important/);
- assert.match(css,/\.ai-inline-composer-row \.ai-inline-send \{[\s\S]*?height: 100% !important/);
  assert.match(js,/installAutoSizing\(input\)/);
- assert.match(js,/installAutoSizing\(inlineInput\)/);
 });

@@ -51,8 +51,8 @@ test('background data messages stay inline and do not cause delayed mobile popup
 // matching DOM on this page. Keep its required palette/contrast foundation.
 test('build includes only page-relevant shared design layers',()=>{
  const manifest=JSON.parse(readFileSync('styles/manifest.json','utf8'));
- assert.deepEqual(manifest.bundle_layers['portfolio-owner.css'],['portfolio-v24-premium-system.css','portfolio-v40-studio-system.css']);
- assert.equal(manifest.bundle_layers['portfolio-home.css'].length,4);
+ assert.deepEqual(manifest.bundle_layers['portfolio-owner.css'],['portfolio-v24-premium-system.css','portfolio-v40-studio-system.css','portfolio-v42-branding.css','portfolio-v45-calm-surfaces.css','portfolio-v47-responsive-experience.css','portfolio-v48-project-impact.css','portfolio-v49-ai-studio.css']);
+ assert.equal(manifest.bundle_layers['portfolio-home.css'].length,7);
  const studio=readFileSync('public/portfolio-owner.css','utf8');
  const homepage=readFileSync('public/portfolio-home.css','utf8');
  assert.doesNotMatch(studio,/main #projects \.project-toolbar/);

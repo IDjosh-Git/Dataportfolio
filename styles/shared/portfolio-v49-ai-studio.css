@@ -1,0 +1,40 @@
+/* V49: verified, theme-aware AI assistance inside the existing Studio form. */
+#adminPanel .ai-draft-box{grid-column:1/-1;display:grid;gap:20px;padding:clamp(18px,2.6vw,30px);min-width:0;border-radius:22px;border:1px solid var(--site-line);background:color-mix(in srgb,var(--site-panel) 92%,var(--site-accent) 8%);box-shadow:0 8px 25px rgb(var(--site-shadow-rgb)/.035)}
+#adminPanel .ai-draft-title{display:flex;gap:16px;align-items:flex-start;min-width:0}
+#adminPanel .ai-draft-spark{display:grid;place-items:center;flex:none;width:49px;height:49px;border-radius:15px;background:var(--site-panel-2);color:var(--site-accent);font-size:1.55rem}
+#adminPanel .ai-draft-title h3{margin:5px 0 6px;color:var(--site-ink);font:750 clamp(1.45rem,2.5vw,1.95rem)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+#adminPanel .ai-draft-title p,#adminPanel .ai-draft-form-heading p{color:var(--site-copy);font-size:.9rem;line-height:1.6;margin:0}
+#adminPanel .ai-draft-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#adminPanel .ai-draft-grid>label{min-width:0}
+#adminPanel #aiDraftFiles{width:100%;min-height:55px;padding:11px 12px;background:var(--site-field);color:var(--site-ink);border:1px dashed var(--site-line-strong);border-radius:12px}
+#adminPanel #aiDraftFiles::file-selector-button{font:inherit;font-weight:700;min-height:38px;padding:7px 12px;margin-right:12px;border-radius:9px;border:1px solid var(--site-line);color:var(--site-ink);background:var(--site-panel-2);cursor:pointer}
+#adminPanel #aiDraftContext{min-height:76px;font-size:16px}
+#adminPanel .ai-draft-consent{display:flex!important;flex-direction:row;align-items:flex-start;gap:12px;border:1px solid var(--site-line);padding:14px;border-radius:12px;background:var(--site-panel-2)}
+#adminPanel .ai-draft-consent input{flex:0 0 19px;width:19px;height:19px;min-height:19px;margin:2px 0 0;accent-color:var(--site-accent)}
+#adminPanel .ai-draft-consent span{margin:0!important;font-size:.82rem!important;line-height:1.6;color:var(--site-copy)!important;font-weight:500!important}
+#adminPanel .ai-draft-actions{display:flex;flex-wrap:wrap;gap:12px}
+#adminPanel .ai-draft-actions button{min-height:44px;min-width:0}
+#adminPanel .ai-draft-status{color:var(--site-muted);margin:0;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
+#adminPanel .ai-draft-status[data-state="error"]{color:var(--admin-error,#bf4558)}
+#adminPanel .ai-draft-status[data-state="success"]{color:var(--site-ink)}
+#adminPanel .ai-draft-status[data-state="warn"]{color:var(--site-ink);font-weight:650}
+#adminPanel .ai-draft-review{border-top:1px solid var(--site-line);padding-top:21px;min-width:0}
+#adminPanel .ai-draft-review-title{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#adminPanel .ai-draft-review-title h4{color:var(--site-ink);font-size:1.13rem;margin:0}
+#adminPanel .ai-draft-review-title button{min-height:44px}
+#adminPanel .ai-draft-suggestions{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:17px}
+#adminPanel .ai-draft-field{min-width:0;border:1px solid var(--site-line);border-radius:14px;padding:clamp(13px,2vw,20px);background:var(--site-panel)}
+#adminPanel .ai-draft-field-top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#adminPanel .ai-draft-field-top strong{color:var(--site-ink);font-size:.94rem}
+#adminPanel .ai-draft-field-actions{display:flex;flex-wrap:wrap;gap:8px}
+#adminPanel .ai-draft-field-actions button{min-height:44px;padding:10px 12px;font-size:.79rem}
+#adminPanel .ai-draft-regenerate{border-radius:10px;border:1px solid var(--site-line-strong);background:var(--site-panel-2);color:var(--site-ink);font:650 .79rem Inter,sans-serif;cursor:pointer}
+#adminPanel .ai-draft-field-copy{color:var(--site-copy);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:13px 0;font-size:.89rem}
+#adminPanel .ai-draft-field-sources{border-left:2px solid var(--site-line-strong);padding-left:12px}
+#adminPanel .ai-draft-field-sources p,#adminPanel .ai-draft-no-source{color:var(--site-muted);font-size:.77rem;margin:4px 0;line-height:1.55;overflow-wrap:anywhere}
+#adminPanel .ai-draft-warnings{padding:14px 18px 14px 33px;margin:17px 0 0;border:1px solid var(--site-line);border-radius:12px;background:var(--site-panel-2);color:var(--site-copy);font-size:.83rem;line-height:1.6}
+#adminPanel .ai-draft-form-heading{padding-top:13px;border-top:1px solid var(--site-line);margin-top:5px}
+#adminPanel .ai-draft-form-heading h3{font:750 clamp(1.35rem,2.2vw,1.75rem)/1.24 'Space Grotesk',sans-serif;margin:5px 0 7px;color:var(--site-ink)}
+#adminPanel :is(.ai-draft-box button,.ai-draft-box input,.ai-draft-box textarea):focus-visible{outline:3px solid var(--site-accent);outline-offset:3px}
+@media(max-width:650px){#adminPanel .ai-draft-box{padding:17px;gap:16px;border-radius:18px}#adminPanel .ai-draft-title{gap:12px}#adminPanel .ai-draft-spark{width:42px;height:42px}#adminPanel .ai-draft-actions{display:grid;grid-template-columns:minmax(0,1fr)}#adminPanel .ai-draft-actions button{width:100%}#adminPanel .ai-draft-review-title{align-items:stretch}#adminPanel .ai-draft-review-title button{width:100%}#adminPanel .ai-draft-field-actions{width:100%}#adminPanel .ai-draft-field-actions button{flex:1 1 130px}#adminPanel .ai-draft-field{padding:13px}#adminPanel .ai-draft-consent{padding:12px}}
+@media(prefers-reduced-motion:reduce){#adminPanel .ai-draft-box *{scroll-behavior:auto}}

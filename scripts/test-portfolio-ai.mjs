@@ -119,7 +119,7 @@ test('per-instance requests are throttled with Retry-After; IP is not sent to pr
  assert.ok(!JSON.stringify(records.payload).includes('198.51.100.32'));
 });
 test('public browser assets do not embed server secrets',()=>{
- for(const filename of ['portfolio-chat.js','portfolio-ai-api.js','portfolio-qa.js','questions-ai.js']){
+ for(const filename of ['portfolio-chat.js','portfolio-ai-api.js','portfolio-qa.js']){
   const content=readFileSync(new URL('../public/'+filename,import.meta.url),'utf8');
   assert.ok(!content.includes('MOCK_TEST_KEY'));
   assert.ok(!/process\.env\.(?:OPENAI_API_KEY|OPENAI_MODEL|GROQ_API_KEY)/.test(content));

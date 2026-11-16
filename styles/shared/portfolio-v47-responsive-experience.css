@@ -1,0 +1,135 @@
+/* V47 — One assistant, concise FAQ, learning gallery, one contact pathway.
+   Final layer intentionally uses existing semantic tokens for all nine palettes. */
+html[data-palette][data-theme] body:not(.owner-body) main #ai.v47-ai-section {
+  padding-block:clamp(65px,8vw,110px)!important;
+  background:var(--v45-quiet-surface,var(--site-bg-2))!important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-card {
+  width:min(100%,1020px);margin-inline:auto;display:grid;grid-template-columns:auto minmax(0,1fr);
+  align-items:start;gap:clamp(16px,3vw,36px);padding:clamp(25px,4.5vw,57px);
+  border:1px solid var(--v45-soft-rule,var(--site-line));border-radius:clamp(20px,2.5vw,32px);
+  background:var(--site-panel);box-shadow:var(--v45-card-shadow,0 6px 20px rgb(var(--site-shadow-rgb) / .05));
+  min-width:0;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-icon {
+  display:grid;place-items:center;width:clamp(48px,6vw,72px);height:clamp(48px,6vw,72px);
+  border-radius:20px;background:var(--site-panel-2);color:var(--site-accent);font-size:clamp(26px,3.3vw,40px);
+}
+html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-copy {min-width:0;max-width:760px}
+html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-copy h2 {
+  margin:12px 0 14px;color:var(--site-ink);font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(2rem,3.8vw,3.55rem);line-height:1.12;letter-spacing:-.048em;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-copy h2 em {font-style:normal;color:var(--site-accent)}
+html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-copy p {max-width:61ch;color:var(--site-copy);line-height:1.72;margin:0 0 25px;font-size:clamp(.95rem,1.25vw,1.08rem)}
+html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-actions {display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;min-width:0}
+html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-actions :is(button,a) {min-height:44px;display:inline-flex;align-items:center;justify-content:center;max-width:100%;text-decoration:none}
+html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-actions .qa-directory-link {color:var(--site-accent);font-weight:650}
+/* Featured tutorial plus a single responsive video grid: no carousel or secondary queue. */
+html[data-palette][data-theme] body:not(.owner-body) main #youtube.cinema-showcase {
+  padding-block:clamp(72px,9vw,112px)!important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-topline {margin-bottom:20px}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-heading {margin-bottom:clamp(25px,3.5vw,44px)}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-heading__copy p {max-width:54ch}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube :is(.cinema-aura,.cinema-heading__counter,.cinema-library__serial,.cinema-library__note,.cinema-solo-note,.cinema-queue,.cinema-filmstrip-footer) {display:none!important}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-stage {margin-bottom:clamp(34px,4vw,56px)!important}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-stage__layout {display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-width:1120px}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-feature__button {min-height:clamp(280px,45vw,540px)!important}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-library__heading {margin-bottom:18px}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-tools {gap:12px 18px;flex-wrap:wrap}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-search {min-height:44px}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-filters button {min-height:44px}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-feed {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(14px,1.7vw,23px);overflow:visible!important}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-tile {min-width:0;max-width:none}
+html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-bottomline {border-top:1px solid var(--v45-soft-rule,var(--site-line))}
+/* Combined contact area; hero, direct links and message form share a single visual hierarchy. */
+html[data-palette][data-theme] body:not(.owner-body) main #contact.v47-contact-section {padding-block:clamp(72px,9vw,120px)!important}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-layout {
+  display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(22px,4.4vw,72px);align-items:start;min-width:0;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-intro {
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  min-width:0;padding:clamp(16px,2vw,26px) 0!important;margin:0!important;border:0!important;
+  box-shadow:none!important;background:none!important;background-image:none!important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-intro h2 {
+  color:var(--site-ink);font-size:clamp(2.2rem,4vw,4.15rem);line-height:1.08;letter-spacing:-.055em;margin:14px 0 18px;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-intro>p {color:var(--site-copy);line-height:1.8;max-width:46ch;margin:0 0 27px}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-options {display:grid;width:100%;grid-template-columns:1fr;gap:10px;min-width:0}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option {
+  display:flex;align-items:center;gap:14px;min-height:64px;padding:13px 17px;min-width:0;
+  background:var(--site-panel);color:var(--site-ink);border:1px solid var(--v45-soft-rule,var(--site-line));border-radius:15px;text-decoration:none;
+  transition:border-color .15s,transform .15s;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option:hover {border-color:var(--site-accent);transform:translateY(-2px)}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option>.social-icon {width:22px;height:22px;color:var(--site-accent);flex:none}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option>span:nth-child(2) {display:grid;gap:4px;flex:1;min-width:0}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option strong {font-size:.95rem}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option small {color:var(--site-copy);font-size:.79rem;overflow-wrap:anywhere}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-copy-email {margin-top:12px;min-height:44px}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-form-panel {
+  display:block!important;min-width:0;padding:clamp(24px,3.2vw,42px)!important;margin:0!important;
+  border:1px solid var(--v45-soft-rule,var(--site-line))!important;border-radius:clamp(18px,2.2vw,28px)!important;
+  background:var(--site-panel)!important;box-shadow:var(--v45-card-shadow,none)!important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-form-panel .contact-form {min-width:0;max-width:none}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-form-panel .contact-form__intro h3 {font-size:clamp(1.55rem,2.2vw,2.2rem);line-height:1.15;letter-spacing:-.035em;color:var(--site-ink)}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-form-panel :is(input,textarea) {max-width:100%;font-size:16px}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-form-panel .contact-status {overflow-wrap:anywhere}
+/* FAQ stays useful when chat is offline, without duplicating the chat interface. */
+body.qa-page .v47-faq-cta .qa-ai-card {display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+body.qa-page .v47-faq-cta .qa-ai-intro {flex:1 1 300px}
+body.qa-page .v47-faq-cta-actions {display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+body.qa-page .v47-faq-cta-actions a {display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;padding:12px 18px;border-radius:12px;border:1px solid var(--site-line);color:var(--site-ink)}
+body.qa-page .v47-faq-cta-actions .v47-faq-main-link {background:var(--site-accent-2);color:var(--site-on-accent);border-color:var(--site-accent-2)}
+body.qa-page #qaCategories .qa-category {min-height:44px}
+/* Consistent fluid target sizes, text scaling, keyboard visibility and narrow viewports. */
+html[data-palette][data-theme] body:not(.owner-body) :is(.menu-btn,.public-mode-toggle,.ai-launcher,.ai-close,.ai-clear,.to-top,.footer-studio-icon,.quick-nav-trigger) {min-width:44px;min-height:44px}
+html[data-palette][data-theme] body:not(.owner-body) :is(.cinema-tile,.v47-ai-card,.v47-contact-form-panel) {min-width:0}
+@media(max-width:1023px){
+  html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-feed {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-layout {gap:22px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
+@media(max-width:800px){
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-layout {grid-template-columns:minmax(0,1fr);gap:20px}
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-intro {padding:0!important}
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option:last-child {grid-column:1/-1}
+}
+@media(max-width:599px){
+  html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-card {grid-template-columns:minmax(0,1fr);gap:13px;padding:24px 20px}
+  html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-icon {width:48px;height:48px;border-radius:15px}
+  html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-actions {flex-direction:column;align-items:stretch}
+  html[data-palette][data-theme] body:not(.owner-body) main #ai .v47-ai-actions :is(button,a) {width:100%}
+  html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-feed {grid-template-columns:minmax(0,1fr)!important}
+  html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-feature__button {min-height:clamp(280px,80vw,390px)!important}
+  html[data-palette][data-theme] body:not(.owner-body) main #youtube .cinema-tools__right {min-width:0}
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-options {grid-template-columns:minmax(0,1fr)}
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option:last-child {grid-column:auto}
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-form-panel {padding:24px 18px!important}
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-form-panel .contact-row {grid-template-columns:minmax(0,1fr)!important}
+  body.qa-page .v47-faq-cta-actions {width:100%}
+  body.qa-page .v47-faq-cta-actions a {flex:1 1 100%}
+}
+@media(max-width:360px){
+  html[data-palette][data-theme] body:not(.owner-body) main #youtube.cinema-showcase .cinema-shell {width:calc(100% - 26px)}
+  html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-intro h2 {font-size:clamp(2rem,9vw,2.6rem)}
+}
+@media(hover:none){html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option:hover {transform:none}}
+@media(prefers-reduced-motion:reduce){html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-option {transition:none}}
+/* Studio controls stay tappable; tables scroll independently instead of widening the page. */
+html[data-theme][data-palette] body.owner-body :is(.admin-top button,.admin-top a,[role="tab"],.theme-option,.admin-save-button) {min-height:44px}
+@media(max-width:800px){html[data-theme][data-palette] body.owner-body :is(.table-wrap,.admin-table-wrap,.admin-table-scroll) {max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}html[data-theme][data-palette] body.owner-body :is(input,textarea,select) {max-width:100%}}
+/* The AI link remains actionable while its fixed mobile launcher is hidden over contact. */
+html[data-palette][data-theme] body:not(.owner-body) main #contact .v47-contact-ai-link {
+  display:inline-flex;align-items:center;justify-content:flex-start;margin-top:10px;
+  padding:10px 0;min-height:44px;border:0;background:transparent;
+  color:var(--site-accent);font:inherit;font-weight:650;cursor:pointer;text-align:left;
+}
+@media(max-width:760px){
+  html[data-palette][data-theme] body.v47-contact-ai-inline:not(.owner-body) #aiLauncher.ai-launcher:not(.ai-launcher-docked) {
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  }
+}
