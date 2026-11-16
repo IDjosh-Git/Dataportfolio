@@ -94,36 +94,48 @@ test('fatal API-key errors stop subsequent sections and surface useful recovery 
 });
 async function browser(files,fetcher){
  const dom=new JSDOM(fs.readFileSync('public/owner.html','utf8'),{runScripts:'outside-only',url:'https://portfolio.example/owner.html'}),w=dom.window;
- w.File=File;w.AbortController=AbortController;w.fetch=fetcher;w.confirm=()=>true;
+ w.File=File;w.AbortController=AbortController;
+ w.fetch=(url,opts)=>{
+  const body=JSON.parse(opts.body);
+  if(body.mode==='preview')return Promise.resolve(Response.json({ok:true,preview:{text:'Verified project evidence',location:'Source',warnings:[],moreSections:false}}));
+  return fetcher(url,opts);
+ };
+ w.confirm=()=>true;
  w.supabaseClient={auth:{getSession:async()=>({data:{session:{access_token:'test',user:{id:'owner'}}}})}};
  await new Promise(r=>{if(w.document.readyState==='loading')w.document.addEventListener('DOMContentLoaded',r,{once:true});else r();});
  w.eval(fs.readFileSync('public/owner-project-draft.js','utf8'));w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
  Object.defineProperty(w.document.getElementById('aiDraftFiles'),'files',{value:files,configurable:true});w.document.getElementById('aiDraftConsent').checked=true;
- return {w,dom,click:()=>w.document.getElementById('aiDraftAnalyze').click(),done:async()=>{for(let i=0;i<500;i++){if(!w.document.getElementById('aiDraftAnalyze').disabled)return;await new Promise(r=>setTimeout(r,2));}assert.fail('analysis did not finish');}};
+ return {w,dom,click:async()=>{
+  w.document.getElementById('aiDraftAnalyze').click();
+  for(let i=0;i<500&&w.document.getElementById('aiDraftExtraction').hidden;i++)await new Promise(r=>setTimeout(r,2));
+  assert.equal(w.document.getElementById('aiDraftExtraction').hidden,false,'extraction preview did not open');
+  w.document.getElementById('aiDraftExtractionConfirmed').checked=true;
+  w.document.getElementById('aiDraftGenerate').click();
+ },done:async()=>{for(let i=0;i<500;i++){if(!w.document.getElementById('aiDraftAnalyze').disabled)return;await new Promise(r=>setTimeout(r,2));}assert.fail('analysis did not finish');}};
 }
 const section=(text,nextChunk=null,partial=false)=>({ok:true,partial,nextChunk,...draft(text),sources:[{index:1,name:'source'}]});
 test('browser retries failed files while retaining success, evidence mapping and manual form values',async()=>{
  const calls=[];let fail=true;
  const ui=await browser([new File(['one'],'one.txt'),new File(['two'],'two.txt')],async(_url,opts)=>{const b=JSON.parse(opts.body),name=b.files[0].name;calls.push(name);if(name==='two.txt'&&fail)return Response.json({error:'Quota unavailable'},{status:429});return Response.json(section(name));});
- ui.w.document.getElementById('projectSummary').value='Manual text';ui.click();await ui.done();assert.ok(ui.w.PortfolioProjectDraft.getLatest(),ui.w.document.getElementById('aiDraftStatus').textContent+' '+JSON.stringify(calls));assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,'one.txt');
- fail=false;ui.click();await ui.done();assert.deepEqual(calls,['one.txt','two.txt','two.txt']);const latest=ui.w.PortfolioProjectDraft.getLatest();assert.match(latest.suggestions.summary,/two.txt/);assert(latest.evidence.some(e=>e.source_index===2));assert.equal(ui.w.document.getElementById('projectSummary').value,'Manual text');ui.dom.window.close();
+ ui.w.document.getElementById('projectSummary').value='Manual text';await ui.click();await ui.done();assert.ok(ui.w.PortfolioProjectDraft.getLatest(),ui.w.document.getElementById('aiDraftStatus').textContent+' '+JSON.stringify(calls));assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,'one.txt');
+ fail=false;await ui.click();await ui.done();assert.deepEqual(calls,['one.txt','two.txt','two.txt']);const latest=ui.w.PortfolioProjectDraft.getLatest();assert.match(latest.suggestions.summary,/two.txt/);assert(latest.evidence.some(e=>e.source_index===2));assert.equal(ui.w.document.getElementById('projectSummary').value,'Manual text');ui.dom.window.close();
 });
 test('browser retains completed chunks and retries only missing sections after a network failure',async()=>{
  const calls=[];let fail=true;
  const ui=await browser([new File(['large'],'large.txt')],async(_url,opts)=>{const offset=JSON.parse(opts.body).chunkOffset;calls.push(offset);if(offset===1&&fail)throw Error('Network lost');return Response.json(section('Section '+offset,offset===0?1:null));});
- ui.click();await ui.done();assert.match(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,/Section 0/);
- fail=false;ui.click();await ui.done();assert.deepEqual(calls,[0,1,1]);assert.match(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,/Section 1/);ui.dom.window.close();
+ await ui.click();await ui.done();assert.match(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,/Section 0/);
+ fail=false;await ui.click();await ui.done();assert.deepEqual(calls,[0,1,1]);assert.match(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,/Section 1/);ui.dom.window.close();
 });
 test('reset during an in-flight response discards late suggestions',async()=>{
- let resolve;const ui=await browser([new File(['one'],'one.txt')],()=>new Promise(r=>resolve=r));ui.click();
+ let resolve;const ui=await browser([new File(['one'],'one.txt')],()=>new Promise(r=>resolve=r));await ui.click();
  for(let i=0;i<50&&!resolve;i++)await new Promise(r=>setTimeout(r,2));
  ui.w.document.getElementById('aiDraftClear').click();resolve(Response.json(section('Late result')));await ui.done();assert.equal(ui.w.PortfolioProjectDraft.getLatest(),null);assert.equal(ui.w.document.getElementById('aiDraftReview').hidden,true);ui.dom.window.close();
 });
 test('suggestion approval preserves replacement confirmation, draft reset and accepted-card removal across cached retries',async()=>{
- const ui=await browser([new File(['one'],'one.txt')],async()=>Response.json(section('Suggested summary')));ui.click();await ui.done();
+ const ui=await browser([new File(['one'],'one.txt')],async()=>Response.json(section('Suggested summary')));await ui.click();await ui.done();
  const target=ui.w.document.getElementById('projectSummary'),published=ui.w.document.getElementById('projectPublished');target.value='Manual text';published.checked=true;
  const use=()=>ui.w.document.querySelector('#aiDraftSuggestions .ai-draft-field-actions button').click();
  ui.w.confirm=()=>false;use();assert.equal(target.value,'Manual text');assert.equal(published.checked,true);
  ui.w.confirm=()=>true;use();assert.equal(target.value,'Suggested summary');assert.equal(published.checked,false);assert.equal(ui.w.document.querySelectorAll('#aiDraftSuggestions .ai-draft-field').length,0);
- ui.click();await ui.done();assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,undefined);ui.dom.window.close();
+ await ui.click();await ui.done();assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,undefined);ui.dom.window.close();
 });
