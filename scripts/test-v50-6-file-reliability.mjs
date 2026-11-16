@@ -151,6 +151,6 @@ test('suggestion approval preserves replacement confirmation, draft reset and ac
  const target=ui.w.document.getElementById('projectSummary'),published=ui.w.document.getElementById('projectPublished');target.value='Manual text';published.checked=true;
  const use=()=>{const button=ui.w.document.querySelector('#aiDraftSuggestions .ai-draft-field-actions button');assert.ok(button,'Expected a Use suggestion button after successful analysis; check mock fileResults and UI workflow');button.click();};
  ui.w.confirm=()=>false;use();assert.equal(target.value,'Manual text');assert.equal(published.checked,true);
- ui.w.confirm=()=>true;use();assert.equal(target.value,'Suggested summary');assert.equal(published.checked,false);assert.equal(ui.w.document.querySelectorAll('#aiDraftSuggestions .ai-draft-field').length,0);
+ ui.w.confirm=()=>true;use();assert.equal(target.value,'Suggested summary');assert.equal(published.checked,false);assert.equal(ui.w.document.querySelectorAll('#aiDraftSuggestions .ai-draft-field-actions').length,0);assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,undefined);
  await ui.click();await ui.done();assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,undefined);ui.dom.window.close();
 });
