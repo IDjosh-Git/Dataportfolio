@@ -7,6 +7,7 @@
  const labels={title:'Project title',category:'Category',summary:'Short summary',description:'Detailed description',tools:'Tools used',project_date:'Project month',problem:'Business problem',objectives:'Objectives',role:'Your contribution',data_sources:'Data and provenance',approach:'Approach',solution:'Solution',impact:'Results and impact',evidence:'Supporting evidence',limitations:'Limitations',learnings:'Key learnings',project_url:'Project link',client_name:'Client name',client_role:'Client role',client_company:'Client company',client_quote:'Client testimonial (verbatim only)'};
  const groups=[['overview','Project Overview',['title','category','summary','project_date','description','problem','objectives']],['execution','Execution',['tools','role','data_sources','approach','solution']],['results','Results & Impact',['impact','evidence','limitations','learnings']],['media','Media & Links',['project_url']],['feedback','Client Feedback',['client_name','client_role','client_company','client_quote']]];
  let latest=null,busy=false,controller=null,run=0,reviewedText=null;
+ const rejected=new Set();
  const cache=new Map();
  const mimeByExt={pdf:"application/pdf",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",csv:"text/csv",txt:"text/plain",md:"text/markdown"};
  const fileMime=f=>mimeByExt[f.name.split(".").pop().toLowerCase()]||f.type;
@@ -74,6 +75,7 @@
   if(!latest?.suggestions||!keys.includes(field))return;
   const target=inputFor(field);if(!target)return;
   const value=latest.suggestions[field]||'';if(!value)return;
+  rejected.delete(field);
   if(target.value.trim()&&target.value.trim()!==value&&!replace){
    status(`${labels[field]} already contains manual content; choose Use suggestion and confirm replacement if you want to overwrite it.`,'warn');return;
   }
@@ -105,9 +107,12 @@
    const item=el('article','ai-draft-field');const top=el('div','ai-draft-field-top');
    top.append(el('strong','',labels[field]));const actions=el('div','ai-draft-field-actions');
    const use=el('button','btn btn-secondary','Use suggestion');use.type='button';use.addEventListener('click',()=>useField(field,true));actions.append(use);
+   const reject=el('button','btn btn-secondary','Reject');reject.type='button';reject.addEventListener('click',()=>{rejected.add(field);delete latest.suggestions[field];showSuggestions();status(`${labels[field]} suggestion rejected. Your form remains unchanged.`,'info');});actions.append(reject);
    const regen=el('button','ai-draft-regenerate','Regenerate');regen.type='button';regen.title=`Regenerate only ${labels[field]}`;regen.addEventListener('click',()=>analyze(field));actions.append(regen);
    top.append(actions);item.append(top);
-   if(field==='description'){const formatted=el('div','ai-draft-field-copy project-narrative-formatted');window.ProjectNarrativeFormat?.render(formatted,value);item.append(formatted);}else item.append(el('p','ai-draft-field-copy',value));
+   const editor=el('textarea','ai-draft-suggestion-editor');editor.value=value;editor.rows=['description','solution','approach','impact','problem'].includes(field)?8:4;editor.setAttribute('aria-label',`Edit AI suggestion for ${labels[field]}`);
+   editor.addEventListener('input',()=>{latest.suggestions[field]=editor.value;});
+   item.append(editor);
    if(citations.length){const sources=el('details','ai-draft-field-sources');sources.append(el('summary','','Source evidence'));for(const c of citations){
     const statusName=c.status==='supported'?'Source indicated':c.status==='inferred'?'Inferred—verify':'Not found';
     const src=latest.sources?.find(s=>s.index===c.source_index)?.name||`Source ${c.source_index}`;
@@ -118,7 +123,16 @@
   }
   $('aiDraftReviewHeading').textContent=`Review suggestions · ${available} pending`;
   $('aiDraftApplyEmpty').disabled=!available||busy;
-  if(!available)list.append(el('p','muted-note','No pending suggestions. Applied suggestions are in the editable fields below. If narrative fields are empty, regenerate those fields individually or analyse the source again.'));
+  if(!available)list.append(el('p','muted-note','No pending suggestions. Accepted suggestions are in the editable form. Fields without source support need your input.'));
+  if(latest){
+   const missing=keys.filter(field=>!String(suggestions[field]||'').trim()&&!String(inputFor(field)?.value||'').trim());
+   if(missing.length){const details=el('details','ai-draft-group');details.append(el('summary','',`Needs your input · ${missing.length} fields`));
+    details.append(el('p','muted-note','AI did not find sufficient verified evidence for these fields. You can enter them manually or regenerate one field. No facts will be invented.'));
+    for(const field of missing){const row=el('div','ai-draft-field');row.append(el('strong','',labels[field]));row.append(el('span','muted-note',rejected.has(field)?' · Suggestion rejected':' · Not supported by uploaded evidence'));
+     const regen=el('button','ai-draft-regenerate','Try AI again');regen.type='button';regen.disabled=busy;regen.addEventListener('click',()=>{rejected.delete(field);analyze(field);});row.append(regen);details.append(row);}
+    list.append(details);
+   }
+  }
   if(latest&&!['summary','description','solution'].every(f=>String(inputFor(f)?.value||latest.suggestions?.[f]||'').trim())){const missing=['summary','description','solution'].filter(f=>!String(inputFor(f)?.value||latest.suggestions?.[f]||'').trim());const note=el('p','ai-draft-no-source',`Narrative still missing: ${missing.map(f=>labels[f]).join(', ')}. Use Regenerate narrative below to request each missing field.`);list.append(note);const retry=el('button','btn btn-secondary','Regenerate missing narrative');retry.type='button';retry.disabled=busy;retry.addEventListener('click',()=>regenerateNarrative());list.append(retry);}
   const warnings=$('aiDraftWarnings');warnings.replaceChildren();for(const warning of latest.warnings||[])warnings.append(el('li','',warning));
   warnings.hidden=!warnings.children.length;
@@ -230,14 +244,15 @@
   if(!['summary','description','solution'].some(f=>String(inputFor(f)?.value||latest?.suggestions?.[f]||'').trim()))status('The source did not support narrative suggestions. Review the extracted text or add documented project context.','warn');
  }
 
- function reset(){reviewedText=null;$('aiDraftExtraction').hidden=true;$('aiDraftExtractionConfirmed').checked=false;run++;if(controller)controller.abort();cache.clear();latest=null;$('aiDraftReview').hidden=true;$('aiDraftSuggestions').replaceChildren();$('aiDraftWarnings').replaceChildren();$('aiDraftFiles').value='';$('aiDraftContext').value='';$('aiDraftConsent').checked=false;status('Select files to begin. Large files are held temporarily in private storage and deleted after analysis.');}
+ function reset(){rejected.clear();reviewedText=null;$('aiDraftExtraction').hidden=true;$('aiDraftExtractionConfirmed').checked=false;run++;if(controller)controller.abort();cache.clear();latest=null;$('aiDraftReview').hidden=true;$('aiDraftSuggestions').replaceChildren();$('aiDraftWarnings').replaceChildren();$('aiDraftFiles').value='';$('aiDraftContext').value='';$('aiDraftConsent').checked=false;status('Select files to begin. Large files are held temporarily in private storage and deleted after analysis.');}
  document.addEventListener('DOMContentLoaded',()=>{
   if(!$('aiDraftAnalyze'))return;
   $('aiDraftAnalyze').addEventListener('click',preview);
   $('aiDraftGenerate').addEventListener('click',()=>{
    if(!$('aiDraftExtractionConfirmed').checked){status('Verify and confirm the extracted text before generating suggestions.','warn');return;}
    reviewedText=$('aiDraftExtractionText').value.slice(0,3400);
-   analyze().then(()=>regenerateNarrative());
+   rejected.clear();
+   analyze();
   });
   $('aiDraftApplyEmpty').addEventListener('click',()=>{
    if(!latest)return;
@@ -249,7 +264,13 @@
   $('projectForm').addEventListener('reset',()=>queueMicrotask(()=>{reset();}));
   window.addEventListener('portfolio-project-editor-reset',reset);
   $('aiDraftFiles').addEventListener('change',()=>{reviewedText=null;$('aiDraftExtraction').hidden=true;$('aiDraftExtractionConfirmed').checked=false;run++;if(controller)controller.abort();cache.clear();latest=null;$('aiDraftReview').hidden=true;const items=Array.from($('aiDraftFiles').files||[]);status(items.length?`${items.length} file(s) selected. Files stay on your device until you request analysis.`:'Select documents to begin.');});
-  $('projectPublished').addEventListener('change',()=>{if($('projectPublished').checked&&latest)status('Publishing AI-assisted content requires your own review and explicit confirmation of any impact claims.','warn');});
+  $('projectPublished').addEventListener('change',()=>{
+   if(!$('projectPublished').checked||!latest)return;
+   const pending=keys.filter(key=>String(latest.suggestions?.[key]||'').trim());
+   if(pending.length){$('projectPublished').checked=false;markReviewedInput($('projectPublished'));status(`Review or reject ${pending.length} pending AI suggestions before publishing. Save as draft until review is complete.`,'warn');return;}
+   if(!confirm('Have you reviewed every project field and checked all claims against the source documents?')){$('projectPublished').checked=false;markReviewedInput($('projectPublished'));return;}
+   status('Publication confirmed by the owner. Verify the preview before saving.','success');
+  });
  });
  window.PortfolioProjectDraft=Object.freeze({getLatest:()=>latest});
 })();
