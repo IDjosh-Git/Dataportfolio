@@ -124,3 +124,17 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Updated portal colour regression to verify a single source of truth.
 - The original structural styles and typography order are preserved.
 - Build/test verification depends on installing the project's locked Node 24 dependencies; do not treat missing local dependencies as passing tests.
+
+
+## V58.15 — Admin contrast cascade correction
+- Corrected the actual CSS build order: the private semantic admin colour contract now compiles after the legacy V55 skin.
+- Explicitly normalised KPI card backgrounds/text and sidebar labels/icons in both modes; replaced remaining legacy border colours in core admin surfaces with semantic tokens.
+- No public palette, backend, or navigation behaviour changes.
+
+
+## V58.16 — Final admin colour contract cleanup
+- Removed the duplicated colour-system layer from the owner bundle manifest; it is appended once, after the V55 structural skin, as the final private admin contract.
+- Replaced legacy V55 hard-coded KPI stripe, focus, active-nav and button-shadow colours with semantic tokens.
+- Added mode-aware KPI stripe and shadow tokens, and standardized navigation descendants, KPI labels, editor forms, modal labels and detached Theme Studio portal.
+- Preserved public palette isolation, the icon-only appearance toggle, premium dropdowns, mobile layout and the unified loader.
+- Retained structural styles and all existing test files; this is not a browser-verified audit of every screen.

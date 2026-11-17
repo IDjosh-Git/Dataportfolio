@@ -6,9 +6,12 @@ const layer='portfolio-v58-5-admin-colour-system.css';
 const css=fs.readFileSync('styles/shared/'+layer,'utf8');
 test('admin colour contract belongs only to owner bundle and preserves typography last',()=>{
   for(const [name,layers] of Object.entries(manifest.bundle_layers)){
-    assert.equal(layers.includes(layer),name==='portfolio-owner.css',name);
+    assert.equal(layers.includes(layer),false,`${name}: contract must be appended once after structural skin`);
   }
   assert.equal(manifest.bundle_layers['portfolio-owner.css'].at(-1),'portfolio-v50-2-typography.css');
+  const bundle=fs.readFileSync('public/portfolio-owner.css','utf8');
+  assert.equal((bundle.match(/--ad-kpi-blue:#2674c7/g)||[]).length,1);
+  assert.ok(bundle.indexOf('.studio-kpi::before') < bundle.indexOf('--ad-kpi-blue:#2674c7'));
 });
 test('admin light and dark modes use one semantic token family',()=>{
   for(const key of ['--ad-bg','--ad-surface','--ad-ink','--ad-copy','--ad-muted','--ad-line','--ad-accent','--ad-sidebar'])

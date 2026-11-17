@@ -54,25 +54,25 @@ html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-command
 }
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-command-title {color:var(--ad-accent);font-weight:800;letter-spacing:.11em;}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi::before {
-  content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#7357e8;
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--ad-accent);
 }
-html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi:nth-child(4n+2)::before{background:#3285f5}
-html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi:nth-child(4n+3)::before{background:#0d9e76}
-html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi:nth-child(4n+4)::before{background:#dc8a12}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi:nth-child(4n+2)::before{background:var(--ad-kpi-blue,#3285f5)}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi:nth-child(4n+3)::before{background:var(--ad-kpi-green,#0d9e76)}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi:nth-child(4n+4)::before{background:var(--ad-kpi-amber,#dc8a12)}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi .metric-value {color:var(--ad-ink);font-variant-numeric:tabular-nums;letter-spacing:-.035em;overflow-wrap:anywhere;}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi .metric-label {color:var(--ad-copy);font-weight:650;}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.btn,button):focus-visible,
-html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-navigation-rail .tab-btn:focus-visible {outline:3px solid #f59e0b!important;outline-offset:3px!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-navigation-rail .tab-btn:focus-visible {outline:3px solid var(--ad-accent)!important;outline-offset:3px!important;}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(button,.btn):disabled {opacity:.55;cursor:not-allowed;transform:none!important;}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.status-text,[role="status"]) {overflow-wrap:anywhere;}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.owner-form,.project-section-fields,.studio-settings-grid,.manage-grid) > * {min-width:0;}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(input,select,textarea) {font:inherit;}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(textarea,input:not([type=checkbox]):not([type=radio])) {width:100%;box-sizing:border-box;}
-html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.btn-primary,button[type=submit].btn-primary):hover:not(:disabled) {box-shadow:0 9px 24px #7357e850!important;filter:brightness(1.035);}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.btn-primary,button[type=submit].btn-primary):hover:not(:disabled) {box-shadow:0 9px 24px var(--ad-shadow-accent)!important;filter:brightness(1.035);}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.btn-secondary,button.btn-secondary) {border-color:var(--ad-line);color:var(--ad-ink);background:var(--ad-surface);}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.btn-secondary,button.btn-secondary):hover:not(:disabled) {background:var(--ad-raised);border-color:var(--ad-accent);}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-nav-group-label {font-size:.68rem;letter-spacing:.14em;font-weight:750;}
-html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-navigation-rail .tab-btn[aria-selected="true"] {border-left:3px solid #c4b5fd!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-navigation-rail .tab-btn[aria-selected="true"] {border-left:3px solid var(--ad-accent)!important;}
 html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.owner-form,.studio-card,.manage-card,.project-editor-section) {background-color:var(--ad-surface);}
 @media (max-width:767px){
  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-command-bar {display:flex;flex-wrap:wrap;align-items:stretch;}

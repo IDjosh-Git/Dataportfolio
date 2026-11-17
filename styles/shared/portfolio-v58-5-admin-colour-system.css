@@ -9,6 +9,7 @@ html.owner-admin-page body.owner-body :is(#adminPanel#adminPanel.admin-redesign,
   --ad-line:#dce3ee; --ad-accent:#6255d9; --ad-accent-soft:#eeebff;
   --ad-on-accent:#ffffff; --ad-sidebar:#19243b; --ad-sidebar-text:#e4eaff;
   --ad-sidebar-muted:#b9c5de; --ad-sidebar-hover:#2c3956;
+  --ad-kpi-blue:#2674c7; --ad-kpi-green:#17865f; --ad-kpi-amber:#a56312; --ad-shadow-accent:#6255d933;
   --ad-success:#176b4a; --ad-warning:#885400; --ad-danger:#b42332;
   --admin-bg:var(--ad-bg); --admin-bg-2:var(--ad-bg);
   --admin-surface:var(--ad-surface); --admin-surface-raised:var(--ad-raised);
@@ -25,6 +26,7 @@ html.owner-admin-page[data-admin-mode="dark"] body.owner-body :is(#adminPanel#ad
   --ad-line:#42516a; --ad-accent:#a69aff; --ad-accent-soft:#373267;
   --ad-on-accent:#141329; --ad-sidebar:#0b1220; --ad-sidebar-text:#f2f5ff;
   --ad-sidebar-muted:#c0cbe1; --ad-sidebar-hover:#25334d;
+  --ad-kpi-blue:#82b6ff; --ad-kpi-green:#6fe0ac; --ad-kpi-amber:#ffd17b; --ad-shadow-accent:#a69aff44;
   --ad-success:#6fe0ac; --ad-warning:#ffd17b; --ad-danger:#ff9ca8;
   color-scheme:dark;
 }
@@ -98,3 +100,30 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-kpi,.studio-command-bar,.admin-section-heading) :is(strong,h2,h3,.metric-value) {color:var(--ad-ink)!important;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-kpi,.studio-command-bar,.admin-section-heading) :is(p,small,.metric-label) {color:var(--ad-copy)!important;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-top) :is(button,select,input):focus-visible {outline:3px solid var(--ad-accent)!important;outline-offset:2px;}
+
+/* V58.15: final, mode-independent specificity for the real KPI markup. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .studio-kpi-grid > .studio-kpi {
+  background:var(--ad-surface)!important;background-image:none!important;
+  border:1px solid var(--ad-line)!important;color:var(--ad-ink)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .studio-kpi-grid > .studio-kpi :is(.metric-label,small) {color:var(--ad-copy)!important;opacity:1!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .studio-kpi-grid > .studio-kpi :is(.metric-value,.studio-kpi-icon) {color:var(--ad-ink)!important;opacity:1!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .tab-btn,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .tab-btn :is(.tab-label,.admin-nav-icon) {color:var(--ad-sidebar-text)!important;opacity:1!important;visibility:visible!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .tab-btn[aria-selected="true"],
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .tab-btn[aria-selected="true"] :is(.tab-label,.admin-nav-icon) {color:var(--ad-on-accent)!important;opacity:1!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail :is(.admin-nav-group-label,.admin-rail-caption,.admin-rail-footer) {color:var(--ad-sidebar-muted)!important;opacity:1!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.owner-form,.studio-card,.owner-card,.manage-card,.studio-setting-card,.overview-case-study,.public-sync-audit,.project-editor-section,.admin-workspace-card) {border-color:var(--ad-line)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {border-color:var(--ad-line)!important;}
+
+/* Final admin-wide contrast contract: navigation, panels, content and detached portal. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-rail) :is(.tab-btn,.admin-nav-item,.admin-rail-link) :is(span,small,svg,i,.tab-label,.admin-nav-icon) {color:inherit!important;opacity:1!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-rail) :is(.admin-nav-group-label,.admin-rail-caption,.admin-rail-footer) {color:var(--ad-sidebar-muted)!important;opacity:1!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-kpi-grid,.studio-dashboard-grid) > :is(.studio-kpi,.ad-stat-card,.dashboard-stat-card) {background:var(--ad-surface)!important;background-image:none!important;color:var(--ad-ink)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-kpi-grid,.studio-dashboard-grid) > :is(.studio-kpi,.ad-stat-card,.dashboard-stat-card) :is(strong,b,span,small,.metric-value,.metric-label) {opacity:1!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-kpi-grid,.studio-dashboard-grid) > :is(.studio-kpi,.ad-stat-card,.dashboard-stat-card) :is(strong,b,.metric-value) {color:var(--ad-ink)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-kpi-grid,.studio-dashboard-grid) > :is(.studio-kpi,.ad-stat-card,.dashboard-stat-card) :is(small,.metric-label) {color:var(--ad-copy)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-card,.manage-card,.owner-form,.ad-editor-card,.studio-setting-card,.modal-content,.admin-modal-content) :is(label,legend) {color:var(--ad-ink)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-card,.manage-card,.owner-form,.ad-editor-card,.studio-setting-card,.modal-content,.admin-modal-content) :is(.helper-text,.field-hint,small) {color:var(--ad-muted)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-card,.manage-card,.owner-form,.ad-editor-card,.studio-setting-card,.modal-content,.admin-modal-content) :is(select,textarea,input:not([type=checkbox]):not([type=radio])) {background-color:var(--ad-surface)!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important;}
+html.owner-admin-page body.owner-body #studioAppearancePortal :is(.palette-toggle,.palette-choice) {background-color:var(--ad-surface)!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important;}
