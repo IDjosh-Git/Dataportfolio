@@ -87,3 +87,10 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Unified admin single-select chevrons, sizing, spacing and focus styling in one shared CSS layer.
 - Matched light/dark chevron contrast, Theme Studio and mobile navigation; preserved native select accessibility and multiple-select behaviour.
 - No changes to the public palette settings, data, or backend.
+
+## V58.9 — Vercel stylesheet manifest regression fix
+
+- Updated the V39 Studio mobile stylesheet manifest test to include the intentional `portfolio-v58-8-premium-dropdowns.css` layer between the admin theme controls and the final typography layer.
+- Retained the exact expected list to detect accidental page-irrelevant CSS and ordering regressions.
+- Regenerated the stylesheet bundles and Netlify `site/` mirror for verification; the distribution retains the lean `public/` source and generates `site/` during build.
+- Local Node 22 check: 185 tests passed; 9 browser/PDF-related test files could not load because `jsdom`/`pdf-lib` dependencies are not installed. `npm ci --offline` was blocked by uncached packages. The required Node 24 `npm ci && npm run build` verification must run in CI before production promotion.
