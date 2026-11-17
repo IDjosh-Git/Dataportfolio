@@ -163,3 +163,8 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Display the existing portfolio mark during initial first-paint stabilization on all five public pages, with the published custom logo automatically taking precedence when available.
 - Match light/dark loader backgrounds and label contrast; retain the slim progress indicator and reduced-motion handling.
 - Reuse the existing `data-brand-logo` branding controller rather than introducing a second logo configuration.
+
+## V58.21 — Premium animated branded loader and fixed admin rail controls
+- Added subtle 3D logo float, animated halo and ambient aura to the existing five-page loader; retained reduced-motion support and theme contrast.
+- Strengthened fixed dark-rail selection and collapse-button selectors to prevent light workspace rules from recolouring them.
+- Preserved the existing single CSS colour contract and lean ZIP layout.

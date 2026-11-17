@@ -182,3 +182,19 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .adm
  background:#40365f!important;background-image:none!important;color:#fff!important;border-color:#5b507c!important;box-shadow:none!important;
 }
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .tab-btn:is(.active,[aria-selected="true"]) :is(span,svg,i,.tab-label,.admin-nav-icon) {color:#fff!important;opacity:1!important;}
+
+/* V58.21: lock the navigation selection and collapse control to the dark rail.
+   Explicit IDs defeat older light-workspace button rules. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail #adminTabList button.tab-btn.active,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail #adminTabList button.tab-btn[aria-selected="true"] {
+ background:#40365f!important;background-color:#40365f!important;background-image:none!important;
+ color:#fff!important;border:1px solid #645586!important;box-shadow:inset 3px 0 0 #a99aff!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail #adminTabList button.tab-btn.active *,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail #adminTabList button.tab-btn[aria-selected="true"] * {color:#fff!important;fill:none;opacity:1!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail button.admin-rail-collapse {
+ background:#293348!important;background-color:#293348!important;background-image:none!important;
+ color:#e2e8f0!important;border:1px solid #46536a!important;box-shadow:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail button.admin-rail-collapse :is(svg,span,i) {color:#e2e8f0!important;stroke:currentColor!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail button.admin-rail-collapse:hover {background:#35435c!important;color:#fff!important;}
