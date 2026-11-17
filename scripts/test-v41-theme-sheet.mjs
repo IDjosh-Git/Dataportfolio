@@ -32,8 +32,8 @@ test('V41 mobile sheet has a reachable close control and scrollable palette/mode
   assert.match(html, /id="studioAppearanceClose"/);
 });
 
-test('V41 reuses existing display-mode styling in the portal, preserving nine themes',()=>{
+test('theme portal preserves nine palettes without display-mode controls',()=>{
   assert.match(ownerStyles, /:is\(#adminPanel,#studioAppearancePortal\) \.admin-default-modes \.admin-mode-icon/);
   assert.equal((html.match(/data-palette-choice=/g)||[]).length,9);
-  assert.equal((html.match(/data-site-mode-choice=/g)||[]).length,2);
+  assert.equal((html.match(/data-site-mode-choice=/g)||[]).length,0);
 });

@@ -29,7 +29,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=fb76442dc5d2" />
+<link rel="stylesheet" href="portfolio-home.css?v=6b033cbf15d0" />
 
 </head>
 <body><div class="site-load-indicator" aria-hidden="true">
@@ -374,7 +374,7 @@
     <article class="about-story-panel reveal" aria-labelledby="aboutStoryHeading">
       <div class="about-panel-kicker"><span class="about-panel-index">01 / THE STORY</span><span class="about-panel-decor" aria-hidden="true">✦</span></div>
       <h3 id="aboutStoryHeading" data-site-copy="about.bioHeading">Professional Bio</h3>
-      <div class="about-story-reading" id="aboutBiography">
+          <div class="about-story-reading" id="aboutBiography" tabindex="0" role="region" aria-labelledby="aboutStoryHeading">
         <p id="aboutBio">Loading the published biography…</p>
       </div>
       <button class="about-bio-toggle" id="aboutBioToggle" type="button" aria-controls="aboutBiography" aria-expanded="false" hidden>Read full biography <span aria-hidden="true">↘</span></button>
@@ -650,12 +650,14 @@
     </div>
     <nav class="footer-links" aria-label="Footer navigation">
       <span class="footer-menu-label">Explore</span>
+      <div class="footer-explore-list">
       <a data-site-copy="navigation.about" href="#about">About</a>
       <a data-site-copy="navigation.projects" href="#projects">Projects</a>
       <a data-site-copy="navigation.youtube" href="#youtube">YouTube</a>
       <a data-site-copy="navigation.profile" href="#profile">Profile</a>
       <a data-site-copy="navigation.contact" href="#contact">Contact</a>
       <a href="questions.html">FAQ</a>
+      </div>
     </nav>
   </div>
   <div class="container footer-bottom">

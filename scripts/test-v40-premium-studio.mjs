@@ -17,9 +17,9 @@ test('one public-site navigation action per authentication state',()=>{
   assert.doesNotMatch(html,/id="studioClearCache"|id="studioSettingsTheme"/);
   assert.match(html,/View public portfolio/); // login-only, hidden after authentication
 });
-test('one theme panel owns nine palettes and both published display modes',()=>{
+test('theme panel offers nine palettes without published display-mode controls',()=>{
   assert.equal((html.match(/data-palette-choice=/g)||[]).length,9);
-  assert.equal((html.match(/data-site-mode-choice=/g)||[]).length,2);
+  assert.equal((html.match(/data-site-mode-choice=/g)||[]).length,0);
   assert.match(html,/id="ownerPaletteMenu"[^>]*role="dialog"/);
   assert.match(html,/class="studio-palette-choice-grid" role="radiogroup"/);
   assert.match(html,/id="studioAppearanceClose"/);

@@ -6757,3 +6757,60 @@ html[data-palette="solara"] body:not(.owner-body) main #about .about-portrait-im
 html[data-palette] body:not(.owner-body) main #about .about-portrait-image[hidden] { display: none !important; }
 /* The fallback retains a purposeful size when no profile photo is uploaded. */
 html[data-palette] body:not(.owner-body) main #about .about-portrait-fallback:not([hidden]) { min-height: clamp(320px, 38vw, 520px); }
+
+/* Keep the full portrait visible and size the adjacent biography to its card. */
+@media (min-width:781px) {
+  html[data-theme][data-palette] body:not(.owner-body) main #about .about-story-panel {
+    contain: size;
+    align-self: stretch !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+    overflow: auto;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #about #aboutBiography {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-right: 8px;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main #about .about-panel-kicker,
+  html[data-theme][data-palette] body:not(.owner-body) main #about #aboutStoryHeading,
+  html[data-theme][data-palette] body:not(.owner-body) main #about .about-bio-toggle,
+  html[data-theme][data-palette] body:not(.owner-body) main #about .about-approach-highlight,
+  html[data-theme][data-palette] body:not(.owner-body) main #about .about-story-actions {
+    flex-shrink: 0;
+  }
+}
+html[data-theme][data-palette] body:not(.owner-body) main #about #aboutBiography:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr) !important;
+  align-items: start;
+}
+html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer-links {
+  display: flex !important;
+  flex-direction: column;
+  min-width: 0;
+}
+html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer-explore-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px clamp(16px, 2vw, 26px);
+  min-width: 0;
+}
+html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer-explore-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+@media (max-width:780px) {
+  html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

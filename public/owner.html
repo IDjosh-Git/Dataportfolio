@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="owner-admin-page">
+<html lang="en" class="owner-admin-page" data-studio-startup="pending">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Studio | Owner Sign In</title>
+  <style>html[data-studio-startup]:not([data-studio-startup="ready"]) .owner-shell{display:none!important}.studio-startup{display:none;min-height:100dvh;place-content:center;padding:28px;background:#f5f6f8;color:#18212b;font:16px/1.6 system-ui;text-align:center}html[data-studio-startup]:not([data-studio-startup="ready"]) .studio-startup{display:grid}html[data-studio-startup="pending"] .studio-startup a{display:none}.studio-startup a{color:#185b46;text-decoration:underline}.studio-startup strong{font-size:24px}</style>
+  <script src="admin-startup.js?v=d6cee7453f34"></script>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
   <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='wine';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=ffef8b6c3494" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
@@ -14,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=6659381284a3" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=3939ab6e2f5f" />
 
 </head>
-<body class="owner-body"><div class="site-load-indicator" aria-hidden="true">
+<body class="owner-body"><div class="studio-startup" role="status" aria-live="polite"><strong>Portfolio Studio</strong><p id="studioStartupMessage">Preparing your workspace…</p><a href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></div><div class="site-load-indicator" aria-hidden="true">
   <div class="site-load-shell">
     <div class="site-load-emblem">
       <span class="site-load-orbit"><i class="site-load-orb"></i></span>
@@ -86,13 +88,13 @@
         </div>
         <div class="admin-top-actions">
           <div class="admin-appearance-editor" aria-label="Published website appearance">
-            <div class="admin-appearance-description" aria-hidden="true"><span class="admin-appearance-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8c-.6-.7-.2-1.7.7-1.7h1.8A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="17.5" cy="11" r=".8"/></svg></span><strong>Website theme</strong><small>Published colours &amp; display mode</small></div>
+            <div class="admin-appearance-description" aria-hidden="true"><span class="admin-appearance-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8c-.6-.7-.2-1.7.7-1.7h1.8A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="17.5" cy="11" r=".8"/></svg></span><strong>Website theme</strong><small>Published website colours</small></div>
             <div class="admin-appearance-controls"><div id="adminAppearanceSlot">
               <div class="palette-picker" data-palette-picker>
       <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" aria-label="Open website appearance"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span><span class="studio-appearance-chevron" aria-hidden="true">⌄</span></button>
       <div class="admin-palette-backdrop" data-palette-backdrop hidden></div>
       <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="dialog" aria-modal="false" aria-labelledby="studioAppearanceTitle" hidden>
-        <div class="studio-appearance-sheet-head"><div><span class="studio-sheet-kicker">WEBSITE APPEARANCE</span><h2 id="studioAppearanceTitle">Choose your theme</h2><p>Choose a palette and display mode.</p></div><button type="button" class="studio-appearance-close" id="studioAppearanceClose" aria-label="Close appearance panel">×</button></div>
+        <div class="studio-appearance-sheet-head"><div><span class="studio-sheet-kicker">WEBSITE APPEARANCE</span><h2 id="studioAppearanceTitle">Choose your theme</h2><p>Choose a colour palette.</p></div><button type="button" class="studio-appearance-close" id="studioAppearanceClose" aria-label="Close appearance panel">×</button></div>
         <div class="studio-appearance-group-title" id="studioPaletteChoicesTitle">Colour palette</div>
         <div class="studio-palette-choice-grid" role="radiogroup" aria-labelledby="studioPaletteChoicesTitle">
         <button class="palette-choice" type="button" data-palette-choice="wine" role="radio" aria-checked="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
@@ -106,18 +108,7 @@
         <button class="palette-choice" type="button" data-palette-choice="monochrome" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="monochrome" aria-hidden="true"></span><span><strong>Monochrome</strong><small>True neutral · AAA-contrast grayscale · Light &amp; Dark</small></span></button>
       
         </div>
-        <div class="studio-mode-section"><span class="studio-appearance-group-title">Display mode</span>
-<div class="admin-default-modes" role="group" aria-label="Published website display mode" data-mode="dark">
-                <span class="admin-mode-slider" aria-hidden="true"></span>
-                <button type="button" data-site-mode-choice="dark" aria-pressed="false" aria-label="Publish dark mode as the website default" title="Use dark mode by default">
-                  <svg class="admin-mode-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z"/></svg><span>Dark</span>
-                </button>
-                <button type="button" data-site-mode-choice="light" aria-pressed="false" aria-label="Publish light mode as the website default" title="Use light mode by default">
-                  <svg class="admin-mode-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Light</span>
-                </button>
-              </div>
-        </div>
-        <p class="studio-appearance-help">Changes publish immediately to the public website.</p>
+<p class="studio-appearance-help">Changes publish immediately to the public website.</p>
 </div>
               </div>
               </div></div>
@@ -577,7 +568,7 @@
         <div class="studio-settings-grid">
           <article class="studio-setting-card"><h3>API connection</h3><p id="studioApiDetails">Checking configured backend…</p><span id="studioApiIndicator" class="studio-status">Unverified</span></article>
           <article class="studio-setting-card"><h3>Deployment</h3><p id="studioDeployDetails">Checking the server route. Content edits do not trigger a deployment.</p><span id="studioDeploySettingsStatus" class="studio-status">Checking route…</span></article>
-          <article class="studio-setting-card"><h3>Appearance</h3><p>Use the theme button in the Studio header to publish a palette and display mode.</p></article>
+          <article class="studio-setting-card"><h3>Appearance</h3><p>Use the theme button in the Studio header to publish a colour palette.</p></article>
           <article class="studio-setting-card"><h3>Local refresh</h3><p>Reload content. Unsaved edits will be lost.</p><button type="button" class="btn btn-secondary" id="studioRefresh">Refresh workspace</button></article>
         </div>
       </section>
@@ -610,6 +601,7 @@
     </section>
   </main>
 
+<script src="admin-v52-unified.js?v=665e110bdad3"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=85ddf1a6a4a2"></script>
   <script src="admin-workspace-health.js?v=932ffe7ad20a"></script>
   <script src="admin-experience.js?v=c54d344d13ed" defer></script>
   <script src="admin-navigation-2026.js?v=55d263a0b732" defer></script>
@@ -730,6 +722,7 @@ async function checkSessionInner() {
   if (!error && user?.email?.toLowerCase() === cfg.ownerEmail.toLowerCase()) {
     $("authPanel").classList.add("hidden");
     $("adminPanel").classList.remove("hidden");
+    window.PortfolioStudioStartup?.sessionReady();
     try { await loadProfile(); } catch (err) { setStatus('adminMessage','Profile unavailable: '+err.message,true); }
     try { await loadProjects(); } catch (err) { setStatus('adminMessage','Projects unavailable: '+err.message,true); }
     if (window.loadOwnerYoutube) try { await window.loadOwnerYoutube(); } catch(err) {setStatus('adminMessage','Video manager unavailable: '+err.message,true);}
@@ -739,6 +732,7 @@ async function checkSessionInner() {
     else if (error) setStatus('authMessage', 'Could not verify your session: '+(error.message||'Connection unavailable')+'. You can retry signing in.',true);
     $("authPanel").classList.remove("hidden");
     $("adminPanel").classList.add("hidden");
+    window.PortfolioStudioStartup?.sessionReady();
   }
 }
 
@@ -1505,7 +1499,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="studio-v40.js?v=4d3c9aa18230" defer></script>
   <script src="admin-public-health.js?v=40b8d58f02d9" defer></script>
   <script src="premium-icons-v12.js?v=f79b5c0ea8dc" defer></script>
-  <script src="admin-v52-unified.js?v=665e110bdad3" defer></script><script src="admin-redesign.js?v=d042f4383131" defer></script>
+  
   <script src="admin-background-ai.js?v=f32c7c4239d2" defer></script>
 <script src="admin-confirm.js?v=bad69baaf40a" defer></script></body>
 </html>

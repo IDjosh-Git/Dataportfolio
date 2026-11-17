@@ -57,4 +57,5 @@
  const update=()=>{const active=tabs.find(t=>t.getAttribute('aria-selected')==='true');if($('adBreadcrumb'))$('adBreadcrumb').textContent='Workspace / '+(pages[active?.dataset.tab]?.[0]||'Overview');};
  tabs.forEach(tab=>new MutationObserver(update).observe(tab,{attributes:true,attributeFilter:['aria-selected']}));update();
  window.PortfolioAdminDesign=Object.freeze({version:'53',sections:Object.keys(pages)});
+ window.PortfolioStudioStartup?.designReady();
 })();

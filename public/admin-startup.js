@@ -1,0 +1,9 @@
+/* Show a single Studio only after its layout and session decision are ready. */
+(()=>{'use strict';
+ const html=document.documentElement;
+ let sessionReady=false,designReady=false;
+ const finish=()=>{if(sessionReady&&designReady){clearTimeout(timeout);html.dataset.studioStartup='ready';}};
+ const fail=()=>{clearTimeout(timeout);html.dataset.studioStartup='failed';const message=document.getElementById('studioStartupMessage');if(message)message.textContent='Studio could not finish loading. Check your connection and reload.';};
+ const timeout=setTimeout(fail,15000);
+ window.PortfolioStudioStartup=Object.freeze({sessionReady(){sessionReady=true;finish();},designReady(){designReady=true;finish();},fail});
+})();
