@@ -40,3 +40,10 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Run `npm run build` from the repository root.
 - Manually verify all five routes on desktop/mobile, authenticated admin edits, image loading, contact submission, cross-page links, old shared anchors and browser back/forward navigation before production deployment.
 - This package is **not deployed** to the live Vercel site.
+
+## V58.2 — Vercel build CSS ordering fix (17 November 2026)
+- Fixed `styles/manifest.json`: the `portfolio-owner.css` bundle now loads `portfolio-v55-theme-studio.css` before `portfolio-v50-2-typography.css`, retaining the single typography contract as the final layer.
+- Rebuilt CSS bundles using `npm run bundle:css`.
+- Verified the two previously failing test files (`test-v50-2-typography.mjs` and `test-v50-3-owner-login.mjs`): 11 tests passed, 0 failed.
+- No public page structure, Supabase data, authentication logic, or certificate records changed.
+- Full `npm run build` and Vercel preview deployment still require verification; no production deployment was performed.
