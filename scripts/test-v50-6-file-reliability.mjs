@@ -92,6 +92,16 @@ test('fatal API-key errors stop subsequent sections and surface useful recovery 
   const response=await handleProjectDraft(request({incremental:true,files:[{name:'large.txt',mime:MIME.txt,base64:Buffer.from('x'.repeat(20000)).toString('base64')}]}));const data=await response.json();assert.equal(response.status,422,JSON.stringify(data));assert.equal(data.ok,false);assert.equal(data.code,'analysis_incomplete');assert.equal(data.nextChunk,0);assert.match(data.error,/Gemini API key is invalid or expired/);assert.equal(calls,1);
  }});
 });
+
+test('protected preview accepts only its own origin when production SITE_ORIGIN is configured',async()=>{
+ await withApi({provider:async()=>provider(draft()),run:async()=>{
+  process.env.VERCEL_ENV='preview';process.env.SITE_ORIGIN='https://production.example';
+  const body={files:[{name:'facts.txt',mime:MIME.txt,base64:Buffer.from('Evidence project').toString('base64')}]};
+  assert.equal((await handleProjectDraft(request(body))).status,200);
+  const forged=new Request('https://portfolio.example/api/project-draft',{method:'POST',headers:{authorization:'Bearer test',origin:'https://attacker.example'},body:JSON.stringify(body)});
+  assert.equal((await handleProjectDraft(forged)).status,403);
+ }});
+});
 async function browser(files,fetcher){
  const dom=new JSDOM(fs.readFileSync('public/owner.html','utf8'),{runScripts:'outside-only',url:'https://portfolio.example/owner.html'}),w=dom.window;
  w.File=File;w.AbortController=AbortController;
@@ -138,17 +148,44 @@ test('browser retries failed files while retaining success, evidence mapping and
 test('browser retains completed chunks and retries only missing sections after a network failure',async()=>{
  const calls=[];let fail=true;
  const ui=await browser([new File(['large'],'large.txt')],async(_url,opts)=>{const offset=JSON.parse(opts.body).chunkOffset;calls.push(offset);if(offset===1&&fail)throw Error('Network lost');return Response.json(section('Section '+offset,offset===0?1:null));});
- await ui.click();await ui.done();assert.match(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,/Section 0/);
- fail=false;await ui.click();await ui.done();assert.deepEqual(calls,[0,1,1]);assert.match(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,/Section 1/);ui.dom.window.close();
+ await ui.click();await ui.done();assert.equal(ui.w.document.getElementById('projectSummary').value,'Section 0');
+ assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,undefined);
+ fail=false;await ui.click();await ui.done();assert.deepEqual(calls,[0,1,1]);assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,'Section 1');assert.equal(ui.w.document.getElementById('projectSummary').value,'Section 0');ui.dom.window.close();
 });
 test('reset during an in-flight response discards late suggestions',async()=>{
  let resolve;const ui=await browser([new File(['one'],'one.txt')],()=>new Promise(r=>resolve=r));await ui.click();
  for(let i=0;i<50&&!resolve;i++)await new Promise(r=>setTimeout(r,2));
  ui.w.document.getElementById('aiDraftClear').click();resolve(Response.json(section('Late result')));await ui.done();assert.equal(ui.w.PortfolioProjectDraft.getLatest(),null);assert.equal(ui.w.document.getElementById('aiDraftReview').hidden,true);ui.dom.window.close();
 });
+
+test('private cloud AI checkpoint survives a page reload and resumes only missing sections',async()=>{
+ let saved=null,fail=true;const calls=[];
+ const fetcher=async(_url,opts)=>{const offset=JSON.parse(opts.body).chunkOffset;calls.push(offset);if(offset===1&&fail)throw Error('Offline');return Response.json(section('Saved section '+offset,offset===0?1:null));};
+ const attach=w=>{
+  w.PortfolioCloudState={read:async()=>saved?{value:structuredClone(saved)}:null,write:async(_key,value)=>{saved=JSON.parse(JSON.stringify(value));},remove:async()=>{saved=null;}};
+  w.supabaseClient.storage={from:()=>({upload:async()=>({}),remove:async()=>({})})};
+ };
+ const first=await browser([new File(['large'],'large.txt')],fetcher);attach(first.w);first.w.document.getElementById('aiDraftKeepProgress').checked=true;
+ await first.click();await first.done();assert(saved.sources[0]._stored);assert.equal(first.w.document.getElementById('projectSummary').value,'Saved section 0');first.w.close();
+ fail=false;const second=await browser([],fetcher);attach(second.w);
+ [...second.w.document.querySelectorAll('button')].find(b=>b.textContent==='Resume saved AI analysis').click();await new Promise(r=>setTimeout(r,20));
+ second.w.document.getElementById('projectSummary').value='Saved section 0';second.w.document.getElementById('aiDraftExtractionConfirmed').checked=true;second.w.document.getElementById('aiDraftGenerate').click();await second.done();
+ assert.deepEqual(calls,[0,1,1]);assert.equal(second.w.PortfolioProjectDraft.getLatest().suggestions.summary,'Saved section 1');second.w.close();
+});
+
+test('reset during a persistent source upload removes the late private file without starting analysis',async()=>{
+ let finishUpload;const removed=[];
+ const ui=await browser([new File(['source'],'source.txt')],()=>assert.fail('Cancelled source must not reach the AI provider'));
+ ui.w.PortfolioCloudState={read:async()=>null,write:async()=>{},remove:async()=>{}};
+ ui.w.supabaseClient.storage={from:()=>({upload:()=>new Promise(resolve=>finishUpload=resolve),remove:async paths=>{removed.push(...paths);return {};}})};
+ ui.w.document.getElementById('aiDraftKeepProgress').checked=true;await ui.click();
+ for(let i=0;i<100&&!finishUpload;i++)await new Promise(r=>setTimeout(r,2));assert(finishUpload);
+ ui.w.document.getElementById('aiDraftClear').click();await new Promise(r=>setTimeout(r,10));finishUpload({});await ui.done();
+ assert.equal(removed.length,1);assert.equal(ui.w.PortfolioProjectDraft.getLatest(),null);ui.w.close();
+});
 test('suggestion approval preserves replacement confirmation, draft reset and accepted-card removal across cached retries',async()=>{
- const ui=await browser([new File(['one'],'one.txt')],async()=>Response.json(section('Suggested summary')));await ui.click();await ui.done();
- const target=ui.w.document.getElementById('projectSummary'),published=ui.w.document.getElementById('projectPublished');target.value='Manual text';published.checked=true;
+ const ui=await browser([new File(['one'],'one.txt')],async()=>Response.json(section('Suggested summary')));
+ const target=ui.w.document.getElementById('projectSummary'),published=ui.w.document.getElementById('projectPublished');target.value='Manual text';await ui.click();await ui.done();published.checked=true;
  const use=()=>{const button=ui.w.document.querySelector('#aiDraftSuggestions .ai-draft-field-actions button');assert.ok(button,'Expected a Use suggestion button after successful analysis; check mock fileResults and UI workflow');button.click();};
  ui.w.confirm=()=>false;use();assert.equal(target.value,'Manual text');assert.equal(published.checked,true);
  ui.w.confirm=()=>true;use();assert.equal(target.value,'Suggested summary');assert.equal(published.checked,false);assert.equal(ui.w.document.querySelectorAll('#aiDraftSuggestions .ai-draft-field-actions').length,0);assert.equal(ui.w.PortfolioProjectDraft.getLatest().suggestions.summary,undefined);

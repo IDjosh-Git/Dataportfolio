@@ -4,9 +4,10 @@
  const key='sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP';
  const params=new URLSearchParams(location.search);
  const id=params.get('id')||'';
+ const adminPreview=params.get('admin_preview')==='1';
  const $=q=>document.getElementById(q);
  const readURL=path=>api+'/storage/v1/object/public/portfolio-media/'+String(path).split('/').map(encodeURIComponent).join('/');
- function hrefExternal(value){try{const url=new URL(value,location.href);return url.protocol==='https:'?url.href:null}catch(_){return null}}
+ function hrefExternal(value){if(typeof value!=='string'||!value.trim())return null;try{const url=new URL(value,location.href);return url.protocol==='https:'?url.href:null}catch(_){return null}}
  function clarify(text){return String(text||'').replace(/\breal-time\s+/gi,'').replace(/\blive shipment mapping\b/gi,'shipment mapping').replace(/\blive completion-rate\b/gi,'completion-rate')}
  function create(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
  function toggleNotFound(message){$('caseLoading').hidden=true;$('caseNotFound').hidden=false; if(message) $('caseNotFound').querySelector('p').textContent=message}
@@ -15,11 +16,11 @@
   try{const response=await fetch(api+'/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc,created_at.asc',{headers:{apikey:key,Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(9000)});if(response.ok){const data=await response.json();if(Array.isArray(data))published=data}}catch(_){/* fallback shown */}
   return {projects:published||[],remoteAvailable:published!==null};
  }
- function safeImage(container,p){container.replaceChildren();if(p.cover_path){const image=new Image();image.alt=p.title+' — project preview';image.decoding='async';image.loading='eager';image.fetchPriority='high';image.onerror=()=>{image.remove();container.append(create('div','case-media-fallback','DATA / INSIGHT'))};image.src=readURL(p.cover_path);container.append(image)}else container.append(create('div','case-media-fallback','DATA / INSIGHT'))}
+ function safeImage(container,p){container.replaceChildren();if(p.preview_cover_data_url||p.cover_path){const image=new Image();image.alt=p.title+' — project preview';image.decoding='async';image.loading='eager';image.fetchPriority='high';image.onerror=()=>{image.remove();container.append(create('div','case-media-fallback','DATA / INSIGHT'))};image.src=(adminPreview&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p.preview_cover_data_url||''))?p.preview_cover_data_url:readURL(p.cover_path);container.append(image)}else container.append(create('div','case-media-fallback','DATA / INSIGHT'))}
  function showDetails(p,projects){
   document.title=p.title+' | Case study · '+(window.PortfolioPageIdentity?.currentName?.()||'Portfolio');
   const canonical=document.querySelector('link[rel=canonical]');
-  if(canonical) canonical.href='https://idjoshportfolio.vercel.app/case-study.html?id='+encodeURIComponent(String(p.id));
+  if(canonical) {if(adminPreview) canonical.remove();else canonical.href='https://idjoshportfolio.vercel.app/case-study.html?id='+encodeURIComponent(String(p.id));}
   $('caseTitle').textContent=p.title;
   $('caseCategory').textContent=(p.category||'Analytics project').toUpperCase();
   $('caseSummary').textContent=clarify(p.summary||p.description||'Project details and methodology.');
@@ -100,6 +101,7 @@
   const actions=[[p.report_path?readURL(p.report_path):'', 'View report ↗'],[p.external_url||'', 'View project / demo ↗']];
   actions.forEach(([url,label])=>{const dest=hrefExternal(url);if(!dest)return;const link=create('a','case-action case-action-outline',label);link.href=dest;link.target='_blank';link.rel='noopener noreferrer';links.append(link)});
   $('caseEvidence').hidden=!(evidenceNotes||links.childElementCount);
+  const gallery=$('caseMediaGalleryList');gallery.replaceChildren();const previewImages=adminPreview&&Array.isArray(p.preview_gallery_urls)?p.preview_gallery_urls.filter(url=>typeof url==='string'&&url.startsWith('blob:'+location.origin+'/')).slice(0,12):[];for(const url of previewImages){const figure=create('figure'),image=create('img');image.src=url;image.alt='Unsaved PDF page preview';figure.append(image);gallery.append(figure);}const images=previewImages.length?[]:Array.isArray(p.media_gallery)?p.media_gallery.slice(0,24):[];for(const item of images){const path=typeof item==='string'?item:item?.path;if(!path||path.split('/').some(part=>!part||part==='.'||part==='..')||!/^gallery\/[a-zA-Z0-9_./-]+$/.test(path))continue;const figure=create('figure');const image=create('img');image.loading='lazy';image.alt='Project evidence image';image.src=readURL(path);figure.append(image);gallery.append(figure);} $('caseMediaGallery').hidden=!gallery.children.length;
   // Sidebar links match the visible sections: no broken anchors to unpublished material.
   for (const link of $('caseSectionNav').querySelectorAll('a[href^="#"]')) {
     const section=$(link.getAttribute('href').slice(1));
@@ -118,6 +120,13 @@
  window.addEventListener('scroll',scheduleProgress,{passive:true});
  window.addEventListener('resize',scheduleProgress,{passive:true});
  scheduleProgress();
+ if(adminPreview){
+  const noindex=document.createElement('meta');noindex.name='robots';noindex.content='noindex,nofollow,noarchive';document.head.append(noindex);
+  if(!window.opener&&window.parent===window){toggleNotFound('Open this preview from your Admin editor.');return;}
+  const banner=document.createElement('div');banner.textContent='PRIVATE PREVIEW — NOT PUBLISHED';banner.setAttribute('role','status');banner.style.cssText='position:sticky;top:0;z-index:999;background:#172c3d;color:white;text-align:center;padding:12px;font-weight:700';document.body.prepend(banner);
+  window.addEventListener('message',event=>{if(event.origin!==location.origin||(window.opener?event.source!==window.opener:event.source!==window.parent)||event.data?.type!=='portfolio-admin-preview')return;const project=event.data.project;if(!project||typeof project!=='object')return;showDetails(project,[project]);});
+  return;
+ }
  if(!/^[0-9a-f-]{36}$/i.test(id)){toggleNotFound('This project link is invalid. Return to the portfolio to choose a project.');return}
  async function refreshCase(){
   try {

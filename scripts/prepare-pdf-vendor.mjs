@@ -1,0 +1,1 @@
+import fs from 'node:fs';import path from 'node:path';const root=process.cwd();const dir=path.join(root,'public','vendor');fs.mkdirSync(dir,{recursive:true});for(const name of ['pdf.mjs','pdf.worker.mjs'])fs.copyFileSync(path.join(root,'node_modules','pdfjs-dist','build',name),path.join(dir,name));

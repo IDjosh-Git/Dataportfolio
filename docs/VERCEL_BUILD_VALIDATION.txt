@@ -1,0 +1,106 @@
+V53 Admin redesign
+Deployment: dpl_7KSxvnPmg4tVstrV7eU8XpRxheWx
+Preview: https://dataportfolio-6utebfjxv-esoterikjoshua-4282.vercel.app
+206 tests passed; 0 failed; no production promotion.
+
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 7 GB
+Retrieving list of deployment files...
+Downloading 257 deployment files...
+Restored build cache from previous deployment (y54TL8wgDqQ1g1xaMtgZgKRXXvky)
+Running "vercel build"
+Vercel CLI 65.15.0
+Installing dependencies...
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+up to date in 879ms
+
+90 packages are looking for funding
+  run `npm fund` for details
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> npm run prepare:pdf && npm run bundle:css && npm run version:assets && npm run sync-site && npm run check
+
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> prepare:pdf
+> node scripts/prepare-pdf-vendor.mjs
+
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bundle:css
+> node scripts/bundle-styles.mjs
+
+  Reduced delivery CSS 4.3% without altering source formatting
+portfolio-case.css: 1 source modules → 285.1 KiB
+  Reduced delivery CSS 3.5% without altering source formatting
+portfolio-home.css: 1 source modules → 955.8 KiB
+  Reduced delivery CSS 4.0% without altering source formatting
+portfolio-owner.css: 1 source modules → 577.7 KiB
+  Reduced delivery CSS 4.9% without altering source formatting
+portfolio-questions.css: 1 source modules → 221.5 KiB
+  Reduced delivery CSS 4.3% without altering source formatting
+portfolio-reset.css: 1 source modules → 296.3 KiB
+Bundled CSS total 2336.5 KiB
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> version:assets
+> node scripts/version-static-assets.mjs
+
+Fingerprint-based asset versions updated (4 references).
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sync-site
+> node scripts/sync-site.mjs
+undefined
+✔ V50 Spotlight uses confirmed project outcomes only, with a publisher visibility control (2.510798ms)
+✔ V50 credential manager supports owner-controlled records, ordering and verified links (2.216336ms)
+✔ V50 technical toolkit and capability groups are distinct, owner editable, and link to existing project search (2.426101ms)
+✔ V50 featured tutorial fills the stage without relying on removed side-queue (5.724566ms)
+✔ V50 keeps existing Gemini Studio AI routes and new project draft security intact (1.59591ms)
+✔ V50 About Me remains editorial and editable within the existing Studio, without duplicating a page (1.563009ms)
+✔ image-only evidence cannot assert business methodology, impact or client claims (4.355391ms)
+✔ text-only source requires an exact matching excerpt (0.531886ms)
+✔ client does not cache failed sections or mix different file revisions (0.82739ms)
+✔ incremental server responds with failure for incomplete sections (0.410504ms)
+✔ numbers must be present in verified evidence (2.837653ms)
+✔ unsupported numbers in a narrative are withheld (1.270695ms)
+✔ supported numeric claims are retained (1.629385ms)
+✔ image-only PDFs retain qualitative observational suggestions (2.366345ms)
+✔ unsupported numerical claims are withheld while other narrative remains (1.169815ms)
+✔ free-tier daily quota is non-retryable and does not require billing (2.582924ms)
+✔ temporary rate limits remain retryable (0.721063ms)
+✔ invalid API key fails immediately (0.325759ms)
+✔ reviewed dashboard transcription supports numeric observational narrative (3.174696ms)
+✔ numeric variants normalize without accepting invented values (1.659959ms)
+✔ retains qualitative narrative when unsupported number is present (2.429414ms)
+✔ grounded narrative remains suggested after numeric sentence removal (1.037874ms)
+✔ preview remains owner initiated and unpublished (1.046685ms)
+✔ preview is not indexable and uses existing public renderer (0.229366ms)
+✔ unsaved image preview is limited to supported image types (0.152089ms)
+✔ PDF gallery requires explicit consent and explicit save (2.275312ms)
+✔ gallery paths are rendered using public renderer without injecting HTML (0.401746ms)
+✔ database migration is provided and no unreviewed gallery is published automatically (1.828179ms)
+✔ cloud recovery compares revisions and cannot overwrite a newer tab (173.719981ms)
+✔ cloud recovery keys are scoped to authenticated identities (12.717945ms)
+✔ autosave restores text without restoring publication, verification or destructive media flags (49.337295ms)
+✔ PDF gallery cannot save partial rendering and releases preview URLs on reset (39.164671ms)
+✔ reset during PDF rendering discards late pages (45.887216ms)
+✔ guided editor exposes a navigation control for every mounted section (254.107201ms)
+✔ public preview includes saved media and unpublished gallery without publishing (14.297289ms)
+ℹ tests 206
+ℹ suites 0
+ℹ pass 206
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10350.374593
+Build Completed in /vercel/output [21s]
+Deploying outputs...
+Deployment completed
+Creating build cache...
+Created build cache: 8s
+Uploading build cache [39.26 MB]
+Build cache uploaded: 787.000ms

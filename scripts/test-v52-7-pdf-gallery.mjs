@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+const read=x=>fs.readFileSync(x,'utf8');
+test('PDF gallery requires explicit consent and explicit save',()=>{const owner=read('public/owner.html');const gallery=read('public/admin-pdf-gallery.js');assert.match(owner,/projectPdfGalleryEnabled/);assert.match(gallery,/enabled\.checked/);assert.match(owner,/galleryFiles=pdfGallery\?\.files/);assert.match(owner,/newlyUploaded\.push\(path\)/)});
+test('gallery paths are rendered using public renderer without injecting HTML',()=>{const renderer=read('public/case-study.js');assert.match(renderer,/caseMediaGalleryList/);assert.match(renderer,/gallery\\\//);assert.match(renderer,/create\('img'\)/)});
+test('database migration is provided and no unreviewed gallery is published automatically',()=>{assert.match(read('docs/migrations/portfolio-v52-7-pdf-gallery.sql'),/ADD COLUMN IF NOT EXISTS media_gallery/);assert.match(read('public/admin-pdf-gallery.js'),/Save the project to upload/)});

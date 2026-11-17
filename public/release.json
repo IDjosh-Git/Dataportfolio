@@ -1,5 +1,5 @@
 {
-  "release": "2026.11.16.v50.6-file-reliability",
-  "changes": "V50.5 consolidation plus document extraction, incremental Gemini batches, bounded retries, evidence checks and preserved partial results.",
-  "notes": "Based on V50.5 Consolidated Edition. Install locked dependencies; rerun the updated private storage migration for large Office/text files."
+  "release": "2026.11.17.v54-production-candidate",
+  "notes": "Release candidate. Live end-to-end verification is required before production promotion. Background sources and results expire after 24 hours; production worker callback must be configured for the final target.",
+  "changes": "Portfolio Studio redesign, cloud draft recovery, durable server AI jobs with private sources and section checkpoints, PDF gallery cleanup fix, and an in-page unpublished public preview."
 }

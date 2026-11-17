@@ -1,7 +1,9 @@
 (()=>{'use strict';
  const API='https://hotysnqorkqbiconjskl.supabase.co';
  const KEY='sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP';
- const projectId=new URLSearchParams(location.search).get('id');
+ const params=new URLSearchParams(location.search);
+ if(params.get('admin_preview')==='1'){const reviews=document.getElementById('visitorReviews');if(reviews)reviews.hidden=true;return;}
+ const projectId=params.get('id');
  if(!/^[0-9a-f-]{36}$/i.test(projectId))return;
  const $=id=>document.getElementById(id);
  const form=$('visitorReviewForm');if(!form)return;

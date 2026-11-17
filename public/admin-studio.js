@@ -5,14 +5,13 @@
   const root=document.getElementById('adminPanel');
   if(!root)return;
   // Delegate to the existing tab controller, preserving save/edit/auth behavior.
-  root.querySelectorAll('[data-admin-go]').forEach(btn=>{
-   btn.addEventListener('click',()=>{
+  root.addEventListener('click',event=>{
+    const btn=event.target.closest('[data-admin-go]');if(!btn||!root.contains(btn))return;
     const tab=root.querySelector(`#adminTabList [data-tab="${btn.dataset.adminGo}"]`);
     tab?.click();
     // Give the newly selected panel a sensible keyboard focus target.
     const heading=root.querySelector(`#panel-${btn.dataset.adminGo} h2`);
     if(heading){ heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
-   });
   });
   const totals={all:document.getElementById('overviewAllProjects'),published:document.getElementById('overviewPublishedProjects'),draft:document.getElementById('overviewDraftProjects')};
   const recent=document.getElementById('overviewRecentProjects');

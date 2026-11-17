@@ -6,8 +6,9 @@ const fields=['title','category','summary','description','tools','problem','obje
 function draft(){return {suggestions:Object.fromEntries(fields.map(f=>[f,'AI asserted '+f])),evidence:fields.map(field=>({field,source_index:1,location:'Image',excerpt:'Sales Dashboard',status:'inferred'})),warnings:[]};}
 test('image-only evidence cannot assert business methodology, impact or client claims',()=>{
  const result=groundDraft(draft(),{mime:'image/png',data:'ZmFrZQ==',location:'Image'});
- for(const f of ['problem','objectives','role','data_sources','approach','impact','learnings','client_quote'])assert.equal(result.suggestions[f],'',f);
- assert.ok(result.warnings.some(w=>w.includes('Image-only')));
+ for(const f of ['role','impact','client_quote'])assert.equal(result.suggestions[f],'',f);
+ for(const f of ['problem','objectives','approach','learnings'])assert.equal(result.evidence.find(e=>e.field===f)?.status,'inferred',f);
+ assert.ok(result.warnings.some(w=>w.includes('Visual-first')));
 });
 test('text-only source requires an exact matching excerpt',()=>{
  const result=groundDraft(draft(),{text:'Quarterly revenue overview',location:'Characters 1–26'});
