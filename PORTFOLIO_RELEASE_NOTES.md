@@ -168,3 +168,10 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Added subtle 3D logo float, animated halo and ambient aura to the existing five-page loader; retained reduced-motion support and theme contrast.
 - Strengthened fixed dark-rail selection and collapse-button selectors to prevent light workspace rules from recolouring them.
 - Preserved the existing single CSS colour contract and lean ZIP layout.
+
+## V58.22 — Professional Profile layout and contrast
+- Included the previously unbundled V57 career and achievements styles in the maintained public profile CSS layer.
+- Reordered the profile summary so professional facts precede the dynamic career and proven-contributions sections.
+- Applied accessible light/dark surface and text tokens to achievements, career history, headings and descriptions; responsive two-column cards become single-column on narrow screens.
+- Retained admin-managed profile content, CV link, public navigation and existing theme palettes.
+- Verified CSS bundle generation and 13 targeted profile/typography tests; browser and full Vercel build remain unverified.
