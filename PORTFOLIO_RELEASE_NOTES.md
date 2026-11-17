@@ -151,3 +151,15 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Kept internal section links mapped to their maintained public pages; disabled obsolete hash-section active-navigation tracking on multipage documents.
 - Added a small, theme-aware first-paint guard and an inline fallback for the delayed 3px progress indicator. Navigation is revealed at DOMContentLoaded; loader completes after the next frame.
 - No admin dashboard changes.
+
+
+### V58.19 — Public first-paint and fixed admin sidebar controls
+- Public five-page startup keeps the main region concealed only until DOM parsing completes; the existing 3px progress line is visible during that short startup, avoiding fragmented first paint without waiting for images or external APIs.
+- Admin sidebar collapse/expand and active selection use fixed sidebar colours in both workspace modes, including hover/focus states.
+- Kept a single admin colour contract and existing public loader implementation.
+
+
+### V58.20 — Branded public first-paint loader
+- Display the existing portfolio mark during initial first-paint stabilization on all five public pages, with the published custom logo automatically taking precedence when available.
+- Match light/dark loader backgrounds and label contrast; retain the slim progress indicator and reduced-motion handling.
+- Reuse the existing `data-brand-logo` branding controller rather than introducing a second logo configuration.

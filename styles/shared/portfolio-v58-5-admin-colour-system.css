@@ -165,3 +165,20 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .adm
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail input#adminSectionSearch::placeholder {color:var(--rail-muted)!important;opacity:1!important;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .admin-rail-footer {border-color:var(--rail-border)!important;background:var(--rail-bg)!important;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail :is(.admin-mobile-nav-close,.admin-rail-collapse) {color:var(--rail-ink)!important;}
+
+/* V58.19: sidebar controls are independent of workspace appearance. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .admin-rail-collapse,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .admin-mobile-nav-close {
+  background:#293348!important;background-image:none!important;color:#e2e8f0!important;
+  border:1px solid #46536a!important;box-shadow:none!important;opacity:1!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .admin-rail-collapse:hover,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .admin-mobile-nav-close:hover {
+  background:#35435c!important;color:#fff!important;border-color:#8493b0!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .admin-rail-collapse:focus-visible {outline:2px solid #b9a9ff!important;outline-offset:2px!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .tab-btn:is(.active,[aria-selected="true"]),
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .tab-btn:is(.active,[aria-selected="true"]):is(:hover,:focus-visible) {
+ background:#40365f!important;background-image:none!important;color:#fff!important;border-color:#5b507c!important;box-shadow:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .tab-btn:is(.active,[aria-selected="true"]) :is(span,svg,i,.tab-label,.admin-nav-icon) {color:#fff!important;opacity:1!important;}
