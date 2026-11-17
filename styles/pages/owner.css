@@ -3248,10 +3248,7 @@ html[data-palette] body.owner-body #adminPanel .public-sync-technical code{displ
   html.owner-admin-page body.owner-body #adminPanel .admin-top .eyebrow {font-size:.58rem!important;letter-spacing:.08em!important;}
   html.owner-admin-page body.owner-body #adminPanel .admin-top h1 {font-size:1.65rem!important;margin:3px 0!important}
   html.owner-admin-page body.owner-body #adminPanel .admin-top p {font-size:.78rem!important;line-height:1.42!important;margin:0!important}
-  html.owner-admin-page body.owner-body #adminPanel .admin-top-actions {
-    width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    align-items:stretch!important;gap:7px!important;
-  }
+
   html.owner-admin-page body.owner-body #adminPanel .admin-appearance-editor {
     display:grid!important;grid-column:1/-1!important;width:100%!important;min-width:0!important;
     gap:9px!important;padding:10px!important;border-radius:13px!important;
@@ -3900,8 +3897,7 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .review-admin-toolbar>label:first-child {grid-column:1/-1;}
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-ai-workspace>summary {flex-wrap:wrap;padding-block:16px;}.ad-ai-workspace>summary small{width:100%;margin-left:34px!important;}
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-top {align-items:flex-start;flex-direction:column;gap:10px;}
- html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-top-actions {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px!important;}
- html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-top-actions>:is(.ad-button,.btn,.admin-appearance-editor),html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-top-actions .palette-toggle {width:100%!important;white-space:nowrap;min-height:44px!important;}
+
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body :is(input,select,textarea) {font-size:16px!important;}
 }
 

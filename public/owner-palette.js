@@ -40,6 +40,9 @@
     });
     const label = toggle.querySelector('[data-palette-current]');
     if (label) label.textContent = labels[palette];
+    const previewName = document.getElementById("v55PreviewPalette");
+    if (previewName) previewName.textContent = labels[palette];
+    if (menu) menu.dataset.previewPalette = palette;
     const icon = toggle.querySelector('.palette-toggle-icon');
     if (icon) icon.dataset.palette = palette;
     const meta = document.querySelector('meta[name="theme-color"]');

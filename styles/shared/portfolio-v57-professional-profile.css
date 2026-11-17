@@ -1,0 +1,24 @@
+/* V57 professional profile; scoped to public profile only. */
+#profile .v57-profile-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 30px}
+#profile .v57-profile-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 20px;min-height:44px;border-radius:12px;background:var(--site-accent,#7357e8);color:#fff;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}
+#profile .v57-profile-link:hover{transform:translateY(-2px);box-shadow:0 12px 25px #0002}
+#profile .v57-profile-link--outline{background:transparent;border:1px solid currentColor;color:inherit}
+#profile .v57-profile-sections{display:grid;gap:30px;margin:22px 0 38px}
+#profile .v57-profile-sections[hidden]{display:none}
+#profile .v57-profile-section{padding:clamp(18px,3vw,32px);border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:22px;background:color-mix(in srgb,var(--about-surface,#fff) 88%,transparent)}
+#profile .v57-profile-section-heading{margin-bottom:24px}
+#profile .v57-profile-eyebrow{display:block;font-size:.73rem;letter-spacing:.14em;font-weight:800;opacity:.7;margin-bottom:8px}
+#profile .v57-profile-section h3{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.2;margin:0}
+#profile .v57-career-timeline{list-style:none;padding:0 0 0 25px;margin:0;border-left:2px solid color-mix(in srgb,currentColor 20%,transparent)}
+#profile .v57-career-item{position:relative;margin:0 0 25px;padding:0 0 0 10px}
+#profile .v57-career-item:last-child{margin-bottom:0}
+#profile .v57-career-item:before{content:'';position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--site-accent,#7357e8);box-shadow:0 0 0 5px color-mix(in srgb,var(--site-accent,#7357e8) 17%,transparent)}
+#profile .v57-career-dates{font-size:.85rem;opacity:.75}
+#profile .v57-career-item h4{font-size:1.1rem;margin:6px 0}
+#profile .v57-career-organization{display:block;margin-bottom:8px}
+#profile .v57-career-item p,#profile .v57-achievement-card p{margin:8px 0 0;line-height:1.65;opacity:.85;white-space:pre-line}
+#profile .v57-achievements-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#profile .v57-achievement-card{border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:16px;padding:20px;background:color-mix(in srgb,var(--about-background,#f5f6fa) 70%,transparent)}
+#profile .v57-achievement-card h4{margin:0;font-size:1.03rem}
+@media(max-width:700px){#profile .v57-profile-actions{display:grid;grid-template-columns:1fr}#profile .v57-profile-link{width:100%}#profile .v57-achievements-grid{grid-template-columns:1fr}#profile .v57-profile-section{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){#profile .v57-profile-link{transition:none}#profile .v57-profile-link:hover{transform:none}}

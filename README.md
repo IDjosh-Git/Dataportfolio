@@ -1,3 +1,5 @@
+> **Current consolidated release notes:** [PORTFOLIO_RELEASE_NOTES.md](PORTFOLIO_RELEASE_NOTES.md). Previous release files are archival.
+
 # Portfolio — consolidated project guide
 
 This is the single current guide for setup, operation, release history and deployment troubleshooting. It consolidates 57 former note and log files, removes duplicate and superseded instructions, and retains the executable SQL files separately under `docs/`. The maintained application is the V54.1 plain-narrative edition with the Vercel PDF-gallery build fix.
@@ -255,3 +257,7 @@ This history records the purpose of the former notes; the current instructions a
 | Documentation consolidation | One current README replaces 57 former note/log files; executable SQL, application source and existing test coverage are retained |
 
 When updating an existing checkout, use a clean source folder or remove superseded release-note documents so copying files over an old folder does not leave duplicate notes behind. Preserve the repository's Git history, untracked local secrets and any unrelated work when transferring the clean package.
+
+
+## V55 current implementation notes
+See [V55_RELEASE_AND_AUDIT.md](V55_RELEASE_AND_AUDIT.md) for the single consolidated release, CSS ownership, route audit and verification notes.

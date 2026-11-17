@@ -89,6 +89,9 @@ for(const [bundle, modules] of Object.entries(manifest)) {
     if (!fs.existsSync(filename)) throw Error(`Missing shared design layer ${filename}`);
     combined.push(`/* --- final design layer: ${name} --- */\n${fs.readFileSync(filename,'utf8')}\n`);
   }
+  if (bundle === "portfolio-owner.css") {
+    combined.push(`/* --- V55 admin-only premium skin --- */\n${fs.readFileSync("styles/shared/portfolio-v55-premium-admin.css", "utf8")}\n`);
+  }
   combined.push(`\n/* Browser-wide shared accessibility invariants */\n[hidden]{display:none!important}\n:focus-visible{outline:3px solid var(--site-accent,#2953b8);outline-offset:3px}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}\n`);
   const output=path.join('public',bundle);
   const plain = combined.join('\n');

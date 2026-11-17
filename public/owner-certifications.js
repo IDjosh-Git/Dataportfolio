@@ -66,7 +66,7 @@
     const data=profile.site_copy?.['profile.certifications'];
     rows.replaceChildren();
     if(Array.isArray(data)) data.filter(x=>x&&typeof x==='object').forEach(add);
-    else if(profile.certification) add({name:profile.certification,featured:true,visible:true});
+    // The legacy single-text certification field is retired. Only managed entries are editable.
     message(rows.children.length?'Edit credentials and save to publish.':'No credentials yet. Choose Add certification.');
   }
   window.setOwnerCertificationsFromProfile=load;
@@ -121,7 +121,8 @@
       if(JSON.stringify(data.site_copy?.['profile.certifications'])!==JSON.stringify(entries))throw Error('Saved certifications could not be verified.');
       window.currentProfile={...(window.currentProfile||{}),site_copy:data.site_copy,updated_at:data.updated_at};
       window.AdminUnsaved?.markSaved(form);window.PortfolioPublishing?.notify('profile');
-      message(`Saved ${entries.length} ${entries.length===1?'certification':'certifications'}. Featured items appear first on the public portfolio.`);
+      rows.replaceChildren();entries.forEach(add);
+      message(`Saved ${entries.length} ${entries.length===1?'certification':'certifications'}. Changes will appear on the public portfolio when it reloads.`);
     }catch(error){message(error?.message||'Could not save certifications.',true);}
     finally{active=false;save.disabled=false;}
   });

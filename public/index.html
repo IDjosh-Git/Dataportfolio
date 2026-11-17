@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-public-page="home">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Portfolio — Loading published profile</title>
-<meta content="Explore current published projects, expertise, and contact information." name="description"/>
+<title>Portfolio — Published work</title>
+<meta content="Explore featured work, professional expertise and practical analytics." name="description"/>
 <meta content="Portfolio, projects, professional experience" name="keywords"/>
 <meta content="#0b070a" name="theme-color"/>
 <script>if ((new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'||new URLSearchParams(location.search).get('type')==='recovery')&&location.pathname!='/reset-password.html')location.replace('/reset-password.html'+location.search+location.hash);</script>
@@ -29,7 +29,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=6b033cbf15d0" />
+<link rel="stylesheet" href="portfolio-home.css?v=de6b101f27b3" />
 
 </head>
 <body><div class="site-load-indicator" aria-hidden="true">
@@ -453,19 +453,15 @@
 </div>
 <p data-site-copy="profile.subtitle">A clear view of my professional foundation, certifications, background and industries.</p>
 </div>
+<div class="v57-profile-actions"><a href="#projects" class="v57-profile-link">Explore projects <span aria-hidden="true">↗</span></a><a href="#contact" class="v57-profile-link v57-profile-link--outline">Contact me <span aria-hidden="true">↗</span></a><a href="#profile" class="v57-profile-link v57-profile-link--outline" id="v57ProfileCv" hidden target="_blank" rel="noopener noreferrer">View CV <span aria-hidden="true">↗</span></a></div>
+<div class="v57-profile-sections" id="v57ProfileSections" hidden aria-label="Career history and professional achievements"></div>
 <div class="profile-grid">
 <article class="profile-item reveal"><span>Professional Title</span><strong id="profileProfessionalTitle">Loading professional title…</strong></article>
 <article class="profile-item reveal"><span>Location</span><strong id="profileLocation">Loading…</strong></article>
 <article class="profile-item profile-item--experience reveal"><span>Experience</span><strong id="profileExperience">Since 2025</strong><small id="profileExperienceNote">Experience is calculated from the published start date.</small></article>
-<article class="profile-item profile-item--credential reveal"><span>Certification</span><strong id="profileCertification">DataDNA Analysis Certificate</strong><small>Published portfolio credential</small></article>
 <article class="profile-item reveal"><span>Education</span><strong id="profileEducation">Bachelor of Social Work</strong></article>
 </div>
-<section class="v50-credentials" id="v50Credentials" aria-labelledby="v50CredentialsTitle" hidden>
-  <div class="v50-credentials-head"><div><span class="eyebrow">CREDENTIALS</span><h3 id="v50CredentialsTitle">Professional certifications</h3></div>
-  <button id="v50CredentialsToggle" class="v50-credentials-toggle" type="button" aria-expanded="false" aria-controls="v50CredentialsExtra" hidden>View all certifications <span aria-hidden="true">↓</span></button></div>
-  <div class="v50-certifications-grid" id="v50CredentialsFeatured"></div>
-  <div class="v50-certifications-grid v50-credentials-extra" id="v50CredentialsExtra" hidden></div>
-</section>
+
 <div class="industries reveal">
 <h3 data-site-copy="profile.industriesHeading">Industry Experience</h3>
 <div class="industry-tags" id="publicIndustryTags">
@@ -474,6 +470,12 @@
 </div>
 </div>
 </div>
+</section>
+<section class="v50-credentials" id="v50Credentials" aria-labelledby="v50CredentialsTitle" hidden>
+  <div class="v50-credentials-head"><div><span class="eyebrow">CREDENTIALS</span><h3 id="v50CredentialsTitle">Professional certifications</h3></div>
+  <button id="v50CredentialsToggle" class="v50-credentials-toggle" type="button" aria-expanded="false" aria-controls="v50CredentialsExtra" hidden>View all certifications <span aria-hidden="true">↓</span></button></div>
+  <div class="v50-certifications-grid" id="v50CredentialsFeatured"></div>
+  <div class="v50-certifications-grid v50-credentials-extra" id="v50CredentialsExtra" hidden></div>
 </section>
 <section class="section why-section" id="why-work-with-me" hidden>
 <div class="container">
@@ -942,6 +944,7 @@
           });
         }
         if (value) value.textContent = typeof profile.about_value === 'string' ? profile.about_value.trim() : '';
+        if (typeof window.renderV57ProfessionalProfile === 'function') window.renderV57ProfessionalProfile(profile);
         const labels = {
           journey: 'Professional Journey & Experience',
           expertise: 'Technical Expertise',
@@ -959,7 +962,7 @@
         const details = profile.about_sections && typeof profile.about_sections === 'object' && !Array.isArray(profile.about_sections)
           ? profile.about_sections : {};
         Object.entries(labels).forEach(([key, label], i) => {
-          if (key==='certifications' && Array.isArray(profile.site_copy?.['profile.certifications'])) return;
+          if (key==='certifications' || (window.v57ProfileEnhancedKeys && window.v57ProfileEnhancedKeys.has(key))) return; // Avoid duplicate presentations.
           if (typeof details[key] !== 'string' || !details[key].trim()) return;
           const card = document.createElement('details');
           card.className = 'about-detail-card reveal';
@@ -997,6 +1000,25 @@
         container.hidden = !container.querySelector('.about-detail-card');
       }
 
+      function openCertificateViewer(src,name){
+        if(!src)return;
+        const overlay=document.createElement('div');overlay.className='v56-cert-viewer';overlay.setAttribute('role','dialog');
+        overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Certificate image: '+name);
+        const panel=document.createElement('div');panel.className='v56-cert-viewer-panel';
+        const close=document.createElement('button');close.type='button';close.className='v56-cert-viewer-close';
+        close.textContent='Close ✕';close.setAttribute('aria-label','Close certificate image');
+        const image=document.createElement('img');image.src=src;image.alt='Certificate image for '+name;
+        const heading=document.createElement('strong');heading.textContent=name;
+        panel.append(close,heading,image);overlay.append(panel);
+        const previous=document.activeElement;
+        const dismiss=()=>{overlay.remove();document.removeEventListener('keydown',onKey);previous?.focus?.();};
+        const onKey=e=>{if(e.key==='Escape')dismiss();if(e.key==='Tab'){
+          e.preventDefault();close.focus();
+        }};
+        close.addEventListener('click',dismiss);
+        overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});
+        document.body.append(overlay);document.addEventListener('keydown',onKey);close.focus();
+      }
       function renderCertifications(profile){
         const root=document.getElementById('v50Credentials');
         const primary=document.getElementById('v50CredentialsFeatured');
@@ -1004,35 +1026,45 @@
         const toggle=document.getElementById('v50CredentialsToggle');
         if(!root||!primary||!extra||!toggle)return;
         const copy=profile?.site_copy&&typeof profile.site_copy==='object'?profile.site_copy:{};
+        // The managed certifications list is the sole public source of credentials.
         const saved=Array.isArray(copy['profile.certifications'])?copy['profile.certifications']:[];
         const entries=saved.filter(x=>x && typeof x.name==='string' && x.name.trim() && x.visible!==false);
-        const legacy=String(profile?.certification||'').trim();
-        if(!Array.isArray(copy['profile.certifications']) && !entries.length && legacy)entries.push({name:legacy,issuer:'',featured:true,visible:true});
         entries.sort((a,b)=>Number(b.featured===true)-Number(a.featured===true));
         primary.replaceChildren();extra.replaceChildren();
         const open=toggle.getAttribute('aria-expanded')==='true';
         entries.forEach((entry,index)=>{
           const card=document.createElement('article');card.className='v50-certification-card';
+          const media=document.createElement('div');media.className='v50-certification-media';
           const emblem=document.createElement('span');emblem.className='v50-certification-mark';emblem.textContent='✦';emblem.setAttribute('aria-hidden','true');
           if(entry.badge_path){
-            const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';
-            img.src=publicStorageUrl(entry.badge_path);
-            img.onerror=()=>{img.remove();emblem.textContent='✦';};emblem.replaceChildren(img);
+            const img=document.createElement('img');img.alt='Certificate image for '+entry.name;
+            img.loading='lazy';img.decoding='async';img.src=publicStorageUrl(entry.badge_path);
+            img.onerror=()=>{imageButton.replaceChildren(emblem);emblem.textContent='✦';imageButton.disabled=true;imageButton.setAttribute('aria-label','Certificate image unavailable');};
+            emblem.replaceChildren(img);
+            const imageButton=document.createElement('button');imageButton.type='button';imageButton.className='v56-cert-image-button';
+            imageButton.setAttribute('aria-label','Enlarge certificate image for '+entry.name);
+            imageButton.append(emblem);imageButton.addEventListener('click',()=>openCertificateViewer(img.src,entry.name));
+            media.append(imageButton);
+          }else{media.append(emblem);}
+          if(entry.issue_date){
+            const issued=new Date(entry.issue_date+'-01T00:00:00Z');
+            if(!Number.isNaN(issued.getTime()) && Date.now()-issued.getTime()>=0 && Date.now()-issued.getTime()<1000*60*60*24*90){
+              const badge=document.createElement('span');badge.className='v56-cert-new';badge.textContent='New';media.append(badge);
+            }
           }
           const main=document.createElement('div');main.className='v50-certification-copy';
           const title=document.createElement('strong');title.textContent=entry.name;main.append(title);
           if(entry.issuer){const issuer=document.createElement('span');issuer.textContent=entry.issuer;main.append(issuer);}
           if(entry.issue_date){const date=document.createElement('small');date.textContent='Issued '+entry.issue_date;main.append(date);}
           if(entry.expires){const expiry=document.createElement('small');
-            expiry.textContent=(entry.expires<new Date().toISOString().slice(0,7)?'Expired ':'Expires ')+entry.expires;
-            main.append(expiry);}
+            expiry.textContent=(entry.expires<new Date().toISOString().slice(0,7)?'Expired ':'Expires ')+entry.expires;main.append(expiry);}
           const verify=String(entry.url||'').trim();
           const link=verify?document.createElement('a'):null;
           if(link){try{const url=new URL(verify);if(url.protocol==='https:'||url.protocol==='http:'){
-            link.className='v50-certification-link';link.textContent='Verify ↗';link.href=url.href;
+            link.className='v50-certification-link';link.textContent='Verify credential ↗';link.href=url.href;
             link.target='_blank';link.rel='noopener noreferrer';
-          }}catch(e){/* Ignore unverified legacy URLs. */}}
-          card.append(emblem,main);
+          }}catch(e){/* Ignore invalid legacy URLs. */}}
+          card.append(media,main);
           if(link?.href)card.append(link);
           (index<3?primary:extra).append(card);
         });
@@ -1109,11 +1141,7 @@
           const featureSection=document.getElementById('featured-work');
           if(featureSection)featureSection.style.display=featured?.project && profile.site_copy?.['homepage.featuredVisible']!=='hide'?'':'none';
         }
-        const profileCertification = document.getElementById("profileCertification");
-        if (profileCertification) profileCertification.textContent = profile.certification || 'See credentials below';
         renderCertifications(profile);
-        const certificateSummary=document.querySelector('.profile-item--credential');
-        if(certificateSummary)certificateSummary.hidden=Array.isArray(profile.site_copy?.['profile.certifications']);
         const profileEducation = document.getElementById("profileEducation");
         if (profileEducation) profileEducation.textContent = profile.education || 'Not listed';
         const profilePhone = document.getElementById("profilePhone");
@@ -1837,6 +1865,7 @@
 <script defer src="v47-contact-ai-guard.js?v=13781cc162b2"></script>
 <script defer src="footer-ai-dock.js?v=afb6bcb1b84c"></script>
 <script defer="" src="contact.js?v=5aa6b445e57c"></script>
+<script src="professional-profile-v57.js?v=c35448ad4c7f" defer></script>
 <script src="about-showcase.js?v=de18674bb226" defer></script>
 <script defer src="solara-exact-layout.js?v=8798fc022c7f"></script>
 <script>
@@ -1854,5 +1883,6 @@
   <script src="portfolio-publishing.js?v=5c0510ff215c" defer></script>
   <script src="portfolio-live-refresh.js?v=1b69551f4738" defer></script>
   <script src="premium-icons-v12.js?v=f79b5c0ea8dc" defer></script>
+<script defer src="portfolio-v58-pages.js?v=5b7991e1a531"></script>
 </body>
 </html>

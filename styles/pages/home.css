@@ -6814,3 +6814,67 @@ html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .foote
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* V56 certificate-gallery refinement: scoped to public credential cards only. */
+.v50-certifications-grid{gap:clamp(14px,2vw,22px)}
+.v50-certification-card{display:flex;flex-direction:column;gap:14px;padding:clamp(14px,2vw,20px);border-radius:20px;box-shadow:0 10px 30px rgba(20,31,55,.055);transition:transform .2s ease,box-shadow .2s ease}
+.v50-certification-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,31,55,.12)}
+.v50-certification-media{position:relative;width:100%;height:clamp(150px,17vw,210px);display:grid;place-items:center;border-radius:14px;background:var(--site-panel-2);overflow:hidden}
+.v50-certification-media .v50-certification-mark{width:100%;height:100%;border-radius:0;display:grid;place-items:center;font-size:3rem}
+.v50-certification-media .v50-certification-mark img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:14px;box-sizing:border-box;border-radius:0}
+.v56-cert-image-button{display:block;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:zoom-in}
+.v56-cert-image-button:focus-visible,.v50-certification-link:focus-visible{outline:3px solid var(--site-accent);outline-offset:3px}
+.v50-certification-copy{width:100%;flex:1;gap:7px}
+.v50-certification-copy strong{font-size:clamp(.95rem,1.15vw,1.12rem);line-height:1.35}
+.v50-certification-copy span,.v50-certification-copy small{font-size:.82rem}
+.v50-certification-link{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:42px;padding:9px 14px;border:1px solid var(--site-line);border-radius:10px;font-size:.85rem}
+.v56-cert-new{position:absolute;top:10px;right:10px;padding:5px 10px;border-radius:999px;background:#0b765a;color:white;font-size:.72rem;font-weight:800}
+.v56-cert-viewer{position:fixed;inset:0;z-index:99999;background:rgba(8,15,29,.84);display:grid;place-items:center;padding:20px}
+.v56-cert-viewer-panel{position:relative;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:min(900px,96vw);max-height:94dvh;overflow:auto;background:var(--site-panel);color:var(--site-ink);padding:18px;border-radius:18px}
+.v56-cert-viewer-panel img{display:block;max-width:100%;max-height:75dvh;object-fit:contain}
+.v56-cert-viewer-close{align-self:flex-end;min-height:44px;padding:9px 16px;background:var(--site-panel-2);color:var(--site-ink);border:1px solid var(--site-line);border-radius:10px;cursor:pointer}
+@media(max-width:610px){.v50-certification-media{height:205px}.v50-certification-card:hover{transform:none}.v56-cert-viewer{padding:10px}}
+@media(prefers-reduced-motion:reduce){.v50-certification-card{transition:none}.v50-certification-card:hover{transform:none}}
+/* V57 professional profile; scoped to public profile only. */
+#profile .v57-profile-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 30px}
+#profile .v57-profile-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 20px;min-height:44px;border-radius:12px;background:var(--site-accent,#7357e8);color:#fff;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}
+#profile .v57-profile-link:hover{transform:translateY(-2px);box-shadow:0 12px 25px #0002}
+#profile .v57-profile-link--outline{background:transparent;border:1px solid currentColor;color:inherit}
+#profile .v57-profile-sections{display:grid;gap:30px;margin:22px 0 38px}
+#profile .v57-profile-sections[hidden]{display:none}
+#profile .v57-profile-section{padding:clamp(18px,3vw,32px);border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:22px;background:color-mix(in srgb,var(--about-surface,#fff) 88%,transparent)}
+#profile .v57-profile-section-heading{margin-bottom:24px}
+#profile .v57-profile-eyebrow{display:block;font-size:.73rem;letter-spacing:.14em;font-weight:800;opacity:.7;margin-bottom:8px}
+#profile .v57-profile-section h3{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.2;margin:0}
+#profile .v57-career-timeline{list-style:none;padding:0 0 0 25px;margin:0;border-left:2px solid color-mix(in srgb,currentColor 20%,transparent)}
+#profile .v57-career-item{position:relative;margin:0 0 25px;padding:0 0 0 10px}
+#profile .v57-career-item:last-child{margin-bottom:0}
+#profile .v57-career-item:before{content:'';position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--site-accent,#7357e8);box-shadow:0 0 0 5px color-mix(in srgb,var(--site-accent,#7357e8) 17%,transparent)}
+#profile .v57-career-dates{font-size:.85rem;opacity:.75}
+#profile .v57-career-item h4{font-size:1.1rem;margin:6px 0}
+#profile .v57-career-organization{display:block;margin-bottom:8px}
+#profile .v57-career-item p,#profile .v57-achievement-card p{margin:8px 0 0;line-height:1.65;opacity:.85;white-space:pre-line}
+#profile .v57-achievements-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#profile .v57-achievement-card{border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:16px;padding:20px;background:color-mix(in srgb,var(--about-background,#f5f6fa) 70%,transparent)}
+#profile .v57-achievement-card h4{margin:0;font-size:1.03rem}
+@media(max-width:700px){#profile .v57-profile-actions{display:grid;grid-template-columns:1fr}#profile .v57-profile-link{width:100%}#profile .v57-achievements-grid{grid-template-columns:1fr}#profile .v57-profile-section{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){#profile .v57-profile-link{transition:none}#profile .v57-profile-link:hover{transform:none}}
+
+/* V58 multi-page layout: all data nodes remain mounted for existing publishing scripts. */
+html[data-public-page="home"] #main-content > :not(#home):not(#featured-work):not(#youtube):not(#ai),
+html[data-public-page="profile"] #main-content > :not(#about):not(#what-i-do),
+html[data-public-page="projects"] #main-content > :not(#projects):not(.v58-page-intro),
+html[data-public-page="certifications"] #main-content > :not(#v50Credentials):not(.v58-page-intro),
+html[data-public-page="contact"] #main-content > :not(#contact):not(.v58-page-intro) {display:none!important}
+html[data-public-page="certifications"] #v50Credentials {display:block!important;max-width:1180px;margin:clamp(5rem,9vw,9rem) auto;padding:0 clamp(1.2rem,4vw,3rem)}
+html[data-public-page="certifications"] #v50CredentialsExtra {display:grid!important}
+html[data-public-page="certifications"] #v50CredentialsExtra[hidden] {display:grid!important}
+html[data-public-page="certifications"] #v50CredentialsToggle {display:none!important}
+html[data-public-page="profile"] #about {scroll-margin-top:120px}
+html[data-public-page="home"] #featured-work {scroll-margin-top:120px}
+.v58-page-intro {max-width:1180px;margin:clamp(7rem,12vw,11rem) auto 1rem;padding:0 clamp(1.2rem,4vw,3rem)}
+.v58-page-intro .eyebrow {display:block;margin-bottom:1rem}
+.v58-page-intro h1 {font-size:clamp(2.2rem,5vw,4.6rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 1rem}
+.v58-page-intro p {max-width:680px;line-height:1.7;opacity:.8}
+html[data-public-page="home"] .v58-page-intro {display:none}
+@media(max-width:760px){.v58-page-intro{margin-top:7rem}}

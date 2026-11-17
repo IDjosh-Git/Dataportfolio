@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=3939ab6e2f5f" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=d77da23d0120" />
 
 </head>
 <body class="owner-body"><div class="studio-startup" role="status" aria-live="polite"><strong>Portfolio Studio</strong><p id="studioStartupMessage">Preparing your workspace…</p><a href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></div><div class="site-load-indicator" aria-hidden="true">
@@ -87,6 +87,7 @@
           <p>Edit your portfolio and manage publishing.</p>
         </div>
         <div class="admin-top-actions">
+          <button type="button" id="adminModeIcon" class="admin-mode-icon" aria-label="Switch admin to light mode" title="Switch admin appearance"><span class="admin-mode-glyph" aria-hidden="true">☀</span></button>
           <div class="admin-appearance-editor" aria-label="Published website appearance">
             <div class="admin-appearance-description" aria-hidden="true"><span class="admin-appearance-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8c-.6-.7-.2-1.7.7-1.7h1.8A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="17.5" cy="11" r=".8"/></svg></span><strong>Website theme</strong><small>Published website colours</small></div>
             <div class="admin-appearance-controls"><div id="adminAppearanceSlot">
@@ -94,7 +95,7 @@
       <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" aria-label="Open website appearance"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span><span class="studio-appearance-chevron" aria-hidden="true">⌄</span></button>
       <div class="admin-palette-backdrop" data-palette-backdrop hidden></div>
       <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="dialog" aria-modal="false" aria-labelledby="studioAppearanceTitle" hidden>
-        <div class="studio-appearance-sheet-head"><div><span class="studio-sheet-kicker">WEBSITE APPEARANCE</span><h2 id="studioAppearanceTitle">Choose your theme</h2><p>Choose a colour palette.</p></div><button type="button" class="studio-appearance-close" id="studioAppearanceClose" aria-label="Close appearance panel">×</button></div>
+        <div class="studio-appearance-sheet-head"><div><span class="studio-sheet-kicker">WEBSITE APPEARANCE</span><h2 id="studioAppearanceTitle">Theme Studio</h2><p>Choose the published website palette and display mode.</p></div><button type="button" class="studio-appearance-close" id="studioAppearanceClose" aria-label="Close appearance panel">×</button></div>
         <div class="studio-appearance-group-title" id="studioPaletteChoicesTitle">Colour palette</div>
         <div class="studio-palette-choice-grid" role="radiogroup" aria-labelledby="studioPaletteChoicesTitle">
         <button class="palette-choice" type="button" data-palette-choice="wine" role="radio" aria-checked="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
@@ -108,7 +109,9 @@
         <button class="palette-choice" type="button" data-palette-choice="monochrome" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="monochrome" aria-hidden="true"></span><span><strong>Monochrome</strong><small>True neutral · AAA-contrast grayscale · Light &amp; Dark</small></span></button>
       
         </div>
-<p class="studio-appearance-help">Changes publish immediately to the public website.</p>
+<section class="v55-theme-preview" aria-label="Portfolio theme preview"><div class="v55-theme-preview-title">Live palette preview <span id="v55PreviewPalette">Wine</span></div><div class="v55-preview-frame"><div class="v55-preview-nav"><span>PORTFOLIO</span><span>ABOUT &nbsp; WORK</span></div><div class="v55-preview-content"><strong>Build with clarity.</strong><span>Thoughtful work, measurable impact.</span><span class="v55-preview-cta">Explore projects →</span></div></div></section>
+        <div class="studio-mode-section"><div class="studio-appearance-group-title" id="v55ModeTitle">Public website default</div><div class="admin-default-modes" role="group" aria-labelledby="v55ModeTitle"><button type="button" data-site-mode-choice="light" aria-pressed="false"><span aria-hidden="true">☀</span> Light</button><button type="button" data-site-mode-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Dark</button></div></div>
+        <p class="studio-appearance-help">Changes publish immediately to the public website. Admin appearance is controlled separately in the header.</p>
 </div>
               </div>
               </div></div>
@@ -258,10 +261,6 @@
             <small id="experienceDateHelp">Use your verified start date; otherwise, the year-only fallback remains.</small><output id="experienceCalculatedYears" for="experienceStartDate" aria-live="polite">Checking saved date…</output>
           </label>
           <label>
-            <span>Legacy certification headline</span><small>For compatibility with older portfolio versions. Manage your full credential list below.</small>
-            <input id="certification" type="text" />
-          </label>
-          <label>
             <span>Education</span>
             <input id="education" type="text" />
           </label>
@@ -277,10 +276,10 @@
           <div class="studio-profile-recovery full-width" id="profileRecovery" hidden role="alert"><span aria-hidden="true">◉</span><div><strong>Profile could not be loaded</strong><p id="profileRecoveryDetails">Check your connection and try again.</p></div><button type="button" id="retryProfileLoad" class="btn btn-secondary">Retry loading</button></div>
         </form>
         <section class="v50-cert-manager" aria-labelledby="certManagerTitle">
-          <div class="v50-cert-manager-head"><div><span class="eyebrow">PROFESSIONAL CREDENTIALS</span><h3 id="certManagerTitle">Certifications Manager</h3><p>Add, reorder, feature or hide credentials. Three featured certifications appear first on your public profile.</p></div><button class="btn btn-secondary" id="v50AddCertification" type="button">+ Add certification</button></div>
+          <div class="v50-cert-manager-head"><div><span class="eyebrow">PROFESSIONAL CREDENTIALS</span><h3 id="certManagerTitle">Certifications Manager</h3><p>Add, reorder, feature or hide credentials. Featured certifications appear first on your public profile. The first three are shown initially.</p></div><button class="btn btn-secondary" id="v50AddCertification" type="button">+ Add certification</button></div>
           <form id="v50CertificationsForm" autocomplete="off">
             <div id="v50CertificationRows" class="v50-certification-editor"></div>
-            <div class="v50-cert-manager-actions"><span id="v50CertificationStatus" role="status" aria-live="polite">Credentials are saved separately from the profile details above.</span><button type="submit" class="btn btn-primary" id="v50SaveCertifications">Save certifications</button></div>
+            <div class="v50-cert-manager-actions"><span id="v50CertificationStatus" role="status" aria-live="polite">Credentials are saved separately from the profile details above.</span><a class="btn btn-secondary" href="/index.html#profile" target="_blank" rel="noopener noreferrer">View public gallery ↗</a><button type="submit" class="btn btn-primary" id="v50SaveCertifications">Save certifications</button></div>
           </form>
         </section>
       </section>
@@ -310,12 +309,13 @@
           <details class="studio-optional-fold about-detailed-fold"><summary>Detailed story sections <span>Optional · 9 fields</span></summary>
           <p class="about-editor-explainer">Use verified, nonconfidential details.</p>
           <div id="aboutSectionFields" class="about-editor-columns">
-            <label class="about-field"><span>Professional journey &amp; experience</span><textarea data-about-key="journey" rows="6" placeholder="How your career evolved, what you worked on, and what shaped your expertise."></textarea></label>
+            <label class="about-field"><span>Career experience timeline</span><textarea data-about-key="journey" rows="7" placeholder="Job title | Organisation | 2023–Present | Achievement or responsibilities
+
+Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small>For timeline cards, enter one role per line: Role | Organisation | Dates | Outcome. Existing narrative text is still supported.</small></label>
             <label class="about-field"><span>Technical expertise</span><textarea data-about-key="expertise" rows="6" placeholder="Your tools, modeling skills, platforms, and practical areas of expertise."></textarea></label>
             <label class="about-field"><span>Industries &amp; business problems</span><textarea data-about-key="industries" rows="6" placeholder="Industries you have worked with and the challenges you help solve."></textarea></label>
             <label class="about-field"><span>How I work</span><textarea data-about-key="approach" rows="6" placeholder="Discovery, data cleaning, modeling, validation, design, and delivery."></textarea></label>
-            <label class="about-field"><span>Selected work &amp; outcomes</span><textarea data-about-key="impact" rows="6" placeholder="Discuss real, verifiable project outcomes; omit confidential figures."></textarea></label>
-            <label class="about-field"><span>Credentials narrative (legacy; optional)</span><textarea data-about-key="certifications" rows="6" placeholder="Enter certifications you actually hold, with their official names."></textarea></label>
+            <label class="about-field"><span>Career achievements</span><textarea data-about-key="impact" rows="6" placeholder="Achievement | Evidence or business outcome"></textarea><small>One achievement per line, optionally separated from its description with |. Do not invent metrics.</small></label>
             <label class="about-field"><span>Education &amp; continuous learning</span><textarea data-about-key="learning" rows="6" placeholder="Qualifications, ongoing studies, and learning interests."></textarea></label>
             <label class="about-field"><span>Teaching &amp; mentoring</span><textarea data-about-key="teaching" rows="6" placeholder="Training, workshops, mentoring, knowledge sharing, or YouTube content."></textarea></label>
             <label class="about-field"><span>Let's work together</span><textarea data-about-key="collaboration" rows="6" placeholder="The projects you are open to and how visitors can get in touch."></textarea></label>
@@ -910,7 +910,6 @@ async function loadProfile() {
   $("cvUrl").value = data.cv_url || "";
   $("experience").value = data.experience_text || "";
   $("experienceStartDate").value = data.experience_start_date || "";
-  $("certification").value = data.certification || "";
   $("education").value = data.education || "";
   if (typeof window.setOwnerSkillsFromProfile === "function") window.setOwnerSkillsFromProfile(data);
   if (typeof window.setOwnerCertificationsFromProfile === "function") window.setOwnerCertificationsFromProfile(data);
@@ -983,7 +982,6 @@ $("profileForm").addEventListener("submit", async (event) => {
       cv_url: $("cvUrl").value.trim(),
       experience_text: $("experience").value.trim(),
       experience_start_date: $("experienceStartDate").value || null,
-      certification: $("certification").value.trim(),
       education: $("education").value.trim(),
       industries: csvToArray($("industries").value),
       profile_image_path: imagePath,
@@ -1482,11 +1480,12 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>
   <script src="owner-about.js?v=dcb80dcedb03" defer></script>
   <script src="skills-taxonomy.js?v=de83c938a105" defer></script>
-  <script src="owner-certifications.js?v=9c3611c60400" defer></script>
+  <script src="owner-certifications.js?v=64287229889c" defer></script>
   <script src="owner-skills.js?v=f72be4a73812" defer></script>
   <script src="owner-youtube.js?v=de1999249718" defer></script>
   <script src="ui-enhancements.js?v=bc4ce3a7b322" defer></script>
-  <script src="owner-palette.js?v=c9bfc0040a3d" defer></script>
+  <script src="admin-mode-v55.js?v=371b3a034f17" defer></script>
+  <script src="owner-palette.js?v=afebc017cf73" defer></script>
 <script src="portfolio-feature-selection.js?v=35c028d369a8" defer></script>
 <script src="experience-years.js?v=0205a51df0f6" defer></script>
 <script src="owner-experience-preview.js?v=8672823e2932" defer></script>
