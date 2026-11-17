@@ -35,6 +35,7 @@ Deno.serve(async request=>{
   source.signedUrl=signedPath.startsWith('/object/')?api+'/storage/v1'+signedPath:new URL(signedPath,api).href;
   const target=new URL(config.url);if(target.protocol!=='https:'||!target.hostname.endsWith('.vercel.app')||target.pathname!=='/api/project-worker')throw Error('Invalid worker callback');
   const callbackHeaders:Record<string,string>={'content-type':'application/json','x-portfolio-worker':config.secret};
+  if(config.preview_bypass)callbackHeaders['x-vercel-protection-bypass']=config.preview_bypass;
   // Preview share links exchange for a cookie before POST; never follow a POST redirect.
   if(target.searchParams.has('_vercel_share')){
    const access=await fetch(target,{redirect:'manual',signal:AbortSignal.timeout(10000)});

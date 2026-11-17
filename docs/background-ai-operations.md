@@ -22,7 +22,9 @@ select cron.schedule('portfolio-ai-worker','* * * * *',
   'select portfolio_private.invoke_ai_worker()');
 ```
 
-Protected preview callbacks use a temporary Vercel share link. The runner exchanges it for a short-lived cookie before making the authenticated POST; it never follows POST redirects. A preview share link expires and is unsuitable as the permanent production callback. Replace the callback with the confirmed production URL at rollout and verify another job through that URL. Do not promote an old deployment that lacks `api/project-worker.mjs` while this callback is active.
+Protected staging callbacks use a project-scoped Vercel automation credential stored only in Supabase Vault as `portfolio_worker_preview_access`. The service-role configuration RPC returns it only to the authenticated server runner, which attaches `x-vercel-protection-bypass` to the callback. Deployment Protection remains enabled. Revoke this credential in Vercel and rotate its Vault copy if access must be withdrawn. It is separate from the worker's own authentication secret and is never included in client configuration or source archives.
+
+Temporary preview share links are also supported: the runner exchanges the link for a cookie before making the authenticated POST and never follows POST redirects. They are unsuitable for permanent processing because they expire. The configured stable staging callback does not use a share link. Replace the callback with the confirmed production URL at rollout and verify another job through that URL. Do not promote an old deployment that lacks `api/project-worker.mjs` while this callback is active.
 
 ## Limits and recovery
 

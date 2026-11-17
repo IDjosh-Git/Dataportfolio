@@ -30,5 +30,5 @@ test('V50.5 AI sections cover every existing suggestion exactly once without inv
 });
 test('V50.5 generated Netlify editor and AI controller match the maintained public source',()=>{
  for(const file of ['owner.html','owner-project-draft.js','portfolio-owner.css','release.json'])assert.equal(fs.readFileSync('site/'+file,'utf8'),fs.readFileSync('public/'+file,'utf8'),file);
- assert.equal(JSON.parse(fs.readFileSync('public/release.json')).release,'2026.11.17.v54-production-candidate');
+ assert.equal(JSON.parse(fs.readFileSync('public/release.json')).release,'2026.11.17.v54.1-plain-narrative');
 });

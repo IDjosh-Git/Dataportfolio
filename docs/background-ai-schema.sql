@@ -54,7 +54,7 @@ revoke all on portfolio_private.worker_settings from public,anon,authenticated;
 create function public.portfolio_worker_configuration() returns jsonb language plpgsql security definer set search_path='' as $$
 begin
  if coalesce(auth.jwt()->>'role','')<>'service_role' then raise insufficient_privilege; end if;
- return (select jsonb_build_object('url',s.callback_url,'enabled',s.enabled,'secret',(select decrypted_secret from vault.decrypted_secrets where name='portfolio_worker_key')) from portfolio_private.worker_settings s where singleton);
+ return (select jsonb_build_object('url',s.callback_url,'enabled',s.enabled,'secret',(select decrypted_secret from vault.decrypted_secrets where name='portfolio_worker_key'),'preview_bypass',(select decrypted_secret from vault.decrypted_secrets where name='portfolio_worker_preview_access')) from portfolio_private.worker_settings s where singleton);
 end $$;
 revoke all on function public.portfolio_worker_configuration() from public,anon,authenticated;
 grant execute on function public.portfolio_worker_configuration() to service_role;

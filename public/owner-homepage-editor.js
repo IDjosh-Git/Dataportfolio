@@ -218,4 +218,7 @@
    const label=document.getElementById('overviewCaseStudyLabel');if(label)label.textContent='Project data could not load. Refresh workspace to retry.';
  }});
  select.addEventListener('change',updateOverview);
+ // A restored session can finish loading before deferred editors subscribe.
+ // Initialise an already visible workspace as well as listening for later sign-ins.
+ if(!document.getElementById('adminPanel')?.classList.contains('hidden'))void load();
 })();

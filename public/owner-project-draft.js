@@ -39,6 +39,7 @@
  const MAX_REMOTE_COMBINED_BYTES=40_000_000;
  const status=(value,kind='info')=>{const el=$('aiDraftStatus');if(el){el.textContent=value;el.dataset.state=kind;}};
  const inputFor=key=>$(ids[key]||`caseField_${key}`);
+ const cleanNarrative=(field,value)=>field==='description'?(window.ProjectNarrativeFormat?.toPlainText?.(value)??value):value;
  const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
  const readAsBase64=async file=>{
   const bytes=new Uint8Array(await file.arrayBuffer());let string='';const chunk=16384;
@@ -105,7 +106,7 @@
   if(busy)return;
   if(!latest?.suggestions||!keys.includes(field))return;
   const target=inputFor(field);if(!target)return;
-  const value=latest.suggestions[field]||'';if(!value)return;
+  const value=cleanNarrative(field,latest.suggestions[field]||'');if(!value)return;
   rejected.delete(field);
   if(target.value.trim()&&target.value.trim()!==value&&!replace){
    status(`${labels[field]} already contains manual content; choose Use suggestion and confirm replacement if you want to overwrite it.`,'warn');return;
@@ -128,7 +129,7 @@
   let filled=0;
   // Preserve manual input, existing edits and source-based publishing safeguards.
   for(const field of keys){
-   const target=inputFor(field),value=String(latest.suggestions[field]||'').trim();
+   const target=inputFor(field),value=cleanNarrative(field,String(latest.suggestions[field]||'').trim());
    if(!target||!value||String(target.value||'').trim())continue;
    if(field==='category'&&!Array.from(target.options||[]).some(option=>option.value===value))continue;
    target.value=value;
@@ -145,6 +146,7 @@
  function showSuggestions(){
   const list=$('aiDraftSuggestions');list.replaceChildren();
   const suggestions=latest?.suggestions||{};
+  if(suggestions.description)suggestions.description=cleanNarrative('description',suggestions.description);
   let available=0;
   for(const [groupKey,groupLabel,fields] of groups){
    const pending=fields.filter(field=>String(suggestions[field]||'').trim());if(!pending.length)continue;
@@ -159,7 +161,7 @@
    const reject=el('button','btn btn-secondary','Reject');reject.type='button';reject.addEventListener('click',()=>{rejected.add(field);acceptField(field);if(persistent)void checkpoint(resumeFiles||persistent.sources).catch(error=>status(error.message,'warn'));showSuggestions();status(`${labels[field]} suggestion rejected. Your form remains unchanged.`,'info');});actions.append(reject);
    const regen=el('button','ai-draft-regenerate','Regenerate');regen.type='button';regen.title=`Regenerate only ${labels[field]}`;regen.addEventListener('click',()=>analyze(field));actions.append(regen);
    top.append(actions);item.append(top);
-   const editor=el('textarea','ai-draft-suggestion-editor');editor.value=value;editor.rows=['description','solution','approach','impact','problem'].includes(field)?8:4;editor.setAttribute('aria-label',`Edit AI suggestion for ${labels[field]}`);
+   const editor=el('textarea','ai-draft-suggestion-editor');editor.value=cleanNarrative(field,value);editor.rows=['description','solution','approach','impact','problem'].includes(field)?8:4;editor.setAttribute('aria-label',`Edit AI suggestion for ${labels[field]}`);
    editor.addEventListener('input',()=>{latest.suggestions[field]=editor.value;});
    item.append(editor);
    if(citations.length){const sources=el('details','ai-draft-field-sources');sources.append(el('summary','','Source evidence'));for(const c of citations){

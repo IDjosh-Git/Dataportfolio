@@ -5,7 +5,7 @@
  const fields=()=>[...form.querySelectorAll('input[id],select[id],textarea[id]')].filter(x=>!['file','password','hidden'].includes(x.type)&&!x.id.startsWith('aiDraft')&&!['projectPublished','projectClientVerified','caseField_impact_verified','projectPdfGalleryEnabled','removeCurrentCover','removeCurrentReport'].includes(x.id));
  let userId='',timer=0,key='',cloudKey='',dirty=false,epoch=0,conflict=false,cloudDraft=null,chain=Promise.resolve(),restoring=false;
  const say=s=>{if(indicator)indicator.textContent=s};
- function capture(){const values={};for(const x of fields())values[x.id]=x.type==='checkbox'?x.checked:x.value;return {time:Date.now(),values};}
+ function capture(){const values={};for(const x of fields())values[x.id]=x.type==='checkbox'?x.checked:x.id==='projectDescription'?(window.ProjectNarrativeFormat?.toPlainText?.(x.value)??x.value):x.value;return {time:Date.now(),values};}
  function localRead(){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null;}}
  function controls(){const exists=Boolean(localRead()||cloudDraft);if(restore)restore.hidden=!exists;if(discard)discard.hidden=!exists;}
  function localSave(data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false;}}
@@ -28,7 +28,7 @@
   if(!data?.values)return;
   if(dirty&&!confirm('Replace the current editor text with the recovery draft?'))return;
   restoring=true;
-  for(const x of fields())if(Object.hasOwn(data.values,x.id)){if(x.type==='checkbox')x.checked=Boolean(data.values[x.id]);else x.value=String(data.values[x.id]??'');x.dispatchEvent(new Event('input',{bubbles:true}));}
+  for(const x of fields())if(Object.hasOwn(data.values,x.id)){if(x.type==='checkbox')x.checked=Boolean(data.values[x.id]);else {const value=String(data.values[x.id]??'');x.value=x.id==='projectDescription'?(window.ProjectNarrativeFormat?.toPlainText?.(value)??value):value;}x.dispatchEvent(new Event('input',{bubbles:true}));}
   for(const id of ['projectPublished','projectClientVerified','caseField_impact_verified']){const field=document.getElementById(id);if(field)field.checked=false;}
   restoring=false;conflict=false;dirty=true;cloudDraft=remote;localSave(data);say('Recovered text as a draft. Review verification flags and reselect media before saving.');
  }
