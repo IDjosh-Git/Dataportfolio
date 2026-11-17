@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Studio | Owner Sign In</title>
-  <style>html[data-studio-startup]:not([data-studio-startup="ready"]) .owner-shell{display:none!important}.studio-startup{display:none;min-height:100dvh;place-content:center;padding:28px;background:#f5f6f8;color:#18212b;font:16px/1.6 system-ui;text-align:center}html[data-studio-startup]:not([data-studio-startup="ready"]) .studio-startup{display:grid}html[data-studio-startup="pending"] .studio-startup a{display:none}.studio-startup a{color:#185b46;text-decoration:underline}.studio-startup strong{font-size:24px}</style>
+  <style>html[data-studio-startup]:not([data-studio-startup="ready"]) .owner-shell{display:none!important}.studio-startup{display:none;min-height:100dvh;place-content:center;padding:28px;background:#f5f6f8;color:#18212b;font:16px/1.6 system-ui;text-align:center}html[data-studio-startup]:not([data-studio-startup="ready"]) .studio-startup{display:grid}html[data-studio-startup="pending"] .studio-startup a{display:none}.studio-startup a{color:#185b46;text-decoration:underline}.studio-startup strong{font-size:24px}html.owner-admin-page[data-admin-mode="dark"] .studio-startup{background:#111827;color:#f8fafc}html.owner-admin-page[data-admin-mode="dark"] .studio-startup a{color:#c4baff}html.owner-admin-page[data-admin-mode="light"] .studio-startup{background:#f5f7fb;color:#172338}html.owner-admin-page[data-admin-mode="light"] .studio-startup a{color:#5046c8}</style>
+  <script>/* Set private workspace appearance before first paint to avoid a light/dark flash. */
+  try { document.documentElement.dataset.adminMode = localStorage.getItem('portfolio-admin-appearance-v55') === 'light' ? 'light' : 'dark'; }
+  catch (_) { document.documentElement.dataset.adminMode = 'dark'; }
+  </script>
   <script src="admin-startup.js?v=d6cee7453f34"></script>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
@@ -16,27 +20,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=61d52ce001e4" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=b94712d74550" />
 
 </head>
-<body class="owner-body"><div class="studio-startup" role="status" aria-live="polite"><strong>Portfolio Studio</strong><p id="studioStartupMessage">Preparing your workspace…</p><a href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></div><div class="site-load-indicator" aria-hidden="true">
-  <div class="site-load-shell">
-    <div class="site-load-emblem">
-      <span class="site-load-orbit"><i class="site-load-orb"></i></span>
-      <span class="site-load-monogram">
-        <i class="site-load-face site-load-front"></i>
-        <i class="site-load-face site-load-back"></i>
-        <i class="site-load-face site-load-right"></i>
-        <i class="site-load-face site-load-left"></i>
-        <i class="site-load-face site-load-top"></i>
-        <i class="site-load-face site-load-bottom"></i>
-      </span>
-      <span class="site-load-floor"></span>
-    </div>
-    <span class="site-load-title">Preparing your experience</span>
-    <span class="site-load-track"><i></i></span>
-  </div>
-</div>
+<body class="owner-body"><div class="studio-startup" role="status" aria-live="polite"><strong>Portfolio Studio</strong><p id="studioStartupMessage">Preparing your workspace…</p><a href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
   <main class="owner-shell" id="adminMain" tabindex="-1">
     <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">
@@ -1493,7 +1480,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 <script src="owner-homepage-editor.js?v=0c43bf9c54da" defer></script>
 <script src="owner-homepage-stats.js?v=a6aa2cf9a5d8" defer></script>
 <script src="owner-services.js?v=23d710288c98" defer></script>
-<script src="portfolio-motion.js?v=b724cfc6d8d5" defer></script>
+<script src="portfolio-motion.js?v=a5afb7ccca14" defer></script>
   <script src="portfolio-publishing.js?v=5c0510ff215c" defer></script>
   <script src="studio-v40.js?v=4d3c9aa18230" defer></script>
   <script src="admin-public-health.js?v=40b8d58f02d9" defer></script>

@@ -100,3 +100,27 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Corrected the admin redesign browser-test fixture to evaluate `admin-mode-v55.js`, the production script responsible for the icon-only admin appearance switch. Previously the fixture clicked an icon whose handler was never loaded, producing a false failure in Vercel.
 - Strengthened the test to verify the icon changes admin light/dark mode in both directions without altering the public website theme.
 - Preserved production scripts, the premium dropdown styling, public pages and Supabase integration.
+
+
+### V58.12 — Admin contrast and first-paint audit
+- Aligned private dashboard card surfaces, foreground text, sidebar navigation and icon contrast with the existing light/dark semantic admin tokens.
+- Bootstrapped the persisted private admin appearance in the HTML head before the first paint, preventing the opposite mode from appearing while the admin script initializes.
+- Applied theme-aware contrast to the Studio startup screen and owner page loader without coupling admin appearance to the public website palette.
+- Preserved the single sun/moon admin toggle, Theme Studio controls, page structure, and backend behaviour.
+- Note: screenshots show an INP warning concerning `input#loginPassword`; this is a performance diagnostic, not proof of a login failure. It requires live performance profiling to diagnose.
+
+
+## V58.13 — Unified premium loading experience
+- Replaced five public-page full-screen 3D loading overlays with a single lightweight, nonblocking, theme-accent top progress line. The indicator appears only if loading lasts longer than 180ms and disappears immediately on DOM readiness; no simulated percentages or minimum animation delay.
+- Retained one admin startup/authentication gate and removed the redundant public loader from the owner page. Added readable light/dark workspace startup colours, progress treatment, reduced-motion handling, and existing recovery link.
+- Consolidated public loader styling in the existing final shared stylesheet and admin startup styling in the existing owner stylesheet; no additional independent CSS bundle or release-notes file.
+- Existing gallery loading placeholders and error/retry handling remain unchanged.
+
+
+## V58.14 — Admin colour consolidation and build checks
+- Replaced legacy V55 fixed sidebar, header, card, form and KPI colours with the semantic admin palette.
+- Centralized both admin and detached mobile Theme Studio portal tokens in the existing V58.5 colour layer; removed the duplicate V58.7 portal palette declarations.
+- Normalized navigation search and admin card contrast for light/dark appearance. Public theme palettes remain separate.
+- Updated portal colour regression to verify a single source of truth.
+- The original structural styles and typography order are preserved.
+- Build/test verification depends on installing the project's locked Node 24 dependencies; do not treat missing local dependencies as passing tests.

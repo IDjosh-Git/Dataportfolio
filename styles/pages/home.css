@@ -6878,3 +6878,12 @@ html[data-public-page="home"] #featured-work {scroll-margin-top:120px}
 .v58-page-intro p {max-width:680px;line-height:1.7;opacity:.8}
 html[data-public-page="home"] .v58-page-intro {display:none}
 @media(max-width:760px){.v58-page-intro{margin-top:7rem}}
+
+/* V58.13: unified, nonblocking public navigation progress. No fake duration. */
+.site-load-indicator{position:fixed!important;inset:0 0 auto!important;z-index:100000!important;display:block!important;width:100%!important;height:3px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important;pointer-events:none!important;opacity:0!important;visibility:visible!important;animation:none!important;transition:opacity .16s ease!important;color:inherit!important}
+.site-load-indicator.is-visible:not(.is-complete){opacity:1!important}
+.site-load-indicator.is-complete{opacity:0!important;visibility:hidden!important}
+.site-load-indicator .site-load-track{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:3px!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:hidden!important}
+.site-load-indicator .site-load-track i{position:absolute!important;top:0!important;left:0!important;display:block!important;width:38%!important;height:100%!important;background:var(--theme-accent,#7357e8)!important;border-radius:999px!important;animation:portfolio-progress-indeterminate 1.25s ease-in-out infinite!important}
+@keyframes portfolio-progress-indeterminate{0%{transform:translateX(-110%)}100%{transform:translateX(370%)}}
+@media(prefers-reduced-motion:reduce){.site-load-indicator .site-load-track i{animation:none!important;width:100%!important;transform:none!important}}

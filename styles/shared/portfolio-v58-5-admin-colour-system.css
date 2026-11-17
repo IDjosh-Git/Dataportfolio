@@ -1,6 +1,9 @@
+/* One admin palette source of truth. Tokens apply to the admin and detached mobile portal. */
+html.owner-admin-page {--admin-workspace-bg:#f5f7fb}
+html.owner-admin-page[data-admin-mode="dark"] {--admin-workspace-bg:#111827}
 /* V58.5: one admin-only semantic colour contract. Public Theme Studio is untouched.
    The admin mode switch sets html[data-admin-mode], independently of data-palette. */
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign {
+html.owner-admin-page body.owner-body :is(#adminPanel#adminPanel.admin-redesign,#studioAppearancePortal) {
   --ad-bg:#f5f7fb; --ad-surface:#ffffff; --ad-raised:#f0f3fa;
   --ad-ink:#172338; --ad-copy:#394960; --ad-muted:#58677c;
   --ad-line:#dce3ee; --ad-accent:#6255d9; --ad-accent-soft:#eeebff;
@@ -16,7 +19,7 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign {
   --theme-on-accent:var(--ad-on-accent);
   color-scheme:light;
 }
-html.owner-admin-page[data-admin-mode="dark"] body.owner-body #adminPanel#adminPanel.admin-redesign {
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body :is(#adminPanel#adminPanel.admin-redesign,#studioAppearancePortal) {
   --ad-bg:#111827; --ad-surface:#1e293b; --ad-raised:#27354a;
   --ad-ink:#f8fafc; --ad-copy:#d6e0ef; --ad-muted:#b5c4d7;
   --ad-line:#42516a; --ad-accent:#a69aff; --ad-accent-soft:#373267;
@@ -25,7 +28,7 @@ html.owner-admin-page[data-admin-mode="dark"] body.owner-body #adminPanel#adminP
   --ad-success:#6fe0ac; --ad-warning:#ffd17b; --ad-danger:#ff9ca8;
   color-scheme:dark;
 }
-html.owner-admin-page body.owner-body:has(#adminPanel.admin-redesign:not(.hidden)) {background:var(--ad-bg,#f5f7fb)!important;}
+html.owner-admin-page body.owner-body:has(#adminPanel.admin-redesign:not(.hidden)) {background:var(--admin-workspace-bg,#f5f7fb)!important;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.admin-top,.admin-section-heading,.ad-editor-card,.studio-card,.manage-card,.studio-kpi,.studio-setting-card,.ad-dashboard-welcome,.modal-content,.admin-modal-content) {
   background:var(--ad-surface)!important; color:var(--ad-ink)!important;
   border-color:var(--ad-line)!important;
@@ -57,5 +60,41 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign td {
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(button,a,input,select,textarea,summary):focus-visible {outline:3px solid var(--ad-accent)!important;outline-offset:2px;}
 /* Avoid changing the four-action mobile header's existing grid and sizing. */
 
-html.owner-admin-page[data-admin-mode="dark"] body.owner-body:has(#adminPanel.admin-redesign:not(.hidden)) {background:#111827!important;}
-html.owner-admin-page[data-admin-mode="light"] body.owner-body:has(#adminPanel.admin-redesign:not(.hidden)) {background:#f5f7fb!important;}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body:has(#adminPanel.admin-redesign:not(.hidden)) {background:var(--admin-workspace-bg,#111827)!important;}
+html.owner-admin-page[data-admin-mode="light"] body.owner-body:has(#adminPanel.admin-redesign:not(.hidden)) {background:var(--admin-workspace-bg,#f5f7fb)!important;}
+
+/* V58.12: contrast and surface consistency, scoped to the private admin only. */
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign {
+  --admin-card-bg:var(--ad-surface); --admin-text:var(--ad-ink);
+  --admin-text-muted:var(--ad-muted); --admin-border:var(--ad-line);
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.studio-kpi,.ad-dashboard-welcome,.overview-case-study,.overview-case-card,.ad-dashboard-card,.ad-stat-card,.admin-stat-card,.dashboard-stat-card,.studio-dashboard-card,.studio-panel,.ad-card,.admin-card) {
+  background:var(--ad-surface)!important;background-image:none!important;
+  color:var(--ad-ink)!important;border-color:var(--ad-line)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.studio-kpi,.ad-dashboard-welcome,.overview-case-study,.overview-case-card,.ad-dashboard-card,.ad-stat-card,.admin-stat-card,.dashboard-stat-card,.studio-dashboard-card,.studio-panel,.ad-card,.admin-card) :is(h2,h3,h4,strong,.stat-value,.kpi-value) {color:var(--ad-ink)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.studio-kpi,.ad-dashboard-welcome,.overview-case-study,.overview-case-card,.ad-dashboard-card,.ad-stat-card,.admin-stat-card,.dashboard-stat-card,.studio-dashboard-card,.studio-panel,.ad-card,.admin-card) :is(p,small,.stat-label,.kpi-label) {color:var(--ad-copy)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-rail) :is(.tab-btn,.admin-nav-item,.admin-rail-link,.admin-rail-caption,.admin-nav-group-label,.admin-rail-footer,small,span) {color:var(--ad-sidebar-text)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-rail) :is(.tab-btn,.admin-nav-item,.admin-rail-link) :is(svg,i) {color:inherit!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-rail) :is(.tab-btn,.admin-nav-item)[aria-selected="true"],
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-rail) :is(.tab-btn,.admin-nav-item).active {color:var(--ad-on-accent)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-rail) :is(.tab-btn,.admin-nav-item)[aria-selected="true"] *,
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-rail) :is(.tab-btn,.admin-nav-item).active * {color:inherit!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.admin-top,.admin-top-actions,.ad-dashboard-welcome) {color:var(--ad-ink)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.ad-page-heading,.ad-section-heading,.ad-dashboard-heading) :is(h1,h2,h3) {color:var(--ad-ink)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.ad-page-heading,.ad-section-heading,.ad-dashboard-heading) :is(p,small) {color:var(--ad-copy)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.admin-top,.admin-top-actions) :is(button,select) {color:var(--ad-ink);}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body #adminPanel.admin-redesign :is(.studio-kpi,.ad-dashboard-card,.ad-stat-card,.dashboard-stat-card) {box-shadow:0 8px 26px #00000028!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi :is(.metric-value,.metric-label,.studio-kpi-icon){color:var(--ad-ink)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi .metric-label{color:var(--ad-copy)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.overview-case-study,.public-sync-audit,.studio-command-bar,.studio-workspace-strip){background:var(--ad-surface)!important;background-image:none!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important;}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.overview-case-study,.public-sync-audit,.studio-command-bar,.studio-workspace-strip) :is(p,small){color:var(--ad-copy)!important;}
+
+/* Admin colour audit: formerly hard-coded V55 surfaces and sidebar search. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .admin-workspace-search {background:var(--ad-sidebar-hover)!important;color:var(--ad-sidebar-text)!important;border-color:var(--ad-sidebar-muted)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .admin-workspace-search input {background:transparent!important;color:var(--ad-sidebar-text)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-navigation-rail .admin-workspace-search input::placeholder {color:var(--ad-sidebar-muted)!important;opacity:1;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-kpi,.admin-section-heading,.studio-command-bar,.owner-form,.studio-card,.manage-card,.project-editor-section) {background:var(--ad-surface)!important;background-image:none!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-kpi,.studio-command-bar,.admin-section-heading) :is(strong,h2,h3,.metric-value) {color:var(--ad-ink)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.studio-kpi,.studio-command-bar,.admin-section-heading) :is(p,small,.metric-label) {color:var(--ad-copy)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.admin-navigation-rail,.admin-top) :is(button,select,input):focus-visible {outline:3px solid var(--ad-accent)!important;outline-offset:2px;}

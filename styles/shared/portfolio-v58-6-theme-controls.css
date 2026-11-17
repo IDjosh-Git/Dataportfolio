@@ -17,32 +17,13 @@ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .palette-choice small{color:var(--ad-muted,#58677c)!important}
 @media(prefers-reduced-motion:reduce){html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) :is(.palette-choice,.palette-toggle,.admin-mode-icon,.studio-appearance-chevron){transition:none!important;transform:none!important}}
 
-/* V58.7: The mobile appearance portal is moved under body, outside #adminPanel.
-   Inherit the exact same semantic admin palette there, not fallback light colours. */
-html.owner-admin-page body.owner-body #studioAppearancePortal {
-
-  --ad-bg:#f5f7fb; --ad-surface:#ffffff; --ad-raised:#f0f3fa;
-  --ad-ink:#172338; --ad-copy:#394960; --ad-muted:#58677c;
-  --ad-line:#dce3ee; --ad-accent:#6255d9; --ad-accent-soft:#eeebff;
-  --ad-on-accent:#ffffff; --ad-sidebar:#19243b; --ad-sidebar-text:#e4eaff;
-  --ad-sidebar-muted:#b9c5de; --ad-sidebar-hover:#2c3956;
-  --ad-success:#176b4a; --ad-warning:#885400; --ad-danger:#b42332;
-  --admin-bg:var(--ad-bg); --admin-bg-2:var(--ad-bg);
-  --admin-surface:var(--ad-surface); --admin-surface-raised:var(--ad-raised);
-  --admin-field:var(--ad-surface); --admin-ink:var(--ad-ink);
-  --admin-copy:var(--ad-copy); --admin-muted:var(--ad-muted);
-  --admin-line:var(--ad-line); --admin-primary:var(--ad-accent);
-  --admin-primary-hover:var(--ad-accent); --admin-focus:var(--ad-accent);
-  --theme-on-accent:var(--ad-on-accent);
-  color-scheme:light;
-}
-html.owner-admin-page[data-admin-mode="dark"] body.owner-body #studioAppearancePortal {
-
-  --ad-bg:#111827; --ad-surface:#1e293b; --ad-raised:#27354a;
-  --ad-ink:#f8fafc; --ad-copy:#d6e0ef; --ad-muted:#b5c4d7;
-  --ad-line:#42516a; --ad-accent:#a69aff; --ad-accent-soft:#373267;
-  --ad-on-accent:#141329; --ad-sidebar:#0b1220; --ad-sidebar-text:#f2f5ff;
-  --ad-sidebar-muted:#c0cbe1; --ad-sidebar-hover:#25334d;
-  --ad-success:#6fe0ac; --ad-warning:#ffd17b; --ad-danger:#ff9ca8;
-  color-scheme:dark;
-}
+/* V58.14: detached portal inherits the same tokens declared in the colour-system layer.
+   Keep only portal-specific presentation here; no duplicate palette declarations. */
+html.owner-admin-page body.owner-body #studioAppearancePortal {color:var(--ad-ink);background:var(--ad-surface);}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body #studioAppearancePortal {color-scheme:dark;}
+/* V58.12: the owner loader follows admin appearance, independently of public palette. */
+html.owner-admin-page[data-admin-mode="light"] body.owner-body .site-load-indicator {--load-bg:#f5f7fb!important;--load-fg:#172338!important;--load-muted:#58677c!important;--mark-from:#6255d9;--mark-mid:#7667ed;--mark-to:#6255d9;}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body .site-load-indicator {--load-bg:#111827!important;--load-fg:#f8fafc!important;--load-muted:#cbd5e1!important;--mark-from:#b6adff;--mark-mid:#a69aff;--mark-to:#8d7ef2;}
+html.owner-admin-page body.owner-body .site-load-indicator .site-load-title {color:var(--load-fg)!important;}
+html.owner-admin-page body.owner-body .site-load-indicator .site-load-track {background:color-mix(in srgb,var(--load-fg) 24%,transparent)!important;}
+html.owner-admin-page[data-studio-startup]:not([data-studio-startup="ready"]) body.owner-body .site-load-indicator {display:none!important;}
