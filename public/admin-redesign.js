@@ -2,7 +2,6 @@
 (()=>{'use strict';
  const root=document.getElementById('adminPanel');if(!root||root.classList.contains('admin-redesign'))return;
  root.classList.add('admin-redesign');
- let studioMode='light';try{studioMode=localStorage.getItem('portfolio-studio-mode')==='dark'?'dark':'light';}catch{}root.dataset.studioMode=studioMode;
  const $=id=>document.getElementById(id);
  const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
  const icons={overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',homepage:'m3 10 9-7 9 7 M5 9v12h14V9 M9 21v-8h6v8',services:'M12 3v18 M3 12h18 M5.6 5.6l12.8 12.8 M5.6 18.4 18.4 5.6',about:'M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4z M13 7a3 3 0 0 1 3-3h5v14h-4a4 4 0 0 0-4 3',skills:'m8 5-6 7 6 7 M16 5l6 7-6 7 M14 3l-4 18',profile:'M20 21a8 8 0 0 0-16 0 M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8',headings:'M3 4h18 M12 4v17 M8 21h8',project:'M12 5v14 M5 12h14',manage:'M3 5h7l2 2h9v14H3z',reviews:'M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z M7 8h10 M7 12h7',youtube:'m9 8 7 4-7 4z M3 5h18v14H3z',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2'};
@@ -26,7 +25,6 @@
  const brand=root.querySelector('.admin-rail-brand');if(brand){const mark=brand.querySelector('.admin-rail-mark');mark?.replaceChildren(icon('overview'));const strong=brand.querySelector('strong');if(strong)strong.textContent='Portfolio Studio';const small=brand.querySelector('small');if(small)small.textContent='YOUR CONTENT WORKSPACE';}
  // The original shell, navigation and event-bound form elements remain live.
  const top=root.querySelector('.admin-top');if(top){const intro=top.firstElementChild;intro?.classList.add('ad-top-identity');const crumb=make('span','ad-breadcrumb','Workspace / Overview');crumb.id='adBreadcrumb';intro?.append(crumb);}
- const mode=make('button','ad-button ad-studio-mode');mode.type='button';const modeLabel=()=>{mode.textContent=root.dataset.studioMode==='dark'?'Light workspace':'Dark workspace';mode.setAttribute('aria-label','Switch Studio to '+(root.dataset.studioMode==='dark'?'light':'dark')+' mode; public website unchanged');};mode.addEventListener('click',()=>{root.dataset.studioMode=root.dataset.studioMode==='dark'?'light':'dark';try{localStorage.setItem('portfolio-studio-mode',root.dataset.studioMode)}catch{}modeLabel();});modeLabel();top?.querySelector('.admin-top-actions')?.prepend(mode);
  for(const [key,data] of Object.entries(pages)){
   const panel=$('panel-'+key);if(!panel)continue;panel.dataset.workspace=key;
   panel.querySelector(':scope > .admin-v52-context')?.remove();

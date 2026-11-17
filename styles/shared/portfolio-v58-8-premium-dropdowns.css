@@ -1,0 +1,20 @@
+/* V58.8 — One premium dropdown language for the admin, including mobile and portal. */
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) select:not([multiple]):not([size]),
+html.owner-admin-page body.owner-body #adminPanel select[size="1"] {
+  -webkit-appearance:none!important;appearance:none!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5.5 7.75 4.5 4.5 4.5-4.5' stroke='%2358677c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 13px center!important;
+  background-size:19px 19px!important;padding-right:42px!important;
+  cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body :is(#adminPanel,#studioAppearancePortal) select:not([multiple]):not([size]),
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body #adminPanel select[size="1"] {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5.5 7.75 4.5 4.5 4.5-4.5' stroke='%23d6e0ef' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) select:not([multiple]):focus-visible{outline:2px solid var(--ad-accent,#6255d9)!important;outline-offset:2px;box-shadow:0 0 0 4px var(--ad-accent-soft,#eeebff)!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) select:disabled{cursor:not-allowed;opacity:.6}
+/* Match the mobile navigation and Theme Studio trigger to the same clean chevron. */
+html.owner-admin-page body.owner-body #adminPanel .admin-mobile-chevron{font-size:0!important;display:inline-grid;place-items:center;width:23px;height:23px;flex-shrink:0}
+html.owner-admin-page body.owner-body #adminPanel .admin-mobile-chevron::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);border-radius:1px}
+html.owner-admin-page body.owner-body #adminPanel .admin-mobile-nav-toggle[aria-expanded="true"] .admin-mobile-chevron{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) select{transition:none!important}}

@@ -260,4 +260,4 @@ When updating an existing checkout, use a clean source folder or remove supersed
 
 
 ## V55 current implementation notes
-See [V55_RELEASE_AND_AUDIT.md](V55_RELEASE_AND_AUDIT.md) for the single consolidated release, CSS ownership, route audit and verification notes.
+See [PORTFOLIO_RELEASE_NOTES.md](PORTFOLIO_RELEASE_NOTES.md) for the consolidated release history and archived reference links.
