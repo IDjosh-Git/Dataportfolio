@@ -2,6 +2,7 @@
    No click-locked state, no duplicate menu handlers, and no URL/hash churn on scroll. */
 (() => {
   'use strict';
+  if (document.documentElement.dataset.publicPage) return; // Multi-page navigation uses aria-current=page in HTML.
   const header = document.getElementById('siteHeader');
   const desktop = [...document.querySelectorAll('.site-header .nav-links a[href^="#"]')];
   const mobile = [...document.querySelectorAll('#mobilePanel > a[href^="#"]')];

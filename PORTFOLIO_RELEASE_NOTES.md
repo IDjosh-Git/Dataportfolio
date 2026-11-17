@@ -144,3 +144,10 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Corrected navigation labels/icons, selected and hover states, search input and placeholder, headings, mobile drawer, and footer.
 - Kept the colour contract in the existing final stylesheet; no extra CSS bundle layer.
 - Preserved the public website, admin sun/moon control and premium dropdowns.
+
+
+## V58.18 — Public navigation first-paint and loader
+- Authored the final five-page desktop and mobile navigation in each public HTML file; removed runtime DOM replacement that briefly exposed the old seven-link menu.
+- Kept internal section links mapped to their maintained public pages; disabled obsolete hash-section active-navigation tracking on multipage documents.
+- Added a small, theme-aware first-paint guard and an inline fallback for the delayed 3px progress indicator. Navigation is revealed at DOMContentLoaded; loader completes after the next frame.
+- No admin dashboard changes.

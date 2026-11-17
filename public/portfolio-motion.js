@@ -17,7 +17,7 @@
     if (reduced) { indicator.remove(); return; }
     window.setTimeout(() => indicator.remove(), 220);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', finish, { once: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(finish), { once: true });
   else finish();
   window.addEventListener('pageshow', event => { if (event.persisted) finish(); });
 })();

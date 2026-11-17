@@ -15,31 +15,9 @@
       if (hash === '#youtube' || hash === '#ai' || hash === '#featured-work') a.setAttribute('href',dest);
       else a.setAttribute('href',dest);
     });
-    const navItems = [
-      ['Home','/'],['Professional Profile','/profile.html'],['Projects','/projects.html'],['Certifications','/certifications.html'],['Contact','/contact.html']
-    ];
-    const desktop = document.querySelector('.nav-links');
-    if (desktop) {
-      desktop.replaceChildren(...navItems.map(([label,href])=>{
-        const a=document.createElement('a');a.href=href;
-        const span=document.createElement('span');span.className='nav-link-title';span.textContent=label;a.append(span);
-        if (href===pages[page]) a.setAttribute('aria-current','page');
-        return a;
-      }));
-    }
-    const mobile = document.getElementById('mobilePanel');
-    if(mobile) {
-      mobile.querySelectorAll(':scope > a').forEach(a=>a.remove());
-      const footer=mobile.querySelector('.mobile-panel-footer');
-      navItems.forEach(([label,href],index)=>{
-        const a=document.createElement('a');a.href=href;
-        const num=document.createElement('span');num.className='mobile-link-number';num.setAttribute('aria-hidden','true');num.textContent=String(index+1).padStart(2,'0');
-        const name=document.createElement('span');name.className='mobile-link-label';name.textContent=label;
-        const arrow=document.createElement('span');arrow.className='mobile-link-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
-        a.append(num,name,arrow);if(href===pages[page])a.setAttribute('aria-current','page');
-        mobile.insertBefore(a,footer);
-      });
-    }
+    // V58.18: five-page navigation is authored directly in each HTML document.
+    // Do not replace it at runtime: that previously exposed the legacy menu
+    // for a frame and caused layout shifts during navigation.
     // Keep section search and dynamically generated links usable across pages.
     document.addEventListener('click',event=>{
       const a=event.target.closest?.('a[href^="#"]');if(!a)return;
