@@ -94,3 +94,9 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Retained the exact expected list to detect accidental page-irrelevant CSS and ordering regressions.
 - Regenerated the stylesheet bundles and Netlify `site/` mirror for verification; the distribution retains the lean `public/` source and generates `site/` during build.
 - Local Node 22 check: 185 tests passed; 9 browser/PDF-related test files could not load because `jsdom`/`pdf-lib` dependencies are not installed. `npm ci --offline` was blocked by uncached packages. The required Node 24 `npm ci && npm run build` verification must run in CI before production promotion.
+
+## V58.10 — Admin appearance regression test repair
+
+- Corrected the admin redesign browser-test fixture to evaluate `admin-mode-v55.js`, the production script responsible for the icon-only admin appearance switch. Previously the fixture clicked an icon whose handler was never loaded, producing a false failure in Vercel.
+- Strengthened the test to verify the icon changes admin light/dark mode in both directions without altering the public website theme.
+- Preserved production scripts, the premium dropdown styling, public pages and Supabase integration.
