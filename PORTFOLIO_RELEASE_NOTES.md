@@ -138,3 +138,9 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Added mode-aware KPI stripe and shadow tokens, and standardized navigation descendants, KPI labels, editor forms, modal labels and detached Theme Studio portal.
 - Preserved public palette isolation, the icon-only appearance toggle, premium dropdowns, mobile layout and the unified loader.
 - Retained structural styles and all existing test files; this is not a browser-verified audit of every screen.
+
+## V58.17 — Dark sidebar contrast in both admin modes
+- Scoped a single dark navigation colour contract to the admin rail, independent of the workspace appearance.
+- Corrected navigation labels/icons, selected and hover states, search input and placeholder, headings, mobile drawer, and footer.
+- Kept the colour contract in the existing final stylesheet; no extra CSS bundle layer.
+- Preserved the public website, admin sun/moon control and premium dropdowns.
