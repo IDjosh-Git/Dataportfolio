@@ -590,3 +590,13 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(butto
 }
 @media(prefers-reduced-motion:reduce){html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(button.btn-primary,button.owner-save,button.owner-submit){transition:none}}
 
+
+/* V58.39.6: remove stacked project-editor backgrounds at the source boundary. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm {background:var(--ad-surface)!important;background-image:none!important;box-shadow:none!important;isolation:isolate;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm::before,html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm::after {content:none!important;display:none!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm .project-editor-section {background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--ad-line)!important;border-radius:0!important;box-shadow:none!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm .ad-ai-workspace {background:transparent!important;background-image:none!important;box-shadow:none!important;border:1px solid var(--ad-line)!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm .ai-draft-box {background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-top:1px solid var(--ad-line)!important;border-radius:0!important;padding-inline:0!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm .ai-draft-consent {background:transparent!important;box-shadow:none!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm .ai-draft-field {background:transparent!important;box-shadow:none!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm .project-section-fields {background:transparent!important;background-image:none!important;box-shadow:none!important;}

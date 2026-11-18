@@ -1,7 +1,7 @@
 /* V49: verified, theme-aware AI assistance inside the existing Studio form. */
-#adminPanel .ai-draft-box{grid-column:1/-1;display:grid;gap:20px;padding:clamp(18px,2.6vw,30px);min-width:0;border-radius:22px;border:1px solid var(--site-line);background:color-mix(in srgb,var(--site-panel) 92%,var(--site-accent) 8%);box-shadow:0 8px 25px rgb(var(--site-shadow-rgb)/.035)}
+#adminPanel .ai-draft-box{grid-column:1/-1;display:grid;gap:20px;padding:clamp(18px,2.6vw,30px);min-width:0;border-radius:22px;border:1px solid var(--site-line);background:var(--site-panel);background-image:none;box-shadow:none}
 #adminPanel .ai-draft-title{display:flex;gap:16px;align-items:flex-start;min-width:0}
-#adminPanel .ai-draft-spark{display:grid;place-items:center;flex:none;width:49px;height:49px;border-radius:15px;background:var(--site-panel-2);color:var(--site-accent);font-size:1.55rem}
+#adminPanel .ai-draft-spark{display:grid;place-items:center;flex:none;width:49px;height:49px;border-radius:15px;background:color-mix(in srgb,var(--site-accent) 12%,var(--site-panel));color:var(--site-accent);font-size:1.55rem}
 #adminPanel .ai-draft-title h3{margin:5px 0 6px;color:var(--site-ink);font:750 clamp(1.45rem,2.5vw,1.95rem)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.04em}
 #adminPanel .ai-draft-title p,#adminPanel .ai-draft-form-heading p{color:var(--site-copy);font-size:.9rem;line-height:1.6;margin:0}
 #adminPanel .ai-draft-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
@@ -9,7 +9,7 @@
 #adminPanel #aiDraftFiles{width:100%;min-height:55px;padding:11px 12px;background:var(--site-field);color:var(--site-ink);border:1px dashed var(--site-line-strong);border-radius:12px}
 #adminPanel #aiDraftFiles::file-selector-button{font:inherit;font-weight:700;min-height:38px;padding:7px 12px;margin-right:12px;border-radius:9px;border:1px solid var(--site-line);color:var(--site-ink);background:var(--site-panel-2);cursor:pointer}
 #adminPanel #aiDraftContext{min-height:76px;font-size:16px}
-#adminPanel .ai-draft-consent{display:flex!important;flex-direction:row;align-items:flex-start;gap:12px;border:1px solid var(--site-line);padding:14px;border-radius:12px;background:var(--site-panel-2)}
+#adminPanel .ai-draft-consent{display:flex!important;flex-direction:row;align-items:flex-start;gap:12px;border:1px solid var(--site-line);padding:14px;border-radius:12px;background:transparent}
 #adminPanel .ai-draft-consent input{flex:0 0 19px;width:19px;height:19px;min-height:19px;margin:2px 0 0;accent-color:var(--site-accent)}
 #adminPanel .ai-draft-consent span{margin:0!important;font-size:.82rem!important;line-height:1.6;color:var(--site-copy)!important;font-weight:500!important}
 #adminPanel .ai-draft-actions{display:flex;flex-wrap:wrap;gap:12px}
