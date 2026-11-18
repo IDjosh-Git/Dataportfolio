@@ -61,11 +61,11 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project.tab-page,
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-layout,
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-body,
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project > #projectForm.owner-form {
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project #projectForm.owner-form {
   background:transparent!important;background-image:none!important;
   box-shadow:none!important;
 }
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project > #projectForm.owner-form {
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project #projectForm.owner-form {
   border-color:transparent!important;
 }
 /* Compact the modal content, without altering its buttons or theme state. */
@@ -76,3 +76,18 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #pan
  html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .v55-preview-frame{min-height:108px!important}
  html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .v5837-studio-actions{margin-top:10px!important;padding:10px 0!important}
 }
+
+/* V58.39.11: the runtime wraps #projectForm inside .ad-page-body.
+   Strip only the redundant editor canvas on every wizard step. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-layout,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-body,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project #projectForm.owner-form {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project #projectForm.owner-form {
+  border:0!important;
+}
+/* Preserve the six individual cards and the original AI drafting panel. */

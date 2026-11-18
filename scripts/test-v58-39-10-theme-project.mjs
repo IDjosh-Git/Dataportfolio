@@ -11,7 +11,9 @@ test('Theme Studio is 760px wide with an 80dvh height cap and internal overflow'
 });
 test('Projects intermediate canvas is transparent without removing section backgrounds',()=>{
  assert.match(css,/#panel-project\.tab-page/);
- assert.match(css,/#panel-project > #projectForm\.owner-form/);
+ assert.match(css,/#panel-project #projectForm\.owner-form/);
+ assert.match(fs.readFileSync("public/admin-redesign.js","utf8"),/const body=make\('div','ad-page-body'\)/);
+ assert.match(css,/#panel-project \.ad-page-body/);
  assert.match(css,/background:transparent!important;background-image:none!important/);
  assert.match(html,/class="project-editor-section full-width/);
  assert.match(html,/id="aiDraftAnalyze"/);
