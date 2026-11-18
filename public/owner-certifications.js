@@ -87,19 +87,19 @@
     heading.append(number,controls);
     const grid=document.createElement('div');grid.className='v50-cert-fields';
     grid.append(
-      field('Certification / credential name','v50-cert-name','text',entry.name,180),
-      field('Issuing organisation','v50-cert-issuer','text',entry.issuer,120),
+      field('Certificate name','v50-cert-name','text',entry.name,180),
+      field('Issuer','v50-cert-issuer','text',entry.issuer,120),
       field('Category (optional)','v50-cert-category','text',entry.category,80),
       field('Issue date','v50-cert-issue','month',entry.issue_date),
       field('Expiry date (optional)','v50-cert-expiry','month',entry.expires),
-      field('Official verification URL (optional)','v50-cert-url','url',entry.url,500)
+      field('Verification URL (optional)','v50-cert-url','url',entry.url,500)
     );
-    const badgeField=field('Credential badge image (optional, PNG/JPG/WebP, max 2 MB)','v50-cert-badge','file');
+    const badgeField=field('Badge image (optional)','v50-cert-badge','file');
     badgeField.querySelector('input').accept='image/png,image/jpeg,image/webp';
     if(entry.badge_path){const current=document.createElement('small');current.textContent='Current badge saved. Upload a new one to replace it.';badgeField.append(current);}
     grid.append(badgeField);
     const flags=document.createElement('div');flags.className='v50-cert-flags';
-    flags.append(option('Visible on public portfolio','v50-cert-visible',entry.visible!==false),option('Featured (prioritise among first three)','v50-cert-featured',entry.featured===true));
+    flags.append(option('Visible on public portfolio','v50-cert-visible',entry.visible!==false),option('Featured','v50-cert-featured',entry.featured===true));
     row.append(legend,heading,grid,flags);rows.append(row);refresh();return row;
   }
   function renderSaved(){
