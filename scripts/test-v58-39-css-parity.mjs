@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 const expected = {
-  "portfolio-owner.css": "850676078fcb56035377626ad19ca76ec415ba6ee0e50434b35c6ef58da89bb9",
+  "portfolio-owner.css": "4d857b6075426d6c5d9f4e1c9babeddca980baf0aa77d09084a95f77f53ae546",
   "portfolio-questions.css": "9f08e7d9d993918906326a6d5cb017847b9f4e64bd4712ddb7f608fb7e0a67d8",
   "portfolio-reset.css": "b423d80584d3ba2a21a0f374447f548d624feb05e40e406e450dc0135492eb8a",
   "portfolio-home.css": "4edbb079f1ab7210f69fb720047457da1fd37286a5e81744d0dc491c9d6688ec",

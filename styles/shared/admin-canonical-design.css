@@ -831,3 +831,36 @@ html.owner-admin-page #v50CertificationsForm .v583922-saved-section .v5829-saved
  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .v50-cert-manager-head {margin-bottom:12px;padding-bottom:12px;}
  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .v50-cert-manager-head p {font-size:.8rem;line-height:1.4;}
 }
+
+/* V58.39.24 — Certification visibility controls: prevent mobile flex-item collapse
+   and character-by-character label wrapping. Keep the checkbox and its text together. */
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign #v50CertificationsForm .v50-cert-flags {
+  display:flex; flex-wrap:wrap; flex-direction:row; align-items:center;
+  justify-content:flex-start; gap:10px 18px; min-width:0;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign #v50CertificationsForm .v50-cert-flags .v50-cert-check {
+  display:inline-flex; flex:0 1 auto; width:auto; max-width:100%; min-width:min(100%, 185px);
+  align-items:center; justify-content:flex-start; gap:10px;
+  white-space:normal; overflow-wrap:normal; word-break:normal;
+  line-height:1.4; padding:4px 0;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign #v50CertificationsForm .v50-cert-flags .v50-cert-check input[type="checkbox"] {
+  display:block; flex:0 0 20px; width:20px; height:20px; min-width:20px;
+  margin:0; padding:0; align-self:center;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign #v50CertificationsForm .v50-cert-flags .v50-cert-check span {
+  display:block; flex:1 1 auto; min-width:0; width:auto; max-width:none;
+  white-space:normal; overflow-wrap:normal; word-break:normal;
+}
+@media(max-width:600px) {
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign #v50CertificationsForm .v50-cert-flags {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:8px; align-items:start;
+  }
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign #v50CertificationsForm .v50-cert-flags .v50-cert-check {
+    display:flex; flex:none; width:100%; min-width:0; max-width:100%;
+    min-height:40px; padding:5px 0; gap:10px;
+  }
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign #v50CertificationsForm .v50-cert-flags .v50-cert-check span {
+    flex:1 1 auto; min-width:0; line-height:1.4;
+  }
+}
