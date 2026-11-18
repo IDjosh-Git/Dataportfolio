@@ -27,6 +27,10 @@ html.owner-admin-page .site-load-indicator{display:none;position:fixed;inset:0;z
 html.owner-admin-page[data-studio-startup]:not([data-studio-startup="ready"]) .site-load-indicator{display:block!important}
 html.owner-admin-page .site-load-indicator .site-load-brand{opacity:1;visibility:visible;pointer-events:auto}
 html.owner-admin-page .site-load-indicator .site-load-brand{gap:19px}
+html.owner-admin-page .site-load-indicator .site-load-brand-mark>.site-load-brand-fallback{display:block!important;visibility:visible!important;opacity:1!important;width:58px!important;height:58px!important;min-width:58px;min-height:58px;position:relative;z-index:2}
+html.owner-admin-page .site-load-indicator .site-load-brand-mark:has(.site-load-brand-custom:not([hidden]))>.site-load-brand-fallback{display:none!important}
+html.owner-admin-page .site-load-indicator .site-load-brand-mark>.site-load-brand-custom:not([hidden]){display:block!important;position:relative;z-index:3}
+
 html.owner-admin-page .site-load-indicator .site-load-track{width:144px;height:3px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--loader-accent,#7667ed) 18%,transparent)}
 html.owner-admin-page .site-load-indicator .site-load-track i{height:100%;width:42%}
 html.owner-admin-page .site-load-indicator .studio-startup-message{position:relative;z-index:2;margin:0;color:#c8d3e6;font:500 13px/1.5 Inter,system-ui,sans-serif}
