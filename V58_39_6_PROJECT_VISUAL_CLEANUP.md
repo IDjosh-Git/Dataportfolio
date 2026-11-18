@@ -1,1 +1,0 @@
-V58.39.6: Add Project visual cleanup only. Removed nested background fills and shadows from AI drafting and project editor sections. Form field order, IDs, JavaScript, AI handling, and persistence unchanged. Browser visual verification outstanding.
