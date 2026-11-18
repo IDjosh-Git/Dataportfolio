@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const source=fs.readFileSync('styles/shared/portfolio-v58-28-premium-colour-quality.css','utf8');
 const output=fs.readFileSync('public/portfolio-owner.css','utf8');
-const bundler=fs.readFileSync('scripts/bundle-styles.mjs','utf8');
+const canonical=fs.readFileSync('styles/shared/admin-canonical-design.css','utf8');
+const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));
 test('premium colour layer is admin-only and appended after the semantic contract',()=>{
   assert.match(source,/html\.owner-admin-page/);
   assert.doesNotMatch(source,/html\[data-palette/);
-  assert.ok(bundler.indexOf('portfolio-v58-28-premium-colour-quality.css')>bundler.indexOf('portfolio-v58-5-admin-colour-system.css'));
+  assert.ok(canonical.indexOf(source.trim())>canonical.indexOf(fs.readFileSync('styles/shared/portfolio-v58-5-admin-colour-system.css','utf8').trim()),'Premium colour rules follow the semantic colour contract');assert.ok(manifest.bundle_layers['portfolio-owner.css'].includes('admin-theme-studio-current.css'));
   assert.equal(output.split('--ad-quality-shadow:0 10px 30px').length-1,1);
 });
 test('both modes have legible semantic surfaces and rail stays dark',()=>{

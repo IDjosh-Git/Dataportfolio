@@ -30,11 +30,12 @@ test('V50 credential manager supports owner-controlled records, ordering and ver
   const page=read('public/index.html');
   const owner=read('public/owner.html');
   const script=read('public/owner-certifications.js');
-  for(const id of ['v50CertificationsForm','v50CertificationRows','v50AddCertification','v50SaveCertifications'])assert(owner.includes(`id="${id}"`));
+  for(const id of ['v50CertificationsForm','v50CertificationRows','v50SaveCertifications'])assert(owner.includes(`id="${id}"`));
   assert.match(script,/site_copy/);
   assert.match(script,/portfolio_profile/);
   assert.match(script,/auth\.getUser\(\)/);
   assert.match(script,/updated_at/);
+  assert.match(owner,/id="v5829SavedCerts"/);
   assert.match(script,/v50-cert-up/);
   assert.match(script,/v50-cert-down/);
   assert.match(script,/v50-cert-featured/);

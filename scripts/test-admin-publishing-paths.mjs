@@ -11,7 +11,7 @@ const checks=[
   ['Homepage hero + card','homepageEditorForm','public/owner-homepage-editor.js',".update(patch)",publicHome,'homepage.profileName'],
   ['Homepage quick statistics','homepageStatsForm','public/owner-homepage-stats.js',".update({homepage_stats:entries})",read('public/homepage-stats.js'),'homepage_stats'],
   ['Headings','headingsEditorForm','public/owner-headings.js',".update({site_copy:fresh",publicHome,'site_copy'],
-  ['Skills','skillsEditorForm','public/owner-skills.js',"skill_metadata: metadata",publicHome,'skill_metadata'],
+  ['Skills','skillsEditorForm','public/owner-skills.js',"skill_metadata:metadata",publicHome,'skill_metadata'],
   ['Project creation/edit','projectForm','public/owner.html',".from(\"portfolio_projects\")",publicHome,'portfolio_projects'],
   ['YouTube channel','youtubeChannelForm','public/owner-youtube.js',"youtube_channel_url:url",read('public/youtube-gallery.js'),'youtube_channel_url'],
   ['Video editor','ownerVideoForm','public/owner-youtube.js',".from('portfolio_videos')",read('public/youtube-gallery.js'),'portfolio_videos']

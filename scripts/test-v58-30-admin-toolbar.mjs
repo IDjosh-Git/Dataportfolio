@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const html=fs.readFileSync('public/owner.html','utf8');
-const bundle=fs.readFileSync('scripts/bundle-styles.mjs','utf8');
+const canonical=fs.readFileSync('styles/shared/admin-canonical-design.css','utf8');
+const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));
 const css=fs.readFileSync('styles/shared/portfolio-v58-30-toolbar.css','utf8');
 const palette=fs.readFileSync('public/owner-palette.js','utf8');
 const mode=fs.readFileSync('public/admin-mode-v55.js','utf8');
@@ -20,7 +21,7 @@ test('Theme Studio retains original palette picker and modal logic',()=>{
   assert.match(mode,/portfolio-admin-appearance-v55/);
 });
 test('compact toolbar CSS follows V58.29 and is scoped to private admin',()=>{
-  assert.ok(bundle.indexOf('portfolio-v58-30-toolbar.css')>bundle.indexOf('portfolio-v58-29-forms.css'));
+  assert.ok(canonical.indexOf(css.trim())>canonical.indexOf(fs.readFileSync('styles/shared/portfolio-v58-29-forms.css','utf8').trim()),'Toolbar rules follow V58.29 forms in canonical CSS');assert.ok(manifest.bundle_layers['portfolio-owner.css'].includes('admin-theme-studio-current.css'));
   assert.match(css,/\.admin-toolbar-v5830/);
   assert.match(css,/@media\(max-width:540px\)/);
   assert.match(css,/:focus-visible/);
