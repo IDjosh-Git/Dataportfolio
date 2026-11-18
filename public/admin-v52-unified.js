@@ -98,6 +98,11 @@
   window.addEventListener('portfolio-project-editor-reset',()=>go('overview'));
   // Default to overview; AI upload remains visible above the steps.
   go('overview');
+  // Restore the last editor step after the step navigation is initialized.
+  {
+   const saved=(()=>{try{return sessionStorage.getItem('portfolio-studio-project-step')}catch(_){return null}})();
+   if (saved && buttons.some(button=>button.dataset.projectStep===saved)) go(saved);
+  }
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

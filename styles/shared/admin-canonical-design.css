@@ -657,3 +657,156 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #pan
     white-space: nowrap;
   }
 }
+
+/* V58.39.18 — premium responsive admin foundation.
+   Scoped to authenticated workspace; semantic tokens preserve independent light/dark modes.
+   No navigation, form, or theme state handlers are replaced. */
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign {
+  --premium-radius:18px;
+  --premium-radius-sm:12px;
+  --premium-focus:var(--ad-accent);
+  --premium-elevation:0 2px 8px #15274708,0 12px 34px #15274709;
+  color:var(--ad-ink);
+  accent-color:var(--ad-accent);
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.admin-top,.admin-section-heading,.studio-command-bar,.studio-kpi,.studio-card,.owner-form,.manage-card,.admin-recent-projects,.project-editor-section) {
+  border-color:var(--ad-line)!important;
+  box-shadow:var(--premium-elevation)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-top {
+  position:relative;
+  z-index:3;
+  border-radius:0;
+  gap:clamp(12px,2vw,28px);
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-top h1,
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-section-heading h2 {
+  text-wrap:balance;
+  line-height:1.16;
+  letter-spacing:-.035em;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-section-heading {
+  padding:clamp(18px,2.5vw,30px)!important;
+  background:var(--ad-surface)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-section-heading p,
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-top p {
+  color:var(--ad-muted)!important;
+  line-height:1.55;
+  max-width:68ch;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-navigation-rail {
+  border-right:1px solid var(--ad-sidebar-hover)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-navigation-rail .tab-btn {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  transition:background-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-navigation-rail .tab-btn[aria-selected="true"] {
+  box-shadow:inset 3px 0 0 var(--ad-accent),0 3px 14px #050b1d1c!important;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page {
+  min-width:0;
+  overflow-wrap:break-word;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.owner-form,.studio-card,.manage-card,.project-editor-section,.studio-setting-card) {
+  min-width:0;
+  max-width:100%;
+  border-radius:var(--premium-radius)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  box-sizing:border-box;
+  max-width:100%;
+  min-width:0;
+  color:var(--ad-ink);
+  background:var(--ad-surface);
+  border:1px solid var(--ad-line)!important;
+  border-radius:var(--premium-radius-sm)!important;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea):focus-visible {
+  border-color:var(--premium-focus)!important;
+  outline:2px solid var(--premium-focus)!important;
+  outline-offset:1px;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(button,a,input,select,textarea):focus-visible {
+  outline:2px solid var(--premium-focus)!important;
+  outline-offset:3px;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.btn,button) {
+  touch-action:manipulation;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));
+  gap:clamp(10px,1.4vw,18px)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi {
+  border-radius:var(--premium-radius)!important;
+  padding:clamp(16px,1.8vw,24px);
+}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.table-scroll,.studio-table-wrap) {
+  overflow-x:auto;
+  max-width:100%;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
+@media (min-width:768px) and (max-width:1199px) {
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-top {gap:12px;}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media (max-width:767px) {
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign {width:100%;max-width:100%;min-width:0;}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-top {padding:clamp(14px,4vw,20px)!important;}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-top-actions {min-width:0;max-width:100%;}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-mobile-nav-toggle {min-height:44px;}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-section-heading {padding:clamp(16px,4vw,22px)!important;}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.owner-form,.studio-card,.manage-card,.project-editor-section) {padding-inline:clamp(12px,3.5vw,18px);}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .v523-editor-nav {display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .v523-editor-nav button {flex:0 0 auto;scroll-snap-align:start;min-height:44px;}
+}
+@media (max-width:380px) {
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .studio-kpi-grid {grid-template-columns:minmax(0,1fr)!important;}
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign .admin-section-heading h2 {font-size:clamp(1.25rem,6vw,1.7rem);}
+}
+@media (prefers-reduced-motion:reduce) {
+  html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.tab-btn,.btn,button,input,select,textarea) {transition:none!important;scroll-behavior:auto!important;}
+}
+
+/* V58.39.19 — phase 2: content-management surfaces and adaptive editing */
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign .tab-page :is(.v50-cert-manager,.skills-editor-form,.skills-editor-intro,.overview-case-study,.admin-overview-tip,.skills-editor-guide,.skills-editor-summary,.v5829-saved-list,.admin-recent-projects){min-width:0;max-width:100%;box-sizing:border-box}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-cert-manager,.skills-editor-form,.overview-case-study,.admin-overview-tip){border:1px solid var(--ad-line);border-radius:var(--premium-radius);background:var(--ad-surface);box-shadow:0 5px 22px rgba(15,23,42,.045)}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-cert-manager-head,.skills-editor-intro,.admin-section-heading){min-width:0}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-cert-manager-head,.skills-editor-intro) h2,html.owner-admin-page body.owner-body #adminPanel.admin-redesign .v50-cert-manager-head h3{letter-spacing:-.025em;line-height:1.2;color:var(--ad-ink)}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-cert-manager-head,.skills-editor-intro) p{max-width:70ch;line-height:1.6;color:var(--ad-muted)}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v5829-saved-list,.v50-certification-editor,.skill-editor-rows){min-width:0;overflow-wrap:anywhere}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-cert-manager-actions,.owner-homepage-actions){display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-cert-manager-actions,.owner-homepage-actions) .btn{min-height:42px}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(#v50CertificationStatus,#skillsEditorSummary,.admin-form-state,[role="status"]){overflow-wrap:anywhere}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v5829-saved-title,.v50-cert-manager-head h3){font-weight:750}
+@media(max-width:767px){
+ html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-cert-manager,.skills-editor-form,.overview-case-study,.admin-overview-tip){padding:clamp(14px,4vw,20px)!important}
+ html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-cert-manager-actions,.owner-homepage-actions){align-items:stretch}
+ html.owner-admin-page body.owner-body #adminPanel.admin-redesign .v50-cert-manager-actions :is(.btn,button){flex:1 1 160px;justify-content:center}
+ html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-certification-editor,.skill-editor-rows,.v5829-saved-list)>*{max-width:100%;min-width:0}
+ html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-certification-editor,.skill-editor-rows) :is(input,select,textarea){width:100%;max-width:100%}
+}
+@media(max-width:420px){html.owner-admin-page body.owner-body #adminPanel.admin-redesign .v50-cert-manager-actions :is(.btn,button){flex-basis:100%}}
+/* Phase 3: interaction polish, accessible controls and reduced motion */
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.btn,.tab-btn,button){transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.btn,button):disabled{cursor:not-allowed;opacity:.62;transform:none!important}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.btn,button):not(:disabled):active{transform:translateY(1px)}
+html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.v50-cert-manager-actions,.skills-editor-form,.owner-form) :is([role="status"],[role="alert"]){line-height:1.5}
+@media(prefers-reduced-motion:reduce){html.owner-admin-page body.owner-body #adminPanel.admin-redesign :is(.btn,.tab-btn,button){transition:none!important;transform:none!important}}
+
+/* V58.39.22 certificate editor: action first, saved entries follow. */
+html.owner-admin-page #v50CertificationsForm .v50-cert-manager-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:12px;margin:18px 0 22px;padding-bottom:20px;border-bottom:1px solid var(--ad-line,var(--admin-border,#dce2ed))}
+html.owner-admin-page #v50CertificationsForm .v50-cert-manager-actions #v50SaveCertifications{order:0;min-height:46px;min-width:170px}
+html.owner-admin-page #v50CertificationsForm .v50-cert-manager-actions>a{order:1;min-height:46px}
+html.owner-admin-page #v50CertificationsForm #v50CertificationStatus{order:2;flex:1 0 100%;min-width:0;overflow-wrap:anywhere}
+html.owner-admin-page #v50CertificationsForm .v583922-saved-section{min-width:0;max-width:100%}
+html.owner-admin-page #v50CertificationsForm .v583922-saved-section .v5829-saved-title{margin:0 0 14px}
+@media(max-width:560px){html.owner-admin-page #v50CertificationsForm .v50-cert-manager-actions :is(#v50SaveCertifications,a.btn){flex:1 1 100%;width:100%;text-align:center}html.owner-admin-page #v50CertificationsForm .v5829-saved-actions{flex-wrap:wrap}}

@@ -42,6 +42,15 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
 html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-brand-mark{background:linear-gradient(145deg,#fff,#e9ecfb);border-color:#b9c1d8;box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent)}
 html.owner-admin-page[data-admin-mode="light"] .site-load-indicator :is(.site-load-brand-caption,.studio-startup-message){color:#36425e}
 @media(prefers-reduced-motion:reduce){html.owner-admin-page .site-load-indicator .site-load-track i{animation:none;transform:none}}
+
+/* V58.39.22: restrained, responsive premium loading treatment. */
+.site-load-indicator .site-load-brand{gap:clamp(14px,3vh,22px);padding:24px;box-sizing:border-box}
+.site-load-indicator .site-load-brand-mark{width:clamp(76px,22vw,94px);height:clamp(76px,22vw,94px);border-radius:26px;box-shadow:0 22px 58px #0005,inset 0 1px 0 #ffffff38,0 0 0 7px color-mix(in srgb,var(--loader-accent,#7667ed) 8%,transparent)}
+.site-load-indicator .site-load-brand-caption{text-align:center;font-weight:700;letter-spacing:.16em;font-size:clamp(10px,2.6vw,12px);max-width:min(92vw,340px)}
+.site-load-indicator .site-load-track{width:min(168px,52vw)!important;height:3px!important;border-radius:99px;overflow:hidden}
+.site-load-indicator .site-load-track i{display:block;min-height:3px;border-radius:99px;animation:v583922-loader-progress 1.55s ease-in-out infinite alternate}
+@keyframes v583922-loader-progress{from{transform:translateX(-75%);opacity:.55}to{transform:translateX(160%);opacity:1}}
+@media(prefers-reduced-motion:reduce){.site-load-indicator .site-load-track i{animation:none!important;transform:none!important}}
 </style>
   <script>/* Set private workspace appearance before first paint to avoid a light/dark flash. */
   try { document.documentElement.dataset.adminMode = localStorage.getItem('portfolio-admin-appearance-v55') === 'light' ? 'light' : 'dark'; }
@@ -58,7 +67,7 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator :is(.site-lo
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=e23b75d57e89" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=832b90ea777d" />
 
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><svg class="site-load-brand-fallback" width="58" height="58" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="g" x1="6" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#aa4e78"/><stop offset="1" stop-color="#45162f"/></linearGradient><radialGradient id="light"><stop stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><circle cx="11" cy="10" r="36" fill="url(#light)"/><text x="31" y="44" fill="#ffe6ef" font-family="'Space Grotesk',Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="-4" text-anchor="middle">IJ</text><circle cx="53" cy="46" r="3.3" fill="#ffe6ef"/></svg><img data-brand-logo class="site-load-brand-custom" alt="" hidden width="58" height="58"/></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
@@ -303,8 +312,9 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator :is(.site-lo
         <section class="v50-cert-manager" aria-labelledby="certManagerTitle">
           <div class="v50-cert-manager-head"><div><span class="eyebrow">PROFESSIONAL CREDENTIALS</span><h3 id="certManagerTitle">Certifications Manager</h3><p>Use the original credential fields to add one certificate at a time. Saved certificates are listed below for editing, ordering and removal.</p></div></div>
           <form id="v50CertificationsForm" autocomplete="off">
-            <div id="v50CertificationRows" class="v50-certification-editor"></div><h4 class="v5829-saved-title">Saved certifications <span id="v5829CertCount"></span></h4><div id="v5829SavedCerts" class="v5829-saved-list" aria-live="polite"></div>
-            <div class="v50-cert-manager-actions"><span id="v50CertificationStatus" role="status" aria-live="polite">Credentials are saved separately from the profile details above.</span><a class="btn btn-secondary" href="/index.html#profile" target="_blank" rel="noopener noreferrer">View public gallery ↗</a><button type="submit" class="btn btn-primary" id="v50SaveCertifications">Save certification</button></div>
+            <div id="v50CertificationRows" class="v50-certification-editor"></div>
+            <div class="v50-cert-manager-actions"><button type="submit" class="btn btn-primary" id="v50SaveCertifications">Save certification</button><a class="btn btn-secondary" href="/index.html#profile" target="_blank" rel="noopener noreferrer">View public gallery ↗</a><span id="v50CertificationStatus" role="status" aria-live="polite">Your entries stay in this editor until you save them.</span></div>
+            <section class="v583922-saved-section" aria-labelledby="v583922SavedTitle"><h4 class="v5829-saved-title" id="v583922SavedTitle">Saved certifications <span id="v5829CertCount"></span></h4><div id="v5829SavedCerts" class="v5829-saved-list" aria-live="polite"></div></section>
           </form>
         </section>
       </section>
@@ -626,7 +636,7 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
     </section>
   </main>
 
-<script src="admin-v52-unified.js?v=d3acedf332e3"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=9a79309ef897"></script>
+<script src="admin-v52-unified.js?v=c75b89652aa3"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=9a79309ef897"></script>
   <script src="admin-workspace-health.js?v=932ffe7ad20a"></script>
   <script src="admin-experience.js?v=1bb3407771bf" defer></script>
   <script src="admin-navigation-2026.js?v=55d263a0b732" defer></script>
@@ -1063,7 +1073,42 @@ async function removeStorageFiles(paths) {
   if (error) console.warn("Old file cleanup failed:", error.message);
 }
 
-function switchAdminTab(tabName) {
+// V58.39.17: URL-addressable admin sections, with per-tab session fallback.
+const adminNavigationKey = 'portfolio-studio-current-section';
+const adminProjectStepKey = 'portfolio-studio-project-step';
+const adminSections = new Set(['overview','homepage','services','about','skills','profile','headings','project','manage','reviews','youtube','settings']);
+const adminSteps = new Set(['overview','execution','results','media','feedback','publishing']);
+function adminReadSession(key) { try { return sessionStorage.getItem(key); } catch (_) { return null; } }
+function adminWriteSession(key,value) { try { sessionStorage.setItem(key,value); } catch (_) {} }
+function adminLocationSection() {
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('studio');
+  return requested && adminSections.has(requested) ? requested : null;
+}
+function adminRestoreNavigation() {
+  if (document.getElementById('adminPanel')?.classList.contains('hidden')) return;
+  const section = adminLocationSection() || adminReadSession(adminNavigationKey);
+  if (adminSections.has(section)) switchAdminTab(section, {history:'none'});
+  if (section === 'project') adminRestoreProjectStep();
+}
+function adminRestoreProjectStep() {
+  const step = adminReadSession(adminProjectStepKey);
+  if (!adminSteps.has(step)) return;
+  const button = document.querySelector('#projectForm [data-project-step="'+step+'"]');
+  if (button && !button.classList.contains('is-active')) button.click();
+}
+window.addEventListener('popstate', () => {
+  const section = adminLocationSection() || 'overview';
+  if (adminSections.has(section)) switchAdminTab(section, {history:'none'});
+  if (section === 'project') adminRestoreProjectStep();
+});
+document.getElementById('projectForm')?.addEventListener('click', event => {
+  const button = event.target.closest('[data-project-step]');
+  if (button && adminSteps.has(button.dataset.projectStep)) adminWriteSession(adminProjectStepKey,button.dataset.projectStep);
+});
+window.addEventListener('portfolio-admin-session-ready', () => queueMicrotask(adminRestoreNavigation));
+
+function switchAdminTab(tabName, options = {}) {
   const tabs = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
   const targetTab = tabs.find((item) => item.dataset.tab === tabName);
   if (!targetTab) return;
@@ -1091,7 +1136,14 @@ function switchAdminTab(tabName) {
     preview.href = sections[tabName] || '/';
     preview.setAttribute('aria-label', 'Open the matching public section in this tab');
   }
-  targetTab.focus();
+  adminWriteSession(adminNavigationKey,tabName);
+  if (options.history !== 'none') {
+    const url = new URL(location.href);
+    url.searchParams.set('studio',tabName);
+    const next = url.pathname + url.search + url.hash;
+    if (next !== location.pathname + location.search + location.hash) history.pushState({studio:tabName},'',next);
+  }
+  if (options.history !== 'none') targetTab.focus();
 }
 
 function clearProjectEditMode() {
@@ -1505,7 +1557,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>
   <script src="owner-about.js?v=dcb80dcedb03" defer></script>
   <script src="skills-taxonomy.js?v=de83c938a105" defer></script>
-  <script src="owner-certifications.js?v=6945d835cfe5" defer></script>
+  <script src="owner-certifications.js?v=60267218ea45" defer></script>
   <script src="owner-skills.js?v=273675965462" defer></script>
   <script src="owner-youtube.js?v=de1999249718" defer></script>
   <script src="ui-enhancements.js?v=bc4ce3a7b322" defer></script>

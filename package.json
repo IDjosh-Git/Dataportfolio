@@ -8,7 +8,7 @@
     "uuid": "11.1.1"
   },
   "scripts": {
-    "build": "npm run prepare:pdf && npm run check:styles && npm run bundle:css && npm run version:assets && npm run sync-site && npm run check:assets && npm run check:production && npm run check",
+    "build": "npm run check:environment && npm run prepare:pdf && npm run check:styles && npm run bundle:css && npm run version:assets && npm run sync-site && npm run check:assets && npm run check:production && npm run check",
     "bundle:css": "node scripts/bundle-styles.mjs",
     "version:assets": "node scripts/version-static-assets.mjs",
     "sync-site": "node scripts/sync-site.mjs",

@@ -161,3 +161,15 @@ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .
  html.owner-admin-page body.owner-body #studioAppearancePortal .studio-mode-section .admin-default-modes{flex:1 1 100%!important;width:100%!important;max-width:none!important}
  html.owner-admin-page body.owner-body #studioAppearancePortal .studio-appearance-help{font-size:10.5px!important;padding:8px!important}
 }
+
+/* V58.39.19 — phase 3: adaptive Theme Studio finishing */
+:is(#adminPanel,#studioAppearancePortal) .palette-menu :is(button,[role="button"]):focus-visible{outline:2px solid var(--premium-focus,#7664db);outline-offset:2px}
+:is(#adminPanel,#studioAppearancePortal) .palette-menu :is(button,[role="button"]):disabled{opacity:.58;cursor:not-allowed}
+:is(#adminPanel,#studioAppearancePortal) .studio-appearance-help{max-width:100%;overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:700px){
+ :is(#adminPanel,#studioAppearancePortal) .palette-menu{box-sizing:border-box;max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+ :is(#adminPanel,#studioAppearancePortal) .studio-palette-choice-grid{min-width:0}
+ :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{display:flex;flex-wrap:wrap;gap:8px}
+ :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){:is(#adminPanel,#studioAppearancePortal) .palette-menu *{scroll-behavior:auto!important;transition:none!important}}

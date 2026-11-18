@@ -1009,7 +1009,26 @@ html[data-theme="light"] .site-load-indicator .site-load-brand{background:radial
         const heading=document.createElement('strong');heading.textContent=name;
         panel.append(close,heading,image);overlay.append(panel);
         const previous=document.activeElement;
-        const dismiss=()=>{overlay.remove();document.removeEventListener('keydown',onKey);previous?.focus?.();};
+        // Lock the document behind the certificate viewer, including on iOS Safari.
+        // Preserve the exact scroll position and any pre-existing inline styles.
+        const scrollY=window.scrollY;
+        const bodyStyle=document.body.style;
+        const htmlStyle=document.documentElement.style;
+        const savedBody={position:bodyStyle.position,top:bodyStyle.top,left:bodyStyle.left,right:bodyStyle.right,width:bodyStyle.width,overflow:bodyStyle.overflow};
+        const savedHtmlOverflow=htmlStyle.overflow;
+        htmlStyle.overflow='hidden';
+        bodyStyle.position='fixed';bodyStyle.top=`-${scrollY}px`;
+        bodyStyle.left='0';bodyStyle.right='0';bodyStyle.width='100%';bodyStyle.overflow='hidden';
+        let dismissed=false;
+        const dismiss=()=>{
+          if(dismissed)return;
+          dismissed=true;
+          overlay.remove();document.removeEventListener('keydown',onKey);
+          Object.assign(bodyStyle,savedBody);
+          htmlStyle.overflow=savedHtmlOverflow;
+          window.scrollTo(0,scrollY);
+          previous?.focus?.({preventScroll:true});
+        };
         const onKey=e=>{if(e.key==='Escape')dismiss();if(e.key==='Tab'){
           e.preventDefault();close.focus();
         }};
