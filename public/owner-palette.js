@@ -45,10 +45,10 @@
   const currentCopy = row => row?.site_copy && typeof row.site_copy === 'object' && !Array.isArray(row.site_copy) ? row.site_copy : {};
 
   function status(message, error = false) {
-    for (const id of ['adminAppearanceStatus', 'adminMessage']) {
-      const el = document.getElementById(id);
-      if (el) { el.textContent = message; el.dataset.error = String(error); }
-    }
+    // Theme publication feedback stays inside Theme Studio; do not trigger
+    // the global admin notification or shift the surrounding page layout.
+    const el = document.getElementById('studioDraftStatus');
+    if (el) { el.textContent = message; el.dataset.error = String(error); }
   }
   function paintPalette(value) {
     const palette = normalize(value);
