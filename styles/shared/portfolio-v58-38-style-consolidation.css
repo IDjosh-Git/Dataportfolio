@@ -1,0 +1,26 @@
+/* V58.38: one visible admin presentation. Older markup stays bound for compatibility. */
+/* Legacy headings are presentation-only; the composed heading is the single visible hero. */
+html.owner-admin-page body.owner-body #adminPanel .tab-page > :is(.admin-section-heading,.about-editor-intro,.skills-editor-intro,.headings-editor-intro,.section-head-light),
+html.owner-admin-page body.owner-body #adminPanel .tab-page .ad-page-body > :is(.admin-section-heading,.about-editor-intro,.skills-editor-intro,.headings-editor-intro,.section-head-light),
+html.owner-admin-page body.owner-body #adminPanel .ad-legacy-heading {display:none!important}
+/* No legacy decorative sheets or page backgrounds inside the private workspace. */
+html.owner-admin-page body.owner-body #adminPanel :is(.tab-page,.ad-page-body,.ad-page-layout,.admin-content,.admin-main) {background-image:none!important;min-width:0}
+html.owner-admin-page body.owner-body #adminPanel .tab-page::before,
+html.owner-admin-page body.owner-body #adminPanel .tab-page::after {content:none!important;display:none!important}
+/* The actual, current hero created by admin-redesign.js receives the page accent. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading {
+ position:relative;isolation:isolate;overflow:hidden;align-items:center;
+ margin:0 0 clamp(18px,2.4vw,28px);padding:clamp(16px,2.2vw,26px);
+ border:1px solid var(--page-border,rgba(102,85,232,.22));border-radius:16px;
+ background:linear-gradient(110deg,var(--page-tint,rgba(102,85,232,.09)),transparent 85%);
+ box-shadow:none;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading::before {
+ content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--page-accent,#6655e8)
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading .ad-kicker {color:var(--page-accent,#6655e8)}
+/* A single quiet surface hierarchy, no competing borders or nested glass layers. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-layout,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body {box-shadow:none;background:transparent;border:0}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-guide {box-shadow:none}
+@media(max-width:767px){html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading {flex-direction:column;align-items:stretch;gap:12px;padding:16px}html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-heading .ad-page-actions {width:100%}}

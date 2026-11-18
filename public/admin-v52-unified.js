@@ -7,13 +7,20 @@
   if(!admin||!brand||!rail||brand.querySelector('.admin-rail-collapse'))return;
   const toggle=document.createElement('button');
   toggle.type='button';toggle.className='admin-rail-collapse';toggle.setAttribute('aria-controls','adminNavigationRail');
-  toggle.textContent='⇤';
+  toggle.innerHTML='<span class="admin-rail-toggle-icon" aria-hidden="true">⇤</span>';
+  const search=document.getElementById('adminSectionSearch');
+  const searchWrap=rail.querySelector('.admin-workspace-search');
+  const searchButton=document.createElement('button');
+  searchButton.type='button';searchButton.className='admin-compact-search';searchButton.setAttribute('aria-label','Expand sidebar and search sections');searchButton.title='Search sections';searchButton.textContent='⌕';
+  searchWrap?.parentNode?.insertBefore(searchButton,searchWrap);
   const setCollapsed=(collapsed)=>{
     admin.classList.toggle('admin-rail-collapsed',collapsed);
     toggle.setAttribute('aria-expanded',String(!collapsed));
     toggle.setAttribute('aria-label',collapsed?'Expand sidebar':'Collapse sidebar');
     toggle.title=collapsed?'Expand sidebar':'Collapse sidebar';
-    toggle.textContent=collapsed?'⇥':'⇤';
+    toggle.querySelector('.admin-rail-toggle-icon').textContent=collapsed?'⇥':'⇤';
+    searchButton.hidden=!collapsed;
+    searchButton.tabIndex=collapsed?0:-1;
     rail.querySelectorAll('.tab-btn').forEach(button=>{
       const label=button.querySelector('.tab-label')?.textContent?.trim();
       if(label)button.title=label;
@@ -23,6 +30,13 @@
   let initial=false;
   try{initial=localStorage.getItem('portfolio-admin-compact-sidebar')==='true';}catch(_){}
   setCollapsed(initial);
+  const expandForSearch=()=>{
+    if(!admin.classList.contains('admin-rail-collapsed'))return;
+    setCollapsed(false);
+    try{localStorage.setItem('portfolio-admin-compact-sidebar','false');}catch(_){}
+  };
+  searchButton.addEventListener('click',()=>{expandForSearch();search?.focus({preventScroll:true});});
+  window.addEventListener('portfolio-admin-search-focus',()=>{expandForSearch();search?.focus({preventScroll:true});});
   toggle.addEventListener('click',()=>{
     const next=!admin.classList.contains('admin-rail-collapsed');
     setCollapsed(next);

@@ -1,0 +1,12 @@
+/* V58.29: preserve the existing admin fields; separate the reusable draft from saved records. */
+.v5829-saved-title{margin:1.5rem 0 .75rem;font-size:1.05rem;font-weight:750;color:var(--admin-text,#172338)}
+.v5829-saved-list{display:grid;gap:.65rem;margin-bottom:1rem}
+.v5829-saved-item{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.15rem;border:1px solid var(--admin-border,#dce2ed);border-radius:14px;background:var(--admin-card,#fff)}
+.v5829-saved-detail{display:grid;gap:.25rem;min-width:0;overflow-wrap:anywhere}
+.v5829-saved-detail strong{color:var(--admin-text,#172338)}
+.v5829-saved-detail small{color:var(--admin-muted,#64748b)}
+.v5829-saved-actions{display:flex;gap:.5rem;flex-shrink:0}
+.v5829-saved-actions button{border:1px solid var(--admin-border,#dce2ed);border-radius:9px;background:transparent;color:var(--admin-text,#172338);padding:.5rem .8rem;cursor:pointer}
+.v5829-saved-actions button:hover,.v5829-saved-actions button:focus-visible{border-color:#5548cc;outline-offset:2px}
+#v50CertificationRows .v50-cert-row-actions,#skillEditorRows .skill-row-controls{display:none}
+@media(max-width:560px){.v5829-saved-item{align-items:flex-start;flex-direction:column}.v5829-saved-actions{width:100%}}

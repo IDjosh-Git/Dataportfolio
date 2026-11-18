@@ -1,0 +1,13 @@
+/* V58.37: Theme Studio staged public-site preview, no global theme changes before Apply. */
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 0;border-top:1px solid rgba(148,163,184,.22)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #studioDraftStatus{font-size:.8rem;color:var(--text-muted,#94a3b8)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons{display:flex;flex-wrap:wrap;gap:8px}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button{min-height:42px;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-reset{border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-apply{border:1px solid #5548cc;background:#5548cc;color:white}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button:disabled{opacity:.48;cursor:not-allowed}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview .v55-preview-cta{background:var(--v5837-preview-accent,#5548cc)!important;border-color:var(--v5837-preview-accent,#5548cc)!important;color:#fff!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview[data-preview-mode="dark"] .v55-preview-frame{background:#131d30!important;color:#f8fafc!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview[data-preview-mode="light"] .v55-preview-frame{background:#f7f9fc!important;color:#172338!important}
+@media(max-width:520px){html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{align-items:stretch;flex-direction:column}html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons{display:grid;grid-template-columns:1fr 1fr}html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button{min-width:0;padding:10px 8px}}

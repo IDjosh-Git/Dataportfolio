@@ -90,10 +90,7 @@ for(const [bundle, modules] of Object.entries(manifest)) {
     combined.push(`/* --- final design layer: ${name} --- */\n${fs.readFileSync(filename,'utf8')}\n`);
   }
   if (bundle === "portfolio-owner.css") {
-    combined.push(`/* --- V55 structural admin skin --- */\n${fs.readFileSync("styles/shared/portfolio-v55-premium-admin.css", "utf8")}\n`);
-    // The semantic colour contract MUST follow the legacy V55 skin. Older
-    // highly specific !important declarations otherwise override dark mode.
-    combined.push(`/* --- Final private admin colour contract --- */\n${fs.readFileSync("styles/shared/portfolio-v58-5-admin-colour-system.css", "utf8")}\n`);
+    combined.push(`/* --- Canonical admin design (order preserved) --- */\n${fs.readFileSync("styles/shared/admin-canonical-design.css", "utf8")}\n`);
   }
   combined.push(`\n/* Browser-wide shared accessibility invariants */\n[hidden]{display:none!important}\n:focus-visible{outline:3px solid var(--site-accent,#2953b8);outline-offset:3px}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}\n`);
   const output=path.join('public',bundle);

@@ -1,0 +1,42 @@
+name: Portfolio production readiness
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Use Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Confirm runtime
+        run: node --version && npm --version
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify release and run all tests
+        run: npm run verify:release
+      - name: Check generated deployable files
+        run: npm run check:assets && npm run check:production && npm run check:release-output
+      - name: Publish verification summary
+        if: always()
+        run: |
+          echo '## Portfolio release verification' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Node.js runtime: 24.x' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Install: npm ci (locked dependencies)' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Verification: npm run verify:release' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Deployment output: public/' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Job result: ${{ job.status }}' >> "$GITHUB_STEP_SUMMARY"

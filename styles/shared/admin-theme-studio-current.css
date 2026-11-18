@@ -1,0 +1,40 @@
+/* V58.37: Theme Studio staged public-site preview, no global theme changes before Apply. */
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 0;border-top:1px solid rgba(148,163,184,.22)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #studioDraftStatus{font-size:.8rem;color:var(--text-muted,#94a3b8)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons{display:flex;flex-wrap:wrap;gap:8px}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button{min-height:42px;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-reset{border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-apply{border:1px solid #5548cc;background:#5548cc;color:white}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button:disabled{opacity:.48;cursor:not-allowed}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview .v55-preview-cta{background:var(--v5837-preview-accent,#5548cc)!important;border-color:var(--v5837-preview-accent,#5548cc)!important;color:#fff!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview[data-preview-mode="dark"] .v55-preview-frame{background:#131d30!important;color:#f8fafc!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview[data-preview-mode="light"] .v55-preview-frame{background:#f7f9fc!important;color:#172338!important}
+@media(max-width:520px){html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{align-items:stretch;flex-direction:column}html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons{display:grid;grid-template-columns:1fr 1fr}html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button{min-width:0;padding:10px 8px}}
+
+/* V58.38: one visible admin presentation. Older markup stays bound for compatibility. */
+/* Legacy headings are presentation-only; the composed heading is the single visible hero. */
+html.owner-admin-page body.owner-body #adminPanel .tab-page > :is(.admin-section-heading,.about-editor-intro,.skills-editor-intro,.headings-editor-intro,.section-head-light),
+html.owner-admin-page body.owner-body #adminPanel .tab-page .ad-page-body > :is(.admin-section-heading,.about-editor-intro,.skills-editor-intro,.headings-editor-intro,.section-head-light),
+html.owner-admin-page body.owner-body #adminPanel .ad-legacy-heading {display:none!important}
+/* No legacy decorative sheets or page backgrounds inside the private workspace. */
+html.owner-admin-page body.owner-body #adminPanel :is(.tab-page,.ad-page-body,.ad-page-layout,.admin-content,.admin-main) {background-image:none!important;min-width:0}
+html.owner-admin-page body.owner-body #adminPanel .tab-page::before,
+html.owner-admin-page body.owner-body #adminPanel .tab-page::after {content:none!important;display:none!important}
+/* The actual, current hero created by admin-redesign.js receives the page accent. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading {
+ position:relative;isolation:isolate;overflow:hidden;align-items:center;
+ margin:0 0 clamp(18px,2.4vw,28px);padding:clamp(16px,2.2vw,26px);
+ border:1px solid var(--page-border,rgba(102,85,232,.22));border-radius:16px;
+ background:linear-gradient(110deg,var(--page-tint,rgba(102,85,232,.09)),transparent 85%);
+ box-shadow:none;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading::before {
+ content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--page-accent,#6655e8)
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading .ad-kicker {color:var(--page-accent,#6655e8)}
+/* A single quiet surface hierarchy, no competing borders or nested glass layers. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-layout,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body {box-shadow:none;background:transparent;border:0}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-guide {box-shadow:none}
+@media(max-width:767px){html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading {flex-direction:column;align-items:stretch;gap:12px;padding:16px}html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-heading .ad-page-actions {width:100%}}

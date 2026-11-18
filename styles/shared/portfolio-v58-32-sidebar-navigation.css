@@ -1,0 +1,17 @@
+/* V58.32: Existing navigation and controls; premium compact/search integration. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-rail-collapse{background:#253047!important;color:#e2e8f0!important;border:1px solid #46516a!important;border-radius:10px!important;width:36px;height:36px;display:inline-grid;place-items:center;transition:background-color .2s ease,border-color .2s ease!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-rail-collapse:hover{background:#334155!important;border-color:#887af6!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-rail-collapse:focus-visible,html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-compact-search:focus-visible{outline:3px solid #a5b4fc!important;outline-offset:2px}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-compact-search{display:none;background:#253047!important;color:#e2e8f0!important;border:1px solid #46516a!important;border-radius:10px!important;min-height:42px;width:100%;font-size:24px;cursor:pointer}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-search-empty{display:block;color:#cbd5e1;font-size:12px;padding:6px 10px}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-search-empty[hidden]{display:none!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-workspace-search:focus-within{border-color:#a5b4fc!important;box-shadow:0 0 0 2px rgb(165 180 252 / .2)!important}
+@media(min-width:1001px){
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-rail-collapsed .admin-navigation-rail .admin-compact-search:not([hidden]){display:grid!important;place-items:center}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-rail-collapsed .admin-navigation-rail .admin-workspace-tools{display:block!important;padding:0!important;margin:8px 0!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-rail-collapsed .admin-navigation-rail .admin-workspace-search,html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-rail-collapsed .admin-navigation-rail .admin-search-hint,html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-rail-collapsed .admin-navigation-rail .admin-search-empty{display:none!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-rail-collapsed .admin-navigation-rail .admin-rail-brand{justify-content:space-between!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail{transition:width .2s ease,padding .2s ease!important}
+}
+@media(max-width:1000px){html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-rail-collapse,html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-compact-search{display:none!important}}
+@media(prefers-reduced-motion:reduce){html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail,html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail .admin-rail-collapse{transition:none!important}}

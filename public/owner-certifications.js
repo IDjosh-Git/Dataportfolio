@@ -8,6 +8,9 @@
   const status = $('v50CertificationStatus');
   const save = $('v50SaveCertifications');
   let active = false;
+  let savedEntries = [];
+  let editingIndex = -1;
+  const savedList = $('v5829SavedCerts');
   function message(text,error=false){status.textContent=text;status.dataset.error=String(error);}
   function field(label,cls,type='text',value='',max=160){
     const container=document.createElement('label');container.className='v50-cert-field';
@@ -61,68 +64,93 @@
     flags.append(option('Visible on public portfolio','v50-cert-visible',entry.visible!==false),option('Featured (prioritise among first three)','v50-cert-featured',entry.featured===true));
     row.append(legend,heading,grid,flags);rows.append(row);refresh();return row;
   }
+  function renderSaved(){
+    savedList.replaceChildren();
+    $('v5829CertCount').textContent=`(${savedEntries.length})`;
+    if(!savedEntries.length){const empty=document.createElement('p');empty.textContent='No certifications saved yet.';savedList.append(empty);return;}
+    savedEntries.forEach((entry,index)=>{
+      const item=document.createElement('div');item.className='v5829-saved-item';
+      const details=document.createElement('div');details.className='v5829-saved-detail';
+      const title=document.createElement('strong');title.textContent=entry.name;
+      const subtitle=document.createElement('small');subtitle.textContent=[entry.issuer,entry.issue_date,entry.category].filter(Boolean).join(' · ');
+      details.append(title,subtitle);
+      const controls=document.createElement('div');controls.className='v5829-saved-actions';
+      controls.append(action('Edit','v5829-edit',()=>{
+        if(active)return;
+        editingIndex=index;rows.replaceChildren();add(entry);
+        save.textContent='Update certification';rows.querySelector('.v50-cert-name')?.focus();
+        message('Editing saved certification. Save to update this entry.');
+      }),action('Delete','v5829-delete',async()=>{
+        if(active||!window.confirm('Delete this saved certification?'))return;
+        const previous=savedEntries;const next=previous.filter((_,i)=>i!==index);
+        active=true;save.disabled=true;
+        try{await persist(next);savedEntries=next;editingIndex=-1;resetDraft();renderSaved();message('Certification deleted successfully.');}
+        catch(error){message(error?.message||'Could not delete certification.',true);}
+        finally{active=false;save.disabled=false;}
+      }));
+      item.append(details,controls);savedList.append(item);
+    });
+  }
+  function resetDraft(){editingIndex=-1;rows.replaceChildren();add();save.textContent='Save certification';}
   function load(profile){
     if(!profile||active)return;
     const data=profile.site_copy?.['profile.certifications'];
-    rows.replaceChildren();
-    if(Array.isArray(data)) data.filter(x=>x&&typeof x==='object').forEach(add);
-    // The legacy single-text certification field is retired. Only managed entries are editable.
-    message(rows.children.length?'Edit credentials and save to publish.':'No credentials yet. Choose Add certification.');
+    savedEntries=Array.isArray(data)?data.filter(x=>x&&typeof x==='object').map(x=>({...x})):[];
+    resetDraft();renderSaved();message('Enter one certification and save. The form clears after a successful save.');
   }
   window.setOwnerCertificationsFromProfile=load;
   if(window.currentProfile)load(window.currentProfile);
-  $('v50AddCertification')?.addEventListener('click',()=>{
-    const row=add();row.querySelector('.v50-cert-name')?.focus();message('New certification added to the editor. Save to publish.');
-  });
+  else resetDraft();
+  async function persist(entries){
+    const client=window.supabaseClient,expected=window.PORTFOLIO_CONFIG?.ownerEmail;
+    if(!client||!expected)throw Error('Studio configuration unavailable.');
+    const {data:auth,error:authError}=await client.auth.getUser();
+    if(authError||!auth?.user||auth.user.email?.toLowerCase()!==expected.toLowerCase())throw Error('Sign in with the portfolio owner account.');
+    const {data:fresh,error:fetchError}=await client.from('portfolio_profile').select('site_copy,updated_at').eq('id','main').single();
+    if(fetchError||!fresh)throw fetchError||Error('Cannot read current profile.');
+    for(const item of entries){if(item._badgeFile){
+      if(typeof window.uploadToBucket!=='function')throw Error('Media uploader unavailable.');
+      item.badge_path=await window.uploadToBucket(item._badgeFile,'certifications');
+    }delete item._badgeFile;}
+    const copy=fresh.site_copy&&typeof fresh.site_copy==='object'&&!Array.isArray(fresh.site_copy)?{...fresh.site_copy}:{};
+    // Refuse to overwrite changes made in another session.
+    if(JSON.stringify(copy['profile.certifications']||[])!==JSON.stringify(savedEntries))throw Error('Certifications changed in another session. Reload before saving.');
+    copy['profile.certifications']=entries;
+    const {data,error}=await client.from('portfolio_profile').update({site_copy:copy,updated_at:new Date().toISOString()})
+      .eq('id','main').eq('updated_at',fresh.updated_at).select('id,site_copy,updated_at').single();
+    if(error||!data)throw error||Error('Profile changed while saving. Reload and try again.');
+    if(JSON.stringify(data.site_copy?.['profile.certifications'])!==JSON.stringify(entries))throw Error('Saved certifications could not be verified.');
+    window.currentProfile={...(window.currentProfile||{}),site_copy:data.site_copy,updated_at:data.updated_at};
+    window.AdminUnsaved?.markSaved(form);window.PortfolioPublishing?.notify('profile');
+  }
   form.addEventListener('submit',async event=>{
     event.preventDefault();if(active)return;
     active=true;save.disabled=true;message('Verifying owner and saving certifications…');
     try{
-      const entries=[];const unique=new Set();
+      const draft=[];
       for(const row of rows.children){
         const read=cls=>row.querySelector('.'+cls).value.trim();
         const name=read('v50-cert-name'),issuer=read('v50-cert-issuer');
-        if(!name||!issuer)throw Error('Every certification needs a name and issuing organisation. Remove blank rows.');
-        const identity=(name+'|'+issuer).toLocaleLowerCase();
-        if(unique.has(identity))throw Error('This certification and issuing organisation are listed more than once.');
-        unique.add(identity);
+        if(!name||!issuer)throw Error('Certification name and issuing organisation are required.');
         const url=read('v50-cert-url');
         if(url){const parsed=new URL(url);if(!['https:','http:'].includes(parsed.protocol))throw Error('Verification links must use HTTPS or HTTP.');}
         const issued=read('v50-cert-issue'),expires=read('v50-cert-expiry');
-        if(issued&&expires&&expires<issued)throw Error('An expiry date cannot be before the issue date.');
+        if(issued&&expires&&expires<issued)throw Error('Expiry cannot precede issue date.');
         const badgeFile=row.querySelector('.v50-cert-badge').files?.[0]||null;
-        if(badgeFile && (!['image/png','image/jpeg','image/webp'].includes(badgeFile.type)||badgeFile.size>2*1024*1024))
-          throw Error('Certificate badges must be PNG, JPG or WebP images smaller than 2 MB.');
-        entries.push({name,issuer,category:read('v50-cert-category'),issue_date:issued,expires,url,
-          badge_path:row.dataset.badgePath||'', _badgeFile:badgeFile,
+        if(badgeFile&&(!['image/png','image/jpeg','image/webp'].includes(badgeFile.type)||badgeFile.size>2*1024*1024))throw Error('Badge must be PNG, JPG or WebP, max 2 MB.');
+        draft.push({name,issuer,category:read('v50-cert-category'),issue_date:issued,expires,url,
+          badge_path:row.dataset.badgePath||'',_badgeFile:badgeFile,
           featured:row.querySelector('.v50-cert-featured').checked,visible:row.querySelector('.v50-cert-visible').checked});
       }
-      if(entries.length>100)throw Error('Please keep the public credentials list to 100 entries.');
-      const client=window.supabaseClient,expected=window.PORTFOLIO_CONFIG?.ownerEmail;
-      if(!client||!expected)throw Error('Studio configuration unavailable.');
-      const {data:auth,error:authError}=await client.auth.getUser();
-      if(authError||!auth?.user||auth.user.email?.toLowerCase()!==expected.toLowerCase())throw Error('Sign in with the portfolio owner account.');
-      const {data:fresh,error:fetchError}=await client.from('portfolio_profile').select('site_copy,updated_at').eq('id','main').single();
-      if(fetchError||!fresh)throw fetchError||Error('Cannot read current profile.');
-      // Upload only explicitly selected owner-approved badge images.
-      for(const item of entries){
-        if(item._badgeFile){
-          if(typeof window.uploadToBucket!=='function')throw Error('Media uploader not available. Refresh Studio and try again.');
-          item.badge_path=await window.uploadToBucket(item._badgeFile,'certifications');
-        }
-        delete item._badgeFile;
-      }
-      const copy=fresh.site_copy&&typeof fresh.site_copy==='object'&&!Array.isArray(fresh.site_copy)?{...fresh.site_copy}:{};
-      copy['profile.certifications']=entries;
-      const {data,error}=await client.from('portfolio_profile')
-        .update({site_copy:copy,updated_at:new Date().toISOString()}).eq('id','main').eq('updated_at',fresh.updated_at)
-        .select('id,site_copy,updated_at').single();
-      if(error||!data)throw error||Error('Profile changed while saving. Reload and try again.');
-      if(JSON.stringify(data.site_copy?.['profile.certifications'])!==JSON.stringify(entries))throw Error('Saved certifications could not be verified.');
-      window.currentProfile={...(window.currentProfile||{}),site_copy:data.site_copy,updated_at:data.updated_at};
-      window.AdminUnsaved?.markSaved(form);window.PortfolioPublishing?.notify('profile');
-      rows.replaceChildren();entries.forEach(add);
-      message(`Saved ${entries.length} ${entries.length===1?'certification':'certifications'}. Changes will appear on the public portfolio when it reloads.`);
+      if(draft.length!==1)throw Error('Enter one certification at a time.');
+      const entries=savedEntries.map(x=>({...x}));
+      if(editingIndex>=0)entries[editingIndex]=draft[0];else entries.push(draft[0]);
+      if(entries.length>100)throw Error('Maximum 100 certifications.');
+      const unique=new Set();
+      for(const item of entries){const key=(item.name+'|'+item.issuer).toLocaleLowerCase();if(unique.has(key))throw Error('This certification and issuer already exist.');unique.add(key);}
+      await persist(entries);
+      savedEntries=entries;resetDraft();renderSaved();
+      message('Certification saved successfully. The form is ready for the next entry.');
     }catch(error){message(error?.message||'Could not save certifications.',true);}
     finally{active=false;save.disabled=false;}
   });

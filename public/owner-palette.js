@@ -17,7 +17,26 @@
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];
   const closeButton = document.getElementById('studioAppearanceClose');
   if (!toggle || !menu || !choices.length) return;
-  let busy = false; // Palette publishing only; mode buttons stay responsive while saving.
+  let busy = false;
+  let publishedPalette = allowed.includes(root.dataset.palette) ? root.dataset.palette : 'wine';
+  let draftPalette = publishedPalette;
+  let draftMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
+  const applyButton = document.getElementById('studioApplyTheme');
+  const resetButton = document.getElementById('studioResetDraft');
+  const draftStatus = document.getElementById('studioDraftStatus');
+  const previewFrame = document.querySelector('.v55-theme-preview');
+  const accents = {wine:'#963d66',blue:'#2563eb',orange:'#e97932',solara:'#16a085',agency:'#5548cc',mint:'#0f9f83',galactic:'#7560e8',alpine:'#6172c9',monochrome:'#667085'};
+  function updateDraftUI() {
+    const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode;
+    if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Apply Theme'; }
+    if (resetButton) resetButton.disabled = busy || !dirty;
+    if (draftStatus) draftStatus.textContent = busy ? 'Publishing website theme…' : dirty ? 'Unsaved preview · not published' : 'Current published theme';
+    if (previewFrame) {
+      previewFrame.style.setProperty('--v5837-preview-accent', accents[draftPalette]);
+      previewFrame.dataset.previewMode = draftMode;
+      previewFrame.dataset.previewPalette = draftPalette;
+    }
+  }
   let publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
   let requestedMode = publishedMode;
   let modeSaving = false;
@@ -45,10 +64,7 @@
     if (menu) menu.dataset.previewPalette = palette;
     const icon = toggle.querySelector('.palette-toggle-icon');
     if (icon) icon.dataset.palette = palette;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = (root.dataset.theme === 'light' ? lightMeta : darkMeta)[palette];
-    const favicon = document.getElementById('themeFavicon');
-    if (favicon && favicon.dataset.customLogo !== "true") favicon.href = `assets/portfolio-mark-${palette}.svg`;
+
   }
   function paintMode(value) {
     const mode = value === 'light' || value === 'dark' ? value : (root.dataset.siteMode === 'light' ? 'light' : 'dark');
@@ -124,6 +140,7 @@
     for (const btn of [toggle, ...choices]) btn.disabled = disabled;
     toggle.setAttribute('aria-busy', String(disabled));
     if (modeTrack) modeTrack.setAttribute('aria-busy', String(disabled));
+    updateDraftUI();
   }
   async function getOwner() {
     await window.PortfolioSitePalette?.ready;
@@ -135,46 +152,27 @@
     }
     return client;
   }
-  async function savePalette(palette) {
+  function stagePalette(palette) {
     if (busy || !allowed.includes(palette)) return;
-    disable(true);
-    status('Publishing website palette…');
-    try {
-      const client = await getOwner();
-      const {data, error} = await client.from('portfolio_profile')
-        .update({active_palette: palette}).eq('id', 'main').select('active_palette').single();
-      if (error || data?.active_palette !== palette) throw error || Error('Palette change was not confirmed by the server.');
-      window.PortfolioSitePalette?.apply(palette);
-      paintPalette(palette);
-      window.PortfolioPublishing?.notify('appearance');
-      // ExamHeist's reference treatment is a light-surface design. Selecting it
-      // publishes light as the default too; owners can still switch back to dark.
-      if (palette === 'mint' && requestedMode !== 'light') {
-        chooseMode('light');
-      } else if (['galactic', 'alpine'].includes(palette) && requestedMode !== 'dark') {
-        // Both supplied reference boards use deep-navy canvases. Publish Dark by
-        // default when selected; the owner can switch Light on independently.
-        chooseMode('dark');
-      } else {
-        status(`${labels[palette]} is now the default color palette across devices.`);
-      }
-    } catch (error) { status(error.message || 'Could not publish palette.', true); }
-    finally { disable(false); }
+    draftPalette = palette;
+    paintPalette(draftPalette);
+    updateDraftUI();
   }
-  // Optimistic UI: highlight the choice immediately. Database writes are serialized,
-  // so rapid clicks can never leave an older request as the final published value.
-  function previewMode(mode) {
-    root.dataset.siteMode = mode;
-    paintMode(mode); // Update the slider/ARIA before any network work.
-    window.PortfolioSitePalette?.applyMode(mode, true);
-    // Also works if the palette bootstrap has not finished loading.
-    root.dataset.theme = mode;
-    root.style.colorScheme = mode;
+  function stageMode(mode) {
+    if (busy || !['dark', 'light'].includes(mode)) return;
+    draftMode = mode;
     paintMode(mode);
+    updateDraftUI();
   }
-  async function persistMode(mode) {
-    const client = await getOwner();
-    // Merge the latest JSON instead of replacing data from other admin editors.
+  function resetDraft() {
+    if (busy) return;
+    draftPalette = publishedPalette;
+    draftMode = publishedMode;
+    paintPalette(draftPalette);
+    paintMode(draftMode);
+    updateDraftUI();
+  }
+  async function persistMode(mode, client) {
     const {data: row, error: readError} = await client.from('portfolio_profile')
       .select('site_copy,updated_at').eq('id', 'main').single();
     if (readError || !row) throw readError || Error('Website profile not found.');
@@ -183,53 +181,41 @@
     const {data: saved, error: saveError} = await client.from('portfolio_profile')
       .update({site_copy: patch, updated_at: now}).eq('id', 'main')
       .eq('updated_at', row.updated_at).select('site_copy,updated_at').single();
-    if (saveError || currentCopy(saved)['appearance.mode'] !== mode) {
+    if (saveError || currentCopy(saved)['appearance.mode'] !== mode)
       throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
-    }
   }
-  async function flushModeChanges() {
-    if (modeSaving) return;
-    modeSaving = true;
-    modeTrack?.setAttribute('aria-busy', 'true');
+  async function applyDraft() {
+    if (busy || (draftPalette === publishedPalette && draftMode === publishedMode)) return;
+    disable(true);
     try {
-      while (requestedMode !== publishedMode) {
-        const saving = requestedMode;
-        try {
-          await persistMode(saving);
-          publishedMode = saving;
-          window.PortfolioPublishing?.notify('appearance');
-          if (requestedMode === saving) {
-            // Once published, the owner's old personal preference must not mask it.
-            try { localStorage.removeItem('idowu-portfolio-theme'); } catch (_) { /* unavailable */ }
-            status(`${saving === 'light' ? 'Light' : 'Dark'} is now the default on all devices.`);
-          }
-        } catch (error) {
-          if (requestedMode === saving) {
-            // Only roll back if the failed request is still the selected choice.
-            requestedMode = publishedMode;
-            previewMode(publishedMode);
-            status(`${error.message || 'Could not save the display mode.'} The previous mode was restored.`, true);
-            break;
-          }
-          // An even newer choice was made while this one failed; publish that next.
-        }
+      const client = await getOwner();
+      const nextPalette = draftPalette, nextMode = draftMode;
+      // Persist mode before palette. Keep the draft open on partial failure so
+      // the owner can retry; never claim success until both writes confirm.
+      if (nextMode !== publishedMode) {
+        await persistMode(nextMode, client);
+        publishedMode = nextMode;
       }
-    } finally {
-      modeSaving = false;
-      modeTrack?.setAttribute('aria-busy', 'false');
-    }
-  }
-  function chooseMode(mode) {
-    if (!['dark', 'light'].includes(mode)) return;
-    modeTouched = true;
-    requestedMode = mode;
-    previewMode(mode);
-    if (!modeSaving && mode === publishedMode) {
-      status(`${mode === 'light' ? 'Light' : 'Dark'} is already the published website default.`);
-      return;
-    }
-    status('Saving website display mode…');
-    void flushModeChanges();
+      if (nextPalette !== publishedPalette) {
+        const {data, error} = await client.from('portfolio_profile')
+          .update({active_palette: nextPalette}).eq('id', 'main').select('active_palette').single();
+        if (error || data?.active_palette !== nextPalette)
+          throw error || Error('Palette change was not confirmed by the server.');
+        publishedPalette = nextPalette;
+      }
+      window.PortfolioSitePalette?.apply(publishedPalette);
+      window.PortfolioSitePalette?.applyMode(publishedMode, true);
+      root.dataset.siteMode = publishedMode;
+      root.dataset.theme = publishedMode;
+      root.style.colorScheme = publishedMode;
+      try { localStorage.removeItem('idowu-portfolio-theme'); } catch (_) {}
+      window.PortfolioPublishing?.notify('appearance');
+      status(`${labels[publishedPalette]} · ${publishedMode} published successfully.`);
+      updateDraftUI();
+    } catch (error) {
+      status(`${error.message || 'Could not publish theme.'} Review the preview and retry.`, true);
+      updateDraftUI();
+    } finally { disable(false); }
   }
 
   toggle.addEventListener('click', () => menu.hidden ? open() : close());
@@ -248,10 +234,11 @@
   });
   choices.forEach(choice => choice.addEventListener('click', () => {
     const palette = choice.dataset.paletteChoice;
-    close(); toggle.focus();
-    void savePalette(palette);
+    stagePalette(palette);
   }));
-  modeChoices.forEach(button => button.addEventListener('click', () => chooseMode(button.dataset.siteModeChoice)));
+  modeChoices.forEach(button => button.addEventListener('click', () => stageMode(button.dataset.siteModeChoice)));
+  applyButton?.addEventListener('click', () => void applyDraft());
+  resetButton?.addEventListener('click', resetDraft);
   document.addEventListener('click', e => {
     if (!menu.hidden && !picker.contains(e.target) && !menu.contains(e.target) &&
         e.target !== backdrop && !e.target.closest?.('#studioSettingsTheme,#studioToggleTheme')) close();
@@ -264,17 +251,15 @@
     }
     if (e.key === 'ArrowDown' && document.activeElement === toggle) { e.preventDefault(); open(); }
   });
-  window.addEventListener('portfolio-palette-change', e => paintPalette(e.detail?.palette));
-  window.addEventListener('portfolio-site-mode-change', paintMode);
-  window.addEventListener('owner-theme-updated', () => paintPalette(root.dataset.palette));
-  paintPalette(root.dataset.palette);
-  paintMode();
+  window.addEventListener('portfolio-palette-change', e => { publishedPalette = normalize(e.detail?.palette); if (!busy) resetDraft(); });
+  window.addEventListener('portfolio-site-mode-change', () => { if (!busy) { publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark'; resetDraft(); } });
+  window.addEventListener('owner-theme-updated', () => { publishedPalette = normalize(root.dataset.palette); resetDraft(); });
+  paintPalette(draftPalette);
+  paintMode(draftMode);
+  updateDraftUI();
   window.PortfolioSitePalette?.ready.then(() => {
-    paintPalette(root.dataset.palette);
-    if (!modeTouched) {
-      publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
-      requestedMode = publishedMode;
-      paintMode();
-    }
+    publishedPalette = normalize(root.dataset.palette);
+    publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
+    resetDraft();
   });
 })();

@@ -159,106 +159,101 @@
     return row;
   }
 
-  function load(profile) {
-    window.dispatchEvent(new CustomEvent("portfolio-skills-updated"));
-    list.replaceChildren();
-    const skills = Array.isArray(profile?.skills) ? profile.skills : [];
-    if (skills.length > 80) announce('Only the first 80 skills can be managed here.', true);
-    for (const name of skills.slice(0, 80)) {
-      if (typeof name !== 'string') continue;
-      createRow(name, typeof profile.skill_descriptions?.[name] === 'string' ? profile.skill_descriptions[name] : '', profile.skill_metadata?.[name] || {});
-    }
-    if (!skills.length) announce('No skills yet. Click Add skill to create your first one.');
-    else if (skills.length <= 80) status.hidden = true;
+  // V58.29: Reuse the original skill editor fields, one draft at a time.
+  const savedList=byId('v5829SavedSkills');
+  let savedSkills=[];
+  let editingName=null;
+  let busy=false;
+  function resetDraft(){
+    editingName=null;list.replaceChildren();createRow();
+    saveButton.textContent='Save skill';
   }
-
-  // The main dashboard initializes asynchronously; support either load order.
-  window.setOwnerSkillsFromProfile = load;
-  if (window.currentProfile) load(window.currentProfile);
-
-  addButton.addEventListener('click', () => {
-    if (list.children.length >= 80) {
-      announce('You can publish up to 80 individual skills.', true);
-      return;
+  function renderSaved(){
+    savedList.replaceChildren();
+    byId('v5829SkillCount').textContent=`(${savedSkills.length})`;
+    byId('skillsCount').textContent=String(savedSkills.length);
+    byId('skillsCategoryCount').textContent=String(new Set(savedSkills.map(x=>x.metadata.category||taxonomy.infer(x.name))).size);
+    if(!savedSkills.length){const p=document.createElement('p');p.textContent='No saved skills yet.';savedList.append(p);}
+    for(const skill of savedSkills){
+      const item=document.createElement('div');item.className='v5829-saved-item';
+      const detail=document.createElement('div');detail.className='v5829-saved-detail';
+      const name=document.createElement('strong');name.textContent=skill.name;
+      const info=document.createElement('small');info.textContent=[skill.metadata.category||taxonomy.infer(skill.name),skill.description].filter(Boolean).join(' · ');
+      detail.append(name,info);
+      const controls=document.createElement('div');controls.className='v5829-saved-actions';
+      controls.append(makeButton('Edit','Edit '+skill.name,()=>{
+        if(busy)return;
+        editingName=skill.name;list.replaceChildren();createRow(skill.name,skill.description,skill.metadata);
+        saveButton.textContent='Update skill';list.querySelector('.skill-name')?.focus();
+        announce('Editing '+skill.name+'. Save to update this skill.');
+      }),makeButton('Delete','Delete '+skill.name,async()=>{
+        if(busy||!window.confirm('Delete '+skill.name+'?'))return;
+        busy=true;saveButton.disabled=true;
+        try{const next=savedSkills.filter(x=>x.name!==skill.name);await persist(next);savedSkills=next;resetDraft();renderSaved();announce('Skill deleted successfully.');}
+        catch(error){announce(error?.message||'Could not delete skill.',true);}
+        finally{busy=false;saveButton.disabled=false;}
+      }));
+      item.append(detail,controls);savedList.append(item);
     }
-    const row = createRow();
-    row.querySelector('.skill-name').focus();
-  });
-
-  byId('goToSkills')?.addEventListener('click', () => {
+  }
+  function load(profile){
+    if(busy)return;
+    savedSkills=(Array.isArray(profile?.skills)?profile.skills:[]).filter(x=>typeof x==='string').slice(0,80)
+      .map(name=>({name,description:profile.skill_descriptions?.[name]||'',metadata:{...(profile.skill_metadata?.[name]||{})}}));
+    resetDraft();renderSaved();
+    status.hidden=true;
+    window.dispatchEvent(new CustomEvent('portfolio-skills-updated'));
+  }
+  window.setOwnerSkillsFromProfile=load;
+  if(window.currentProfile)load(window.currentProfile);
+  else resetDraft();
+  // Legacy dashboard shortcuts now focus the existing reusable editor.
+  addButton.addEventListener('click',()=>list.querySelector('.skill-name')?.focus());
+  byId('goToSkills')?.addEventListener('click',()=>{
     document.querySelector('[data-tab="skills"]')?.click();
-    byId('skillsEditorForm')?.scrollIntoView({ behavior: window.matchMedia('(max-width: 1000px)').matches ? 'auto' : 'smooth', block: 'start' });
+    form.scrollIntoView({behavior:'smooth',block:'start'});
   });
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const rows = [...list.querySelectorAll('.skill-editor-row')];
-    const names = [];
-    const seen = new Set();
-    const descriptions = {};
-    const metadata = {};
-    for (const row of rows) {
-      const name = row.querySelector('.skill-name').value.trim();
-      if (!name) {
-        row.querySelector('.skill-name').focus();
-        announce('Each skill needs a name. Remove any unused blank row.', true);
-        return;
-      }
-      const identity = name.toLocaleLowerCase();
-      if (seen.has(identity)) {
-        row.querySelector('.skill-name').focus();
-        announce(`Duplicate skill: ${name}. Each skill must have a unique name.`, true);
-        return;
-      }
-      seen.add(identity);
-      names.push(name);
-      const description = row.querySelector('.skill-description').value.trim();
-      if (description) descriptions[name] = description;
-      const category = row.querySelector('.skill-category').value;
-      const rawProficiency = row.querySelector('.skill-proficiency').value.trim();
-      const kind=row.querySelector('.skill-kind').value;
-      const visible=row.querySelector('.skill-visible').checked;
-      const project_keyword=row.querySelector('.skill-project-keyword').value.trim();
-      const icon_key = row.querySelector('.skill-icon-key').value.trim();
-      if (rawProficiency && (!/^\d{1,3}$/.test(rawProficiency) || Number(rawProficiency) > 100)) {
-        announce(`Proficiency for ${name} must be a whole number from 0 to 100.`, true);
-        row.querySelector('.skill-proficiency').focus(); return;
-      }
-      if (icon_key && !/^[a-zA-Z0-9_-]{1,50}$/.test(icon_key)) {
-        announce(`Icon key for ${name} may only contain letters, numbers, dashes and underscores.`, true);
-        row.querySelector('.skill-icon-key').focus(); return;
-      }
-      metadata[name] = { category, proficiency: rawProficiency === '' ? null : Number(rawProficiency), icon_key, kind, visible, project_keyword };
-    }
-    if (!window.supabaseClient || !window.PORTFOLIO_CONFIG?.ownerEmail) { announce('Admin configuration is missing. Check your Supabase settings.', true); return; }
-    saveButton.disabled = true;
-    announce('Saving skills…');
-    try {
-      const { data: userData, error: userError } = await window.supabaseClient.auth.getUser();
-      if (userError || !userData?.user) throw new Error('Your session has expired. Please sign in again.');
-      if (userData.user.email?.toLowerCase() !== window.PORTFOLIO_CONFIG.ownerEmail.toLowerCase()) {
-        throw new Error('This account does not have owner access.');
-      }
-      const { data, error } = await window.supabaseClient
-        .from('portfolio_profile')
-        .update({ skills: names, skill_descriptions: descriptions, skill_metadata: metadata, updated_at: new Date().toISOString() })
-        .eq('id', 'main')
-        .select('id,skills,skill_descriptions,skill_metadata');
-      if (error) {
-        throw error;
-      }
-      if (!data || data.length !== 1) throw new Error('No profile was updated. Check your Supabase owner permissions.');
-      window.currentProfile = { ...(window.currentProfile || {}), ...data[0] };
-      load(window.currentProfile);
-      window.AdminUnsaved?.markSaved(form);
-      window.PortfolioPublishing?.notify('skills');
-      announce(`Saved ${names.length} ${names.length === 1 ? 'skill' : 'skills'} successfully. The portfolio will reflect the update automatically.`);
-      try { localStorage.setItem('portfolio-skills-updated', String(Date.now())); } catch (_) {}
-      try { const channel = new BroadcastChannel('portfolio-skills'); channel.postMessage({type:'skills-updated'}); channel.close(); } catch (_) {}
-    } catch (error) {
-      announce(error?.message || 'Unable to save skills. Please retry.', true);
-    } finally {
-      saveButton.disabled = false;
-    }
+  async function persist(entries){
+    if(!window.supabaseClient||!window.PORTFOLIO_CONFIG?.ownerEmail)throw Error('Admin configuration is missing.');
+    const {data:userData,error:userError}=await window.supabaseClient.auth.getUser();
+    if(userError||!userData?.user||userData.user.email?.toLowerCase()!==window.PORTFOLIO_CONFIG.ownerEmail.toLowerCase())throw Error('Sign in with the owner account.');
+    const names=entries.map(x=>x.name),descriptions={},metadata={};
+    entries.forEach(x=>{if(x.description)descriptions[x.name]=x.description;metadata[x.name]=x.metadata;});
+    const {data,error}=await window.supabaseClient.from('portfolio_profile')
+      .update({skills:names,skill_descriptions:descriptions,skill_metadata:metadata,updated_at:new Date().toISOString()})
+      .eq('id','main').select('id,skills,skill_descriptions,skill_metadata');
+    if(error)throw error;
+    if(!data||data.length!==1)throw Error('Could not verify saved skills. Check owner permissions.');
+    if(JSON.stringify(data[0].skills)!==JSON.stringify(names))throw Error('Saved skills could not be verified.');
+    window.currentProfile={...(window.currentProfile||{}),...data[0]};
+    window.AdminUnsaved?.markSaved(form);window.PortfolioPublishing?.notify('skills');
+    try{localStorage.setItem('portfolio-skills-updated',String(Date.now()));}catch(_){}
+    try{const channel=new BroadcastChannel('portfolio-skills');channel.postMessage({type:'skills-updated'});channel.close();}catch(_){}
+    window.dispatchEvent(new CustomEvent('portfolio-skills-updated'));
+  }
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();if(busy)return;
+    const row=list.querySelector('.skill-editor-row');if(!row)return;
+    const name=row.querySelector('.skill-name').value.trim();
+    if(!name){announce('Enter a skill name.',true);row.querySelector('.skill-name').focus();return;}
+    const description=row.querySelector('.skill-description').value.trim();
+    const rawProficiency=row.querySelector('.skill-proficiency').value.trim();
+    const icon_key=row.querySelector('.skill-icon-key').value.trim();
+    if(rawProficiency&&(!/^\d{1,3}$/.test(rawProficiency)||Number(rawProficiency)>100)){announce('Proficiency must be between 0 and 100.',true);return;}
+    if(icon_key&&!/^[a-zA-Z0-9_-]{1,50}$/.test(icon_key)){announce('Icon key contains invalid characters.',true);return;}
+    const metadata={category:row.querySelector('.skill-category').value,proficiency:rawProficiency===''?null:Number(rawProficiency),
+      icon_key,kind:row.querySelector('.skill-kind').value,visible:row.querySelector('.skill-visible').checked,
+      project_keyword:row.querySelector('.skill-project-keyword').value.trim()};
+    const next=savedSkills.map(x=>({...x}));
+    const entry={name,description,metadata};
+    const index=editingName===null?-1:next.findIndex(x=>x.name===editingName);
+    if(editingName!==null&&index<0){announce('Original skill no longer exists. Reload and retry.',true);return;}
+    if(next.some((x,i)=>i!==index&&x.name.toLocaleLowerCase()===name.toLocaleLowerCase())){announce('This skill is already saved.',true);return;}
+    if(index>=0)next[index]=entry;else next.push(entry);
+    if(next.length>80){announce('Maximum 80 skills.',true);return;}
+    busy=true;saveButton.disabled=true;announce('Saving skill…');
+    try{await persist(next);savedSkills=next;resetDraft();renderSaved();announce('Skill saved successfully. The form is ready for the next entry.');}
+    catch(error){announce(error?.message||'Could not save skill. Your form has been retained.',true);}
+    finally{busy=false;saveButton.disabled=false;}
   });
 })();

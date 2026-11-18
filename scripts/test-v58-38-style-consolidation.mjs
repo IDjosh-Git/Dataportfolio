@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const css=fs.readFileSync('styles/shared/portfolio-v58-38-style-consolidation.css','utf8');
+const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));
+const html=fs.readFileSync('public/owner.html','utf8');
+const redesign=fs.readFileSync('public/admin-redesign.js','utf8');
+test('single visible hero: legacy headings hidden and current hero accented',()=>{assert.match(css,/ad-legacy-heading \{display:none!important/);assert.match(css,/\.ad-page-heading::before/);assert.match(redesign,/make\('header','ad-page-heading'\)/);});
+test('decorative backgrounds suppressed without replacing form markup',()=>{assert.match(css,/background-image:none!important/);assert.match(html,/id="projectForm"/);assert.match(html,/id="profileForm"/);});
+test('consolidation layer follows historical admin colours',()=>{const layers=manifest.bundle_layers['portfolio-owner.css'];assert.ok(layers.indexOf('portfolio-v58-38-style-consolidation.css')>layers.indexOf('portfolio-v58-34-colour-refinement.css'));});

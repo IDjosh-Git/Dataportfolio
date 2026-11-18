@@ -4,7 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Studio | Owner Sign In</title>
-  <style>html[data-studio-startup]:not([data-studio-startup="ready"]) .owner-shell{display:none!important}.studio-startup{display:none;min-height:100dvh;place-content:center;padding:28px;background:#f5f6f8;color:#18212b;font:16px/1.6 system-ui;text-align:center}html[data-studio-startup]:not([data-studio-startup="ready"]) .studio-startup{display:grid}html[data-studio-startup="pending"] .studio-startup a{display:none}.studio-startup a{color:#185b46;text-decoration:underline}.studio-startup strong{font-size:24px}html.owner-admin-page[data-admin-mode="dark"] .studio-startup{background:#111827;color:#f8fafc}html.owner-admin-page[data-admin-mode="dark"] .studio-startup a{color:#c4baff}html.owner-admin-page[data-admin-mode="light"] .studio-startup{background:#f5f7fb;color:#172338}html.owner-admin-page[data-admin-mode="light"] .studio-startup a{color:#5046c8}</style>
+  <style id="unified-studio-loader">
+html[data-studio-startup]:not([data-studio-startup="ready"]) .owner-shell{display:none!important}
+.studio-startup{display:none;position:fixed;inset:0;z-index:100000;min-height:100dvh;place-items:center;overflow:hidden;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 44%,#25334b 0%,#101820 65%,#0b111c 100%);color:#d9e2f5;font:500 14px/1.5 Inter,system-ui,sans-serif;isolation:isolate}
+html[data-studio-startup]:not([data-studio-startup="ready"]) .studio-startup{display:grid}
+.studio-startup::before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,#7767ed24 43%,transparent 58% 78%,#70d9df20 92%,transparent);animation:studio-loader-aura 6s linear infinite;pointer-events:none}
+.studio-loader-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:19px;max-width:340px}
+.studio-loader-mark{position:relative;display:grid;place-items:center;width:96px;height:96px;border-radius:28px;background:linear-gradient(145deg,#303d58,#182337);border:1px solid #8494ba77;box-shadow:0 22px 55px #0007,inset 0 1px 0 #ffffff36,0 0 36px #7667ed30;transform-style:preserve-3d;animation:studio-loader-float 2.6s ease-in-out infinite}
+.studio-loader-mark::before{content:"";position:absolute;inset:-9px;border:1px solid #a99aff55;border-radius:34px;animation:studio-loader-halo 2.6s ease-in-out infinite;pointer-events:none}
+.studio-loader-mark img{grid-area:1/1;max-width:68px;max-height:68px;object-fit:contain;filter:drop-shadow(0 5px 9px #0005)}
+.studio-loader-mark:has(.studio-loader-custom:not([hidden])) .studio-loader-fallback{display:none}
+.studio-loader-caption{font:600 12px/1.5 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d9e2f5}
+.studio-startup p{margin:0;color:#c8d3e6;font-size:13px}
+.studio-startup a{display:none;color:#b5a7ff;text-underline-offset:3px}
+html[data-studio-startup="failed"] .studio-startup a{display:inline-block}
+html[data-studio-startup="failed"] .studio-loader-mark{animation:none}
+html.owner-admin-page[data-admin-mode="light"] .studio-startup{background:radial-gradient(ellipse at 50% 45%,#e5e7ff,#fafafa 68%);color:#36425e}
+html.owner-admin-page[data-admin-mode="light"] .studio-loader-mark{background:linear-gradient(145deg,#fff,#e9ecfb);border-color:#b9c1d8;box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px #7667ed25}
+html.owner-admin-page[data-admin-mode="light"] .studio-loader-caption,html.owner-admin-page[data-admin-mode="light"] .studio-startup p{color:#36425e}
+html.owner-admin-page[data-admin-mode="light"] .studio-startup a{color:#5046c8}
+@keyframes studio-loader-float{0%,100%{transform:translateY(0) rotateX(0deg) rotateY(-5deg)}50%{transform:translateY(-9px) rotateX(9deg) rotateY(7deg)}}
+@keyframes studio-loader-halo{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.9;transform:scale(1.06)}}
+@keyframes studio-loader-aura{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.studio-startup::before,.studio-loader-mark,.studio-loader-mark::before{animation:none!important;transform:none!important}}
+
+/* V58.36: palette-aware loader; shared across public pages and Studio. */
+html[data-palette="wine"]{--loader-accent:#B75D86;--loader-accent-soft:#E7B4CB;}
+html[data-palette="blue"]{--loader-accent:#4E76D8;--loader-accent-soft:#A5C6FF;}
+html[data-palette="orange"]{--loader-accent:#E8752E;--loader-accent-soft:#FFC08C;}
+html[data-palette="solara"]{--loader-accent:#D39A30;--loader-accent-soft:#F4D08A;}
+html[data-palette="agency"]{--loader-accent:#5B69E6;--loader-accent-soft:#B3B9FF;}
+html[data-palette="mint"]{--loader-accent:#159A80;--loader-accent-soft:#91E6D0;}
+html[data-palette="galactic"]{--loader-accent:#8A67DC;--loader-accent-soft:#C8B1FF;}
+html[data-palette="alpine"]{--loader-accent:#2D9E91;--loader-accent-soft:#A2E1D4;}
+html[data-palette="monochrome"]{--loader-accent:#64748B;--loader-accent-soft:#B7C2CF;}
+
+.studio-startup::before{background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent) 43%,transparent 58% 78%,color-mix(in srgb,var(--loader-accent-soft,#70d9df) 20%,transparent) 92%)}
+.studio-loader-mark::before{border-color:color-mix(in srgb,var(--loader-accent,#7667ed) 48%,transparent)}
+.studio-loader-mark{box-shadow:0 22px 55px #0007,inset 0 1px 0 #ffffff36,0 0 36px color-mix(in srgb,var(--loader-accent,#7667ed) 26%,transparent)}
+.studio-startup a{color:var(--loader-accent,#7667ed)}
+html.owner-admin-page[data-admin-mode="light"] .studio-startup{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--loader-accent,#7667ed) 14%,#fff),#fafafa 68%)}
+html.owner-admin-page[data-admin-mode="light"] .studio-loader-mark{box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent)}
+html.owner-admin-page[data-admin-mode="light"] .studio-startup a{color:var(--loader-accent,#5046c8)}
+</style>
   <script>/* Set private workspace appearance before first paint to avoid a light/dark flash. */
   try { document.documentElement.dataset.adminMode = localStorage.getItem('portfolio-admin-appearance-v55') === 'light' ? 'light' : 'dark'; }
   catch (_) { document.documentElement.dataset.adminMode = 'dark'; }
@@ -20,10 +62,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=e3fb9b5961dd" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=5175c217c10e" />
 
 </head>
-<body class="owner-body"><div class="studio-startup" role="status" aria-live="polite"><strong>Portfolio Studio</strong><p id="studioStartupMessage">Preparing your workspace…</p><a href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></div>
+<body class="owner-body"><div class="studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><div class="studio-loader-content"><span class="studio-loader-mark" aria-hidden="true"><img class="studio-loader-fallback" src="assets/portfolio-mark-wine.svg" alt="" width="68" height="68"/><img class="studio-loader-custom" data-brand-logo alt="" hidden width="68" height="68"/></span><strong class="studio-loader-caption">Loading portfolio</strong><p id="studioStartupMessage">Preparing your workspace…</p><a href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></div></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
   <main class="owner-shell" id="adminMain" tabindex="-1">
     <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">
@@ -73,17 +115,17 @@
           <h1 id="adminTitle">Portfolio Studio</h1>
           <p>Edit your portfolio and manage publishing.</p>
         </div>
-        <div class="admin-top-actions">
+        <div class="admin-top-actions admin-toolbar-v5830">
           <button type="button" id="adminModeIcon" class="admin-mode-icon" aria-label="Switch admin to light mode" title="Switch admin appearance"><span class="admin-mode-glyph" aria-hidden="true">☀</span></button>
           <div class="admin-appearance-editor" aria-label="Published website appearance">
             <div class="admin-appearance-description" aria-hidden="true"><span class="admin-appearance-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8c-.6-.7-.2-1.7.7-1.7h1.8A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="17.5" cy="11" r=".8"/></svg></span><strong>Website theme</strong><small>Published website colours</small></div>
             <div class="admin-appearance-controls"><div id="adminAppearanceSlot">
               <div class="palette-picker" data-palette-picker>
-      <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" aria-label="Open website appearance"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label" data-palette-current>Wine</span><span class="studio-appearance-chevron" aria-hidden="true">⌄</span></button>
+      <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" aria-label="Open Theme Studio for public website" title="Manage public website colours"><span class="palette-toggle-icon" aria-hidden="true"></span><span class="palette-toggle-label">Theme Studio</span><span class="studio-palette-current sr-only" data-palette-current>Wine</span><span class="studio-appearance-chevron" aria-hidden="true">⌄</span></button>
       <div class="admin-palette-backdrop" data-palette-backdrop hidden></div>
       <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="dialog" aria-modal="false" aria-labelledby="studioAppearanceTitle" hidden>
-        <div class="studio-appearance-sheet-head"><div><span class="studio-sheet-kicker">WEBSITE APPEARANCE</span><h2 id="studioAppearanceTitle">Theme Studio</h2><p>Choose the published website palette and display mode.</p></div><button type="button" class="studio-appearance-close" id="studioAppearanceClose" aria-label="Close appearance panel">×</button></div>
-        <div class="studio-appearance-group-title" id="studioPaletteChoicesTitle">Colour palette</div>
+        <div class="studio-appearance-sheet-head"><div><span class="studio-sheet-kicker">WEBSITE APPEARANCE</span><h2 id="studioAppearanceTitle">Theme Studio</h2><p>Preview your public website appearance before publishing.</p></div><button type="button" class="studio-appearance-close" id="studioAppearanceClose" aria-label="Close appearance panel">×</button></div>
+        <div class="studio-appearance-group-title" id="studioPaletteChoicesTitle">Public portfolio colour palette</div>
         <div class="studio-palette-choice-grid" role="radiogroup" aria-labelledby="studioPaletteChoicesTitle">
         <button class="palette-choice" type="button" data-palette-choice="wine" role="radio" aria-checked="true"><span class="palette-swatch" data-swatch="wine" aria-hidden="true"></span><span><strong>Wine</strong><small>Warm, refined portfolio theme</small></span></button>
         <button class="palette-choice" type="button" data-palette-choice="blue" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"></span><span><strong>Blue</strong><small>Focused and contemporary</small></span></button>
@@ -97,15 +139,15 @@
       
         </div>
 <section class="v55-theme-preview" aria-label="Portfolio theme preview"><div class="v55-theme-preview-title">Live palette preview <span id="v55PreviewPalette">Wine</span></div><div class="v55-preview-frame"><div class="v55-preview-nav"><span>PORTFOLIO</span><span>ABOUT &nbsp; WORK</span></div><div class="v55-preview-content"><strong>Build with clarity.</strong><span>Thoughtful work, measurable impact.</span><span class="v55-preview-cta">Explore projects →</span></div></div></section>
-        <div class="studio-mode-section"><div class="studio-appearance-group-title" id="v55ModeTitle">Public website default</div><div class="admin-default-modes" role="group" aria-labelledby="v55ModeTitle"><button type="button" data-site-mode-choice="light" aria-pressed="false"><span aria-hidden="true">☀</span> Light</button><button type="button" data-site-mode-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Dark</button></div></div>
-        <p class="studio-appearance-help">Changes publish immediately to the public website. Admin appearance is controlled separately in the header.</p>
+        <div class="studio-mode-section"><div class="studio-appearance-group-title" id="v55ModeTitle">Public website appearance</div><div class="admin-default-modes" role="group" aria-labelledby="v55ModeTitle"><button type="button" data-site-mode-choice="light" aria-pressed="false"><span aria-hidden="true">☀</span> Light</button><button type="button" data-site-mode-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Dark</button></div></div>
+        <div class="v5837-studio-actions"><span id="studioDraftStatus" role="status" aria-live="polite">Current published theme</span><div class="v5837-studio-action-buttons"><button type="button" id="studioResetDraft" class="v5837-studio-reset">Reset preview</button><button type="button" id="studioApplyTheme" class="v5837-studio-apply" disabled>Apply Theme</button></div></div><p class="studio-appearance-help">Preview changes here, then select Apply Theme to publish. Your private admin light/dark appearance is controlled separately by the sun/moon button in the header.</p>
 </div>
               </div>
               </div></div>
             <span class="admin-appearance-status" id="adminAppearanceStatus" role="status" aria-live="polite"></span>
           </div>
-          <a href="/" target="_self" data-public-preview class="btn btn-secondary">View public site →</a>
-          <button id="logoutBtn" class="btn btn-secondary" type="button">Sign Out</button>
+          <a href="/" target="_self" data-public-preview class="btn btn-secondary admin-view-site"><span aria-hidden="true">↗</span><span>View Site</span></a>
+          <button id="logoutBtn" class="btn btn-secondary admin-sign-out" type="button" title="Sign out of Portfolio Studio"><span aria-hidden="true">⇥</span><span class="admin-sign-out-label">Sign Out</span></button>
         </div>
       </div>
 
@@ -117,7 +159,7 @@
         <div class="admin-rail-caption">NAVIGATION</div>
       <div class="admin-workspace-tools" aria-label="Dashboard shortcuts">
         <div class="admin-workspace-search"><span aria-hidden="true">⌕</span><label class="sr-only" for="adminSectionSearch">Find a dashboard section</label><input id="adminSectionSearch" type="search" placeholder="Search sections…" autocomplete="off" aria-describedby="adminSearchHint"><kbd>/</kbd></div>
-        <span id="adminSearchHint" class="admin-search-hint">Find a section</span>
+        <span id="adminSearchHint" class="admin-search-hint">Find a section · / or Ctrl+K</span><span id="adminSearchEmpty" class="admin-search-empty" role="status" hidden>No matching section</span>
       </div>
       <div class="admin-current-location" aria-live="polite"><span class="admin-location-dot"></span><span id="adminCurrentSection">Overview</span><span class="admin-location-helper">· Website workspace</span></div>
       <div class="admin-nav-scroll" id="adminNavScroll"><div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
@@ -263,10 +305,10 @@
           <div class="studio-profile-recovery full-width" id="profileRecovery" hidden role="alert"><span aria-hidden="true">◉</span><div><strong>Profile could not be loaded</strong><p id="profileRecoveryDetails">Check your connection and try again.</p></div><button type="button" id="retryProfileLoad" class="btn btn-secondary">Retry loading</button></div>
         </form>
         <section class="v50-cert-manager" aria-labelledby="certManagerTitle">
-          <div class="v50-cert-manager-head"><div><span class="eyebrow">PROFESSIONAL CREDENTIALS</span><h3 id="certManagerTitle">Certifications Manager</h3><p>Add, reorder, feature or hide credentials. Featured certifications appear first on your public profile. The first three are shown initially.</p></div><button class="btn btn-secondary" id="v50AddCertification" type="button">+ Add certification</button></div>
+          <div class="v50-cert-manager-head"><div><span class="eyebrow">PROFESSIONAL CREDENTIALS</span><h3 id="certManagerTitle">Certifications Manager</h3><p>Use the original credential fields to add one certificate at a time. Saved certificates are listed below for editing, ordering and removal.</p></div></div>
           <form id="v50CertificationsForm" autocomplete="off">
-            <div id="v50CertificationRows" class="v50-certification-editor"></div>
-            <div class="v50-cert-manager-actions"><span id="v50CertificationStatus" role="status" aria-live="polite">Credentials are saved separately from the profile details above.</span><a class="btn btn-secondary" href="/index.html#profile" target="_blank" rel="noopener noreferrer">View public gallery ↗</a><button type="submit" class="btn btn-primary" id="v50SaveCertifications">Save certifications</button></div>
+            <div id="v50CertificationRows" class="v50-certification-editor"></div><h4 class="v5829-saved-title">Saved certifications <span id="v5829CertCount"></span></h4><div id="v5829SavedCerts" class="v5829-saved-list" aria-live="polite"></div>
+            <div class="v50-cert-manager-actions"><span id="v50CertificationStatus" role="status" aria-live="polite">Credentials are saved separately from the profile details above.</span><a class="btn btn-secondary" href="/index.html#profile" target="_blank" rel="noopener noreferrer">View public gallery ↗</a><button type="submit" class="btn btn-primary" id="v50SaveCertifications">Save certification</button></div>
           </form>
         </section>
       </section>
@@ -388,12 +430,12 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
       <section class="tab-page" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" data-page="skills" hidden>
         <div class="skills-editor-intro">
           <h2>Tools &amp; skills</h2>
-          <p>Add, edit and order skills.</p>
+          <p>Add one skill at a time. Saved skills appear below, where you can edit or remove them.</p>
         </div>
         <form id="skillsEditorForm" class="skills-editor-form">
           <div class="skills-editor-guide"><div class="skill-guide-icon" aria-hidden="true">✦</div><div><strong>A clear, credible capability profile</strong><span>Name the skill, choose its category and add a short description.</span></div></div>
           <div class="skills-editor-summary" id="skillsEditorSummary" role="status" aria-live="polite"><span><strong id="skillsCount">0</strong> skills</span><span><strong id="skillsCategoryCount">0</strong> categories</span><span class="skills-summary-caption">Edit and reorder below</span></div>
-          <div id="skillEditorRows" class="skill-editor-rows"></div>
+          <div id="skillEditorRows" class="skill-editor-rows"></div><h3 class="v5829-saved-title">Saved skills <span id="v5829SkillCount"></span></h3><div id="v5829SavedSkills" class="v5829-saved-list" aria-live="polite"></div>
           <datalist id="skillSuggestions">
             <option value="Power BI"></option>
             <option value="DAX"></option>
@@ -412,8 +454,8 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
             <option value="TMDL"></option>
           </datalist>
           <div class="skills-editor-actions">
-            <button id="addSkillRow" class="btn btn-secondary" type="button">+ Add skill</button>
-            <button id="saveSkillsButton" class="btn btn-primary" type="submit">Save skills</button>
+            <button id="addSkillRow" class="btn btn-secondary" type="button" hidden>+ Add skill</button>
+            <button id="saveSkillsButton" class="btn btn-primary" type="submit">Save skill</button>
           </div>
           <p id="skillsSaveStatus" class="owner-youtube-status" role="status" aria-live="polite" hidden></p>
         </form>
@@ -588,9 +630,9 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
     </section>
   </main>
 
-<script src="admin-v52-unified.js?v=665e110bdad3"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=9a79309ef897"></script>
+<script src="admin-v52-unified.js?v=d3acedf332e3"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=9a79309ef897"></script>
   <script src="admin-workspace-health.js?v=932ffe7ad20a"></script>
-  <script src="admin-experience.js?v=c54d344d13ed" defer></script>
+  <script src="admin-experience.js?v=1bb3407771bf" defer></script>
   <script src="admin-navigation-2026.js?v=55d263a0b732" defer></script>
   <script src="admin-studio-saas.js?v=7606027b16f0" defer></script>
   <script src="admin-studio.js?v=6c02fcef1fdd" defer></script>
@@ -1467,8 +1509,8 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>
   <script src="owner-about.js?v=dcb80dcedb03" defer></script>
   <script src="skills-taxonomy.js?v=de83c938a105" defer></script>
-  <script src="owner-certifications.js?v=64287229889c" defer></script>
-  <script src="owner-skills.js?v=f72be4a73812" defer></script>
+  <script src="owner-certifications.js?v=6945d835cfe5" defer></script>
+  <script src="owner-skills.js?v=273675965462" defer></script>
   <script src="owner-youtube.js?v=de1999249718" defer></script>
   <script src="ui-enhancements.js?v=bc4ce3a7b322" defer></script>
   <script src="admin-mode-v55.js?v=371b3a034f17" defer></script>

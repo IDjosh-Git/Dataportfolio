@@ -8,13 +8,19 @@
     "uuid": "11.1.1"
   },
   "scripts": {
-    "build": "npm run prepare:pdf && npm run bundle:css && npm run version:assets && npm run sync-site && npm run check",
+    "build": "npm run prepare:pdf && npm run check:styles && npm run bundle:css && npm run version:assets && npm run sync-site && npm run check:assets && npm run check:production && npm run check",
     "bundle:css": "node scripts/bundle-styles.mjs",
     "version:assets": "node scripts/version-static-assets.mjs",
     "sync-site": "node scripts/sync-site.mjs",
     "check": "node scripts/check-runtime.mjs && node scripts/check-config.mjs && node --test scripts/test-*.mjs",
     "test:ai": "node --test scripts/test-portfolio-ai.mjs",
-    "prepare:pdf": "node scripts/prepare-pdf-vendor.mjs"
+    "prepare:pdf": "node scripts/prepare-pdf-vendor.mjs",
+    "check:assets": "node scripts/check-static-assets.mjs",
+    "check:styles": "node scripts/check-style-manifest.mjs",
+    "check:production": "node scripts/check-production-readiness.mjs",
+    "check:environment": "node scripts/check-dependency-environment.mjs",
+    "verify:release": "npm run check:environment && npm run build",
+    "check:release-output": "node scripts/check-release-output.mjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.1.1",

@@ -1,3 +1,25 @@
+## V58.38 — Admin presentation consolidation
+
+- Ensured the current composed admin page header is the only visible hero; retained hidden historical headings for event-handler compatibility.
+- Applied the existing page-specific accent colours to the actual visible hero, not only legacy header selectors.
+- Suppressed redundant page background imagery and decorative layers; retained the current admin surface hierarchy.
+- Preserved all form bindings, navigation, Theme Studio, and loaders.
+- Added a regression test for the single-hero presentation contract.
+
+## V58.30 — Compact Admin Header Toolbar (2026-11-18)
+
+- Refined the four existing top-right admin actions: compact sun/moon toggle, Theme Studio trigger, violet View Site action, and secondary Sign Out action.
+- Preserved original DOM IDs, palette dialog, admin appearance storage, public site link, Supabase sign-out, and unsaved-change protection.
+- Added responsive toolbar styling with keyboard focus and reduced-motion support, scoped to the private admin; public pages and project/certification/skill forms are unchanged.
+- Added targeted toolbar regression tests. No live Vercel deployment or full Node 24 build was performed.
+
+## V58.29 — Certifications and Skills, original-form workflow
+
+- Reused existing certification and skills editor field components and existing Supabase profile storage.
+- One draft form per section; successful create clears the form; edit loads the selected record; saved items are listed below with edit and confirmed delete.
+- Save failures retain the draft. Other admin sections and Projects remain unchanged.
+- Requires Node 24 full build and browser/Supabase smoke test before production.
+
 # Portfolio consolidated release notes (V55–V58)
 
 This is the **single current release note**. Earlier V55/V56/V57 notes are historical references only.
@@ -175,3 +197,91 @@ This is the **single current release note**. Earlier V55/V56/V57 notes are histo
 - Applied accessible light/dark surface and text tokens to achievements, career history, headings and descriptions; responsive two-column cards become single-column on narrow screens.
 - Retained admin-managed profile content, CV link, public navigation and existing theme palettes.
 - Verified CSS bundle generation and 13 targeted profile/typography tests; browser and full Vercel build remain unverified.
+
+## V58.23 — Production stabilization and source hygiene
+
+- Retained `public/` as the single Vercel static output directory. `site/` remains a generated Netlify mirror and is excluded from the source archive.
+- Added `scripts/check-static-assets.mjs` to check local CSS/JS references across every HTML page and require all five generated CSS bundles. The check is dependency-free and runs after CSS generation, asset versioning, and site synchronization, before the existing runtime/configuration/test checks.
+- Kept all existing functional tests, Supabase integration, public pages, admin interface, and theme/loader assets. No unverified deletion of historical CSS or JS was made.
+- Local verification: CSS bundling, asset fingerprinting, site synchronization, and static asset validation passed (9 HTML pages, 248 local CSS/JS references). Full `npm run check`: 191 passed, 9 failed to load in this Node.js 22.16.0 environment with missing dependencies; Node.js 24 and clean `npm ci` are required for release signoff. Offline `npm ci` was blocked by an uncached `zip-stream` package. Vercel deployment and browser visual tests were not completed.
+
+## V58.24 — Codebase consolidation and build-graph guard
+
+- Added `scripts/check-style-manifest.mjs` as a dependency-free, pre-bundle validation of the five authoritative stylesheet bundles. It detects missing source modules, duplicate shared/page layers, unexpected bundle names, and invalid source paths.
+- Enforced the single final admin colour contract: the V55 structural skin and V58.5 semantic colour contract must not also appear in the shared manifest, because the bundler deliberately appends them once, in that order.
+- Wired `npm run check:styles` into `npm run build` before CSS generation, so manifest regressions fail with actionable diagnostics instead of producing a visually inconsistent deployment.
+- Preserved all existing features and retained legacy modules whose runtime references have not been conclusively ruled out. This is a safe consolidation pass, not an unverified mass deletion of historical code.
+- Rebuilt CSS, versioned static assets, regenerated the Netlify mirror and verified 248 local CSS/JS references across nine HTML pages. The generated `site/` mirror is excluded from the lean ZIP.
+- Validation: 11 targeted stylesheet tests passed. Full local test suite: 191 passed, 9 failed to load due to missing dependencies in Node.js 22.16.0; production Node.js 24 verification and browser checks remain outstanding.
+
+
+## V58.25 — Production hardening (2026-11-18)
+
+- Added `scripts/check-production-readiness.mjs` and `npm run check:production` to validate the declared Node.js 24 runtime, package-lock root dependencies, Vercel static output configuration, all five public pages, and their shared navigation before the test suite.
+- Kept the full automated test suite in the build; no tests were disabled or assertions weakened.
+- Confirmed stylesheet manifest, CSS bundling, asset versioning, generated-site synchronization and static asset reference validation in the available local environment.
+- The current local Node runtime is 22.16.0 and dependency installation timed out; the full Node.js 24 Vercel build and browser-based visual checks remain outstanding. This release must not be described as production-certified until those checks pass.
+- Continued lean source packaging without the generated `site/` mirror.
+
+## V58.26 — Node 24 release verification workflow
+
+- Added `.github/workflows/production-readiness.yml` to run `npm ci` and the existing full production build under Node.js 24 on pull requests and pushes to `main`.
+- Added `npm run check:environment` to report missing test dependencies or incorrect Node runtime explicitly, rather than interpreting module-loading failures as application assertion failures.
+- Added `npm run verify:release` for a local clean-environment gate. No tests were removed or bypassed.
+- The provided execution environment uses Node 22.16.0 and cannot complete dependency installation, so a fully passing Node 24 build and Vercel preview remain unverified.
+
+## V58.27 — Release verification coverage
+- Strengthened GitHub Actions to run `npm run verify:release` under Node.js 24 after `npm ci`.
+- Added a dependency-free final output check for five public pages, five generated CSS bundles and PDF vendor files.
+- Kept the existing test suite intact. A local Node.js 22 environment cannot certify the Node.js 24 build; the GitHub Actions and Vercel build logs provide that verification.
+- No changes to application visuals, Supabase or admin behavior.
+
+## V58.28 — Premium admin colour quality
+- Added a final, admin-only premium colour layer to the maintained CSS bundling pipeline, after the V58.5 semantic contract.
+- Refined light workspace to pearl surfaces and deep ink; dark workspace to layered midnight/slate surfaces. Kept the navigation rail permanently midnight in both modes.
+- Added royal-violet selected navigation, visible hover/focus states, subtle card elevation, accessible foreground tokens and reduced-motion support.
+- Kept public Theme Studio palettes isolated from private admin colours. No changes to data, Supabase, authentication or page routes.
+- Added three regression tests covering layer ordering, palette isolation, dark sidebar and focus behaviour.
+- Validation: targeted admin colour tests 7/7; stylesheet manifest, asset references and release output checks passed locally. Full Node.js 24 build and visual browser review remain unverified.
+
+## V58.31 — Admin dark-mode canvas continuity
+- Fixed the private admin document root, body, owner shell and visible workspace to share the correct dark canvas colour. This prevents the light-coloured underlay from appearing beneath the workspace on short pages or during scrolling.
+- Added matching light-mode canvas restoration on theme toggle.
+- Preserved V58.30 header controls, V58.29 forms, public site themes and all existing data workflows.
+- Added focused regression checks for full-canvas colour continuity.
+
+## V58.32 — Sidebar Search and Expand/Collapse Refinement
+- Retained the existing admin navigation, sidebar toggle, search field and section handlers.
+- Added a compact search button in collapsed desktop navigation that expands the rail and focuses the original search field.
+- Added Ctrl/Cmd+K alongside the existing `/` keyboard shortcut; shortcuts do not run while the admin is hidden.
+- Added a visible no-results message and improved sidebar focus/hover contrast in both admin workspace themes.
+- Preserved sidebar preference in local storage and the existing mobile drawer behaviour; added reduced-motion-safe transitions.
+- Added focused regression tests for the integration; no Supabase or project editor logic changed.
+- Node.js 24 end-to-end build and real browser visual verification remain outstanding.
+
+
+## V58.33 — Cross-device responsive refinement
+- Added admin-only viewport constraints, responsive header actions, mobile form and card layout safeguards, overflow containment for tables and dialogs, touch targets, compact 320–380px layout and short-screen drawer scrolling.
+- Preserved original form markup, sidebar handlers, appearance controls and Supabase workflows.
+- Added five targeted static regression tests. Real-device and full Node 24 verification are still required.
+
+
+## V58.34 — Premium multi-accent admin visual refinement
+- Added page-specific accent colours for dashboard, projects, skills, profile, homepage, settings and media while retaining midnight sidebar and violet primary actions.
+- Restyled existing section headings into compact tinted headers; no editor markup or persistence handlers replaced.
+- Reduced redundant card outlines/shadows, flattened extra tab-page background images and kept existing V58.31 canvas correction.
+- Preserved responsive layout, keyboard search, mobile drawer, certifications and skills auto-clear behaviour.
+- Verification covers static styles, CSS bundle, assets and package integrity; actual browser and live Supabase verification remain outstanding.
+
+## V58.35 — Unified Portfolio / Admin Startup Loader
+- Replaced the legacy text-only owner startup screen with the same branded 3D floating mark, halo and aura used on the public portfolio.
+- Matched dark/light loader surfaces, reduced-motion behaviour, and responsive centring.
+- Preserved the existing session/design readiness gate and failure/reload recovery.
+- The admin loader retains its status text and supports the uploaded branding logo when available.
+
+## V58.37 — Theme Studio preview and explicit publishing
+- Added separate staged public palette and light/dark mode controls with preview, Reset preview and Apply Theme.
+- No public appearance writes occur when choosing swatches or display mode; only Apply writes to the existing Supabase portfolio_profile record.
+- Admin appearance remains separately controlled by the header toggle.
+- Publishing confirms both mode and palette; errors retain the draft for retry.
+- Improved mobile action controls and accessible status messaging.

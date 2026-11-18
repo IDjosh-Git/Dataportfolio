@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const css=fs.readFileSync('styles/shared/portfolio-v58-34-colour-refinement.css','utf8');
+const build=fs.readFileSync('scripts/bundle-styles.mjs','utf8');
+const owner=fs.readFileSync('public/owner.html','utf8');
+test('V58.34 follows V58.33 and remains owner-only',()=>{assert.ok(build.indexOf('portfolio-v58-34-colour-refinement.css')>build.indexOf('portfolio-v58-33-responsive.css'));assert.match(css,/html\.owner-admin-page/)});
+test('page accents cover projects, skills, profile, homepage, settings',()=>{for(const p of ['project','skills','profile','homepage','settings'])assert.ok(css.includes(`data-page="${p}"`))});
+test('primary save remains violet with disabled and busy states',()=>{assert.match(css,/#5548cc/);assert.match(css,/:disabled/);assert.match(css,/aria-busy/)});
+test('existing admin forms and navigation remain',()=>{for(const id of ['skillsEditorForm','profileForm','adminSectionSearch','adminNavigationRail'])assert.ok(owner.includes(`id="${id}"`))});

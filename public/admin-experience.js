@@ -15,15 +15,19 @@
         btn.classList.toggle('admin-filtered-out',!match);
         if(match) count++;
       }
+      const empty=document.getElementById('adminSearchEmpty');
+      if(empty)empty.hidden=Boolean(count || !query);
       search.setAttribute('aria-label',count ? `Find a section, ${count} matching` : 'No matching sections, clear search to see all');
     }
     search.addEventListener('input',filter);
+    search.setAttribute('aria-keyshortcuts','/ Control+k Meta+k');
     search.addEventListener('keydown',e=>{
       if(e.key==='Escape'){ search.value='';filter();search.blur(); }
       if(e.key==='Enter') {const match=tabs.find(t=>!t.classList.contains('admin-filtered-out'));if(match){e.preventDefault();match.click(); search.value='';filter();}}
     });
     document.addEventListener('keydown',e=>{
-      if(e.key==='/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'') && !document.activeElement?.isContentEditable && !document.getElementById('adminPanel')?.classList.contains('hidden')) { e.preventDefault();search.focus(); }
+      if((e.key.toLowerCase()==='k' && (e.ctrlKey||e.metaKey)) && !e.altKey && !document.getElementById('adminPanel')?.classList.contains('hidden')){e.preventDefault();window.dispatchEvent(new Event('portfolio-admin-search-focus'));search.focus();return;}
+      if(e.key==='/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'') && !document.activeElement?.isContentEditable && !document.getElementById('adminPanel')?.classList.contains('hidden')) { e.preventDefault();window.dispatchEvent(new Event('portfolio-admin-search-focus'));search.focus(); }
     });
     const updateSection=()=>{const selected=tabs.find(t=>t.getAttribute('aria-selected')==='true');if(selected&&current) current.textContent=selected.querySelector('.tab-label')?.textContent?.trim()||selected.textContent.trim();};
     tabs.forEach(t=>t.addEventListener('click',()=>{updateSection();search.value='';filter();}));
