@@ -3940,3 +3940,30 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .rev
 
 
 /* V58.39.5: retired legacy startup visuals; shared public loader is authoritative. */
+
+/* V58.39.13: Project Media current-files contrast. Scope to the media form;
+   retain the existing upload, PDF gallery, link and checkbox interactions. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm #currentFiles.current-files {
+  background:var(--ad-surface)!important;
+  background-image:none!important;
+  color:var(--ad-ink)!important;
+  -webkit-text-fill-color:var(--ad-ink)!important;
+  border:1px solid var(--ad-line)!important;
+  box-shadow:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm #currentFiles :is(h4,.current-file-row,.muted-note,.checkbox-row,.checkbox-row span) {
+  color:var(--ad-ink)!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm #currentFiles .muted-note {
+  color:var(--ad-copy)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm #currentFiles a {
+  color:var(--ad-accent)!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #projectForm #currentFiles input[type="checkbox"] {
+  accent-color:#5548cc;
+}
