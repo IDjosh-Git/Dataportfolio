@@ -4,30 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Studio | Owner Sign In</title>
-  <style id="unified-studio-loader">
-html[data-studio-startup]:not([data-studio-startup="ready"]) .owner-shell{display:none!important}
-.studio-startup{display:none;position:fixed;inset:0;z-index:100000;min-height:100dvh;place-items:center;overflow:hidden;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 44%,#25334b 0%,#101820 65%,#0b111c 100%);color:#d9e2f5;font:500 14px/1.5 Inter,system-ui,sans-serif;isolation:isolate}
-html[data-studio-startup]:not([data-studio-startup="ready"]) .studio-startup{display:grid}
-.studio-startup::before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,#7767ed24 43%,transparent 58% 78%,#70d9df20 92%,transparent);animation:studio-loader-aura 6s linear infinite;pointer-events:none}
-.studio-loader-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:19px;max-width:340px}
-.studio-loader-mark{position:relative;display:grid;place-items:center;width:96px;height:96px;border-radius:28px;background:linear-gradient(145deg,#303d58,#182337);border:1px solid #8494ba77;box-shadow:0 22px 55px #0007,inset 0 1px 0 #ffffff36,0 0 36px #7667ed30;transform-style:preserve-3d;animation:studio-loader-float 2.6s ease-in-out infinite}
-.studio-loader-mark::before{content:"";position:absolute;inset:-9px;border:1px solid #a99aff55;border-radius:34px;animation:studio-loader-halo 2.6s ease-in-out infinite;pointer-events:none}
-.studio-loader-mark img{grid-area:1/1;max-width:68px;max-height:68px;object-fit:contain;filter:drop-shadow(0 5px 9px #0005)}
-.studio-loader-mark:has(.studio-loader-custom:not([hidden])) .studio-loader-fallback{display:none}
-.studio-loader-caption{font:600 12px/1.5 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d9e2f5}
-.studio-startup p{margin:0;color:#c8d3e6;font-size:13px}
-.studio-startup a{display:none;color:#b5a7ff;text-underline-offset:3px}
-html[data-studio-startup="failed"] .studio-startup a{display:inline-block}
-html[data-studio-startup="failed"] .studio-loader-mark{animation:none}
-html.owner-admin-page[data-admin-mode="light"] .studio-startup{background:radial-gradient(ellipse at 50% 45%,#e5e7ff,#fafafa 68%);color:#36425e}
-html.owner-admin-page[data-admin-mode="light"] .studio-loader-mark{background:linear-gradient(145deg,#fff,#e9ecfb);border-color:#b9c1d8;box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px #7667ed25}
-html.owner-admin-page[data-admin-mode="light"] .studio-loader-caption,html.owner-admin-page[data-admin-mode="light"] .studio-startup p{color:#36425e}
-html.owner-admin-page[data-admin-mode="light"] .studio-startup a{color:#5046c8}
-@keyframes studio-loader-float{0%,100%{transform:translateY(0) rotateX(0deg) rotateY(-5deg)}50%{transform:translateY(-9px) rotateX(9deg) rotateY(7deg)}}
-@keyframes studio-loader-halo{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.9;transform:scale(1.06)}}
-@keyframes studio-loader-aura{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.studio-startup::before,.studio-loader-mark,.studio-loader-mark::before{animation:none!important;transform:none!important}}
-
+  <style id="unified-studio-loader">.site-load-indicator .site-load-brand{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;visibility:hidden;transition:opacity .16s ease,visibility .16s;pointer-events:none;background:#101820;color:#e8edf7}.site-load-brand-mark{display:grid;place-items:center;width:78px;height:78px;border-radius:22px;background:#202b40;border:1px solid #45526a;box-shadow:0 16px 42px #0003}.site-load-brand-mark img{grid-area:1/1;object-fit:contain;max-width:58px;max-height:58px}.site-load-brand-mark:has(.site-load-brand-custom:not([hidden])) .site-load-brand-fallback{display:none}.site-load-brand-caption{font:600 12px/1.5 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c8d3e6}html[data-theme="light"] .site-load-indicator .site-load-brand{background:#fafafa;color:#243149}html[data-theme="light"] .site-load-brand-mark{background:#fff;border-color:#d6dce8;box-shadow:0 16px 42px #202a4015}html[data-theme="light"] .site-load-brand-caption{color:#475569}html:not(.public-nav-ready) .site-load-indicator .site-load-brand{opacity:1;visibility:visible}html.public-nav-ready .site-load-indicator .site-load-brand{opacity:0;visibility:hidden}@media(prefers-reduced-motion:reduce){.site-load-indicator .site-load-brand{transition:none}}.site-load-indicator .site-load-brand{perspective:900px;isolation:isolate;overflow:hidden;gap:19px;background:radial-gradient(ellipse at 50% 44%,#25334b 0%,#101820 65%,#0b111c 100%)}.site-load-indicator .site-load-brand::before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,#7767ed24 43%,transparent 58% 78%,#70d9df20 92%,transparent);animation:premium-loader-aura 6s linear infinite;pointer-events:none}.site-load-indicator .site-load-brand-mark{position:relative;z-index:1;width:96px;height:96px;border-radius:28px;background:linear-gradient(145deg,#303d58,#182337);border:1px solid #8494ba77;box-shadow:0 22px 55px #0007,inset 0 1px 0 #ffffff36,0 0 36px #7667ed30;transform-style:preserve-3d;animation:premium-loader-float 2.6s ease-in-out infinite}.site-load-indicator .site-load-brand-mark::before{content:"";position:absolute;inset:-9px;border:1px solid #a99aff55;border-radius:34px;animation:premium-loader-halo 2.6s ease-in-out infinite;pointer-events:none}.site-load-indicator .site-load-brand-mark img{max-width:68px;max-height:68px;filter:drop-shadow(0 5px 9px #0005)}.site-load-indicator .site-load-brand-caption{position:relative;z-index:1;letter-spacing:.18em;color:#d9e2f5}.site-load-indicator .site-load-track{position:relative;z-index:2}.site-load-indicator .site-load-track i{background:linear-gradient(90deg,#7667ed,#b5a7ff,#70d9df)}html[data-theme="light"] .site-load-indicator .site-load-brand{background:radial-gradient(ellipse at 50% 45%,#e5e7ff,#fafafa 68%)}html[data-theme="light"] .site-load-indicator .site-load-brand-mark{background:linear-gradient(145deg,#fff,#e9ecfb);border-color:#b9c1d8;box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px #7667ed25}html[data-theme="light"] .site-load-indicator .site-load-brand-caption{color:#36425e}@keyframes premium-loader-float{0%,100%{transform:translateY(0) rotateX(0deg) rotateY(-5deg)}50%{transform:translateY(-9px) rotateX(9deg) rotateY(7deg)}}@keyframes premium-loader-halo{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.9;transform:scale(1.06)}}@keyframes premium-loader-aura{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.site-load-indicator .site-load-brand::before,.site-load-indicator .site-load-brand-mark,.site-load-indicator .site-load-brand-mark::before{animation:none!important;transform:none!important}}
 /* V58.36: palette-aware loader; shared across public pages and Studio. */
 html[data-palette="wine"]{--loader-accent:#B75D86;--loader-accent-soft:#E7B4CB;}
 html[data-palette="blue"]{--loader-accent:#4E76D8;--loader-accent-soft:#A5C6FF;}
@@ -39,19 +16,28 @@ html[data-palette="galactic"]{--loader-accent:#8A67DC;--loader-accent-soft:#C8B1
 html[data-palette="alpine"]{--loader-accent:#2D9E91;--loader-accent-soft:#A2E1D4;}
 html[data-palette="monochrome"]{--loader-accent:#64748B;--loader-accent-soft:#B7C2CF;}
 
-.studio-startup::before{background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent) 43%,transparent 58% 78%,color-mix(in srgb,var(--loader-accent-soft,#70d9df) 20%,transparent) 92%)}
-.studio-loader-mark::before{border-color:color-mix(in srgb,var(--loader-accent,#7667ed) 48%,transparent)}
-.studio-loader-mark{box-shadow:0 22px 55px #0007,inset 0 1px 0 #ffffff36,0 0 36px color-mix(in srgb,var(--loader-accent,#7667ed) 26%,transparent)}
-.studio-startup a{color:var(--loader-accent,#7667ed)}
-html.owner-admin-page[data-admin-mode="light"] .studio-startup{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--loader-accent,#7667ed) 14%,#fff),#fafafa 68%)}
-html.owner-admin-page[data-admin-mode="light"] .studio-loader-mark{box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent)}
-html.owner-admin-page[data-admin-mode="light"] .studio-startup a{color:var(--loader-accent,#5046c8)}
-/* Match the public branded loader, including its animated progress track. */
-.studio-loader-track{display:block;position:relative;width:144px;height:3px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--loader-accent,#7667ed) 18%,transparent)}
-.studio-loader-track i{display:block;width:42%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--loader-accent,#7667ed),var(--loader-accent-soft,#b5a7ff),var(--loader-accent,#7667ed));animation:studio-loader-progress 1.35s ease-in-out infinite alternate}
-@keyframes studio-loader-progress{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
-html[data-studio-startup="failed"] .studio-loader-track{display:none}
-@media(prefers-reduced-motion:reduce){.studio-loader-track i{animation:none;transform:translateX(100%)}}
+.site-load-indicator .site-load-brand::before{background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent) 43%,transparent 58% 78%,color-mix(in srgb,var(--loader-accent-soft,#70d9df) 20%,transparent) 92%)}
+.site-load-indicator .site-load-brand-mark::before{border-color:color-mix(in srgb,var(--loader-accent,#7667ed) 48%,transparent)}
+.site-load-indicator .site-load-track i{background:linear-gradient(90deg,var(--loader-accent,#7667ed),var(--loader-accent-soft,#b5a7ff),var(--loader-accent,#7667ed))}
+html[data-theme="light"] .site-load-indicator .site-load-brand{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--loader-accent,#7667ed) 14%,#fff),#fafafa 68%)}
+
+/* Owner-only state controls; visual component above is shared with public pages. */
+html[data-studio-startup]:not([data-studio-startup="ready"]) .owner-shell{display:none!important}
+html.owner-admin-page .site-load-indicator{display:none;position:fixed;inset:0;z-index:100000;height:100dvh;opacity:1;pointer-events:auto;background:transparent}
+html.owner-admin-page[data-studio-startup]:not([data-studio-startup="ready"]) .site-load-indicator{display:block!important}
+html.owner-admin-page .site-load-indicator .site-load-brand{opacity:1;visibility:visible;pointer-events:auto}
+html.owner-admin-page .site-load-indicator .site-load-brand{gap:19px}
+html.owner-admin-page .site-load-indicator .site-load-track{width:144px;height:3px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--loader-accent,#7667ed) 18%,transparent)}
+html.owner-admin-page .site-load-indicator .site-load-track i{height:100%;width:42%}
+html.owner-admin-page .site-load-indicator .studio-startup-message{position:relative;z-index:2;margin:0;color:#c8d3e6;font:500 13px/1.5 Inter,system-ui,sans-serif}
+html.owner-admin-page .site-load-indicator .studio-startup-reload{display:none;position:relative;z-index:2;color:var(--loader-accent,#7667ed);font:600 13px/1.5 Inter,system-ui,sans-serif;text-underline-offset:3px}
+html.owner-admin-page[data-studio-startup="failed"] .studio-startup-reload{display:inline-block}
+html.owner-admin-page[data-studio-startup="failed"] .site-load-track{display:none}
+html.owner-admin-page[data-studio-startup="failed"] .site-load-brand-mark{animation:none}
+html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-brand{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--loader-accent,#7667ed) 14%,#fff),#fafafa 68%);color:#36425e}
+html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-brand-mark{background:linear-gradient(145deg,#fff,#e9ecfb);border-color:#b9c1d8;box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent)}
+html.owner-admin-page[data-admin-mode="light"] .site-load-indicator :is(.site-load-brand-caption,.studio-startup-message){color:#36425e}
+@media(prefers-reduced-motion:reduce){html.owner-admin-page .site-load-indicator .site-load-track i{animation:none;transform:none}}
 </style>
   <script>/* Set private workspace appearance before first paint to avoid a light/dark flash. */
   try { document.documentElement.dataset.adminMode = localStorage.getItem('portfolio-admin-appearance-v55') === 'light' ? 'light' : 'dark'; }
@@ -68,10 +54,10 @@ html[data-studio-startup="failed"] .studio-loader-track{display:none}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=e798b0edcc5d" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=33f709f0b73c" />
 
 </head>
-<body class="owner-body"><div class="studio-startup site-load-indicator" role="status" aria-live="polite" aria-label="Loading portfolio studio"><div class="studio-loader-content site-load-brand"><span class="studio-loader-mark site-load-brand-mark" aria-hidden="true"><img class="studio-loader-fallback site-load-brand-fallback" src="assets/portfolio-mark-wine.svg" alt="" width="68" height="68"/><img class="studio-loader-custom site-load-brand-custom" data-brand-logo alt="" hidden width="68" height="68"/></span><strong class="studio-loader-caption site-load-brand-caption">Loading portfolio</strong><p id="studioStartupMessage">Preparing your workspace…</p><span class="studio-loader-track site-load-track" aria-hidden="true"><i></i></span><a href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></div></div>
+<body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-brand-fallback" src="assets/portfolio-mark-wine.svg" alt="" width="58" height="58"/><img data-brand-logo class="site-load-brand-custom" alt="" hidden width="58" height="58"/></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
   <main class="owner-shell" id="adminMain" tabindex="-1">
     <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">

@@ -3939,14 +3939,4 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .pro
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .review-admin-stat-icon {background:var(--ad-accent-soft)!important;color:var(--ad-accent)!important;}
 
 
-/* V58.13: one accessible Studio startup state, independent of public palette. */
-html.owner-admin-page .studio-startup{--startup-bg:#f5f7fb;--startup-fg:#172338;--startup-muted:#526079;--startup-accent:#6255d9;min-height:100dvh;background:var(--startup-bg)!important;color:var(--startup-fg)!important;gap:12px;align-content:center;justify-items:center}
-html.owner-admin-page[data-admin-mode="dark"] .studio-startup{--startup-bg:#111827;--startup-fg:#f8fafc;--startup-muted:#cbd5e1;--startup-accent:#a99aff}
-html.owner-admin-page .studio-startup::before{content:"";display:block;width:48px;height:48px;border-radius:14px;background:var(--startup-accent);box-shadow:0 8px 24px #0002;margin:0 auto 12px}
-html.owner-admin-page .studio-startup strong{font-size:clamp(20px,3vw,26px);letter-spacing:-.025em;color:var(--startup-fg)}
-html.owner-admin-page .studio-startup p{margin:0;color:var(--startup-muted);font-size:14px}
-html.owner-admin-page .studio-startup::after{content:"";display:block;width:min(220px,65vw);height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--startup-accent),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:studio-startup-progress 1.4s ease-in-out infinite;margin:10px auto 0}
-html.owner-admin-page[data-studio-startup="failed"] .studio-startup::after{display:none}
-html.owner-admin-page .studio-startup a{color:var(--startup-accent)!important;font-weight:700}
-@keyframes studio-startup-progress{from{background-position:-100% 0}to{background-position:200% 0}}
-@media(prefers-reduced-motion:reduce){html.owner-admin-page .studio-startup::after{animation:none;background-position:center}}
+/* V58.39.5: retired legacy startup visuals; shared public loader is authoritative. */

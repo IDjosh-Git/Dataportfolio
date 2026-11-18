@@ -26,4 +26,4 @@ html.owner-admin-page[data-admin-mode="light"] body.owner-body .site-load-indica
 html.owner-admin-page[data-admin-mode="dark"] body.owner-body .site-load-indicator {--load-bg:#111827!important;--load-fg:#f8fafc!important;--load-muted:#cbd5e1!important;--mark-from:#b6adff;--mark-mid:#a69aff;--mark-to:#8d7ef2;}
 html.owner-admin-page body.owner-body .site-load-indicator .site-load-title {color:var(--load-fg)!important;}
 html.owner-admin-page body.owner-body .site-load-indicator .site-load-track {background:color-mix(in srgb,var(--load-fg) 24%,transparent)!important;}
-html.owner-admin-page[data-studio-startup]:not([data-studio-startup="ready"]) body.owner-body .site-load-indicator {display:none!important;}
+/* V58.39.5: shared loader is visible during Studio startup. */
