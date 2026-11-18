@@ -38,3 +38,20 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body {box-shadow:none;background:transparent;border:0}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-guide {box-shadow:none}
 @media(max-width:767px){html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading {flex-direction:column;align-items:stretch;gap:12px;padding:16px}html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-heading .ad-page-actions {width:100%}}
+
+/* V58.39.4: wide Theme Studio. No internal scrolling on desktop. */
+@media(min-width:701px){
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .palette-menu:not([hidden]){
+   box-sizing:border-box!important;width:min(900px,calc(100vw - 48px))!important;
+   max-width:calc(100vw - 48px)!important;max-height:none!important;
+   overflow:visible!important;padding:22px 26px!important;
+ }
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .studio-palette-choice-grid{
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   gap:9px!important;
+ }
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .studio-palette-choice-grid .palette-choice{
+   min-width:0!important;min-height:58px!important;
+ }
+}
+/* Small screens use the existing viewport-safe sheet; scroll the sheet only if it cannot fit. */

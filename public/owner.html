@@ -46,6 +46,12 @@ html[data-palette="monochrome"]{--loader-accent:#64748B;--loader-accent-soft:#B7
 html.owner-admin-page[data-admin-mode="light"] .studio-startup{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--loader-accent,#7667ed) 14%,#fff),#fafafa 68%)}
 html.owner-admin-page[data-admin-mode="light"] .studio-loader-mark{box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent)}
 html.owner-admin-page[data-admin-mode="light"] .studio-startup a{color:var(--loader-accent,#5046c8)}
+/* Match the public branded loader, including its animated progress track. */
+.studio-loader-track{display:block;position:relative;width:144px;height:3px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--loader-accent,#7667ed) 18%,transparent)}
+.studio-loader-track i{display:block;width:42%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--loader-accent,#7667ed),var(--loader-accent-soft,#b5a7ff),var(--loader-accent,#7667ed));animation:studio-loader-progress 1.35s ease-in-out infinite alternate}
+@keyframes studio-loader-progress{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+html[data-studio-startup="failed"] .studio-loader-track{display:none}
+@media(prefers-reduced-motion:reduce){.studio-loader-track i{animation:none;transform:translateX(100%)}}
 </style>
   <script>/* Set private workspace appearance before first paint to avoid a light/dark flash. */
   try { document.documentElement.dataset.adminMode = localStorage.getItem('portfolio-admin-appearance-v55') === 'light' ? 'light' : 'dark'; }
@@ -62,10 +68,10 @@ html.owner-admin-page[data-admin-mode="light"] .studio-startup a{color:var(--loa
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=f8e2062547fe" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=e798b0edcc5d" />
 
 </head>
-<body class="owner-body"><div class="studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><div class="studio-loader-content"><span class="studio-loader-mark" aria-hidden="true"><img class="studio-loader-fallback" src="assets/portfolio-mark-wine.svg" alt="" width="68" height="68"/><img class="studio-loader-custom" data-brand-logo alt="" hidden width="68" height="68"/></span><strong class="studio-loader-caption">Loading portfolio</strong><p id="studioStartupMessage">Preparing your workspace…</p><a href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></div></div>
+<body class="owner-body"><div class="studio-startup site-load-indicator" role="status" aria-live="polite" aria-label="Loading portfolio studio"><div class="studio-loader-content site-load-brand"><span class="studio-loader-mark site-load-brand-mark" aria-hidden="true"><img class="studio-loader-fallback site-load-brand-fallback" src="assets/portfolio-mark-wine.svg" alt="" width="68" height="68"/><img class="studio-loader-custom site-load-brand-custom" data-brand-logo alt="" hidden width="68" height="68"/></span><strong class="studio-loader-caption site-load-brand-caption">Loading portfolio</strong><p id="studioStartupMessage">Preparing your workspace…</p><span class="studio-loader-track site-load-track" aria-hidden="true"><i></i></span><a href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></div></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
   <main class="owner-shell" id="adminMain" tabindex="-1">
     <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">

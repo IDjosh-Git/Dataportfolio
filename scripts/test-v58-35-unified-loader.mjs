@@ -2,6 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../public/owner.html',import.meta.url),'utf8');
-test('admin uses branded loader rather than legacy title',()=>{assert.match(html,/id="unified-studio-loader"/);assert.match(html,/studio-loader-mark/);assert.match(html,/studio-loader-caption">Loading portfolio/);assert.doesNotMatch(html,/<div class="studio-startup"[^>]*><strong>Portfolio Studio/);});
+test('admin uses branded loader rather than legacy title',()=>{assert.match(html,/id="unified-studio-loader"/);assert.match(html,/studio-loader-mark/);assert.match(html,/studio-loader-caption[^"\n]*">Loading portfolio/);assert.doesNotMatch(html,/<div class="studio-startup"[^>]*><strong>Portfolio Studio/);});
 test('admin retains startup readiness and recovery',()=>{assert.match(html,/data-studio-startup="pending"/);assert.match(html,/id="studioStartupMessage"/);assert.match(html,/Reload Studio/);});
 test('admin loader supports light dark and reduced motion',()=>{assert.match(html,/data-admin-mode="light".*studio-startup/);assert.match(html,/prefers-reduced-motion:reduce/);assert.match(html,/studio-loader-float/);});
