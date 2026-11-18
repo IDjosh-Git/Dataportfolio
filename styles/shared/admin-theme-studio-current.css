@@ -39,19 +39,40 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-guide {box-shadow:none}
 @media(max-width:767px){html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading {flex-direction:column;align-items:stretch;gap:12px;padding:16px}html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-heading .ad-page-actions {width:100%}}
 
-/* V58.39.4: wide Theme Studio. No internal scrolling on desktop. */
+/* V58.39.10: viewport-safe compact Theme Studio. */
 @media(min-width:701px){
  html.owner-admin-page[data-palette] body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .palette-menu:not([hidden]){
-   box-sizing:border-box!important;width:min(900px,calc(100vw - 48px))!important;
-   max-width:calc(100vw - 48px)!important;max-height:none!important;
-   overflow:visible!important;padding:22px 26px!important;
+   box-sizing:border-box!important;width:min(760px,calc(100vw - 48px))!important;
+   max-width:calc(100vw - 48px)!important;max-height:min(80dvh,720px)!important;
+   overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;padding:16px 20px!important;
  }
  html.owner-admin-page[data-palette] body.owner-body #adminPanel .studio-palette-choice-grid{
    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-   gap:9px!important;
+   gap:7px!important;
  }
  html.owner-admin-page[data-palette] body.owner-body #adminPanel .studio-palette-choice-grid .palette-choice{
-   min-width:0!important;min-height:58px!important;
+   min-width:0!important;min-height:48px!important;
  }
 }
 /* Small screens use the existing viewport-safe sheet; scroll the sheet only if it cannot fit. */
+
+/* V58.39.10 — remove ONLY the intermediary Projects page/form canvas.
+   Keep the individual project section cards, autosave strip, AI disclosure and tabs intact. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project.tab-page,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-layout,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-body,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project > #projectForm.owner-form {
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project > #projectForm.owner-form {
+  border-color:transparent!important;
+}
+/* Compact the modal content, without altering its buttons or theme state. */
+@media(min-width:701px){
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .studio-appearance-sheet-head{padding-bottom:9px!important}
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .studio-appearance-group-title{margin-top:10px!important;margin-bottom:7px!important}
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .v55-theme-preview{margin-top:10px!important;margin-bottom:10px!important;padding:10px!important}
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .v55-preview-frame{min-height:108px!important}
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .v5837-studio-actions{margin-top:10px!important;padding:10px 0!important}
+}
