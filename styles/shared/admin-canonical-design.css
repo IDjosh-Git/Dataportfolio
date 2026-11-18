@@ -604,3 +604,56 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #pan
   border-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* V58.39.14 — four admin header controls remain on one mobile row.
+   Presentation only: existing buttons, IDs, handlers and Theme Studio portal stay intact. */
+@media (max-width: 540px) {
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-top-actions.admin-toolbar-v5830 {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 40px !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    column-gap: 6px !important;
+    row-gap: 0 !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-appearance-editor,
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 :is(.admin-appearance-controls, #adminAppearanceSlot, .palette-picker) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 :is(.admin-mode-icon, .admin-sign-out) {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 :is(.palette-toggle, .admin-view-site) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding-inline: 5px !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .palette-toggle-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-view-site span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
