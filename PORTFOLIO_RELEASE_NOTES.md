@@ -1,5 +1,10 @@
 # Portfolio release notes
 
+## V58.41.23 - Cleaner admin layout
+
+- Space Published Projects cards apart on a single workspace canvas. Project actions wrap on narrow screens.
+- Flatten the Homepage editor and shared admin layout wrappers. Keep individual project cards, saved entries, and form controls distinct.
+
 ## V58.41.22 - Consistent public theme
 
 - Restore the last confirmed published palette and mode before first paint, then check for changes.

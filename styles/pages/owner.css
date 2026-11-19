@@ -3835,14 +3835,16 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #pro
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .v523-editor-nav {display:flex!important;flex-wrap:wrap;gap:6px;padding:8px 0!important;background:none!important;border:0!important;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .v523-editor-nav button {font-size:11px!important;border-radius:7px!important;padding:9px 12px!important;background:var(--ad-surface)!important;color:var(--ad-copy)!important;border:1px solid var(--ad-line)!important;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .v523-editor-nav button.is-active {background:var(--ad-accent)!important;color:var(--ad-on-accent)!important;border-color:var(--ad-accent)!important;}
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-library-tools {display:flex;flex-wrap:wrap;align-items:end;gap:14px;padding:18px;background:var(--ad-surface);border:1px solid var(--ad-line);border-radius:10px;}
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-library-search {flex:1 1 220px;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-library-tools {display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-library-search {flex:1 1 220px;min-width:0;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-library-count {font-size:11px;color:var(--ad-muted);padding-bottom:12px;}
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-grid {display:flex!important;flex-direction:column;gap:0!important;border:1px solid var(--ad-line);border-radius:12px;overflow:hidden;}
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-card {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:23px!important;background:var(--ad-surface)!important;color:var(--ad-ink)!important;border:0!important;border-bottom:1px solid var(--ad-line)!important;border-radius:0!important;box-shadow:none!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-grid {display:grid;gap:14px;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-grid > .manage-card {display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:clamp(14px,2vw,22px)!important;background:var(--ad-surface)!important;color:var(--ad-ink)!important;border:1px solid var(--ad-line)!important;border-radius:12px!important;box-shadow:none!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-card > :first-child {flex:1 1 15rem;min-width:0;overflow-wrap:anywhere;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-card .admin-project-summary {margin-top:6px;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-card h4 {font-size:15px!important;line-height:1.5;color:var(--ad-ink)!important;margin-bottom:6px;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-card p {font-size:11px!important;color:var(--ad-muted)!important;line-height:1.6;}
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-actions {flex:none;display:flex;align-items:center;gap:8px;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-actions {flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-empty-state {padding:36px;text-align:center;font-size:14px;color:var(--ad-muted);}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.review-admin-list,.owner-video-list,.skill-editor-rows,.headings-editor-grid) {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .review-admin-toolbar {display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;padding:18px;background:var(--ad-surface)!important;border:1px solid var(--ad-line);border-radius:10px;}
@@ -3872,7 +3874,8 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-dashboard-welcome {grid-template-columns:1fr;padding:24px;}.ad-welcome-art{display:none!important;}
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.ad-card-fields,.studio-service-editor-grid,.about-editor-columns,.studio-settings-grid) {grid-template-columns:1fr;}
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .studio-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
- html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-card {align-items:stretch;flex-direction:column;gap:16px;}
+ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-grid > .manage-card {flex-direction:column;align-items:stretch;}
+ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-card > :first-child {flex-basis:auto;}
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .manage-actions {flex-wrap:wrap;}
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .review-admin-toolbar {grid-template-columns:1fr 1fr;}
  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .review-admin-toolbar>label:first-child {grid-column:1/-1;}

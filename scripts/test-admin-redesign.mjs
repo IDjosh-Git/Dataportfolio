@@ -1,5 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {JSDOM} from 'jsdom';
 const read=name=>fs.readFileSync('public/'+name,'utf8');
+test('project cards have independent spacing and admin wrappers expose the workspace canvas',()=>{
+ const css=read('portfolio-owner.css');
+ assert.match(css,/\.admin-redesign \.manage-grid\{display:grid;gap:14px\}/);
+ assert.match(css,/\.manage-grid > \.manage-card\{[^}]*border:1px solid var\(--ad-line\)!important;[^}]*border-radius:12px/);
+ assert.match(css,/\.admin-redesign :is\(\.tab-page,\.ad-page-layout,\.ad-page-body,\.manage-grid,[^}]+\.ad-page-body > form\{background:transparent!important;border:0!important/);
+ assert.match(css,/\.admin-redesign :is\(\.owner-homeprofile-editor,\.owner-home-stats,\.v50-cert-manager\)\{[^}]*border-top:1px solid var\(--ad-line\)/);
+});
 async function studio(){const dom=new JSDOM(read('owner.html'),{runScripts:'outside-only',url:'https://portfolio.example/owner.html'}),w=dom.window;await new Promise(r=>w.document.readyState==='loading'?w.document.addEventListener('DOMContentLoaded',r,{once:true}):r());w.CSS={escape:s=>s};w.HTMLElement.prototype.scrollIntoView=function(){};w.eval(read('admin-v52-unified.js'));const controls=[...w.document.querySelectorAll('input,select,textarea,button')];w.eval(read('admin-redesign.js'));w.eval(read('admin-mode-v55.js'));return {w,dom,controls};}
 
 test('dashboard shortcuts still work when a data refresh replaces their content',async()=>{

@@ -889,3 +889,21 @@ html.owner-admin-page body.owner-body #adminPanel.admin-redesign #v50Certificati
     flex:1 1 auto; min-width:0; line-height:1.4;
   }
 }
+
+/* The workspace canvas shows through layout wrappers. Individual cards retain their surfaces. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign {background-image:none!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.tab-page,.ad-page-layout,.ad-page-body,.manage-grid,.review-admin-list,.owner-video-list,.studio-settings-grid,.studio-service-editor-grid,.headings-editor-grid,.skill-editor-rows,.v5829-saved-list,.ad-library-tools,.review-admin-toolbar,.skills-editor-intro,.headings-editor-intro,.owner-homeprofile-editor,.owner-home-stats,.v50-cert-manager),
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body > form {
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.ad-library-tools,.review-admin-toolbar,.skills-editor-intro,.headings-editor-intro) {
+  padding:0!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(.owner-homeprofile-editor,.owner-home-stats,.v50-cert-manager) {
+  margin:0!important;
+  padding:20px 0 0!important;
+  border-top:1px solid var(--ad-line)!important;
+}
