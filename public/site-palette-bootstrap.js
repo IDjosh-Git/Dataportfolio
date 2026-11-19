@@ -3,26 +3,24 @@
   // The selected palette belongs to the site, not to a visitor's browser.
   // Run in <head>, before the stylesheets can paint the wrong palette.
   const root = document.documentElement;
-  const valid = new Set(['wine', 'blue', 'orange', 'solara', 'agency', 'mint', 'galactic', 'alpine', 'monochrome']);
-  const fallback = valid.has(root.dataset.palette) ? root.dataset.palette : 'solara';
+  const valid = new Set(['orange','blue','mint','galactic','monochrome']);
+  const aliases = Object.freeze({wine:'galactic',solara:'mint',agency:'blue',alpine:'blue',midnight:'blue'});
+  const normalize = value => valid.has(value) ? value : (aliases[value] || 'orange');
+  const fallback = normalize(root.dataset.palette);
   const profileEndpoint = 'https://hotysnqorkqbiconjskl.supabase.co/rest/v1/portfolio_profile';
   const endpoint = `${profileEndpoint}?select=active_palette,site_copy&id=eq.main`;
   const publishableKey = 'sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP';
   const modes = new Set(['light', 'dark']);
-  const tabColors = {
-    wine: { dark: '#0b070a', light: '#fbf6f8' },
-    blue: { dark: '#080b22', light: '#f7f8ff' },
-    orange: { dark: '#15120f', light: '#fffaf3' },
-    solara: { dark: '#0d1311', light: '#f7f8f2' },
-    agency: { dark: '#090e1b', light: '#f6f8fc' },
-    mint: { dark: '#101b20', light: '#fafbfc' },
-    galactic: { dark: '#0f1a2f', light: '#e9e9f0' },
-    alpine: { dark: '#1a2032', light: '#f5f5fa' },
-    monochrome: { dark: '#000000', light: '#ffffff' }
-  };
+  const tabColors = Object.freeze({
+    orange:{dark:'#0D0D0F',light:'#FFFFFF'},
+    blue:{dark:'#0D0D0F',light:'#FFFFFF'},
+    mint:{dark:'#0D0D0F',light:'#FFFFFF'},
+    galactic:{dark:'#0D0D0F',light:'#FFFFFF'},
+    monochrome:{dark:'#0D0D0F',light:'#FFFFFF'}
+  });
 
   function apply(palette) {
-    if (!valid.has(palette)) return false;
+    palette = normalize(palette);
     root.dataset.palette = palette;
     const mode = root.dataset.theme === 'light' ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -61,7 +59,7 @@
       const rows = await response.json();
       const saved = rows?.[0];
       if (saved) {
-        if (!apply(saved.active_palette)) apply(fallback);
+        apply(saved.active_palette);
         const copy = saved.site_copy && typeof saved.site_copy==='object' && !Array.isArray(saved.site_copy) ? saved.site_copy : {};
         window.PortfolioBranding?.apply(saved);
         applyMode(modes.has(copy['appearance.mode']) ? copy['appearance.mode'] : 'dark');

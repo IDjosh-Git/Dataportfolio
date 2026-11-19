@@ -1,23 +1,25 @@
-/* V58.13: lightweight, accessible progress with no artificial loading delay. */
+/* V58.41.0: once-only public loader lifecycle; no artificial blocking delay. */
 (() => {
   'use strict';
+  // Studio has an authenticated startup gate; never dismiss it on DOMContentLoaded.
+  if (document.documentElement.classList.contains('owner-admin-page')) return;
   const indicator = document.querySelector('.site-load-indicator');
-  if (!indicator) return; // Studio has its own authenticated startup gate.
-  let done = false;
-  const reveal = window.setTimeout(() => {
-    if (!done && document.visibilityState !== 'hidden') indicator.classList.add('is-visible');
-  }, 180);
+  if (!indicator) return;
+  let finished = false;
+  let removalTimer;
+  const reduced = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   function finish() {
-    if (done) return;
-    done = true;
-    window.clearTimeout(reveal);
+    if (finished) return;
+    finished = true;
     document.documentElement.classList.add('page-ready');
     indicator.classList.add('is-complete');
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) { indicator.remove(); return; }
-    window.setTimeout(() => indicator.remove(), 220);
+    window.clearTimeout(removalTimer);
+    if (reduced()) { indicator.remove(); return; }
+    removalTimer = window.setTimeout(() => indicator.remove(), 260);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(finish), { once: true });
-  else finish();
+  function ready() { window.requestAnimationFrame(finish); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });
+  else ready();
   window.addEventListener('pageshow', event => { if (event.persisted) finish(); });
+  window.addEventListener('pagehide', () => window.clearTimeout(removalTimer), { once: true });
 })();

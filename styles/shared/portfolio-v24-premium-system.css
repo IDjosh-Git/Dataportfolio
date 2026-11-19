@@ -25,8 +25,8 @@ html[data-palette="mint"][data-theme="light"] body:not(.owner-body) {
   --site-muted:#4b5b6e;
 }
 html[data-palette="mint"][data-theme="light"] body.owner-body { --admin-muted:#4e5e6f; }
-html[data-palette="solara"][data-theme="dark"] body:not(.owner-body) { --site-muted:#afbed1; }
-html[data-palette="alpine"][data-theme="light"] body:not(.owner-body) { --site-muted:#495574; }
+
+
 
 /* Shared semantic contrast: nine palettes, dark and light, every public route. */
 html[data-palette][data-theme] body:not(.owner-body) {
@@ -520,11 +520,9 @@ html[data-palette][data-theme="light"] body.owner-body {
   --v24-auth-border:#9aa9bb;
   --v24-auth-on-button:#fff;
 }
-html[data-palette="solara"][data-theme="dark"] body.owner-body,
+
 html[data-palette="mint"][data-theme="dark"] body.owner-body,
-html[data-palette="agency"][data-theme="dark"] body.owner-body,
 html[data-palette="galactic"][data-theme="dark"] body.owner-body,
-html[data-palette="alpine"][data-theme="dark"] body.owner-body,
 html[data-palette="monochrome"][data-theme="dark"] body.owner-body {
   --v24-auth-on-button:#091321;
 }

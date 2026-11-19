@@ -3,15 +3,16 @@
   'use strict';
   const MEDIA_BASE = 'https://hotysnqorkqbiconjskl.supabase.co/storage/v1/object/public/portfolio-media/';
   const KEY = 'branding.logoPath';
-  const themeFallback = () => `assets/portfolio-mark-${document.documentElement.dataset.palette || 'wine'}.svg`;
+  const themeFallback = () => `assets/portfolio-mark-${document.documentElement.dataset.palette || 'orange'}.svg`;
   let activePath = '';
+  const CACHE_KEY = 'portfolio.loader.logoPath.v1';
+  const validPath = value => typeof value === 'string' && /^branding\/[a-zA-Z0-9._/-]+\.(png|jpe?g|webp)$/i.test(value) && !value.includes('..');
 
   function getPath(profile) {
     const copy = profile?.site_copy;
     const value = copy && typeof copy === 'object' && !Array.isArray(copy) ? copy[KEY] : '';
     // Only paths stored by the owner branding uploader are eligible.
-    return typeof value === 'string' && /^branding\/[a-zA-Z0-9._/-]+\.(png|jpe?g|webp)$/i.test(value) && !value.includes('..')
-      ? value : '';
+    return validPath(value) ? value : '';
   }
   function storageUrl(path) {
     return MEDIA_BASE + path.split('/').map(encodeURIComponent).join('/');
@@ -37,6 +38,7 @@
     const path = getPath(profile);
     const url = path ? storageUrl(path) : '';
     activePath = path;
+    try { if (path) localStorage.setItem(CACHE_KEY, path); else localStorage.removeItem(CACHE_KEY); } catch {}
     const marks = [...document.querySelectorAll('[data-brand-logo]')];
     if (!url) setFavicon('', '');
     for (const img of marks) {
@@ -76,6 +78,29 @@
     }
   }
 
+  // Warm the logo from this tab's last verified published path. The built-in SVG
+  // stays visible until image decoding succeeds; never display a broken image.
+  function warmLoaderLogo() {
+    let cached = '';
+    try { cached = localStorage.getItem(CACHE_KEY) || ''; } catch {}
+    if (!validPath(cached)) return;
+    const url = storageUrl(cached);
+    const preload = new Image();
+    preload.onload = async () => {
+      try { if (preload.decode) await preload.decode(); } catch { return; }
+      if (activePath && activePath !== cached) return;
+      for (const img of document.querySelectorAll('.site-load-brand-custom[data-brand-logo]')) {
+        img.onload = () => { img.hidden = false; img.parentElement?.classList.add('has-custom-logo'); };
+        img.onerror = () => { img.hidden = true; img.parentElement?.classList.remove('has-custom-logo'); };
+        img.src = url;
+        if (img.complete && img.naturalWidth > 0) img.onload();
+      }
+    };
+    preload.onerror = () => {};
+    preload.src = url;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', warmLoaderLogo, {once:true});
+  else warmLoaderLogo();
   window.PortfolioBranding = Object.freeze({apply, getPath, storageUrl});
   // The palette loader updates theme icons only when no custom mark is active.
   window.addEventListener('portfolio-palette-change', () => {

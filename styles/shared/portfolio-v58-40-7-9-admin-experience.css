@@ -1,0 +1,26 @@
+/* V58.40.7–9: mobile-first refinements, dashboard utilities, notifications */
+html.owner-admin-page body.owner-body #adminPanel .v4078-dashboard-utility{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;margin:0 0 20px;border:1px solid var(--v406-border,#d8dbe2);border-radius:18px;background:var(--v406-card,#fff);box-shadow:0 8px 28px rgba(0,0,0,.035)}
+html.owner-admin-page body.owner-body #adminPanel .v4078-dashboard-utility>div:first-child{display:grid;gap:4px}
+html.owner-admin-page body.owner-body #adminPanel .v4078-dashboard-utility strong{font-size:1rem}
+html.owner-admin-page body.owner-body #adminPanel .v4078-dashboard-utility span{font-size:.84rem;opacity:.72}
+html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row{display:flex;flex-wrap:wrap;gap:8px}
+html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button{font:inherit;font-size:.83rem;font-weight:650;padding:10px 14px;min-height:44px;border:1px solid var(--v406-border,#cdd2d8);border-radius:12px;background:transparent;color:inherit;cursor:pointer;transition:background .18s,border-color .18s}
+html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button:first-child{background:#ff6600;border-color:#ff6600;color:#080808}
+html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button:hover{border-color:#ff6600}
+html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button:focus-visible{outline:3px solid #ff6600;outline-offset:3px}
+.v4079-toast-region{position:fixed;z-index:2147483000;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;display:grid;gap:10px;max-width:min(380px,calc(100vw - 32px));pointer-events:none}
+.v4079-toast{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;background:#19191d;color:#fff;border:1px solid #44444b;border-left:3px solid #ff6600;border-radius:13px;box-shadow:0 14px 40px rgba(0,0,0,.22);font-size:.875rem;line-height:1.4}
+.v4079-toast-error{border-left-color:#f87171}.v4079-toast button{border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer;min-width:32px;min-height:32px}
+@media(max-width:700px){
+ html.owner-admin-page body.owner-body #adminPanel .v4078-dashboard-utility{padding:14px;border-radius:16px}
+ html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button{width:100%;min-width:0;white-space:normal}
+ html.owner-admin-page body.owner-body #adminPanel .studio-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html.owner-admin-page body.owner-body #adminPanel .tab-page{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ html.owner-admin-page body.owner-body #adminPanel :is(input,select,textarea){max-width:100%;min-width:0}
+ html.owner-admin-page body.owner-body #adminPanel :is(.studio-command-bar,.owner-homepage-actions,.overview-case-heading){flex-wrap:wrap;gap:10px}
+ html.owner-admin-page body.owner-body #adminPanel .admin-recent-projects{max-width:100%;overflow-x:auto}
+ .v4079-toast-region{right:12px;left:12px;max-width:none;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:390px){html.owner-admin-page body.owner-body #adminPanel .studio-kpi-grid{grid-template-columns:minmax(0,1fr)!important}html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button{font-size:.78rem;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button{transition:none}}

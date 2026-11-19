@@ -1,0 +1,48 @@
+/* V58.40.2 — five curated public palettes. Only the five approved palettes are active; saved legacy IDs normalize at load. */
+:root{--premium-orange:#FF6600;--premium-blue:#173B70;--premium-emerald:#176B56;--premium-plum:#7545A0;--premium-black:#000000}
+html[data-palette="orange"]{--loader-accent:#FF6600;--loader-accent-soft:#FFB17F}
+html[data-palette="blue"]{--loader-accent:#4C8CE8;--loader-accent-soft:#A5C6FF}
+html[data-palette="mint"]{--loader-accent:#38B892;--loader-accent-soft:#A6E8D1}
+html[data-palette="galactic"]{--loader-accent:#AB83DB;--loader-accent-soft:#E2C7FA}
+html[data-palette="monochrome"]{--loader-accent:#C5C5C5;--loader-accent-soft:#FFFFFF}
+/* Shared background hierarchy, accessible text and accents in both appearances. */
+html[data-palette="orange"] body:not(.owner-body){--site-accent:#FF944F;--site-accent-soft:#FFC39B;--site-accent-2:#FF6600;--site-accent-strong:#FF6600;--site-on-accent:#111111}
+html[data-palette="blue"] body:not(.owner-body){--site-accent:#83B6FF;--site-accent-soft:#B9D5FF;--site-accent-2:#173B70;--site-accent-strong:#4C8CE8;--site-on-accent:#071526}
+html[data-palette="mint"] body:not(.owner-body){--site-accent:#83DBB7;--site-accent-soft:#B6F0D5;--site-accent-2:#176B56;--site-accent-strong:#38B892;--site-on-accent:#09251C}
+html[data-palette="galactic"] body:not(.owner-body){--site-accent:#C6A0F1;--site-accent-soft:#E0C8FA;--site-accent-2:#7545A0;--site-accent-strong:#AB83DB;--site-on-accent:#1B1027}
+html[data-palette="monochrome"] body:not(.owner-body){--site-accent:#FFFFFF;--site-accent-soft:#E5E5E5;--site-accent-2:#777777;--site-accent-strong:#FFFFFF;--site-on-accent:#000000}
+html[data-theme="light"][data-palette="orange"] body:not(.owner-body){--site-bg:#FFFFFF;--site-bg-2:#F6F7F9;--site-panel:#FFFFFF;--site-panel-2:#F6F7F9;--site-panel-3:#EBEDF0;--site-field:#FFFFFF;--site-line:#E5E7EB;--site-accent:#C34B00;--site-accent-soft:#A83F00;--site-accent-2:#FF6600;--site-accent-strong:#B74400;--site-on-accent:#FFFFFF;--site-copy:#333333;--site-muted:#4B5563;--site-ink:#111111;--site-hero:#FFFFFF}
+html[data-theme="light"][data-palette="blue"] body:not(.owner-body){--site-bg:#FFFFFF;--site-bg-2:#F6F7F9;--site-panel:#FFFFFF;--site-panel-2:#F6F7F9;--site-panel-3:#EBEDF0;--site-field:#FFFFFF;--site-line:#E5E7EB;--site-accent:#173B70;--site-accent-soft:#244C82;--site-accent-2:#173B70;--site-accent-strong:#173B70;--site-on-accent:#FFFFFF;--site-copy:#333333;--site-muted:#4B5563;--site-ink:#111111;--site-hero:#FFFFFF}
+html[data-theme="light"][data-palette="mint"] body:not(.owner-body){--site-bg:#FFFFFF;--site-bg-2:#F6F7F9;--site-panel:#FFFFFF;--site-panel-2:#F6F7F9;--site-panel-3:#EBEDF0;--site-field:#FFFFFF;--site-line:#E5E7EB;--site-accent:#176B56;--site-accent-soft:#20634F;--site-accent-2:#176B56;--site-accent-strong:#176B56;--site-on-accent:#FFFFFF;--site-copy:#333333;--site-muted:#4B5563;--site-ink:#111111;--site-hero:#FFFFFF}
+html[data-theme="light"][data-palette="galactic"] body:not(.owner-body){--site-bg:#FFFFFF;--site-bg-2:#F6F7F9;--site-panel:#FFFFFF;--site-panel-2:#F6F7F9;--site-panel-3:#EBEDF0;--site-field:#FFFFFF;--site-line:#E5E7EB;--site-accent:#7545A0;--site-accent-soft:#65388D;--site-accent-2:#7545A0;--site-accent-strong:#65388D;--site-on-accent:#FFFFFF;--site-copy:#333333;--site-muted:#4B5563;--site-ink:#111111;--site-hero:#FFFFFF}
+html[data-theme="light"][data-palette="monochrome"] body:not(.owner-body){--site-bg:#FFFFFF;--site-bg-2:#F6F7F9;--site-panel:#FFFFFF;--site-panel-2:#F6F7F9;--site-panel-3:#EBEDF0;--site-field:#FFFFFF;--site-line:#E5E7EB;--site-accent:#111111;--site-accent-soft:#333333;--site-accent-2:#000000;--site-accent-strong:#000000;--site-on-accent:#FFFFFF;--site-copy:#333333;--site-muted:#4B5563;--site-ink:#111111;--site-hero:#FFFFFF}
+/* Admin default colour identity is independent of the public palette. */
+html.owner-admin-page{--premium-admin-accent:#FF6600;--premium-admin-bg-light:#FFFFFF;--premium-admin-bg-dark:#0D0D0F;--premium-admin-card-light:#F6F7F9;--premium-admin-card-dark:#1C1C20}
+/* Five distinct palette previews, without changing the existing preview/apply flow. */
+.palette-swatch[data-swatch="orange"]{background:linear-gradient(135deg,#FF6600 0 34%,#000 34% 67%,#FFF 67%)!important}
+.palette-swatch[data-swatch="blue"]{background:linear-gradient(135deg,#173B70 0 34%,#101827 34% 67%,#F8FAFC 67%)!important}
+.palette-swatch[data-swatch="mint"]{background:linear-gradient(135deg,#176B56 0 34%,#122B27 34% 67%,#F5FAF7 67%)!important}
+.palette-swatch[data-swatch="galactic"]{background:linear-gradient(135deg,#7545A0 0 34%,#24172F 34% 67%,#FAF7FC 67%)!important}
+.palette-swatch[data-swatch="monochrome"]{background:linear-gradient(135deg,#000 0 50%,#FFF 50%)!important}
+/* Independent Signature Orange Admin: unaffected by the selected public palette. */
+html.owner-admin-page body.owner-body,
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body{
+ --admin-bg:#0D0D0F!important;--admin-bg-2:#141416!important;
+ --admin-surface:#1C1C20!important;--admin-surface-raised:#242429!important;
+ --admin-field:#17171A!important;--admin-line:#303036!important;
+ --admin-copy:#E5E7EB!important;--admin-muted:#B3B3BC!important;--admin-ink:#FFFFFF!important;
+ --admin-accent:#FF6600!important;--admin-focus:#FF944F!important;
+ --admin-primary:#FF6600!important;--admin-primary-hover:#E65C00!important;
+ --admin-hero:linear-gradient(135deg,#242429,#0D0D0F)!important;
+}
+html.owner-admin-page[data-admin-mode="light"] body.owner-body{
+ --admin-bg:#FFFFFF!important;--admin-bg-2:#F6F7F9!important;
+ --admin-surface:#FFFFFF!important;--admin-surface-raised:#F6F7F9!important;
+ --admin-field:#FFFFFF!important;--admin-line:#E5E7EB!important;
+ --admin-copy:#333333!important;--admin-muted:#4B5563!important;--admin-ink:#111111!important;
+ --admin-accent:#C34B00!important;--admin-focus:#B74400!important;
+ --admin-primary:#FF6600!important;--admin-primary-hover:#E65C00!important;
+ --admin-hero:linear-gradient(135deg,#FFFFFF,#F6F7F9)!important;
+}
+/* Orange primary buttons must carry dark ink for WCAG contrast. */
+html.owner-admin-page body.owner-body :is(button.btn-primary,.btn-primary,button.primary-button,button[data-primary-action]){color:#111111!important}

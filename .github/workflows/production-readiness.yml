@@ -26,11 +26,19 @@ jobs:
       - name: Confirm runtime
         run: node --version && npm --version
       - name: Install locked dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --include=dev --no-audit --no-fund --fetch-retries=3 --fetch-retry-mintimeout=10000 --fetch-retry-maxtimeout=60000
       - name: Verify release and run all tests
         run: npm run verify:release
       - name: Check generated deployable files
         run: npm run check:assets && npm run check:production && npm run check:release-output
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-diagnostics
+          path: reports/*.json
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Publish verification summary
         if: always()
         run: |

@@ -7,10 +7,10 @@
   const modeChoices = [...document.querySelectorAll('[data-site-mode-choice]')];
   const modeTrack = document.querySelector('#adminPanel .admin-default-modes');
   if (!picker || !slot) return;
-  const allowed = ['wine', 'blue', 'orange', 'solara', 'agency', 'mint', 'galactic', 'alpine', 'monochrome'];
-  const labels = { wine: 'Wine', blue: 'Blue', orange: 'Orange', solara: 'Solara', agency: 'Agency Prism', mint: 'Mint Circuit', galactic: 'Galactic Pulse', alpine: 'Alpine Dusk', monochrome: 'Monochrome' };
-  const darkMeta = { wine: '#0b070a', blue: '#080b22', orange: '#15120f', solara: '#0b0f19', agency: '#090e1b', mint: '#071715', galactic: '#0f1a2f', alpine: '#1a2032', monochrome: '#000000' };
-  const lightMeta = { wine: '#fbf6f8', blue: '#f7f8ff', orange: '#fffaf3', solara: '#f8fafc', agency: '#f6f8fc', mint: '#fafbfc', galactic: '#e9e9f0', alpine: '#f5f5fa', monochrome: '#ffffff' };
+  const allowed = ['orange', 'blue', 'mint', 'galactic', 'monochrome'];
+  const labels = {orange:'Signature Orange',blue:'Executive Blue',mint:'Emerald Professional',galactic:'Royal Plum',monochrome:'Classic Black'};
+  const darkMeta = Object.fromEntries(allowed.map(key => [key, '#0D0D0F']));
+  const lightMeta = Object.fromEntries(allowed.map(key => [key, '#FFFFFF']));
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const backdrop = picker.querySelector('[data-palette-backdrop]');
@@ -18,14 +18,14 @@
   const closeButton = document.getElementById('studioAppearanceClose');
   if (!toggle || !menu || !choices.length) return;
   let busy = false;
-  let publishedPalette = allowed.includes(root.dataset.palette) ? root.dataset.palette : 'wine';
+  let publishedPalette = allowed.includes(root.dataset.palette) ? root.dataset.palette : 'orange';
   let draftPalette = publishedPalette;
   let draftMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
   const applyButton = document.getElementById('studioApplyTheme');
   const resetButton = document.getElementById('studioResetDraft');
   const draftStatus = document.getElementById('studioDraftStatus');
   const previewFrame = document.querySelector('.v55-theme-preview');
-  const accents = {wine:'#963d66',blue:'#2563eb',orange:'#e97932',solara:'#16a085',agency:'#5548cc',mint:'#0f9f83',galactic:'#7560e8',alpine:'#6172c9',monochrome:'#667085'};
+  const accents = {orange:'#FF6600',blue:'#173B70',mint:'#176B56',galactic:'#7545A0',monochrome:'#777777'};
   function updateDraftUI() {
     const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode;
     if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Apply Theme'; }
@@ -41,7 +41,7 @@
   let requestedMode = publishedMode;
   let modeSaving = false;
   let modeTouched = false;
-  const normalize = value => value === 'midnight' ? 'blue' : allowed.includes(value) ? value : 'wine';
+  const normalize = value => ({wine:'galactic',solara:'mint',agency:'blue',alpine:'blue',midnight:'blue'}[value] || (allowed.includes(value) ? value : 'orange'));
   const currentCopy = row => row?.site_copy && typeof row.site_copy === 'object' && !Array.isArray(row.site_copy) ? row.site_copy : {};
 
   function status(message, error = false) {
