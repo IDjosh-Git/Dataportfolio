@@ -377,20 +377,20 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-nav-scroll {
   overscroll-behavior-y:contain;
 }
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign[data-studio-mode=dark] .v5829-saved-item {
-  background:var(--ad-surface);
-  border-color:var(--ad-line);
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .v5829-saved-item {
+  background:var(--ad-surface)!important;
+  border-color:var(--ad-line)!important;
+  color:var(--ad-ink)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .v5829-saved-detail strong {
   color:var(--ad-ink);
 }
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign[data-studio-mode=dark] .v5829-saved-detail strong {
-  color:var(--ad-ink);
-}
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign[data-studio-mode=dark] .v5829-saved-actions button {
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .v5829-saved-actions button {
   background:var(--ad-raised)!important;
   border-color:var(--ad-line)!important;
   color:var(--ad-ink)!important;
 }
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign[data-studio-mode=dark] .v5829-saved-actions button:is(:hover,:focus-visible) {
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .v5829-saved-actions button:is(:hover,:focus-visible) {
   border-color:var(--ad-accent)!important;
 }
 #v50CertificationRows .v50-cert-row-actions,#skillEditorRows .skill-row-controls{display:none}

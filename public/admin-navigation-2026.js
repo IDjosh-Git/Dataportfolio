@@ -44,7 +44,7 @@
       if(e.key==='Escape'){e.preventDefault();setOpen(false);return;}
       if(e.key!=='Tab')return;
       const items=[...rail.querySelectorAll('button:not([disabled]):not([hidden]),input:not([disabled]),a[href]')]
-        .filter(el=>el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
+        .filter(el=>el.tabIndex>=0 && el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
       if(!items.length)return;
       const first=items[0],last=items[items.length-1];
       if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}

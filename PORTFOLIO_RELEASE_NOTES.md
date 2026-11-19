@@ -1,5 +1,14 @@
 # Portfolio release notes
 
+## V58.41.17 — Admin theme and keyboard corrections
+
+- Dark-mode error messages, review ratings, and destructive review actions now follow the admin theme. Native checkboxes and radio buttons inherit the admin color scheme.
+- The vertical section list uses Up and Down arrow keys at all widths. The mobile drawer cycles Tab focus through its tabbable controls.
+
+## V58.41.16 — Saved list contrast
+
+- Saved Certificates and Skills now follow the actual admin light/dark toggle. Their rows, text, and controls use the admin theme colors independently of the public site theme.
+
 ## V58.41.15 — Admin fixes and lean package
 
 - The admin sidebar stays fixed while the page scrolls. The navigation menu scrolls independently when space is limited.

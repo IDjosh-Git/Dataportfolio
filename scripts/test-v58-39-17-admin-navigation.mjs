@@ -21,3 +21,9 @@ test('Project editor retains its step across reload without changing form struct
  assert.match(editor,/sessionStorage.getItem\('portfolio-studio-project-step'\)/);
  assert.match(editor,/go\(saved\)/);
 });
+test('Admin navigation uses vertical arrow keys at every viewport width',()=>{
+ assert.match(owner,/id="adminTabList"[^>]*aria-orientation="vertical"/);
+ assert.match(owner,/event\.key === "ArrowDown"/);
+ assert.match(owner,/event\.key === "ArrowUp"/);
+ assert.doesNotMatch(owner,/setAttribute\("aria-orientation",/);
+});

@@ -23,3 +23,8 @@ test('edits update existing entries and deletes require confirmation',()=>{
 test('projects form remains untouched',()=>{
  assert.match(html,/id="panel-project"/);
 });
+test('saved rows use the admin theme surface and text tokens in both modes',()=>{
+ const css=fs.readFileSync('public/portfolio-owner.css','utf8');
+ assert.match(css, /html\.owner-admin-page\[data-admin-mode=["']dark["']\][^{]+\{[^}]*--ad-surface:#[\da-f]+/i);
+ assert.match(css, /#adminPanel#adminPanel\.admin-redesign \.v5829-saved-item\{background:var\(--ad-surface\)!important;[^}]*color:var\(--ad-ink\)!important/);
+});

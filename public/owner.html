@@ -100,7 +100,7 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=ebf576262931" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=3d0dc33fe57b" />
 
 <link rel="stylesheet" href="unified-glass-loader.css?v=a2105b8c0690" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
@@ -674,7 +674,7 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
 <script src="admin-v52-unified.js?v=c75b89652aa3"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=9a79309ef897"></script>
   <script src="admin-workspace-health.js?v=932ffe7ad20a"></script>
   <script src="admin-experience.js?v=1bb3407771bf" defer></script>
-  <script src="admin-navigation-2026.js?v=55d263a0b732" defer></script>
+  <script src="admin-navigation-2026.js?v=3377964a6b95" defer></script>
   <script src="admin-studio-saas.js?v=7606027b16f0" defer></script>
   <script src="admin-studio.js?v=6c02fcef1fdd" defer></script>
 <script src="compact-metric-cards.js?v=41f1e2e37f33" defer></script>
@@ -880,16 +880,6 @@ $("logoutBtn").addEventListener("click", async () => {
 });
 
 const adminTabList = document.getElementById("adminTabList");
-const adminTabOrientationQuery = window.matchMedia ? window.matchMedia("(max-width: 850px)") : null;
-function syncAdminTabOrientation() {
-  if (!adminTabList) return;
-  adminTabList.setAttribute("aria-orientation", adminTabOrientationQuery?.matches ? "horizontal" : "vertical");
-}
-syncAdminTabOrientation();
-if (adminTabOrientationQuery) {
-  if (typeof adminTabOrientationQuery.addEventListener === "function") adminTabOrientationQuery.addEventListener("change", syncAdminTabOrientation);
-  else if (typeof adminTabOrientationQuery.addListener === "function") adminTabOrientationQuery.addListener(syncAdminTabOrientation);
-}
 adminTabList?.addEventListener("click", (event) => {
   const btn = event.target.closest('[role="tab"]');
   if (btn && adminTabList.contains(btn)) switchAdminTab(btn.dataset.tab);
@@ -902,11 +892,8 @@ adminTabList?.addEventListener("keydown", (event) => {
   const index = tabs.indexOf(activeTab);
   if (index < 0) return;
   let nextIndex = index;
-  const isVertical = adminTabList.getAttribute("aria-orientation") === "vertical";
-  if (isVertical && event.key === "ArrowDown") nextIndex = (index + 1) % tabs.length;
-  else if (isVertical && event.key === "ArrowUp") nextIndex = (index - 1 + tabs.length) % tabs.length;
-  else if (!isVertical && event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-  else if (!isVertical && event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+  if (event.key === "ArrowDown") nextIndex = (index + 1) % tabs.length;
+  else if (event.key === "ArrowUp") nextIndex = (index - 1 + tabs.length) % tabs.length;
   else if (event.key === "Home") nextIndex = 0;
   else if (event.key === "End") nextIndex = tabs.length - 1;
   else return;
