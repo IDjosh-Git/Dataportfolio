@@ -3,14 +3,16 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
-const pages={'index.html':'portfolio-home.css','owner.html':'portfolio-owner.css','case-study.html':'portfolio-case.css','questions.html':'portfolio-questions.css','reset-password.html':'portfolio-reset.css'};
+const pages={'index.html':['portfolio-home.css','unified-glass-loader.css','premium-five-themes.css'],'owner.html':['portfolio-owner.css','unified-glass-loader.css','premium-five-themes.css'],'case-study.html':['portfolio-case.css','premium-five-themes.css'],'questions.html':['portfolio-questions.css','premium-five-themes.css'],'reset-password.html':['portfolio-reset.css','premium-five-themes.css']};
 let files=0;
 for(const file of [...walk('public'),...walk('api'),...walk('lib'),...walk('netlify')]){
  if(/\.(?:js|mjs)$/.test(file)){const result=spawnSync(process.execPath,['--check',file],{encoding:'utf8'});assert.equal(result.status,0,`${file}: ${result.stderr}`);files++;}
 }
-for(const [file,bundle] of Object.entries(pages)){
+for(const [file,expectedStylesheets] of Object.entries(pages)){
+ const bundle=expectedStylesheets[0];
  const html=fs.readFileSync('public/'+file,'utf8');const css=fs.readFileSync('public/'+bundle,'utf8');
- const linked=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css)(?:\?[^"']*)?["'][^>]*>/gi)].map(m=>m[1]).filter(u=>!/^https?:/.test(u));assert.deepEqual(linked,[bundle]);
+ const linked=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css)(?:\?[^"']*)?["'][^>]*>/gi)].map(m=>m[1]).filter(u=>!/^https?:/.test(u));assert.deepEqual(linked,expectedStylesheets,`${file}: unexpected stylesheet order or missing stylesheet`);
+ for(const stylesheet of linked)assert(fs.existsSync(path.join('public',stylesheet)),`${file}: missing stylesheet ${stylesheet}`);
  assert(html.includes('name="viewport"'));assert(html.includes('site-palette-bootstrap.js'));assert(css.includes('prefers-reduced-motion:reduce'));assert(css.includes(':focus-visible'));assert(css.includes('[hidden]{display:none!important}'));
  for(const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)){
   const target=match[1].split(/[?#]/)[0];if(!target||target.startsWith('/')||/^(https?:|data:|mailto:|tel:|\/\/|\{)/.test(target))continue;
