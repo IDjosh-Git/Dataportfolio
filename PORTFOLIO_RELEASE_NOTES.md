@@ -1,5 +1,20 @@
 # Portfolio release notes
 
+## V58.41.22 - Consistent public theme
+
+- Restore the last confirmed published palette and mode before first paint, then check for changes.
+- Use neutral startup colors. On a first visit with unavailable theme settings, use a neutral fallback.
+
+## V58.41.21 - Public theme on startup
+
+- The public pages wait for the published palette and mode before revealing their content.
+- The page still opens using fallback appearance if the settings request fails.
+
+## V58.41.20 - Admin theme on startup
+
+- Reveal the admin workspace after the saved appearance loads. Use a steady loading screen based on the locally saved admin light or dark mode.
+- Allow the workspace to open with fallback appearance if the settings request fails.
+
 ## V58.41.19 - Public page cleanup
 
 - Removed hidden sections copied from the original single-page portfolio. Each public route now contains its own content.

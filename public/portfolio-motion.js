@@ -2,24 +2,30 @@
 (() => {
   'use strict';
   // Studio has an authenticated startup gate; never dismiss it on DOMContentLoaded.
-  if (document.documentElement.classList.contains('owner-admin-page')) return;
+  const root = document.documentElement;
+  if (root.classList.contains('owner-admin-page')) return;
   const indicator = document.querySelector('.site-load-indicator');
-  if (!indicator) return;
   let finished = false;
   let removalTimer;
   const reduced = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   function finish() {
     if (finished) return;
     finished = true;
-    document.documentElement.classList.add('page-ready');
+    root.classList.add('public-nav-ready', 'page-ready');
+    if (!indicator) return;
     indicator.classList.add('is-complete');
     window.clearTimeout(removalTimer);
     if (reduced()) { indicator.remove(); return; }
     removalTimer = window.setTimeout(() => indicator.remove(), 260);
   }
-  function ready() { window.requestAnimationFrame(finish); }
+  function ready() {
+    const reveal = () => window.requestAnimationFrame(finish);
+    const appearance = window.PortfolioSitePalette?.ready;
+    if (appearance) appearance.then(reveal, reveal);
+    else reveal();
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });
   else ready();
-  window.addEventListener('pageshow', event => { if (event.persisted) finish(); });
+  window.addEventListener('pageshow', event => { if (event.persisted && !finished) ready(); });
   window.addEventListener('pagehide', () => window.clearTimeout(removalTimer), { once: true });
 })();

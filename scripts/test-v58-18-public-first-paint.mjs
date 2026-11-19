@@ -41,6 +41,72 @@ test('multipage script never replaces live navigation nodes',()=>{
  const script=fs.readFileSync('public/portfolio-v58-pages.js','utf8');
  assert.doesNotMatch(script,/replaceChildren|insertBefore/);
 });
+test('public content waits for published appearance and opens on request failure',async()=>{
+ const files=[...names,'case-study.html','questions.html','reset-password.html'];
+ for(const file of files){
+  const html=htmlFor(file);
+  assert.match(html,/id="public-appearance-gate"/);
+  assert.match(html,/dataset\.palette='monochrome'/);
+  assert.match(html,/\.site-load-track i\{background:var\(--startup-accent\)!important\}/);
+  assert.doesNotMatch(html,/DOMContentLoaded[^\n]*classList\.add\('public-nav-ready'\)/);
+ }
+ const bootstrap=fs.readFileSync('public/site-palette-bootstrap.js','utf8');
+ const motion=fs.readFileSync('public/portfolio-motion.js','utf8');
+ for(const succeeds of [true,false]){
+  const {window:w}=new JSDOM('<html class="site-palette-pending" data-palette="orange"><body><div class="site-load-indicator"></div></body></html>',{
+   url:'https://portfolio.example/',runScripts:'outside-only'
+  });
+  try {
+   const root=w.document.documentElement;
+   let resolveRequest;
+   w.fetch=()=>new Promise(resolve=>{resolveRequest=resolve;});
+   w.console.warn=()=>{};
+   w.matchMedia=()=>({matches:true});
+   w.requestAnimationFrame=callback=>callback();
+   w.eval(bootstrap);
+   w.eval(motion);
+   w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+   assert(root.classList.contains('site-palette-pending'));
+   assert(!root.classList.contains('public-nav-ready'));
+   assert(w.document.querySelector('.site-load-indicator'));
+   resolveRequest({ok:succeeds,status:503,json:async()=>[{active_palette:'mint',site_copy:{'appearance.mode':'light'}}]});
+   await w.PortfolioSitePalette.ready;
+   assert(!root.classList.contains('site-palette-pending'));
+   assert(root.classList.contains('public-nav-ready'));
+   assert.equal(root.dataset.palette,succeeds?'mint':'orange');
+   if(succeeds) assert.equal(root.dataset.theme,'light');
+   assert.equal(w.document.querySelector('.site-load-indicator'),null);
+  } finally {
+   w.close();
+  }
+ }
+});
+test('returning visitors keep the last published palette if the request fails',async()=>{
+ const {window:w}=new JSDOM('<html data-palette="monochrome" data-theme="dark"></html>',{
+  url:'https://portfolio.example/',runScripts:'outside-only'
+ });
+ try {
+  const root=w.document.documentElement;
+  const key='idowu-portfolio-published-appearance-v1';
+  w.localStorage.setItem(key,JSON.stringify({palette:'galactic',mode:'light'}));
+  w.localStorage.setItem('idowu-portfolio-theme','dark');
+  w.console.warn=()=>{};
+  let succeed=false;
+  w.fetch=async()=>({ok:succeed,status:503,json:async()=>[{active_palette:'mint',site_copy:{'appearance.mode':'dark'}}]});
+  w.eval(fs.readFileSync('public/site-palette-bootstrap.js','utf8'));
+  assert.equal(root.dataset.palette,'galactic');
+  assert.equal(root.dataset.siteMode,'light');
+  assert.equal(root.dataset.theme,'dark');
+  assert.equal(await w.PortfolioSitePalette.ready,false);
+  assert.equal(root.dataset.palette,'galactic');
+  succeed=true;
+  assert.equal(await w.PortfolioSitePalette.refresh(),true);
+  assert.equal(root.dataset.palette,'mint');
+  assert.deepEqual(JSON.parse(w.localStorage.getItem(key)),{palette:'mint',mode:'dark'});
+ } finally {
+  w.close();
+ }
+});
 test('only same-origin document navigation covers the outgoing portfolio page',()=>{
  const {window} = new JSDOM('<html data-public-page="home"></html>', {
   url:'https://portfolio.example/', runScripts:'outside-only'

@@ -6,7 +6,7 @@
   const valid = new Set(['orange','blue','mint','galactic','monochrome']);
   const aliases = Object.freeze({wine:'galactic',solara:'mint',agency:'blue',alpine:'blue',midnight:'blue'});
   const normalize = value => valid.has(value) ? value : (aliases[value] || 'orange');
-  const fallback = normalize(root.dataset.palette);
+  const appearanceKey = 'idowu-portfolio-published-appearance-v1';
   const profileEndpoint = 'https://hotysnqorkqbiconjskl.supabase.co/rest/v1/portfolio_profile';
   const endpoint = `${profileEndpoint}?select=active_palette,site_copy&id=eq.main`;
   const publishableKey = 'sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP';
@@ -34,6 +34,14 @@
   // Shared profile is the source of truth for every new visitor's defaults.
   // Local light/dark overrides remain optional visitor preferences.
   function applyMode(mode, force = false) {
+    if (!setMode(mode, force)) return false;
+    try {
+      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode}));
+    } catch (_) {}
+    return true;
+  }
+
+  function setMode(mode, force = false) {
     if (!modes.has(mode)) return false;
     root.dataset.siteMode = mode;
     let personal = null;
@@ -73,6 +81,16 @@
       root.classList.remove('site-palette-pending');
     }
   }
+  // Restore the last confirmed appearance synchronously, before CSS paints.
+  // Revalidate it on every visit so published changes still take effect.
+  try {
+    const saved = JSON.parse(localStorage.getItem(appearanceKey));
+    if (valid.has(saved?.palette) && modes.has(saved?.mode)) {
+      root.dataset.palette = saved.palette;
+      setMode(saved.mode);
+    }
+  } catch (_) {}
+
   const ready = refresh();
   window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh});
 })();
