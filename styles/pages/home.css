@@ -5813,8 +5813,8 @@ html[data-palette="galactic"][data-theme="light"] .site-load-indicator{--load-bg
 
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   html:is([data-palette="galactic"],.service-card,.skill-card,.quick-card):hover{transform:translateY(-4px);transition:transform .28s cubic-bezier(.22,.77,.21,1),box-shadow .28s ease!important;}
-  html:is([data-palette="galactic"]){animation:v18-card-arrive .7s cubic-bezier(.22,.77,.21,1) both;}
-  html:is([data-palette="galactic"]){animation:v18-orbit-breathe 2.3s ease-in-out infinite alternate;}
+  
+  
 }
 @keyframes v18-card-arrive{from{opacity:.75;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
 @keyframes v18-orbit-breathe{from{filter:brightness(.9);scale:.94;}to{filter:brightness(1.25);scale:1.08;}}
