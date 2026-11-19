@@ -100,7 +100,7 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=158223ac7770" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=ebf576262931" />
 
 <link rel="stylesheet" href="unified-glass-loader.css?v=a2105b8c0690" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
@@ -790,6 +790,7 @@ async function checkSessionInner() {
   } catch (err) { error = err; }
 
   if (!error && user?.email?.toLowerCase() === cfg.ownerEmail.toLowerCase()) {
+    if ($("adminPanel").classList.contains("hidden")) adminOpenDashboard();
     $("authPanel").classList.add("hidden");
     $("adminPanel").classList.remove("hidden");
     window.PortfolioStudioStartup?.sessionReady();
@@ -1108,8 +1109,7 @@ async function removeStorageFiles(paths) {
   if (error) console.warn("Old file cleanup failed:", error.message);
 }
 
-// V58.39.17: URL-addressable admin sections, with per-tab session fallback.
-const adminNavigationKey = 'portfolio-studio-current-section';
+// Keep section history within the current visit.
 const adminProjectStepKey = 'portfolio-studio-project-step';
 const adminSections = new Set(['overview','homepage','services','about','skills','profile','headings','project','manage','reviews','youtube','settings']);
 const adminSteps = new Set(['overview','execution','results','media','feedback','publishing']);
@@ -1120,11 +1120,13 @@ function adminLocationSection() {
   const requested = url.searchParams.get('studio');
   return requested && adminSections.has(requested) ? requested : null;
 }
-function adminRestoreNavigation() {
-  if (document.getElementById('adminPanel')?.classList.contains('hidden')) return;
-  const section = adminLocationSection() || adminReadSession(adminNavigationKey);
-  if (adminSections.has(section)) switchAdminTab(section, {history:'none'});
-  if (section === 'project') adminRestoreProjectStep();
+function adminOpenDashboard() {
+  const url = new URL(location.href);
+  if (url.searchParams.has('studio')) {
+    url.searchParams.delete('studio');
+    history.replaceState(history.state, '', url);
+  }
+  switchAdminTab('overview', {history:'none'});
 }
 function adminRestoreProjectStep() {
   const step = adminReadSession(adminProjectStepKey);
@@ -1141,8 +1143,6 @@ document.getElementById('projectForm')?.addEventListener('click', event => {
   const button = event.target.closest('[data-project-step]');
   if (button && adminSteps.has(button.dataset.projectStep)) adminWriteSession(adminProjectStepKey,button.dataset.projectStep);
 });
-window.addEventListener('portfolio-admin-session-ready', () => queueMicrotask(adminRestoreNavigation));
-
 function switchAdminTab(tabName, options = {}) {
   const tabs = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
   const targetTab = tabs.find((item) => item.dataset.tab === tabName);
@@ -1171,7 +1171,6 @@ function switchAdminTab(tabName, options = {}) {
     preview.href = sections[tabName] || '/';
     preview.setAttribute('aria-label', 'Open the matching public section in this tab');
   }
-  adminWriteSession(adminNavigationKey,tabName);
   if (options.history !== 'none') {
     const url = new URL(location.href);
     url.searchParams.set('studio',tabName);

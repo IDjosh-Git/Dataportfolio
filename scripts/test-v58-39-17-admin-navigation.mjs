@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const owner=readFileSync('public/owner.html','utf8');
 const editor=readFileSync('public/admin-v52-unified.js','utf8');
-test('Admin navigation persists validated URL and session section without bypassing tab selection',()=>{
+test('Admin opens on Dashboard and still supports section history during a visit',()=>{
  assert.match(owner,/const adminSections = new Set/);
+ assert.match(owner,/if \(\$\("adminPanel"\)\.classList\.contains\("hidden"\)\) adminOpenDashboard\(\);/);
+ assert.match(owner,/url.searchParams.delete\('studio'\)/);
+ assert.match(owner,/switchAdminTab\('overview', \{history:'none'\}\)/);
+ assert.doesNotMatch(owner,/portfolio-studio-current-section/);
  assert.match(owner,/url.searchParams.set\('studio',tabName\)/);
  assert.match(owner,/window.addEventListener\('popstate'/);
  assert.match(owner,/portfolio-admin-session-ready/);
