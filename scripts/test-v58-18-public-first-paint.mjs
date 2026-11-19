@@ -46,6 +46,8 @@ test('public content waits for published appearance and opens on request failure
  for(const file of files){
   const html=htmlFor(file);
   assert.match(html,/id="public-appearance-gate"/);
+  assert.match(html,/\.public-page-startup:not\(\.public-nav-ready\) \.site-load-indicator\{animation:none!important;opacity:1!important;visibility:visible!important\}/);
+  assert.match(html,/html:not\(\.public-page-startup\) \.site-load-indicator\{display:none!important\}/);
   assert.match(html,/dataset\.palette='monochrome'/);
   assert.match(html,/\.site-load-track i\{background:var\(--startup-accent\)!important\}/);
   assert.doesNotMatch(html,/DOMContentLoaded[^\n]*classList\.add\('public-nav-ready'\)/);
@@ -103,6 +105,24 @@ test('returning visitors keep the last published palette if the request fails',a
   assert.equal(await w.PortfolioSitePalette.refresh(),true);
   assert.equal(root.dataset.palette,'mint');
   assert.deepEqual(JSON.parse(w.localStorage.getItem(key)),{palette:'mint',mode:'dark'});
+ } finally {
+  w.close();
+ }
+});
+test('the outgoing document clears a completed loader before a history restore',()=>{
+ const {window:w}=new JSDOM('<html><body><div class="site-load-indicator"></div></body></html>',{
+  url:'https://portfolio.example/',runScripts:'outside-only'
+ });
+ try {
+  w.matchMedia=()=>({matches:false});
+  w.requestAnimationFrame=callback=>callback();
+  w.eval(fs.readFileSync('public/portfolio-motion.js','utf8'));
+  w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+  assert(w.document.querySelector('.site-load-indicator.is-complete'));
+  w.dispatchEvent(new w.PageTransitionEvent('pagehide',{persisted:true}));
+  w.dispatchEvent(new w.PageTransitionEvent('pageshow',{persisted:true}));
+  assert.equal(w.document.querySelector('.site-load-indicator'),null);
+  assert(w.document.documentElement.classList.contains('public-nav-ready'));
  } finally {
   w.close();
  }

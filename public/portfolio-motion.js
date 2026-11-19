@@ -14,7 +14,6 @@
     root.classList.add('public-nav-ready', 'page-ready');
     if (!indicator) return;
     indicator.classList.add('is-complete');
-    window.clearTimeout(removalTimer);
     if (reduced()) { indicator.remove(); return; }
     removalTimer = window.setTimeout(() => indicator.remove(), 260);
   }
@@ -27,5 +26,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });
   else ready();
   window.addEventListener('pageshow', event => { if (event.persisted && !finished) ready(); });
-  window.addEventListener('pagehide', () => window.clearTimeout(removalTimer), { once: true });
+  window.addEventListener('pagehide', () => {
+    if (!finished) return;
+    window.clearTimeout(removalTimer);
+    indicator?.remove();
+  });
 })();

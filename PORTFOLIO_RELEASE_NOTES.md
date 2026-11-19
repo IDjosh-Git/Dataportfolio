@@ -1,5 +1,10 @@
 # Portfolio release notes
 
+## V58.41.24 - Loader reliability
+
+- Keep the public loader visible until readiness, including slow theme requests. Clean up completed loaders before a history restore.
+- Provide a fallback when the public loader script cannot start, and show the reload action when the Studio startup script is unavailable.
+
 ## V58.41.23 - Cleaner admin layout
 
 - Space Published Projects cards apart on a single workspace canvas. Project actions wrap on narrow screens.

@@ -97,7 +97,7 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
   <meta name="theme-color" content="#0d080c" />
   <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='orange';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=3c8eb4adecb5" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
   <script src="portfolio-branding.js?v=5529f948f0c7"></script>
-  <script src="admin-startup.js?v=f2ed4efc1f6c"></script>
+  <script src="admin-startup.js?v=f2ed4efc1f6c" onerror="document.documentElement.dataset.studioStartup='failed';document.addEventListener('DOMContentLoaded',()=>{document.getElementById('studioStartupMessage').textContent='Studio could not finish loading. Check your connection and reload.';},{once:true});"></script>
   <link id="themeFavicon" rel="icon" href="assets/portfolio-mark-orange.svg" type="image/svg+xml" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1608,7 +1608,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 <script src="owner-homepage-editor.js?v=0c43bf9c54da" defer></script>
 <script src="owner-homepage-stats.js?v=a6aa2cf9a5d8" defer></script>
 <script src="owner-services.js?v=23d710288c98" defer></script>
-<script src="portfolio-motion.js?v=3b2ebc094a08" defer></script>
+<script src="portfolio-motion.js?v=cb5a09809a3e" defer></script>
   <script src="portfolio-publishing.js?v=5c0510ff215c" defer></script>
   <script src="studio-v40.js?v=4d3c9aa18230" defer></script>
   <script src="admin-public-health.js?v=40b8d58f02d9" defer></script>
