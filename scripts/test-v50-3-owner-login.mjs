@@ -49,9 +49,10 @@ test('V50.3 keeps the unauthenticated admin panel hidden across theme overrides'
 });
 
 test('V50.3 does not alter the published site, contact, or AI project routes',()=>{
-  const index=fs.readFileSync('public/index.html','utf8');
-  assert.match(index,/id="contactForm"/);
-  assert.match(index,/id="v50Credentials"/);
+  const contact=fs.readFileSync('public/contact.html','utf8');
+  const certifications=fs.readFileSync('public/certifications.html','utf8');
+  assert.match(contact,/id="contactForm"/);
+  assert.match(certifications,/id="v50Credentials"/);
   assert.match(page,/owner-project-draft\.js/);
   assert.ok(fs.existsSync('api/project-draft.mjs'));
 });

@@ -21,6 +21,9 @@ for(const [file,expectedStylesheets] of Object.entries(pages)){
 }
 for(const file of walk('public')){const rel=path.relative('public',file);assert(fs.existsSync(path.join('site',rel)),`Mirror missing ${rel}`);assert(fs.readFileSync(file).equals(fs.readFileSync(path.join('site',rel))),`Mirror differs: ${rel}`);}
 assert.equal(walk('public').length,walk('site').length);
-const html=fs.readFileSync('public/index.html','utf8');for(const id of ['featuredProjectCard','contactForm','contactName','contactEmail','contactSubject','contactMessage','contactSubmit','contactStatus'])assert(html.includes(`id="${id}"`),`Missing interactive element ${id}`);
+const home=fs.readFileSync('public/index.html','utf8');
+assert(home.includes('id="featuredProjectCard"'),'Missing featured project card');
+const contact=fs.readFileSync('public/contact.html','utf8');
+for(const id of ['contactForm','contactName','contactEmail','contactSubject','contactMessage','contactSubmit','contactStatus'])assert(contact.includes(`id="${id}"`),`Missing interactive element ${id}`);
 const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));const used=Object.values(manifest.bundles).flat();assert.equal(used.length,5);assert.equal(fs.readdirSync('styles/pages').length,5);for(const f of used)assert(fs.existsSync('styles/pages/'+f));assert(!fs.existsSync('styles/modules'));
 console.log(`Validated ${files} runtime scripts, five page stylesheets, local assets, contact controls and deployment mirror.`);

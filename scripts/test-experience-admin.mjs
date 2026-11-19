@@ -30,7 +30,7 @@ test('invalid, future, missing and impossible dates are not rounded upward',()=>
  assert.equal(calc.completeYears('2025',new Date('2026-10-31')),null);
 });
 test('public and admin bind to exact owner-managed date with no local browser override',()=>{
- const pub=fs.readFileSync(path.join(root,'public/index.html'),'utf8');
+ const pub=fs.readFileSync(path.join(root,'public/profile.html'),'utf8');
  const owner=fs.readFileSync(path.join(root,'public/owner.html'),'utf8');
  assert.match(pub,/window\.PortfolioExperience\?\.render\(profile\)/);
  assert.match(pub,/id="profileExperience"/);

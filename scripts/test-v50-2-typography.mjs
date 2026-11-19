@@ -40,6 +40,6 @@ test('V50.2 Studio fields remain 16px on phones and retained project features ar
   assert.match(css,/font-size: 16px !important/);
   assert.match(css,/body\.owner-body #adminPanel/);
   assert.match(fs.readFileSync('public/owner.html','utf8'),/id="aiDraftTitle"/);
-  assert.match(fs.readFileSync('public/index.html','utf8'),/id="contactForm"/);
-  assert.match(fs.readFileSync('public/index.html','utf8'),/id="v50Credentials"/);
+  assert.match(fs.readFileSync('public/contact.html','utf8'),/id="contactForm"/);
+  assert.match(fs.readFileSync('public/certifications.html','utf8'),/id="v50Credentials"/);
 });

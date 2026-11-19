@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html=fs.readFileSync('public/index.html','utf8');
-const site=fs.readFileSync('site/index.html','utf8');
+const html=fs.readFileSync('public/projects.html','utf8');
+const site=fs.readFileSync('site/projects.html','utf8');
 const css=fs.readFileSync('styles/shared/portfolio-v32-gallery-refinement.css','utf8');
 const published=fs.readFileSync('public/portfolio-home.css','utf8');
 const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));

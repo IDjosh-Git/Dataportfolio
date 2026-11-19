@@ -6,7 +6,7 @@ const source=fs.readFileSync('public/experience-years.js','utf8');
 const sandbox={module:{exports:{}},setInterval:()=>0,globalThis:{}};
 vm.runInNewContext(source,sandbox);
 const exp=sandbox.module.exports;
-const html=fs.readFileSync('public/index.html','utf8');
+const html=fs.readFileSync('public/contact.html','utf8');
 const css=fs.readFileSync('styles/shared/portfolio-v33-profile-contact.css','utf8');
 const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));
 test('homepage and profile use one factual duration with distinct running editorial labels',()=>{

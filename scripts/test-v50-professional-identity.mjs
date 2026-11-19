@@ -44,13 +44,15 @@ test('V50 credential manager supports owner-controlled records, ordering and ver
   assert.match(page,/link\.target='_blank'/);
 });
 test('V50 technical toolkit and capability groups are distinct, owner editable, and link to existing project search',()=>{
-  const page=read('public/index.html');
+  const page=read('public/profile.html');
+  const projects=read('public/projects.html');
   const owner=read('public/owner-skills.js');
   for(const id of ['publicTechnicalTools','publicCapabilities'])assert(page.includes(`id="${id}"`));
   assert.match(page,/meta\.kind === 'capability'/);
   assert.match(page,/meta\.visible===false/);
   assert.match(page,/project_keyword/);
-  assert.match(page,/document\.getElementById\('projectSearch'\)/);
+  assert.match(page,/location\.assign\('\/projects\.html\?' \+ new URLSearchParams\(\{q:keyword\}\)\)/);
+  assert.match(projects,/new URLSearchParams\(location\.search\)\.get\("q"\)/);
   assert.match(owner,/project_keyword/);
   assert.match(owner,/capability/);
 });
@@ -70,10 +72,10 @@ test('V50 keeps existing Gemini Studio AI routes and new project draft security 
   assert.match(owner,/owner-certifications\.js/);
 });
 test('V50 About Me remains editorial and editable within the existing Studio, without duplicating a page',()=>{
-  const home=read('public/index.html');
+  const profile=read('public/profile.html');
   const owner=read('public/owner.html');
-  assert.match(home,/id="aboutBioToggle"/);
-  assert.match(home,/id="aboutApproachHighlight"/);
+  assert.match(profile,/id="aboutBioToggle"/);
+  assert.match(profile,/id="aboutApproachHighlight"/);
   assert.match(owner,/owner-about\.js/);
   assert.match(owner,/id="panel-about"/);
 });

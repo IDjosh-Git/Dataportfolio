@@ -1,5 +1,16 @@
 # Portfolio release notes
 
+## V58.41.19 - Public page cleanup
+
+- Removed hidden sections copied from the original single-page portfolio. Each public route now contains its own content.
+- Skill cards open the Projects page with the selected search term. Home still loads the featured project and includes the video player.
+- The FAQ, case-study, account recovery, and admin routes remain available.
+
+## V58.41.18 — Public page loading
+
+- Cover the outgoing page during same-origin document navigation. The incoming loading screen uses a solid background that matches the public theme.
+- Keep in-page links and downloads outside the cover. Clear the cover when navigation is canceled or when a cached page is restored.
+
 ## V58.41.17 — Admin theme and keyboard corrections
 
 - Dark-mode error messages, review ratings, and destructive review actions now follow the admin theme. Native checkboxes and radio buttons inherit the admin color scheme.

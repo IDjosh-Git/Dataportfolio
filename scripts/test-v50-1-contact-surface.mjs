@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync('public/index.html','utf8');
+const html = fs.readFileSync('public/contact.html','utf8');
 const source = fs.readFileSync('styles/shared/portfolio-v47-responsive-experience.css','utf8');
 
 test('contact introduction is no longer wrapped in the old gradient CTA card', () => {

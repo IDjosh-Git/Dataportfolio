@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = f => fs.readFileSync(f,'utf8');
 const home=read('public/index.html');
+const contact=read('public/contact.html');
 const faq=read('public/questions.html');
 const chat=read('public/portfolio-chat.js');
 const qa=read('public/portfolio-qa.js');
@@ -46,20 +47,20 @@ test('YouTube retains published data and player while presenting one responsive 
 });
 
 test('Contact uses one form with preserved validation, status and fallback handling',()=>{
-  assert.equal((home.match(/id="contactForm"/g)||[]).length,1);
-  for(const id of ['contactName','contactEmail','contactSubject','contactMessage','contactSubmit','contactStatus','contactWebsite','contactCaptcha'])assert.match(home,new RegExp(`id="${id}"`));
-  assert.match(home,/class="v47-contact-layout"/);
-  assert.match(home,/data-profile-link="whatsapp"/);
-  assert.match(home,/data-profile-link="linkedin"/);
-  assert.doesNotMatch(home,/class="contact-brief-guide"/);
+  assert.equal((contact.match(/id="contactForm"/g)||[]).length,1);
+  for(const id of ['contactName','contactEmail','contactSubject','contactMessage','contactSubmit','contactStatus','contactWebsite','contactCaptcha'])assert.match(contact,new RegExp(`id="${id}"`));
+  assert.match(contact,/class="v47-contact-layout"/);
+  assert.match(contact,/data-profile-link="whatsapp"/);
+  assert.match(contact,/data-profile-link="linkedin"/);
+  assert.doesNotMatch(contact,/class="contact-brief-guide"/);
   assert.match(read('public/contact.js'),/fetch\('\/api\/contact'/);
   assert.match(read('public/contact.js'),/window\.location\.href=`mailto:/);
   assert.match(read('public/contact.js'),/window\.turnstile/);
 });
 
 test('Mobile floating AI avoids covering contact while an inline launcher remains available',()=>{
-  assert.match(home,/data-ai-open class="v47-contact-ai-link"/);
-  assert.match(home,/src="v47-contact-ai-guard\.js\?v=/);
+  assert.match(contact,/data-ai-open class="v47-contact-ai-link"/);
+  assert.match(contact,/src="v47-contact-ai-guard\.js\?v=/);
   const guard=read('public/v47-contact-ai-guard.js');
   assert.match(guard,/IntersectionObserver/);
   assert.match(guard,/v47-contact-ai-inline/);

@@ -46,3 +46,19 @@ html.page-ready .site-load-indicator .site-load-brand,
 html[data-studio-startup="ready"] .site-load-indicator .site-load-brand{opacity:0!important;visibility:hidden!important;transition:opacity .22s ease,visibility .22s ease!important}
 .site-load-indicator.is-complete .site-load-track,html.page-ready .site-load-indicator .site-load-track,html[data-studio-startup="ready"] .site-load-indicator .site-load-track{opacity:0!important;transition:opacity .2s ease}
 @media(prefers-reduced-motion:reduce){.site-load-indicator .site-load-brand-mark .site-load-josh-logo{animation:none!important;transform:none!important}.site-load-indicator .site-load-brand,.site-load-indicator .site-load-track{transition:none!important}.site-load-indicator .site-load-track i{animation:none!important}}
+
+/* Keep outgoing content covered until the next document takes over. */
+html[data-public-page] { --public-load-surface: #101820; }
+html[data-public-page][data-theme="light"] { --public-load-surface: #fafafa; }
+html[data-public-page].public-page-departing::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: var(--public-load-surface);
+}
+html[data-public-page]:not(.public-nav-ready) .site-load-indicator .site-load-brand {
+  background: var(--public-load-surface)!important;
+  backdrop-filter: none!important;
+  -webkit-backdrop-filter: none!important;
+}

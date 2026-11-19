@@ -6808,12 +6808,6 @@ html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .foote
 @media(max-width:700px){#profile .v57-profile-actions{display:grid;grid-template-columns:1fr}#profile .v57-profile-link{width:100%}#profile .v57-achievements-grid{grid-template-columns:1fr}#profile .v57-profile-section{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){#profile .v57-profile-link{transition:none}#profile .v57-profile-link:hover{transform:none}}
 
-/* V58 multi-page layout: all data nodes remain mounted for existing publishing scripts. */
-html[data-public-page="home"] #main-content > :not(#home):not(#featured-work):not(#youtube):not(#ai),
-html[data-public-page="profile"] #main-content > :not(#about):not(#what-i-do),
-html[data-public-page="projects"] #main-content > :not(#projects):not(.v58-page-intro),
-html[data-public-page="certifications"] #main-content > :not(#v50Credentials):not(.v58-page-intro),
-html[data-public-page="contact"] #main-content > :not(#contact):not(.v58-page-intro) {display:none!important}
 html[data-public-page="certifications"] #v50Credentials {display:block!important;max-width:1180px;margin:clamp(5rem,9vw,9rem) auto;padding:0 clamp(1.2rem,4vw,3rem)}
 html[data-public-page="certifications"] #v50CredentialsExtra {display:grid!important}
 html[data-public-page="certifications"] #v50CredentialsExtra[hidden] {display:grid!important}
