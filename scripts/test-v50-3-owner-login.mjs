@@ -38,7 +38,7 @@ test('V50.3 retains the split layout on desktop and readable mobile controls',()
   assert.match(style,/#authPanel #loginForm :is\(#loginEmail,#loginPassword\)\s*\{[^}]*font-size: 16px !important/s);
   assert.match(style,/@media \(max-width: 700px\)\s*\{[\s\S]*?#authPanel\.auth-panel/);
   assert.match(style,/#authPanel :is\(#loginPassword,#ownerSignIn,#togglePassword,#requestPasswordReset,\.owner-login-note a\):focus-visible/);
-  assert.equal(manifest.bundle_layers['portfolio-owner.css'].at(-1),'portfolio-v50-2-typography.css');
+  assert.deepEqual(manifest.bundle_layers['portfolio-owner.css'].slice(-5),['portfolio-v50-2-typography.css','portfolio-v58-40-4-premium-theme-selector.css','portfolio-v58-40-5-premium-admin-shell.css','portfolio-v58-40-6-premium-components.css','portfolio-v58-40-7-9-admin-experience.css']);
 });
 
 test('V50.3 keeps the unauthenticated admin panel hidden across theme overrides',()=>{

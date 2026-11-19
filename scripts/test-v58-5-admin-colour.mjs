@@ -4,11 +4,11 @@ import fs from 'node:fs';
 const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));
 const layer='portfolio-v58-5-admin-colour-system.css';
 const css=fs.readFileSync('styles/shared/'+layer,'utf8');
-test('admin colour contract belongs only to owner bundle and preserves typography last',()=>{
+test('admin colour contract belongs only to owner bundle and preserves typography before the premium admin overrides',()=>{
   for(const [name,layers] of Object.entries(manifest.bundle_layers)){
     assert.equal(layers.includes(layer),false,`${name}: contract must be appended once after structural skin`);
   }
-  assert.equal(manifest.bundle_layers['portfolio-owner.css'].at(-1),'portfolio-v50-2-typography.css');
+  assert.deepEqual(manifest.bundle_layers['portfolio-owner.css'].slice(-5),['portfolio-v50-2-typography.css','portfolio-v58-40-4-premium-theme-selector.css','portfolio-v58-40-5-premium-admin-shell.css','portfolio-v58-40-6-premium-components.css','portfolio-v58-40-7-9-admin-experience.css']);
   const bundle=fs.readFileSync('public/portfolio-owner.css','utf8');
   assert.equal((bundle.match(/--ad-kpi-blue:#2674c7/g)||[]).length,1);
   assert.ok(bundle.indexOf('.studio-kpi::before') < bundle.indexOf('--ad-kpi-blue:#2674c7'));

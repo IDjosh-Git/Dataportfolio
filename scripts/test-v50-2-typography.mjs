@@ -7,9 +7,10 @@ const css = fs.readFileSync(root,'utf8');
 const manifest = JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));
 
 const pages = ['index.html','owner.html','case-study.html','questions.html','reset-password.html'];
-test('V50.2 loads one shared typography contract last in all five CSS bundles',()=>{
+test('V50.2 loads one shared typography contract with explicit owner overrides',()=>{
   for (const [page,layers] of Object.entries(manifest.bundle_layers)) {
-    assert.equal(layers.at(-1),'portfolio-v50-2-typography.css',page);
+    if(page!=='portfolio-owner.css') assert.equal(layers.at(-1),'portfolio-v50-2-typography.css',page);
+    else assert.ok(layers.indexOf('portfolio-v50-2-typography.css') < layers.indexOf('portfolio-v58-40-4-premium-theme-selector.css'),'Owner typography precedes newer premium admin overrides');
     assert.equal(layers.filter(layer=>layer==='portfolio-v50-2-typography.css').length,1,page);
     assert.match(fs.readFileSync(`public/${page}`,'utf8'),/--type-display:/,page);
   }

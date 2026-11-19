@@ -10,7 +10,8 @@ test('V45 calm palette-aware background and soft borders load on every route',()
   for(const [page,layers] of Object.entries(manifest.bundle_layers)) {
     assert.ok(layers.includes('portfolio-v45-calm-surfaces.css'),`V45 layer retained for ${page}`);
     assert.ok(layers.includes('portfolio-v47-responsive-experience.css'),`V47 responsive layer retained for ${page}`);
-    assert.equal(layers.at(-1),'portfolio-v50-2-typography.css',`Shared typography must be final for ${page}`);
+    assert.equal(layers.filter(layer=>layer==='portfolio-v50-2-typography.css').length,1,`Shared typography must appear exactly once for ${page}`);
+    if(page!=='portfolio-owner.css') assert.equal(layers.at(-1),'portfolio-v50-2-typography.css',`Shared typography must be final for ${page}`);
     assert.ok(layers.includes(page==='portfolio-owner.css' ? 'portfolio-v49-ai-studio.css' : page==='portfolio-case.css' ? 'portfolio-v48-project-impact.css' : 'portfolio-v47-responsive-experience.css'),`Previous styling remains active for ${page}`);
     assert.ok(read(`public/${page}`).includes('--v45-soft-rule') || page==='portfolio-owner.css',page);
   }
