@@ -1563,3 +1563,10 @@ html[data-palette="monochrome"][data-theme="light"] .site-load-indicator{--load-
 @media(prefers-reduced-motion:reduce){
   html[data-palette="monochrome"] body :is(.project,.project-card,.service-card,.skill-card,.quick-card,.ai-launcher){transition:none!important;transform:none!important;}
 }
+
+main.reset-card {max-inline-size:calc(100% - 24px);box-sizing:border-box;overflow-wrap:anywhere;}
+main.reset-card :is(input,button) {box-sizing:border-box;max-width:100%;min-height:44px;}
+@media(max-width:520px) {
+  main.reset-card {padding:clamp(16px,5vw,26px)!important;}
+  main.reset-card input {font-size:16px!important;}
+}

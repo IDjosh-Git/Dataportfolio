@@ -1,5 +1,21 @@
 # Portfolio release notes
 
+## V58.41.27 - Admin and public responsive design
+
+- Refine section headings, guidance, cards, and action layouts across the remaining Studio editors.
+- Improve public collection spacing, credential grids, touch targets, forms, and short landscape menus.
+- Adjust case study, FAQ, and password reset layouts on small screens. Application scripts and form markup are unchanged.
+
+## V58.41.26 - Admin Homepage editor
+
+- Group the Homepage editor into Hero, Profile card, Featured project, and Quick stats with section links and responsive fields.
+- Keep the existing preview and independent save actions for homepage content and quick stats.
+
+## V58.41.25 - Admin Dashboard
+
+- Give the Dashboard one heading with clear project and skill actions, followed by a responsive metric grid.
+- Group recent projects and the featured case study, with workspace status and publishing diagnostics below.
+
 ## V58.41.24 - Loader reliability
 
 - Keep the public loader visible until readiness, including slow theme requests. Clean up completed loaders before a history restore.

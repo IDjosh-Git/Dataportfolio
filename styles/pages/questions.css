@@ -979,3 +979,12 @@ html[data-palette="monochrome"][data-theme="light"] .site-load-indicator{--load-
 @media(prefers-reduced-motion:reduce){
   html[data-palette="monochrome"] body :is(.project,.project-card,.service-card,.skill-card,.quick-card,.ai-launcher){transition:none!important;transform:none!important;}
 }
+
+body.qa-page #qaExplorer :is(.qa-toolbar,.qa-search-wrap,.qa-search-group) {min-width:0;}
+body.qa-page #qaExplorer .qa-hero h1 {text-wrap:balance;overflow-wrap:anywhere;}
+body.qa-page #qaExplorer .qa-search-group input {min-width:0;font-size:1rem;}
+body.qa-page #qaExplorer .qa-search-group button {min-height:44px;white-space:normal;}
+@media(max-width:450px) {
+  body.qa-page #qaExplorer .qa-search-group {display:flex;flex-wrap:wrap;gap:8px;}
+  body.qa-page #qaExplorer .qa-search-group input {flex:1 1 100%;}
+}

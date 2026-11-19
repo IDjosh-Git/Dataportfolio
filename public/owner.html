@@ -104,7 +104,7 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=c8264fc61265" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=d0204339fbf8" />
 
 <link rel="stylesheet" href="unified-glass-loader.css?v=f266f4e63af6" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
@@ -233,32 +233,42 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
           <h2>Dashboard overview</h2>
           <p>Your portfolio at a glance.</p>
         </header>
-        <div class="v4078-dashboard-utility" aria-label="Dashboard tools"><div><strong>Workspace shortcuts</strong><span>Jump to the content you need to manage.</span></div><div class="v4078-shortcut-row"><button type="button" data-admin-go="project">New project</button><button type="button" data-admin-go="manage">Project library</button><button type="button" data-admin-go="skills">Skills</button><button type="button" data-admin-go="settings">Settings</button></div></div>
-        <div class="studio-kpi-grid" aria-label="Portfolio metrics">
-          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">▦</span><span class="metric-label">Total projects</span><strong id="overviewAllProjects" class="metric-value" aria-live="polite">Loading</strong></article>
-          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">◈</span><span class="metric-label">Active skills</span><strong id="overviewActiveSkills" class="metric-value" aria-live="polite">Loading</strong></article>
-          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">↗</span><span class="metric-label">Homepage case study</span><strong class="metric-value" id="overviewCaseStudyStatus" aria-live="polite">Loading…</strong><small id="overviewCaseStudyLabel">Checking the published project selection</small></article>
-          <article class="studio-kpi"><span class="studio-kpi-icon" aria-hidden="true">★</span><span class="metric-label">Pending reviews</span><strong id="overviewPendingReviews" class="metric-value" aria-live="polite">Loading</strong></article>
+        <div class="dashboard-actions" role="group" aria-label="Dashboard actions">
+          <button type="button" class="btn btn-primary" data-admin-go="project">New project</button>
+          <button type="button" class="btn btn-secondary" id="studioNewSkill">New skill</button>
         </div>
-        <section id="publicSyncAudit" class="public-sync-audit" aria-labelledby="publicSyncTitle">
+        <div class="studio-kpi-grid" aria-label="Portfolio metrics">
+          <article class="studio-kpi"><span class="studio-kpi-icon" data-dashboard-icon="manage" aria-hidden="true"></span><span class="metric-label">Total projects</span><strong id="overviewAllProjects" class="metric-value" aria-live="polite">Loading</strong></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" data-dashboard-icon="skills" aria-hidden="true"></span><span class="metric-label">Active skills</span><strong id="overviewActiveSkills" class="metric-value" aria-live="polite">Loading</strong></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" data-dashboard-icon="homepage" aria-hidden="true"></span><span class="metric-label">Homepage case study</span><strong class="metric-value" id="overviewCaseStudyStatus" aria-live="polite">Loading…</strong><small id="overviewCaseStudyLabel">Checking the published project selection</small></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" data-dashboard-icon="reviews" aria-hidden="true"></span><span class="metric-label">Pending reviews</span><strong id="overviewPendingReviews" class="metric-value" aria-live="polite">Loading</strong></article>
+        </div>
+        <div class="dashboard-work-grid">
+          <section class="dashboard-recent" aria-labelledby="dashboardRecentHeading">
+            <div class="dashboard-section-heading">
+              <h3 id="dashboardRecentHeading">Recent projects</h3>
+              <button class="btn btn-secondary" type="button" data-admin-go="manage">Project library</button>
+            </div>
+            <div id="overviewRecentProjects" class="admin-recent-projects" aria-live="polite">Projects are being loaded…</div>
+          </section>
+          <section class="overview-case-study" aria-labelledby="overviewCaseStudyHeading">
+            <div class="overview-case-heading"><div><h3 id="overviewCaseStudyHeading">Featured case study</h3><p id="overviewCaseStudyMode">Loading homepage selection…</p></div></div>
+            <p id="overviewCaseStudyDescription" role="status" aria-live="polite">Checking published projects…</p>
+            <div class="owner-homepage-actions"><a id="overviewCaseStudyPublicLink" class="btn btn-secondary" href="/#featured-work" target="_self">View public spotlight →</a><button class="btn btn-secondary" type="button" data-admin-go="homepage">Edit homepage feature</button></div>
+          </section>
+        </div>
+        <div class="studio-workspace-strip"><span>Workspace status</span><span id="studioConnection" class="studio-status" role="status">Verifying owner session…</span><span id="studioDeployStatus" class="studio-status" role="status">Checking server route…</span></div>
+        <details class="ad-health-disclosure">
+          <summary>Check publishing integrity</summary>
+          <section id="publicSyncAudit" class="public-sync-audit" aria-labelledby="publicSyncTitle">
           <div class="public-sync-heading"><div><span class="eyebrow">PUBLISHING INTEGRITY</span><h3 id="publicSyncTitle">Admin to public data audit</h3><p>Checks public data visibility.</p></div>
           <button type="button" id="publicSyncCheck" class="btn btn-secondary">Check public feeds</button></div>
           <p id="publicSyncStatus" role="status" aria-live="polite">Check whether updates are visible to visitors.</p>
           <p class="public-audit-explain">Feed errors affect visitors; sign-in errors affect access. This check does not publish.</p>
           <ul id="publicSyncResults" class="public-sync-results" aria-label="Publication checks"></ul>
           <p class="public-sync-note">If the site looks outdated, deploy and refresh.</p>
-        </section>
-        <section class="overview-case-study" aria-labelledby="overviewCaseStudyHeading"><div class="overview-case-heading"><div><h3 id="overviewCaseStudyHeading">Featured case study</h3><p id="overviewCaseStudyMode">Loading homepage selection…</p></div><button class="btn btn-secondary" type="button" data-admin-go="homepage">Edit homepage feature</button></div><p id="overviewCaseStudyDescription" role="status" aria-live="polite">Checking published projects…</p><div class="owner-homepage-actions"><a id="overviewCaseStudyPublicLink" class="btn btn-secondary" href="/#featured-work" target="_self">View public spotlight →</a><button class="btn btn-secondary" type="button" data-admin-go="manage">Manage projects</button></div><small>Shows the homepage feature, not visitor analytics.</small></section>
-        <div class="studio-command-bar" role="group" aria-label="Quick workspace actions">
-          <span class="studio-command-title">QUICK ACTIONS</span>
-          <button type="button" class="btn btn-primary" data-admin-go="project">＋ New project</button>
-          <button type="button" class="btn btn-secondary" id="studioNewSkill">＋ New skill</button>
-        </div>
-        <div class="studio-workspace-strip"><span>Workspace status</span><span id="studioConnection" class="studio-status" role="status">Verifying owner session…</span><span id="studioDeployStatus" class="studio-status" role="status">Checking server route…</span></div>
-        <div class="admin-overview-foot">
-          <div><span class="eyebrow">RECENT PROJECT ACTIVITY</span><h3>Recently updated work</h3><div id="overviewRecentProjects" class="admin-recent-projects" aria-live="polite">Projects are being loaded…</div></div>
-          <aside class="admin-overview-tip"><span class="eyebrow">PUBLISHING WORKFLOW</span><h3>Publish with confidence.</h3><p>Keep your projects accurate and current.</p></aside>
-        </div>
+          </section>
+        </details>
       </section>
 
       <section class="tab-page" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" data-page="profile">
@@ -403,25 +413,36 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
 
       <section class="tab-page owner-homepage-editor" id="panel-homepage" role="tabpanel" aria-labelledby="tab-homepage" tabindex="0" data-page="homepage" hidden>
         <div class="admin-section-heading"><span class="eyebrow">PUBLIC HOMEPAGE</span><h2>Homepage editor</h2><p>Edit your hero, featured work and quick stats.</p></div>
+        <nav class="homepage-section-nav" aria-label="Homepage editor sections">
+          <a href="#homeEditorHero">Hero</a>
+          <a href="#homeEditorProfile">Profile card</a>
+          <a href="#homeEditorFeatured">Featured project</a>
+          <a href="#homeEditorStats">Quick stats</a>
+        </nav>
         <form id="homepageEditorForm" class="owner-form owner-homepage-copy" autocomplete="off">
-          <label class="full-width"><span>Hero headline · first line</span><input name="hero.title" maxlength="160" required /></label>
-          <label class="full-width"><span>Hero headline · highlighted line</span><input name="hero.highlight" maxlength="160" required /></label>
+          <section class="homepage-editor-section" id="homeEditorHero" aria-labelledby="homeEditorHeroHeading" tabindex="-1">
+            <header class="homepage-editor-section-heading">
+              <h3 id="homeEditorHeroHeading">Hero</h3>
+              <p>Edit the opening headline, introduction, and buttons visitors see first.</p>
+            </header>
+            <div class="homepage-editor-fields">
+          <label><span>Hero headline · first line</span><input name="hero.title" maxlength="160" required /></label>
+          <label><span>Hero headline · highlighted line</span><input name="hero.highlight" maxlength="160" required /></label>
           <label class="full-width"><span>Optional introduction override</span><textarea name="hero.subtitle" rows="4" maxlength="1200" aria-describedby="homeIntroHint homeIntroEffective"></textarea><small id="homeIntroHint">This is an optional override, not a missing field. Leave empty to use your Public Profile biography.</small></label>
           <div class="home-intro-effective" id="homeIntroEffective" role="note"><div class="home-intro-effective-heading"><strong id="homeIntroSource">Current public introduction · checking published profile…</strong><button type="button" id="homeIntroCopy" class="home-intro-copy" title="Copy effective introduction to editor">Use this wording</button></div><p id="homeIntroEffectiveText">Sign in to view the published introduction.</p><small>Preview only; no changes are published.</small></div>
-          <div class="owner-homepage-grid">
             <label><span>Projects button label</span><input name="hero.workButton" required maxlength="80" /></label>
             <label><span>Contact button label</span><input name="hero.contactButton" required maxlength="80" /></label>
-          </div>
-          <section class="owner-homeprofile-editor full-width" aria-labelledby="homeProfileCardHeading">
-            <div class="owner-homeprofile-heading">
+            </div>
+          </section>
+          <section class="homepage-editor-section" id="homeEditorProfile" aria-labelledby="homeProfileCardHeading" tabindex="-1">
+            <header class="homepage-editor-section-heading homepage-editor-section-heading--action">
               <div>
-                <span class="eyebrow">HOME PROFILE CARD</span>
-                <h3 id="homeProfileCardHeading">The face behind the work</h3>
+                <h3 id="homeProfileCardHeading">Profile card</h3>
                 <p>Edit card labels here; edit your title in Public Profile.</p>
               </div>
               <button class="btn btn-secondary" type="button" id="homeGoToProfilePhoto">Change profile photo ↗</button>
-            </div>
-            <div class="owner-homeprofile-grid">
+            </header>
+            <div class="homepage-editor-fields">
               <label><span>Name on homepage card</span><input name="homepage.profileName" maxlength="120" placeholder="Use name from Public Profile" autocomplete="off" /></label>
               <p class="owner-profile-source-note"><strong>Professional title</strong><span>Edit this title in <em>Public Profile</em>.</span></p>
               <label class="full-width"><span>Supporting line beneath the profile</span><select name="homepage.profileSupportingMode" id="homeProfileFactMode" aria-describedby="homeProfileFactHelp"><option value="auto">Automatic · use verified profile details</option><option value="custom">Custom · enter your own line</option><option value="hidden">Hidden · remove the line</option></select><small id="homeProfileFactHelp">Choose the text shown on your homepage profile card.</small></label>
@@ -433,16 +454,20 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
               <label><span>Photo fallback caption</span><input name="homepage.profileFallback" maxlength="140" placeholder="Data analyst · Power BI developer" autocomplete="off" /></label>
               <label><span>Small image watermark</span><input name="homepage.profileWatermark" maxlength="80" placeholder="IJ / PORTFOLIO" autocomplete="off" /></label>
             </div>
-            <small class="owner-homeprofile-note">Photo and professional title: Public Profile. Other labels: Homepage.</small>
           </section>
-          <label class="full-width"><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Feature first published project (stable default)</option><option value="__weekly__">Rotate published projects weekly</option></select><small id="homeFeaturedHint">Select a published project for best results. Rotation is optional.</small></label>
-          <label class="full-width"><span>Showcase visibility</span><select name="homepage.featuredVisible"><option value="show">Show featured project</option><option value="hide">Hide Spotlight until ready</option></select></label>
+          <section class="homepage-editor-section" id="homeEditorFeatured" aria-labelledby="homeEditorFeaturedHeading" tabindex="-1">
+            <header class="homepage-editor-section-heading"><h3 id="homeEditorFeaturedHeading">Featured project</h3><p>Choose the published case study to highlight, or set up weekly rotation.</p></header>
+            <div class="homepage-editor-fields">
+              <label><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Feature first published project (stable default)</option><option value="__weekly__">Rotate published projects weekly</option></select><small id="homeFeaturedHint">Select a published project for best results. Rotation is optional.</small></label>
+              <label><span>Showcase visibility</span><select name="homepage.featuredVisible"><option value="show">Show featured project</option><option value="hide">Hide Spotlight until ready</option></select></label>
+            </div>
+          </section>
           <p class="admin-save-scope">Saves hero, profile card and featured project. Quick stats save separately.</p><div class="owner-homepage-actions"><span id="homeDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved homepage changes</span><button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button><button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button></div>
           <p id="homeEditorStatus" class="owner-homepage-status" role="status" aria-live="polite">Sign in to load homepage settings.</p>
           <section class="owner-homepage-preview" aria-label="Draft homepage preview" id="homeDraftPreview" hidden><span class="eyebrow">UNPUBLISHED DRAFT PREVIEW</span><h3 id="homePreviewTitle"></h3><p id="homePreviewIntro"></p><div class="owner-homepage-preview-actions"><span id="homePreviewProjects"></span><span id="homePreviewContact"></span></div><p id="homePreviewFeature"></p><div class="owner-homeprofile-draft"><span>PROFILE CARD PREVIEW</span><strong id="homePreviewProfileName"></strong><p id="homePreviewProfileTitle"></p><small id="homePreviewProfileLocation"></small><small id="homePreviewProfileFact"></small><span id="homePreviewProfileLink"></span></div></section>
         </form>
-        <section class="owner-home-stats" aria-labelledby="adminHomeStatsTitle">
-          <div class="owner-home-stats-heading"><div><span class="eyebrow">PUBLIC HOMEPAGE</span><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Edit the public homepage stats.</p></div></div>
+        <section class="homepage-editor-section" id="homeEditorStats" aria-labelledby="adminHomeStatsTitle" tabindex="-1">
+          <header class="homepage-editor-section-heading"><h3 id="adminHomeStatsTitle">Quick stats</h3></header>
           <p class="admin-save-scope">Saves quick stats only. Experience comes from Public Profile.</p><form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
             <div class="owner-stats-grid">
               <fieldset class="owner-stat-edit"><legend>Statistic 01</legend><label>Value <input name="value0" value="12" maxlength="24" required autocomplete="off" aria-label="First statistic value"></label><label>Label <input name="label0" value="Published projects" maxlength="64" required autocomplete="off" aria-label="First statistic label"></label></fieldset>
@@ -675,7 +700,7 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
     </section>
   </main>
 
-<script src="admin-v52-unified.js?v=c75b89652aa3"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=9a79309ef897"></script>
+<script src="admin-v52-unified.js?v=c75b89652aa3"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=4a181224d6d9"></script>
   <script src="admin-workspace-health.js?v=932ffe7ad20a"></script>
   <script src="admin-experience.js?v=1bb3407771bf" defer></script>
   <script src="admin-navigation-2026.js?v=3377964a6b95" defer></script>

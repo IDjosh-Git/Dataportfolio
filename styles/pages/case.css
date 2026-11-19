@@ -1295,3 +1295,14 @@ html[data-palette="monochrome"][data-theme="light"] .site-load-indicator{--load-
 .project-narrative-formatted ul, #caseDescription ul, #projectPreviewDescription ul {padding-left:1.5em;margin:.4em 0 1.1em;}
 .project-narrative-formatted li, #caseDescription li, #projectPreviewDescription li {margin:.3em 0;}
 .project-narrative-formatted strong, #caseDescription strong, #projectPreviewDescription strong {font-weight:750;}
+
+#caseMain :is(.case-content-grid,.case-story,.case-hero-content,.case-section) {min-width:0;overflow-wrap:anywhere;}
+#caseMain .case-hero-content #caseTitle {text-wrap:balance;overflow-wrap:anywhere;}
+#caseMain :is(.case-hero-actions,.case-file-links) {flex-wrap:wrap;}
+#caseMain .case-hero-actions a {min-height:44px;max-width:100%;white-space:normal;}
+#caseMain .case-sidebar nav a {max-width:100%;overflow-wrap:anywhere;}
+@media(max-width:600px) {
+  html[data-theme][data-palette] #caseMain .case-hero-content {padding-inline:clamp(14px,5vw,26px)!important;}
+  #caseMain .case-hero-actions a {flex:1 1 11rem;justify-content:center;}
+  #caseMain .case-section {min-inline-size:0;}
+}

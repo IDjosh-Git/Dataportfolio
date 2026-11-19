@@ -13,7 +13,47 @@ test('dashboard shortcuts still work when a data refresh replaces their content'
  const ui=await studio(),w=ui.w;let navigations=0;w.document.querySelector('#adminTabList [data-tab="manage"]').addEventListener('click',()=>navigations++);w.eval(read('admin-studio.js'));
  const replacement=w.document.createElement('button');replacement.dataset.adminGo='manage';replacement.innerHTML='<span>Manage projects</span>';w.document.getElementById('panel-overview').append(replacement);replacement.querySelector('span').click();assert.equal(navigations,1);w.close();
 });
-test('redesign composes all twelve management pages without replacing bound controls',async()=>{const ui=await studio();assert.equal(ui.w.document.querySelectorAll('.ad-page-heading').length,12);assert.equal(ui.w.document.querySelectorAll('.ad-page-guide').length,12);for(const original of ui.controls)assert(original.isConnected,original.id||original.textContent);const ids=[...ui.w.document.querySelectorAll('[id]')].map(n=>n.id);assert.equal(new Set(ids).size,ids.length);ui.w.close();});
+test('redesign composes all twelve management pages without replacing bound controls',async()=>{const ui=await studio();assert.equal(ui.w.document.querySelectorAll('.ad-page-heading').length,12);assert.equal(ui.w.document.querySelectorAll('.ad-page-guide').length,10);for(const original of ui.controls)assert(original.isConnected,original.id||original.textContent);const ids=[...ui.w.document.querySelectorAll('[id]')].map(n=>n.id);assert.equal(new Set(ids).size,ids.length);ui.w.close();});
+test('Homepage section links resolve and edits retain their separate save forms',async()=>{
+ const {w}=await studio();
+ try {
+  const panel=w.document.getElementById('panel-homepage');
+  const ids=[...panel.querySelectorAll('.homepage-section-nav a')].map(link=>link.hash.slice(1));
+  assert.deepEqual(ids,['homeEditorHero','homeEditorProfile','homeEditorFeatured','homeEditorStats']);
+  assert.deepEqual(ids.map(id=>panel.querySelector('#'+id)?.querySelector('h3')?.textContent),[
+   'Hero','Profile card','Featured project','Quick stats'
+  ]);
+  for(const id of ['homeEditorHero','homeEditorProfile','homeEditorFeatured']) {
+   const fields=[...panel.querySelector('#'+id).querySelectorAll('input,select,textarea')];
+   assert(fields.length>0);
+   assert(fields.every(field=>field.form.id==='homepageEditorForm'));
+  }
+  assert.equal(panel.querySelector('#homeSaveBtn').form.id,'homepageEditorForm');
+  assert.equal(panel.querySelector('#saveHomepageStats').form.id,'homepageStatsForm');
+ } finally {
+  w.close();
+ }
+});
+test('Dashboard prioritizes actions and metrics ahead of projects and diagnostics',async()=>{
+ const {w}=await studio();
+ try {
+  const panel=w.document.getElementById('panel-overview');
+  assert.equal(panel.querySelector('.ad-page-heading h2').textContent,'Dashboard');
+  assert(panel.querySelector('.ad-page-heading [data-admin-go="project"]'));
+  assert(panel.querySelector('.ad-page-heading #studioNewSkill'));
+  assert.equal(panel.querySelectorAll('.studio-kpi-icon svg').length,4);
+  const body=panel.querySelector('.ad-page-body');
+  const sections=[...body.children].filter(element=>!element.classList.contains('ad-legacy-heading'));
+  assert.deepEqual(sections.map(element=>element.className),[
+   'studio-kpi-grid','dashboard-work-grid','studio-workspace-strip','ad-health-disclosure'
+  ]);
+  assert(panel.querySelector('.dashboard-work-grid #overviewRecentProjects'));
+  assert(panel.querySelector('.dashboard-work-grid #overviewCaseStudyDescription'));
+  assert.equal(panel.querySelector('.ad-health-disclosure').open,false);
+ } finally {
+  w.close();
+ }
+});
 test('identity and writing forms gain distinct field groups while retaining form ownership',async()=>{const ui=await studio();assert.equal(ui.w.document.querySelectorAll('#profileForm .ad-editor-card').length,3);for(const id of ['profileName','shortBio','publicEmail','experienceStartDate'])assert.equal(ui.w.document.getElementById(id).form.id,'profileForm');assert.equal(ui.w.document.getElementById('aboutBioEditor').form.id,'aboutEditorForm');assert.equal(ui.w.document.querySelector('.ad-ai-workspace').open,false);assert(ui.w.document.querySelector('.ad-ai-workspace #aiDraftFiles'));ui.w.close();});
 test('admin appearance uses one icon-only toggle and does not alter public theme',async()=>{const ui=await studio();const before=ui.w.document.documentElement.dataset.theme;const icon=ui.w.document.getElementById('adminModeIcon');assert.ok(icon);assert.equal(ui.w.document.querySelector('.ad-studio-mode'),null);const initialMode=ui.w.document.documentElement.dataset.adminMode;assert.ok(['light','dark'].includes(initialMode));icon.click();assert.equal(ui.w.document.documentElement.dataset.theme,before);assert.equal(ui.w.document.documentElement.dataset.adminMode,initialMode==='dark'?'light':'dark');icon.click();assert.equal(ui.w.document.documentElement.dataset.adminMode,initialMode);ui.w.close();});
 test('library search and visibility filters act on real project identities',async()=>{const ui=await studio(),w=ui.w;w.portfolioProjectsSnapshot=[{id:'a',is_published:true},{id:'b',is_published:false}];const list=w.document.getElementById('adminProjects');list.innerHTML='<article class="manage-card">Sales dashboard<button data-edit-project="a">Edit</button></article><article class="manage-card">Private analysis<button data-edit-project="b">Edit</button></article>';await new Promise(r=>setTimeout(r,0));const filter=w.document.getElementById('adProjectVisibility');filter.value='draft';filter.dispatchEvent(new w.Event('change'));assert.equal(list.children[0].hidden,true);assert.equal(list.children[1].hidden,false);const search=w.document.getElementById('adProjectSearch');search.value='missing';search.dispatchEvent(new w.Event('input'));assert.equal(w.document.getElementById('adProjectCount').textContent,'0 of 2 projects');assert.equal(w.document.querySelector('.ad-empty-state').hidden,false);w.close();});
