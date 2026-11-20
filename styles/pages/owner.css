@@ -3970,7 +3970,7 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #pan
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-homepage .homepage-section-nav a:hover {
   border-color:var(--ad-accent);background:var(--ad-accent-soft);color:var(--ad-accent)!important;
 }
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #homepageEditorForm {
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #homepageEditorForm:not([hidden]) {
   display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:24px;
 }
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-homepage .homepage-editor-section {

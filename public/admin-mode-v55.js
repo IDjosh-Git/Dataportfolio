@@ -7,7 +7,7 @@
   try { mode = localStorage.getItem(key) === 'light' ? 'light' : 'dark'; } catch (_) {}
   function render() {
     document.documentElement.dataset.adminMode = mode;
-    button.querySelector('.admin-mode-glyph').textContent = mode === 'dark' ? '☀' : '☾';
+    button.dataset.mode = mode;
     const next = mode === 'dark' ? 'light' : 'dark';
     button.setAttribute('aria-label', `Switch admin to ${next} mode`);
     button.title = `Switch admin to ${next} mode`;

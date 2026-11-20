@@ -14,25 +14,65 @@ test('dashboard shortcuts still work when a data refresh replaces their content'
  const replacement=w.document.createElement('button');replacement.dataset.adminGo='manage';replacement.innerHTML='<span>Manage projects</span>';w.document.getElementById('panel-overview').append(replacement);replacement.querySelector('span').click();assert.equal(navigations,1);w.close();
 });
 test('redesign composes all twelve management pages without replacing bound controls',async()=>{const ui=await studio();assert.equal(ui.w.document.querySelectorAll('.ad-page-heading').length,12);assert.equal(ui.w.document.querySelectorAll('.ad-page-guide').length,10);for(const original of ui.controls)assert(original.isConnected,original.id||original.textContent);const ids=[...ui.w.document.querySelectorAll('[id]')].map(n=>n.id);assert.equal(new Set(ids).size,ids.length);ui.w.close();});
-test('Homepage section links resolve and edits retain their separate save forms',async()=>{
+test('Homepage sections open as focused pages and retain their save forms',async()=>{
  const {w}=await studio();
  try {
+  w.eval(read('owner-homepage-editor.js'));
   const panel=w.document.getElementById('panel-homepage');
-  const ids=[...panel.querySelectorAll('.homepage-section-nav a')].map(link=>link.hash.slice(1));
-  assert.deepEqual(ids,['homeEditorHero','homeEditorProfile','homeEditorFeatured','homeEditorStats']);
-  assert.deepEqual(ids.map(id=>panel.querySelector('#'+id)?.querySelector('h3')?.textContent),[
-   'Hero','Profile card','Featured project','Quick stats'
-  ]);
-  for(const id of ['homeEditorHero','homeEditorProfile','homeEditorFeatured']) {
-   const fields=[...panel.querySelector('#'+id).querySelectorAll('input,select,textarea')];
-   assert(fields.length>0);
-   assert(fields.every(field=>field.form.id==='homepageEditorForm'));
+  panel.hidden=false;
+  const overview=panel.querySelector('#homepageEditorOverview');
+  const page=panel.querySelector('#homeEditorPage');
+  const form=panel.querySelector('#homepageEditorForm');
+  const buttons=[...overview.querySelectorAll('[data-homepage-section]')];
+  const tabs=[...page.querySelectorAll('[data-homepage-tab]')];
+  assert.deepEqual(buttons.map(button=>button.dataset.homepageSection),['hero','profile','featured','stats']);
+  assert.deepEqual(tabs.map(tab=>tab.dataset.homepageTab),['hero','profile','featured','stats']);
+  assert.equal(overview.hidden,false);
+  assert.equal(page.hidden,true);
+  const titles={hero:'Hero',profile:'Profile card',featured:'Featured project',stats:'Quick stats'};
+  for(const button of buttons) {
+   button.click();
+   const section=panel.querySelector(`[data-homepage-editor="${button.dataset.homepageSection}"]`);
+   const selectedTab=tabs.find(tab=>tab.dataset.homepageTab===button.dataset.homepageSection);
+   assert.equal(page.hidden,false);
+   assert.equal(panel.querySelector('#homeEditorPageTitle').textContent,titles[button.dataset.homepageSection]);
+   assert.equal(selectedTab.getAttribute('aria-pressed'),'true');
+   assert.equal(tabs.filter(tab=>tab.getAttribute('aria-pressed')==='true').length,1);
+   assert.equal(button.getAttribute('aria-current'),'page');
+   assert.equal(buttons.filter(item=>item.dataset.selected==='true').length,1);
+   assert.equal(section.hidden,false);
+   assert.equal([...panel.querySelectorAll('[data-homepage-editor]')].filter(item=>!item.hidden).length,1);
+   if(button.dataset.homepageSection==='stats') {
+    assert.equal(form.hidden,true);
+    assert.equal(panel.querySelector('#homepageStatsForm').closest('#homeEditorStats'),section);
+    assert.equal(panel.querySelector('#saveHomepageStats').form.id,'homepageStatsForm');
+   } else {
+    assert.equal(form.hidden,false);
+    const fields=[...section.querySelectorAll('input,select,textarea')];
+    assert(fields.length>0);
+    assert(fields.every(field=>field.form.id==='homepageEditorForm'));
+   }
+   panel.querySelector('[data-homepage-back]').click();
+   assert.equal(overview.hidden,false);
+   assert.equal(page.hidden,true);
+   assert.equal(button.getAttribute('aria-current'),'page');
   }
+  tabs.find(tab=>tab.dataset.homepageTab==='featured').click();
+  assert.equal(panel.querySelector('[data-homepage-editor="featured"]').hidden,false);
+  assert.equal(panel.querySelector('[data-homepage-editor="hero"]').hidden,true);
+  assert.equal(tabs.find(tab=>tab.dataset.homepageTab==='featured').getAttribute('aria-pressed'),'true');
+  panel.querySelector('[data-homepage-back]').click();
+  assert.equal(w.document.activeElement,buttons.find(button=>button.dataset.homepageSection==='featured'));
   assert.equal(panel.querySelector('#homeSaveBtn').form.id,'homepageEditorForm');
-  assert.equal(panel.querySelector('#saveHomepageStats').form.id,'homepageStatsForm');
  } finally {
   w.close();
  }
+});
+test('Homepage focused editors remain hidden when the legacy form layout applies',()=>{
+ const css=read('portfolio-owner.css');
+ assert.match(css,/#homepageEditorForm:not\(\[hidden\]\)\{display:grid!important/);
+ assert.match(css,/\.homepage-editor-tab\[aria-pressed="true"\]/);
+ assert.match(css,/\.homepage-editor-shortcut\[data-selected="true"\]/);
 });
 test('Dashboard prioritizes actions and metrics ahead of projects and diagnostics',async()=>{
  const {w}=await studio();
