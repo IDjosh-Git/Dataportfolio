@@ -5,7 +5,6 @@
   const toggle = hero?.querySelector('[data-home-motion-toggle]');
   if (!hero || !toggle) return;
   const root = document.documentElement;
-  const label = toggle.querySelector('[data-home-motion-label]');
   const scene = hero.querySelector('.home-kinetic-scene');
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia?.('(hover: hover) and (pointer: fine)');
@@ -16,7 +15,6 @@
     toggle.setAttribute('aria-pressed', String(paused));
     toggle.setAttribute('aria-label', paused ? 'Resume homepage animations' : 'Pause homepage animations');
     toggle.title = paused ? 'Resume motion' : 'Pause motion';
-    if (label) label.textContent = paused ? 'Motion paused' : 'Motion on';
     if (paused && scene) { scene.style.removeProperty('--home-pan-x'); scene.style.removeProperty('--home-pan-y'); }
     window.dispatchEvent(new Event('home-motion-statechange'));
   };
