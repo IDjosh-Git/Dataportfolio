@@ -16,3 +16,5 @@ __pycache__/
 *.log
 # Offline Playwright review scripts are development-only.
 scripts/visual_*.py
+browser-tests/
+reports/
