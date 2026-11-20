@@ -3,7 +3,7 @@
   'use strict';
   const SCHEMA = [
     { id:'hero', name:'Homepage hero', hint:'The first heading visitors see. Leave the short introduction empty to use the Professional Bio excerpt from Profile.', fields:[
-      {name:'label', label:'Small label', max:110, fallback:'ANALYTICS PORTFOLIO'},
+      {name:'label', label:'Homepage label', max:110, fallback:'ANALYTICS PORTFOLIO'},
       {name:'title', label:'Main headline', max:160, fallback:'Making data make sense.'},
       {name:'highlight', label:'Highlighted second line', max:160, fallback:'Building better decisions.'},
       {name:'subtitle', label:'Hero subheading / short introduction (optional override)', max:1200, fallback:''}
@@ -186,7 +186,6 @@
       const elements = document.querySelectorAll('[data-site-copy="' + key + '"]');
       if (!elements.length) continue;
       let value = typeof copy[key] === 'string' ? copy[key].trim() : '';
-      if (key === 'hero.label') value = 'ANALYTICS PORTFOLIO';
       if (key === 'youtube.label' && !value) value = [profile.name, 'YOUTUBE'].filter(x=>typeof x==='string'&&x.trim()).join(' · ').toUpperCase();
       if (group.id === 'about' && field.name === 'title') value = (profile.about_title || '').trim();
       if (group.id === 'about' && field.name === 'subtitle') value = (profile.about_intro || '').trim();
