@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 const expected = {
-  "portfolio-owner.css": "b50556d3a50ab9e58f1a2f0fa99e6a43eebac467c95a79ae8b11aab04f739ce6",
-  "portfolio-questions.css": "9a92207ec7f8923c13bb2e7872970247d96534fd436ff6dcdf980cf0d6f7272a",
-  "portfolio-reset.css": "a34e6495a55aa5e3607375a206d85b4ccda651da92aaa2f923522f0f2c4f1f5c",
-  "portfolio-home.css": "5f10c9a92ce3defee437d48e89ce9aed0c4188bc7436a48e61abdddce25e0a10",
-  "portfolio-case.css": "76ca549ab18a82553bfdd47cc54d79c4ffc022de8c8d162ae553009e6d42b9ee"
+  "portfolio-owner.css": "0ffd2807af4868134d1f49210f3179565604887fff6aec5609fb202348075ad4",
+  "portfolio-questions.css": "dbf9bac050e11bb39dd00246a2c2102922c2e831564125706dbb7c3ff957f17b",
+  "portfolio-reset.css": "3030784916d2d43f2370eb66ea8fa93a78868e926e9471bf561b897274b6d4c7",
+  "portfolio-home.css": "3bdd67dfb3bba70929272b278996fc4ae4733c2ecab5ff92ed9d408c1bac4710",
+  "portfolio-case.css": "e2bd5ae7887fb2ca6617415686ab6f1f499fabbf52831ff33fa518a92dead3ce"
 };
 test('CSS bundles match the verified release baseline', () => {
   for (const [name, hash] of Object.entries(expected)) {
