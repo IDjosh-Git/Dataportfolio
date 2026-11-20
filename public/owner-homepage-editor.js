@@ -11,37 +11,6 @@
  const introText=document.getElementById('homeIntroEffectiveText');
  const introSource=document.getElementById('homeIntroSource');
  const introCopy=document.getElementById('homeIntroCopy');
- const homepageOverview=document.getElementById('homepageEditorOverview');
- const homepagePage=document.getElementById('homeEditorPage');
- const homepageStatsPage=document.getElementById('homeEditorStats');
- const homepagePageTitle=document.getElementById('homeEditorPageTitle');
- const homepagePageDescription=document.getElementById('homeEditorPageDescription');
- const homepageEditors=[...document.querySelectorAll('[data-homepage-editor]')];
- const homepageSections={
-   hero:{title:'Hero',description:'Edit the opening headline, introduction, and buttons visitors see first.'},
-   profile:{title:'Profile card',description:'Adjust the name, supporting line, location, and labels shown beside your homepage introduction.'},
-   featured:{title:'Featured project',description:'Choose the published case study visitors see, or set up weekly rotation.'},
-   stats:{title:'Quick stats',description:'Manage the three metrics shown on your homepage.'}
- };
- let lastHomepageShortcut=null;
- function showHomepageSection(name,focusTarget=null){
-   const overview=name==='overview';
-   if(!overview&&!homepageSections[name])return;
-   if(homepageOverview)homepageOverview.hidden=!overview;
-   if(homepagePage)homepagePage.hidden=overview;
-   if(form)form.hidden=overview||name==='stats';
-   if(homepageStatsPage)homepageStatsPage.hidden=name!=='stats';
-   for(const section of homepageEditors)section.hidden=section.dataset.homepageEditor!==name;
-   if(!overview){
-     homepagePageTitle.textContent=homepageSections[name].title;
-     homepagePageDescription.textContent=homepageSections[name].description;
-   }
-   const panel=document.getElementById('panel-homepage');
-   const pageHeading=panel?.querySelector(':scope > .ad-page-heading');
-   if(pageHeading)pageHeading.hidden=!overview;
-   panel?.classList.toggle('is-editing-homepage-section',!overview);
-   (focusTarget||(overview?lastHomepageShortcut:homepagePageTitle))?.focus();
- }
  function effectiveIntroduction(override='') {
    return window.PortfolioHeroIntro?.resolve(override,lastProfile?.short_bio) ||
      override || 'I build Power BI dashboards, semantic models and DAX measures that turn complex data into clear decisions.';
@@ -57,8 +26,6 @@
  }
  function showDirty(){
    if(badge){badge.textContent=busy?'Saving homepage…':dirty?'Unsaved homepage changes':'Homepage is up to date';badge.dataset.state=busy?'saving':dirty?'dirty':'saved';}
-   const overviewStatus=document.getElementById('homeOverviewStatus');
-   if(overviewStatus)overviewStatus.textContent=busy?'Saving homepage…':dirty?'Unsaved homepage changes':'Homepage is up to date';
  }
  const profileKeys = ['homepage.profileName','homepage.profileLocation',
   'homepage.profileEyebrow','homepage.profileLink','homepage.profileFallback','homepage.profileWatermark',
@@ -74,7 +41,7 @@
   ...Object.fromEntries(profileKeys.map(key=>[key,key==='homepage.profileSupportingMode'?'auto':'']))
  };
  let loaded=false,busy=false,dirty=false,initial={},projects=[],lastProfile=null;
- function tell(message,error=false){status.textContent=message;status.dataset.error=String(error);const overviewStatus=document.getElementById('homeOverviewStatus');if(overviewStatus)overviewStatus.textContent=message;}
+ function tell(message,error=false){status.textContent=message;status.dataset.error=String(error);}
  function clean(v,max){return typeof v==='string'&&v.length<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(v);}
  function values(){
   const obj={};for(const key of keys)obj[key]=form.elements.namedItem(key)?.value.trim()??'';
@@ -203,15 +170,6 @@
  document.getElementById('homeGoToProfilePhoto')?.addEventListener('click',()=>{
   document.getElementById('tab-profile')?.click();
   document.getElementById('profilePicture')?.focus();
- });
- homepageOverview?.addEventListener('click',event=>{
-   const button=event.target.closest('[data-homepage-section]');
-   if(!button||!homepageOverview.contains(button))return;
-   lastHomepageShortcut=button;
-   showHomepageSection(button.dataset.homepageSection);
- });
- homepagePage?.querySelector('[data-homepage-back]')?.addEventListener('click',()=>{
-   showHomepageSection('overview',lastHomepageShortcut);
  });
  form.addEventListener('input',()=>{dirty=true;showDirty();updateSupportingEditor();});
  form.addEventListener('change',()=>{dirty=true;showDirty();updateSupportingEditor();});
