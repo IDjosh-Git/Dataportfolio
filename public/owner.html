@@ -4,91 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Studio | Owner Sign In</title>
-  <style id="unified-studio-loader">.site-load-indicator .site-load-brand{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;visibility:hidden;transition:opacity .16s ease,visibility .16s;pointer-events:none;background:#101820;color:#e8edf7}.site-load-brand-mark{display:grid;place-items:center;width:78px;height:78px;border-radius:22px;background:#202b40;border:1px solid #45526a;box-shadow:0 16px 42px #0003}.site-load-brand-mark :is(img,svg){grid-area:1/1;object-fit:contain;max-width:58px;max-height:58px}.site-load-brand-mark.has-custom-logo .site-load-brand-fallback{display:none}.site-load-brand-caption{font:600 12px/1.5 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c8d3e6}html[data-theme="light"] .site-load-indicator .site-load-brand{background:#fafafa;color:#243149}html[data-theme="light"] .site-load-brand-mark{background:#fff;border-color:#d6dce8;box-shadow:0 16px 42px #202a4015}html[data-theme="light"] .site-load-brand-caption{color:#475569}html:not(.public-nav-ready) .site-load-indicator .site-load-brand{opacity:1;visibility:visible}html.public-nav-ready .site-load-indicator .site-load-brand{opacity:0;visibility:hidden}@media(prefers-reduced-motion:reduce){.site-load-indicator .site-load-brand{transition:none}}.site-load-indicator .site-load-brand{perspective:900px;isolation:isolate;overflow:hidden;gap:19px;background:radial-gradient(ellipse at 50% 44%,#25334b 0%,#101820 65%,#0b111c 100%)}.site-load-indicator .site-load-brand::before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,#7767ed24 43%,transparent 58% 78%,#70d9df20 92%,transparent);animation:premium-loader-aura 6s linear infinite;pointer-events:none}.site-load-indicator .site-load-brand-mark{position:relative;z-index:1;width:96px;height:96px;border-radius:28px;background:linear-gradient(145deg,#303d58,#182337);border:1px solid #8494ba77;box-shadow:0 22px 55px #0007,inset 0 1px 0 #ffffff36,0 0 36px #7667ed30;transform-style:preserve-3d;animation:premium-loader-float 2.6s ease-in-out infinite}.site-load-indicator .site-load-brand-mark::before{content:"";position:absolute;inset:-9px;border:1px solid #a99aff55;border-radius:34px;animation:premium-loader-halo 2.6s ease-in-out infinite;pointer-events:none}.site-load-indicator .site-load-brand-mark :is(img,svg){max-width:68px;max-height:68px;filter:drop-shadow(0 5px 9px #0005)}.site-load-indicator .site-load-brand-caption{position:relative;z-index:1;letter-spacing:.18em;color:#d9e2f5}.site-load-indicator .site-load-track{position:relative;z-index:2}.site-load-indicator .site-load-track i{background:linear-gradient(90deg,#7667ed,#b5a7ff,#70d9df)}html[data-theme="light"] .site-load-indicator .site-load-brand{background:radial-gradient(ellipse at 50% 45%,#e5e7ff,#fafafa 68%)}html[data-theme="light"] .site-load-indicator .site-load-brand-mark{background:linear-gradient(145deg,#fff,#e9ecfb);border-color:#b9c1d8;box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px #7667ed25}html[data-theme="light"] .site-load-indicator .site-load-brand-caption{color:#36425e}@keyframes premium-loader-float{0%,100%{transform:translateY(0) rotateX(0deg) rotateY(-5deg)}50%{transform:translateY(-9px) rotateX(9deg) rotateY(7deg)}}@keyframes premium-loader-halo{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.9;transform:scale(1.06)}}@keyframes premium-loader-aura{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.site-load-indicator .site-load-brand::before,.site-load-indicator .site-load-brand-mark,.site-load-indicator .site-load-brand-mark::before{animation:none!important;transform:none!important}}
-/* V58.36: palette-aware loader; shared across public pages and Studio. */
 
-html[data-palette="blue"]{--loader-accent:#4E76D8;--loader-accent-soft:#A5C6FF;}
-html[data-palette="orange"]{--loader-accent:#E8752E;--loader-accent-soft:#FFC08C;}
-
-
-html[data-palette="mint"]{--loader-accent:#159A80;--loader-accent-soft:#91E6D0;}
-html[data-palette="galactic"]{--loader-accent:#8A67DC;--loader-accent-soft:#C8B1FF;}
-
-html[data-palette="monochrome"]{--loader-accent:#64748B;--loader-accent-soft:#B7C2CF;}
-
-.site-load-indicator .site-load-brand::before{background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent) 43%,transparent 58% 78%,color-mix(in srgb,var(--loader-accent-soft,#70d9df) 20%,transparent) 92%)}
-.site-load-indicator .site-load-brand-mark::before{border-color:color-mix(in srgb,var(--loader-accent,#7667ed) 48%,transparent)}
-.site-load-indicator .site-load-track i{background:linear-gradient(90deg,var(--loader-accent,#7667ed),var(--loader-accent-soft,#b5a7ff),var(--loader-accent,#7667ed))}
-html[data-theme="light"] .site-load-indicator .site-load-brand{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--loader-accent,#7667ed) 14%,#fff),#fafafa 68%)}
-
-/* Owner-only state controls; visual component above is shared with public pages. */
-html[data-studio-startup]:not([data-studio-startup="ready"]) .owner-shell{display:none!important}
-html.owner-admin-page .site-load-indicator{display:none;position:fixed;inset:0;z-index:100000;height:100dvh;opacity:1;pointer-events:auto;background:transparent}
-html.owner-admin-page[data-studio-startup]:not([data-studio-startup="ready"]) .site-load-indicator{display:block!important}
-html.owner-admin-page[data-studio-startup]:not([data-studio-startup="ready"]){background:#0f172a}
-html.owner-admin-page[data-studio-startup][data-admin-mode="light"]:not([data-studio-startup="ready"]){background:#f6f8fc}
-html.owner-admin-page[data-studio-startup]:not([data-studio-startup="ready"]) .site-load-indicator{background:#0f172a;--loader-accent:#94a3b8;--loader-accent-soft:#cbd5e1}
-html.owner-admin-page[data-studio-startup][data-admin-mode="light"]:not([data-studio-startup="ready"]) .site-load-indicator{background:#f6f8fc;--loader-accent:#64748b;--loader-accent-soft:#94a3b8}
-html.owner-admin-page .site-load-indicator .site-load-brand{opacity:1;visibility:visible;pointer-events:auto}
-html.owner-admin-page .site-load-indicator .site-load-brand{gap:19px}
-html.owner-admin-page .site-load-indicator .site-load-brand-mark>.site-load-brand-fallback{display:block!important;visibility:visible!important;opacity:1!important;width:58px!important;height:58px!important;min-width:58px;min-height:58px;position:relative;z-index:2}
-html.owner-admin-page .site-load-indicator .site-load-brand-mark.has-custom-logo>.site-load-brand-fallback{display:none!important}
-html.owner-admin-page .site-load-indicator .site-load-brand-mark>.site-load-brand-custom:not([hidden]){display:block!important;position:relative;z-index:3}
-
-html.owner-admin-page .site-load-indicator .site-load-track{width:144px;height:3px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--loader-accent,#7667ed) 18%,transparent)}
-html.owner-admin-page .site-load-indicator .site-load-track i{height:100%;width:42%}
-html.owner-admin-page .site-load-indicator .studio-startup-message{position:relative;z-index:2;margin:0;color:#c8d3e6;font:500 13px/1.5 Inter,system-ui,sans-serif}
-html.owner-admin-page .site-load-indicator .studio-startup-reload{display:none;position:relative;z-index:2;color:var(--loader-accent,#7667ed);font:600 13px/1.5 Inter,system-ui,sans-serif;text-underline-offset:3px}
-html.owner-admin-page[data-studio-startup="failed"] .studio-startup-reload{display:inline-block}
-html.owner-admin-page[data-studio-startup="failed"] .site-load-track{display:none}
-html.owner-admin-page[data-studio-startup="failed"] .site-load-brand-mark{animation:none}
-html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-brand{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--loader-accent,#7667ed) 14%,#fff),#fafafa 68%);color:#36425e}
-html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-brand-mark{background:linear-gradient(145deg,#fff,#e9ecfb);border-color:#b9c1d8;box-shadow:0 22px 55px #26305b2c,inset 0 1px 0 #fff,0 0 36px color-mix(in srgb,var(--loader-accent,#7667ed) 22%,transparent)}
-html.owner-admin-page[data-admin-mode="light"] .site-load-indicator :is(.site-load-brand-caption,.studio-startup-message){color:#36425e}
-@media(prefers-reduced-motion:reduce){html.owner-admin-page .site-load-indicator .site-load-track i{animation:none;transform:none}}
-
-/* V58.39.22: restrained, responsive premium loading treatment. */
-.site-load-indicator .site-load-brand{gap:clamp(14px,3vh,22px);padding:24px;box-sizing:border-box}
-.site-load-indicator .site-load-brand-mark{width:clamp(76px,22vw,94px);height:clamp(76px,22vw,94px);border-radius:26px;box-shadow:0 22px 58px #0005,inset 0 1px 0 #ffffff38,0 0 0 7px color-mix(in srgb,var(--loader-accent,#7667ed) 8%,transparent)}
-.site-load-indicator .site-load-brand-caption{text-align:center;font-weight:700;letter-spacing:.16em;font-size:clamp(10px,2.6vw,12px);max-width:min(92vw,340px)}
-.site-load-indicator .site-load-track{width:min(168px,52vw)!important;height:3px!important;border-radius:99px;overflow:hidden}
-.site-load-indicator .site-load-track i{display:block;min-height:3px;border-radius:99px;animation:v583922-loader-progress 1.55s ease-in-out infinite alternate}
-@keyframes v583922-loader-progress{from{transform:translateX(-75%);opacity:.55}to{transform:translateX(160%);opacity:1}}
-@media(prefers-reduced-motion:reduce){.site-load-indicator .site-load-track i{animation:none!important;transform:none!important}}
-
-/* V58.40.0: unified frosted-glass loading experience, no orbital motion. */
-.site-load-indicator .site-load-brand,
-html[data-theme="light"] .site-load-indicator .site-load-brand,
-html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-brand{
-  background:rgba(16,24,40,.28)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(125%);
-  backdrop-filter:blur(18px) saturate(125%);
-  perspective:none!important;
-  gap:12px!important;
-}
-.site-load-indicator .site-load-brand::before{content:none!important;animation:none!important}
-.site-load-indicator .site-load-brand-mark,
-html[data-theme="light"] .site-load-indicator .site-load-brand-mark,
-html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-brand-mark{
-  width:88px!important;height:88px!important;border-radius:24px!important;
-  background:rgba(255,255,255,.14)!important;
-  border:1px solid rgba(255,255,255,.42)!important;
-  box-shadow:0 18px 50px rgba(12,18,36,.22),inset 0 1px 0 rgba(255,255,255,.4)!important;
-  animation:none!important;transform:none!important;perspective:none!important;
-}
-.site-load-indicator .site-load-brand-mark::before{content:none!important;animation:none!important}
-.site-load-indicator .site-load-brand-caption,
-html[data-theme="light"] .site-load-indicator .site-load-brand-caption,
-html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-brand-caption{
-  color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.35);letter-spacing:.1em!important;
-}
-.site-load-indicator .studio-startup-message{color:#f1f5f9!important;text-shadow:0 1px 8px rgba(0,0,0,.3)}
-.site-load-indicator .site-load-track{background:rgba(255,255,255,.3)!important}
-.site-load-indicator .site-load-track i{animation:premium-loader-progress 1.65s ease-in-out infinite!important}
-@keyframes premium-loader-progress{0%{transform:translateX(-115%)}50%{transform:translateX(75%)}100%{transform:translateX(260%)}}
-@media(max-width:480px){.site-load-indicator .site-load-brand{padding:18px!important}.site-load-indicator .site-load-brand-mark{width:76px!important;height:76px!important}}
-@media(prefers-reduced-motion:reduce){.site-load-indicator .site-load-track i{animation:none!important;transform:none!important}}
-</style>
   <script>/* Set private workspace appearance before first paint to avoid a light/dark flash. */
   try { document.documentElement.dataset.adminMode = localStorage.getItem('portfolio-admin-appearance-v55') === 'light' ? 'light' : 'dark'; }
   catch (_) { document.documentElement.dataset.adminMode = 'dark'; }
@@ -104,11 +20,11 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=cb62f8d3505c" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=b50556d3a50a" />
 
-<link rel="stylesheet" href="unified-glass-loader.css?v=c35c31b4b600" data-unified-loader>
+<link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
-<style id="josh-static-loader-logo">.site-load-indicator .site-load-brand-mark{width:clamp(112px,24vw,158px)!important;height:clamp(112px,24vw,158px)!important;min-width:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;animation:none!important;overflow:visible!important}.site-load-indicator .site-load-brand-mark::before,.site-load-indicator .site-load-brand-mark::after{content:none!important;animation:none!important}.site-load-indicator .site-load-brand-mark .site-load-josh-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;filter:drop-shadow(0 14px 22px rgba(0,0,0,.22))!important}.site-load-indicator .site-load-brand-mark.has-custom-logo .site-load-josh-logo{display:block!important}@media(max-width:480px){.site-load-indicator .site-load-brand-mark{width:124px!important;height:124px!important}}</style>
+
 <link rel="stylesheet" href="premium-five-themes.css?v=f4b6f55e2ab8" data-premium-five-themes>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
@@ -294,11 +210,8 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
           </section>
           <label>
             <span>Profile picture</span>
-            <input id="profilePicture" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="profilePictureHelp" />
-            <small id="profilePictureHelp">PNG, JPG or WebP · 5 MB max. Save Profile to publish.</small>
+            <input id="profilePicture" type="file" accept="image/*" />
           </label>
-          <div id="profilePicturePreview" class="owner-media-preview full-width" hidden></div>
-          <p id="profilePicturePreviewStatus" class="owner-media-preview-status full-width" role="status" aria-live="polite"></p>
           <label>
             <span>Full name</span>
             <input id="profileName" type="text" placeholder="Your public name" />
@@ -593,11 +506,9 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
             <input id="projectTools" type="text" placeholder="Comma-separated tools" />
           </label><label class="full-width"><span>My role and contribution</span><textarea id="caseField_role" data-case-field="role" rows="3" maxlength="1800" placeholder="Specify what you personally built, analysed or delivered."></textarea></label><label class="full-width"><span>Data and provenance</span><textarea id="caseField_data_sources" data-case-field="data_sources" rows="3" maxlength="1600" placeholder="Explain the input data, preparation and whether data was synthetic or approved."></textarea></label><label class="full-width"><span>Approach and methodology</span><textarea id="caseField_approach" data-case-field="approach" rows="5" maxlength="3200" placeholder="Describe the analytical process, design decisions and methods."></textarea></label><label class="full-width"><span>Solution and deliverables</span><textarea id="caseField_solution" data-case-field="solution" rows="4" maxlength="2400" placeholder="What did the final solution do or include?"></textarea></label></div></section><section id="projectSection_results" class="project-editor-section full-width " aria-labelledby="projectHeading_results"><h3 id="projectHeading_results">Results &amp; Impact</h3><p class="muted-note">Separate observed results from evidence, limitations and learnings.</p><div class="project-section-fields"><label class="full-width"><span>Results and business impact</span><textarea id="caseField_impact" data-case-field="impact" rows="4" maxlength="2400" placeholder="Describe actual observed outcomes. Never invent performance figures."></textarea></label><label class="case-impact-confirm"><input id="caseField_impact_verified" type="checkbox" /> <span>I confirm that the outcome statements above are accurate, supported by project evidence, and permitted for publication. You must confirm this before saving an outcome; unconfirmed claims will not be stored in the publicly readable project record.</span></label><label class="full-width"><span>Supporting evidence and context</span><textarea id="caseField_evidence" data-case-field="evidence" rows="3" maxlength="1600" placeholder="Explain what the screenshots, report or demo substantiate."></textarea></label><label class="full-width"><span>Limitations</span><textarea id="caseField_limitations" data-case-field="limitations" rows="3" maxlength="1600" placeholder="Note what has not been tested, proven or deployed."></textarea></label><label class="full-width"><span>Key learnings</span><textarea id="caseField_learnings" data-case-field="learnings" rows="3" maxlength="1600" placeholder="What changed in your approach or what would you improve?"></textarea></label><p class="case-impact-note full-width" id="caseImpactEditorStatus" role="status" aria-live="polite">Only the fields you complete will appear in this project's case study.</p></div></section><section id="projectSection_media" class="project-editor-section full-width " aria-labelledby="projectHeading_media"><h3 id="projectHeading_media">Media &amp; Links</h3><p class="muted-note">Manage public attachments and the live project link in one place.</p><div class="project-section-fields"><label>
             <span>Cover image</span>
-            <input id="projectCover" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="coverHelp" />
-            <small id="coverHelp">PNG, JPG or WebP · 5 MB max. Save the project to upload it.</small>
-          </label>
-          <div id="projectCoverPreview" class="owner-media-preview full-width" hidden></div>
-          <p id="projectCoverPreviewStatus" class="owner-media-preview-status full-width" role="status" aria-live="polite"></p><label>
+            <input id="projectCover" type="file" accept="image/*" />
+            <small id="coverHelp">Choose a cover image for this project.</small>
+          </label><label>
             <span>Report file</span>
             <input id="projectReport" type="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.jpg,.jpeg,.png,.webp" />
             <small id="reportHelp">Upload the report file visitors should be able to open.</small>
@@ -1102,7 +1013,6 @@ $("profileForm").addEventListener("submit", async (event) => {
       window.PortfolioBranding?.apply({site_copy:updatedSiteCopy});
     }
     $("profilePicture").value = "";
-    window.dispatchEvent(new Event("portfolio-profile-picture-saved"));
     window.AdminUnsaved?.markSaved($("profileForm"));
     try { await loadProfile(); }
     catch(error) { setStatus('adminMessage','Profile saved, but the latest values could not be reloaded: '+(error.message||'Check your connection.'),true); }
@@ -1232,12 +1142,6 @@ function showCurrentFiles(project) {
   reportRow.innerHTML = "";
 
   if (project.cover_path) {
-    const thumbnail = document.createElement("img");
-    thumbnail.className = "current-file-thumbnail";
-    thumbnail.src = publicStorageUrl(project.cover_path);
-    thumbnail.alt = `${project.title || "Project"} cover image`;
-    thumbnail.loading = "lazy";
-    thumbnail.decoding = "async";
     const label = document.createElement("span");
     label.textContent = "Cover:";
     const link = document.createElement("a");
@@ -1245,7 +1149,7 @@ function showCurrentFiles(project) {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "View current cover ↗";
-    coverRow.append(thumbnail, label, link);
+    coverRow.append(label, link);
   } else {
     coverRow.innerHTML = '<span class="muted-note">No cover image currently uploaded.</span>';
   }
@@ -1626,7 +1530,7 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
-  <script src="admin-pdf-gallery.js?v=5311e884dabd" defer></script><script src="project-narrative-format.js?v=73e8aabc278e" defer></script><script src="admin-cloud-state.js?v=14d2c2777084" defer></script><script src="admin-project-autosave.js?v=286991c2483f" defer></script><script src="admin-exact-preview.js?v=89dc74f0249f" defer></script><script src="owner-project-draft.js?v=722d15618a97" defer></script>
+  <script src="admin-pdf-gallery.js?v=1dd5f86b6938" defer></script><script src="project-narrative-format.js?v=73e8aabc278e" defer></script><script src="admin-cloud-state.js?v=14d2c2777084" defer></script><script src="admin-project-autosave.js?v=286991c2483f" defer></script><script src="admin-exact-preview.js?v=1beffaf68d0b" defer></script><script src="owner-project-draft.js?v=722d15618a97" defer></script>
   <script src="admin-reviews.js?v=3972ebd68365" defer></script>
   <script src="site-headings.js?v=0179475e9e0b" defer></script>
   <script src="owner-headings.js?v=fde6e583dfa3" defer></script>

@@ -30,9 +30,7 @@
     if(id!==generation)return;if(!blob)throw new Error('Image encoding failed');
     const filename=`${file.name.replace(/\.pdf$/i,'').replace(/[^a-z0-9_-]/gi,'_').slice(0,36)}-page-${pageNo}.jpg`;
     pages.push(new File([blob],filename,{type:'image/jpeg'}));
-    const figure=document.createElement('figure'),image=document.createElement('img'),caption=document.createElement('figcaption'),url=URL.createObjectURL(blob);
-    figure.className='pdf-gallery-page';urls.push(url);image.src=url;image.alt=`PDF page ${pageNo}`;image.loading='lazy';image.decoding='async';
-    caption.textContent=`Page ${String(pageNo).padStart(2,'0')}`;figure.append(image,caption);preview.append(figure);
+    const image=document.createElement('img'),url=URL.createObjectURL(blob);urls.push(url);image.src=url;image.alt=`PDF page ${pageNo}`;image.loading='lazy';preview.append(image);
     page.cleanup();canvas.width=canvas.height=0;say(`Rendered ${pageNo} of ${count} pages`);
    }
    if(id!==generation)return;rendered=pages;complete=true;

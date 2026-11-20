@@ -10,42 +10,13 @@
  function hrefExternal(value){if(typeof value!=='string'||!value.trim())return null;try{const url=new URL(value,location.href);return url.protocol==='https:'?url.href:null}catch(_){return null}}
  function clarify(text){return String(text||'').replace(/\breal-time\s+/gi,'').replace(/\blive shipment mapping\b/gi,'shipment mapping').replace(/\blive completion-rate\b/gi,'completion-rate')}
  function create(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
- const imageDialog=create('dialog','case-image-dialog');imageDialog.setAttribute('aria-label','Project image preview');
- const dialogClose=create('button','case-image-dialog-close','Close image preview');dialogClose.type='button';
- const dialogImage=new Image();dialogImage.decoding='async';
- const dialogCaption=create('p','case-image-dialog-caption');
- imageDialog.append(dialogClose,dialogImage,dialogCaption);document.body.append(imageDialog);
- let imageTrigger=null;
- function closeImageDialog(){if(imageDialog.open)imageDialog.close()}
- function openImageDialog(image,trigger,caption){imageTrigger=trigger;dialogImage.src=image.currentSrc||image.src;dialogImage.alt=image.alt;dialogCaption.textContent=caption||image.alt||'Project image';imageDialog.showModal();dialogClose.focus()}
- dialogClose.addEventListener('click',closeImageDialog);
- imageDialog.addEventListener('click',event=>{if(event.target===imageDialog)closeImageDialog()});
- imageDialog.addEventListener('close',()=>{imageTrigger?.focus();imageTrigger=null;dialogImage.removeAttribute('src');dialogImage.alt='';});
  function toggleNotFound(message){$('caseLoading').hidden=true;$('caseNotFound').hidden=false; if(message) $('caseNotFound').querySelector('p').textContent=message}
  async function loadData(){
   let published=null;
   try{const response=await fetch(api+'/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc,created_at.asc',{headers:{apikey:key,Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(9000)});if(response.ok){const data=await response.json();if(Array.isArray(data))published=data}}catch(_){/* fallback shown */}
   return {projects:published||[],remoteAvailable:published!==null};
  }
- function safeImage(container,p){
-  container.replaceChildren();
-  const fallback=()=>container.append(create('div','case-media-fallback','DATA / INSIGHT'));
-  if(!(p.preview_cover_data_url||p.cover_path)){fallback();return}
-  const trigger=create('button','case-hero-image');trigger.type='button';trigger.setAttribute('aria-label',`View full-size preview: ${p.title}`);
-  const image=new Image();image.alt=p.title+' — project preview';image.decoding='async';image.loading='eager';image.fetchPriority='high';
-  trigger.append(image);trigger.addEventListener('click',()=>openImageDialog(image,trigger,`${p.title} · project preview`));
-  image.onerror=()=>{trigger.remove();fallback()};
-  image.src=(adminPreview&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p.preview_cover_data_url||''))?p.preview_cover_data_url:readURL(p.cover_path);
-  container.append(trigger);
- }
- function addGalleryImage(gallery,url,alt,caption,index){
-  const figure=create('figure','case-media-figure'),trigger=create('button','case-media-open');trigger.type='button';
-  trigger.setAttribute('aria-label',`View project image ${index+1} full size`);
-  const image=new Image();image.alt=alt;image.loading='lazy';image.decoding='async';
-  trigger.append(image);trigger.addEventListener('click',()=>openImageDialog(image,trigger,caption));
-  image.onerror=()=>{trigger.remove();const error=create('span','case-media-error','This project image could not be loaded.');error.setAttribute('role','status');figure.prepend(error)};
-  figure.append(trigger,create('figcaption','case-media-caption',caption));gallery.append(figure);image.src=url;
- }
+ function safeImage(container,p){container.replaceChildren();if(p.preview_cover_data_url||p.cover_path){const image=new Image();image.alt=p.title+' — project preview';image.decoding='async';image.loading='eager';image.fetchPriority='high';image.onerror=()=>{image.remove();container.append(create('div','case-media-fallback','DATA / INSIGHT'))};image.src=(adminPreview&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p.preview_cover_data_url||''))?p.preview_cover_data_url:readURL(p.cover_path);container.append(image)}else container.append(create('div','case-media-fallback','DATA / INSIGHT'))}
  function showDetails(p,projects){
   document.title=p.title+' | Case study · '+(window.PortfolioPageIdentity?.currentName?.()||'Portfolio');
   const canonical=document.querySelector('link[rel=canonical]');
@@ -130,18 +101,7 @@
   const actions=[[p.report_path?readURL(p.report_path):'', 'View report ↗'],[p.external_url||'', 'View project / demo ↗']];
   actions.forEach(([url,label])=>{const dest=hrefExternal(url);if(!dest)return;const link=create('a','case-action case-action-outline',label);link.href=dest;link.target='_blank';link.rel='noopener noreferrer';links.append(link)});
   $('caseEvidence').hidden=!(evidenceNotes||links.childElementCount);
-  const gallery=$('caseMediaGalleryList');gallery.replaceChildren();
-  const previewImages=adminPreview&&Array.isArray(p.preview_gallery_urls)?p.preview_gallery_urls.filter(url=>typeof url==='string'&&url.startsWith('blob:'+location.origin+'/')).slice(0,12):[];
-  previewImages.forEach((url,index)=>addGalleryImage(gallery,url,`PDF page ${index+1} preview`,`PDF page ${String(index+1).padStart(2,'0')}`,index));
-  const images=previewImages.length?[]:Array.isArray(p.media_gallery)?p.media_gallery.slice(0,24):[];
-  images.forEach((item,index)=>{
-   const path=typeof item==='string'?item:item?.path;
-   if(!path||path.split('/').some(part=>!part||part==='.'||part==='..')||!/^gallery\/[a-zA-Z0-9_./-]+$/.test(path))return;
-   const alt=typeof item==='object'&&typeof item.alt==='string'&&item.alt.trim()?item.alt.trim():`Project evidence image ${index+1}`;
-   const caption=typeof item==='object'&&typeof item.caption==='string'&&item.caption.trim()?item.caption.trim():`Project evidence · ${String(index+1).padStart(2,'0')}`;
-   addGalleryImage(gallery,readURL(path),alt,caption,index);
-  });
-  $('caseMediaGallery').hidden=!gallery.children.length;
+  const gallery=$('caseMediaGalleryList');gallery.replaceChildren();const previewImages=adminPreview&&Array.isArray(p.preview_gallery_urls)?p.preview_gallery_urls.filter(url=>typeof url==='string'&&url.startsWith('blob:'+location.origin+'/')).slice(0,12):[];for(const url of previewImages){const figure=create('figure'),image=create('img');image.src=url;image.alt='Unsaved PDF page preview';figure.append(image);gallery.append(figure);}const images=previewImages.length?[]:Array.isArray(p.media_gallery)?p.media_gallery.slice(0,24):[];for(const item of images){const path=typeof item==='string'?item:item?.path;if(!path||path.split('/').some(part=>!part||part==='.'||part==='..')||!/^gallery\/[a-zA-Z0-9_./-]+$/.test(path))continue;const figure=create('figure');const image=create('img');image.loading='lazy';image.alt='Project evidence image';image.src=readURL(path);figure.append(image);gallery.append(figure);} $('caseMediaGallery').hidden=!gallery.children.length;
   // Sidebar links match the visible sections: no broken anchors to unpublished material.
   for (const link of $('caseSectionNav').querySelectorAll('a[href^="#"]')) {
     const section=$(link.getAttribute('href').slice(1));

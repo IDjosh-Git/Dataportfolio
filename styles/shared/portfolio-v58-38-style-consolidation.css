@@ -15,10 +15,7 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab
  background:linear-gradient(110deg,var(--page-tint,rgba(102,85,232,.09)),transparent 85%);
  box-shadow:none;
 }
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading::before {
- content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--page-accent,#6655e8)
-}
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading .ad-kicker {color:var(--page-accent,#6655e8)}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading .ad-kicker {color:var(--page-accent,var(--ad-accent,#5143bd))}
 /* A single quiet surface hierarchy, no competing borders or nested glass layers. */
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-layout,
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body {box-shadow:none;background:transparent;border:0}

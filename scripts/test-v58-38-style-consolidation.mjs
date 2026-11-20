@@ -5,7 +5,7 @@ const css=fs.readFileSync('styles/shared/portfolio-v58-38-style-consolidation.cs
 const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));
 const html=fs.readFileSync('public/owner.html','utf8');
 const redesign=fs.readFileSync('public/admin-redesign.js','utf8');
-test('single visible hero: legacy headings hidden and current hero accented',()=>{assert.match(css,/ad-legacy-heading \{display:none!important/);assert.match(css,/\.ad-page-heading::before/);assert.match(redesign,/make\('header','ad-page-heading'\)/);});
+test('single visible hero: legacy headings hidden and current hero uses the page accent',()=>{assert.match(css,/ad-legacy-heading \{display:none!important/);assert.match(css,/\.ad-page-heading \.ad-kicker \{color:var\(--page-accent/);assert.doesNotMatch(css,/\.ad-page-heading::before/);assert.match(redesign,/make\('header','ad-page-heading'\)/);});
 test('decorative backgrounds suppressed without replacing form markup',()=>{assert.match(css,/background-image:none!important/);assert.match(html,/id="projectForm"/);assert.match(html,/id="profileForm"/);});
 test('consolidated admin stylesheet preserves historical colour and layout ordering',()=>{
   const layers=manifest.bundle_layers['portfolio-owner.css'];

@@ -7,6 +7,6 @@
 .v5829-saved-detail small{color:var(--admin-muted,#64748b)}
 .v5829-saved-actions{display:flex;gap:.5rem;flex-shrink:0}
 .v5829-saved-actions button{border:1px solid var(--admin-border,#dce2ed);border-radius:9px;background:transparent;color:var(--admin-text,#172338);padding:.5rem .8rem;cursor:pointer}
-.v5829-saved-actions button:hover,.v5829-saved-actions button:focus-visible{border-color:#5548cc;outline-offset:2px}
+.v5829-saved-actions button:hover,.v5829-saved-actions button:focus-visible{border-color:var(--ad-accent,#5143bd);outline-offset:2px}
 #v50CertificationRows .v50-cert-row-actions,#skillEditorRows .skill-row-controls{display:none}
 @media(max-width:560px){.v5829-saved-item{align-items:flex-start;flex-direction:column}.v5829-saved-actions{width:100%}}

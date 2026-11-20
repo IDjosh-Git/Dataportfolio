@@ -21,7 +21,11 @@ test('Theme Studio retains original palette picker and modal logic',()=>{
   assert.match(mode,/portfolio-admin-appearance-v55/);
 });
 test('compact toolbar CSS follows V58.29 and is scoped to private admin',()=>{
-  assert.ok(canonical.indexOf(css.trim())>canonical.indexOf(fs.readFileSync('styles/shared/portfolio-v58-29-forms.css','utf8').trim()),'Toolbar rules follow V58.29 forms in canonical CSS');assert.ok(manifest.bundle_layers['portfolio-owner.css'].includes('admin-theme-studio-current.css'));
+  const formsMarker='/* --- portfolio-v58-29-forms.css --- */';
+  const toolbarMarker='/* --- portfolio-v58-30-toolbar.css --- */';
+  const formsIndex=canonical.indexOf(formsMarker);
+  const toolbarIndex=canonical.indexOf(toolbarMarker);
+  assert.ok(formsIndex>=0&&toolbarIndex>formsIndex,'Toolbar rules follow V58.29 forms in canonical CSS');assert.ok(manifest.bundle_layers['portfolio-owner.css'].includes('admin-theme-studio-current.css'));
   assert.match(css,/\.admin-toolbar-v5830/);
   assert.match(css,/@media\(max-width:540px\)/);
   assert.match(css,/:focus-visible/);

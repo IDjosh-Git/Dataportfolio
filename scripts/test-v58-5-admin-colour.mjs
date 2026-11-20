@@ -11,7 +11,8 @@ test('admin colour contract belongs only to owner bundle and preserves typograph
   assert.deepEqual(manifest.bundle_layers['portfolio-owner.css'].slice(-5),['portfolio-v50-2-typography.css','portfolio-v58-40-4-premium-theme-selector.css','portfolio-v58-40-5-premium-admin-shell.css','portfolio-v58-40-6-premium-components.css','portfolio-v58-40-7-9-admin-experience.css']);
   const bundle=fs.readFileSync('public/portfolio-owner.css','utf8');
   assert.equal((bundle.match(/--ad-kpi-blue:#2674c7/g)||[]).length,1);
-  assert.ok(bundle.indexOf('.studio-kpi::before') < bundle.indexOf('--ad-kpi-blue:#2674c7'));
+  const kpiBeforeRules=[...bundle.matchAll(/\.studio-kpi::before\{([^}]*)\}/g)].map(([,rule])=>rule);
+  assert.ok(kpiBeforeRules.every(rule=>/\bcontent\s*:\s*none\b/.test(rule)),'KPI cards use typography and labels, not colored side stripes');
 });
 test('admin light and dark modes use one semantic token family',()=>{
   for(const key of ['--ad-bg','--ad-surface','--ad-ink','--ad-copy','--ad-muted','--ad-line','--ad-accent','--ad-sidebar'])

@@ -4,10 +4,10 @@ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons{display:flex;flex-wrap:wrap;gap:8px}
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button{min-height:42px;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-reset{border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit}
-html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-apply{border:1px solid #5548cc;background:#5548cc;color:white}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-apply{border:1px solid var(--ad-accent,#5143bd);background:var(--ad-accent,#5143bd);color:var(--ad-on-accent,#fff)}
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button:disabled{opacity:.48;cursor:not-allowed}
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
-html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview .v55-preview-cta{background:var(--v5837-preview-accent,#5548cc)!important;border-color:var(--v5837-preview-accent,#5548cc)!important;color:#fff!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview .v55-preview-cta{background:var(--v5837-preview-accent,var(--ad-accent,#5143bd))!important;border-color:var(--v5837-preview-accent,var(--ad-accent,#5143bd))!important;color:var(--ad-on-accent,#fff)!important}
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview[data-preview-mode="dark"] .v55-preview-frame{background:#131d30!important;color:#f8fafc!important}
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview[data-preview-mode="light"] .v55-preview-frame{background:#f7f9fc!important;color:#172338!important}
 @media(max-width:520px){html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{align-items:stretch;flex-direction:column}html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons{display:grid;grid-template-columns:1fr 1fr}html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button{min-width:0;padding:10px 8px}}
@@ -29,10 +29,7 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab
  background:linear-gradient(110deg,var(--page-tint,rgba(102,85,232,.09)),transparent 85%);
  box-shadow:none;
 }
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading::before {
- content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--page-accent,#6655e8)
-}
-html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading .ad-kicker {color:var(--page-accent,#6655e8)}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading .ad-kicker {color:var(--page-accent,var(--ad-accent,#5143bd))}
 /* A single quiet surface hierarchy, no competing borders or nested glass layers. */
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-layout,
 html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body {box-shadow:none;background:transparent;border:0}
@@ -153,8 +150,8 @@ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;flex:0 0 min(300px,55%)!important;width:min(300px,55%)!important;max-width:300px!important;min-width:0!important;background:var(--ad-surface,#fff)!important}
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button{display:inline-flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;color:var(--ad-ink,var(--admin-ink,#172338))!important;background:transparent!important;border:1px solid transparent!important;white-space:nowrap!important}
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button[data-active="true"],
-html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button[aria-pressed="true"]{color:var(--ad-ink,var(--admin-ink,#172338))!important;background:color-mix(in srgb,var(--admin-primary,#5548cc) 14%,var(--ad-surface,#fff))!important;border-color:var(--admin-primary,#5548cc)!important;box-shadow:0 1px 5px #00000012!important}
-html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button:focus-visible{outline:2px solid var(--admin-primary,#5548cc)!important;outline-offset:2px}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button[aria-pressed="true"]{color:var(--ad-ink,var(--admin-ink,#1b2638))!important;background:color-mix(in srgb,var(--ad-accent,#5143bd) 14%,var(--ad-surface,#fffefa))!important;border-color:var(--ad-accent,#5143bd)!important;box-shadow:0 1px 5px #00000012!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button:focus-visible{outline:2px solid var(--admin-focus,var(--ad-accent,#5143bd))!important;outline-offset:2px}
 html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-appearance-help{display:block!important;position:static!important;float:none!important;clear:both!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;grid-column:1/-1!important;flex:0 0 100%!important;column-count:1!important;white-space:normal!important;overflow-wrap:normal!important;color:var(--ad-ink,var(--admin-ink,#172338))!important;background:var(--ad-raised,#f5f7fb)!important;border:1px solid var(--ad-line,#e2e8f0)!important;font-size:11px!important;line-height:1.45!important;margin:7px 0 0!important;padding:8px 12px!important}
 @media(max-width:700px){
  html.owner-admin-page body.owner-body #studioAppearancePortal .studio-mode-section{flex-wrap:wrap!important}

@@ -29,7 +29,7 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v583
   min-width:135px!important;width:auto!important;
 }
 html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-view-site {
-  background:#5548cc!important;color:#fff!important;border-color:#5548cc!important;
+  background:var(--ad-accent,#5143bd)!important;color:var(--ad-on-accent,#fff)!important;border-color:var(--ad-accent,#5143bd)!important;
 }
 html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-view-site:hover {
   background:#493bb6!important;border-color:#493bb6!important;
