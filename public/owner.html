@@ -95,21 +95,21 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
   </script>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
-  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='orange';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=3c8eb4adecb5" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
-  <script src="portfolio-branding.js?v=5529f948f0c7"></script>
-  <script src="admin-startup.js?v=f2ed4efc1f6c" onerror="document.documentElement.dataset.studioStartup='failed';document.addEventListener('DOMContentLoaded',()=>{document.getElementById('studioStartupMessage').textContent='Studio could not finish loading. Check your connection and reload.';},{once:true});"></script>
+  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='orange';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=60c0d90e2c6b" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+  <script src="portfolio-branding.js?v=f8493116b0f1"></script>
+  <script src="admin-startup.js?v=de71bd541b9b" onerror="document.documentElement.dataset.studioStartup='failed';document.addEventListener('DOMContentLoaded',()=>{document.getElementById('studioStartupMessage').textContent='Studio could not finish loading. Check your connection and reload.';},{once:true});"></script>
   <link id="themeFavicon" rel="icon" href="assets/portfolio-mark-orange.svg" type="image/svg+xml" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=d0204339fbf8" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=cb62f8d3505c" />
 
-<link rel="stylesheet" href="unified-glass-loader.css?v=f266f4e63af6" data-unified-loader>
+<link rel="stylesheet" href="unified-glass-loader.css?v=c35c31b4b600" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
 <style id="josh-static-loader-logo">.site-load-indicator .site-load-brand-mark{width:clamp(112px,24vw,158px)!important;height:clamp(112px,24vw,158px)!important;min-width:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;animation:none!important;overflow:visible!important}.site-load-indicator .site-load-brand-mark::before,.site-load-indicator .site-load-brand-mark::after{content:none!important;animation:none!important}.site-load-indicator .site-load-brand-mark .site-load-josh-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;filter:drop-shadow(0 14px 22px rgba(0,0,0,.22))!important}.site-load-indicator .site-load-brand-mark.has-custom-logo .site-load-josh-logo{display:block!important}@media(max-width:480px){.site-load-indicator .site-load-brand-mark{width:124px!important;height:124px!important}}</style>
-<link rel="stylesheet" href="premium-five-themes.css?v=2dfb7854be0b" data-premium-five-themes>
+<link rel="stylesheet" href="premium-five-themes.css?v=f4b6f55e2ab8" data-premium-five-themes>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -294,8 +294,11 @@ html.owner-admin-page[data-admin-mode="light"] .site-load-indicator .site-load-b
           </section>
           <label>
             <span>Profile picture</span>
-            <input id="profilePicture" type="file" accept="image/*" />
+            <input id="profilePicture" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="profilePictureHelp" />
+            <small id="profilePictureHelp">PNG, JPG or WebP · 5 MB max. Save Profile to publish.</small>
           </label>
+          <div id="profilePicturePreview" class="owner-media-preview full-width" hidden></div>
+          <p id="profilePicturePreviewStatus" class="owner-media-preview-status full-width" role="status" aria-live="polite"></p>
           <label>
             <span>Full name</span>
             <input id="profileName" type="text" placeholder="Your public name" />
@@ -590,9 +593,11 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
             <input id="projectTools" type="text" placeholder="Comma-separated tools" />
           </label><label class="full-width"><span>My role and contribution</span><textarea id="caseField_role" data-case-field="role" rows="3" maxlength="1800" placeholder="Specify what you personally built, analysed or delivered."></textarea></label><label class="full-width"><span>Data and provenance</span><textarea id="caseField_data_sources" data-case-field="data_sources" rows="3" maxlength="1600" placeholder="Explain the input data, preparation and whether data was synthetic or approved."></textarea></label><label class="full-width"><span>Approach and methodology</span><textarea id="caseField_approach" data-case-field="approach" rows="5" maxlength="3200" placeholder="Describe the analytical process, design decisions and methods."></textarea></label><label class="full-width"><span>Solution and deliverables</span><textarea id="caseField_solution" data-case-field="solution" rows="4" maxlength="2400" placeholder="What did the final solution do or include?"></textarea></label></div></section><section id="projectSection_results" class="project-editor-section full-width " aria-labelledby="projectHeading_results"><h3 id="projectHeading_results">Results &amp; Impact</h3><p class="muted-note">Separate observed results from evidence, limitations and learnings.</p><div class="project-section-fields"><label class="full-width"><span>Results and business impact</span><textarea id="caseField_impact" data-case-field="impact" rows="4" maxlength="2400" placeholder="Describe actual observed outcomes. Never invent performance figures."></textarea></label><label class="case-impact-confirm"><input id="caseField_impact_verified" type="checkbox" /> <span>I confirm that the outcome statements above are accurate, supported by project evidence, and permitted for publication. You must confirm this before saving an outcome; unconfirmed claims will not be stored in the publicly readable project record.</span></label><label class="full-width"><span>Supporting evidence and context</span><textarea id="caseField_evidence" data-case-field="evidence" rows="3" maxlength="1600" placeholder="Explain what the screenshots, report or demo substantiate."></textarea></label><label class="full-width"><span>Limitations</span><textarea id="caseField_limitations" data-case-field="limitations" rows="3" maxlength="1600" placeholder="Note what has not been tested, proven or deployed."></textarea></label><label class="full-width"><span>Key learnings</span><textarea id="caseField_learnings" data-case-field="learnings" rows="3" maxlength="1600" placeholder="What changed in your approach or what would you improve?"></textarea></label><p class="case-impact-note full-width" id="caseImpactEditorStatus" role="status" aria-live="polite">Only the fields you complete will appear in this project's case study.</p></div></section><section id="projectSection_media" class="project-editor-section full-width " aria-labelledby="projectHeading_media"><h3 id="projectHeading_media">Media &amp; Links</h3><p class="muted-note">Manage public attachments and the live project link in one place.</p><div class="project-section-fields"><label>
             <span>Cover image</span>
-            <input id="projectCover" type="file" accept="image/*" />
-            <small id="coverHelp">Choose a cover image for this project.</small>
-          </label><label>
+            <input id="projectCover" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="coverHelp" />
+            <small id="coverHelp">PNG, JPG or WebP · 5 MB max. Save the project to upload it.</small>
+          </label>
+          <div id="projectCoverPreview" class="owner-media-preview full-width" hidden></div>
+          <p id="projectCoverPreviewStatus" class="owner-media-preview-status full-width" role="status" aria-live="polite"></p><label>
             <span>Report file</span>
             <input id="projectReport" type="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.jpg,.jpeg,.png,.webp" />
             <small id="reportHelp">Upload the report file visitors should be able to open.</small>
@@ -700,14 +705,14 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
     </section>
   </main>
 
-<script src="admin-v52-unified.js?v=c75b89652aa3"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=4a181224d6d9"></script>
-  <script src="admin-workspace-health.js?v=932ffe7ad20a"></script>
-  <script src="admin-experience.js?v=1bb3407771bf" defer></script>
-  <script src="admin-navigation-2026.js?v=3377964a6b95" defer></script>
-  <script src="admin-studio-saas.js?v=7606027b16f0" defer></script>
+<script src="admin-v52-unified.js?v=86dac1e8647a"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=9b4f566a46d7"></script>
+  <script src="admin-workspace-health.js?v=72d9bc278af7"></script>
+  <script src="admin-experience.js?v=5d712a8310ca" defer></script>
+  <script src="admin-navigation-2026.js?v=a62d70c31350" defer></script>
+  <script src="admin-studio-saas.js?v=83f67ec3eba2" defer></script>
   <script src="admin-studio.js?v=6c02fcef1fdd" defer></script>
 <script src="compact-metric-cards.js?v=41f1e2e37f33" defer></script>
-  <script src="portfolio-case-study-fields.js?v=3b0c77a55e18"></script>
+  <script src="portfolio-case-study-fields.js?v=266a6af2588f"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     window.PORTFOLIO_CONFIG = {
@@ -1097,6 +1102,7 @@ $("profileForm").addEventListener("submit", async (event) => {
       window.PortfolioBranding?.apply({site_copy:updatedSiteCopy});
     }
     $("profilePicture").value = "";
+    window.dispatchEvent(new Event("portfolio-profile-picture-saved"));
     window.AdminUnsaved?.markSaved($("profileForm"));
     try { await loadProfile(); }
     catch(error) { setStatus('adminMessage','Profile saved, but the latest values could not be reloaded: '+(error.message||'Check your connection.'),true); }
@@ -1226,6 +1232,12 @@ function showCurrentFiles(project) {
   reportRow.innerHTML = "";
 
   if (project.cover_path) {
+    const thumbnail = document.createElement("img");
+    thumbnail.className = "current-file-thumbnail";
+    thumbnail.src = publicStorageUrl(project.cover_path);
+    thumbnail.alt = `${project.title || "Project"} cover image`;
+    thumbnail.loading = "lazy";
+    thumbnail.decoding = "async";
     const label = document.createElement("span");
     label.textContent = "Cover:";
     const link = document.createElement("a");
@@ -1233,7 +1245,7 @@ function showCurrentFiles(project) {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "View current cover ↗";
-    coverRow.append(label, link);
+    coverRow.append(thumbnail, label, link);
   } else {
     coverRow.innerHTML = '<span class="muted-note">No cover image currently uploaded.</span>';
   }
@@ -1614,31 +1626,31 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
-  <script src="admin-pdf-gallery.js?v=d11a52f42dfc" defer></script><script src="project-narrative-format.js?v=dadf5ed7f6ba" defer></script><script src="admin-cloud-state.js?v=1f5da8fe37b7" defer></script><script src="admin-project-autosave.js?v=603e80b740ff" defer></script><script src="admin-exact-preview.js?v=67c67d487747" defer></script><script src="owner-project-draft.js?v=a34d54e995a9" defer></script>
-  <script src="admin-reviews.js?v=7ef86fd3996f" defer></script>
-  <script src="site-headings.js?v=f2821198bbbf" defer></script>
-  <script src="owner-headings.js?v=ccfcad5e63ca" defer></script>
-  <script src="owner-about.js?v=dcb80dcedb03" defer></script>
-  <script src="skills-taxonomy.js?v=de83c938a105" defer></script>
-  <script src="owner-certifications.js?v=abdd418648eb" defer></script>
-  <script src="owner-skills.js?v=273675965462" defer></script>
-  <script src="owner-youtube.js?v=de1999249718" defer></script>
-  <script src="ui-enhancements.js?v=bc4ce3a7b322" defer></script>
-  <script src="admin-mode-v55.js?v=371b3a034f17" defer></script>
-  <script src="owner-palette.js?v=16674575e3de" defer></script>
-<script src="portfolio-feature-selection.js?v=35c028d369a8" defer></script>
-<script src="experience-years.js?v=0205a51df0f6" defer></script>
-<script src="owner-experience-preview.js?v=8672823e2932" defer></script>
-<script src="hero-introduction.js?v=e4d7850e1a31" defer></script>
-<script src="owner-homepage-editor.js?v=0c43bf9c54da" defer></script>
-<script src="owner-homepage-stats.js?v=a6aa2cf9a5d8" defer></script>
-<script src="owner-services.js?v=23d710288c98" defer></script>
-<script src="portfolio-motion.js?v=cb5a09809a3e" defer></script>
-  <script src="portfolio-publishing.js?v=5c0510ff215c" defer></script>
-  <script src="studio-v40.js?v=4d3c9aa18230" defer></script>
-  <script src="admin-public-health.js?v=40b8d58f02d9" defer></script>
-  <script src="premium-icons-v12.js?v=f79b5c0ea8dc" defer></script>
+  <script src="admin-pdf-gallery.js?v=5311e884dabd" defer></script><script src="project-narrative-format.js?v=73e8aabc278e" defer></script><script src="admin-cloud-state.js?v=14d2c2777084" defer></script><script src="admin-project-autosave.js?v=286991c2483f" defer></script><script src="admin-exact-preview.js?v=89dc74f0249f" defer></script><script src="owner-project-draft.js?v=722d15618a97" defer></script>
+  <script src="admin-reviews.js?v=3972ebd68365" defer></script>
+  <script src="site-headings.js?v=0179475e9e0b" defer></script>
+  <script src="owner-headings.js?v=fde6e583dfa3" defer></script>
+  <script src="owner-about.js?v=838f736a13cc" defer></script>
+  <script src="skills-taxonomy.js?v=6586ad2cc86d" defer></script>
+  <script src="owner-certifications.js?v=a02e6dcaaa41" defer></script>
+  <script src="owner-skills.js?v=3735e21f2039" defer></script>
+  <script src="owner-youtube.js?v=75a86404dcf0" defer></script>
+  <script src="ui-enhancements.js?v=65d77deede98" defer></script>
+  <script src="admin-mode-v55.js?v=b01aef04bf86" defer></script>
+  <script src="owner-palette.js?v=2691ad9ab23a" defer></script>
+<script src="portfolio-feature-selection.js?v=571e1061440b" defer></script>
+<script src="experience-years.js?v=f09c38c1c05c" defer></script>
+<script src="owner-experience-preview.js?v=83f6521ebedc" defer></script>
+<script src="hero-introduction.js?v=0ec90c8fa2bf" defer></script>
+<script src="owner-homepage-editor.js?v=9ea477a39563" defer></script>
+<script src="owner-homepage-stats.js?v=1172d90cd934" defer></script>
+<script src="owner-services.js?v=174dea43b565" defer></script>
+<script src="portfolio-motion.js?v=8089df2a5b8c" defer></script>
+  <script src="portfolio-publishing.js?v=9a23d3d22210" defer></script>
+  <script src="studio-v40.js?v=5823f5bfbc89" defer></script>
+  <script src="admin-public-health.js?v=95962e924d35" defer></script>
+  <script src="premium-icons-v12.js?v=1e3a8328d78a" defer></script>
   
-  <script src="admin-background-ai.js?v=f32c7c4239d2" defer></script>
-<script src="admin-confirm.js?v=bad69baaf40a" defer></script><script src="admin-v58-40-7-9.js?v=4020bb71a022" defer></script></body>
+  <script src="admin-background-ai.js?v=d6ed7e90b86b" defer></script>
+<script src="admin-confirm.js?v=53ac998ba185" defer></script><script src="admin-v58-40-7-9.js?v=90e42e117f8d" defer></script></body>
 </html>

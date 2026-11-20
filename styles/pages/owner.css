@@ -208,11 +208,25 @@ button {cursor: pointer;}
 .current-files h4 {margin: 0 0 10px;font-family: "Plus Jakarta Sans", sans-serif;}
 .current-file-row {display: flex;gap: 10px;flex-wrap: wrap;align-items: center;margin-top: 8px;}
 .current-file-row a {font-size: .84rem;font-weight: 700;}
+.current-file-thumbnail {flex: 0 0 132px;width: 132px;aspect-ratio: 16 / 10;object-fit: contain;padding: 5px;border: 1px solid var(--admin-line, var(--theme-line-strong));border-radius: 10px;background: var(--admin-surface-raised, var(--theme-bg-2));}
+.owner-media-preview {display: grid;grid-template-columns: minmax(0, 200px) minmax(0, 1fr);align-items: center;gap: 12px;margin-top: 10px;padding: 10px;border: 1px solid var(--admin-line, var(--theme-line-strong));border-radius: 12px;background: var(--admin-surface, var(--theme-bg-2));}
+.owner-media-preview[hidden] {display: none;}
+.owner-media-preview img {width: 100%;aspect-ratio: 16 / 10;object-fit: contain;border-radius: 8px;background: var(--admin-surface-raised, var(--theme-bg-2));}
+.owner-media-preview-status {margin: 0;color: var(--admin-copy, var(--theme-muted));font-size: .82rem;line-height: 1.5;}
+.owner-media-preview-status[data-state="error"] {font-weight: 700;}
+.pdf-gallery-preview {display: grid;grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));gap: 12px;margin-top: 12px;}
+.pdf-gallery-page {min-width: 0;margin: 0;overflow: hidden;border: 1px solid var(--admin-line, var(--theme-line-strong));border-radius: 12px;background: var(--admin-surface, var(--theme-bg-2));}
+.pdf-gallery-page img {display: block;width: 100%;aspect-ratio: 4 / 3;object-fit: contain;background: var(--admin-surface-raised, var(--theme-bg-2));}
+.pdf-gallery-page figcaption {padding: 8px 10px;color: var(--admin-copy, var(--theme-muted));font-size: .75rem;font-weight: 700;}
 .muted-note {color: var(--text-muted);font-size: .78rem;line-height: 1.55;}
 .cancel-edit-btn {display: none;}
 .cancel-edit-btn.show {display: inline-flex;}
 .status-text {margin: 18px 0 0;color: var(--theme-ink);font-size: 0.9rem;}
 .hidden {display: none !important;}
+@media (max-width: 600px) {
+ .owner-media-preview {grid-template-columns: minmax(0, 1fr);}
+ .owner-media-preview img {max-height: 220px;}
+}
 .reveal {opacity: 0;transform: translateY(16px);transition: opacity .65s ease, transform .65s ease;}
 .reveal.visible {opacity: 1;transform: translateY(0);}
 @media (max-width: 1024px) {
