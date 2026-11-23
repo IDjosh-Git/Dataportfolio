@@ -32,12 +32,10 @@
     const start = profile?.experience_start_date || null;
     const read = window.PortfolioExperience?.readDate?.(start);
     const years = window.PortfolioExperience?.completeYears?.(start);
-    if (read && years !== -1) {
-      return { value: 'Since ' + read.year, detail: 'Professional analytics experience since ' + start + '.' };
+    if (read && years !== -1) {      return { value: `Since ${read.year}`, detail: `Professional analytics experience since ${start}.` };
     }
     // No unsupported number of years: use the existing published year, if provided.
-    const stated = /\b(?:19|20)\d{2}\b/.exec(String(profile?.experience_text || ''));
-    if (!read && stated) return { value: 'Since ' + stated[0], detail: 'Year reported in the published professional profile.' };
+    const stated = /\b(?:19|20)\d{2}\b/.exec(String(profile?.experience_text || ''));    if (!read && stated) return { value: `Since ${stated[0]}`, detail: 'Year reported in the published professional profile.' };
     return { value: read ? 'Start date pending' : 'Experience', detail: 'Exact experience start date is not available.' };
   }
   function render(rows, profile = savedProfile, projects = publishedProjects) {
