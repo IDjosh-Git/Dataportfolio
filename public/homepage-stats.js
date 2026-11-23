@@ -10,11 +10,19 @@
   const root = document.querySelector('.home-quick-stats');
   if (!root) return;
   const url = 'https://hotysnqorkqbiconjskl.supabase.co/rest/v1/portfolio_profile?id=eq.main&select=homepage_stats,experience_start_date,experience_text';
+  const projectsUrl = 'https://hotysnqorkqbiconjskl.supabase.co/rest/v1/portfolio_projects?is_published=eq.true&select=category,is_published';
   const key = 'sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP'; // Public Supabase publishable key, not a secret.
   const clean = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.trim().length <= max && !/[\u0000-\u001f\u007f]/u.test(value);
   let savedProfile = null;
   let lastFetch = 0;
   let inFlight = false;
+  let publishedProjects = null;
+  function projectCounts(rows) {
+    if (!Array.isArray(rows)) return null;
+    const projects = rows.filter(row => row && row.is_published === true);
+    const categories = new Set(projects.map(row => String(row.category || '').trim().toLocaleLowerCase()).filter(Boolean));
+    return [String(projects.length), String(categories.size)];
+  }
   function validate(rows) {
     return Array.isArray(rows) && rows.length === 3 && rows.every(item => item && clean(item.value, 24) && clean(item.label, 64));
   }
@@ -30,14 +38,15 @@
     if (!read && stated) return { value: `Since ${stated[0]}`, detail: 'Year reported in the published professional profile.' };
     return { value: read ? 'Start date pending' : 'Experience', detail: 'Exact experience start date is not available.' };
   }
-  function render(rows, profile = savedProfile) {
+  function render(rows, profile = savedProfile, projects = publishedProjects) {
     const entries = validate(rows) ? rows : defaults;
     const calculated = experienceValue(profile);
+    const counts = projectCounts(projects);
     for (let i = 0; i < 3; i++) {
       const val = root.querySelector(`[data-home-stat-value="${i}"]`);
       const label = root.querySelector(`[data-home-stat-label="${i}"]`);
       if (val) {
-        val.textContent = i === 1 ? calculated.value : entries[i].value.trim();
+        val.textContent = i === 1 ? calculated.value : counts && (i === 0 || i === 2) ? counts[i === 0 ? 0 : 1] : entries[i].value.trim();
         if (i === 1) val.title = calculated.detail;
       }
       if (label) label.textContent = i === 1 && entries[i].label.trim() === 'Experience since'
@@ -45,7 +54,7 @@
     }
     root.setAttribute('aria-busy', 'false');
   }
-  function refreshDisplay() { render(savedProfile?.homepage_stats, savedProfile); }
+  function refreshDisplay() { render(savedProfile?.homepage_stats, savedProfile, publishedProjects); }
   async function load() {
     if (inFlight) return;
     inFlight = true;
@@ -53,10 +62,12 @@
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 6000);
     try {
-      const response = await fetch(url, { headers: { apikey: key, Accept: 'application/json' }, cache: 'no-store', signal: controller.signal });
-      if (!response.ok) throw Error('Statistics unavailable');
-      const rows = await response.json();
-      if (rows?.[0]) savedProfile = rows[0];
+      const [profileResponse, projectResponse] = await Promise.all([
+        fetch(url, { headers: { apikey: key, Accept: 'application/json' }, cache: 'no-store', signal: controller.signal }).catch(() => null),
+        fetch(projectsUrl, { headers: { apikey: key, Accept: 'application/json' }, cache: 'no-store', signal: controller.signal }).catch(() => null)
+      ]);
+      if (profileResponse?.ok) { const rows = await profileResponse.json(); if (rows?.[0]) savedProfile = rows[0]; }
+      if (projectResponse?.ok) publishedProjects = await projectResponse.json();
     } catch (_) { // Keep the safe year-only fallback or the last verified saved date.
     } finally {
       window.clearTimeout(timeout);
