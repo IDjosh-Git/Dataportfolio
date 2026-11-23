@@ -25,8 +25,33 @@
   // to display experience; the single source of truth is experience_start_date.
   let storedSecondValue = defaults[1].value;
   let savedStartDate = null;
+  let savedPublishedProjects = null;
   let savedExperienceText = '2025 till date';
   const secondValueInput = form.elements.namedItem('value1');
+  const projectValueInputs = [form.elements.namedItem('value0'), form.elements.namedItem('value2')];
+  projectValueInputs.forEach(input => { input.readOnly = true; input.setAttribute('aria-readonly','true'); });
+  function projectCounts(rows) {
+    if (!Array.isArray(rows)) return null;
+    const projects = rows.filter(row => row && row.is_published === true);
+    const categories = new Set(projects.map(row => String(row.category || '').trim().toLocaleLowerCase()).filter(Boolean));
+    return [String(projects.length), String(categories.size)];
+  }
+  function updateProjectCounts(rows = savedPublishedProjects) {
+    const counts = projectCounts(rows);
+    if (!counts) return;
+    projectValueInputs[0].value = counts[0]; projectValueInputs[1].value = counts[1];
+    const hint = document.getElementById('homepageProjectStatsHelp');
+    if (hint) hint.textContent = `Automatically calculated from ${counts[0]} published projects and ${counts[1]} distinct categories.`;
+  }
+  async function refreshProjectCounts() {
+    try {
+      const client = await getOwnerClient();
+      const timed=window.AdminWorkspace?.withTimeout || ((request)=>request);
+      const {data,error}=await timed(client.from('portfolio_projects').select('category,is_published').eq('is_published',true),9000,'Loading published project statistics');
+      if(error) throw error;
+      savedPublishedProjects=Array.isArray(data)?data:[]; updateProjectCounts();
+    } catch (_) { /* Keep the last verified counts while projects are unavailable. */ }
+  }
   secondValueInput.readOnly = true;
   secondValueInput.setAttribute('aria-readonly','true');
   function updateCalculatedExperience(startDate = savedStartDate) {
@@ -38,9 +63,10 @@
     if (hint) hint.textContent = `Automatically calculated from the exact start date in Public Profile. ${result.detail}`;
   }
   function tell(message, error=false) { status.textContent=message; status.dataset.error=String(error); }
-  function display(rows, profile) {
+  function display(rows, profile, projects = savedPublishedProjects) {
     const entries=normalize(rows);
     storedSecondValue=entries[1].value;
+    savedPublishedProjects=Array.isArray(projects)?projects:savedPublishedProjects;
     if(profile){
       savedStartDate=profile.experience_start_date || null;
       savedExperienceText=profile.experience_text || '2025 till date';
@@ -50,6 +76,7 @@
       form.elements.namedItem(`label${i}`).value=entry.label;
     });
     updateCalculatedExperience();
+    updateProjectCounts();
     savedSnapshot=JSON.stringify([...form.querySelectorAll('input:not([readonly])')].map(input=>input.value));uiDirty();
   }
   function snapshot() {
@@ -82,9 +109,14 @@
     try {
       const client = await getOwnerClient();
       const timed=window.AdminWorkspace?.withTimeout || ((request)=>request);
-      const {data,error} = await timed(client.from('portfolio_profile').select('homepage_stats,experience_start_date,experience_text').eq('id','main').single(),9000,'Loading homepage statistics');
+      const [profileResult, projectsResult] = await Promise.all([
+        timed(client.from('portfolio_profile').select('homepage_stats,experience_start_date,experience_text').eq('id','main').single(),9000,'Loading homepage statistics'),
+        timed(client.from('portfolio_projects').select('category,is_published').eq('is_published',true),9000,'Loading published project statistics')
+      ]);
+      const {data,error}=profileResult;
       if (error || !data) throw error || new Error('Homepage settings could not be loaded.');
-      display(data.homepage_stats, data);
+      if (!projectsResult.error) savedPublishedProjects=Array.isArray(projectsResult.data)?projectsResult.data:[];
+      display(data.homepage_stats, data, savedPublishedProjects);
       ownerReady = true;
       tell('Published quick stats loaded. Saving here publishes these labels and values immediately; the experience start date is saved in Public Profile.');uiDirty();
     } catch (error) {
@@ -106,7 +138,7 @@
         .update({homepage_stats:entries}).eq('id','main').select('homepage_stats,experience_start_date,experience_text').single(),10000,'Saving homepage statistics');
       if (error || !data || JSON.stringify(data.homepage_stats)!==JSON.stringify(entries))
         throw error || new Error('Could not verify the saved statistics.');
-      display(data.homepage_stats, data);
+      display(data.homepage_stats, data, savedPublishedProjects);
       window.AdminUnsaved?.markSaved(form);
       window.PortfolioPublishing?.notify('stats');
       tell('Homepage statistics saved. Experience is automatically calculated from your saved Public Profile start date.');
@@ -124,10 +156,11 @@
     savedStartDate=event.detail.experience_start_date||null;
     updateCalculatedExperience();
   });
-  const rerender = () => updateCalculatedExperience();
+  const rerender = () => { updateCalculatedExperience(); if(!document.hidden && !busy) void refreshProjectCounts(); };
   window.addEventListener('focus', rerender);
   document.addEventListener('visibilitychange', () => {if(!document.hidden)rerender();});
   window.setInterval(rerender, 60*60*1000);
+  window.addEventListener('portfolio-content-published', event => { if(event.detail?.kind==='projects') void refreshProjectCounts(); });
   // Initial owner screen may be hidden during authentication. Reads require owner auth.
   const ready = () => void refresh();
   window.addEventListener('portfolio-admin-session-ready',ready);

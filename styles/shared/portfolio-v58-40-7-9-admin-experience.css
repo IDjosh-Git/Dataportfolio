@@ -24,3 +24,10 @@ html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button:foc
 }
 @media(max-width:390px){html.owner-admin-page body.owner-body #adminPanel .studio-kpi-grid{grid-template-columns:minmax(0,1fr)!important}html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button{font-size:.78rem;padding:10px 8px}}
 @media(prefers-reduced-motion:reduce){html.owner-admin-page body.owner-body #adminPanel .v4078-shortcut-row button{transition:none}}
+
+/* V58.42: consistent inset and text wrapping across Studio workspaces. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page{box-sizing:border-box;padding-inline:clamp(16px,2.2vw,32px)!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page :is(.owner-form,.studio-card,.manage-card,.studio-setting-card,.project-editor-section,.overview-case-study,.public-sync-audit,.owner-stat-edit,.owner-card,.owner-panel,.dashboard-card,.editor-panel,.admin-card,.card,.panel){box-sizing:border-box;min-width:0;max-width:100%;padding-inline:clamp(14px,1.8vw,26px)!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page :is(input,select,textarea,button,.btn){box-sizing:border-box;min-width:0;max-width:100%}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page :is(h1,h2,h3,h4,p,label,legend,small,.helper-text,.field-hint,.status-text,[role=status]){min-width:0;overflow-wrap:anywhere}
+@media(max-width:767px){html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page{padding-inline:clamp(12px,4vw,18px)!important}html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page :is(.owner-form,.studio-card,.manage-card,.studio-setting-card,.project-editor-section,.overview-case-study,.public-sync-audit,.owner-stat-edit,.owner-card,.owner-panel,.dashboard-card,.editor-panel,.admin-card,.card,.panel){padding-inline:clamp(12px,3vw,20px)!important}}

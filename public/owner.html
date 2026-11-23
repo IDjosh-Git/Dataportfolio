@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="portfolio-owner.css?v=319d18ad75d5" />
+  <link rel="stylesheet" href="portfolio-owner.css?v=admin-insets-20261123" />
 
 <link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
@@ -389,13 +389,13 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
             <section class="owner-homepage-preview" aria-label="Draft homepage preview" id="homeDraftPreview" hidden><span class="eyebrow">UNPUBLISHED DRAFT PREVIEW</span><h3 id="homePreviewTitle"></h3><p id="homePreviewIntro"></p><div class="owner-homepage-preview-actions"><span id="homePreviewProjects"></span><span id="homePreviewContact"></span></div><p id="homePreviewFeature"></p><div class="owner-homeprofile-draft"><span>PROFILE CARD PREVIEW</span><strong id="homePreviewProfileName"></strong><p id="homePreviewProfileTitle"></p><small id="homePreviewProfileLocation"></small><small id="homePreviewProfileFact"></small><span id="homePreviewProfileLink"></span></div></section>
           </form>
           <section class="homepage-editor-section homepage-stats-page" id="homeEditorStats" data-homepage-editor="stats" aria-labelledby="adminHomeStatsTitle" hidden>
-            <header class="homepage-editor-section-heading"><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Update the metrics shown on your homepage. Experience is calculated from Public Profile.</p></header>
+            <header class="homepage-editor-section-heading"><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Published project and category counts update automatically. Experience is calculated from Public Profile.</p></header>
             <p class="admin-save-scope">Saves quick stats only; these metrics are independent from other homepage sections.</p>
             <form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
               <div class="owner-stats-grid">
-                <fieldset class="owner-stat-edit"><legend>Statistic 01</legend><label>Value <input name="value0" value="12" maxlength="24" required autocomplete="off" aria-label="First statistic value"></label><label>Label <input name="label0" value="Published projects" maxlength="64" required autocomplete="off" aria-label="First statistic label"></label></fieldset>
+                <fieldset class="owner-stat-edit"><legend>Statistic 01</legend><label>Value <input name="value0" value="12" maxlength="24" readonly aria-readonly="true" autocomplete="off" aria-label="Published project count"></label><label>Label <input name="label0" value="Published projects" maxlength="64" required autocomplete="off" aria-label="First statistic label"></label></fieldset>
                 <fieldset class="owner-stat-edit"><legend>Statistic 02 · Automatic</legend><label>Calculated value <input name="value1" value="Since 2025" maxlength="24" readonly aria-readonly="true" autocomplete="off" aria-label="Automatically calculated professional experience" aria-describedby="homepageStatExperienceHelp"></label><small id="homepageStatExperienceHelp">Update this value using Public Profile → Experience start date.</small><label>Label <input name="label1" value="Experience since" maxlength="64" required autocomplete="off" aria-label="Second statistic label"></label></fieldset>
-                <fieldset class="owner-stat-edit"><legend>Statistic 03</legend><label>Value <input name="value2" value="8" maxlength="24" required autocomplete="off" aria-label="Third statistic value"></label><label>Label <input name="label2" value="Industry categories" maxlength="64" required autocomplete="off" aria-label="Third statistic label"></label></fieldset>
+                <fieldset class="owner-stat-edit"><legend>Statistic 03</legend><label>Value <input name="value2" value="8" maxlength="24" readonly aria-readonly="true" autocomplete="off" aria-label="Published industry category count"></label><label>Label <input name="label2" value="Industry categories" maxlength="64" required autocomplete="off" aria-label="Third statistic label"></label></fieldset>
               </div>
               <div class="owner-stats-actions"><span id="statsDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved stats changes</span><button type="submit" class="btn btn-primary" id="saveHomepageStats" disabled>Save homepage stats</button><p id="homepageStatsStatus" role="status" aria-live="polite">Loading shared homepage statistics…</p></div>
             </form>
@@ -1555,7 +1555,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 <script src="owner-experience-preview.js?v=83f6521ebedc" defer></script>
 <script src="hero-introduction.js?v=0ec90c8fa2bf" defer></script>
 <script src="owner-homepage-editor.js?v=55cc52855067" defer></script>
-<script src="owner-homepage-stats.js?v=1172d90cd934" defer></script>
+<script src="owner-homepage-stats.js?v=codex-stats-20261123" defer></script>
 <script src="owner-services.js?v=174dea43b565" defer></script>
 <script src="portfolio-motion.js?v=8089df2a5b8c" defer></script>
   <script src="portfolio-publishing.js?v=9a23d3d22210" defer></script>
