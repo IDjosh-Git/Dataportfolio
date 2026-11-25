@@ -105,3 +105,50 @@ html[data-public-colours][data-palette] { --loader-accent: var(--resolved-brand)
 .v55-theme-preview[data-preview-mode] .v55-preview-frame { background:var(--palette-background,revert-layer); }
 .v55-theme-preview[data-preview-mode] .v55-preview-content { background:var(--palette-surface,transparent);color:var(--palette-text,inherit); }
 .v55-theme-preview[data-preview-mode] .v55-preview-cta { background:var(--palette-primary,var(--v5837-preview-accent)); }
+
+/* Keep the viewport, route wrappers and full-width sections on the published canvas. */
+html[data-public-colours][data-theme]:not(.owner-admin-page) {
+  background: var(--resolved-bg) !important;
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) {
+  --v45-page: var(--resolved-bg) !important;
+  --v45-quiet-surface: var(--resolved-bg) !important;
+  background-color: var(--resolved-bg) !important;
+  background-image: none !important;
+  color: var(--resolved-text);
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body)
+  :is(#main-content,#qaExplorer,.projects-zone,.youtube-section,.ai-section,.v47-ai-section,.about-editorial,.qa-hero,.public-footer),
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main #home.hero,
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) .site-header {
+  background: var(--resolved-bg) !important;
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body)
+  :is(.project-card,.project,.service-card,.profile-card,.v57-achievement-card,.v47-ai-card,.v47-contact-form-panel,.reset-card) {
+  background: var(--resolved-surface) !important;
+  color: var(--resolved-surfaceText) !important;
+  --site-ink: var(--resolved-surfaceText);
+  --site-copy: var(--resolved-surfaceText);
+  --site-muted: color-mix(in srgb,var(--resolved-surfaceText) 80%,var(--resolved-surface));
+}
+@media (max-width: 1000px) {
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-mobile-nav-toggle {
+    display: grid !important;
+    grid-template-columns: 28px minmax(0,1fr) 24px;
+    align-items: center !important;
+    column-gap: 10px !important;
+    min-height: 52px !important;
+    padding: 8px 12px !important;
+  }
+  #adminMobileNavToggle .admin-mobile-nav-symbol,
+  #adminMobileNavToggle .admin-mobile-chevron { display: grid; place-items: center; }
+  #adminMobileNavToggle .admin-mobile-nav-copy { min-width: 0; text-align: start; }
+  #adminMobileCurrent { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  html.owner-admin-page body.owner-body #adminPanel .admin-navigation-rail.is-open {
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+  }
+}
+@media (min-width: 1001px) {
+  html.owner-admin-page body.owner-body #adminPanel #adminMobileNavToggle { display: none !important; }
+}
