@@ -14,9 +14,8 @@ test('no retired palette CSS selectors remain in shipped styles',()=>{
   assert.doesNotMatch(fs.readFileSync(`public/${name}`,'utf8'),obsolete,name);
  }
 });
-test('admin appearance exposes one custom colour picker without presets',()=>{
+test('admin theme picker contains exactly the five approved palettes',()=>{
  const html=fs.readFileSync('public/owner.html','utf8');
  const choices=[...html.matchAll(/data-palette-choice="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(choices,[]);
- assert.match(html,/<input[^>]*type="color"[^>]*id="studioBrandColor"/);
+ assert.deepEqual(choices,names);
 });
