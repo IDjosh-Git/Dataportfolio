@@ -62,7 +62,7 @@
   function applyMode(mode, force = false) {
     if (!setMode(mode, force)) return false;
     try {
-      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode, accent}));
+      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode, ...(accent ? {accent} : {})}));
     } catch (_) {}
     return true;
   }
