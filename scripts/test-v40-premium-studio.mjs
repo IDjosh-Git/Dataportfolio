@@ -26,7 +26,7 @@ test('theme panel offers one brand colour and two intentional public default-mod
   assert.match(html,/id="ownerPaletteMenu"[^>]*role="dialog"/);
   assert.match(html,/<input[^>]*type="color"[^>]*id="studioBrandColor"/);
   assert.match(html,/id="studioAppearanceClose"/);
-  assert.match(html,/Preview changes here, then select Apply Theme to publish/);
+  assert.match(html,/Preview changes here, then select Publish palette to publish/);
   assert.match(html,/id="studioApplyTheme"/);
   assert.match(palette,/data-site-mode-choice/);
   assert.match(palette,/studioAppearanceClose/);
