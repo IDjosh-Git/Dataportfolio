@@ -47,7 +47,92 @@ html.owner-admin-page[data-admin-mode="light"] body.owner-body{
 /* Orange primary buttons must carry dark ink for WCAG contrast. */
 html.owner-admin-page body.owner-body :is(button.btn-primary,.btn-primary,button.primary-button,button[data-primary-action]){color:#111111!important}
 
-/* Admin navigation alignment */
+/* The published brand colour feeds the common public palette in either mode. */
+html[data-custom-accent][data-theme="light"] body:not(.owner-body) { --custom-readable: var(--custom-light); --custom-readable-ink: #fff; }
+html[data-custom-accent][data-theme="dark"] body:not(.owner-body) { --custom-readable: var(--custom-dark); --custom-readable-ink: #000; }
+html[data-custom-accent][data-theme][data-palette] body:not(.owner-body) {
+  --site-accent: var(--custom-readable);
+  --site-accent-soft: var(--custom-readable);
+  --site-accent-strong: var(--custom-readable);
+  --site-accent-2: var(--custom-brand);
+  --site-on-accent: var(--custom-readable-ink);
+}
+html[data-custom-accent][data-palette] { --loader-accent: var(--custom-brand); --loader-accent-soft: var(--custom-dark); }
+#studioBrandColor { inline-size: 56px; block-size: 38px; padding: 3px; cursor: pointer; }
+
+
+/* Resolved tokens feed the public skin. The owner preview uses the same values. */
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) {
+  --site-bg: var(--resolved-bg) !important;
+  --site-bg-2: color-mix(in srgb,var(--resolved-bg) 88%,var(--resolved-surface)) !important;
+  --site-panel: var(--resolved-surface) !important;
+  --site-panel-2: color-mix(in srgb,var(--resolved-surface) 88%,var(--resolved-bg)) !important;
+  --site-panel-3: color-mix(in srgb,var(--resolved-surface) 92%,var(--resolved-surfaceText)) !important;
+  --site-field: var(--resolved-surface) !important;
+  --site-hero: var(--resolved-bg) !important;
+  --site-ink: var(--resolved-text) !important;
+  --site-copy: var(--resolved-text) !important;
+  --site-muted: color-mix(in srgb,var(--resolved-text) 80%,var(--resolved-bg)) !important;
+  --site-line: color-mix(in srgb,var(--resolved-surfaceText) 22%,var(--resolved-surface)) !important;
+  --site-accent: var(--resolved-link) !important;
+  --site-accent-soft: var(--resolved-link) !important;
+  --site-accent-strong: var(--resolved-primary) !important;
+  --site-accent-2: var(--resolved-secondary) !important;
+  --site-on-accent: var(--resolved-onPrimary) !important;
+  background: var(--resolved-bg) !important;
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) :is(.site-header,.site-footer) {
+  border-color: var(--resolved-secondary) !important;
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main :is(.project-card,.service-card,.profile-card) {
+  color: var(--resolved-surfaceText);
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) :is(.nav-contact,.btn-primary,.case-action-primary,.visitor-submit,.v47-faq-main-link,.filter-btn.active) {
+  background: var(--resolved-primary) !important;
+  border-color: var(--resolved-primary) !important;
+  color: var(--resolved-onPrimary) !important;
+  -webkit-text-fill-color: var(--resolved-onPrimary) !important;
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main #home .hero-actions .btn-primary,
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main .featured-work #featuredProjectCard .featured-project-actions .btn-primary {
+  background: var(--resolved-primary) !important;
+}
+html[data-public-colours][data-palette] { --loader-accent: var(--resolved-brand); }
+.studio-role-colours { display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;border:0;padding:8px 0;margin:0; }
+.studio-role-colours legend { font-weight:700; }
+.studio-role-colours label { display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px; }
+.studio-role-colours input { inline-size:38px;block-size:34px;cursor:pointer; }
+.v55-theme-preview[data-preview-mode] .v55-preview-frame { background:var(--palette-background,revert-layer); }
+.v55-theme-preview[data-preview-mode] .v55-preview-content { background:var(--palette-surface,transparent);color:var(--palette-text,inherit); }
+.v55-theme-preview[data-preview-mode] .v55-preview-cta { background:var(--palette-primary,var(--v5837-preview-accent)); }
+
+/* Keep the viewport, route wrappers and full-width sections on the published canvas. */
+html[data-public-colours][data-theme]:not(.owner-admin-page) {
+  background: var(--resolved-bg) !important;
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) {
+  --v45-page: var(--resolved-bg) !important;
+  --about-background: var(--resolved-bg) !important;
+  --about-surface: var(--resolved-surface) !important;
+  --v45-quiet-surface: var(--resolved-bg) !important;
+  background-color: var(--resolved-bg) !important;
+  background-image: none !important;
+  color: var(--resolved-text);
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body)
+  :is(#main-content,#caseMain,#qaExplorer,.projects-zone,.youtube-section,.ai-section,.v47-ai-section,.about-editorial,.qa-hero,.public-footer),
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main#main-content #home.hero,
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) .site-header {
+  background: var(--resolved-bg) !important;
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body)
+  :is(.project-card,.project,.service-card,.profile-card,.v57-profile-section,.v57-achievement-card,.v47-ai-card,.v47-contact-form-panel,.reset-card) {
+  background: var(--resolved-surface) !important;
+  color: var(--resolved-surfaceText) !important;
+  --site-ink: var(--resolved-surfaceText);
+  --site-copy: var(--resolved-surfaceText);
+  --site-muted: color-mix(in srgb,var(--resolved-surfaceText) 80%,var(--resolved-surface));
+}
 @media (max-width: 1000px) {
   html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-mobile-nav-toggle {
     display: grid !important;
@@ -69,3 +154,6 @@ html.owner-admin-page body.owner-body :is(button.btn-primary,.btn-primary,button
 @media (min-width: 1001px) {
   html.owner-admin-page body.owner-body #adminPanel #adminMobileNavToggle { display: none !important; }
 }
+
+.studio-customize-theme { margin-block: 10px; }
+.studio-customize-theme summary { cursor: pointer; font-weight: 700; padding-block: 6px; }
