@@ -71,6 +71,17 @@
       previewFrame.style.setProperty('--v5837-preview-accent', draftAccent || accents[draftPalette]);
       previewFrame.dataset.previewMode = draftMode;
       previewFrame.dataset.previewPalette = draftPalette;
+      const palette = window.PortfolioSitePalette?.resolvePalette(draftColours,draftAccent || accents[draftPalette],draftMode);
+      if (palette) {
+        const paint = (selector, properties) => {
+          const node=previewFrame.querySelector(selector);
+          if(node) for(const [key,value] of Object.entries(properties)) node.style.setProperty(key,value,'important');
+        };
+        paint('.v55-preview-frame',{background:palette.bg,color:palette.text});
+        paint('.v55-preview-nav',{'border-color':palette.secondary,color:palette.link,'box-shadow':'inset 0 -2px '+palette.brand});
+        paint('.v55-preview-content',{background:palette.surface,color:palette.surfaceText});
+        paint('.v55-preview-cta',{background:palette.primary,color:palette.onPrimary,'border-color':palette.primary});
+      }
     }
   }
   let publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
