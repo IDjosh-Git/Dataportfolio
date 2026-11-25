@@ -14,16 +14,16 @@
     let previouslyFocused=null;
     function setOpen(open,restoreFocus=true){
       const isOpen=Boolean(open && compact.matches && !panel.classList.contains('hidden'));
-      if(isOpen===rail.classList.contains('is-open'))return;
-      if(isOpen)previouslyFocused=document.activeElement;
+      const changed = isOpen !== rail.classList.contains('is-open');
+      if(isOpen && changed)previouslyFocused=document.activeElement;
       rail.classList.toggle('is-open',isOpen);
       if(overlay)overlay.hidden=!isOpen;
       toggle.setAttribute('aria-expanded',String(isOpen));
       document.body.classList.toggle('admin-drawer-open',isOpen);
-      if(isOpen){rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');rail.setAttribute('aria-label','Dashboard sections');search?.focus({preventScroll:true});}
+      if(isOpen){rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');rail.setAttribute('aria-label','Dashboard sections');if(changed)(closeButton || search)?.focus({preventScroll:true});}
       else{
         rail.removeAttribute('role');rail.removeAttribute('aria-modal');rail.setAttribute('aria-label','Admin navigation');
-        if(restoreFocus && compact.matches) (previouslyFocused?.isConnected ? previouslyFocused : toggle)?.focus({preventScroll:true});
+        if(changed && restoreFocus && compact.matches) (previouslyFocused?.isConnected ? previouslyFocused : toggle)?.focus({preventScroll:true});
       }
     }
     function sync(){
@@ -55,6 +55,7 @@
       .observe(panel,{attributes:true,attributeFilter:['class']});
     new MutationObserver(sync).observe(document.getElementById('adminTabList'),
       {attributes:true,attributeFilter:['aria-selected','class'],subtree:true});
+    setOpen(false,false);
     sync();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
