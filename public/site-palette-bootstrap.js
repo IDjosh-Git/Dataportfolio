@@ -89,7 +89,8 @@
     };
   }
   function paintRoles(mode) {
-    const palette=resolvePalette(colours,accent,mode);
+    const preset = {orange:'#FF6600',blue:'#173B70',mint:'#176B56',galactic:'#7545A0',monochrome:'#777777'};
+    const palette=resolvePalette(colours,accent || preset[root.dataset.palette],mode);
     for(const [key,value] of Object.entries(palette)) root.style.setProperty('--resolved-'+key,value);
     return palette;
   }
