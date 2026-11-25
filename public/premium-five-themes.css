@@ -158,54 +158,71 @@ html[data-public-colours][data-theme][data-palette] body:not(.owner-body)
 .studio-customize-theme { margin-block: 10px; }
 .studio-customize-theme summary { cursor: pointer; font-weight: 700; padding-block: 6px; }
 
-/* Dark mode uses light action surfaces with their own dark foreground. */
-html[data-theme="dark"][data-palette] body:not(.owner-body) footer.public-footer .footer-contact-action,
-html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube :is(.cinema-play,.cinema-chip--featured,.cinema-stage__label) {
-  background: #f5f7fb !important;
-  color: #152136 !important;
-  -webkit-text-fill-color: #152136 !important;
-  border-color: #dce3ef !important;
+/* Public video and contact controls use the published foreground/background pairs. */
+html[data-theme][data-palette] body:not(.owner-body) {
+  --portfolio-action-fill: var(--resolved-primary, var(--site-accent));
+  --portfolio-action-ink: var(--resolved-onPrimary, var(--site-on-accent));
+  --portfolio-card-fill: var(--resolved-surface, var(--site-panel));
+  --portfolio-card-ink: var(--resolved-surfaceText, var(--site-ink));
 }
-html[data-theme="dark"][data-palette] body:not(.owner-body) footer.public-footer .footer-contact-action span {
-  background: #e1e7f0 !important;
-  color: inherit !important;
+html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer-contact-band {
+  background: var(--portfolio-card-fill) !important;
+  color: var(--portfolio-card-ink) !important;
+  border-color: color-mix(in srgb,var(--portfolio-card-ink) 25%,var(--portfolio-card-fill)) !important;
 }
-html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-play__triangle {
-  color: inherit !important;
-  -webkit-text-fill-color: inherit !important;
+html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer-contact-copy :is(.footer-contact-label,h2,h3,p,em) {
+  color: var(--portfolio-card-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
-html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-stage__label {
+@media (forced-colors: none) {
+  html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer-contact-action,
+  html[data-theme][data-palette] body:not(.owner-body) #youtube :is(.cinema-play,.cinema-chip--featured,.cinema-filter.is-active) {
+    background: var(--portfolio-action-fill) !important;
+    color: var(--portfolio-action-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border-color: var(--portfolio-action-fill) !important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer-contact-action span,
+  html[data-theme][data-palette] body:not(.owner-body) #youtube :is(.cinema-play__triangle,.cinema-filter.is-active .cinema-filter__label,.cinema-filter.is-active .cinema-filter__count) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) footer.public-footer .footer-contact-action span {
+    background: color-mix(in srgb,var(--portfolio-action-ink) 12%,transparent);
+  }
+  html[data-theme][data-palette] body:not(.owner-body) #youtube :is(.cinema-filter:not(.is-active),.cinema-stage__label) {
+    background: var(--portfolio-card-fill) !important;
+    color: var(--portfolio-card-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border-color: color-mix(in srgb,var(--portfolio-card-ink) 32%,var(--portfolio-card-fill)) !important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) #youtube .cinema-filter:not(.is-active) :is(.cinema-filter__label,.cinema-filter__count) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1;
+  }
+}
+html[data-theme][data-palette] body:not(.owner-body) #youtube .cinema-stage__label {
   inline-size: fit-content;
   padding: 7px 12px;
   border-radius: 999px;
 }
-html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-stage__label-line {
-  background: #67758c;
+html[data-theme][data-palette] body:not(.owner-body) #youtube .cinema-feature__scrim {
+  background: linear-gradient(0deg,#090f1a 0%,rgba(9,15,26,.89) 44%,rgba(9,15,26,.16) 84%) !important;
 }
-html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-chip--featured {
-  border: 1px solid #dce3ef;
-  box-shadow: 0 2px 10px #0004;
-}
-html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-feature__scrim {
-  background: linear-gradient(0deg,#090f1aeF 0%,#090f1a9c 44%,#090f1a26 78%) !important;
-}
-html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube
+html[data-theme][data-palette] body:not(.owner-body) #youtube
   .cinema-feature__content :is(.cinema-feature__title,.cinema-feature__genre,.cinema-feature__description,.cinema-feature__watch,.cinema-feature__arrow) {
-  color: #f5f7fb !important;
-  -webkit-text-fill-color: #f5f7fb !important;
+  color: #fff !important;
+  -webkit-text-fill-color: currentColor !important;
 }
-
-/* Keep the selected lesson category readable above the video grid. */
-@media (forced-colors: none) {
-  html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-filter.is-active {
-    background: #f5f7fb !important;
-    color: #152136 !important;
-    -webkit-text-fill-color: #152136 !important;
-  }
-  html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-filter.is-active
-    :is(.cinema-filter__label,.cinema-filter__count) {
-    color: inherit !important;
-    -webkit-text-fill-color: inherit !important;
-    opacity: 1;
-  }
+html[data-theme][data-palette] body:not(.owner-body) #youtube .cinema-feature__time {
+  background: #090f1a;
+  color: #fff;
+  -webkit-text-fill-color: currentColor;
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+html[data-theme][data-palette] body:not(.owner-body) #youtube .cinema-stage__label-line {
+  background: currentColor;
 }
