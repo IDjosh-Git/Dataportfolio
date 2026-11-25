@@ -226,3 +226,131 @@ html[data-theme][data-palette] body:not(.owner-body) #youtube .cinema-feature__t
 html[data-theme][data-palette] body:not(.owner-body) #youtube .cinema-stage__label-line {
   background: currentColor;
 }
+
+/* Public canvas, report artwork and controls share the active palette. */
+html:root[data-theme][data-palette] body:not(.owner-body),
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) {
+  --public-gutter: clamp(14px, 3.4vw, 54px);
+  --public-wash: 9%;
+  --public-accent: var(--resolved-brand,var(--site-accent));
+  --public-canvas: radial-gradient(ellipse at 88% 0%, color-mix(in srgb,var(--public-accent) var(--public-wash),transparent),transparent 58%), linear-gradient(152deg,var(--site-bg),color-mix(in srgb,var(--site-bg) 95%,var(--public-accent)));
+  background: var(--public-canvas) !important;
+}
+html[data-theme="dark"][data-palette] body:not(.owner-body) { --public-wash: 15%; }
+html:root[data-theme][data-palette] body:not(.owner-body) :is(main#main-content,main#caseMain,main#qaExplorer),
+html:root[data-theme][data-palette] body:not(.owner-body) main#main-content :is(#home.hero,.projects-zone,.youtube-section,.about-editorial,.v47-ai-section),
+html:root[data-theme][data-palette] body:not(.owner-body) main#qaExplorer .qa-hero {
+  background: transparent !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) :is(main#main-content,main#caseMain,main#qaExplorer) { min-width: 0; }
+html:root[data-theme][data-palette] body:not(.owner-body) :is(main,footer.public-footer) .container {
+  max-inline-size: min(1340px,calc(100% - var(--public-gutter) * 2));
+  margin-inline: auto;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) :is(.project,.project-card,.case-section,.footer-contact-band) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) :is(.project-actions,.featured-project-actions,.case-hero-actions) {
+  flex-wrap: wrap;
+  gap: clamp(8px,1.4vw,14px);
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-cover {
+  background-image: none !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-media-shell {
+  display: grid !important;
+  place-items: center;
+  box-sizing: border-box;
+  padding: clamp(8px,2vw,24px) !important;
+  background: var(--site-panel-2) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-media-shell img.featured-project-image {
+  margin: 0 !important;
+  object-position: center !important;
+  object-fit: contain !important;
+  transform: none !important;
+  filter: none !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-image[hidden] {
+  display: none !important;
+}
+.featured-project-media-fallback {
+  grid-area: 1 / 1;
+  color: var(--site-ink);
+  font: 700 clamp(2rem,7vw,5rem)/1 "Space Grotesk",sans-serif;
+}
+.featured-project-media-shell:has(.featured-project-image[src]:not([hidden])) > .featured-project-media-fallback { display: none; }
+html:root[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-cover:has(.featured-project-image[src]:not([hidden]))::before,
+html:root[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard .featured-project-cover:has(.featured-project-image[src]:not([hidden]))::after,
+html:root[data-theme][data-palette] body:not(.owner-body) main #publicProjectsGrid .project-cover:has(img) > strong {
+  display: none !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  align-items: stretch;
+  min-height: 0 !important;
+  background: var(--site-panel) !important;
+  color: var(--resolved-surfaceText,var(--site-ink)) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero-media {
+  display: grid;
+  place-items: center;
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 16 / 11;
+  padding: clamp(10px,2vw,24px);
+  background: var(--site-panel-2) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero-media img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: inherit;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero-shade { display: none; }
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero-content {
+  align-self: center;
+  padding: clamp(18px,4vw,48px) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero-content :is(h1,p,.case-hero-overline,.case-hero-overline span,.case-action-outline),
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-media-fallback {
+  color: var(--resolved-surfaceText,var(--site-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-media-fallback {
+  padding: 0;
+  text-align: center;
+  font-size: clamp(2rem,7vw,5rem) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-action-outline { background: transparent !important; border-color: currentColor !important; }
+@media (forced-colors: none) {
+  html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-play {
+    background: #f5f7fb !important;
+    color: #111827 !important;
+    border: 2px solid #111827 !important;
+    box-shadow: 0 0 0 2px #f5f7fb,0 6px 18px #0008 !important;
+  }
+  html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-play .cinema-play__triangle {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+  }
+}
+@media (max-width: 760px) {
+  html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero { grid-template-columns: minmax(0,1fr); }
+  html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero-media { aspect-ratio: 16 / 10; }
+  html:root[data-theme][data-palette] body:not(.owner-body) :is(.project-actions,.featured-project-actions,.case-hero-actions) a {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
