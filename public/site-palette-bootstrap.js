@@ -162,6 +162,11 @@
     }
   } catch (_) {}
 
+  // Visitor mode changes can occur without a profile refresh.
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => paintRoles(root.dataset.theme))
+      .observe(root,{attributes:true,attributeFilter:['data-theme']});
+  }
   const ready = refresh();
   window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours}), resolvePalette});
 })();
