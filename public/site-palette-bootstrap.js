@@ -59,12 +59,39 @@
     root.toggleAttribute('data-public-colours', Boolean(Object.keys(colours).length));
   }
 
+  function resolvePalette(values, brand, mode) {
+    const light = mode === 'light';
+    const lum = hex => hex.slice(1).match(/../g).reduce((sum,part,i)=>{
+      const v=parseInt(part,16)/255;
+      return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+    },0);
+    const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+    const ink = colour => contrast(colour,'#000000')>=contrast(colour,'#FFFFFF')?'#000000':'#FFFFFF';
+    const bg=values.background || (light?'#FFFFFF':'#0D0D0F');
+    const surface=values.surface || (values.background ? bg : light?'#F6F7F9':'#1C1C20');
+    const primary=values.primary || brand || (light?'#315CB4':'#94ADFA');
+    const secondary=values.secondary || primary;
+    const text=values.text;
+    return {
+      bg,surface,primary,secondary,brand:brand||primary,onPrimary:ink(primary),
+      text:text&&contrast(text,bg)>=4.5?text:ink(bg),
+      surfaceText:text&&contrast(text,surface)>=4.5?text:ink(surface),
+      link:contrast(primary,bg)>=4.5?primary:ink(bg)
+    };
+  }
+  function paintRoles(mode) {
+    const palette=resolvePalette(colours,accent,mode);
+    for(const [key,value] of Object.entries(palette)) root.style.setProperty('--resolved-'+key,value);
+    return palette;
+  }
+
   function apply(palette) {
     palette = normalize(palette);
     root.dataset.palette = palette;
     const mode = root.dataset.theme === 'light' ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = tabColors[palette][mode];
+    const resolved = paintRoles(mode);
+    if (meta) meta.content = root.hasAttribute('data-public-colours') ? resolved.bg : tabColors[palette][mode];
     const icon = document.getElementById('themeFavicon');
     if (icon && icon.dataset.customLogo !== "true") icon.href = `assets/portfolio-mark-${palette}.svg`;
     window.dispatchEvent(new CustomEvent('portfolio-palette-change', { detail: { palette } }));
@@ -136,5 +163,5 @@
   } catch (_) {}
 
   const ready = refresh();
-  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours})});
+  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours}), resolvePalette});
 })();
