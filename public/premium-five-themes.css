@@ -194,3 +194,18 @@ html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube
   color: #f5f7fb !important;
   -webkit-text-fill-color: #f5f7fb !important;
 }
+
+/* Keep the selected lesson category readable above the video grid. */
+@media (forced-colors: none) {
+  html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-filter.is-active {
+    background: #f5f7fb !important;
+    color: #152136 !important;
+    -webkit-text-fill-color: #152136 !important;
+  }
+  html[data-theme="dark"][data-palette] body:not(.owner-body) #youtube .cinema-filter.is-active
+    :is(.cinema-filter__label,.cinema-filter__count) {
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+    opacity: 1;
+  }
+}
