@@ -30,11 +30,15 @@
   const restore = document.getElementById('studioRestoreTheme');
   let publishedThemes = window.PortfolioSitePalette?.getThemeColours() || {};
   let draftThemes = structuredClone(publishedThemes);
+  const modeRoles=new Set(['background','surface','text']);
   const customized = () => JSON.stringify(draftThemes) !== JSON.stringify(publishedThemes);
   for (const input of colourInputs) {
     input.addEventListener('input', () => {
       if (busy) return;
-      (draftThemes[draftPalette] ||= {})[input.dataset.themeColour] = input.value.toUpperCase();
+      const role=input.dataset.themeColour;
+      const theme=(draftThemes[draftPalette] ||= {});
+      const target=modeRoles.has(role)?(theme[draftMode] ||= {}):theme;
+      target[role]=input.value.toUpperCase();
       updateDraftUI();
     });
   }
@@ -51,7 +55,7 @@
       const defaults = {...palette,background:palette.bg};
       for (const input of colourInputs) {
         const role = input.dataset.themeColour;
-        input.value = values[role] || defaults[role];
+        input.value = (modeRoles.has(role) ? values[draftMode]?.[role] : values[role]) || defaults[role];
         input.disabled = busy;
       }
       if (restore) restore.disabled = busy || !Object.keys(values).length;
@@ -220,7 +224,7 @@
       .update({site_copy: patch, updated_at: now}).eq('id', 'main')
       .eq('updated_at', row.updated_at).select('site_copy,updated_at').single();
     if (saveError || currentCopy(saved)['appearance.mode'] !== mode ||
-        Object.entries(draftThemes).some(([theme,values])=>Object.entries(values).some(([role,value])=>currentCopy(saved)['appearance.themes']?.[theme]?.[role] !== value)))
+        Object.entries(draftThemes).some(([theme,values])=>Object.entries(values).some(([role,value])=>JSON.stringify(currentCopy(saved)['appearance.themes']?.[theme]?.[role], value && typeof value==='object' ? Object.keys(value).sort() : undefined) !== JSON.stringify(value, value && typeof value==='object' ? Object.keys(value).sort() : undefined))))
       throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
   }
   async function applyDraft() {

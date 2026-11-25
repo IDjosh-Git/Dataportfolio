@@ -27,6 +27,12 @@
     themeColours = Object.fromEntries([...valid].flatMap(key => {
       const values = Object.fromEntries(['brand','primary','secondary','background','surface','text']
         .filter(role=>hex(input?.[key]?.[role])).map(role=>[role,input[key][role].toUpperCase()]));
+      for (const mode of modes) {
+        const overrides = Object.fromEntries(['background','surface','text']
+          .filter(role => hex(input?.[key]?.[mode]?.[role]))
+          .map(role => [role,input[key][mode][role].toUpperCase()]));
+        if (Object.keys(overrides).length) values[mode] = overrides;
+      }
       return Object.keys(values).length ? [[key,values]] : [];
     }));
   }
@@ -76,11 +82,20 @@
     },0);
     const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
     const ink = colour => contrast(colour,'#000000')>=contrast(colour,'#FFFFFF')?'#000000':'#FFFFFF';
-    const bg=values.background || (light?'#FFFFFF':'#0D0D0F');
-    const surface=values.surface || (values.background ? bg : light?'#F6F7F9':'#1C1C20');
+    const overrides=values[light?'light':'dark'] || {};
+    function modeSurface(value, fallback) {
+      if (!value) return fallback;
+      if ((lum(value) >= .179) === light) return value;
+      const base=fallback.slice(1).match(/../g);
+      return '#'+value.slice(1).match(/../g).map((part,index) =>
+        Math.round(parseInt(part,16)*.14+parseInt(base[index],16)*.86)
+          .toString(16).padStart(2,'0')).join('');
+    }
+    const bg=overrides.background || modeSurface(values.background,light?'#FFFFFF':'#0D0D0F');
+    const surface=overrides.surface || modeSurface(values.surface,light?'#F6F7F9':'#1C1C20');
     const primary=values.primary || brand || (light?'#315CB4':'#94ADFA');
     const secondary=values.secondary || primary;
-    const text=values.text;
+    const text=overrides.text || values.text;
     return {
       bg,surface,primary,secondary,brand:brand||primary,onPrimary:ink(primary),
       text:text&&contrast(text,bg)>=4.5?text:ink(bg),
@@ -90,7 +105,7 @@
   }
   function paintRoles(mode) {
     const preset = {orange:'#FF6600',blue:'#173B70',mint:'#176B56',galactic:'#7545A0',monochrome:'#777777'};
-    const palette=resolvePalette(colours,accent || preset[root.dataset.palette],mode);
+    const palette=resolvePalette({...colours,...themeColours[root.dataset.palette]},accent || preset[root.dataset.palette],mode);
     for(const [key,value] of Object.entries(palette)) root.style.setProperty('--resolved-'+key,value);
     return palette;
   }
@@ -100,6 +115,7 @@
     root.dataset.palette = palette;
     setAccent(themeColours[palette]?.brand);
     setColours(themeColours[palette]);
+    if (themeColours[palette]?.light || themeColours[palette]?.dark) root.setAttribute('data-public-colours','');
     const mode = root.dataset.theme === 'light' ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
     const resolved = paintRoles(mode);
@@ -174,7 +190,14 @@
 
   // Visitor mode changes can occur without a profile refresh.
   if (typeof MutationObserver !== 'undefined') {
-    new MutationObserver(() => paintRoles(root.dataset.theme))
+    new MutationObserver(() => {
+      const mode=root.dataset.theme==='light'?'light':'dark';
+      const resolved=paintRoles(mode);
+      const meta=document.querySelector('meta[name="theme-color"]');
+      if (meta && valid.has(root.dataset.palette)) {
+        meta.content=root.hasAttribute('data-public-colours')?resolved.bg:tabColors[root.dataset.palette][mode];
+      }
+    })
       .observe(root,{attributes:true,attributeFilter:['data-theme']});
   }
   const ready = refresh();
