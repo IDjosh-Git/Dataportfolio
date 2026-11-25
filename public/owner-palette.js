@@ -16,7 +16,7 @@
   const backdrop = picker.querySelector('[data-palette-backdrop]');
   const choices = [...picker.querySelectorAll('[data-palette-choice]')];
   const closeButton = document.getElementById('studioAppearanceClose');
-  if (!toggle || !menu || !choices.length) return;
+  if (!toggle || !menu) return;
   let busy = false;
   let publishedPalette = allowed.includes(root.dataset.palette) ? root.dataset.palette : 'orange';
   let draftPalette = publishedPalette;
@@ -41,7 +41,9 @@
     const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode || draftAccent !== publishedAccent;
     if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Publish palette'; }
     if (resetButton) resetButton.disabled = busy || !dirty;
-    if (draftStatus) draftStatus.textContent = busy ? 'Publishing website theme…' : dirty ? 'Unsaved preview · not published' : 'Current published theme';
+    if (draftStatus) draftStatus.textContent = busy ? 'Publishing website palette…' : dirty ? 'Unsaved preview · not published' : 'Current published theme';
+    const previewName = document.getElementById('v55PreviewPalette');
+    if (previewName) previewName.textContent = draftAccent || accents[draftPalette];
     if (previewFrame) {
       previewFrame.style.setProperty('--v5837-preview-accent', draftAccent || accents[draftPalette]);
       previewFrame.dataset.previewMode = draftMode;
@@ -144,7 +146,7 @@
     menu.setAttribute('aria-modal', String(mobile));
     toggle.setAttribute('aria-expanded', 'true');
     updateMobileViewport();
-    (mobile ? closeButton : choices.find(choice => choice.dataset.active === 'true'))?.focus({preventScroll:true});
+    (mobile ? closeButton : color)?.focus({preventScroll:true});
   }
   function disable(disabled) {
     busy = disabled;
@@ -225,7 +227,7 @@
       root.style.colorScheme = publishedMode;
       try { localStorage.removeItem('idowu-portfolio-theme'); } catch (_) {}
       window.PortfolioPublishing?.notify('appearance');
-      status(`${labels[publishedPalette]} · ${publishedMode} published successfully.`);
+      status(`${publishedAccent || accents[publishedPalette]} · ${publishedMode} published successfully.`);
       updateDraftUI();
     } catch (error) {
       status(`${error.message || 'Could not publish theme.'} Review the preview and retry.`, true);
