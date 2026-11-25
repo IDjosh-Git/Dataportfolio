@@ -26,13 +26,24 @@
   const draftStatus = document.getElementById('studioDraftStatus');
   const previewFrame = document.querySelector('.v55-theme-preview');
   const accents = {orange:'#FF6600',blue:'#173B70',mint:'#176B56',galactic:'#7545A0',monochrome:'#777777'};
+  const color = document.getElementById('studioBrandColor');
+  let publishedAccent = window.PortfolioSitePalette?.getAccent() || '';
+  let draftAccent = publishedAccent;
+  color?.addEventListener('input', () => {
+    draftAccent = color.value.toUpperCase();
+    updateDraftUI();
+  });
   function updateDraftUI() {
-    const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode;
-    if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Apply Theme'; }
+    if (color) {
+      color.value = draftAccent || accents[draftPalette];
+      color.disabled = busy;
+    }
+    const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode || draftAccent !== publishedAccent;
+    if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Publish palette'; }
     if (resetButton) resetButton.disabled = busy || !dirty;
     if (draftStatus) draftStatus.textContent = busy ? 'Publishing website theme…' : dirty ? 'Unsaved preview · not published' : 'Current published theme';
     if (previewFrame) {
-      previewFrame.style.setProperty('--v5837-preview-accent', accents[draftPalette]);
+      previewFrame.style.setProperty('--v5837-preview-accent', draftAccent || accents[draftPalette]);
       previewFrame.dataset.previewMode = draftMode;
       previewFrame.dataset.previewPalette = draftPalette;
     }
@@ -155,6 +166,7 @@
   function stagePalette(palette) {
     if (busy || !allowed.includes(palette)) return;
     draftPalette = palette;
+    draftAccent = '';
     paintPalette(draftPalette);
     updateDraftUI();
   }
@@ -167,33 +179,35 @@
   function resetDraft() {
     if (busy) return;
     draftPalette = publishedPalette;
+    draftAccent = publishedAccent;
     draftMode = publishedMode;
     paintPalette(draftPalette);
     paintMode(draftMode);
     updateDraftUI();
   }
-  async function persistMode(mode, client) {
+  async function persistMode(mode, client, accent) {
     const {data: row, error: readError} = await client.from('portfolio_profile')
       .select('site_copy,updated_at').eq('id', 'main').single();
     if (readError || !row) throw readError || Error('Website profile not found.');
-    const patch = {...currentCopy(row), 'appearance.mode': mode};
+    const patch = {...currentCopy(row), 'appearance.mode': mode, 'appearance.accent': accent};
     const now = new Date().toISOString();
     const {data: saved, error: saveError} = await client.from('portfolio_profile')
       .update({site_copy: patch, updated_at: now}).eq('id', 'main')
       .eq('updated_at', row.updated_at).select('site_copy,updated_at').single();
-    if (saveError || currentCopy(saved)['appearance.mode'] !== mode)
+    if (saveError || currentCopy(saved)['appearance.mode'] !== mode || currentCopy(saved)['appearance.accent'] !== accent)
       throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
   }
   async function applyDraft() {
-    if (busy || (draftPalette === publishedPalette && draftMode === publishedMode)) return;
+    if (busy || (draftPalette === publishedPalette && draftMode === publishedMode && draftAccent === publishedAccent)) return;
     disable(true);
     try {
       const client = await getOwner();
       const nextPalette = draftPalette, nextMode = draftMode;
       // Persist mode before palette. Keep the draft open on partial failure so
       // the owner can retry; never claim success until both writes confirm.
-      if (nextMode !== publishedMode) {
-        await persistMode(nextMode, client);
+      if (nextMode !== publishedMode || draftAccent !== publishedAccent) {
+        await persistMode(nextMode, client, draftAccent);
+        publishedAccent = draftAccent;
         publishedMode = nextMode;
       }
       if (nextPalette !== publishedPalette) {
@@ -203,6 +217,7 @@
           throw error || Error('Palette change was not confirmed by the server.');
         publishedPalette = nextPalette;
       }
+      window.PortfolioSitePalette?.setAccent(publishedAccent);
       window.PortfolioSitePalette?.apply(publishedPalette);
       window.PortfolioSitePalette?.applyMode(publishedMode, true);
       root.dataset.siteMode = publishedMode;
@@ -227,7 +242,7 @@
   window.addEventListener('orientationchange', updateMobileViewport);
   document.addEventListener('keydown', e => {
     if (e.key !== 'Tab' || menu.hidden || !window.matchMedia('(max-width: 700px)').matches) return;
-    const focusable=[closeButton,...choices,...modeChoices].filter(Boolean).filter(node=>!node.disabled && node.getClientRects().length);
+    const focusable=[...menu.querySelectorAll('button,input,summary')].filter(node=>!node.disabled && node.getClientRects().length);
     const first=focusable[0],last=focusable[focusable.length-1];
     if (e.shiftKey && document.activeElement === first) {e.preventDefault();last.focus();}
     else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}
@@ -251,7 +266,7 @@
     }
     if (e.key === 'ArrowDown' && document.activeElement === toggle) { e.preventDefault(); open(); }
   });
-  window.addEventListener('portfolio-palette-change', e => { publishedPalette = normalize(e.detail?.palette); if (!busy) resetDraft(); });
+  window.addEventListener('portfolio-palette-change', e => { publishedPalette = normalize(e.detail?.palette); publishedAccent = window.PortfolioSitePalette?.getAccent() || ''; if (!busy) resetDraft(); });
   window.addEventListener('portfolio-site-mode-change', () => { if (!busy) { publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark'; resetDraft(); } });
   window.addEventListener('owner-theme-updated', () => { publishedPalette = normalize(root.dataset.palette); resetDraft(); });
   paintPalette(draftPalette);
