@@ -19,6 +19,32 @@
     monochrome:{dark:'#0D0D0F',light:'#FFFFFF'}
   });
 
+  let accent = '';
+  function setAccent(value) {
+    accent = typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value.toUpperCase() : '';
+    root.toggleAttribute('data-custom-accent', Boolean(accent));
+    if (!accent) return;
+    const rgb = accent.slice(1).match(/../g).map(channel => parseInt(channel,16));
+    const luminance = channels => channels.reduce((sum,channel,i) => {
+      const v = channel / 255;
+      return sum + [.2126,.7152,.0722][i] * (v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+    },0);
+    function readable(surface, end) {
+      for(let step=0;step<=100;step++){
+        const color=rgb.map(channel=>Math.round(channel+(end-channel)*step/100));
+        const light=luminance(color);
+        if ((Math.max(light,surface)+.05)/(Math.min(light,surface)+.05)>=4.5) {
+          return '#'+color.map(channel=>channel.toString(16).padStart(2,'0')).join('');
+        }
+      }
+      return end===0?'#000000':'#ffffff';
+    }
+    root.style.setProperty('--custom-brand',accent);
+    root.style.setProperty('--custom-light',readable(.84,0));
+    root.style.setProperty('--custom-dark',readable(.045,255));
+    root.style.setProperty('--custom-on-brand',luminance(rgb)>.179?'#000000':'#ffffff');
+  }
+
   function apply(palette) {
     palette = normalize(palette);
     root.dataset.palette = palette;
@@ -36,7 +62,7 @@
   function applyMode(mode, force = false) {
     if (!setMode(mode, force)) return false;
     try {
-      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode}));
+      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode, ...(accent ? {accent} : {})}));
     } catch (_) {}
     return true;
   }
@@ -67,8 +93,9 @@
       const rows = await response.json();
       const saved = rows?.[0];
       if (saved) {
-        apply(saved.active_palette);
         const copy = saved.site_copy && typeof saved.site_copy==='object' && !Array.isArray(saved.site_copy) ? saved.site_copy : {};
+        setAccent(copy['appearance.accent']);
+        apply(saved.active_palette);
         window.PortfolioBranding?.apply(saved);
         applyMode(modes.has(copy['appearance.mode']) ? copy['appearance.mode'] : 'dark');
       }
@@ -87,10 +114,11 @@
     const saved = JSON.parse(localStorage.getItem(appearanceKey));
     if (valid.has(saved?.palette) && modes.has(saved?.mode)) {
       root.dataset.palette = saved.palette;
+      setAccent(saved.accent);
       setMode(saved.mode);
     }
   } catch (_) {}
 
   const ready = refresh();
-  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh});
+  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh, setAccent, getAccent:()=>accent});
 })();

@@ -46,3 +46,16 @@ html.owner-admin-page[data-admin-mode="light"] body.owner-body{
 }
 /* Orange primary buttons must carry dark ink for WCAG contrast. */
 html.owner-admin-page body.owner-body :is(button.btn-primary,.btn-primary,button.primary-button,button[data-primary-action]){color:#111111!important}
+
+/* The published brand colour feeds the common public palette in either mode. */
+html[data-custom-accent][data-theme="light"] body:not(.owner-body) { --custom-readable: var(--custom-light); --custom-readable-ink: #fff; }
+html[data-custom-accent][data-theme="dark"] body:not(.owner-body) { --custom-readable: var(--custom-dark); --custom-readable-ink: #000; }
+html[data-custom-accent][data-theme][data-palette] body:not(.owner-body) {
+  --site-accent: var(--custom-readable);
+  --site-accent-soft: var(--custom-readable);
+  --site-accent-strong: var(--custom-readable);
+  --site-accent-2: var(--custom-brand);
+  --site-on-accent: var(--custom-readable-ink);
+}
+html[data-custom-accent][data-palette] { --loader-accent: var(--custom-brand); --loader-accent-soft: var(--custom-dark); }
+#studioBrandColor { inline-size: 56px; block-size: 38px; padding: 3px; cursor: pointer; }
