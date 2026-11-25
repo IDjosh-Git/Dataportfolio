@@ -26,8 +26,45 @@
   const draftStatus = document.getElementById('studioDraftStatus');
   const previewFrame = document.querySelector('.v55-theme-preview');
   const accents = {orange:'#FF6600',blue:'#173B70',mint:'#176B56',galactic:'#7545A0',monochrome:'#777777'};
+  const colourInputs = [...menu.querySelectorAll('[data-theme-colour]')];
+  const restore = document.getElementById('studioRestoreTheme');
+  let publishedThemes = window.PortfolioSitePalette?.getThemeColours() || {};
+  let draftThemes = structuredClone(publishedThemes);
+  const customized = () => JSON.stringify(draftThemes) !== JSON.stringify(publishedThemes);
+  for (const input of colourInputs) {
+    input.addEventListener('input', () => {
+      if (busy) return;
+      (draftThemes[draftPalette] ||= {})[input.dataset.themeColour] = input.value.toUpperCase();
+      updateDraftUI();
+    });
+  }
+  restore?.addEventListener('click', () => {
+    if (busy) return;
+    delete draftThemes[draftPalette];
+    updateDraftUI();
+  });
   function updateDraftUI() {
-    const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode;
+    const values = draftThemes[draftPalette] || {};
+    const brand = values.brand || accents[draftPalette];
+    const palette = window.PortfolioSitePalette?.resolvePalette(values,brand,draftMode);
+    if (palette) {
+      const defaults = {...palette,background:palette.bg};
+      for (const input of colourInputs) {
+        const role = input.dataset.themeColour;
+        input.value = values[role] || defaults[role];
+        input.disabled = busy;
+      }
+      if (restore) restore.disabled = busy || !Object.keys(values).length;
+      const paint = (selector,properties) => {
+        const node=previewFrame?.querySelector(selector);
+        if(node) for(const [key,value] of Object.entries(properties)) node.style.setProperty(key,value,'important');
+      };
+      paint('.v55-preview-frame',{background:palette.bg,color:palette.text});
+      paint('.v55-preview-nav',{'border-color':palette.secondary,color:palette.link,'box-shadow':'inset 0 -2px '+brand});
+      paint('.v55-preview-content',{background:palette.surface,color:palette.surfaceText});
+      paint('.v55-preview-cta',{background:palette.primary,color:palette.onPrimary,'border-color':palette.primary});
+    }
+    const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode || customized();
     if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Apply Theme'; }
     if (resetButton) resetButton.disabled = busy || !dirty;
     if (draftStatus) draftStatus.textContent = busy ? 'Publishing website theme…' : dirty ? 'Unsaved preview · not published' : 'Current published theme';
@@ -167,6 +204,7 @@
   function resetDraft() {
     if (busy) return;
     draftPalette = publishedPalette;
+    draftThemes = structuredClone(publishedThemes);
     draftMode = publishedMode;
     paintPalette(draftPalette);
     paintMode(draftMode);
@@ -176,25 +214,27 @@
     const {data: row, error: readError} = await client.from('portfolio_profile')
       .select('site_copy,updated_at').eq('id', 'main').single();
     if (readError || !row) throw readError || Error('Website profile not found.');
-    const patch = {...currentCopy(row), 'appearance.mode': mode};
+    const patch = {...currentCopy(row), 'appearance.mode': mode, 'appearance.themes': structuredClone(draftThemes)};
     const now = new Date().toISOString();
     const {data: saved, error: saveError} = await client.from('portfolio_profile')
       .update({site_copy: patch, updated_at: now}).eq('id', 'main')
       .eq('updated_at', row.updated_at).select('site_copy,updated_at').single();
-    if (saveError || currentCopy(saved)['appearance.mode'] !== mode)
+    if (saveError || currentCopy(saved)['appearance.mode'] !== mode ||
+        Object.entries(draftThemes).some(([theme,values])=>Object.entries(values).some(([role,value])=>currentCopy(saved)['appearance.themes']?.[theme]?.[role] !== value)))
       throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
   }
   async function applyDraft() {
-    if (busy || (draftPalette === publishedPalette && draftMode === publishedMode)) return;
+    if (busy || (draftPalette === publishedPalette && draftMode === publishedMode && !customized())) return;
     disable(true);
     try {
       const client = await getOwner();
       const nextPalette = draftPalette, nextMode = draftMode;
       // Persist mode before palette. Keep the draft open on partial failure so
       // the owner can retry; never claim success until both writes confirm.
-      if (nextMode !== publishedMode) {
+      if (nextMode !== publishedMode || customized()) {
         await persistMode(nextMode, client);
         publishedMode = nextMode;
+        publishedThemes = structuredClone(draftThemes);
       }
       if (nextPalette !== publishedPalette) {
         const {data, error} = await client.from('portfolio_profile')
@@ -203,6 +243,7 @@
           throw error || Error('Palette change was not confirmed by the server.');
         publishedPalette = nextPalette;
       }
+      window.PortfolioSitePalette?.setThemeColours(publishedThemes);
       window.PortfolioSitePalette?.apply(publishedPalette);
       window.PortfolioSitePalette?.applyMode(publishedMode, true);
       root.dataset.siteMode = publishedMode;
@@ -227,7 +268,7 @@
   window.addEventListener('orientationchange', updateMobileViewport);
   document.addEventListener('keydown', e => {
     if (e.key !== 'Tab' || menu.hidden || !window.matchMedia('(max-width: 700px)').matches) return;
-    const focusable=[closeButton,...choices,...modeChoices].filter(Boolean).filter(node=>!node.disabled && node.getClientRects().length);
+    const focusable=[...menu.querySelectorAll('button,input,summary')].filter(node=>!node.disabled && node.getClientRects().length);
     const first=focusable[0],last=focusable[focusable.length-1];
     if (e.shiftKey && document.activeElement === first) {e.preventDefault();last.focus();}
     else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}
@@ -251,7 +292,7 @@
     }
     if (e.key === 'ArrowDown' && document.activeElement === toggle) { e.preventDefault(); open(); }
   });
-  window.addEventListener('portfolio-palette-change', e => { publishedPalette = normalize(e.detail?.palette); if (!busy) resetDraft(); });
+  window.addEventListener('portfolio-palette-change', e => { publishedPalette = normalize(e.detail?.palette); publishedThemes = window.PortfolioSitePalette?.getThemeColours() || {}; if (!busy) resetDraft(); });
   window.addEventListener('portfolio-site-mode-change', () => { if (!busy) { publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark'; resetDraft(); } });
   window.addEventListener('owner-theme-updated', () => { publishedPalette = normalize(root.dataset.palette); resetDraft(); });
   paintPalette(draftPalette);
