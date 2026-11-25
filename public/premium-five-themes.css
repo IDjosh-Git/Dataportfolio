@@ -112,19 +112,21 @@ html[data-public-colours][data-theme]:not(.owner-admin-page) {
 }
 html[data-public-colours][data-theme][data-palette] body:not(.owner-body) {
   --v45-page: var(--resolved-bg) !important;
+  --about-background: var(--resolved-bg) !important;
+  --about-surface: var(--resolved-surface) !important;
   --v45-quiet-surface: var(--resolved-bg) !important;
   background-color: var(--resolved-bg) !important;
   background-image: none !important;
   color: var(--resolved-text);
 }
 html[data-public-colours][data-theme][data-palette] body:not(.owner-body)
-  :is(#main-content,#qaExplorer,.projects-zone,.youtube-section,.ai-section,.v47-ai-section,.about-editorial,.qa-hero,.public-footer),
-html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main #home.hero,
+  :is(#main-content,#caseMain,#qaExplorer,.projects-zone,.youtube-section,.ai-section,.v47-ai-section,.about-editorial,.qa-hero,.public-footer),
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main#main-content #home.hero,
 html[data-public-colours][data-theme][data-palette] body:not(.owner-body) .site-header {
   background: var(--resolved-bg) !important;
 }
 html[data-public-colours][data-theme][data-palette] body:not(.owner-body)
-  :is(.project-card,.project,.service-card,.profile-card,.v57-achievement-card,.v47-ai-card,.v47-contact-form-panel,.reset-card) {
+  :is(.project-card,.project,.service-card,.profile-card,.v57-profile-section,.v57-achievement-card,.v47-ai-card,.v47-contact-form-panel,.reset-card) {
   background: var(--resolved-surface) !important;
   color: var(--resolved-surfaceText) !important;
   --site-ink: var(--resolved-surfaceText);
