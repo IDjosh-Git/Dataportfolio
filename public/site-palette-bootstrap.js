@@ -20,6 +20,7 @@
   });
 
   let accent = '';
+  let colours = {};
   function setAccent(value) {
     accent = typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value.toUpperCase() : '';
     root.toggleAttribute('data-custom-accent', Boolean(accent));
@@ -45,6 +46,19 @@
     root.style.setProperty('--custom-on-brand',luminance(rgb)>.179?'#000000':'#ffffff');
   }
 
+  function setColours(value) {
+    const keys = ['primary','secondary','background','surface','text'];
+    colours = {};
+    for (const key of keys) {
+      const valid = typeof value?.[key] === 'string' && /^#[0-9a-f]{6}$/i.test(value[key]);
+      if (valid) colours[key] = value[key].toUpperCase();
+      const property = '--palette-' + key;
+      if (valid) root.style.setProperty(property, colours[key]);
+      else root.style.removeProperty(property);
+    }
+    root.toggleAttribute('data-public-colours', Boolean(Object.keys(colours).length));
+  }
+
   function apply(palette) {
     palette = normalize(palette);
     root.dataset.palette = palette;
@@ -62,7 +76,7 @@
   function applyMode(mode, force = false) {
     if (!setMode(mode, force)) return false;
     try {
-      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode, ...(accent ? {accent} : {})}));
+      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode, ...(accent ? {accent} : {}), ...(Object.keys(colours).length ? {colours} : {})}));
     } catch (_) {}
     return true;
   }
@@ -95,6 +109,7 @@
       if (saved) {
         const copy = saved.site_copy && typeof saved.site_copy==='object' && !Array.isArray(saved.site_copy) ? saved.site_copy : {};
         setAccent(copy['appearance.accent']);
+        setColours(copy['appearance.colours']);
         apply(saved.active_palette);
         window.PortfolioBranding?.apply(saved);
         applyMode(modes.has(copy['appearance.mode']) ? copy['appearance.mode'] : 'dark');
@@ -115,10 +130,11 @@
     if (valid.has(saved?.palette) && modes.has(saved?.mode)) {
       root.dataset.palette = saved.palette;
       setAccent(saved.accent);
+      setColours(saved.colours);
       setMode(saved.mode);
     }
   } catch (_) {}
 
   const ready = refresh();
-  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh, setAccent, getAccent:()=>accent});
+  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours})});
 })();

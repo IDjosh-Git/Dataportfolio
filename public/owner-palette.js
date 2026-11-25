@@ -29,16 +29,39 @@
   const color = document.getElementById('studioBrandColor');
   let publishedAccent = window.PortfolioSitePalette?.getAccent() || '';
   let draftAccent = publishedAccent;
+  const roleInputs = [...menu.querySelectorAll('[data-studio-colour]')];
+  const roleDefaults = {"primary":"#315CB4","secondary":"#7257A7","background":"#FFFFFF","surface":"#F6F7F9","text":"#172036"};
+  let publishedColours = window.PortfolioSitePalette?.getColours() || {};
+  let draftColours = {...publishedColours};
+  const coloursChanged = () => roleInputs.some(input => {
+    const key = input.dataset.studioColour;
+    return draftColours[key] !== publishedColours[key];
+  });
+  for (const input of roleInputs) {
+    input.addEventListener('input', () => {
+      draftColours[input.dataset.studioColour] = input.value.toUpperCase();
+      updateDraftUI();
+    });
+  }
   color?.addEventListener('input', () => {
     draftAccent = color.value.toUpperCase();
     updateDraftUI();
   });
   function updateDraftUI() {
+    for (const input of roleInputs) {
+      const key = input.dataset.studioColour;
+      input.value = draftColours[key] || roleDefaults[key];
+      input.disabled = busy;
+      if (previewFrame) {
+        if (draftColours[key]) previewFrame.style.setProperty('--palette-'+key,draftColours[key]);
+        else previewFrame.style.removeProperty('--palette-'+key);
+      }
+    }
     if (color) {
       color.value = draftAccent || accents[draftPalette];
       color.disabled = busy;
     }
-    const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode || draftAccent !== publishedAccent;
+    const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode || draftAccent !== publishedAccent || coloursChanged();
     if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Publish palette'; }
     if (resetButton) resetButton.disabled = busy || !dirty;
     if (draftStatus) draftStatus.textContent = busy ? 'Publishing website palette…' : dirty ? 'Unsaved preview · not published' : 'Current published theme';
@@ -182,6 +205,7 @@
     if (busy) return;
     draftPalette = publishedPalette;
     draftAccent = publishedAccent;
+    draftColours = {...publishedColours};
     draftMode = publishedMode;
     paintPalette(draftPalette);
     paintMode(draftMode);
@@ -191,25 +215,27 @@
     const {data: row, error: readError} = await client.from('portfolio_profile')
       .select('site_copy,updated_at').eq('id', 'main').single();
     if (readError || !row) throw readError || Error('Website profile not found.');
-    const patch = {...currentCopy(row), 'appearance.mode': mode, 'appearance.accent': accent};
+    const patch = {...currentCopy(row), 'appearance.mode': mode, 'appearance.accent': accent, 'appearance.colours': {...draftColours}};
     const now = new Date().toISOString();
     const {data: saved, error: saveError} = await client.from('portfolio_profile')
       .update({site_copy: patch, updated_at: now}).eq('id', 'main')
       .eq('updated_at', row.updated_at).select('site_copy,updated_at').single();
-    if (saveError || currentCopy(saved)['appearance.mode'] !== mode || currentCopy(saved)['appearance.accent'] !== accent)
+    if (saveError || currentCopy(saved)['appearance.mode'] !== mode || currentCopy(saved)['appearance.accent'] !== accent ||
+        Object.entries(draftColours).some(([key,value])=>currentCopy(saved)['appearance.colours']?.[key] !== value))
       throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
   }
   async function applyDraft() {
-    if (busy || (draftPalette === publishedPalette && draftMode === publishedMode && draftAccent === publishedAccent)) return;
+    if (busy || (draftPalette === publishedPalette && draftMode === publishedMode && draftAccent === publishedAccent && !coloursChanged())) return;
     disable(true);
     try {
       const client = await getOwner();
       const nextPalette = draftPalette, nextMode = draftMode;
       // Persist mode before palette. Keep the draft open on partial failure so
       // the owner can retry; never claim success until both writes confirm.
-      if (nextMode !== publishedMode || draftAccent !== publishedAccent) {
+      if (nextMode !== publishedMode || draftAccent !== publishedAccent || coloursChanged()) {
         await persistMode(nextMode, client, draftAccent);
         publishedAccent = draftAccent;
+        publishedColours = {...draftColours};
         publishedMode = nextMode;
       }
       if (nextPalette !== publishedPalette) {
@@ -220,6 +246,7 @@
         publishedPalette = nextPalette;
       }
       window.PortfolioSitePalette?.setAccent(publishedAccent);
+      window.PortfolioSitePalette?.setColours(publishedColours);
       window.PortfolioSitePalette?.apply(publishedPalette);
       window.PortfolioSitePalette?.applyMode(publishedMode, true);
       root.dataset.siteMode = publishedMode;
@@ -268,7 +295,7 @@
     }
     if (e.key === 'ArrowDown' && document.activeElement === toggle) { e.preventDefault(); open(); }
   });
-  window.addEventListener('portfolio-palette-change', e => { publishedPalette = normalize(e.detail?.palette); publishedAccent = window.PortfolioSitePalette?.getAccent() || ''; if (!busy) resetDraft(); });
+  window.addEventListener('portfolio-palette-change', e => { publishedPalette = normalize(e.detail?.palette); publishedAccent = window.PortfolioSitePalette?.getAccent() || ''; publishedColours = window.PortfolioSitePalette?.getColours() || {}; if (!busy) resetDraft(); });
   window.addEventListener('portfolio-site-mode-change', () => { if (!busy) { publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark'; resetDraft(); } });
   window.addEventListener('owner-theme-updated', () => { publishedPalette = normalize(root.dataset.palette); resetDraft(); });
   paintPalette(draftPalette);
