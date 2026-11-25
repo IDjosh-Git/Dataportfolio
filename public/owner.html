@@ -26,19 +26,116 @@
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
 
 <link rel="stylesheet" href="premium-five-themes.css?v=f4b6f55e2ab8" data-premium-five-themes>
+  <style>
+    html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) {
+      background: var(--v24-auth-bg) !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) > .owner-shell {
+      width: min(100% - 40px, 1080px) !important;
+      max-width: none !important;
+      min-height: 100svh !important;
+      padding: clamp(16px, 4vh, 48px) 0 !important;
+      background: transparent !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel.auth-panel:not(.hidden) {
+      display: grid !important;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 28px !important;
+      background: var(--v24-auth-surface) !important;
+      box-shadow: 0 26px 80px rgb(0 0 0 / .18) !important;
+    }
+    #authPanel .signin-cover {
+      position: relative;
+      display: grid;
+      align-items: end;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(30px, 5vw, 62px);
+      background: radial-gradient(ellipse at 70% 16%, #69351f, transparent 68%), #18171a;
+      color: #fff;
+    }
+    #authPanel .signin-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(#000 10%, transparent 90%);
+    }
+    #authPanel .signin-cover-mark {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      width: min(62%, 260px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      padding: 17%;
+      box-sizing: content-box;
+      max-width: 145px;
+      border: 1px solid #ffffff33;
+      border-radius: 28%;
+      background: radial-gradient(circle, #ff84201c, transparent 72%);
+    }
+    #authPanel .signin-cover-title {
+      position: relative;
+      margin: 0;
+      color: #fff;
+      font: 650 clamp(2.6rem, 5vw, 4.4rem)/.96 "Space Grotesk", Inter, sans-serif;
+      letter-spacing: -.065em;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content {
+      min-width: 0;
+      padding: clamp(30px, 5vw, 62px) !important;
+      background: var(--v24-auth-surface) !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content::before,
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content-heading::before {
+      content: none !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-brand {
+      margin-bottom: clamp(20px, 4vh, 34px) !important;
+      padding-bottom: 16px !important;
+    }
+    #authPanel .auth-password-heading { flex-wrap: wrap; gap: 2px 10px; }
+    #authPanel .auth-field-wrap input { min-width: 0; font-size: 16px !important; }
+    #authPanel :is(#togglePassword,#requestPasswordReset) { min-height: 44px; }
+    #authPanel #authMessage { overflow-wrap: anywhere; }
+    #authPanel #authMessage:empty { display: none; }
+    @media (max-width: 760px) {
+      html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) > .owner-shell {
+        width: min(100% - 24px, 520px) !important;
+      }
+      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel.auth-panel:not(.hidden) {
+        grid-template-columns: minmax(0, 1fr) !important;
+        border-radius: 22px !important;
+      }
+      #authPanel .signin-cover { display: none; }
+      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content {
+        padding: clamp(16px, 5vw, 34px) !important;
+      }
+    }
+  </style>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
   <main class="owner-shell" id="adminMain" tabindex="-1">
     <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">
+      <div class="signin-cover" aria-hidden="true">
+        <img class="signin-cover-mark" src="assets/portfolio-mark-orange.svg" width="144" height="144" alt="" />
+        <p class="signin-cover-title">Portfolio<br>Studio<span>.</span></p>
+      </div>
       <div class="auth-content">
         <div class="auth-brand">
           <div class="owner-login-mark" aria-hidden="true"><span class="brand-initials" data-brand-fallback>IJ<span class="brand-period">.</span></span><img data-brand-logo alt="" hidden decoding="async" /></div>
           <div class="auth-brand-wordmark"><strong>IDOWU JOSHUA</strong><span>PORTFOLIO STUDIO</span></div>
         </div>
         <div class="auth-content-heading">
-          <h1 id="loginTitle">Welcome back<span class="auth-title-period">.</span></h1>
-          <p>Sign in to manage your portfolio, review drafts and update your published work.</p>
+          <h1 id="loginTitle">Sign in<span class="auth-title-period">.</span></h1>
+          <p>Manage your portfolio, review drafts, and update your published work.</p>
         </div>
         <form id="loginForm" class="owner-form compact-form" aria-describedby="loginFormHelp">
           <label for="loginEmail"><span>Email address</span></label>
