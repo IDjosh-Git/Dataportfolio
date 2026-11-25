@@ -60,27 +60,44 @@ html[data-custom-accent][data-theme][data-palette] body:not(.owner-body) {
 html[data-custom-accent][data-palette] { --loader-accent: var(--custom-brand); --loader-accent-soft: var(--custom-dark); }
 #studioBrandColor { inline-size: 56px; block-size: 38px; padding: 3px; cursor: pointer; }
 
-/* Role colours are blended with each display mode to preserve its contrast. */
-html[data-public-colours][data-theme="light"] { --palette-neutral:#fff; --palette-ink:#111; --palette-action-ink:#fff; }
-html[data-public-colours][data-theme="dark"] { --palette-neutral:#101014; --palette-ink:#fff; --palette-action-ink:#111; }
+
+/* Resolved tokens feed the public skin. The owner preview uses the same values. */
 html[data-public-colours][data-theme][data-palette] body:not(.owner-body) {
-  --site-bg: color-mix(in srgb,var(--palette-background,var(--palette-neutral)) 19%,var(--palette-neutral));
-  --site-bg-2: color-mix(in srgb,var(--palette-background,var(--palette-neutral)) 17%,var(--palette-neutral));
-  --site-panel: color-mix(in srgb,var(--palette-surface,var(--palette-neutral)) 16%,var(--palette-neutral));
-  --site-panel-2: color-mix(in srgb,var(--palette-surface,var(--palette-neutral)) 24%,var(--palette-neutral));
-  --site-panel-3: color-mix(in srgb,var(--palette-surface,var(--palette-neutral)) 29%,var(--palette-neutral));
-  --site-field: var(--site-panel);
-  --site-hero: var(--site-bg);
-  --site-ink: color-mix(in srgb,var(--palette-text,var(--palette-ink)) 18%,var(--palette-ink));
-  --site-copy: var(--site-ink);
-  --site-muted: color-mix(in srgb,var(--site-ink) 76%,var(--site-bg));
-  --site-line: color-mix(in srgb,var(--site-ink) 20%,var(--site-panel));
-  --site-accent-strong: color-mix(in srgb,var(--palette-primary,var(--custom-readable,var(--palette-ink))) 30%,var(--palette-ink));
-  --site-accent: var(--site-accent-strong);
-  --site-accent-soft: var(--site-accent-strong);
-  --site-accent-2: var(--palette-secondary,var(--custom-brand,var(--site-accent-strong)));
-  --site-on-accent: var(--palette-action-ink);
+  --site-bg: var(--resolved-bg) !important;
+  --site-bg-2: color-mix(in srgb,var(--resolved-bg) 88%,var(--resolved-surface)) !important;
+  --site-panel: var(--resolved-surface) !important;
+  --site-panel-2: color-mix(in srgb,var(--resolved-surface) 88%,var(--resolved-bg)) !important;
+  --site-panel-3: color-mix(in srgb,var(--resolved-surface) 92%,var(--resolved-surfaceText)) !important;
+  --site-field: var(--resolved-surface) !important;
+  --site-hero: var(--resolved-bg) !important;
+  --site-ink: var(--resolved-text) !important;
+  --site-copy: var(--resolved-text) !important;
+  --site-muted: color-mix(in srgb,var(--resolved-text) 80%,var(--resolved-bg)) !important;
+  --site-line: color-mix(in srgb,var(--resolved-surfaceText) 22%,var(--resolved-surface)) !important;
+  --site-accent: var(--resolved-link) !important;
+  --site-accent-soft: var(--resolved-link) !important;
+  --site-accent-strong: var(--resolved-primary) !important;
+  --site-accent-2: var(--resolved-secondary) !important;
+  --site-on-accent: var(--resolved-onPrimary) !important;
+  background: var(--resolved-bg) !important;
 }
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) :is(.site-header,.site-footer) {
+  border-color: var(--resolved-secondary) !important;
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main :is(.project-card,.service-card,.profile-card) {
+  color: var(--resolved-surfaceText);
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) :is(.nav-contact,.btn-primary,.case-action-primary,.visitor-submit,.v47-faq-main-link,.filter-btn.active) {
+  background: var(--resolved-primary) !important;
+  border-color: var(--resolved-primary) !important;
+  color: var(--resolved-onPrimary) !important;
+  -webkit-text-fill-color: var(--resolved-onPrimary) !important;
+}
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main #home .hero-actions .btn-primary,
+html[data-public-colours][data-theme][data-palette] body:not(.owner-body) main .featured-work #featuredProjectCard .featured-project-actions .btn-primary {
+  background: var(--resolved-primary) !important;
+}
+html[data-public-colours][data-palette] { --loader-accent: var(--resolved-brand); }
 .studio-role-colours { display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;border:0;padding:8px 0;margin:0; }
 .studio-role-colours legend { font-weight:700; }
 .studio-role-colours label { display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px; }
