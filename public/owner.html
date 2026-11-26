@@ -1673,6 +1673,7 @@ async function loadProjects() {
     return;
   }
 
+  const cards = document.createDocumentFragment();
   loadedProjects.forEach((project) => {
     const card = document.createElement("article");
     card.className = "manage-card";
@@ -1696,17 +1697,18 @@ async function loadProjects() {
       link.textContent='View public →';
       card.querySelector('.manage-actions').prepend(link);
     }
-    container.appendChild(card);
+    cards.appendChild(card);
   });
 
-  document.querySelectorAll("[data-edit-project]").forEach((button) => {
-    button.addEventListener("click", () => startEditingProject(button.dataset.editProject));
-  });
-
-  document.querySelectorAll("[data-delete-project]").forEach((button) => {
-    button.addEventListener("click", () => deleteProject(button.dataset.deleteProject));
-  });
+  container.replaceChildren(cards);
 }
+
+$("adminProjects").addEventListener("click", event => {
+  const action = event.target.closest("button[data-edit-project], button[data-delete-project]");
+  if (!action) return;
+  if (action.dataset.editProject) startEditingProject(action.dataset.editProject);
+  else if (action.dataset.deleteProject) void deleteProject(action.dataset.deleteProject);
+});
 
 supabaseClient.auth.onAuthStateChange(() => {
   void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));

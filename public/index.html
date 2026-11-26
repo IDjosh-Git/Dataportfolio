@@ -1127,36 +1127,11 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         return year + "-W" + String(week).padStart(2, "0");
       }
 
-      function spotlightHash(value) {
-        let hash = 2166136261;
-        for (let i = 0; i < value.length; i++) {
-          hash ^= value.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
-        }
-        return hash >>> 0;
-      }
-
-      function selectWeeklySpotlight(projects, now = new Date()) {
-        const eligible = projects.filter(project => project && project.title);
-        if (!eligible.length) return null;
-        // Sorting creates a stable draw even if the CMS changes its sort order.
-        eligible.sort((a, b) => String(a.id ?? a.title).localeCompare(String(b.id ?? b.title)));
-        if (eligible.length === 1) return eligible[0];
-        const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-        monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
-        const lastMonday = new Date(monday.getTime() - 7 * 86400000);
-        const currentIndex = spotlightHash(spotlightWeekKey(monday)) % eligible.length;
-        const previousIndex = spotlightHash(spotlightWeekKey(lastMonday)) % eligible.length;
-        // Prevent a consecutive repeat when there are at least two projects.
-        return eligible[currentIndex === previousIndex ? (currentIndex + 1) % eligible.length : currentIndex];
-      }
-
       let featuredMode='manual';
       function setFeaturedMode(mode){
         featuredMode=mode==='weekly'?'weekly':'manual';
         document.getElementById('featuredWeekLabel').hidden = featuredMode !== 'weekly';
       }
-      function updateSpotlightSchedule() { /* V50: no public countdown; rotation remains optional. */ }
 
       function renderFeaturedProject(project) {
         if (!project) return;
@@ -1170,7 +1145,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
             if (card.dataset.spotlightId === projectIdentity) card.classList.add("spotlight-enter");
           }));
         }
-        updateSpotlightSchedule();
         const title = String(project.title || "Featured project");
         const processLink = document.getElementById('reportProcessLink');
         if (project.id) {

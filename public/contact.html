@@ -969,39 +969,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       // One shared, pseudo-random Spotlight per ISO week (Monday–Sunday, UTC).
       // This is deterministic: every visitor sees the same project without a server,
       // browser storage, or a different random choice on each page refresh.
-      function spotlightWeekKey(date) {
-        const utc = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-        const day = utc.getUTCDay() || 7;
-        utc.setUTCDate(utc.getUTCDate() + 4 - day);
-        const year = utc.getUTCFullYear();
-        const yearStart = new Date(Date.UTC(year, 0, 1));
-        const week = Math.ceil((((utc - yearStart) / 86400000) + 1) / 7);
-        return year + "-W" + String(week).padStart(2, "0");
-      }
-
-      function spotlightHash(value) {
-        let hash = 2166136261;
-        for (let i = 0; i < value.length; i++) {
-          hash ^= value.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
-        }
-        return hash >>> 0;
-      }
-
-      function selectWeeklySpotlight(projects, now = new Date()) {
-        const eligible = projects.filter(project => project && project.title);
-        if (!eligible.length) return null;
-        // Sorting creates a stable draw even if the CMS changes its sort order.
-        eligible.sort((a, b) => String(a.id ?? a.title).localeCompare(String(b.id ?? b.title)));
-        if (eligible.length === 1) return eligible[0];
-        const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-        monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
-        const lastMonday = new Date(monday.getTime() - 7 * 86400000);
-        const currentIndex = spotlightHash(spotlightWeekKey(monday)) % eligible.length;
-        const previousIndex = spotlightHash(spotlightWeekKey(lastMonday)) % eligible.length;
-        // Prevent a consecutive repeat when there are at least two projects.
-        return eligible[currentIndex === previousIndex ? (currentIndex + 1) % eligible.length : currentIndex];
-      }
 
       let featuredMode='manual';
       function setFeaturedMode(mode){
@@ -1009,7 +976,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         const label=document.querySelector('.featured-project-cover-label');
         if(label)label.textContent='FEATURED CASE STUDY';
       }
-      function updateSpotlightSchedule() { /* V50: no public countdown; rotation remains optional. */ }
 
       function renderFeaturedProject(project) {
         if (!project) return;
@@ -1022,7 +988,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           void card.offsetWidth;
           card.classList.add("spotlight-enter");
         }
-        updateSpotlightSchedule();
         const title = String(project.title || "Featured project");
         const category = String(project.category || "Project");
         const summary = String(project.summary || project.description || "Published portfolio project.");
@@ -1081,13 +1046,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           }
         }
       }
-      window.__spotlightWeekKey = spotlightWeekKey(new Date());
-      setInterval(function () {
-        const previousWeek = window.__spotlightWeekKey || spotlightWeekKey(new Date());
-        const currentWeek = spotlightWeekKey(new Date());
-        window.__spotlightWeekKey = currentWeek;
-        if (previousWeek && previousWeek !== currentWeek && featuredMode==='weekly') loadPublishedProjects();
-      }, 60000);
+
       let publishedProjectsFetchInFlight = false;
       let publishedProjectsRefreshQueued = false;
 
