@@ -433,6 +433,9 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
             <button type="button" class="homepage-editor-shortcut" role="listitem" data-homepage-section="featured" aria-controls="homeEditorPage">
               <span><strong>Featured project</strong><small>Choose the project shown on your homepage</small></span><span class="homepage-editor-shortcut-action">Edit <span aria-hidden="true">↗</span></span>
             </button>
+            <button type="button" class="homepage-editor-shortcut" role="listitem" data-homepage-section="reportProcess" aria-controls="homeEditorPage">
+              <span><strong>How I Build Reports</strong><small>Edit the three steps and case-study link</small></span><span class="homepage-editor-shortcut-action">Edit <span aria-hidden="true">↗</span></span>
+            </button>
             <button type="button" class="homepage-editor-shortcut" role="listitem" data-homepage-section="stats" aria-controls="homeEditorPage">
               <span><strong>Quick stats</strong><small>Manage the three homepage metrics</small></span><span class="homepage-editor-shortcut-action">Edit <span aria-hidden="true">↗</span></span>
             </button>
@@ -449,6 +452,7 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
             <button type="button" class="homepage-editor-tab" data-homepage-tab="hero" aria-pressed="false">Hero</button>
             <button type="button" class="homepage-editor-tab" data-homepage-tab="profile" aria-pressed="false">Profile card</button>
             <button type="button" class="homepage-editor-tab" data-homepage-tab="featured" aria-pressed="false">Featured project</button>
+            <button type="button" class="homepage-editor-tab" data-homepage-tab="reportProcess" aria-pressed="false">How I Build Reports</button>
             <button type="button" class="homepage-editor-tab" data-homepage-tab="stats" aria-pressed="false">Quick stats</button>
           </nav>
           <form id="homepageEditorForm" class="owner-form owner-homepage-copy" autocomplete="off">
@@ -480,6 +484,18 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
                 <label><span>Photo fallback caption</span><input name="homepage.profileFallback" maxlength="140" placeholder="Data analyst · Power BI developer" autocomplete="off" /></label>
                 <label><span>Small image watermark</span><input name="homepage.profileWatermark" maxlength="80" placeholder="IJ / PORTFOLIO" autocomplete="off" /></label>
               </div>
+            </section>
+            <section class="homepage-editor-section" data-homepage-editor="reportProcess" aria-labelledby="reportProcessEditorHeading" hidden>
+              <h3 id="reportProcessEditorHeading">How I Build Reports</h3>
+              <label><span>Section heading</span><input name="homepage.reportProcess.title" maxlength="90" required></label>
+              <label><span>Step 1 heading</span><input name="homepage.reportProcess.1.title" maxlength="75" required></label>
+              <label><span>Step 1 description</span><textarea name="homepage.reportProcess.1.body" rows="3" maxlength="240" required></textarea></label>
+              <label><span>Step 2 heading</span><input name="homepage.reportProcess.2.title" maxlength="75" required></label>
+              <label><span>Step 2 description</span><textarea name="homepage.reportProcess.2.body" rows="3" maxlength="240" required></textarea></label>
+              <label><span>Step 3 heading</span><input name="homepage.reportProcess.3.title" maxlength="75" required></label>
+              <label><span>Step 3 description</span><textarea name="homepage.reportProcess.3.body" rows="3" maxlength="240" required></textarea></label>
+              <label><span>Link label</span><input name="homepage.reportProcess.linkLabel" maxlength="75" required></label>
+              <label><span>Case study</span><select name="homepage.reportProcess.projectId" id="homeReportProcessProject"></select></label>
             </section>
             <section class="homepage-editor-section" id="homeEditorFeatured" data-homepage-editor="featured" aria-labelledby="homeEditorFeaturedHeading" hidden>
               <header class="homepage-editor-section-heading"><h3 id="homeEditorFeaturedHeading">Featured work</h3><p>Choose the published case study visitors see, or set up weekly rotation.</p></header>
@@ -1682,7 +1698,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 <script src="experience-years.js?v=f09c38c1c05c" defer></script>
 <script src="owner-experience-preview.js?v=83f6521ebedc" defer></script>
 <script src="hero-introduction.js?v=0ec90c8fa2bf" defer></script>
-<script src="owner-homepage-editor.js?v=55cc52855067" defer></script>
+<script src="owner-homepage-editor.js?v=report-process" defer></script>
 <script src="owner-homepage-stats.js?v=codex-stats-20261123" defer></script>
 <script src="owner-services.js?v=174dea43b565" defer></script>
 <script src="portfolio-motion.js?v=8089df2a5b8c" defer></script>

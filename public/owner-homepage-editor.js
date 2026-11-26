@@ -23,6 +23,7 @@
    hero:{title:'Hero',description:'Edit the opening headline, introduction, and buttons visitors see first.'},
    profile:{title:'Profile card',description:'Adjust the name, supporting line, location, and labels shown beside your homepage introduction.'},
    featured:{title:'Featured project',description:'Choose the published case study visitors see, or set up weekly rotation.'},
+   reportProcess:{title:'How I Build Reports',description:'Edit the steps visitors see between Featured Work and YouTube.'},
    stats:{title:'Quick stats',description:'Manage the three metrics shown on your homepage.'}
  };
  let lastHomepageShortcut=null;
@@ -83,11 +84,16 @@
  const profileLimits = {'homepage.profileName':120,'homepage.profileLocation':110,
   'homepage.profileEyebrow':110,'homepage.profileLink':80,'homepage.profileFallback':140,'homepage.profileWatermark':80,
   'homepage.profileSupportingMode':6,'homepage.profileSupportingFact':120};
- const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId','homepage.featuredVisible',...profileKeys];
+ const processFields={"homepage.reportProcess.title":90,"homepage.reportProcess.1.title":75,"homepage.reportProcess.1.body":240,"homepage.reportProcess.2.title":75,"homepage.reportProcess.2.body":240,"homepage.reportProcess.3.title":75,"homepage.reportProcess.3.body":240,"homepage.reportProcess.linkLabel":75};
+ const processProjectKey='homepage.reportProcess.projectId';
+ const processSelect=document.getElementById('homeReportProcessProject');
+ const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId','homepage.featuredVisible',...profileKeys,...Object.keys(processFields),processProjectKey];
  const defaults={
   'hero.title':'Clear analytics.','hero.highlight':'Better decisions.',
   'hero.subtitle':'','hero.workButton':'View Projects ↗', 'hero.contactButton':'Contact Me',
   'homepage.featuredProjectId':'', 'homepage.featuredVisible':'show',
+  ...{"homepage.reportProcess.title":"How I Build Reports","homepage.reportProcess.1.title":"Define the decision","homepage.reportProcess.1.body":"Start with the business question, who needs the answer, and what they need to decide.","homepage.reportProcess.2.title":"Build and validate the model","homepage.reportProcess.2.body":"Structure the data, write the DAX measures, and check the results against the source before relying on them.","homepage.reportProcess.3.title":"Design for the reader","homepage.reportProcess.3.body":"Put the key answer first, then give readers the comparisons and detail they need to investigate.","homepage.reportProcess.linkLabel":"See the DealDeck case study"},
+  [processProjectKey]:'e80638f6-e739-4a74-a29a-7966a99c11cb',
   ...Object.fromEntries(profileKeys.map(key=>[key,key==='homepage.profileSupportingMode'?'auto':'']))
  };
  let loaded=false,busy=false,dirty=false,initial={},projects=[],lastProfile=null;
@@ -104,6 +110,8 @@
   if(obj['homepage.profileSupportingMode']==='custom'&&!obj['homepage.profileSupportingFact'])throw Error('Enter a custom supporting line, or choose Automatic or Hidden.');
   if(obj['homepage.featuredProjectId']!=='__weekly__' && obj['homepage.featuredProjectId']&&!projects.some(project=>String(project.id)===obj['homepage.featuredProjectId']&&project.is_published))throw Error('Choose a currently published project or the weekly rotation.');
   if(!['show','hide'].includes(obj['homepage.featuredVisible']))throw Error('Choose whether to show or hide the featured project.');
+  for (const [key,max] of Object.entries(processFields)) if (!clean(obj[key],max) || !obj[key]) throw Error('Complete the report process headings, descriptions and link label.');
+  if (obj[processProjectKey] !== initial[processProjectKey] && !projects?.some(project => project.is_published && String(project.id)===obj[processProjectKey])) throw Error('Choose a published case study for How I Build Reports.');
   return obj;
  }
  async function withTimeout(request,title){
@@ -152,6 +160,13 @@
     hint.dataset.error='true';
   } else {hint.textContent='Pin your strongest published project; weekly rotation is optional.';hint.dataset.error='false';}
   select.value=previous;
+  const selectedProcess=processSelect.value || initial[processProjectKey];
+  const choices=projects.filter(project=>project.is_published && project.id && project.title);
+  processSelect.replaceChildren(...choices.map(project=>new Option(project.title,String(project.id))));
+  if (selectedProcess && !choices.some(project=>String(project.id)===selectedProcess)) {
+    processSelect.add(new Option('Saved case study is unavailable',selectedProcess));
+  }
+  processSelect.value=selectedProcess || '';
   updateOverview();
  }
  function updateOverview(){
