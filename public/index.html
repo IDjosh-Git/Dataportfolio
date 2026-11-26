@@ -1034,7 +1034,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
             actionsEl.appendChild(createActionButton("View report ↗", publicStorageUrl(project.report_path), "secondary"));
           }
           if (project.external_url) {
-            actionsEl.appendChild(createActionButton("Open live project ↗", project.external_url, "secondary"));
+            actionsEl.appendChild(createActionButton(/^https:\/\/app\.powerbi\.com\//i.test(project.external_url) ? "Open Power BI report ↗" : "Open project site ↗", project.external_url, "secondary"));
           }
         }
         setProjectDetails(card, project);
@@ -1076,7 +1076,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           actionsEl.appendChild(createActionButton("View report ↗", publicStorageUrl(project.report_path), "secondary"));
         }
         if (project.external_url) {
-          actionsEl.appendChild(createActionButton("Open live project ↗", project.external_url, "secondary"));
+          actionsEl.appendChild(createActionButton(/^https:\/\/app\.powerbi\.com\//i.test(project.external_url) ? "Open Power BI report ↗" : "Open project site ↗", project.external_url, "secondary"));
         }
 
         polishProjectFooter(article);

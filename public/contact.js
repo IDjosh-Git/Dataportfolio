@@ -6,7 +6,7 @@
  const primary='Send message <svg class="button-icon" aria-hidden="true"><use href="#social-mail"></use></svg>';
  const compose='Open email app <svg class="button-icon" aria-hidden="true"><use href="#social-mail"></use></svg>';
  function message(text,tone=''){status.textContent=text;status.className='contact-status'+(tone?' '+tone:'');}
- function fallback(text){enabled=false;button.disabled=false;button.innerHTML=compose;if(captcha)captcha.hidden=true;message(text||'Direct sending is not configured yet. This button opens your email app with your message ready to send.');}
+ function fallback(text){enabled=false;button.disabled=false;button.innerHTML=compose;if(captcha)captcha.hidden=true;message(text||'Complete the form, then select Open email app. Review the draft and press Send in your email app.');}
  function loadTurnstile(key){
   if(!key)return;
   captcha.hidden=false;
@@ -20,8 +20,8 @@
  fetch('/api/contact',{cache:'no-store',signal:AbortSignal.timeout(7000)}).then(r=>r.ok?r.json():null).then(data=>{
   enabled=Boolean(data?.enabled);siteKey=data?.turnstileSiteKey||'';
   if(enabled){button.disabled=false;button.innerHTML=primary;message('Secure form ready. Submit to send directly from this website.');loadTurnstile(siteKey);}
-  else fallback('Direct email is not configured on this host. Complete the form to open your email app, then press Send there.');
- }).catch(()=>fallback('Direct email service is not deployed. Complete the form to open your email app, then press Send there.'));
+  else fallback();
+ }).catch(()=>fallback());
  function openEmailApp(){
   const email=document.querySelector('[data-profile-link="email"]')?.getAttribute('href')?.replace(/^mailto:/,'').split('?')[0]||'';
   if(!email){message('No recipient email is listed. Please use the contact icons.','error');return;}
