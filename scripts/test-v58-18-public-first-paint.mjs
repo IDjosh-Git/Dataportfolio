@@ -5,7 +5,7 @@ import { JSDOM } from 'jsdom';
 const names=['index.html','profile.html','projects.html','certifications.html','contact.html'];
 const links=['/','/profile.html','/projects.html','/certifications.html','/contact.html'];
 const expectedSections={
- 'index.html':['home','featured-work','youtube','cinemaDialog','ai'],
+ 'index.html':['home','featured-work','report-process','youtube','cinemaDialog','ai'],
  'profile.html':['what-i-do','about'],
  'projects.html':['v58-page-intro','projects'],
  'certifications.html':['v58-page-intro','v50Credentials'],

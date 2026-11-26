@@ -25,11 +25,11 @@ test('Homepage sections open as focused pages and retain their save forms',async
   const form=panel.querySelector('#homepageEditorForm');
   const buttons=[...overview.querySelectorAll('[data-homepage-section]')];
   const tabs=[...page.querySelectorAll('[data-homepage-tab]')];
-  assert.deepEqual(buttons.map(button=>button.dataset.homepageSection),['hero','profile','featured','stats']);
-  assert.deepEqual(tabs.map(tab=>tab.dataset.homepageTab),['hero','profile','featured','stats']);
+  assert.deepEqual(buttons.map(button=>button.dataset.homepageSection),['hero','profile','featured','reportProcess','stats']);
+  assert.deepEqual(tabs.map(tab=>tab.dataset.homepageTab),['hero','profile','featured','reportProcess','stats']);
   assert.equal(overview.hidden,false);
   assert.equal(page.hidden,true);
-  const titles={hero:'Hero',profile:'Profile card',featured:'Featured project',stats:'Quick stats'};
+  const titles={hero:'Hero',profile:'Profile card',featured:'Featured project',reportProcess:'How I Build Reports',stats:'Quick stats'};
   for(const button of buttons) {
    button.click();
    const section=panel.querySelector(`[data-homepage-editor="${button.dataset.homepageSection}"]`);
