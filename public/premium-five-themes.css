@@ -1339,3 +1339,77 @@ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #
 @media (max-width: 355px) {
   html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-theme-controls .studio-palette-choice-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+#ownerPaletteMenu .studio-customize-theme {
+  margin-block: 1rem 0;
+  border: 1px solid var(--admin-line, var(--ad-line));
+  border-radius: .9rem;
+  background: var(--admin-surface, var(--ad-surface));
+}
+#ownerPaletteMenu .studio-customize-theme > summary {
+  min-height: 44px;
+  padding: .8rem .9rem;
+  box-sizing: border-box;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.35;
+}
+#ownerPaletteMenu .studio-customize-theme > summary::marker { color: var(--admin-primary, currentColor); }
+#ownerPaletteMenu .studio-customize-content {
+  display: grid;
+  gap: 1rem;
+  padding: .95rem;
+  border-top: 1px solid var(--admin-line, var(--ad-line));
+}
+#ownerPaletteMenu .studio-role-colours {
+  display: block;
+  min-inline-size: 0;
+  padding: 0;
+}
+#ownerPaletteMenu .studio-role-colours legend {
+  padding: 0;
+  font-size: .88rem;
+}
+#ownerPaletteMenu .studio-role-colours p {
+  margin: .25rem 0 .65rem;
+  color: var(--admin-muted, var(--ad-ink));
+  font-size: .78rem;
+  line-height: 1.45;
+}
+#ownerPaletteMenu .studio-colour-fields { display: grid; gap: .35rem; }
+#ownerPaletteMenu .studio-colour-fields label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .75rem;
+  padding: .2rem .65rem;
+  border: 1px solid var(--admin-line, var(--ad-line));
+  border-radius: .6rem;
+  font-weight: 600;
+}
+#ownerPaletteMenu .studio-colour-fields input {
+  inline-size: 48px;
+  block-size: 44px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+}
+#ownerPaletteMenu .studio-customize-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-block-start: .65rem;
+  border-top: 1px solid var(--admin-line, var(--ad-line));
+}
+#ownerPaletteMenu #studioRestoreTheme {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .55rem .8rem;
+  border: 1px solid var(--admin-line, var(--ad-line));
+  border-radius: .6rem;
+  background: var(--admin-surface-raised, var(--ad-surface));
+  color: var(--admin-ink, var(--ad-ink));
+  cursor: pointer;
+}
+#ownerPaletteMenu .studio-customize-theme :is(summary, input, button):focus-visible {
+  outline: 2px solid var(--admin-primary, currentColor);
+  outline-offset: 2px;
+}
