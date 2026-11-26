@@ -1695,3 +1695,46 @@ html:root[data-theme][data-palette] body:not(.owner-body) :is(
   outline: 2px solid var(--admin-primary, currentColor);
   outline-offset: -2px;
 }
+
+/* Profile cards use a matched surface and foreground, even in a custom dark palette. */
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main :is(
+  #about .about-feature-layout > .about-story-panel,
+  #about .about-expertise-row > :is(.about-service-panel,.about-principle-panel),
+  #about #aboutApproachHighlight,
+  #about .about-portrait-identity,
+  #about :is(.v50-technical-item,.v50-capability-item),
+  #profile .profile-grid > .profile-item,
+  #profile :is(.v57-profile-section,.v57-achievement-card)
+) {
+  --site-ink: var(--resolved-surfaceText, var(--public-surface-ink));
+  --site-copy: var(--site-ink);
+  --site-muted: var(--site-ink);
+  --site-accent: var(--resolved-surfaceLink, var(--public-surface-link));
+  background: var(--public-surface) !important;
+  border-color: var(--public-surface-line) !important;
+  color: var(--site-ink) !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main :is(
+  #about .about-feature-layout > .about-story-panel,
+  #about .about-expertise-row > :is(.about-service-panel,.about-principle-panel),
+  #about #aboutApproachHighlight,
+  #about .about-portrait-identity,
+  #about :is(.v50-technical-item,.v50-capability-item),
+  #profile .profile-grid > .profile-item,
+  #profile :is(.v57-profile-section,.v57-achievement-card)
+) :is(h2,h3,h4,p,strong,small,li, .about-mini-heading,.about-panel-kicker,.about-panel-decor) {
+  color: var(--site-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #about :is(
+  .about-identity-mark, .about-process-flow > span, .industry-tags > span
+) {
+  background: var(--public-surface) !important;
+  color: var(--public-surface-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: var(--public-surface-line) !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #about #aboutBioToggle {
+  color: var(--public-surface-link) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
