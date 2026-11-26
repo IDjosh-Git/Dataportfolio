@@ -1680,3 +1680,18 @@ html:root[data-theme][data-palette] body:not(.owner-body) :is(
   outline: 2px solid currentColor !important;
   outline-offset: 2px;
 }
+
+#ownerPaletteMenu .studio-appearance-help {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  white-space: nowrap !important;
+  overflow: auto hidden !important;
+  scrollbar-width: thin;
+}
+#ownerPaletteMenu .studio-appearance-help:focus-visible {
+  outline: 2px solid var(--admin-primary, currentColor);
+  outline-offset: -2px;
+}
