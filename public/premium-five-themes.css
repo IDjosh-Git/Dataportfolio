@@ -1618,9 +1618,9 @@ html:root[data-theme][data-palette] body:not(.owner-body) :is(
   -webkit-text-fill-color: currentColor !important;
 }
 html:root[data-theme][data-palette] body:not(.owner-body) :is(
-  main #projects :is(.filter-btn, .project-top .chip, .uploaded-badge),
+  main #projects :is(.filter-btn:not(.active,.is-active,[aria-pressed="true"],[aria-selected="true"]), .project-top .chip, .uploaded-badge),
   main #featured-work #featuredProjectCard .featured-project-kicker .chip,
-  main #qaExplorer :is(.qa-chip,.qa-filter),
+  main#qaExplorer :is(.qa-chip,.qa-filter):not(.active,.is-active,[aria-pressed="true"],[aria-selected="true"]),
   main #caseMain :is(.case-action-outline,.visitor-more),
   .case-site-nav .case-nav-return,
   main #youtube .cinema-filter:not(.is-active)
@@ -1633,7 +1633,7 @@ html:root[data-theme][data-palette] body:not(.owner-body) :is(
 html:root[data-theme][data-palette] body:not(.owner-body) :is(
   main #projects .filter-btn:is(.active,.is-active,[aria-pressed="true"],[aria-selected="true"]),
   main #youtube .cinema-filter.is-active,
-  main #qaExplorer :is(.qa-chip,.qa-filter):is(.active,.is-active,[aria-pressed="true"],[aria-selected="true"]),
+  main#qaExplorer :is(.qa-chip,.qa-filter):is(.active,.is-active,[aria-pressed="true"],[aria-selected="true"]),
   main #caseMain .visitor-submit,
   main .v47-contact-form-panel button[type="submit"]
 ) {
@@ -1642,15 +1642,15 @@ html:root[data-theme][data-palette] body:not(.owner-body) :is(
   -webkit-text-fill-color: currentColor !important;
   border-color: var(--public-action) !important;
 }
-html:root[data-theme][data-palette] body:not(.owner-body) main :is(
-  #projects .filters,
-  #projects .project-filter-field,
-  #projects .project-search-field,
-  #qaExplorer,
-  .v47-contact-form-panel,
-  #visitorReviewForm,
-  .visitor-list-header,
-  .reset-card
+html:root[data-theme][data-palette] body:not(.owner-body) :is(
+  main #projects .filters,
+  main #projects .project-filter-field,
+  main #projects .project-search-field,
+  main#qaExplorer,
+  main .v47-contact-form-panel,
+  main #visitorReviewForm,
+  main .visitor-list-header,
+  main.reset-card
 ) :is(input:not([type="checkbox"],[type="radio"],[type="hidden"]), textarea, select) {
   background: var(--public-surface) !important;
   color: var(--public-surface-ink) !important;
@@ -1673,7 +1673,7 @@ html:root[data-theme][data-palette] body:not(.owner-body) :is(
 html:root[data-theme][data-palette] body:not(.owner-body) :is(
   main#caseMain .case-sidebar nav a,
   main #projects :is(.filter-btn, input),
-  main #qaExplorer :is(.qa-chip,.qa-filter,input,select),
+  main#qaExplorer :is(.qa-chip,.qa-filter,input,select),
   main .v47-contact-form-panel :is(input,textarea,button),
   main #visitorReviewForm :is(input,textarea,button)
 ):focus-visible {
