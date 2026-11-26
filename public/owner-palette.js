@@ -144,8 +144,6 @@
   // the containing block of position:fixed on mobile browsers.
   const sheetHost = document.createElement('div');
   sheetHost.id = 'studioAppearancePortal';
-  let lockedScrollY = 0;
-  let previousBodyStyle = null;
   function updateMobileViewport() {
     if (menu.hidden || menu.parentElement !== sheetHost) return;
     const viewport = window.visualViewport;
@@ -153,12 +151,6 @@
     const offset = viewport ? Math.max(0, window.innerHeight - viewport.offsetTop - height) : 0;
     sheetHost.style.setProperty('--studio-visible-height', `${height}px`);
     sheetHost.style.setProperty('--studio-sheet-bottom-offset', `${offset}px`);
-  }
-  function restoreDocumentScroll() {
-    if (!previousBodyStyle) return;
-    for (const [key,value] of Object.entries(previousBodyStyle)) document.body.style[key] = value;
-    previousBodyStyle = null;
-    window.scrollTo(0, lockedScrollY);
   }
   function close() {
     menu.hidden = true;
@@ -169,7 +161,6 @@
     if (menu.parentElement === sheetHost) {
       picker.append(backdrop, menu);
       sheetHost.remove();
-      restoreDocumentScroll();
     }
   }
   function open() {
@@ -178,17 +169,8 @@
       // Close the soft keyboard if section search was being edited.
       if (document.activeElement instanceof HTMLElement &&
           document.activeElement !== toggle) document.activeElement.blur();
-      lockedScrollY = window.scrollY;
-      previousBodyStyle = {
-        position:document.body.style.position,top:document.body.style.top,
-        left:document.body.style.left,right:document.body.style.right,
-        width:document.body.style.width
-      };
       document.body.append(sheetHost);
       sheetHost.append(backdrop, menu);
-      Object.assign(document.body.style, {
-        position:'fixed',top:`-${lockedScrollY}px`,left:'0',right:'0',width:'100%'
-      });
     }
     menu.hidden = false;
     menu.querySelector('.studio-appearance-scroll').scrollTop = 0;
@@ -287,8 +269,8 @@
   }
 
   toggle.addEventListener('click', () => menu.hidden ? open() : close());
-  backdrop?.addEventListener('click', () => {close();toggle.focus();});
-  closeButton?.addEventListener('click', () => {close();toggle.focus();});
+  backdrop?.addEventListener('click', () => {close();toggle.focus({preventScroll:true});});
+  closeButton?.addEventListener('click', () => {close();toggle.focus({preventScroll:true});});
   window.matchMedia('(max-width: 700px)').addEventListener('change', () => {if (!menu.hidden) close();});
   window.visualViewport?.addEventListener('resize', updateMobileViewport);
   window.visualViewport?.addEventListener('scroll', updateMobileViewport);
@@ -312,7 +294,7 @@
         e.target !== backdrop && !e.target.closest?.('#studioSettingsTheme,#studioToggleTheme')) close();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !menu.hidden) { close(); toggle.focus(); }
+    if (e.key === 'Escape' && !menu.hidden) { close(); toggle.focus({preventScroll:true}); }
     if (['ArrowDown', 'ArrowUp'].includes(e.key) && choices.includes(document.activeElement)) {
       e.preventDefault(); const i = choices.indexOf(document.activeElement);
       choices[(i + (e.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length].focus();
