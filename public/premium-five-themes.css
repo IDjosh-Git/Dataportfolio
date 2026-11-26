@@ -484,3 +484,88 @@ html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme
   html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project .project-actions a[href*="case-study.html"] { transition:translate 200ms ease-out !important; }
   html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project .project-actions a[href*="case-study.html"]:hover { translate:2px 0; }
 }
+
+/* Shared page guides and spacing for the main public routes. */
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) {
+  --page-gutter: clamp(16px, 3.6vw, 52px);
+  --page-content: min(1280px, calc(100% - var(--page-gutter) * 2));
+  --rhythm-tight: 8px;
+  --rhythm-group: clamp(12px, 1.5vw, 20px);
+  --rhythm-card: clamp(16px, 2.1vw, 28px);
+  --rhythm-section: clamp(30px, 4.5vw, 66px);
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main#main-content > :is(#home,#featured-work,#youtube,#ai,#projects,#about,#contact) > .container,
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main#main-content > .v58-page-intro,
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) footer.public-footer > .container {
+  box-sizing: border-box;
+  width: var(--page-content) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main#main-content > :is(#featured-work,#youtube,#ai,#projects,#about,#contact) > .container {
+  padding-inline: 0 !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main#main-content > :is(#featured-work,#youtube,#ai,#projects,#about,#contact) {
+  padding-block: var(--rhythm-section) !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main#main-content > .v58-page-intro {
+  padding-inline: 0 !important;
+  padding-block: var(--rhythm-section) var(--rhythm-group) !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main#main-content > .v58-page-intro + :is(#projects,#contact) { padding-block-start: var(--rhythm-group) !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main :is(.section-head,.featured-work-head,.about-editorial-header) {
+  gap: var(--rhythm-group) !important;
+  margin-block-end: var(--rhythm-card) !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main :is(.v58-page-intro,.section-head,.featured-work-head,.about-editorial-intro) > p {
+  margin-block: var(--rhythm-tight) 0 !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main#main-content > #home > .hero-grid { padding-inline: 0 !important; column-gap: var(--rhythm-card) !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #home :is(#heroBio,.hero-actions,.home-quick-stats) { margin-block-start: var(--rhythm-group) !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #home .hero-intro > h1 { margin-block-end: 0 !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #projects :is(.project-toolbar,.project-results-bar) { margin-block-end: var(--rhythm-group) !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid { gap: var(--rhythm-card) !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project > .project-body {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--rhythm-tight) !important;
+  padding: var(--rhythm-card) !important;
+  min-width: 0;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid .project-body > :is(h3,p,.project-top,.project-tools) { margin-block: 0 !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid .project-body > .project-actions {
+  margin-block: auto 0 !important;
+  padding-block-start: var(--rhythm-tight) !important;
+  gap: var(--rhythm-tight) !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project > .project-cover {
+  position: relative !important;
+  aspect-ratio: 16 / 10;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: hidden;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid .project-cover > img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #about :is(.about-feature-layout,.about-expertise-row,.about-details-grid,.about-detail-column) { gap: var(--rhythm-card) !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #about :is(.about-expertise-row,.about-details-grid,.about-capabilities,.about-profile) { margin-block-start: var(--rhythm-section) !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #about #aboutBio { line-height: 1.7; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #about #aboutBio p + p { margin-block-start: var(--rhythm-group); }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact .v47-contact-layout {
+  align-items: start !important;
+  gap: var(--rhythm-card) !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact :is(.v47-contact-intro,.v47-contact-form-panel) { min-width: 0; margin-block-start: 0 !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact .v47-contact-options { gap: var(--rhythm-tight) !important; margin-block: var(--rhythm-group) !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact :is(.contact-form,.contact-row) { gap: var(--rhythm-group) !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form label { min-width: 0; }
+html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact .contact-form :is(input,textarea) { box-sizing: border-box; max-width: 100%; }
+@media (max-width: 680px) {
+  html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact :is(.v47-contact-layout,.contact-row) { grid-template-columns: minmax(0,1fr) !important; }
+  html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact .v47-contact-layout { row-gap: var(--rhythm-card) !important; }
+}
