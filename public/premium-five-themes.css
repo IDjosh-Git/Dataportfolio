@@ -480,7 +480,7 @@ html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme
     transform:translateY(-4px) !important;
     box-shadow:0 14px 32px color-mix(in srgb,var(--resolved-brand,var(--site-accent)) 18%,transparent) !important;
   }
-  html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project:hover .project-cover img { transform:scale(1.02) !important; }
+
   html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project .project-actions a[href*="case-study.html"] { transition:translate 200ms ease-out !important; }
   html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project .project-actions a[href*="case-study.html"]:hover { translate:2px 0; }
 }
@@ -874,5 +874,54 @@ html[data-public-page="home"] :is([data-site-copy="hero.workButton"], [data-feat
   @keyframes report-process-line {
     from { clip-path: inset(0 0 100% 0); }
     to { clip-path: inset(0); }
+  }
+}
+
+/* Match the frame to the original image proportions so report details stay visible. */
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects
+  :is(#publicProjectsGrid > article.project > .project-cover, .solara-runway .solara-feature-picture):has(> img) {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects
+  :is(#publicProjectsGrid > article.project > .project-cover, .solara-runway .solara-feature-picture) > img {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto 16 / 10;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+html[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #home .home-kinetic-scene {
+  display: block !important;
+  opacity: .82;
+}
+html[data-public-page="home"][data-theme="dark"][data-palette] body:not(.owner-body) main #home .home-kinetic-scene {
+  opacity: .64;
+}
+html[data-public-page="home"] #home .home-scene-stars { display: none !important; }
+html[data-public-page="home"]:not(.home-hero-motion-ready) #home .home-kinetic-scene span {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-public-page="home"].home-hero-motion-ready[data-theme][data-palette] body:not(.owner-body) main #home .home-motion-toggle:not([hidden]) {
+    display: inline-flex !important;
+    align-items: center;
+    gap: .4rem;
+    min-height: 36px;
+    opacity: 1;
   }
 }

@@ -13,10 +13,45 @@
     finished = true;
     root.classList.add('public-nav-ready', 'page-ready');
     observeFeaturedWork();
+    startHeroMotion();
     if (!indicator) return;
     indicator.classList.add('is-complete');
     if (reduced()) { indicator.remove(); return; }
     removalTimer = window.setTimeout(() => indicator.remove(), 260);
+  }
+  function startHeroMotion() {
+    const hero = document.getElementById('home');
+    const button = hero?.querySelector('[data-home-motion-toggle]');
+    const scene = hero?.querySelector('.home-kinetic-scene');
+    if (!button || !scene) return;
+
+    root.classList.add('home-hero-motion-ready');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const paused = root.classList.toggle('home-motion-paused');
+      button.setAttribute('aria-pressed', String(paused));
+      resetPan();
+    });
+    if (typeof IntersectionObserver === 'function') {
+      const observer = new IntersectionObserver(([entry]) => {
+        root.classList.toggle('home-motion-offscreen', !entry.isIntersecting);
+        if (!entry.isIntersecting) resetPan();
+      });
+      observer.observe(hero);
+    }
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    function resetPan() {
+      scene.style.removeProperty('--home-pan-x');
+      scene.style.removeProperty('--home-pan-y');
+    }
+    hero.addEventListener('pointerleave', resetPan);
+    hero.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !finePointer.matches || reduced() || root.classList.contains('home-motion-paused')) return;
+      const bounds = hero.getBoundingClientRect();
+      scene.style.setProperty('--home-pan-x', ((event.clientX - bounds.left) / bounds.width - .5) * 24 + 'px');
+      scene.style.setProperty('--home-pan-y', ((event.clientY - bounds.top) / bounds.height - .5) * 20 + 'px');
+    }, {passive:true});
   }
   function observeFeaturedWork() {
     const section = document.getElementById('featured-work');
