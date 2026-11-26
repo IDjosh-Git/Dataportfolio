@@ -23,7 +23,7 @@ test('project published summaries and links are preserved; action labels standar
   assert.match(index,/The published summary is author-controlled/);
   assert.match(index,/return String\(text \|\| ''\)/);
   assert.match(index,/createActionButton\("View report ↗"/);
-  assert.match(index,/createActionButton\("Open live project ↗"/);
+  assert.match(index,/"Open Power BI report ↗" : "Open project site ↗"/);
   assert.match(index,/['"]View case study['"]/);
   assert.match(index,/const INITIAL_PROJECTS = 6/);
 });
