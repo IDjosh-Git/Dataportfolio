@@ -11,9 +11,10 @@
     if (bio && story && toggle && preview && full && typeof dialog?.showModal === "function") {
       function update() {
         const text = bio.textContent.trim();
-        const shorten = text.length > 420;
-        const cutoff = text.lastIndexOf(" ", 400);
-        preview.textContent = shorten ? text.slice(0, cutoff > 300 ? cutoff : 400).trimEnd() + "…" : "";
+        const limit = 245;
+        const shorten = text.length > limit;
+        const cutoff = text.lastIndexOf(" ", limit);
+        preview.textContent = shorten ? text.slice(0, cutoff > 0 ? cutoff : limit).trimEnd() + "…" : "";
         preview.hidden = !shorten;
         bio.hidden = shorten;
         toggle.hidden = !shorten;
