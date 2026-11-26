@@ -1738,3 +1738,13 @@ html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-
   color: var(--public-surface-link) !important;
   -webkit-text-fill-color: currentColor !important;
 }
+
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main :is(
+  #about .about-story-actions .about-action-primary,
+  #profile .v57-profile-actions .v57-profile-link:not(.v57-profile-link--outline)
+) {
+  background: var(--resolved-primary, var(--site-accent)) !important;
+  color: var(--resolved-onPrimary, var(--site-on-accent)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: var(--resolved-primary, var(--site-accent)) !important;
+}

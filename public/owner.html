@@ -1410,16 +1410,27 @@ $("cancelEditBtn").addEventListener("click", () => {
   setStatus("adminMessage", "Edit cancelled.");
 });
 
-function refreshProjectPreview() {
+let narrativePreviewTimer;
+let lastNarrativePreview;
+function refreshProjectPreview({ deferNarrative = false } = {}) {
   const summary = $("projectSummary").value;
   const description = $("projectDescription").value;
   $("projectSummaryCount").textContent = `${summary.length.toLocaleString()} / 5,000 characters`;
   $("projectDescriptionCount").textContent = `${description.length.toLocaleString()} / 30,000 characters`;
   $("projectPreviewTitle").textContent = $("projectTitle").value.trim() || "Project title";
   $("projectPreviewSummary").textContent = summary.trim() || "Your short summary appears here.";
-  window.ProjectNarrativeFormat?.render($("projectPreviewDescription"), description.trim() || "Your full project description appears here.");
+  clearTimeout(narrativePreviewTimer);
+  const narrative = description.trim() || "Your full project description appears here.";
+  const renderNarrative = () => {
+    const formatter = window.ProjectNarrativeFormat;
+    if (!formatter || narrative === lastNarrativePreview) return;
+    formatter.render($("projectPreviewDescription"), narrative);
+    lastNarrativePreview = narrative;
+  };
+  if (deferNarrative) narrativePreviewTimer = setTimeout(renderNarrative, 180);
+  else renderNarrative();
 }
-["projectTitle", "projectSummary", "projectDescription"].forEach(id => $(id).addEventListener("input", refreshProjectPreview));
+["projectTitle", "projectSummary", "projectDescription"].forEach(id => $(id).addEventListener("input", () => refreshProjectPreview({ deferNarrative: true })));
 $("insertProjectOutline").addEventListener("click", () => {
   const field = $("projectDescription");
   const outline = "Business challenge\nWhat problem or decision did this project address?\n\nObjectives\nWhat did success look like?\n\nData and sources\nWhat data was used and how was it prepared?\n\nApproach and implementation\nExplain your methods, model, dashboard, analysis and decisions.\n\nKey findings\nWhat did you discover?\n\nBusiness impact and recommendations\nDescribe evidenced outcomes, limitations and next steps.";

@@ -9,10 +9,11 @@
   const searchBtn = panel.querySelector('.mobile-nav-search');
   const commandBtn = document.getElementById('wineQuickNav');
   const firstLink = panel.querySelector('a[href]');
+  const mobileNavigation = window.matchMedia('(max-width: 1160px)');
   const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
 
   function setOpen(open, { focus = false } = {}) {
-    const next = Boolean(open) && window.innerWidth <= 1160;
+    const next = Boolean(open) && mobileNavigation.matches;
     panel.classList.toggle('is-open', next);
     panel.inert = !next;
     menuBtn.setAttribute('aria-expanded', String(next));
@@ -62,9 +63,9 @@
 
   // A menu opened on a tablet cannot remain as an invisible page-blocking
   // layer after the viewport switches back to desktop navigation.
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 1160 && isOpen()) setOpen(false);
-  }, { passive: true });
+  mobileNavigation.addEventListener('change', () => {
+    if (!mobileNavigation.matches && isOpen()) setOpen(false);
+  });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) setOpen(false);
   });
