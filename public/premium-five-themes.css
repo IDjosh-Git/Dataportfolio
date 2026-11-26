@@ -816,17 +816,45 @@ html:root[data-public-page="profile"][data-theme][data-palette] body main #about
 }
 .report-process-node svg { width: 1.45rem; height: 1.45rem; }
 .report-process-card {
+  position: relative;
   width: 100%;
   box-sizing: border-box;
-  padding: clamp(1rem, 2.5vw, 1.55rem);
-  border: 1px solid var(--site-line);
-  border-radius: 1.1rem;
-  background: linear-gradient(145deg, var(--site-panel), color-mix(in srgb, var(--site-panel) 95%, var(--site-accent)));
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  border: 1px solid color-mix(in srgb, var(--site-line) 85%, var(--site-accent));
+  border-radius: clamp(1rem, 2vw, 1.45rem);
+  background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--site-accent) 7%, transparent), transparent 65%), var(--site-panel);
   color: var(--resolved-surfaceText, var(--site-ink));
+  box-shadow: 0 12px 30px rgb(var(--site-shadow-rgb, 0 0 0) / .07);
   overflow-wrap: anywhere;
 }
-.report-process-card h3 { margin: 0 0 .45rem; font-size: clamp(1.05rem, 1.6vw, 1.26rem); line-height: 1.25; }
-.report-process-card p { margin: 0; line-height: 1.6; }
+.report-process-card::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 2px;
+  margin-block-end: .85rem;
+  border-radius: 2px;
+  background: var(--site-accent);
+}
+.report-process-card h3 {
+  margin: 0 0 .6rem;
+  font-size: clamp(1.15rem, 2vw, 1.46rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.report-process-card p {
+  margin: 0;
+  max-inline-size: 38ch;
+  font-size: clamp(.95rem, 1.25vw, 1.05rem);
+  line-height: 1.65;
+}
+@media (max-width: 720px) {
+  .report-process-card { padding: 1.05rem 1rem 1.2rem; }
+  .report-process-card h3 { text-wrap: wrap; }
+  .report-process-card::before { margin-block-end: .65rem; }
+}
 #reportProcessLink {
   margin-block-start: clamp(1.125rem, 2.8vw, 1.75rem);
   min-height: 44px;
