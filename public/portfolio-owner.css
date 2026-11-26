@@ -37,16 +37,3 @@ html[data-palette][data-theme] body.owner-body #authPanel .owner-login-note a{fo
 @media(max-width:700px){html[data-palette][data-theme] body.owner-body:has(#authPanel:not(.hidden)) .owner-shell{width:min(calc(100% - 28px),520px)!important;min-height:100svh!important;padding:20px 0!important;}html[data-palette][data-theme] body.owner-body #authPanel.auth-panel{width:100%!important;border-radius:23px!important;}html[data-palette][data-theme] body.owner-body #authPanel .auth-content{padding:clamp(25px,7vw,34px)!important;}html[data-palette][data-theme] body.owner-body #authPanel .auth-brand{margin-bottom:27px!important;padding-bottom:19px!important;}html[data-palette][data-theme] body.owner-body #authPanel .auth-content-heading{margin-bottom:22px!important;}}
 @media(max-width:420px){html[data-palette][data-theme] body.owner-body #authPanel .owner-login-note{align-items:flex-start!important;flex-direction:column!important;}html[data-palette][data-theme] body.owner-body #authPanel .owner-login-note a{white-space:normal!important;}}
 @media(prefers-reduced-motion:reduce){html[data-palette][data-theme] body.owner-body #authPanel :is(.auth-field-wrap,#ownerSignIn){transition:none!important;}}
-
-/* Keep the workspace geometry stable as mobile browser chrome appears and disappears. */
-html.owner-admin-page { scrollbar-gutter: stable; }
-html.owner-admin-page[data-admin-mode] body.owner-body,
-html.owner-admin-page[data-admin-mode] body.owner-body > .owner-shell,
-html.owner-admin-page[data-admin-mode] body.owner-body #adminPanel#adminPanel.admin-redesign:not(.hidden) {
-  min-height: 100vh;
-  min-height: 100svh;
-}
-html.owner-admin-page:has(body.owner-body.admin-palette-open) {
-  overflow: hidden;
-  overscroll-behavior: none;
-}

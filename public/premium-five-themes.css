@@ -1561,3 +1561,16 @@ html.owner-admin-page body.owner-body #ownerPaletteMenu #studioAppearanceClose:h
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Keep the workspace geometry stable as mobile browser chrome appears and disappears. */
+html.owner-admin-page { scrollbar-gutter: stable; }
+html.owner-admin-page[data-admin-mode] body.owner-body,
+html.owner-admin-page[data-admin-mode] body.owner-body > .owner-shell,
+html.owner-admin-page[data-admin-mode] body.owner-body #adminPanel#adminPanel.admin-redesign:not(.hidden) {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+html.owner-admin-page:has(body.owner-body.admin-palette-open) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}

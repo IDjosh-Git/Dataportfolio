@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const js=fs.readFileSync('public/owner-palette.js','utf8');
 const css=fs.readFileSync('styles/shared/portfolio-v40-studio-system.css','utf8');
+const publicThemeStyles=fs.readFileSync('public/premium-five-themes.css','utf8');
 const ownerStyles=fs.readFileSync('styles/pages/owner.css','utf8');
 const html=fs.readFileSync('public/owner.html','utf8');
 
@@ -20,7 +21,9 @@ test('V41 overlay stacks above Studio and stays inside the mobile visual viewpor
   assert.match(css, /max-height:calc\(var\(--studio-visible-height,100dvh\) - 8px\)!important/);
   assert.match(css, /bottom:var\(--studio-sheet-bottom-offset,0px\)!important/);
   assert.match(js, /window\.visualViewport\?\.addEventListener\('resize', updateMobileViewport\)/);
-  assert.match(js, /restoreDocumentScroll\(\)/);
+  assert.match(js, /classList\.toggle\('admin-palette-open', mobile\)/);
+  assert.match(publicThemeStyles, /html\.owner-admin-page:has\(body\.owner-body\.admin-palette-open\)\s*\{\s*overflow: hidden;/);
+  assert.doesNotMatch(js, /document\.body\.style|window\.scrollTo/);
 });
 
 test('V41 mobile sheet has a reachable close control and scrollable palette/mode content',()=>{
