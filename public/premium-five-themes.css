@@ -541,8 +541,9 @@ html:root:is([data-public-page="home"],[data-public-page="projects"],[data-publi
 html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project > .project-cover {
   position: relative !important;
   aspect-ratio: 16 / 10;
-  min-height: 0 !important;
-  height: auto !important;
+  min-height: clamp(160px, 18vw, 224px) !important;
+  height: clamp(160px, 18vw, 224px) !important;
+  max-height: none !important;
   overflow: hidden;
 }
 html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid .project-cover > img {
