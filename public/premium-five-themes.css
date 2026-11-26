@@ -354,3 +354,75 @@ html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-action
     white-space: normal;
   }
 }
+
+/* The professional profile photo uses its own published source and an intrinsic frame. */
+html:root[data-public-page="profile"][data-palette] body main #about .about-portrait-art {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  aspect-ratio: 4 / 5;
+  max-block-size: 600px;
+}
+html:root[data-public-page="profile"][data-palette] body main #about .about-portrait-image {
+  grid-area: 1 / 1;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+html:root[data-public-page="profile"][data-palette] body main #about :is(.about-portrait-fallback,.about-portrait-image)[hidden] { display:none !important; }
+@media (max-width: 760px) {
+  html:root[data-public-page="profile"][data-palette] body main #about .about-portrait-panel { width:100%; }
+  html:root[data-public-page="profile"][data-palette] body main #about .about-portrait-art { max-block-size: 460px; }
+}
+/* Projects use spacing, image surfaces and a soft shadow to distinguish cards. */
+html:root[data-public-page="projects"][data-theme][data-palette] body main .v58-page-intro {
+  padding-block: clamp(26px,5vw,76px) !important;
+  text-wrap: balance;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] body main #projects .project-toolbar {
+  border: 0 !important;
+  border-radius: 18px !important;
+  padding: clamp(14px,2.2vw,26px) !important;
+  background: var(--site-panel) !important;
+  box-shadow: 0 8px 28px rgb(var(--site-shadow-rgb) / .07) !important;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] body main #projects #publicProjectsGrid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: clamp(16px,2.2vw,32px) !important;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] body main #projects #publicProjectsGrid > article.project {
+  border: 0 !important;
+  border-radius: clamp(16px,2.2vw,25px) !important;
+  box-shadow: 0 10px 35px rgb(var(--site-shadow-rgb) / .10) !important;
+  background: var(--site-panel) !important;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] body main #projects #publicProjectsGrid > article.project:focus-within {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] body main #projects #publicProjectsGrid > article.project > .project-cover {
+  margin: 10px 10px 0 !important;
+  width: auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+  max-height: none !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] body main #projects #publicProjectsGrid > article.project .project-body {
+  padding: clamp(16px,2.3vw,26px) !important;
+  min-width: 0;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] body main #projects #publicProjectsGrid > article.project :is(.project-actions,.project-tools) {
+  border: 0 !important;
+}
+@media (max-width: 1080px) {
+  html:root[data-public-page="projects"][data-theme][data-palette] body main #projects #publicProjectsGrid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 620px) {
+  html:root[data-public-page="projects"][data-theme][data-palette] body main #projects #publicProjectsGrid { grid-template-columns: minmax(0,1fr) !important; }
+  html:root[data-public-page="projects"][data-theme][data-palette] body main #projects .project-toolbar-controls { display: grid; grid-template-columns: minmax(0,1fr) !important; }
+}
