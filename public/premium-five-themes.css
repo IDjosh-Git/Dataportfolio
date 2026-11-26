@@ -230,7 +230,7 @@ html[data-theme][data-palette] body:not(.owner-body) #youtube .cinema-stage__lab
 /* Public canvas, report artwork and controls share the active palette. */
 html:root[data-theme][data-palette] body:not(.owner-body),
 html[data-public-colours][data-theme][data-palette] body:not(.owner-body) {
-  --public-gutter: clamp(14px, 3.4vw, 54px);
+  --public-gutter: clamp(12px, 2.6vw, 44px);
   --public-wash: 9%;
   --public-accent: var(--resolved-brand,var(--site-accent));
   --public-canvas: radial-gradient(ellipse at 88% 0%, color-mix(in srgb,var(--public-accent) var(--public-wash),transparent),transparent 58%), linear-gradient(152deg,var(--site-bg),color-mix(in srgb,var(--site-bg) 95%,var(--public-accent)));
@@ -487,8 +487,8 @@ html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme
 
 /* Shared page guides and spacing for the main public routes. */
 html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) {
-  --page-gutter: clamp(16px, 3.6vw, 52px);
-  --page-content: min(1280px, calc(100% - var(--page-gutter) * 2));
+  --page-gutter: clamp(12px, 2.6vw, 44px);
+  --page-content: min(1340px, calc(100% - var(--page-gutter) * 2));
   --rhythm-tight: 8px;
   --rhythm-group: clamp(12px, 1.5vw, 20px);
   --rhythm-card: clamp(16px, 2.1vw, 28px);
@@ -569,4 +569,47 @@ html:root:is([data-public-page="home"],[data-public-page="projects"],[data-publi
 @media (max-width: 680px) {
   html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact :is(.v47-contact-layout,.contact-row) { grid-template-columns: minmax(0,1fr) !important; }
   html:root:is([data-public-page="home"],[data-public-page="projects"],[data-public-page="profile"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main #contact .v47-contact-layout { row-gap: var(--rhythm-card) !important; }
+}
+
+/* Keep public routes comfortably inset, including the dedicated case and FAQ layouts. */
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero {
+  width: min(1370px, calc(100% - var(--public-gutter) * 2)) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main#qaExplorer > .qa-hero {
+  padding-inline: var(--public-gutter);
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #profile .profile-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--rhythm-group) !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #profile .profile-grid > .profile-item {
+  display: flex !important;
+  flex: 0 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: var(--rhythm-tight);
+  width: fit-content !important;
+  min-width: min(100%, 10rem);
+  max-width: min(100%, 34rem);
+  min-height: 0 !important;
+  padding: var(--rhythm-card) !important;
+  border-color: var(--site-line) !important;
+  border-radius: 16px !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #profile .profile-grid > .profile-item > :is(strong,small) {
+  margin-block: 0 !important;
+  overflow-wrap: anywhere;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #profile .profile-grid > .profile-item::after {
+  display: none !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #about .about-portrait-art {
+  padding: 0 !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #about .about-portrait-image {
+  object-fit: cover !important;
+  object-position: center 30% !important;
 }
