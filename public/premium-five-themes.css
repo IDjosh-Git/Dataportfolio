@@ -775,3 +775,39 @@ html:root[data-public-page="profile"][data-theme][data-palette] body main #about
 @media (max-width: 720px) {
   .report-process-steps { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Let the uploaded report image define the preview height at every width. */
+html:root[data-theme][data-palette] body:not(.owner-body) main #featured-work #featuredProjectCard > .featured-project-cover:has(.featured-project-image[src]:not([hidden])) {
+  display: block !important;
+  aspect-ratio: auto !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #featured-work #featuredProjectCard .featured-project-media-shell:has(.featured-project-image[src]:not([hidden])) {
+  display: block !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #featured-work #featuredProjectCard .featured-project-media-shell img.featured-project-image[src]:not([hidden]) {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto 16 / 9;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #featured-work #featuredProjectCard > .featured-project-cover:focus-visible {
+  outline: 3px solid var(--site-accent) !important;
+  outline-offset: -3px !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #featured-work #featuredProjectCard .featured-project-content > .featured-project-question:not([hidden]) {
+  margin-block-end: .5rem !important;
+  font-weight: 700;
+  color: var(--site-ink) !important;
+  -webkit-text-fill-color: var(--site-ink) !important;
+}
+.featured-project-question[hidden] { display: none !important; }
+.featured-work-more { margin-block-start: clamp(1rem, 2vw, 1.5rem); }
