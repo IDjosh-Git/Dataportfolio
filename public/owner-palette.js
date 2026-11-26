@@ -31,6 +31,26 @@
   let publishedThemes = window.PortfolioSitePalette?.getThemeColours() || {};
   let draftThemes = structuredClone(publishedThemes);
   const modeRoles=new Set(['background','surface','text']);
+  const swatchRole = menu.querySelector('#studioSwatchRole');
+  const swatches = [...menu.querySelectorAll('[data-studio-swatch]')];
+  const swatchInput = () => colourInputs.find(input => input.dataset.themeColour === swatchRole?.value);
+  function syncSwatches() {
+    const selected = swatchInput()?.value.toUpperCase();
+    if (swatchRole) swatchRole.disabled = busy;
+    for (const swatch of swatches) {
+      swatch.disabled = busy;
+      swatch.setAttribute('aria-pressed', String(swatch.dataset.studioSwatch === selected));
+    }
+  }
+  swatchRole?.addEventListener('change', syncSwatches);
+  for (const swatch of swatches) {
+    swatch.addEventListener('click', () => {
+      const input = swatchInput();
+      if (!input || busy) return;
+      input.value = swatch.dataset.studioSwatch;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
   const customized = () => JSON.stringify(draftThemes) !== JSON.stringify(publishedThemes);
   for (const input of colourInputs) {
     input.addEventListener('input', () => {
@@ -58,6 +78,7 @@
         input.value = (modeRoles.has(role) ? values[draftMode]?.[role] : values[role]) || defaults[role];
         input.disabled = busy;
       }
+      syncSwatches();
       if (restore) restore.disabled = busy || !Object.keys(values).length;
       const paint = (selector,properties) => {
         const node=previewFrame?.querySelector(selector);

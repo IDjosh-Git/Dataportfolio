@@ -1413,3 +1413,49 @@ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #
   outline: 2px solid var(--admin-primary, currentColor);
   outline-offset: 2px;
 }
+
+#ownerPaletteMenu .studio-quick-colours {
+  display: grid;
+  gap: .55rem;
+  padding-block-end: .9rem;
+  border-block-end: 1px solid var(--admin-line, var(--ad-line));
+}
+#ownerPaletteMenu .studio-quick-colours > label { font-size: .88rem; font-weight: 700; }
+#ownerPaletteMenu #studioSwatchRole {
+  min-height: 44px;
+  width: 100%;
+  padding: .45rem .6rem;
+  border: 1px solid var(--admin-line, var(--ad-line));
+  border-radius: .6rem;
+  background: var(--admin-surface-raised, var(--ad-surface));
+  color: var(--admin-ink, var(--ad-ink));
+}
+#ownerPaletteMenu .studio-colour-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.4rem, 1fr));
+  gap: .35rem;
+}
+#ownerPaletteMenu .studio-colour-swatches button {
+  display: grid;
+  justify-items: center;
+  min-height: 48px;
+  min-width: 0;
+  gap: .2rem;
+  padding: .25rem .15rem;
+  border: 1px solid var(--admin-line, var(--ad-line));
+  border-radius: .55rem;
+  background: transparent;
+  color: var(--admin-ink, var(--ad-ink));
+  cursor: pointer;
+}
+#ownerPaletteMenu .studio-colour-swatches button[aria-pressed="true"] {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+#ownerPaletteMenu .studio-colour-swatches button span {
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  border: 1px solid var(--admin-line, var(--ad-line));
+}
+#ownerPaletteMenu .studio-colour-swatches button small { font-size: .63rem; line-height: 1.2; }
