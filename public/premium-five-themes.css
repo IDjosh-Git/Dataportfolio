@@ -654,3 +654,29 @@ html:root[data-theme][data-palette] body:not(.owner-body) .case-site-nav nav {
   align-items: center;
   gap: 8px;
 }
+
+/* Desktop public content keeps a modest gutter and a readable maximum width. */
+@media (min-width: 1024px) {
+  html:root[data-theme][data-palette] body:not(.owner-body) {
+    --public-gutter: clamp(20px, 2vw, 36px);
+    --desktop-content: min(1400px, calc(100% - var(--public-gutter) * 2));
+    --page-gutter: var(--public-gutter);
+    --page-content: var(--desktop-content);
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) :is(main, footer.public-footer) .container {
+    max-inline-size: var(--desktop-content);
+  }
+  html:root[data-public-page="certifications"][data-theme][data-palette] body main > .v58-page-intro,
+  html:root[data-public-page="certifications"][data-theme][data-palette] body main > section > .container,
+  html:root[data-theme][data-palette] body:not(.owner-body) #caseMain :is(.case-hero,.case-meta,.case-content-grid,.case-next),
+  html:root[data-theme][data-palette] body.qa-page .qa-container {
+    box-sizing: border-box;
+    width: var(--desktop-content) !important;
+    max-width: none !important;
+    margin-inline: auto;
+  }
+  html:root[data-public-page="certifications"][data-theme][data-palette] body main > .v58-page-intro,
+  html:root[data-theme][data-palette] body.qa-page main#qaExplorer > .qa-hero {
+    padding-inline: 0 !important;
+  }
+}
