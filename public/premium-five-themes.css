@@ -613,3 +613,44 @@ html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-
   object-fit: cover !important;
   object-position: center 30% !important;
 }
+
+/* Inner routes already publish aria-current=page in both navigation menus. */
+html:root:is([data-public-page="projects"],[data-public-page="profile"],[data-public-page="certifications"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) .site-header :is(.nav-links,.mobile-panel) a[aria-current="page"] {
+  color: var(--site-ink) !important;
+  -webkit-text-fill-color: var(--site-ink) !important;
+  background: color-mix(in srgb,var(--site-accent) 15%,var(--site-panel)) !important;
+  box-shadow: inset 0 -2px 0 var(--site-accent) !important;
+  font-weight: 750 !important;
+}
+html:root:is([data-public-page="projects"],[data-public-page="profile"],[data-public-page="certifications"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) .site-header :is(.nav-links,.mobile-panel) a[aria-current="page"]:focus-visible {
+  outline: 2px solid var(--site-ink) !important;
+  outline-offset: 2px;
+}
+html:root:is([data-public-page="projects"],[data-public-page="profile"],[data-public-page="certifications"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main#main-content > .v58-page-intro {
+  margin-block-start: 0 !important;
+  padding-block-start: clamp(18px, 3vw, 36px) !important;
+}
+html:root:is([data-public-page="projects"],[data-public-page="profile"],[data-public-page="certifications"],[data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) main#main-content > #about {
+  margin-block-start: 0 !important;
+  padding-block-start: clamp(18px, 3vw, 36px) !important;
+}
+html:root[data-theme][data-palette] body.qa-page main#qaExplorer > .qa-hero {
+  padding-block-start: clamp(18px, 3vw, 36px) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-hero {
+  margin-block-start: clamp(12px, 2vw, 24px) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) :is(.case-site-nav,.qa-header) [aria-current="page"] {
+  color: var(--site-ink) !important;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  background: color-mix(in srgb,var(--site-accent) 15%,var(--site-panel));
+  box-shadow: inset 0 -2px 0 var(--site-accent);
+}
+html:root[data-theme][data-palette] body:not(.owner-body) .case-site-nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
