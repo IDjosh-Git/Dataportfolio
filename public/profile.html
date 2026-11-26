@@ -485,7 +485,10 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       }
 
       function renderIndustries(industries) {
-        if (!Array.isArray(industries)) return;
+        if (!Array.isArray(industries) && typeof industries !== 'string') return;
+        industries = (Array.isArray(industries) ? industries : [industries])
+          .flatMap(value => typeof value === 'string' ? value.split(',') : [])
+          .map(value => value.trim()).filter(Boolean);
         const wrap = document.getElementById("publicIndustryTags");
         if (wrap) {
           wrap.innerHTML = "";

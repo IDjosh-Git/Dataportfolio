@@ -4,7 +4,7 @@
   const defaults = [
     { label: 'Published projects', value: '12' },
     { label: 'Experience since', value: '2025' },
-    { label: 'Industry categories', value: '8' }
+    { label: 'Industry Experience', value: '8' }
   ];
   const root = document.querySelector('.home-quick-stats');
   if (!root) return;
@@ -21,9 +21,12 @@
     return String(rows.filter(row => row && row.is_published === true).length);
   }
   function industryCategoryCount(profile) {
-    if (!Array.isArray(profile?.industries)) return null;
-    const industries = new Set(profile.industries.map(value => String(value || '').trim().toLocaleLowerCase()).filter(Boolean));
-    return String(industries.size);
+    const values = profile?.industries;
+    if (!Array.isArray(values) && typeof values !== 'string') return null;
+    const entries = (Array.isArray(values) ? values : [values])
+      .flatMap(value => typeof value === 'string' ? value.split(',') : [])
+      .filter(value => value.trim());
+    return String(entries.length);
   }
   function validate(rows) {
     return Array.isArray(rows) && rows.length === 3 && rows.every(item => item && clean(item.value, 24) && clean(item.label, 64));
