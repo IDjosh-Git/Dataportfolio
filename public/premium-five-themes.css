@@ -1171,3 +1171,171 @@ html[data-theme][data-palette] body.case-study-page #caseMain .case-content-grid
   .case-study-page .case-brand-copy small { display: none; }
   .case-study-page #caseMain #caseToolSummary { flex-basis: 100%; overflow-wrap: anywhere; }
 }
+
+/* Match filled actions to the published primary and its computed foreground. */
+html:root[data-theme][data-palette] body:not(.owner-body) :is(
+  main #projects #publicProjectsGrid article.project .project-actions a[href*="case-study.html"],
+  main #featured-work #featuredProjectCard .featured-project-actions .btn-primary,
+  main #report-process #reportProcessLink,
+  #caseMain .case-hero-actions .case-action-primary,
+  #caseMain #visitorReviewForm .visitor-submit
+) {
+  background: var(--resolved-primary, var(--site-accent)) !important;
+  border: 1px solid var(--resolved-primary, var(--site-accent)) !important;
+  color: var(--resolved-onPrimary, var(--site-on-accent)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) :is(
+  main #projects #publicProjectsGrid article.project .project-actions a[href*="case-study.html"],
+  main #report-process #reportProcessLink,
+  #caseMain #visitorReviewForm .visitor-submit
+):focus-visible {
+  outline: 2px solid var(--resolved-link, var(--site-accent)) !important;
+  outline-offset: 3px;
+}
+#report-process {
+  --process-accent: var(--resolved-primary, var(--site-accent));
+  --process-surface: var(--resolved-surface, var(--site-panel));
+}
+#report-process .report-process-node {
+  color: var(--resolved-onPrimary, var(--site-on-accent));
+  background: var(--process-accent);
+}
+#report-process .report-process-card {
+  background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--process-accent) 8%, transparent), transparent 64%), var(--process-surface);
+  color: var(--resolved-surfaceText, var(--site-ink));
+}
+#report-process .report-process-card :is(h3,p) { color: inherit; }
+#report-process .report-process-card::before { background: var(--process-accent); }
+#report-process .report-process-step:not(:last-child)::before {
+  background: color-mix(in srgb, var(--process-accent) 65%, var(--site-line));
+}
+#report-process .report-process-step:not(:last-child)::after {
+  background-image: linear-gradient(var(--process-flow-direction), transparent 39%, var(--process-accent) 48%,
+    var(--resolved-link, var(--site-accent)) 51%, transparent 59%);
+}
+
+#aboutBioDialog {
+  --bio-inset: clamp(1rem, 4vw, 2.5rem);
+  --bio-viewport: calc(100dvh - 2rem);
+  max-height: var(--bio-viewport);
+  overflow: hidden;
+  background: var(--resolved-surface, var(--site-panel));
+  color: var(--resolved-surfaceText, var(--site-ink));
+}
+#aboutBioDialog::backdrop { background: rgb(10 16 24 / .64); }
+#aboutBioDialog .bio-dialog-inner {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: calc(var(--bio-viewport) - 2px);
+  padding: 0;
+}
+#aboutBioDialog .bio-dialog-inner header {
+  min-width: 0;
+  margin: 0;
+  padding: var(--bio-inset);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--resolved-primary, var(--site-accent)) 9%, var(--site-panel)), var(--site-panel));
+  overflow-wrap: anywhere;
+}
+#aboutBioDialog .bio-dialog-inner header h2 { line-height: 1.14; text-wrap: balance; }
+#aboutBioDialog #aboutBioFull {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--bio-inset);
+  scrollbar-color: var(--site-line) transparent;
+}
+#aboutBioDialog #aboutBioFull p:last-child { margin-block-end: 0; }
+
+#caseMain #visitorReviewForm {
+  background: var(--resolved-surface, var(--site-panel)) !important;
+  color: var(--resolved-surfaceText, var(--site-ink));
+  padding: clamp(1.1rem, 4vw, 2.5rem);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+#visitorReviewForm .visitor-form-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .85rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--site-line);
+}
+#visitorReviewForm .visitor-form-icon {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: .75rem;
+  background: var(--resolved-primary, var(--site-accent));
+  color: var(--resolved-onPrimary, var(--site-on-accent));
+}
+#visitorReviewForm .visitor-form-icon svg { width: 1.35rem; height: 1.35rem; }
+#visitorReviewForm .visitor-form-intro h3 { margin: 0 0 .3rem; line-height: 1.2; }
+#visitorReviewForm :is(.visitor-field-help, .visitor-form-intro p) {
+  color: inherit;
+  font-size: .84rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+#visitorReviewForm .visitor-stars-field .visitor-field-help { margin-block: .15rem .6rem; }
+#visitorReviewForm .visitor-star-input label {
+  width: clamp(40px, 10vw, 48px);
+  height: 44px;
+}
+#visitorReviewForm .visitor-star-input label[data-filled="true"] {
+  background: var(--resolved-primary, var(--site-accent));
+  border-color: var(--resolved-primary, var(--site-accent));
+}
+#visitorReviewForm .visitor-star-input label[data-filled="true"] span[aria-hidden] {
+  color: var(--resolved-onPrimary, var(--site-on-accent));
+}
+#visitorReviewForm :is(input:not([type="radio"]), textarea) {
+  box-sizing: border-box;
+  min-height: 44px;
+  color: var(--resolved-text, var(--site-ink));
+  background: var(--resolved-bg, var(--site-bg));
+}
+#visitorReviewForm textarea { resize: vertical; }
+#visitorReviewForm .visitor-submit { min-height: 44px; }
+@media (max-width: 560px) {
+  #visitorReviewForm .visitor-form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+html.owner-admin-page body.owner-body #ownerPaletteMenu:not([hidden]) {
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+#ownerPaletteMenu .studio-appearance-sheet-head {
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--admin-line, var(--ad-line));
+  margin-block-end: 1.1rem;
+}
+#ownerPaletteMenu .studio-theme-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(13rem, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+#ownerPaletteMenu .studio-theme-controls { min-width: 0; }
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-theme-controls .studio-palette-choice-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+#ownerPaletteMenu .v55-theme-preview {
+  margin: 0;
+  padding: .85rem;
+  border: 1px solid var(--admin-line, var(--ad-line));
+  border-radius: 1rem;
+  background: var(--admin-surface, var(--ad-surface));
+  min-width: 0;
+}
+#ownerPaletteMenu .studio-role-colours label { min-width: 0; }
+#ownerPaletteMenu .v5837-studio-action-buttons button,
+#ownerPaletteMenu .studio-appearance-close { min-height: 44px; }
+@media (max-width: 860px) {
+  #ownerPaletteMenu .studio-theme-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 355px) {
+  html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-theme-controls .studio-palette-choice-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
