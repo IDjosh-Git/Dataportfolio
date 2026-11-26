@@ -100,7 +100,8 @@
       bg,surface,primary,secondary,brand:brand||primary,onPrimary:ink(primary),
       text:text&&contrast(text,bg)>=4.5?text:ink(bg),
       surfaceText:text&&contrast(text,surface)>=4.5?text:ink(surface),
-      link:contrast(primary,bg)>=4.5?primary:ink(bg)
+      link:contrast(primary,bg)>=4.5?primary:ink(bg),
+      surfaceLink:contrast(primary,surface)>=4.5?primary:ink(surface)
     };
   }
   function paintRoles(mode) {
