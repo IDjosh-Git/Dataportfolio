@@ -778,17 +778,31 @@ html:root[data-public-page="profile"][data-theme][data-palette] body main #about
   gap: .85rem;
   min-width: 0;
 }
-.report-process-step:not(:last-child)::before {
+.report-process-step:not(:last-child)::before,
+.report-process-step:not(:last-child)::after {
   content: "";
   position: absolute;
   inset-block-start: calc(var(--process-node) / 2 - 1px);
   inset-inline-start: 50%;
   width: calc(100% + var(--process-gap));
   height: 2px;
-  background: color-mix(in srgb, var(--site-accent) 65%, var(--site-line));
   transform-origin: left center;
 }
+.report-process-step:not(:last-child)::before {
+  background: color-mix(in srgb, var(--site-accent) 65%, var(--site-line));
+}
+.report-process-step:not(:last-child)::after {
+  display: none;
+  --process-flow-direction: to right;
+  --process-flow-size: 240% 100%;
+  --process-flow-start: right center;
+  --process-flow-end: left center;
+  background: linear-gradient(var(--process-flow-direction), transparent 39%, var(--site-accent) 48%,
+    color-mix(in srgb, var(--site-accent) 68%, var(--site-ink)) 51%, transparent 59%) var(--process-flow-start) / var(--process-flow-size) no-repeat;
+  height: 3px;
+}
 .report-process-node {
+  z-index: 1;
   position: relative;
   display: grid;
   place-items: center;
@@ -832,14 +846,33 @@ html:root[data-public-page="profile"][data-theme][data-palette] body main #about
     align-items: start;
     gap: .7rem;
   }
-  .report-process-step:not(:last-child)::before {
+  .report-process-step:not(:last-child)::before,
+  .report-process-step:not(:last-child)::after {
     inset-inline-start: calc(var(--process-node) / 2 - 1px);
     width: 2px;
     height: calc(100% + var(--process-gap));
     transform-origin: center top;
   }
+  .report-process-step:not(:last-child)::after {
+    --process-flow-direction: to bottom;
+    --process-flow-size: 100% 240%;
+    --process-flow-start: center bottom;
+    --process-flow-end: center top;
+    width: 3px;
+    height: calc(100% + var(--process-gap));
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .report-process-entered .report-process-step:not(:last-child)::after {
+    display: block;
+    animation: report-process-flow 3.5s linear infinite both;
+    animation-delay: .5s;
+    animation-play-state: paused;
+  }
+  .report-process-entered .report-process-step:nth-child(2)::after { animation-delay: 1.55s; }
+  html:not(.home-motion-paused) .report-process-flowing .report-process-step:not(:last-child)::after {
+    animation-play-state: running;
+  }
   html:not(.home-motion-paused) .report-process-entered .report-process-step:not(:last-child)::before {
     animation: report-process-connector 430ms cubic-bezier(.22,.7,.25,1) both;
   }
@@ -852,6 +885,10 @@ html:root[data-public-page="profile"][data-theme][data-palette] body main #about
   html:not(.home-motion-paused) .report-process-entered .report-process-card {
     animation-delay: var(--process-delay, 0ms);
   }
+}
+@keyframes report-process-flow {
+  0% { background-position: var(--process-flow-start); }
+  30%, 100% { background-position: var(--process-flow-end); }
 }
 @keyframes report-process-connector {
   from { transform: scale(0); }
