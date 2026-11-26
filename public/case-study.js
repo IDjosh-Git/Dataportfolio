@@ -16,7 +16,25 @@
   try{const response=await fetch(api+'/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc,created_at.asc',{headers:{apikey:key,Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(9000)});if(response.ok){const data=await response.json();if(Array.isArray(data))published=data}}catch(_){/* fallback shown */}
   return {projects:published||[],remoteAvailable:published!==null};
  }
- function safeImage(container,p){container.replaceChildren();if(p.preview_cover_data_url||p.cover_path){const image=new Image();image.alt=p.title+' — project preview';image.decoding='async';image.loading='eager';image.fetchPriority='high';image.onerror=()=>{image.remove();container.append(create('div','case-media-fallback','DATA / INSIGHT'))};image.src=(adminPreview&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p.preview_cover_data_url||''))?p.preview_cover_data_url:readURL(p.cover_path);container.append(image)}else container.append(create('div','case-media-fallback','DATA / INSIGHT'))}
+ function safeImage(container, project) {
+  const preview = adminPreview && /^data:image\/(?:png|jpeg|webp);base64,/.test(project.preview_cover_data_url || '');
+  const src = preview ? project.preview_cover_data_url : (project.cover_path ? readURL(project.cover_path) : '');
+  container.replaceChildren();
+  container.hidden = !src;
+  if (!src) return;
+  const image = new Image();
+  image.alt = project.title + ' — project preview';
+  image.decoding = 'async';
+  image.loading = 'eager';
+  image.fetchPriority = 'high';
+  image.onerror = () => {
+   if (image.parentNode !== container) return;
+   image.remove();
+   container.hidden = true;
+  };
+  container.append(image);
+  image.src = src;
+ }
  function showDetails(p,projects){
   document.title=p.title+' | Case study · '+(window.PortfolioPageIdentity?.currentName?.()||'Portfolio');
   const canonical=document.querySelector('link[rel=canonical]');

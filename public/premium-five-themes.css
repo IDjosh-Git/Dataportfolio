@@ -1041,3 +1041,51 @@ html[data-public-page="home"]:not(.home-hero-motion-ready) #home .home-kinetic-s
     opacity: 1;
   }
 }
+
+/* Keep the uploaded case-study cover separate from the introduction. */
+#caseMain .case-intro {
+  width: var(--desktop-content, min(1400px, calc(100% - 2 * var(--public-gutter, 16px))));
+  margin: clamp(.75rem, 2vw, 1.5rem) auto 0;
+}
+#caseMain .case-cover {
+  margin: 0;
+  overflow: hidden;
+  border-radius: clamp(.75rem, 2vw, 1.5rem);
+}
+#caseMain .case-cover[hidden] { display: none; }
+#caseMain .case-cover > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#caseMain .case-intro-copy {
+  padding: clamp(1rem, 3.2vw, 2.75rem) 0;
+  color: var(--site-ink);
+  overflow-wrap: anywhere;
+}
+#caseMain .case-intro-overline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#caseMain .case-intro-copy h1 {
+  max-width: 29ch;
+  margin: .55rem 0 .75rem;
+  font-size: clamp(1.85rem, 5vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+#caseMain .case-intro-copy p {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+  line-height: 1.65;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #caseMain .case-intro-copy .case-action-outline {
+  color: var(--site-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: var(--site-line) !important;
+}
