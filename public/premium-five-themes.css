@@ -1500,3 +1500,64 @@ html.owner-admin-page body.owner-body #ownerPaletteMenu .studio-colour-fields in
 @media (max-width: 540px) {
   #ownerPaletteMenu .studio-customize-content { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Clip the scroll track to the body of the theme popup and keep its close button in view. */
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu:not([hidden]) {
+  --studio-popup-base: var(--ad-surface, var(--admin-surface-raised));
+  --studio-popup-chroma: 12%;
+  display: flex !important;
+  flex-direction: column;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse at 4% 0%, color-mix(in srgb, #f2a578 var(--studio-popup-chroma), transparent), transparent 58%),
+    radial-gradient(ellipse at 100% 7%, color-mix(in srgb, #a795f1 var(--studio-popup-chroma), transparent), transparent 55%),
+    radial-gradient(ellipse at 84% 100%, color-mix(in srgb, #64cbbb var(--studio-popup-chroma), transparent), transparent 65%),
+    var(--studio-popup-base) !important;
+  box-shadow: 0 28px 70px rgb(var(--admin-shadow-rgb, 0 0 0) / .25), 0 4px 18px rgb(var(--admin-shadow-rgb, 0 0 0) / .12) !important;
+}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu:not([hidden]) {
+  --studio-popup-chroma: 15%;
+}
+#ownerPaletteMenu .studio-appearance-sheet-head { flex: 0 0 auto; }
+#ownerPaletteMenu .studio-appearance-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--admin-primary, currentColor) 65%, var(--ad-ink, currentColor)) transparent;
+  scrollbar-gutter: stable;
+  padding-inline-end: .35rem;
+}
+html.owner-admin-page body.owner-body #ownerPaletteMenu #studioAppearanceClose {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--admin-line, var(--ad-line)) !important;
+  border-radius: .8rem !important;
+  background: var(--ad-surface, var(--admin-surface)) !important;
+  color: var(--ad-ink, var(--admin-ink)) !important;
+  box-shadow: 0 2px 9px rgb(var(--admin-shadow-rgb, 0 0 0) / .1);
+  cursor: pointer;
+}
+html.owner-admin-page body.owner-body #ownerPaletteMenu #studioAppearanceClose:hover {
+  background: color-mix(in srgb, var(--admin-primary) 12%, var(--studio-popup-base)) !important;
+}
+#ownerPaletteMenu #studioAppearanceClose:focus-visible { outline: 2px solid var(--admin-primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu:not([hidden]) {
+    transform-origin: top right;
+    animation: studio-popup-enter 230ms cubic-bezier(.18,.76,.25,1) both !important;
+  }
+}
+@media (max-width: 700px) {
+  html.owner-admin-page[data-palette] body.owner-body #studioAppearancePortal #ownerPaletteMenu:not([hidden]) {
+    transform-origin: bottom center;
+  }
+}
+@keyframes studio-popup-enter {
+  from { opacity: 0; translate: 0 8px; scale: .985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
