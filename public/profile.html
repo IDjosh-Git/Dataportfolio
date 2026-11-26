@@ -141,10 +141,11 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
     <article class="about-story-panel reveal" aria-labelledby="aboutStoryHeading">
       <div class="about-panel-kicker"><span class="about-panel-index">01 / THE STORY</span><span class="about-panel-decor" aria-hidden="true">✦</span></div>
       <h3 id="aboutStoryHeading" data-site-copy="about.bioHeading">Professional Bio</h3>
-          <div class="about-story-reading" id="aboutBiography" tabindex="0" role="region" aria-labelledby="aboutStoryHeading">
+          <div class="about-story-reading" id="aboutBiography" role="region" aria-labelledby="aboutStoryHeading">
+        <p id="aboutBioPreview" hidden></p>
         <p id="aboutBio">Loading the published biography…</p>
       </div>
-      <button class="about-bio-toggle" id="aboutBioToggle" type="button" aria-controls="aboutBiography" aria-expanded="false" hidden>Read full biography <span aria-hidden="true">↘</span></button>
+      <button class="about-bio-toggle" id="aboutBioToggle" type="button" aria-controls="aboutBioDialog" aria-haspopup="dialog" hidden>Read full biography <span aria-hidden="true">↘</span></button>
       <div class="about-approach-highlight" id="aboutApproachHighlight" hidden>
         <span>MY APPROACH</span><p id="aboutApproachPublic"></p>
       </div>
@@ -240,6 +241,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 </div>
 </section>
 </main>
+<dialog id="aboutBioDialog" aria-labelledby="aboutBioDialogTitle"><div class="bio-dialog-inner"><header><div><h2 id="aboutBioDialogTitle">Professional biography</h2><p data-profile-name></p></div><form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form></header><div id="aboutBioFull"></div></div></dialog>
 <footer class="public-footer" aria-label="Portfolio footer">
   <div class="container footer-contact-band">
     <div class="footer-contact-copy">
@@ -1487,7 +1489,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <script defer src="footer-ai-dock.js?v=dde31dee15e9"></script>
 <script defer="" src="contact.js?v=13d41440c2bf"></script>
 <script src="professional-profile-v57.js?v=72e180db31e2" defer></script>
-<script src="about-showcase.js?v=de18674bb226" defer></script>
+<script src="about-showcase.js?v=biography-dialog" defer></script>
 <script defer src="solara-exact-layout.js?v=8798fc022c7f"></script>
 <script>
 (() => {

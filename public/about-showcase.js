@@ -5,18 +5,29 @@
     const bio = document.getElementById("aboutBio");
     const story = document.getElementById("aboutBiography");
     const toggle = document.getElementById("aboutBioToggle");
-    if (bio && story && toggle) {
-      let opened = false;
-      const update = () => {
-        const lengthy = (bio.textContent || "").trim().length > 740;
-        if (!lengthy) opened = false;
-        story.classList.toggle("is-collapsed", lengthy && !opened);
-        toggle.hidden = !lengthy;
-        toggle.setAttribute("aria-expanded", String(lengthy && opened));
-        toggle.firstChild.textContent = opened ? "Show less " : "Read full biography ";
-      };
-      toggle.addEventListener("click", () => { opened = !opened; update(); });
-      if ("MutationObserver" in window) new MutationObserver(update).observe(bio, { childList: true, characterData: true, subtree: true });
+    const preview = document.getElementById("aboutBioPreview");
+    const dialog = document.getElementById("aboutBioDialog");
+    const full = document.getElementById("aboutBioFull");
+    if (bio && story && toggle && preview && full && typeof dialog?.showModal === "function") {
+      function update() {
+        const text = bio.textContent.trim();
+        const shorten = text.length > 420;
+        const cutoff = text.lastIndexOf(" ", 400);
+        preview.textContent = shorten ? text.slice(0, cutoff > 300 ? cutoff : 400).trimEnd() + "…" : "";
+        preview.hidden = !shorten;
+        bio.hidden = shorten;
+        toggle.hidden = !shorten;
+      }
+      toggle.addEventListener("click", () => {
+        full.replaceChildren(...bio.textContent.trim().split(/\n\s*\n/).map(text => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = text;
+          return paragraph;
+        }));
+        dialog.showModal();
+      });
+      dialog.addEventListener("close", () => toggle.focus());
+      if ("MutationObserver" in window) new MutationObserver(update).observe(bio, {childList:true, characterData:true, subtree:true});
       update();
     }
     const source = document.getElementById("publicProfileImage");
