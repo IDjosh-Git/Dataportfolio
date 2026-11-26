@@ -51,6 +51,11 @@
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
   }
+  let previewFrameRequest = 0;
+  const valueLabels = new Map(colourInputs.map(input => [input, input.closest('label')?.querySelector('.studio-colour-value')]));
+  function scheduleDraftUI() {
+    if (!previewFrameRequest) previewFrameRequest = requestAnimationFrame(updateDraftUI);
+  }
   const customized = () => JSON.stringify(draftThemes) !== JSON.stringify(publishedThemes);
   for (const input of colourInputs) {
     input.addEventListener('input', () => {
@@ -59,7 +64,7 @@
       const theme=(draftThemes[draftPalette] ||= {});
       const target=modeRoles.has(role)?(theme[draftMode] ||= {}):theme;
       target[role]=input.value.toUpperCase();
-      updateDraftUI();
+      scheduleDraftUI();
     });
   }
   restore?.addEventListener('click', () => {
@@ -68,6 +73,8 @@
     updateDraftUI();
   });
   function updateDraftUI() {
+    if (previewFrameRequest) cancelAnimationFrame(previewFrameRequest);
+    previewFrameRequest = 0;
     const values = draftThemes[draftPalette] || {};
     const brand = values.brand || accents[draftPalette];
     const palette = window.PortfolioSitePalette?.resolvePalette(values,brand,draftMode);
@@ -76,7 +83,7 @@
       for (const input of colourInputs) {
         const role = input.dataset.themeColour;
         input.value = (modeRoles.has(role) ? values[draftMode]?.[role] : values[role]) || defaults[role];
-        const valueLabel = input.closest('label')?.querySelector('.studio-colour-value');
+        const valueLabel = valueLabels.get(input);
         if (valueLabel) valueLabel.textContent = input.value.toUpperCase();
         input.disabled = busy;
       }

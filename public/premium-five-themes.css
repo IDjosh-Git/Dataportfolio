@@ -1748,3 +1748,25 @@ html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-
   -webkit-text-fill-color: currentColor !important;
   border-color: var(--resolved-primary, var(--site-accent)) !important;
 }
+
+@media (width > 1000px) {
+  html.owner-admin-page body.owner-body :is(.owner-shell, #adminPanel#adminPanel.admin-redesign) {
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    contain: none !important;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    height: 100svh !important;
+    max-height: 100svh !important;
+    margin: 0 !important;
+    overscroll-behavior: contain;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail .admin-nav-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

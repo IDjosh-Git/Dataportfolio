@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
 
-<link rel="stylesheet" href="premium-five-themes.css?v=theme-footer-line" data-premium-five-themes>
+<link rel="stylesheet" href="premium-five-themes.css?v=stable-interactions" data-premium-five-themes>
   <style>
     html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) {
       background: var(--v24-auth-bg) !important;
@@ -774,7 +774,7 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
 <script src="admin-v52-unified.js?v=86dac1e8647a"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=9b4f566a46d7"></script>
   <script src="admin-workspace-health.js?v=72d9bc278af7"></script>
   <script src="admin-experience.js?v=5d712a8310ca" defer></script>
-  <script src="admin-navigation-2026.js?v=a62d70c31350" defer></script>
+  <script src="admin-navigation-2026.js?v=stable-interactions" defer></script>
   <script src="admin-studio-saas.js?v=83f67ec3eba2" defer></script>
   <script src="admin-studio.js?v=6c02fcef1fdd" defer></script>
 <script src="compact-metric-cards.js?v=41f1e2e37f33" defer></script>
@@ -1465,7 +1465,11 @@ function updateCaseImpactStatus() {
       ? "Confirmed impact can appear publicly after saving. This is owner-confirmed information, not independent third-party verification."
       : "Only completed sections will appear; leave any irrelevant field empty.";
 }
-for (const field of document.querySelectorAll('[data-case-field]')) field.addEventListener('input', updateCaseImpactStatus);
+let caseImpactTimer;
+for (const field of document.querySelectorAll('[data-case-field]')) field.addEventListener('input', () => {
+  clearTimeout(caseImpactTimer);
+  caseImpactTimer = setTimeout(updateCaseImpactStatus, 120);
+});
 $("caseField_impact_verified").addEventListener('change', updateCaseImpactStatus);
 updateCaseImpactStatus();
 
@@ -1717,7 +1721,7 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
-  <script src="admin-pdf-gallery.js?v=1dd5f86b6938" defer></script><script src="project-narrative-format.js?v=73e8aabc278e" defer></script><script src="admin-cloud-state.js?v=14d2c2777084" defer></script><script src="admin-project-autosave.js?v=286991c2483f" defer></script><script src="admin-exact-preview.js?v=1beffaf68d0b" defer></script><script src="owner-project-draft.js?v=722d15618a97" defer></script>
+  <script src="admin-pdf-gallery.js?v=1dd5f86b6938" defer></script><script src="project-narrative-format.js?v=73e8aabc278e" defer></script><script src="admin-cloud-state.js?v=14d2c2777084" defer></script><script src="admin-project-autosave.js?v=stable-interactions" defer></script><script src="admin-exact-preview.js?v=1beffaf68d0b" defer></script><script src="owner-project-draft.js?v=722d15618a97" defer></script>
   <script src="admin-reviews.js?v=3972ebd68365" defer></script>
   <script src="site-headings.js?v=bb53a0f9640c" defer></script>
   <script src="owner-headings.js?v=fde6e583dfa3" defer></script>
@@ -1728,7 +1732,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-youtube.js?v=75a86404dcf0" defer></script>
   <script src="ui-enhancements.js?v=65d77deede98" defer></script>
   <script src="admin-mode-v55.js?v=0e046c34ca88" defer></script>
-  <script src="owner-palette.js?v=stable-admin-layout" defer></script>
+  <script src="owner-palette.js?v=stable-interactions" defer></script>
 <script src="portfolio-feature-selection.js?v=571e1061440b" defer></script>
 <script src="experience-years.js?v=f09c38c1c05c" defer></script>
 <script src="owner-experience-preview.js?v=83f6521ebedc" defer></script>

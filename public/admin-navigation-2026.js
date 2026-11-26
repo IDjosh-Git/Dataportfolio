@@ -28,7 +28,9 @@
     }
     function sync(){
       const selected=tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs.find(t=>t.classList.contains('active'))||tabs[0];
-      if(current&&selected)current.textContent=selected.querySelector('.tab-label')?.textContent.trim()||selected.textContent.trim();
+      if (!current || !selected) return;
+      const label = selected.querySelector('.tab-label')?.textContent.trim() || selected.textContent.trim();
+      if (current.textContent !== label) current.textContent = label;
     }
     toggle.addEventListener('click',()=>setOpen(!rail.classList.contains('is-open')));
     overlay?.addEventListener('click',()=>setOpen(false));
@@ -53,7 +55,14 @@
     compact.addEventListener('change',e=>{if(!e.matches)setOpen(false,false);});
     new MutationObserver(()=>{sync();if(panel.classList.contains('hidden'))setOpen(false,false);})
       .observe(panel,{attributes:true,attributeFilter:['class']});
-    new MutationObserver(sync).observe(document.getElementById('adminTabList'),
+    let navSyncFrame = 0;
+    new MutationObserver(() => {
+      if (navSyncFrame) return;
+      navSyncFrame = requestAnimationFrame(() => {
+        navSyncFrame = 0;
+        sync();
+      });
+    }).observe(document.getElementById('adminTabList'),
       {attributes:true,attributeFilter:['aria-selected','class'],subtree:true});
     setOpen(false,false);
     sync();

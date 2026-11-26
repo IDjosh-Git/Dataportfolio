@@ -2,7 +2,11 @@
 (()=>{'use strict';
  const form=document.getElementById('projectForm');if(!form)return;
  const indicator=document.getElementById('projectAutosaveStatus'),restore=document.getElementById('projectAutosaveRestore'),discard=document.getElementById('projectAutosaveDiscard');
- const fields=()=>[...form.querySelectorAll('input[id],select[id],textarea[id]')].filter(x=>!['file','password','hidden'].includes(x.type)&&!x.id.startsWith('aiDraft')&&!['projectPublished','projectClientVerified','caseField_impact_verified','projectPdfGalleryEnabled','removeCurrentCover','removeCurrentReport'].includes(x.id));
+ const excludedTypes=new Set(['file','password','hidden']);
+ const excludedFields=new Set(['projectPublished','projectClientVerified','caseField_impact_verified','projectPdfGalleryEnabled','removeCurrentCover','removeCurrentReport']);
+ const isDraftField=field=>field instanceof Element && field.matches('input[id],select[id],textarea[id]') &&
+  !excludedTypes.has(field.type) && !field.id.startsWith('aiDraft') && !excludedFields.has(field.id);
+ const fields=()=>[...form.querySelectorAll('input[id],select[id],textarea[id]')].filter(isDraftField);
  let userId='',timer=0,key='',cloudKey='',dirty=false,epoch=0,conflict=false,cloudDraft=null,chain=Promise.resolve(),restoring=false;
  const say=s=>{if(indicator)indicator.textContent=s};
  function capture(){const values={};for(const x of fields())values[x.id]=x.type==='checkbox'?x.checked:x.id==='projectDescription'?(window.ProjectNarrativeFormat?.toPlainText?.(x.value)??x.value):x.value;return {time:Date.now(),values};}
@@ -42,7 +46,7 @@
   try{const data=await window.PortfolioCloudState.read(cloudKey);if(version!==epoch)return;cloudDraft=data?.value||null;conflict=Boolean(cloudDraft);controls();if(cloudDraft)say('Private cloud draft available. Restore or discard it before syncing new edits.');}
   catch(error){if(version===epoch)say(error.message+' Local recovery remains enabled.');}
  }
- form.addEventListener('input',e=>{if(restoring||!fields().includes(e.target))return;dirty=true;clearTimeout(timer);timer=setTimeout(save,900);});
+ form.addEventListener('input',e=>{if(restoring||!isDraftField(e.target))return;dirty=true;clearTimeout(timer);timer=setTimeout(save,900);});
  restore?.addEventListener('click',()=>void restoreDraft());
  discard?.addEventListener('click',async()=>{if(!key||!confirm('Discard the recovery copy? Published projects will be unchanged.'))return;const version=epoch;try{await chain;await window.PortfolioCloudState.remove(cloudKey);if(version!==epoch)return;localStorage.removeItem(key);cloudDraft=null;dirty=false;conflict=false;controls();say('Recovery draft discarded.');}catch(error){say(error.message);}});
  window.addEventListener('pagehide',()=>{if(key&&dirty)localSave(capture());});
