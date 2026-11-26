@@ -1459,3 +1459,44 @@ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #
   border: 1px solid var(--admin-line, var(--ad-line));
 }
 #ownerPaletteMenu .studio-colour-swatches button small { font-size: .63rem; line-height: 1.2; }
+
+#ownerPaletteMenu .studio-customize-content {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#ownerPaletteMenu .studio-customize-content > :is(.studio-quick-colours, .studio-customize-footer) {
+  grid-column: 1 / -1;
+}
+#ownerPaletteMenu .studio-colour-fields label { align-items: center; }
+#ownerPaletteMenu .studio-colour-value {
+  display: block;
+  margin-top: .15rem;
+  font-size: .72rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+html.owner-admin-page body.owner-body #ownerPaletteMenu .studio-colour-fields input[type="color"] {
+  inline-size: clamp(3.25rem, 6vw, 4.25rem) !important;
+  width: clamp(3.25rem, 6vw, 4.25rem) !important;
+  block-size: 44px !important;
+  height: 44px !important;
+  box-sizing: border-box;
+  padding: 4px !important;
+  border: 1px solid var(--admin-line, var(--ad-line)) !important;
+  border-radius: .55rem;
+}
+#ownerPaletteMenu .studio-colour-fields input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+#ownerPaletteMenu .studio-colour-fields input[type="color"]::-webkit-color-swatch {
+  border: 1px solid var(--admin-line, var(--ad-line));
+  border-radius: .3rem;
+}
+#ownerPaletteMenu .studio-colour-fields input[type="color"]::-moz-color-swatch {
+  border: 1px solid var(--admin-line, var(--ad-line));
+  border-radius: .3rem;
+}
+#ownerPaletteMenu .studio-colour-swatches button[aria-pressed="true"] {
+  border-color: var(--admin-primary, currentColor);
+  box-shadow: inset 0 0 0 2px var(--admin-primary, currentColor);
+}
+@media (max-width: 540px) {
+  #ownerPaletteMenu .studio-customize-content { grid-template-columns: minmax(0, 1fr); }
+}

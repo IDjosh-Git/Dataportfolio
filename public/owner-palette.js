@@ -76,6 +76,8 @@
       for (const input of colourInputs) {
         const role = input.dataset.themeColour;
         input.value = (modeRoles.has(role) ? values[draftMode]?.[role] : values[role]) || defaults[role];
+        const valueLabel = input.closest('label')?.querySelector('.studio-colour-value');
+        if (valueLabel) valueLabel.textContent = input.value.toUpperCase();
         input.disabled = busy;
       }
       syncSwatches();
