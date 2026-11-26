@@ -811,3 +811,68 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #featured-work #f
 }
 .featured-project-question[hidden] { display: none !important; }
 .featured-work-more { margin-block-start: clamp(1rem, 2vw, 1.5rem); }
+
+.featured-week-label { margin-block: .4rem 0; }
+.featured-gallery-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-block-end: 1rem;
+}
+.featured-gallery-controls[hidden], .featured-week-label[hidden] { display: none !important; }
+.featured-gallery-controls button { min-height: 44px; }
+.featured-gallery-controls button:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+.home-action-arrow { display: inline-block; }
+.report-process-steps {
+  position: relative;
+  padding-block-start: .65rem;
+}
+.report-process-steps::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--site-accent);
+  transform-origin: left;
+}
+@media (max-width: 720px) {
+  .report-process-steps { padding-block-start: 0; padding-inline-start: .65rem; }
+  .report-process-steps::before {
+    inset: 0 auto 0 0;
+    width: 2px;
+    height: auto;
+    transform-origin: top;
+  }
+}
+html[data-public-page="home"] :is([data-site-copy="hero.workButton"], [data-featured="primary-action"]):focus-visible {
+  box-shadow: 0 0 0 3px var(--site-panel), 0 0 0 5px var(--site-accent) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-public-page="home"] :is([data-site-copy="hero.workButton"], [data-featured="primary-action"]):hover {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--site-accent), transparent 55%) !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.home-motion-paused) .report-process-entered .report-process-steps::before {
+    animation: report-process-line 440ms cubic-bezier(.2,.7,.25,1);
+  }
+  .home-action-arrow { transition: transform 200ms ease-out; }
+  [data-featured="primary-action"]:focus-visible .home-action-arrow { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  [data-featured="primary-action"]:hover .home-action-arrow { transform: translateX(3px); }
+}
+@keyframes report-process-line {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@media (max-width: 720px) {
+  @keyframes report-process-line {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+}

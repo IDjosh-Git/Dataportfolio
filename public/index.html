@@ -49,7 +49,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
 
-<link rel="stylesheet" href="premium-five-themes.css?v=selected-work" data-premium-five-themes>
+<link rel="stylesheet" href="premium-five-themes.css?v=homepage-motion" data-premium-five-themes>
 </head>
 <body><div class="site-load-indicator" role="status" aria-label="Loading portfolio"><span class="site-load-brand" aria-hidden="true"><span class="site-load-brand-mark"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><span class="site-load-track"><i></i></span></span></div>
 <svg aria-hidden="true" class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol fill="none" id="social-github" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M9 19c-4.2 1.3-4.8-2-6.6-2.4M15 22v-3.9a3.4 3.4 0 0 0-.95-2.68c3.15-.35 6.45-1.56 6.45-6.95A5.4 5.4 0 0 0 19 4.8 5 5 0 0 0 18.91 1S17.72.64 15 3a13.6 13.6 0 0 0-7 0C5.28.64 4.09 1 4.09 1A5 5 0 0 0 4 4.8a5.4 5.4 0 0 0-1.5 3.67c0 5.36 3.27 6.6 6.41 6.95A3.4 3.4 0 0 0 8 18.1V22"></path></symbol><symbol fill="none" id="social-linkedin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="20" rx="3" width="20" x="2" y="2"></rect><path d="M7 10v7M7 7v.01M11 17v-7h3v1a3 3 0 0 1 5 2.4V17M11 13v-3"></path></symbol><symbol fill="none" id="social-whatsapp" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M4 17.4 2.5 22l5-1.4A9.3 9.3 0 1 0 4 17.4Z"></path><path d="M9 8c.4-.6.9-.3 1.1.1l.7 1.7-.7 1.1a8 8 0 0 0 3.1 3.1l1.1-.7 1.7.7c.5.2.7.8.2 1.2-.7.6-1.7 1.1-2.6.8C10 15 8 13 7.5 10c-.1-.8.7-1.6 1.5-2Z"></path></symbol><symbol fill="none" id="social-mail" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="14" rx="2" width="18.6" x="2.7" y="5"></rect><path d="m3 7 9 6 9-6"></path></symbol><symbol fill="none" id="social-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M7.5 2.8H5.1a2 2 0 0 0-2 2C3.1 14 10 21 19.2 21a2 2 0 0 0 2-2v-2.4l-5.1-2-2.3 2.2a15 15 0 0 1-6.5-6.5l2.2-2.3Z"></path></symbol><symbol fill="none" id="social-resume" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M6 2h9l4 4v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"></path><path d="M14 2v5h5M8 12h8M8 16h8"></path></symbol><symbol fill="none" id="social-external" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></symbol></defs></svg>
@@ -158,19 +158,25 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <div>
 <span class="eyebrow">SELECTED WORK</span>
 <h2 id="featuredWorkHeading">Featured case study</h2>
+<p id="featuredWeekLabel" class="featured-week-label" hidden>This week’s case study</p>
 </div>
 </div>
-<article aria-live="polite" class="featured-project-card" id="featuredProjectCard">
+<article class="featured-project-card" id="featuredProjectCard">
 <a class="featured-project-cover" data-featured="cover" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb" aria-label="View case study: DealDeck Sales Performance">
   <div class="featured-project-media-shell"><img alt="DealDeck Sales Performance project cover" class="featured-project-image" data-featured="image" decoding="async" hidden loading="lazy"/><span class="featured-project-media-fallback" aria-hidden="true">IJ</span></div>
   </a>
 <div class="featured-project-content">
+<div class="featured-gallery-controls" id="featuredGalleryControls" role="group" aria-label="Report screenshots" hidden>
+  <button type="button" class="btn btn-secondary btn-small" data-gallery-step="-1" aria-label="Previous screenshot">Previous</button>
+  <span role="status" id="featuredGalleryPosition"></span>
+  <button type="button" class="btn btn-secondary btn-small" data-gallery-step="1" aria-label="Next screenshot">Next</button>
+</div>
 <div class="featured-project-kicker"><span class="chip" data-featured="category">Dashboard</span></div>
 <h3 data-featured="title">DealDeck Sales Performance</h3>
 <p class="featured-project-question" data-featured="question">Which sales channels are growing profitably?</p>
 <p data-featured="summary">This Power BI dashboard compares year-to-date sales and profitability with prior-year results across the online store, mobile app, and marketplace.</p>
 <div class="featured-project-impact" id="featuredProjectImpact" hidden><span>VERIFIED PROJECT OUTCOME</span><p id="featuredProjectImpactText"></p></div><div class="featured-project-tools" data-featured="tools">Power BI • DAX • Semantic Modeling • SVG</div>
-<div class="featured-project-actions"><a class="btn btn-primary btn-small" data-featured="primary-action" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb">View case study ↗</a></div>
+<div class="featured-project-actions"><a class="btn btn-primary btn-small" data-featured="primary-action" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb">View case study <span class="home-action-arrow" aria-hidden="true">↗</span></a></div>
 </div>
 </article>
 <div class="featured-work-more"><a class="btn btn-secondary" href="/projects.html">Explore all projects <span aria-hidden="true">↗</span></a></div>
@@ -1145,7 +1151,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       let featuredMode='manual';
       function setFeaturedMode(mode){
         featuredMode=mode==='weekly'?'weekly':'manual';
-
+        document.getElementById('featuredWeekLabel').hidden = featuredMode !== 'weekly';
       }
       function updateSpotlightSchedule() { /* V50: no public countdown; rotation remains optional. */ }
 
@@ -1195,36 +1201,65 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           primaryAction.removeAttribute("target");
           primaryAction.removeAttribute("rel");
           primaryAction.href = "case-study.html?id=" + encodeURIComponent(String(project.id || ""));
-          primaryAction.textContent = "View case study ↗";
         }
-        const coverEl = card.querySelector('[data-featured="cover"]');
-        if (coverEl) {
-          const imageUrl = project.cover_path ? publicStorageUrl(project.cover_path) : "";
-          const imageEl = card.querySelector('[data-featured="image"]');
-          // Clear the previous project's artwork when refreshed data has no image.
-          coverEl.style.removeProperty("--featured-cover-image");
-          coverEl.classList.toggle("has-image", Boolean(imageUrl));
-          card.classList.toggle("has-featured-image", Boolean(imageUrl));
-          if (imageEl) {
-            imageEl.hidden = !imageUrl;
-            imageEl.removeAttribute("src");
-            imageEl.alt = title + " project cover";
-          }
-          if (imageUrl) {
-            const escapedUrl = String(imageUrl).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\\r\\n]/g, "");
-            coverEl.style.setProperty("--featured-cover-image", 'url("' + escapedUrl + '")');
-            if (imageEl) {
-              imageEl.onerror = function () {
-                imageEl.hidden = true;
-                coverEl.classList.remove("has-image");
-                card.classList.remove("has-featured-image");
-                coverEl.style.removeProperty("--featured-cover-image");
-              };
-              imageEl.src = imageUrl;
-            }
-          }
-        }
+        renderFeaturedGallery(card, project, title);
       }
+
+      function renderFeaturedGallery(card, project, title) {
+        const image = card.querySelector('[data-featured="image"]');
+        const cover = card.querySelector('[data-featured="cover"]');
+        const controls = document.getElementById('featuredGalleryControls');
+        const position = document.getElementById('featuredGalleryPosition');
+        const entries = Array.isArray(project.media_gallery) ? project.media_gallery.slice(0, 24) : [];
+        const galleryPaths = entries.map(item => typeof item === 'string' ? item : item?.path)
+          .filter(path => typeof path === 'string' && /^gallery\/[a-zA-Z0-9_./-]+$/.test(path)
+            && path.split('/').every(part => part && part !== '.' && part !== '..'));
+        const paths = [...new Set([project.cover_path, ...galleryPaths].filter(Boolean))];
+        const signature = JSON.stringify([project.id, title, paths]);
+        if (controls.dataset.gallerySignature === signature) return;
+        controls.dataset.gallerySignature = signature;
+        let current = 0;
+
+        function showScreenshot() {
+          const path = paths[current];
+          if (paths.length < 2 && controls.contains(document.activeElement)) cover.focus();
+          controls.hidden = paths.length < 2;
+          position.textContent = path ? (current + 1) + ' / ' + paths.length : '';
+          image.hidden = !path;
+          cover.classList.toggle('has-image', Boolean(path));
+          card.classList.toggle('has-featured-image', Boolean(path));
+          if (!path) {
+            image.removeAttribute('src');
+            return;
+          }
+          image.alt = title + ' — screenshot ' + (current + 1) + ' of ' + paths.length;
+          image.src = publicStorageUrl(path);
+        }
+
+        image.onerror = () => {
+          paths.splice(current, 1);
+          current = Math.min(current, Math.max(0, paths.length - 1));
+          showScreenshot();
+        };
+        controls.querySelectorAll('[data-gallery-step]').forEach(button => {
+          button.onclick = () => {
+            current = (current + Number(button.dataset.galleryStep) + paths.length) % paths.length;
+            showScreenshot();
+          };
+        });
+        showScreenshot();
+      }
+
+      const reportProcess = document.getElementById('report-process');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const processObserver = new IntersectionObserver(([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          reportProcess.classList.add('report-process-entered');
+          observer.disconnect();
+        }, { threshold: 0.15 });
+        processObserver.observe(reportProcess);
+      }
+
       window.__spotlightWeekKey = spotlightWeekKey(new Date());
       setInterval(function () {
         const previousWeek = window.__spotlightWeekKey || spotlightWeekKey(new Date());
