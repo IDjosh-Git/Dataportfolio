@@ -426,3 +426,61 @@ html:root[data-public-page="projects"][data-theme][data-palette] body main #proj
   html:root[data-public-page="projects"][data-theme][data-palette] body main #projects #publicProjectsGrid { grid-template-columns: minmax(0,1fr) !important; }
   html:root[data-public-page="projects"][data-theme][data-palette] body main #projects .project-toolbar-controls { display: grid; grid-template-columns: minmax(0,1fr) !important; }
 }
+
+/* Existing portfolio typography and palette, with local interaction refinements. */
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #home h1 {
+  font-size:clamp(2rem,4.35vw,4.35rem) !important;
+  line-height:1.07 !important;
+  letter-spacing:-.045em !important;
+  text-wrap:balance;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #home #heroBio {
+  max-inline-size:58ch;
+  font-size:clamp(.96rem,1.35vw,1.12rem) !important;
+  line-height:1.65 !important;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main :is(#featured-work,#projects) :is(.eyebrow,.featured-project-cover-label) {
+  letter-spacing:.11em;
+  font-weight:700;
+  text-transform:uppercase;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main :is(.featured-work-head,.section-head) p { max-inline-size:58ch; line-height:1.6; }
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid .project-body h3 { line-height:1.22; text-wrap:pretty; }
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid .project-body p { line-height:1.55; }
+@media (max-width:620px) {
+  html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #home h1 { font-size:clamp(1.85rem,7.15vw,2.6rem) !important; }
+}
+@keyframes portfolio-featured-enter {
+  from { opacity:0; transform:translateY(14px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:root:not(.home-motion-paused) #featured-work.featured-work-entered .featured-work-head {
+    animation:portfolio-featured-enter 420ms cubic-bezier(.2,.7,.25,1) both;
+  }
+  html:root:not(.home-motion-paused) #featured-work.featured-work-entered #featuredProjectCard {
+    animation:portfolio-featured-enter 420ms 80ms cubic-bezier(.2,.7,.25,1) both;
+  }
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project:is(:hover,:focus-within) { transform:none !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project:is(:hover,:focus-within) .project-cover img { transform:none !important; }
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project :is(a,button):focus-visible,
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #featuredProjectCard :is(a,button):focus-visible {
+  outline:2px solid var(--site-ink) !important;
+  outline-offset:3px;
+}
+html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project .project-actions a[href*="case-study.html"]:is(:hover,:focus-visible) {
+  text-decoration:underline;
+  text-underline-offset:.25em;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project { transition:transform 200ms ease-out,box-shadow 200ms ease-out !important; }
+  html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project .project-cover img { transition:transform 220ms ease-out !important; }
+  html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project:hover {
+    transform:translateY(-4px) !important;
+    box-shadow:0 14px 32px color-mix(in srgb,var(--resolved-brand,var(--site-accent)) 18%,transparent) !important;
+  }
+  html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project:hover .project-cover img { transform:scale(1.02) !important; }
+  html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project .project-actions a[href*="case-study.html"] { transition:translate 200ms ease-out !important; }
+  html:root:is([data-public-page="home"],[data-public-page="projects"])[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project .project-actions a[href*="case-study.html"]:hover { translate:2px 0; }
+}
