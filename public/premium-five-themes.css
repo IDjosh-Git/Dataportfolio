@@ -1749,24 +1749,39 @@ html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-
   border-color: var(--resolved-primary, var(--site-accent)) !important;
 }
 
-@media (width > 1000px) {
-  html.owner-admin-page body.owner-body :is(.owner-shell, #adminPanel#adminPanel.admin-redesign) {
+/* Keep the desktop rail anchored to the viewport, including when Studio
+   entrance styles or panel effects would otherwise create a containing block. */
+@media (min-width: 1001px) {
+  html:root.owner-admin-page:has(#adminPanel.admin-redesign:not(.hidden)),
+  html:root.owner-admin-page body.owner-body:has(#adminPanel.admin-redesign:not(.hidden)),
+  html:root.owner-admin-page body.owner-body > main#adminMain.owner-shell,
+  html:root.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign {
     transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
     filter: none !important;
+    -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+    perspective: none !important;
     contain: none !important;
+    container-type: normal !important;
+    content-visibility: visible !important;
+    will-change: auto !important;
   }
-  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail {
+  html:root.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign > #adminNavigationRail {
     position: fixed !important;
     inset: 0 auto 0 0 !important;
-    height: 100svh !important;
-    max-height: 100svh !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
     margin: 0 !important;
-    overscroll-behavior: contain;
+    overflow: hidden !important;
   }
-  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail .admin-nav-scroll {
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  html:root.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #adminNavigationRail .admin-nav-scroll {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
   }
 }
