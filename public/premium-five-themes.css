@@ -1823,3 +1823,78 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel .ad-ai-workspace .a
 @media (max-width: 760px) {
   #adminPanel#adminPanel .ad-ai-workspace .ai-draft-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Shared visual hierarchy for every Studio section. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign {
+  --studio-page-gap: clamp(1rem, 2.5vw, 2rem);
+  --studio-card-pad: clamp(.95rem, 2vw, 1.6rem);
+  --studio-card-edge: var(--ad-line, var(--admin-line));
+  --studio-card-bg: var(--ad-surface, var(--admin-surface));
+  --studio-accent: var(--ad-accent, var(--admin-primary));
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page:not(#panel-overview,#panel-homepage) .ad-page-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+  margin: 0 0 var(--studio-page-gap);
+  padding: clamp(1.1rem, 3vw, 2.35rem);
+  border: 1px solid var(--studio-card-edge);
+  border-radius: 1.15rem;
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--studio-accent) 11%, transparent), transparent 60%), var(--studio-card-bg) !important;
+  box-shadow: 0 8px 24px rgb(var(--admin-shadow-rgb, 0 0 0) / .06);
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading h2 {
+  margin: .2rem 0 .45rem;
+  font-size: clamp(1.55rem, 3vw, 2.45rem) !important;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-heading p { max-width: 65ch; margin: 0; line-height: 1.55; }
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-layout { gap: var(--studio-page-gap); }
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body { min-width: 0; }
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-guide {
+  align-self: start;
+  padding: var(--studio-card-pad);
+  border: 1px solid var(--studio-card-edge);
+  border-radius: 1rem;
+  background: var(--studio-card-bg);
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body :is(
+  .ad-editor-card,.studio-service-editor-card,.headings-editor-card,.skill-editor-row,
+  .review-admin-card,.owner-video-card,.studio-setting-card,.manage-card,.studio-kpi,
+  .homepage-editor-section,.project-editor-section,.studio-brand-editor
+) {
+  min-width: 0;
+  padding: var(--studio-card-pad) !important;
+  border: 1px solid var(--studio-card-edge) !important;
+  border-radius: 1rem !important;
+  background: var(--studio-card-bg) !important;
+  overflow-wrap: anywhere;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body :is(.manage-grid,.review-admin-list,.owner-video-list,.skill-editor-rows,.headings-editor-grid,.studio-settings-grid,.studio-service-editor-grid) {
+  gap: clamp(.7rem, 1.7vw, 1.15rem);
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=color]),select,textarea) {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: .65rem !important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=color]),select) { min-height: 44px; }
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body :is(.form-actions,.manage-actions,.headings-editor-actions,.skills-editor-actions,.ai-draft-actions) {
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body :is(button,a,input,textarea,select,summary):focus-visible {
+  outline: 2px solid var(--studio-accent) !important;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading,
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page:not(#panel-overview,#panel-homepage) .ad-page-heading {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-heading .ad-page-actions { width: auto; }
+}
