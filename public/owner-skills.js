@@ -1,0 +1,259 @@
+/* Skills editor: manages the ordered public list of skill names. */
+(() => {
+  'use strict';
+  const byId = (id) => document.getElementById(id);
+  const form = byId('skillsEditorForm');
+  if (!form) return;
+  const list = byId('skillEditorRows');
+  const addButton = byId('addSkillRow');
+  const saveButton = byId('saveSkillsButton');
+  const status = byId('skillsSaveStatus');
+  const taxonomy = window.PortfolioSkills;
+  if (!taxonomy) { console.error('Skills taxonomy failed to load.'); return; }
+  function announce(message, error = false) {
+    status.hidden = false;
+    status.textContent = message;
+    status.dataset.error = String(error);
+  }
+
+  function makeButton(text, label, action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'skill-row-action';
+    button.textContent = text;
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', action);
+    return button;
+  }
+
+  function updateCategory(row) {
+    const category = row.querySelector('.skill-category').value || taxonomy.infer(row.querySelector('.skill-name').value);
+    const badge = row.querySelector('.skill-category-preview');
+    row.dataset.skillTone = taxonomy.info(category).tone;
+    badge.textContent = category;
+    badge.title = 'Public category: ' + category;
+    row.querySelector('.skill-description')?.setAttribute('aria-label', 'Professional application for ' + (row.querySelector('.skill-name').value.trim() || 'new skill'));
+  }
+  function updateSummary() {
+    const rows = [...list.querySelectorAll('.skill-editor-row')];
+    byId('skillsCount').textContent = String(rows.length);
+    byId('skillsCategoryCount').textContent = String(new Set(rows.map(row => row.querySelector('.skill-category').value || taxonomy.infer(row.querySelector('.skill-name').value))).size);
+  }
+  function refreshPositions() {
+    [...list.children].forEach((row, index, rows) => {
+      row.querySelector('.skill-row-number').textContent = String(index + 1).padStart(2, '0');
+      row.querySelector('.skill-up').disabled = index === 0;
+      row.querySelector('.skill-down').disabled = index === rows.length - 1;
+      row.querySelector('.skill-name').setAttribute('aria-label', `Skill ${index + 1} name`);
+      updateCategory(row);
+    });
+    updateSummary();
+  }
+
+  function createRow(name = '', description = '', metadata = {}) {
+    const row = document.createElement('article');
+    row.className = 'skill-editor-row';
+    const heading = document.createElement('div');
+    heading.className = 'skill-row-head';
+    const number = document.createElement('strong');
+    number.className = 'skill-row-number';
+    number.textContent = String(list.children.length + 1).padStart(2, '0');
+    const controls = document.createElement('div');
+    controls.className = 'skill-row-controls';
+    controls.append(
+      makeButton('↑', 'Move skill up', () => {
+        if (row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+        refreshPositions();
+      }),
+      makeButton('↓', 'Move skill down', () => {
+        if (row.nextElementSibling) list.insertBefore(row, row.nextElementSibling.nextSibling);
+        refreshPositions();
+      }),
+      makeButton('Remove', 'Remove this skill', () => {
+        row.remove();
+        refreshPositions();
+        announce('Skill removed from the editor. Save skills to publish your changes.');
+      })
+    );
+    controls.children[0].classList.add('skill-up');
+    controls.children[1].classList.add('skill-down');
+    const categoryPreview = document.createElement('span');
+    categoryPreview.className = 'skill-category-preview';
+    categoryPreview.setAttribute('aria-label', 'Selected public category');
+    heading.append(number, categoryPreview, controls);
+    const nameLabel = document.createElement('label');
+    const nameTitle = document.createElement('span');
+    nameTitle.textContent = 'Skill name';
+    const nameInput = document.createElement('input');
+    nameInput.className = 'skill-name';
+    nameInput.type = 'text';
+    nameInput.maxLength = 120;
+    nameInput.required = true;
+    nameInput.setAttribute('list', 'skillSuggestions');
+    nameInput.placeholder = 'e.g. Power BI';
+    nameInput.value = name;
+    nameLabel.append(nameTitle, nameInput);
+    const descriptionLabel = document.createElement('label');
+    descriptionLabel.className = 'skill-description-field';
+    const descriptionTitle = document.createElement('span');
+    descriptionTitle.textContent = 'Professional application (optional)';
+    const descriptionInput = document.createElement('textarea');
+    descriptionInput.className = 'skill-description';
+    descriptionInput.rows = 3;
+    descriptionInput.maxLength = 300;
+    descriptionInput.placeholder = 'How you apply this skill in real projects, e.g. Build executive dashboards and reusable KPI measures.';
+    descriptionInput.value = description;
+    descriptionInput.setAttribute('aria-label', 'Professional application for ' + (name || 'new skill'));
+    descriptionLabel.append(descriptionTitle, descriptionInput);
+    const categoryLabel = document.createElement('label');
+    categoryLabel.textContent = 'Category';
+    const categoryInput = document.createElement('select');
+    categoryInput.className = 'skill-category';
+    for (const label of ['Automatic', 'Frontend', 'Backend', 'Tools', 'Business intelligence & reporting', 'Data preparation & engineering', 'Analytics & modeling', 'Professional & domain capabilities']) {
+      const option = document.createElement('option'); option.value = label === 'Automatic' ? '' : label; option.textContent = label;
+      categoryInput.append(option);
+    }
+    // Preserve pre-existing/custom categories even if they are not in the presets.
+    if (metadata.category && ![...categoryInput.options].some(option => option.value === metadata.category)) {
+      const custom = document.createElement('option'); custom.value = metadata.category; custom.textContent = metadata.category; categoryInput.append(custom);
+    }
+    categoryInput.value = metadata.category || '';
+    categoryLabel.append(categoryInput);
+    const kindLabel=document.createElement('label');kindLabel.textContent='Type';
+    const kindInput=document.createElement('select');kindInput.className='skill-kind';
+    for(const [value,label] of [['auto','Automatic (legacy)','auto'],['tool','Technical tool'],['capability','Professional capability']]){
+      const option=document.createElement('option');option.value=value;option.textContent=label;kindInput.append(option);
+    }
+    kindInput.value=metadata.kind||'auto';kindLabel.append(kindInput);
+    const keywordLabel=document.createElement('label');keywordLabel.textContent='Related project search term (optional)';
+    const keywordInput=document.createElement('input');keywordInput.className='skill-project-keyword';keywordInput.maxLength=100;
+    keywordInput.placeholder='e.g. Power BI';keywordInput.value=metadata.project_keyword||'';keywordLabel.append(keywordInput);
+    const visibleLabel=document.createElement('label');visibleLabel.className='skill-visible-row';
+    const visibleInput=document.createElement('input');visibleInput.type='checkbox';visibleInput.className='skill-visible';visibleInput.checked=metadata.visible!==false;
+    const visibleText=document.createElement('span');visibleText.textContent='Show publicly';visibleLabel.append(visibleInput,visibleText);
+    const proficiencyLabel = document.createElement('label'); proficiencyLabel.textContent = 'Proficiency (legacy, not displayed publicly)';
+    const proficiencyInput = document.createElement('input'); proficiencyInput.className = 'skill-proficiency';
+    proficiencyInput.type = 'number'; proficiencyInput.min = '0'; proficiencyInput.max = '100'; proficiencyInput.step = '1';
+    proficiencyInput.value = Number.isInteger(metadata.proficiency) ? String(metadata.proficiency) : '';
+    proficiencyLabel.append(proficiencyInput);
+    const iconLabel = document.createElement('label'); iconLabel.textContent = 'Icon key (optional)';
+    const iconInput = document.createElement('input'); iconInput.className = 'skill-icon-key'; iconInput.maxLength = 50;
+    iconInput.placeholder = 'e.g. code'; iconInput.pattern = '[a-zA-Z0-9_-]*'; iconInput.value = metadata.icon_key || '';
+    iconLabel.append(iconInput);
+    for (const control of [nameInput, categoryInput, proficiencyInput, iconInput]) {
+      control.addEventListener('input', () => { control.setCustomValidity(''); if (!control.checkValidity()) control.reportValidity(); });
+    }
+    const primaryFields = document.createElement('div');
+    primaryFields.className = 'skill-primary-fields';
+    primaryFields.append(nameLabel, kindLabel, categoryLabel, keywordLabel);
+    const detailFields = document.createElement('div');
+    detailFields.className = 'skill-detail-fields';
+    detailFields.append(iconLabel, visibleLabel);
+    // Preserve legacy proficiency values during edits without displaying arbitrary skill percentages.
+    proficiencyInput.type='hidden';detailFields.append(proficiencyInput);
+    row.append(heading, primaryFields, descriptionLabel, detailFields);
+    nameInput.addEventListener('input', () => { updateCategory(row); updateSummary(); });
+    categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
+    list.appendChild(row);
+    refreshPositions();
+    return row;
+  }
+
+  // V58.29: Reuse the original skill editor fields, one draft at a time.
+  const savedList=byId('v5829SavedSkills');
+  let savedSkills=[];
+  let editingName=null;
+  let busy=false;
+  function resetDraft(){
+    editingName=null;list.replaceChildren();createRow();
+    saveButton.textContent='Save skill';
+  }
+  function renderSaved(){
+    savedList.replaceChildren();
+    byId('v5829SkillCount').textContent=`(${savedSkills.length})`;
+    byId('skillsCount').textContent=String(savedSkills.length);
+    byId('skillsCategoryCount').textContent=String(new Set(savedSkills.map(x=>x.metadata.category||taxonomy.infer(x.name))).size);
+    if(!savedSkills.length){const p=document.createElement('p');p.textContent='No saved skills yet.';savedList.append(p);}
+    for(const skill of savedSkills){
+      const item=document.createElement('div');item.className='v5829-saved-item';
+      const detail=document.createElement('div');detail.className='v5829-saved-detail';
+      const name=document.createElement('strong');name.textContent=skill.name;
+      const info=document.createElement('small');info.textContent=[skill.metadata.category||taxonomy.infer(skill.name),skill.description].filter(Boolean).join(' · ');
+      detail.append(name,info);
+      const controls=document.createElement('div');controls.className='v5829-saved-actions';
+      controls.append(makeButton('Edit','Edit '+skill.name,()=>{
+        if(busy)return;
+        editingName=skill.name;list.replaceChildren();createRow(skill.name,skill.description,skill.metadata);
+        saveButton.textContent='Update skill';list.querySelector('.skill-name')?.focus();
+        announce('Editing '+skill.name+'. Save to update this skill.');
+      }),makeButton('Delete','Delete '+skill.name,async()=>{
+        if(busy||!window.confirm('Delete '+skill.name+'?'))return;
+        busy=true;saveButton.disabled=true;
+        try{const next=savedSkills.filter(x=>x.name!==skill.name);await persist(next);savedSkills=next;resetDraft();renderSaved();announce('Skill deleted successfully.');}
+        catch(error){announce(error?.message||'Could not delete skill.',true);}
+        finally{busy=false;saveButton.disabled=false;}
+      }));
+      item.append(detail,controls);savedList.append(item);
+    }
+  }
+  function load(profile){
+    if(busy)return;
+    savedSkills=(Array.isArray(profile?.skills)?profile.skills:[]).filter(x=>typeof x==='string').slice(0,80)
+      .map(name=>({name,description:profile.skill_descriptions?.[name]||'',metadata:{...(profile.skill_metadata?.[name]||{})}}));
+    resetDraft();renderSaved();
+    status.hidden=true;
+    window.dispatchEvent(new CustomEvent('portfolio-skills-updated'));
+  }
+  window.setOwnerSkillsFromProfile=load;
+  if(window.currentProfile)load(window.currentProfile);
+  else resetDraft();
+  // Legacy dashboard shortcuts now focus the existing reusable editor.
+  addButton.addEventListener('click',()=>list.querySelector('.skill-name')?.focus());
+  byId('goToSkills')?.addEventListener('click',()=>{
+    document.querySelector('[data-tab="skills"]')?.click();
+    form.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  async function persist(entries){
+    if(!window.supabaseClient||!window.PORTFOLIO_CONFIG?.ownerEmail)throw Error('Admin configuration is missing.');
+    const {data:userData,error:userError}=await window.supabaseClient.auth.getUser();
+    if(userError||!userData?.user||userData.user.email?.toLowerCase()!==window.PORTFOLIO_CONFIG.ownerEmail.toLowerCase())throw Error('Sign in with the owner account.');
+    const names=entries.map(x=>x.name),descriptions={},metadata={};
+    entries.forEach(x=>{if(x.description)descriptions[x.name]=x.description;metadata[x.name]=x.metadata;});
+    const {data,error}=await window.supabaseClient.from('portfolio_profile')
+      .update({skills:names,skill_descriptions:descriptions,skill_metadata:metadata,updated_at:new Date().toISOString()})
+      .eq('id','main').select('id,skills,skill_descriptions,skill_metadata');
+    if(error)throw error;
+    if(!data||data.length!==1)throw Error('Could not verify saved skills. Check owner permissions.');
+    if(JSON.stringify(data[0].skills)!==JSON.stringify(names))throw Error('Saved skills could not be verified.');
+    window.currentProfile={...(window.currentProfile||{}),...data[0]};
+    window.AdminUnsaved?.markSaved(form);window.PortfolioPublishing?.notify('skills');
+    try{localStorage.setItem('portfolio-skills-updated',String(Date.now()));}catch(_){}
+    try{const channel=new BroadcastChannel('portfolio-skills');channel.postMessage({type:'skills-updated'});channel.close();}catch(_){}
+    window.dispatchEvent(new CustomEvent('portfolio-skills-updated'));
+  }
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();if(busy)return;
+    const row=list.querySelector('.skill-editor-row');if(!row)return;
+    const name=row.querySelector('.skill-name').value.trim();
+    if(!name){announce('Enter a skill name.',true);row.querySelector('.skill-name').focus();return;}
+    const description=row.querySelector('.skill-description').value.trim();
+    const rawProficiency=row.querySelector('.skill-proficiency').value.trim();
+    const icon_key=row.querySelector('.skill-icon-key').value.trim();
+    if(rawProficiency&&(!/^\d{1,3}$/.test(rawProficiency)||Number(rawProficiency)>100)){announce('Proficiency must be between 0 and 100.',true);return;}
+    if(icon_key&&!/^[a-zA-Z0-9_-]{1,50}$/.test(icon_key)){announce('Icon key contains invalid characters.',true);return;}
+    const metadata={category:row.querySelector('.skill-category').value,proficiency:rawProficiency===''?null:Number(rawProficiency),
+      icon_key,kind:row.querySelector('.skill-kind').value,visible:row.querySelector('.skill-visible').checked,
+      project_keyword:row.querySelector('.skill-project-keyword').value.trim()};
+    const next=savedSkills.map(x=>({...x}));
+    const entry={name,description,metadata};
+    const index=editingName===null?-1:next.findIndex(x=>x.name===editingName);
+    if(editingName!==null&&index<0){announce('Original skill no longer exists. Reload and retry.',true);return;}
+    if(next.some((x,i)=>i!==index&&x.name.toLocaleLowerCase()===name.toLocaleLowerCase())){announce('This skill is already saved.',true);return;}
+    if(index>=0)next[index]=entry;else next.push(entry);
+    if(next.length>80){announce('Maximum 80 skills.',true);return;}
+    busy=true;saveButton.disabled=true;announce('Saving skill…');
+    try{await persist(next);savedSkills=next;resetDraft();renderSaved();announce('Skill saved successfully. The form is ready for the next entry.');}
+    catch(error){announce(error?.message||'Could not save skill. Your form has been retained.',true);}
+    finally{busy=false;saveButton.disabled=false;}
+  });
+})();

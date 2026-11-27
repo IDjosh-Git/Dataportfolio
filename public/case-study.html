@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1311"><meta name="description" content="Explore the full dashboard and analytics project case study, tools and implementation details.">
+<title>Case study | Data Analytics Portfolio</title>
+<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='monochrome';document.documentElement.classList.add('site-palette-pending','public-page-startup');</script><style id="public-appearance-gate">
+html.public-page-startup:not(.public-nav-ready){--startup-surface:#101820;--startup-accent:#94a3b8}
+html.public-page-startup[data-theme="light"]:not(.public-nav-ready){--startup-surface:#fafafa;--startup-accent:#64748b}
+html.site-palette-pending:not(.public-nav-ready),
+html.site-palette-pending:not(.public-nav-ready) body{background:var(--startup-surface)!important}
+html.public-page-startup:not(.public-nav-ready) .site-load-indicator{animation:none!important;opacity:1!important;visibility:visible!important}
+html.public-page-startup:not([data-public-page]):not(.public-nav-ready) .site-load-indicator{background:var(--startup-surface)!important}
+html:not(.public-page-startup) .site-load-indicator{display:none!important}
+html.site-palette-pending body > :not(.site-load-indicator){opacity:0!important;visibility:hidden!important}
+html.public-page-startup:not(.public-nav-ready) .site-load-indicator{
+  --loader-accent:var(--startup-accent);--loader-accent-soft:var(--startup-accent);
+  --mark-from:var(--startup-accent);--mark-mid:var(--startup-accent);--mark-to:var(--startup-accent)
+}
+html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-track i{background:var(--startup-accent)!important}
+</style><script src="site-palette-bootstrap.js?v=public-contrast" onerror="document.documentElement.classList.remove('site-palette-pending')"></script>
+<script src="portfolio-branding.js?v=f8493116b0f1"></script>
+<link rel="icon" id="themeFavicon" href="assets/portfolio-mark-orange.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com" rel="preconnect"><link href="https://fonts.gstatic.com" crossorigin rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio-case.css?v=e2bd5ae7887f" />
+<link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
+
+<meta property="og:url" content="https://idjoshportfolio.vercel.app/case-study.html"/>
+<meta property="og:title" content="Project case study | Idowu Joshua"/>
+<meta property="og:description" content="Explore the analytics project brief, approach, dashboard and implementation details."/>
+<meta property="og:image" content="https://idjoshportfolio.vercel.app/assets/portfolio-social-card.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Project case study | Idowu Joshua"/>
+<meta name="twitter:description" content="Explore the analytics project brief, approach, dashboard and implementation details."/>
+<link rel="canonical" href="https://idjoshportfolio.vercel.app/case-study.html"/>
+
+<link rel="stylesheet" href="premium-five-themes.css?v=responsive-scroll" data-premium-five-themes>
+</head><body class="case-study-page"><div class="site-load-indicator" role="status" aria-live="polite" aria-label="Loading portfolio">
+  <span class="site-load-brand">
+    <span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span>
+    <span class="site-load-brand-caption">Loading portfolio</span>
+    <span class="site-load-track" aria-hidden="true"><i></i></span>
+  </span>
+</div>
+<a class="case-skip" href="#caseMain">Skip to project details</a>
+<div class="case-scroll-progress" id="caseProgress" aria-hidden="true"></div>
+<header class="case-site-nav"><a class="case-brand" href="index.html#projects" aria-label="Return to portfolio"><span class="case-brand-monogram" aria-hidden="true"><img data-brand-logo alt="" hidden decoding="async" /><span class="brand-initials" data-brand-fallback aria-hidden="true"><span data-public-initials>P</span><span class="brand-period">.</span></span></span><span class="case-brand-copy"><span data-public-name>Loading profile…</span> <small>/ CASE STUDIES</small></span></a><nav aria-label="Case study navigation"><a class="case-nav-return" href="index.html#projects">← All projects</a><span aria-current="page">Case study</span></nav></header>
+<main id="caseMain" tabindex="-1">
+<div class="case-loading" id="caseLoading" role="status">Loading case study…</div>
+<div id="caseDetail" hidden>
+<section class="case-intro" aria-labelledby="caseTitle"><figure class="case-cover" id="caseHeroMedia" hidden></figure><div class="case-intro-copy"><div class="case-intro-overline"><span>PROJECT / CASE STUDY</span><span id="caseCategory"></span></div><h1 id="caseTitle"></h1><p id="caseSummary"></p><div class="case-hero-actions"><a class="case-action case-action-primary" href="#caseOverview">Explore the project ↓</a><a class="case-action case-action-outline" href="index.html#projects">All projects ↗</a></div></div></section>
+<div class="case-proof" id="caseProof" hidden aria-label="Project review rating"><div class="case-proof-stars" id="caseRatingStars" aria-hidden="true"></div><div id="caseRatingLabel"></div></div>
+<div class="case-meta" id="caseMeta"><span>PROJECT OVERVIEW</span><span id="caseProjectDate"></span><span id="caseToolSummary"></span></div>
+<div class="case-content-grid"><aside class="case-sidebar"><span>THE CASE STUDY</span><nav aria-label="Sections on this page" id="caseSectionNav">
+<a href="#caseOverview">Overview</a><a href="#caseFacts">Project facts</a><a href="#caseProblem">Problem</a><a href="#caseApproach">Approach</a><a href="#caseSolution">Solution</a><a href="#caseImpact">Impact</a><a href="#caseEvidence">Evidence</a><a href="#caseNarrative">Full narrative</a><a href="#caseLearnings">Learnings</a><a href="#caseStack">Tools</a>
+</nav><a class="case-back-inline" href="index.html#projects">← Back to projects</a></aside>
+<div class="case-story"><section class="case-section" id="caseOverview"><div class="case-section-label">01 — CONTEXT</div><h2>Project overview.</h2><p id="caseOverviewText"></p></section>
+<section class="case-section" id="caseFacts"><div class="case-section-label">PROJECT FACTS</div><h2>At a glance.</h2><dl class="case-facts-grid" id="caseFactsList"></dl></section>
+<section class="case-section case-impact-section" id="caseProblem" hidden><div class="case-section-label">01 — THE PROBLEM</div><h2>The business challenge.</h2><div id="caseProblemText" class="case-description"></div><div id="caseObjectivesWrap" class="case-supporting-copy" hidden><h3>Project objectives</h3><div id="caseObjectivesText" class="case-description"></div></div></section>
+<section class="case-section case-impact-section" id="caseApproach" hidden><div class="case-section-label">02 — MY APPROACH</div><h2>How I approached it.</h2><div id="caseApproachText" class="case-description"></div><div id="caseRoleWrap" class="case-supporting-copy" hidden><h3>My contribution</h3><div id="caseRoleText" class="case-description"></div></div><div id="caseDataWrap" class="case-supporting-copy" hidden><h3>Data and sources</h3><div id="caseDataText" class="case-description"></div></div></section>
+<section class="case-section case-impact-section" id="caseSolution" hidden><div class="case-section-label">03 — THE SOLUTION</div><h2>What I delivered.</h2><div id="caseSolutionText" class="case-description"></div></section>
+<section class="case-section case-impact-section" id="caseImpact" hidden><div class="case-section-label">04 — PROJECT IMPACT</div><h2>Results and outcomes.</h2><div id="caseImpactText" class="case-description"></div><p class="case-evidence-context">Outcomes are confirmed by the portfolio owner; no independent third-party verification is implied.</p></section>
+<section class="case-section case-impact-section" id="caseEvidence" hidden><div class="case-section-label">05 — PROJECT EVIDENCE</div><h2>See the supporting work.</h2><div id="caseEvidenceText" class="case-description"></div><div class="case-links" id="caseLinks"></div></section>
+<section class="case-section" id="caseMediaGallery" hidden><div class="case-section-label">VISUAL EVIDENCE</div><h2>Project gallery.</h2><div class="case-media-gallery" id="caseMediaGalleryList"></div></section>
+<section class="case-section" id="caseNarrative" hidden><div class="case-section-label">ADDITIONAL CONTEXT</div><h2>Full project narrative.</h2><div id="caseDescription" class="case-description"></div></section>
+<section class="case-section case-impact-section" id="caseLearnings" hidden><div class="case-section-label">REFLECTION</div><h2>Limitations and learnings.</h2><div id="caseLimitationsWrap" class="case-supporting-copy" hidden><h3>Limitations</h3><div id="caseLimitationsText" class="case-description"></div></div><div id="caseLearningsWrap" class="case-supporting-copy" hidden><h3>What I learned</h3><div id="caseLearningsText" class="case-description"></div></div></section>
+<section class="case-section" id="caseTestimonial" hidden><div class="case-section-label">CLIENT PERSPECTIVE</div><h2>What the client says.</h2><p id="caseReviewEmpty" class="case-empty">No client testimonial has been published for this project yet.</p><blockquote class="case-review-card" id="caseReviewCard" hidden><span aria-hidden="true" class="case-quote-mark">“</span><p id="caseReviewText"></p><footer><span class="case-review-avatar" id="caseReviewAvatar" aria-hidden="true"></span><span><strong id="caseReviewAuthor"></strong><small id="caseReviewAttribution"></small></span></footer></blockquote></section>
+<section class="case-section visitor-reviews" id="visitorReviews" aria-labelledby="visitorReviewsHeading">
+<div class="case-section-label">COMMUNITY FEEDBACK</div><h2 id="visitorReviewsHeading">Rate this project.</h2>
+<p class="visitor-intro">Read approved visitor feedback, or rate this project and share your perspective. Reviews describe visitors’ opinions, not independently verified business results.</p>
+<div class="visitor-summary"><div class="visitor-score"><strong id="visitorAverage">—</strong><span id="visitorSummaryStars" aria-label="No ratings yet">☆☆☆☆☆</span><small id="visitorCount">No visitor ratings yet</small></div><div id="visitorDistribution" class="visitor-distribution" aria-label="Rating distribution"></div></div>
+<form id="visitorReviewForm" class="visitor-review-form" novalidate>
+<div class="visitor-form-intro"><span class="visitor-form-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 11.5h7m-7 3h4"/></svg></span><div><h3>Share your experience</h3><p class="visitor-hint">What worked well in this project, and what could be clearer? Reviews require administrator approval before publication.</p></div></div>
+<fieldset class="visitor-stars-field"><legend>Overall rating <span aria-hidden="true">*</span></legend><p class="visitor-field-help">Choose 1 to 5 stars.</p><div class="visitor-star-input" id="visitorStarInput" role="radiogroup" aria-label="Your rating from one to five stars"><label><input type="radio" name="rating" value="1" required><span aria-hidden="true">★</span><span class="sr-only">1 star</span></label><label><input type="radio" name="rating" value="2" required><span aria-hidden="true">★</span><span class="sr-only">2 stars</span></label><label><input type="radio" name="rating" value="3" required><span aria-hidden="true">★</span><span class="sr-only">3 stars</span></label><label><input type="radio" name="rating" value="4" required><span aria-hidden="true">★</span><span class="sr-only">4 stars</span></label><label><input type="radio" name="rating" value="5" required><span aria-hidden="true">★</span><span class="sr-only">5 stars</span></label></div></fieldset>
+<div class="visitor-form-grid"><label><span>Display name <span aria-hidden="true">*</span></span><input name="reviewer_name" autocomplete="name" minlength="2" maxlength="80" required placeholder="Your name" aria-describedby="reviewNameHelp"><small id="reviewNameHelp" class="visitor-field-help">Shown with your approved review.</small></label><label><span>Email address <span aria-hidden="true">*</span></span><input name="reviewer_email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" aria-describedby="reviewEmailHelp"><small id="reviewEmailHelp" class="visitor-field-help">Used for moderation and kept private.</small></label></div>
+<label><span>Review title <span class="visitor-optional">(optional)</span></span><input name="title" maxlength="120" placeholder="A quick summary"></label>
+<label><span>Your feedback <span aria-hidden="true">*</span></span><textarea name="body" required minlength="20" maxlength="1000" rows="5" aria-describedby="reviewBodyHelp" placeholder="What did you find useful or interesting?"></textarea><small id="reviewBodyHelp" class="visitor-field-help">20–1,000 characters. Keep feedback focused on the project.</small></label>
+<div class="visitor-trap" aria-hidden="true"><label>Leave this field blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="visitor-form-footer"><span id="visitorFormStatus" role="status" aria-live="polite"></span><button type="submit" class="visitor-submit">Submit review <span aria-hidden="true">↗</span></button></div></form>
+<div class="visitor-list-header"><h3>Visitor reviews</h3><label>Sort <select id="visitorSort"><option value="newest">Most recent</option><option value="highest">Highest rated</option><option value="lowest">Lowest rated</option></select></label></div>
+<p id="visitorReviewsStatus" class="visitor-hint" role="status" aria-live="polite">Loading visitor reviews…</p><div id="visitorReviewList" class="visitor-review-list"></div><button type="button" id="visitorMore" class="visitor-more" hidden>Load more reviews</button>
+</section>
+<section class="case-section" id="casePromptSection" hidden><div class="case-section-label">BEHIND THE BUILD</div><h2>Project prompt.</h2><p>Instructions used in creating this project.</p><details class="case-prompt-drawer"><summary>View project prompt</summary><pre><code id="casePromptText"></code></pre></details><button type="button" class="case-action case-action-outline" id="caseCopyPrompt">Copy prompt</button><span id="caseCopyStatus" role="status" aria-live="polite"></span></section>
+<section class="case-section" id="caseStack" hidden><div class="case-section-label">TECHNOLOGY</div><h2>Tools used.</h2><div class="case-tech-list" id="caseTools"></div></section></div></div>
+<section class="case-next" id="caseRelated"><span>CONTINUE EXPLORING</span><h2>More work, more perspective.</h2><div id="caseRelatedList"></div></section>
+</div>
+<section class="case-not-found" id="caseNotFound" hidden><span>CASE STUDY</span><h1>Project not found.</h1><p>This project is not available in the published portfolio. It may have been unpublished or the link may be incorrect.</p><a class="case-action case-action-primary" href="index.html#projects">Explore available projects ↗</a></section>
+</main><footer class="case-footer"><a href="index.html">Portfolio home</a><span>Data analytics • Dashboard design • Business intelligence</span><a href="index.html#contact">Let's talk ↗</a></footer>
+<script src="ui-enhancements.js?v=65d77deede98" defer></script><script src="owner-palette.js?v=2691ad9ab23a" defer></script><script src="portfolio-publishing.js?v=9a23d3d22210" defer></script>
+<script src="portfolio-live-refresh.js?v=43f5a3361ae2" defer></script>
+<script defer src="portfolio-page-identity.js?v=ac8e6017451c"></script>
+<script src="portfolio-case-study-fields.js?v=266a6af2588f" defer></script><script src="project-narrative-format.js?v=73e8aabc278e" defer></script><script src="case-study.js?v=case-image-only" defer></script><script src="visitor-reviews.js?v=478c16096a3a" defer></script>
+
+<script src="portfolio-motion.js?v=8089df2a5b8c" defer onerror="const reveal=()=>{document.documentElement.classList.add('public-nav-ready','page-ready');document.querySelector('.site-load-indicator')?.remove();};(window.PortfolioSitePalette?.ready || Promise.resolve()).then(reveal,reveal);"></script>
+  <script src="premium-icons-v12.js?v=1e3a8328d78a" defer></script>
+</body></html>

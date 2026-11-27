@@ -1,0 +1,43 @@
+name: Browser smoke tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --include=dev --no-audit --no-fund
+      - run: npm run build
+      - name: Install browser test runner (CI only)
+        run: npm install --no-save --package-lock=false @playwright/test@1.58.2 terser@5.44.1
+      - run: npx playwright install --with-deps chromium
+      - name: Minify generated first-party JS
+        run: |
+          npm run minify:js
+          node scripts/check-js-minification-report.mjs
+          npm run version:assets
+          npm run check:assets
+      - name: Serve static site and test
+        run: |
+          python3 -m http.server 4173 --directory public >/tmp/portfolio-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node -e 'const u="http://127.0.0.1:4173/"; (async()=>{for(let i=0;i<30;i++){try{const r=await fetch(u);if(r.ok)process.exit(0)}catch{}await new Promise(r=>setTimeout(r,250))}process.exit(1)})()'
+          npx playwright test browser-tests/smoke.spec.cjs --reporter=line
+      - name: Upload minification audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: js-minification-audit
+          path: reports/js-minification.json
+          if-no-files-found: ignore

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const css=fs.readFileSync('styles/shared/portfolio-v58-34-colour-refinement.css','utf8');
+const canonical=fs.readFileSync('styles/shared/admin-canonical-design.css','utf8');
+const manifest=JSON.parse(fs.readFileSync('styles/manifest.json','utf8'));
+const owner=fs.readFileSync('public/owner.html','utf8');
+test('V58.34 follows V58.33 and remains owner-only',()=>{assert.ok(canonical.indexOf(css.trim())>canonical.indexOf(fs.readFileSync('styles/shared/portfolio-v58-33-responsive.css','utf8').trim()),'V58.34 rules follow V58.33 in canonical CSS');assert.ok(manifest.bundle_layers['portfolio-owner.css'].includes('admin-theme-studio-current.css'));assert.match(css,/html\.owner-admin-page/)});
+test('all Studio pages use the same semantic indigo accent',()=>{assert.match(css,/--page-accent:var\(--ad-accent/);assert.doesNotMatch(css,/data-page=/);assert.match(css,/--page-tint:color-mix/);});
+test('primary save uses the mode-aware action color with disabled and busy states',()=>{assert.match(css,/background:var\(--ad-accent/);assert.match(css,/color:var\(--ad-on-accent/);assert.match(css,/:disabled/);assert.match(css,/aria-busy/)});
+test('existing admin forms and navigation remain',()=>{for(const id of ['skillsEditorForm','profileForm','adminSectionSearch','adminNavigationRail'])assert.ok(owner.includes(`id="${id}"`))});

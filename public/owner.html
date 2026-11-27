@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en" class="owner-admin-page" data-studio-startup="pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Studio | Owner Sign In</title>
+
+  <script>/* Set private workspace appearance before first paint to avoid a light/dark flash. */
+  try { document.documentElement.dataset.adminMode = localStorage.getItem('portfolio-admin-appearance-v55') === 'light' ? 'light' : 'dark'; }
+  catch (_) { document.documentElement.dataset.adminMode = 'dark'; }
+  </script>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#0d080c" />
+  <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='orange';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=60c0d90e2c6b" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
+  <script src="portfolio-branding.js?v=f8493116b0f1"></script>
+  <script src="admin-startup.js?v=de71bd541b9b" onerror="document.documentElement.dataset.studioStartup='failed';document.addEventListener('DOMContentLoaded',()=>{document.getElementById('studioStartupMessage').textContent='Studio could not finish loading. Check your connection and reload.';},{once:true});"></script>
+  <link id="themeFavicon" rel="icon" href="assets/portfolio-mark-orange.svg" type="image/svg+xml" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="portfolio-owner.css?v=admin-insets-20261123" />
+
+<link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
+<link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
+
+<link rel="stylesheet" href="premium-five-themes.css?v=responsive-scroll" data-premium-five-themes>
+  <style>
+    html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) {
+      background: var(--v24-auth-bg) !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) > .owner-shell {
+      width: min(100% - 40px, 1080px) !important;
+      max-width: none !important;
+      min-height: 100svh !important;
+      padding: clamp(16px, 4vh, 48px) 0 !important;
+      background: transparent !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel.auth-panel:not(.hidden) {
+      display: grid !important;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 28px !important;
+      background: var(--v24-auth-surface) !important;
+      box-shadow: 0 26px 80px rgb(0 0 0 / .18) !important;
+    }
+    #authPanel .signin-cover {
+      position: relative;
+      display: grid;
+      align-items: end;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(30px, 5vw, 62px);
+      background: radial-gradient(ellipse at 70% 16%, #69351f, transparent 68%), #18171a;
+      color: #fff;
+    }
+    #authPanel .signin-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(#000 10%, transparent 90%);
+    }
+    #authPanel .signin-cover-mark {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      width: min(62%, 260px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      padding: 17%;
+      box-sizing: content-box;
+      max-width: 145px;
+      border: 1px solid #ffffff33;
+      border-radius: 28%;
+      background: radial-gradient(circle, #ff84201c, transparent 72%);
+    }
+    #authPanel .signin-cover-mark img,
+    #authPanel .owner-login-mark > [data-brand-logo] {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    #authPanel .signin-cover-mark > img[hidden],
+    #authPanel .signin-cover-mark.has-custom-logo > [data-brand-fallback],
+    #authPanel .owner-login-mark > img[hidden] { display: none !important; }
+    #authPanel .signin-cover-title {
+      position: relative;
+      margin: 0;
+      color: #fff;
+      font: 650 clamp(2.6rem, 5vw, 4.4rem)/.96 "Space Grotesk", Inter, sans-serif;
+      letter-spacing: -.065em;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content {
+      min-width: 0;
+      padding: clamp(30px, 5vw, 62px) !important;
+      background: var(--v24-auth-surface) !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content::before,
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content-heading::before {
+      content: none !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-brand {
+      margin-bottom: clamp(20px, 4vh, 34px) !important;
+      padding-bottom: 16px !important;
+    }
+    #authPanel .auth-password-heading { flex-wrap: wrap; gap: 2px 10px; }
+    #authPanel .auth-field-wrap input { min-width: 0; font-size: 16px !important; }
+    #authPanel :is(#togglePassword,#requestPasswordReset) { min-height: 44px; }
+    #authPanel #authMessage { overflow-wrap: anywhere; }
+    #authPanel #authMessage:empty { display: none; }
+    @media (max-width: 760px) {
+      html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) > .owner-shell {
+        width: min(100% - 24px, 520px) !important;
+      }
+      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel.auth-panel:not(.hidden) {
+        grid-template-columns: minmax(0, 1fr) !important;
+        border-radius: 22px !important;
+      }
+      #authPanel .signin-cover { display: none; }
+      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content {
+        padding: clamp(16px, 5vw, 34px) !important;
+      }
+    }
+  </style>
+</head>
+<body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
+  <a class="skip-link" href="#adminMain">Skip to page content</a>
+  <main class="owner-shell" id="adminMain" tabindex="-1">
+    <section id="authPanel" class="auth-panel owner-panel" aria-labelledby="loginTitle">
+      <div class="signin-cover" aria-hidden="true">
+        <div class="signin-cover-mark">
+          <img data-brand-fallback src="assets/portfolio-mark-orange.svg" width="144" height="144" alt="" />
+          <img data-brand-logo hidden width="144" height="144" alt="" decoding="async" />
+        </div>
+        <p class="signin-cover-title">Portfolio<br>Studio<span>.</span></p>
+      </div>
+      <div class="auth-content">
+        <div class="auth-brand">
+          <div class="owner-login-mark" aria-hidden="true"><span class="brand-initials" data-brand-fallback>IJ<span class="brand-period">.</span></span><img data-brand-logo alt="" hidden decoding="async" /></div>
+          <div class="auth-brand-wordmark"><strong>IDOWU JOSHUA</strong><span>PORTFOLIO STUDIO</span></div>
+        </div>
+        <div class="auth-content-heading">
+          <h1 id="loginTitle">Sign in<span class="auth-title-period">.</span></h1>
+          <p>Manage your portfolio, review drafts, and update your published work.</p>
+        </div>
+        <form id="loginForm" class="owner-form compact-form" aria-describedby="loginFormHelp">
+          <label for="loginEmail"><span>Email address</span></label>
+          <div class="auth-field-wrap"><span class="auth-field-icon" aria-hidden="true">@</span><input id="loginEmail" name="email" type="email" value="esoterikjoshua@gmail.com" autocomplete="username" autocapitalize="none" spellcheck="false" readonly aria-label="Studio owner email address" /></div>
+          <div class="auth-password-heading"><label for="loginPassword">Password</label><button type="button" class="owner-forgot" id="requestPasswordReset">Forgot password?</button></div>
+          <span class="password-field auth-field-wrap"><span class="auth-field-icon" aria-hidden="true">◇</span><input id="loginPassword" name="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Enter your password" /><button type="button" id="togglePassword" class="password-toggle" aria-controls="loginPassword" aria-pressed="false" aria-label="Show password">Show</button></span>
+          <button type="submit" id="ownerSignIn" class="btn btn-primary"><span>Sign in to Studio</span><span aria-hidden="true">↗</span></button>
+          <p id="loginFormHelp" class="auth-form-help">Use your existing portfolio owner credentials.</p>
+        </form>
+        <p id="authMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="owner-login-note"><span><span class="auth-lock" aria-hidden="true">◇</span> Private owner workspace</span><a href="/" target="_self">View public portfolio <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="owner-panel admin-panel hidden" aria-labelledby="adminTitle">
+      <div class="admin-top">
+        <div>
+          <span class="eyebrow">PRIVATE CONTENT WORKSPACE · ADMIN</span>
+          <h1 id="adminTitle">Portfolio Studio</h1>
+          <p>Edit your portfolio and manage publishing.</p>
+        </div>
+        <div class="admin-top-actions admin-toolbar-v5830">
+          <button type="button" id="adminModeIcon" class="admin-mode-icon" data-mode="dark" aria-label="Switch admin to light mode" title="Switch admin appearance"><span class="admin-mode-glyph" aria-hidden="true"><svg class="admin-toolbar-icon admin-toolbar-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="admin-toolbar-icon admin-toolbar-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg></span></button>
+          <div class="admin-appearance-editor" aria-label="Published website appearance">
+            <div class="admin-appearance-description" aria-hidden="true"><span class="admin-appearance-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8c-.6-.7-.2-1.7.7-1.7h1.8A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="17.5" cy="11" r=".8"/></svg></span><strong>Website theme</strong><small>Published website colours</small></div>
+            <div class="admin-appearance-controls"><div id="adminAppearanceSlot">
+              <div class="palette-picker" data-palette-picker>
+      <button class="palette-toggle" type="button" data-palette-toggle aria-expanded="false" aria-controls="ownerPaletteMenu" aria-label="Open Theme Studio for public website" title="Manage public website colours"><span class="palette-toggle-icon" aria-hidden="true"><svg class="admin-toolbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17h1.1a2.1 2.1 0 0 0 1.5-3.6 1.5 1.5 0 0 1 1.1-2.6h1.1a3.7 3.7 0 0 0 3.7-3.7A8.5 8.5 0 0 0 12 3.5Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="15" cy="8" r=".8"/><circle cx="17.5" cy="11.5" r=".8"/></svg></span><span class="palette-toggle-label sr-only">Theme Studio</span><span class="studio-palette-current sr-only" data-palette-current>Signature Orange</span><span class="studio-appearance-chevron sr-only" aria-hidden="true">⌄</span></button>
+      <div class="admin-palette-backdrop" data-palette-backdrop hidden></div>
+      <div class="palette-menu" id="ownerPaletteMenu" data-palette-menu role="dialog" aria-modal="false" aria-labelledby="studioAppearanceTitle" hidden>
+        <div class="studio-appearance-sheet-head"><div><h2 id="studioAppearanceTitle">Website theme</h2><p>Choose a palette, preview it in light or dark mode, then publish.</p></div><button type="button" class="studio-appearance-close" id="studioAppearanceClose" aria-label="Close appearance panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <div class="studio-appearance-scroll">
+        <div class="studio-theme-workspace"><div class="studio-theme-controls"><div class="studio-mode-section"><div class="studio-appearance-group-title" id="v55ModeTitle">Default appearance <span class="studio-section-note">Public website only</span></div><div class="admin-default-modes" role="group" aria-labelledby="v55ModeTitle"><button type="button" data-site-mode-choice="light" aria-pressed="false"><span class="studio-mode-icon" aria-hidden="true">☀</span><span>Light</span></button><button type="button" data-site-mode-choice="dark" aria-pressed="false"><span class="studio-mode-icon" aria-hidden="true">☾</span><span>Dark</span></button></div></div>
+        <div class="studio-appearance-group-title studio-palette-heading" id="studioPaletteChoicesTitle">Choose a palette</div>
+        <div class="studio-palette-choice-grid" role="radiogroup" aria-labelledby="studioPaletteChoicesTitle">
+        <button class="palette-choice" type="button" data-palette-choice="orange" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="orange" aria-hidden="true"><i class="studio-swatch-window"><i></i><i></i><i></i></i><i class="studio-swatch-hero"></i><i class="studio-swatch-action"></i></span><span><strong>Signature Orange</strong><small>Bold orange · black · white</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="blue" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="blue" aria-hidden="true"><i class="studio-swatch-window"><i></i><i></i><i></i></i><i class="studio-swatch-hero"></i><i class="studio-swatch-action"></i></span><span><strong>Executive Blue</strong><small>Professional blue · midnight · white</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="mint" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="mint" aria-hidden="true"><i class="studio-swatch-window"><i></i><i></i><i></i></i><i class="studio-swatch-hero"></i><i class="studio-swatch-action"></i></span><span><strong>Emerald Professional</strong><small>Refined emerald · deep green · white</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="galactic" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="galactic" aria-hidden="true"><i class="studio-swatch-window"><i></i><i></i><i></i></i><i class="studio-swatch-hero"></i><i class="studio-swatch-action"></i></span><span><strong>Royal Plum</strong><small>Elegant plum · charcoal · white</small></span></button>
+        <button class="palette-choice" type="button" data-palette-choice="monochrome" role="radio" aria-checked="false"><span class="palette-swatch" data-swatch="monochrome" aria-hidden="true"><i class="studio-swatch-window"><i></i><i></i><i></i></i><i class="studio-swatch-hero"></i><i class="studio-swatch-action"></i></span><span><strong>Classic Black</strong><small>Original monochrome theme · retained</small></span></button>
+        
+      
+        </div>
+</div><section class="v55-theme-preview" aria-label="Portfolio theme preview"><div class="v55-theme-preview-title">LIVE PREVIEW <span id="v55PreviewPalette">Signature Orange</span></div><div class="v55-preview-frame"><div class="v55-preview-nav"><span>PORTFOLIO</span><span>ABOUT &nbsp; WORK</span></div><div class="v55-preview-content"><strong>Build with clarity.</strong><span>Thoughtful work, measurable impact.</span><span class="v55-preview-cta">Explore projects →</span></div></div></section></div>
+<details class="studio-customize-theme">
+  <summary>Customize selected theme</summary>
+  <div class="studio-customize-content">
+    <div class="studio-quick-colours">
+    <label for="studioSwatchRole">Apply a swatch to</label>
+    <select id="studioSwatchRole"><option value="primary">Primary actions</option><option value="brand">Brand</option><option value="secondary">Secondary accents</option><option value="background">Page background</option><option value="surface">Cards and panels</option><option value="text">Text</option></select>
+    <div class="studio-colour-swatches" role="group" aria-label="Preset colours"><button type="button" data-studio-swatch="#FFD600" aria-label="Yellow #FFD600" title="Yellow #FFD600" aria-pressed="false"><span style="background:#FFD600" aria-hidden="true"></span><small>Yellow</small></button><button type="button" data-studio-swatch="#F5B700" aria-label="Gold #F5B700" title="Gold #F5B700" aria-pressed="false"><span style="background:#F5B700" aria-hidden="true"></span><small>Gold</small></button><button type="button" data-studio-swatch="#F97316" aria-label="Orange #F97316" title="Orange #F97316" aria-pressed="false"><span style="background:#F97316" aria-hidden="true"></span><small>Orange</small></button><button type="button" data-studio-swatch="#F87171" aria-label="Coral #F87171" title="Coral #F87171" aria-pressed="false"><span style="background:#F87171" aria-hidden="true"></span><small>Coral</small></button><button type="button" data-studio-swatch="#DC2626" aria-label="Red #DC2626" title="Red #DC2626" aria-pressed="false"><span style="background:#DC2626" aria-hidden="true"></span><small>Red</small></button><button type="button" data-studio-swatch="#DB2777" aria-label="Rose #DB2777" title="Rose #DB2777" aria-pressed="false"><span style="background:#DB2777" aria-hidden="true"></span><small>Rose</small></button><button type="button" data-studio-swatch="#F472B6" aria-label="Pink #F472B6" title="Pink #F472B6" aria-pressed="false"><span style="background:#F472B6" aria-hidden="true"></span><small>Pink</small></button><button type="button" data-studio-swatch="#7C3AED" aria-label="Purple #7C3AED" title="Purple #7C3AED" aria-pressed="false"><span style="background:#7C3AED" aria-hidden="true"></span><small>Purple</small></button><button type="button" data-studio-swatch="#4F46E5" aria-label="Indigo #4F46E5" title="Indigo #4F46E5" aria-pressed="false"><span style="background:#4F46E5" aria-hidden="true"></span><small>Indigo</small></button><button type="button" data-studio-swatch="#2563EB" aria-label="Blue #2563EB" title="Blue #2563EB" aria-pressed="false"><span style="background:#2563EB" aria-hidden="true"></span><small>Blue</small></button><button type="button" data-studio-swatch="#38BDF8" aria-label="Sky blue #38BDF8" title="Sky blue #38BDF8" aria-pressed="false"><span style="background:#38BDF8" aria-hidden="true"></span><small>Sky blue</small></button><button type="button" data-studio-swatch="#0D9488" aria-label="Teal #0D9488" title="Teal #0D9488" aria-pressed="false"><span style="background:#0D9488" aria-hidden="true"></span><small>Teal</small></button><button type="button" data-studio-swatch="#16A34A" aria-label="Green #16A34A" title="Green #16A34A" aria-pressed="false"><span style="background:#16A34A" aria-hidden="true"></span><small>Green</small></button><button type="button" data-studio-swatch="#84CC16" aria-label="Lime #84CC16" title="Lime #84CC16" aria-pressed="false"><span style="background:#84CC16" aria-hidden="true"></span><small>Lime</small></button><button type="button" data-studio-swatch="#FFF3D6" aria-label="Cream #FFF3D6" title="Cream #FFF3D6" aria-pressed="false"><span style="background:#FFF3D6" aria-hidden="true"></span><small>Cream</small></button><button type="button" data-studio-swatch="#FFFFFF" aria-label="White #FFFFFF" title="White #FFFFFF" aria-pressed="false"><span style="background:#FFFFFF" aria-hidden="true"></span><small>White</small></button><button type="button" data-studio-swatch="#64748B" aria-label="Slate #64748B" title="Slate #64748B" aria-pressed="false"><span style="background:#64748B" aria-hidden="true"></span><small>Slate</small></button><button type="button" data-studio-swatch="#1E293B" aria-label="Charcoal #1E293B" title="Charcoal #1E293B" aria-pressed="false"><span style="background:#1E293B" aria-hidden="true"></span><small>Charcoal</small></button><button type="button" data-studio-swatch="#000000" aria-label="Black #000000" title="Black #000000" aria-pressed="false"><span style="background:#000000" aria-hidden="true"></span><small>Black</small></button><button type="button" data-studio-swatch="#92400E" aria-label="Brown #92400E" title="Brown #92400E" aria-pressed="false"><span style="background:#92400E" aria-hidden="true"></span><small>Brown</small></button></div>
+  </div>
+    <fieldset class="studio-role-colours">
+  <legend>Shared colours</legend>
+  <p>These apply in light and dark mode.</p>
+  <div class="studio-colour-fields"><label><span>Brand<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="brand"></label><label><span>Primary actions<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="primary"></label><label><span>Secondary accents<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="secondary"></label></div>
+</fieldset>
+    <fieldset class="studio-role-colours">
+  <legend>Mode-specific colours</legend>
+  <p>Switch between Light and Dark above to edit each mode.</p>
+  <div class="studio-colour-fields"><label><span>Page background<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="background"></label><label><span>Cards and panels<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="surface"></label><label><span>Text<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="text"></label></div>
+</fieldset>
+    <div class="studio-customize-footer"><button type="button" id="studioRestoreTheme">Restore theme defaults</button></div>
+  </div>
+</details>
+        <div class="v5837-studio-actions"><span id="studioDraftStatus" role="status" aria-live="polite">Current published theme</span><div class="v5837-studio-action-buttons"><button type="button" id="studioResetDraft" class="v5837-studio-reset">Reset preview</button><button type="button" id="studioApplyTheme" class="v5837-studio-apply" disabled>Apply Theme</button></div></div><p class="studio-appearance-help" tabindex="0">Preview changes here, then select Apply Theme to publish. Use the sun or moon button in the admin header to change your private workspace appearance.</p>
+        </div>
+</div>
+              </div>
+              </div></div>
+            <span class="admin-appearance-status" id="adminAppearanceStatus" role="status" aria-live="polite"></span>
+          </div>
+          <a href="/" target="_self" data-public-preview class="btn btn-secondary admin-view-site" aria-label="View public site" title="View public site"><svg class="admin-toolbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg><span class="sr-only">View Site</span></a>
+          <button id="logoutBtn" class="btn btn-secondary admin-sign-out" type="button" aria-label="Sign out of Portfolio Studio" title="Sign out of Portfolio Studio"><svg class="admin-toolbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="m14 8 4 4-4 4m4-4H9"/></svg><span class="admin-sign-out-label sr-only">Sign Out</span></button>
+        </div>
+      </div>
+
+      <button class="admin-mobile-nav-toggle" id="adminMobileNavToggle" type="button" aria-expanded="false" aria-controls="adminNavigationRail" aria-haspopup="dialog"><span class="admin-mobile-nav-symbol" aria-hidden="true">☰</span><span class="admin-mobile-nav-copy"><strong>Sections</strong><small id="adminMobileCurrent">Dashboard</small></span><span class="admin-mobile-chevron" aria-hidden="true">⌄</span></button>
+      <div class="admin-mobile-nav-backdrop" id="adminMobileNavBackdrop" hidden></div>
+      <aside class="admin-navigation-rail" id="adminNavigationRail" aria-label="Admin navigation">
+        <div class="admin-mobile-drawer-header"><div><strong>Navigate Studio</strong><small>Find a section to edit</small></div><button type="button" class="admin-mobile-nav-close" id="adminMobileNavClose" aria-label="Close sections">✕</button></div>
+        <div class="admin-rail-brand"><span class="admin-rail-mark" aria-hidden="true">◈</span><div><strong>Workspace</strong><small>Manage your portfolio</small></div></div>
+        <div class="admin-rail-caption">NAVIGATION</div>
+      <div class="admin-workspace-tools" aria-label="Dashboard shortcuts">
+        <div class="admin-workspace-search"><span aria-hidden="true">⌕</span><label class="sr-only" for="adminSectionSearch">Find a dashboard section</label><input id="adminSectionSearch" type="search" placeholder="Search sections…" autocomplete="off" aria-describedby="adminSearchHint"><kbd>/</kbd></div>
+        <span id="adminSearchHint" class="admin-search-hint">Find a section · / or Ctrl+K</span><span id="adminSearchEmpty" class="admin-search-empty" role="status" hidden>No matching section</span>
+      </div>
+      <div class="admin-current-location" aria-live="polite"><span class="admin-location-dot"></span><span id="adminCurrentSection">Overview</span><span class="admin-location-helper">· Website workspace</span></div>
+      <div class="admin-nav-scroll" id="adminNavScroll"><div class="tab-row" id="adminTabList" role="tablist" aria-label="Portfolio management sections" aria-orientation="vertical">
+        <span class="admin-nav-group-label" role="presentation">WORKSPACE</span>
+        <button class="tab-btn active" id="tab-overview" type="button" aria-description="Workspace health and recent edits" data-public-target="dashboard" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0" data-tab="overview"><span class="admin-nav-icon" aria-hidden="true">▦</span><span class="tab-label">Dashboard</span></button>
+        <span class="admin-nav-group-label" role="presentation">PUBLIC PAGES</span>
+        <button class="tab-btn" id="tab-homepage" type="button" aria-description="Hero, featured project and quick stats" data-public-target="#home" role="tab" aria-selected="false" aria-controls="panel-homepage" tabindex="-1" data-tab="homepage"><span class="admin-nav-icon" aria-hidden="true">⌂</span><span class="tab-label">Homepage</span></button>
+        <button class="tab-btn" id="tab-services" type="button" aria-description="Edit the four cards in What I Do" data-public-target="#what-i-do" role="tab" aria-selected="false" aria-controls="panel-services" tabindex="-1" data-tab="services"><span class="admin-nav-icon" aria-hidden="true">✳</span><span class="tab-label">What I Do</span></button>
+        <button class="tab-btn" id="tab-about" type="button" aria-description="Biography and professional story" data-public-target="#about" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" data-tab="about"><span class="admin-nav-icon" aria-hidden="true">✧</span><span class="tab-label">About Me</span></button>
+        <button class="tab-btn" id="tab-skills" type="button" aria-description="Public toolbox and capabilities" data-public-target="#capabilities" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span class="admin-nav-icon" aria-hidden="true">◈</span><span class="tab-label">Tools & Skills</span></button>
+        <button class="tab-btn" id="tab-profile" type="button" aria-description="Public identity, contact and profile photo" data-public-target="#contact" role="tab" aria-selected="false" aria-controls="panel-profile" tabindex="-1" data-tab="profile"><span class="admin-nav-icon" aria-hidden="true">♙</span><span class="tab-label">Identity & Contact</span></button>
+        <button class="tab-btn" id="tab-headings" type="button" aria-description="Labels and microcopy throughout the site" data-public-target="all" role="tab" aria-selected="false" aria-controls="panel-headings" tabindex="-1" data-tab="headings"><span class="admin-nav-icon" aria-hidden="true">☷</span><span class="tab-label">Page Headings</span></button>
+        <span class="admin-nav-group-label" role="presentation">PROJECT LIBRARY</span>
+        <button class="tab-btn" type="button" aria-description="Create and edit case studies" data-public-target="#projects" id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1" data-tab="project"><span class="admin-nav-icon" aria-hidden="true">＋</span><span class="tab-label">Add &amp; Edit Projects</span></button>
+        <button class="tab-btn" id="tab-manage" type="button" aria-description="Publish, edit and archive project cards" data-public-target="#projects" role="tab" aria-selected="false" aria-controls="panel-manage" tabindex="-1" data-tab="manage"><span class="admin-nav-icon" aria-hidden="true">▤</span><span class="tab-label">Published Projects</span></button>
+        <button class="tab-btn" id="tab-reviews" type="button" aria-description="Moderate feedback on published projects" data-public-target="#projects" role="tab" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" data-tab="reviews"><span class="admin-nav-icon" aria-hidden="true">★</span><span class="tab-label">Visitor Reviews</span><span id="reviewPendingBadge" class="review-pending-badge" hidden></span></button>
+        <span class="admin-nav-group-label" role="presentation">MEDIA</span>
+        <button id="youtubeTab" class="tab-btn" type="button" aria-description="Edit videos on your public YouTube gallery" data-public-target="#youtube" role="tab" aria-selected="false" aria-controls="panel-youtube" tabindex="-1" data-tab="youtube"><span class="admin-nav-icon" aria-hidden="true">▷</span><span class="tab-label">YouTube Gallery</span></button>
+        <span class="admin-nav-group-label" role="presentation">SETTINGS</span>
+        <button class="tab-btn" id="tab-settings" type="button" aria-description="Appearance and deployment diagnostics" data-public-target="all" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" data-tab="settings"><span class="admin-nav-icon" aria-hidden="true">⚙</span><span class="tab-label">Site Settings</span></button>
+      </div>
+      <div class="admin-rail-footer"><span class="admin-rail-footer-dot" aria-hidden="true"></span> Owner workspace</div></div>
+      </aside>
+
+      <section class="tab-page active dashboard-overview" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" data-page="overview">
+        <header class="admin-section-heading admin-overview-head">
+          <span class="eyebrow">PORTFOLIO MANAGEMENT</span>
+          <h2>Dashboard overview</h2>
+          <p>Your portfolio at a glance.</p>
+        </header>
+        <div class="dashboard-actions" role="group" aria-label="Dashboard actions">
+          <button type="button" class="btn btn-primary" data-admin-go="project">New project</button>
+          <button type="button" class="btn btn-secondary" id="studioNewSkill">New skill</button>
+        </div>
+        <div class="studio-kpi-grid" aria-label="Portfolio metrics">
+          <article class="studio-kpi"><span class="studio-kpi-icon" data-dashboard-icon="manage" aria-hidden="true"></span><span class="metric-label">Total projects</span><strong id="overviewAllProjects" class="metric-value" aria-live="polite">Loading</strong></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" data-dashboard-icon="skills" aria-hidden="true"></span><span class="metric-label">Active skills</span><strong id="overviewActiveSkills" class="metric-value" aria-live="polite">Loading</strong></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" data-dashboard-icon="homepage" aria-hidden="true"></span><span class="metric-label">Homepage case study</span><strong class="metric-value" id="overviewCaseStudyStatus" aria-live="polite">Loading…</strong><small id="overviewCaseStudyLabel">Checking the published project selection</small></article>
+          <article class="studio-kpi"><span class="studio-kpi-icon" data-dashboard-icon="reviews" aria-hidden="true"></span><span class="metric-label">Pending reviews</span><strong id="overviewPendingReviews" class="metric-value" aria-live="polite">Loading</strong></article>
+        </div>
+        <div class="dashboard-work-grid">
+          <section class="dashboard-recent" aria-labelledby="dashboardRecentHeading">
+            <div class="dashboard-section-heading">
+              <h3 id="dashboardRecentHeading">Recent projects</h3>
+              <button class="btn btn-secondary" type="button" data-admin-go="manage">Project library</button>
+            </div>
+            <div id="overviewRecentProjects" class="admin-recent-projects" aria-live="polite">Projects are being loaded…</div>
+          </section>
+          <section class="overview-case-study" aria-labelledby="overviewCaseStudyHeading">
+            <div class="overview-case-heading"><div><h3 id="overviewCaseStudyHeading">Featured case study</h3><p id="overviewCaseStudyMode">Loading homepage selection…</p></div></div>
+            <p id="overviewCaseStudyDescription" role="status" aria-live="polite">Checking published projects…</p>
+            <div class="owner-homepage-actions"><a id="overviewCaseStudyPublicLink" class="btn btn-secondary" href="/#featured-work" target="_self">View public spotlight →</a><button class="btn btn-secondary" type="button" data-admin-go="homepage">Edit homepage feature</button></div>
+          </section>
+        </div>
+        <div class="studio-workspace-strip"><span>Workspace status</span><span id="studioConnection" class="studio-status" role="status">Verifying owner session…</span><span id="studioDeployStatus" class="studio-status" role="status">Checking server route…</span></div>
+        <details class="ad-health-disclosure">
+          <summary>Check publishing integrity</summary>
+          <section id="publicSyncAudit" class="public-sync-audit" aria-labelledby="publicSyncTitle">
+          <div class="public-sync-heading"><div><span class="eyebrow">PUBLISHING INTEGRITY</span><h3 id="publicSyncTitle">Admin to public data audit</h3><p>Checks public data visibility.</p></div>
+          <button type="button" id="publicSyncCheck" class="btn btn-secondary">Check public feeds</button></div>
+          <p id="publicSyncStatus" role="status" aria-live="polite">Check whether updates are visible to visitors.</p>
+          <p class="public-audit-explain">Feed errors affect visitors; sign-in errors affect access. This check does not publish.</p>
+          <ul id="publicSyncResults" class="public-sync-results" aria-label="Publication checks"></ul>
+          <p class="public-sync-note">If the site looks outdated, deploy and refresh.</p>
+          </section>
+        </details>
+      </section>
+
+      <section class="tab-page" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" data-page="profile">
+        <div class="admin-section-heading">
+          <span class="eyebrow">PROFILE</span>
+          <h2>Public profile</h2>
+          <p>Update your public profile.</p>
+        </div>
+        <form id="profileForm" class="owner-form">
+          <section class="studio-brand-editor full-width" aria-labelledby="studioBrandHeading">
+            <div class="studio-brand-preview" aria-hidden="true">
+              <div class="studio-brand-logo-preview"><img id="studioLogoPreview" alt="" hidden /><span id="studioLogoFallback">IJ.</span></div>
+            </div>
+            <div class="studio-brand-fields">
+              <h3 id="studioBrandHeading">Website logo</h3>
+              <p>Shown in the site header and browser tab.</p>
+              <label for="websiteLogo">Choose your logo</label>
+              <input id="websiteLogo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="websiteLogoHelp" />
+              <small id="websiteLogoHelp">PNG, JPG or WebP · 2 MB max. Save Profile to publish.</small>
+              <label class="studio-brand-remove"><input id="removeWebsiteLogo" type="checkbox" /> <span>Use initials instead</span></label>
+              <p id="websiteLogoStatus" class="studio-brand-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+          <label>
+            <span>Profile picture</span>
+            <input id="profilePicture" type="file" accept="image/*" />
+          </label>
+          <label>
+            <span>Full name</span>
+            <input id="profileName" type="text" placeholder="Your public name" />
+          </label>
+          <label>
+            <span>Professional title</span>
+            <input id="professionalTitle" type="text" maxlength="240" autocomplete="off" aria-describedby="professionalTitleHelp" /><small id="professionalTitleHelp">This exact title appears across your portfolio.</small>
+          </label>
+          <label>
+            <span>Public email</span>
+            <input id="publicEmail" type="email" placeholder="name@example.com" />
+          </label>
+          <label>
+            <span>Location</span>
+            <input id="location" type="text" />
+          </label>
+          <label class="full-width">
+            <span>Profile biography</span>
+            <textarea id="shortBio" rows="8" aria-describedby="bioWordCount bioHelp" placeholder="Write a concise profile biography. Edit your longer story separately in About."></textarea>
+            <small id="bioHelp">Used for the homepage introduction when no override is saved.</small>
+            <small id="bioWordCount" role="status" aria-live="polite">0 words</small>
+          </label>
+          <label>
+            <span>Phone / WhatsApp</span>
+            <input id="phone" type="text" />
+          </label>
+          <label>
+            <span>LinkedIn URL</span>
+            <input id="linkedin" type="url" />
+          </label>
+          <label>
+            <span>GitHub URL</span>
+            <input id="github" type="url" />
+          </label>
+          <label>
+            <span>Resume URL</span>
+            <input id="cvUrl" type="url" />
+          </label>
+          <label>
+            <span>Experience text</span>
+            <input id="experience" type="text" />
+          </label>
+          <label>
+            <span>Exact professional experience start date</span>
+            <input id="experienceStartDate" type="date" aria-describedby="experienceDateHelp" max="2100-12-31" />
+            <small id="experienceDateHelp">Use your verified start date; otherwise, the year-only fallback remains.</small><output id="experienceCalculatedYears" for="experienceStartDate" aria-live="polite">Checking saved date…</output>
+          </label>
+          <label>
+            <span>Education</span>
+            <input id="education" type="text" />
+          </label>
+          <div class="full-width skills-profile-note">Edit individual skills and their descriptions in the <button type="button" class="skills-jump" id="goToSkills">Skills &amp; descriptions</button> tab.</div>
+          <label class="full-width">
+            <span>Industries</span>
+            <input id="industries" type="text" placeholder="Comma-separated industries" />
+          </label>
+          <div class="full-width form-actions">
+            <button type="submit" class="btn btn-primary" id="saveProfileButton">Save Profile</button>
+          </div>
+          <p class="owner-youtube-status full-width" id="profileSaveStatus" role="status" aria-live="polite" hidden></p>
+          <div class="studio-profile-recovery full-width" id="profileRecovery" hidden role="alert"><span aria-hidden="true">◉</span><div><strong>Profile could not be loaded</strong><p id="profileRecoveryDetails">Check your connection and try again.</p></div><button type="button" id="retryProfileLoad" class="btn btn-secondary">Retry loading</button></div>
+        </form>
+        <section class="v50-cert-manager" aria-labelledby="certManagerTitle">
+          <div class="v50-cert-manager-head"><div><span class="eyebrow">PROFESSIONAL CREDENTIALS</span><h3 id="certManagerTitle">Certifications Manager</h3><p>Add or edit a credential below.</p></div></div>
+          <form id="v50CertificationsForm" autocomplete="off">
+            <div id="v50CertificationRows" class="v50-certification-editor"></div>
+            <div class="v50-cert-manager-actions"><button type="submit" class="btn btn-primary" id="v50SaveCertifications">Save certification</button><a class="btn btn-secondary" href="/index.html#profile" target="_blank" rel="noopener noreferrer">View public gallery ↗</a><span id="v50CertificationStatus" role="status" aria-live="polite">Unsaved changes are kept on this device.</span></div>
+            <section class="v583922-saved-section" aria-labelledby="v583922SavedTitle"><h4 class="v5829-saved-title" id="v583922SavedTitle">Saved certifications <span id="v5829CertCount"></span></h4><div id="v5829SavedCerts" class="v5829-saved-list" aria-live="polite"></div></section>
+          </form>
+        </section>
+      </section>
+
+
+      <section class="tab-page studio-services-editor" id="panel-services" role="tabpanel" aria-labelledby="tab-services" tabindex="0" data-page="services" hidden>
+        <header class="admin-section-heading"><span class="eyebrow">HOMEPAGE / WHAT I DO</span><h2>What I Do</h2><p>Manage four service cards.</p></header>
+        <form id="studioServicesForm" class="studio-services-form"><div class="studio-service-editor-grid"><fieldset class="studio-service-editor-card"><legend><span>01</span> / Power BI & Semantic Models</legend><label>Card heading<input name="services.0.title" maxlength="90" value="Power BI & Semantic Models" required></label><label>Short description<textarea name="services.0.description" maxlength="260" rows="3" required>Turn fragmented data into governed, reusable models and reporting systems that scale.</textarea></label><label>Tags (comma-separated)<input name="services.0.tags" maxlength="110" value="Power BI, DAX, Power Query"></label></fieldset>
+<fieldset class="studio-service-editor-card"><legend><span>02</span> / Data Analytics & Storytelling</legend><label>Card heading<input name="services.1.title" maxlength="90" value="Data Analytics & Storytelling" required></label><label>Short description<textarea name="services.1.description" maxlength="260" rows="3" required>Find the signal, frame the insight, and translate complexity into decisions.</textarea></label><label>Tags (comma-separated)<input name="services.1.tags" maxlength="110" value="SQL, Python, Insights"></label></fieldset>
+<fieldset class="studio-service-editor-card"><legend><span>03</span> / Custom Dashboard Engineering</legend><label>Card heading<input name="services.2.title" maxlength="90" value="Custom Dashboard Engineering" required></label><label>Short description<textarea name="services.2.description" maxlength="260" rows="3" required>Purpose-built interactive dashboards designed around how teams actually work.</textarea></label><label>Tags (comma-separated)<input name="services.2.tags" maxlength="110" value="Dashboards, UX, KPIs"></label></fieldset>
+<fieldset class="studio-service-editor-card"><legend><span>04</span> / Reporting Automation</legend><label>Card heading<input name="services.3.title" maxlength="90" value="Reporting Automation" required></label><label>Short description<textarea name="services.3.description" maxlength="260" rows="3" required>Reliable pipelines and repeatable workflows that make reporting easier to maintain.</textarea></label><label>Tags (comma-separated)<input name="services.3.tags" maxlength="110" value="ETL, Excel, Automation"></label></fieldset></div><div class="studio-services-actions"><span id="studioServicesStatus" role="status" aria-live="polite">Changes will appear on the public homepage after publishing.</span><button id="studioServicesSave" type="submit" class="btn btn-primary">Publish service cards ↗</button></div></form>
+      </section>
+      <section class="tab-page" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" data-page="about" hidden>
+        <div class="about-editor-intro">
+          <span class="eyebrow">YOUR STORY</span>
+          <h2>About Me</h2>
+          <p>Update your story. Empty sections stay hidden.</p>
+        </div>
+        <form id="aboutEditorForm" class="about-editor-form">
+          <label class="about-field"><span>About section headline</span><input id="aboutTitleEditor" type="text" maxlength="200" placeholder="A clear headline about what you do and who you help"></label>
+          <label class="about-field"><span>Short About introduction</span><textarea id="aboutIntroEditor" rows="4" placeholder="A compelling introduction to your approach, specialization, and the people you help."></textarea></label>
+          <label class="about-field"><span>Full professional biography</span><textarea id="aboutBioEditor" rows="17" aria-describedby="aboutBioCount aboutBioHint" placeholder="Tell your professional story in detail: background, work, specialisms, methods, outcomes, and what you want to build next. Separate paragraphs with blank lines."></textarea><small id="aboutBioHint">Write as much as needed. Show the story, motivations and how you work; avoid repeating the services and tools listed elsewhere. Visitors can expand the full biography.</small><small id="aboutBioCount" role="status" aria-live="polite">0 words</small><button class="btn btn-secondary about-copy" type="button" id="copyProfileBio">Use bio from Profile as a starting point</button></label>
+          <div class="about-editor-columns">
+            <label class="about-field"><span>Services offered</span><textarea id="aboutServicesEditor" rows="7" placeholder="Enter one service per line"></textarea><small>One service per line. The public service list uses this order.</small></label>
+            <label class="about-field"><span>What makes your work different</span><textarea id="aboutValueEditor" rows="7" placeholder="What do you prioritize when delivering projects?"></textarea></label>
+          </div>
+          <details class="studio-optional-fold about-detailed-fold"><summary>Detailed story sections <span>Optional · 9 fields</span></summary>
+          <p class="about-editor-explainer">Use verified, nonconfidential details.</p>
+          <div id="aboutSectionFields" class="about-editor-columns">
+            <label class="about-field"><span>Career experience timeline</span><textarea data-about-key="journey" rows="7" placeholder="Job title | Organisation | 2023–Present | Achievement or responsibilities
+
+Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small>For timeline cards, enter one role per line: Role | Organisation | Dates | Outcome. Existing narrative text is still supported.</small></label>
+            <label class="about-field"><span>Technical expertise</span><textarea data-about-key="expertise" rows="6" placeholder="Your tools, modeling skills, platforms, and practical areas of expertise."></textarea></label>
+            <label class="about-field"><span>Industries &amp; business problems</span><textarea data-about-key="industries" rows="6" placeholder="Industries you have worked with and the challenges you help solve."></textarea></label>
+            <label class="about-field"><span>How I work</span><textarea data-about-key="approach" rows="6" placeholder="Discovery, data cleaning, modeling, validation, design, and delivery."></textarea></label>
+            <label class="about-field"><span>Career achievements</span><textarea data-about-key="impact" rows="6" placeholder="Achievement | Evidence or business outcome"></textarea><small>One achievement per line, optionally separated from its description with |. Do not invent metrics.</small></label>
+            <label class="about-field"><span>Education &amp; continuous learning</span><textarea data-about-key="learning" rows="6" placeholder="Qualifications, ongoing studies, and learning interests."></textarea></label>
+            <label class="about-field"><span>Teaching &amp; mentoring</span><textarea data-about-key="teaching" rows="6" placeholder="Training, workshops, mentoring, knowledge sharing, or YouTube content."></textarea></label>
+            <label class="about-field"><span>Let's work together</span><textarea data-about-key="collaboration" rows="6" placeholder="The projects you are open to and how visitors can get in touch."></textarea></label>
+          </div>
+          </details>
+          <div class="about-save-row"><button class="btn btn-primary" id="saveAboutButton" type="submit">Save About Me</button></div>
+          <p id="aboutSaveStatus" class="owner-youtube-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+
+      <section class="tab-page owner-homepage-editor" id="panel-homepage" role="tabpanel" aria-labelledby="tab-homepage" tabindex="0" data-page="homepage" hidden>
+        <div class="admin-section-heading"><span class="eyebrow">PUBLIC HOMEPAGE</span><h2>Homepage editor</h2><p>Edit your hero, featured work and quick stats.</p></div>
+        <div class="homepage-editor-overview" id="homepageEditorOverview">
+          <p class="homepage-editor-overview-intro">Choose one part of your homepage to edit.</p>
+          <div class="homepage-editor-shortcuts" role="list" aria-label="Homepage sections">
+            <button type="button" class="homepage-editor-shortcut" role="listitem" data-homepage-section="hero" aria-controls="homeEditorPage">
+              <span><strong>Hero</strong><small>Headline, introduction and buttons</small></span><span class="homepage-editor-shortcut-action">Edit <span aria-hidden="true">↗</span></span>
+            </button>
+            <button type="button" class="homepage-editor-shortcut" role="listitem" data-homepage-section="profile" aria-controls="homeEditorPage">
+              <span><strong>Profile card</strong><small>Name, supporting line, location and labels</small></span><span class="homepage-editor-shortcut-action">Edit <span aria-hidden="true">↗</span></span>
+            </button>
+            <button type="button" class="homepage-editor-shortcut" role="listitem" data-homepage-section="featured" aria-controls="homeEditorPage">
+              <span><strong>Featured project</strong><small>Choose the project shown on your homepage</small></span><span class="homepage-editor-shortcut-action">Edit <span aria-hidden="true">↗</span></span>
+            </button>
+            <button type="button" class="homepage-editor-shortcut" role="listitem" data-homepage-section="reportProcess" aria-controls="homeEditorPage">
+              <span><strong>How I Build Reports</strong><small>Edit the three steps and case-study link</small></span><span class="homepage-editor-shortcut-action">Edit <span aria-hidden="true">↗</span></span>
+            </button>
+            <button type="button" class="homepage-editor-shortcut" role="listitem" data-homepage-section="stats" aria-controls="homeEditorPage">
+              <span><strong>Quick stats</strong><small>Manage the three homepage metrics</small></span><span class="homepage-editor-shortcut-action">Edit <span aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+          <p id="homeOverviewStatus" class="homepage-editor-overview-status" role="status" aria-live="polite">Sign in to load homepage settings.</p>
+        </div>
+        <section class="homepage-editor-page" id="homeEditorPage" aria-labelledby="homeEditorPageTitle" hidden>
+          <header class="homepage-subpage-heading">
+            <button class="homepage-editor-back" type="button" data-homepage-back><span aria-hidden="true">←</span> Homepage sections</button>
+            <h2 id="homeEditorPageTitle" tabindex="-1">Hero</h2>
+            <p id="homeEditorPageDescription">Edit the opening headline, introduction, and buttons visitors see first.</p>
+          </header>
+          <nav class="homepage-editor-tabs" aria-label="Homepage sections">
+            <button type="button" class="homepage-editor-tab" data-homepage-tab="hero" aria-pressed="false">Hero</button>
+            <button type="button" class="homepage-editor-tab" data-homepage-tab="profile" aria-pressed="false">Profile card</button>
+            <button type="button" class="homepage-editor-tab" data-homepage-tab="featured" aria-pressed="false">Featured project</button>
+            <button type="button" class="homepage-editor-tab" data-homepage-tab="reportProcess" aria-pressed="false">How I Build Reports</button>
+            <button type="button" class="homepage-editor-tab" data-homepage-tab="stats" aria-pressed="false">Quick stats</button>
+          </nav>
+          <form id="homepageEditorForm" class="owner-form owner-homepage-copy" autocomplete="off">
+            <section class="homepage-editor-section" id="homeEditorHero" data-homepage-editor="hero" aria-labelledby="homeEditorHeroHeading" hidden>
+              <header class="homepage-editor-section-heading"><h3 id="homeEditorHeroHeading">Hero content</h3><p>Shape the first impression visitors get when they arrive.</p></header>
+              <div class="homepage-editor-fields">
+                <label><span>Hero headline · first line</span><input name="hero.title" maxlength="160" required /></label>
+                <label><span>Hero headline · highlighted line</span><input name="hero.highlight" maxlength="160" required /></label>
+                <label class="full-width"><span>Optional introduction override</span><textarea name="hero.subtitle" rows="4" maxlength="1200" aria-describedby="homeIntroHint homeIntroEffective"></textarea><small id="homeIntroHint">This is an optional override, not a missing field. Leave empty to use your Public Profile biography.</small></label>
+                <div class="home-intro-effective" id="homeIntroEffective" role="note"><div class="home-intro-effective-heading"><strong id="homeIntroSource">Current public introduction · checking published profile…</strong><button type="button" id="homeIntroCopy" class="home-intro-copy" title="Copy effective introduction to editor">Use this wording</button></div><p id="homeIntroEffectiveText">Sign in to view the published introduction.</p><small>Preview only; no changes are published.</small></div>
+                <label><span>Projects button label</span><input name="hero.workButton" required maxlength="80" /></label>
+                <label><span>Contact button label</span><input name="hero.contactButton" required maxlength="80" /></label>
+              </div>
+            </section>
+            <section class="homepage-editor-section" id="homeEditorProfile" data-homepage-editor="profile" aria-labelledby="homeProfileCardHeading" hidden>
+              <header class="homepage-editor-section-heading homepage-editor-section-heading--action">
+                <div><h3 id="homeProfileCardHeading">Profile card details</h3><p>Card labels live here; edit your professional title in Public Profile.</p></div>
+                <button class="btn btn-secondary" type="button" id="homeGoToProfilePhoto">Change profile photo ↗</button>
+              </header>
+              <div class="homepage-editor-fields">
+                <label><span>Name on homepage card</span><input name="homepage.profileName" maxlength="120" placeholder="Use name from Public Profile" autocomplete="off" /></label>
+                <p class="owner-profile-source-note"><strong>Professional title</strong><span>Edit this title in <em>Public Profile</em>.</span></p>
+                <label class="full-width"><span>Supporting line beneath the profile</span><select name="homepage.profileSupportingMode" id="homeProfileFactMode" aria-describedby="homeProfileFactHelp"><option value="auto">Automatic · use verified profile details</option><option value="custom">Custom · enter your own line</option><option value="hidden">Hidden · remove the line</option></select><small id="homeProfileFactHelp">Choose the text shown on your homepage profile card.</small></label>
+                <label class="full-width" id="homeProfileFactCustomRow" hidden><span>Custom supporting line</span><input name="homepage.profileSupportingFact" id="homeProfileFactText" maxlength="120" placeholder="e.g. Teaching & mentoring · Zen Analytics Hub" autocomplete="off" /></label>
+                <p class="full-width owner-profile-source-note" role="status" aria-live="polite" id="homeProfileFactPreview">Current line: Loading…</p>
+                <label><span>Location badge</span><input name="homepage.profileLocation" maxlength="110" placeholder="Based in Nigeria" autocomplete="off" /></label>
+                <label><span>Small heading above name</span><input name="homepage.profileEyebrow" maxlength="110" placeholder="THE PERSON BEHIND THE WORK" autocomplete="off" /></label>
+                <label><span>About Me link label</span><input name="homepage.profileLink" maxlength="80" placeholder="Meet the analyst" autocomplete="off" /></label>
+                <label><span>Photo fallback caption</span><input name="homepage.profileFallback" maxlength="140" placeholder="Data analyst · Power BI developer" autocomplete="off" /></label>
+                <label><span>Small image watermark</span><input name="homepage.profileWatermark" maxlength="80" placeholder="IJ / PORTFOLIO" autocomplete="off" /></label>
+              </div>
+            </section>
+            <section class="homepage-editor-section" data-homepage-editor="reportProcess" aria-labelledby="reportProcessEditorHeading" hidden>
+              <h3 id="reportProcessEditorHeading">How I Build Reports</h3>
+              <label><span>Section heading</span><input name="homepage.reportProcess.title" maxlength="90" required></label>
+              <label><span>Step 1 heading</span><input name="homepage.reportProcess.1.title" maxlength="75" required></label>
+              <label><span>Step 1 description</span><textarea name="homepage.reportProcess.1.body" rows="3" maxlength="240" required></textarea></label>
+              <label><span>Step 2 heading</span><input name="homepage.reportProcess.2.title" maxlength="75" required></label>
+              <label><span>Step 2 description</span><textarea name="homepage.reportProcess.2.body" rows="3" maxlength="240" required></textarea></label>
+              <label><span>Step 3 heading</span><input name="homepage.reportProcess.3.title" maxlength="75" required></label>
+              <label><span>Step 3 description</span><textarea name="homepage.reportProcess.3.body" rows="3" maxlength="240" required></textarea></label>
+              <p>The case-study link follows the homepage’s Featured project selection.</p>
+            </section>
+            <section class="homepage-editor-section" id="homeEditorFeatured" data-homepage-editor="featured" aria-labelledby="homeEditorFeaturedHeading" hidden>
+              <header class="homepage-editor-section-heading"><h3 id="homeEditorFeaturedHeading">Featured work</h3><p>Choose the published case study visitors see, or set up weekly rotation.</p></header>
+              <div class="homepage-editor-fields">
+                <label><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Feature first published project (stable default)</option><option value="__weekly__">Rotate published projects weekly</option></select><small id="homeFeaturedHint">Select a published project for best results. Rotation is optional.</small></label>
+                <label><span>Showcase visibility</span><select name="homepage.featuredVisible"><option value="show">Show featured project</option><option value="hide">Hide Spotlight until ready</option></select></label>
+              </div>
+            </section>
+            <p class="admin-save-scope">Saves hero, profile card and featured project. Quick stats save separately.</p>
+            <div class="owner-homepage-actions">
+              <span id="homeDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved homepage changes</span>
+              <button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button>
+              <button id="homeSaveBtn" class="btn btn-primary" type="submit" disabled>Save homepage</button>
+            </div>
+            <p id="homeEditorStatus" class="owner-homepage-status" role="status" aria-live="polite">Sign in to load homepage settings.</p>
+            <section class="owner-homepage-preview" aria-label="Draft homepage preview" id="homeDraftPreview" hidden><span class="eyebrow">UNPUBLISHED DRAFT PREVIEW</span><h3 id="homePreviewTitle"></h3><p id="homePreviewIntro"></p><div class="owner-homepage-preview-actions"><span id="homePreviewProjects"></span><span id="homePreviewContact"></span></div><p id="homePreviewFeature"></p><div class="owner-homeprofile-draft"><span>PROFILE CARD PREVIEW</span><strong id="homePreviewProfileName"></strong><p id="homePreviewProfileTitle"></p><small id="homePreviewProfileLocation"></small><small id="homePreviewProfileFact"></small><span id="homePreviewProfileLink"></span></div></section>
+          </form>
+          <section class="homepage-editor-section homepage-stats-page" id="homeEditorStats" data-homepage-editor="stats" aria-labelledby="adminHomeStatsTitle" hidden>
+            <header class="homepage-editor-section-heading"><h3 id="adminHomeStatsTitle">Quick stats</h3><p>Published project and category counts update automatically. Experience is calculated from Public Profile.</p></header>
+            <p class="admin-save-scope">Saves quick stats only; these metrics are independent from other homepage sections.</p>
+            <form id="homepageStatsForm" class="owner-home-stats-form" aria-describedby="homepageStatsStatus">
+              <div class="owner-stats-grid">
+                <fieldset class="owner-stat-edit"><legend>Statistic 01</legend><label>Value <input name="value0" value="12" maxlength="24" readonly aria-readonly="true" autocomplete="off" aria-label="Published project count"></label><label>Label <input name="label0" value="Published projects" maxlength="64" required autocomplete="off" aria-label="First statistic label"></label></fieldset>
+                <fieldset class="owner-stat-edit"><legend>Statistic 02 · Automatic</legend><label>Calculated value <input name="value1" value="Since 2025" maxlength="24" readonly aria-readonly="true" autocomplete="off" aria-label="Automatically calculated professional experience" aria-describedby="homepageStatExperienceHelp"></label><small id="homepageStatExperienceHelp">Update this value using Public Profile → Experience start date.</small><label>Label <input name="label1" value="Experience since" maxlength="64" required autocomplete="off" aria-label="Second statistic label"></label></fieldset>
+                <fieldset class="owner-stat-edit"><legend>Statistic 03</legend><label>Value <input name="value2" value="8" maxlength="24" readonly aria-readonly="true" autocomplete="off" aria-label="Published industry category count"></label><label>Label <input name="label2" value="Industry categories" maxlength="64" required autocomplete="off" aria-label="Third statistic label"></label></fieldset>
+              </div>
+              <div class="owner-stats-actions"><span id="statsDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved stats changes</span><button type="submit" class="btn btn-primary" id="saveHomepageStats" disabled>Save homepage stats</button><p id="homepageStatsStatus" role="status" aria-live="polite">Loading shared homepage statistics…</p></div>
+            </form>
+          </section>
+        </section>
+      </section>
+      <section class="tab-page" id="panel-headings" role="tabpanel" aria-labelledby="tab-headings" tabindex="0" data-page="headings" hidden>
+        <div class="headings-editor-intro">
+          <span class="eyebrow">WEBSITE CONTENT</span>
+          <h2>Section titles &amp; microcopy</h2>
+          <p>Edit headings and page labels.</p>
+          <label class="headings-search-label" for="headingsSearch">Find something to edit <input id="headingsSearch" type="search" placeholder="Search sections, headings or labels…" autocomplete="off"></label>
+          <p class="headings-editor-summary" id="headingsEditorSummary" role="status" aria-live="polite"></p>
+          <div class="headings-editor-actions"><button type="button" id="headingsExpandAll">+ Expand all</button><button type="button" id="headingsCollapseAll">− Collapse all</button></div>
+        </div>
+        <form id="headingsEditorForm" class="headings-editor-form">
+          <div id="headingsEditorSections" class="headings-editor-grid"></div>
+          <div class="headings-save-bar">
+            <button type="submit" id="saveHeadingsButton" class="btn btn-primary">Save section text</button>
+            
+          </div>
+          <p class="owner-youtube-status" id="headingsSaveStatus" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <section class="tab-page" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" data-page="skills" hidden>
+        <div class="skills-editor-intro">
+          <h2>Tools &amp; skills</h2>
+          <p>Add one skill at a time. Saved skills appear below, where you can edit or remove them.</p>
+        </div>
+        <form id="skillsEditorForm" class="skills-editor-form">
+          <div class="skills-editor-guide"><div class="skill-guide-icon" aria-hidden="true">✦</div><div><strong>A clear, credible capability profile</strong><span>Name the skill, choose its category and add a short description.</span></div></div>
+          <div class="skills-editor-summary" id="skillsEditorSummary" role="status" aria-live="polite"><span><strong id="skillsCount">0</strong> skills</span><span><strong id="skillsCategoryCount">0</strong> categories</span><span class="skills-summary-caption">Edit and reorder below</span></div>
+          <div id="skillEditorRows" class="skill-editor-rows"></div><h3 class="v5829-saved-title">Saved skills <span id="v5829SkillCount"></span></h3><div id="v5829SavedSkills" class="v5829-saved-list" aria-live="polite"></div>
+          <datalist id="skillSuggestions">
+            <option value="Power BI"></option>
+            <option value="DAX"></option>
+            <option value="Power Query (M)"></option>
+            <option value="Microsoft Excel"></option>
+            <option value="SQL"></option>
+            <option value="Python"></option>
+            <option value="Data Analysis"></option>
+            <option value="Data Visualization"></option>
+            <option value="Data Cleaning"></option>
+            <option value="Data Modeling"></option>
+            <option value="Semantic Modeling"></option>
+            <option value="Business Intelligence"></option>
+            <option value="Dashboard Design"></option>
+            <option value="Data Storytelling"></option>
+            <option value="TMDL"></option>
+          </datalist>
+          <div class="skills-editor-actions">
+            <button id="addSkillRow" class="btn btn-secondary" type="button" hidden>+ Add skill</button>
+            <button id="saveSkillsButton" class="btn btn-primary" type="submit">Save skill</button>
+          </div>
+          <p id="skillsSaveStatus" class="owner-youtube-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <section class="tab-page" id="panel-project" role="tabpanel" aria-labelledby="tab-project" tabindex="0" data-page="project" hidden>
+        <div class="admin-section-heading">
+          <span class="eyebrow">PROJECTS</span>
+          <h2>Project editor</h2>
+          <p>Document the challenge, your actual contribution, the solution and evidence-backed results.</p>
+        </div>
+        <div id="editBanner" class="edit-banner">
+          <strong id="editBannerTitle">Editing project</strong>
+          <span>Change only what you need. Existing files are kept unless you replace or remove them.</span>
+        </div>
+
+        <form id="projectForm" class="owner-form">
+          <input id="editingProjectId" type="hidden" value="">
+          <section class="ai-draft-box full-width" aria-labelledby="aiDraftTitle">
+            <div class="ai-draft-title"><span class="ai-draft-spark" aria-hidden="true">✦</span><div><h3 id="aiDraftTitle">Prepare a project draft</h3><p>Add source files and Gemini will fill supported fields in your project form.</p></div></div>
+            <div class="ai-draft-grid">
+              <label class="full-width"><span>Project documents or screenshots</span><input id="aiDraftFiles" type="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.jpg,.jpeg,.png,.webp" multiple aria-describedby="aiDraftFileHelp"><small id="aiDraftFileHelp">Up to 4 files: 15 MB each, 40 MB combined. PDF, DOCX, XLSX, CSV, TXT, Markdown and images. Each file is analysed separately; successful results are retained when another file fails. Larger files upload to a private temporary Supabase bucket, then are removed after analysis. Files are never attached or published automatically.</small></label>
+              <label class="full-width"><span>Optional context for the AI</span><textarea id="aiDraftContext" rows="2" maxlength="600" placeholder="Example: This is a sample sales dashboard; please do not claim I implemented the source system."></textarea></label>
+              <label class="ai-draft-consent full-width"><input type="checkbox" id="aiDraftConsent"><span>I confirm these materials may be processed by Google Gemini, and I have removed sensitive client or personal data. Google may use free-tier submissions to improve its products. I understand AI findings are suggestions, not independently verified facts.</span></label>
+            </div>
+            <div class="ai-draft-actions"><button id="aiDraftAnalyze" type="button" class="btn btn-primary">✦ Analyse &amp; prepare draft</button><button id="aiDraftClear" type="button" class="btn btn-secondary">Reset AI draft</button></div>
+            <p id="aiDraftStatus" role="status" aria-live="polite" class="ai-draft-status">Select documents to begin. Large files use temporary private storage and are removed after analysis. Nothing is published.</p>
+            <div id="aiDraftExtraction" class="ai-draft-review" hidden>
+              <h4>Step 1 — Verify extracted source text</h4>
+              <p class="muted-note">Check the OCR/transcription against your original file. Correct errors here, then confirm before filling the project form. For multi-page documents, this preview covers the first section only; later sections are processed during analysis.</p>
+              <label class="full-width"><span id="aiDraftExtractionLabel">Source transcription</span><textarea id="aiDraftExtractionText" rows="9" maxlength="12000" spellcheck="false" style="width:100%;min-height:180px"></textarea></label>
+              <ul id="aiDraftExtractionWarnings" class="ai-draft-warnings"></ul>
+              <label class="ai-draft-consent"><input type="checkbox" id="aiDraftExtractionConfirmed"><span>I have checked this transcription against the uploaded source and corrected any errors I noticed.</span></label>
+              <button id="aiDraftGenerate" type="button" class="btn btn-primary">Fill project form</button>
+            </div>
+            <details id="aiDraftReview" class="ai-draft-review" hidden><summary>Field-by-field tools</summary><div class="ai-draft-review-title"><h4 id="aiDraftReviewHeading">Review suggestions by section</h4><button id="aiDraftApplyEmpty" type="button" class="btn btn-secondary">Fill empty fields only</button></div><p class="muted-note">Supported empty fields are automatically populated. Existing manual content is preserved. Remaining suggestions can be applied individually; verify all claims against your source files.</p><div id="aiDraftSuggestions" class="ai-draft-suggestions"></div></details><ul id="aiDraftWarnings" class="ai-draft-warnings" hidden></ul>
+          </section>
+<div class="project-autosave-controls full-width"><span id="projectAutosaveStatus" role="status">Private draft recovery initializes after sign-in</span><button type="button" id="projectAutosaveRestore" hidden>Restore recovery draft</button><button type="button" id="projectAutosaveDiscard" hidden>Discard recovery draft</button></div><nav class="v523-editor-nav full-width" aria-label="Project editor sections"><button type="button" data-project-step="overview">1 · Overview</button><button type="button" data-project-step="execution">2 · Project story</button><button type="button" data-project-step="results">3 · Results</button><button type="button" data-project-step="media">4 · Media</button><button type="button" data-project-step="feedback">5 · Client feedback</button><button type="button" data-project-step="publishing">6 · Preview &amp; publish</button></nav><p class="v523-editor-tip full-width">Your changes stay in the editor while navigating sections. Save a draft before leaving this page.</p><section id="projectSection_overview" class="project-editor-section full-width " aria-labelledby="projectHeading_overview"><h3 id="projectHeading_overview">Project Overview</h3><p class="muted-note">Introduce the project, its purpose and goals.</p><div class="project-section-fields"><label>
+            <span>Project title</span>
+            <input id="projectTitle" type="text" required />
+          </label><label>
+            <span>Category</span>
+            <select id="projectCategory">
+              <option value="dashboard">Dashboard</option>
+              <option value="analysis">Analysis</option>
+              <option value="report">Report</option>
+            </select>
+          </label><label class="full-width">
+            <span>Short summary</span>
+            <textarea id="projectSummary" rows="5" maxlength="5000" aria-describedby="projectSummaryHelp" placeholder="Write a clear overview of the problem, what you delivered, and the outcome. This text is shown fully on the public project card." required></textarea>
+            <small id="projectSummaryHelp">Your complete short summary will appear on the project card. <span id="projectSummaryCount">0 / 5,000 characters</span></small>
+          </label><label>
+            <span>Project date</span>
+            <input id="projectDate" type="month" />
+          </label><label class="full-width"><span>Business problem</span><textarea id="caseField_problem" data-case-field="problem" rows="4" maxlength="2400" placeholder="What business issue or decision prompted this work?"></textarea></label><label class="full-width"><span>Objectives</span><textarea id="caseField_objectives" data-case-field="objectives" rows="3" maxlength="1500" placeholder="What did the project aim to achieve?"></textarea></label><details class="full-width project-narrative-fold"><summary>Detailed narrative / existing description <span>Optional</span></summary><p class="muted-note">Use plain headings and paragraphs. Pasted formatting markers are removed; meaningful punctuation and figures are kept. The structured fields below provide separate case-study sections; avoid repeating the same copy.</p><label class="full-width">
+            <span>Detailed project description</span>
+            <textarea id="projectDescription" rows="14" maxlength="30000" aria-describedby="projectDescriptionHelp" placeholder="Use the prompts below to build a clear project case study."></textarea>
+            <small id="projectDescriptionHelp">Explain the problem, your approach, and verified outcome. <span id="projectDescriptionCount">0 / 30,000 characters</span></small>
+            <button id="insertProjectOutline" type="button" class="project-outline-btn">Insert case-study outline</button>
+          </label></details></div></section><section id="projectSection_execution" class="project-editor-section full-width project-impact-editor" aria-labelledby="projectHeading_execution"><h3 id="projectHeading_execution">Execution</h3><p class="muted-note">Explain your contribution, methods and deliverables.</p><div class="project-section-fields"><label>
+            <span>Tools used</span>
+            <input id="projectTools" type="text" placeholder="Comma-separated tools" />
+          </label><label class="full-width"><span>My role and contribution</span><textarea id="caseField_role" data-case-field="role" rows="3" maxlength="1800" placeholder="Specify what you personally built, analysed or delivered."></textarea></label><label class="full-width"><span>Data and provenance</span><textarea id="caseField_data_sources" data-case-field="data_sources" rows="3" maxlength="1600" placeholder="Explain the input data, preparation and whether data was synthetic or approved."></textarea></label><label class="full-width"><span>Approach and methodology</span><textarea id="caseField_approach" data-case-field="approach" rows="5" maxlength="3200" placeholder="Describe the analytical process, design decisions and methods."></textarea></label><label class="full-width"><span>Solution and deliverables</span><textarea id="caseField_solution" data-case-field="solution" rows="4" maxlength="2400" placeholder="What did the final solution do or include?"></textarea></label></div></section><section id="projectSection_results" class="project-editor-section full-width " aria-labelledby="projectHeading_results"><h3 id="projectHeading_results">Results &amp; Impact</h3><p class="muted-note">Separate observed results from evidence, limitations and learnings.</p><div class="project-section-fields"><label class="full-width"><span>Results and business impact</span><textarea id="caseField_impact" data-case-field="impact" rows="4" maxlength="2400" placeholder="Describe actual observed outcomes. Never invent performance figures."></textarea></label><label class="case-impact-confirm"><input id="caseField_impact_verified" type="checkbox" /> <span>I confirm that the outcome statements above are accurate, supported by project evidence, and permitted for publication. You must confirm this before saving an outcome; unconfirmed claims will not be stored in the publicly readable project record.</span></label><label class="full-width"><span>Supporting evidence and context</span><textarea id="caseField_evidence" data-case-field="evidence" rows="3" maxlength="1600" placeholder="Explain what the screenshots, report or demo substantiate."></textarea></label><label class="full-width"><span>Limitations</span><textarea id="caseField_limitations" data-case-field="limitations" rows="3" maxlength="1600" placeholder="Note what has not been tested, proven or deployed."></textarea></label><label class="full-width"><span>Key learnings</span><textarea id="caseField_learnings" data-case-field="learnings" rows="3" maxlength="1600" placeholder="What changed in your approach or what would you improve?"></textarea></label><p class="case-impact-note full-width" id="caseImpactEditorStatus" role="status" aria-live="polite">Only the fields you complete will appear in this project's case study.</p></div></section><section id="projectSection_media" class="project-editor-section full-width " aria-labelledby="projectHeading_media"><h3 id="projectHeading_media">Media &amp; Links</h3><p class="muted-note">Manage public attachments and the live project link in one place.</p><div class="project-section-fields"><label>
+            <span>Cover image</span>
+            <input id="projectCover" type="file" accept="image/*" />
+            <small id="coverHelp">Choose a cover image for this project.</small>
+          </label><label>
+            <span>Report file</span>
+            <input id="projectReport" type="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.jpg,.jpeg,.png,.webp" />
+            <small id="reportHelp">Upload the report file visitors should be able to open.</small>
+            <small>Saved covers, reports and gallery images have public file URLs, even when the project is a draft. Attach only materials cleared for public sharing. Confidential AI sources belong in the private AI upload above.</small>
+          </label><div class="full-width pdf-gallery-studio"><label><input id="projectPdfGalleryEnabled" type="checkbox"> Generate a public image gallery from the PDF report</label><p class="muted-note">Renders up to 12 pages locally before upload. Images are uploaded only when you explicitly save the project. Review confidential content before publishing.</p><div id="projectPdfGalleryStatus" role="status" aria-live="polite"></div><div id="projectPdfGalleryPreview" class="pdf-gallery-preview"></div></div><div id="currentFiles" class="current-files full-width">
+            <h4>Current project files</h4>
+            <div id="currentCoverRow" class="current-file-row"></div>
+            <div id="currentReportRow" class="current-file-row"></div>
+            <p class="muted-note">Upload to replace the current file, or remove it below.</p>
+            <label class="checkbox-row">
+              <input id="removeCurrentCover" type="checkbox">
+              <span>Remove current cover image</span>
+            </label>
+            <label class="checkbox-row">
+              <input id="removeCurrentReport" type="checkbox">
+              <span>Remove current report file</span>
+            </label>
+          </div>
+          <label class="full-width">
+            <span>External / live report URL</span>
+            <input id="projectUrl" type="url" placeholder="https://..." />
+          </label></div></section><section id="projectSection_feedback" class="project-editor-section full-width " aria-labelledby="projectHeading_feedback"><h3 id="projectHeading_feedback">Client Feedback</h3><p class="muted-note">Use approved client quotations; visitor ratings remain in Reviews.</p><div class="project-section-fields"><details class="studio-optional-fold full-width project-testimonial-fold"><summary>Verified testimonial <span>Optional</span></summary>
+          <fieldset class="full-width review-editor" aria-describedby="reviewEditorHelp">
+            <legend>Client testimonial (optional)</legend>
+            <p id="reviewEditorHelp" class="muted-note">Add verified quotations; manage ratings in Reviews.</p>
+            <div class="review-editor-grid">
+              <label><span>Client full name</span><input id="projectClientName" type="text" maxlength="160" placeholder="Name of reviewer" /></label>
+              <label><span>Role / title</span><input id="projectClientRole" type="text" maxlength="160" placeholder="e.g. Head of Analytics" /></label>
+              <label><span>Company</span><input id="projectClientCompany" type="text" maxlength="160" /></label>
+              <label class="review-editor-wide"><span>Client testimonial</span><textarea id="projectClientQuote" maxlength="2000" rows="4" placeholder="Paste a client-approved testimonial"></textarea></label>
+              <label class="review-editor-wide"><input id="projectClientVerified" type="checkbox"> <span>I confirm that this is genuine client feedback and I have permission to display the client’s name and quotation publicly.</span></label>
+            </div>
+            <p id="projectReviewValidation" role="alert" class="review-validation" hidden></p>
+          </fieldset>
+          </details></div></section><section id="projectSection_publishing" class="project-editor-section full-width " aria-labelledby="projectHeading_publishing"><h3 id="projectHeading_publishing">Publishing &amp; Visibility</h3><p class="muted-note">Preview your content, then choose whether to publish.</p><div class="project-section-fields"><button id="openExactProjectPreview" class="btn btn-secondary" type="button">Preview actual public case-study page</button><details class="full-width project-preview-fold"><summary>Preview project content</summary><section class="project-admin-preview full-width" aria-label="Project copy preview">
+            <h3>Content preview</h3>
+            <p class="muted-note">Review your draft before saving. Preview does not publish.</p>
+            <strong id="projectPreviewTitle">Project title</strong>
+            <div id="projectPreviewSummary" class="project-preview-copy">Your short summary appears here.</div>
+            <details><summary>Preview full project description</summary><div id="projectPreviewDescription" class="project-preview-copy">Your full project description appears here.</div></details>
+            <details><summary>Preview structured case study</summary><div id="caseStructuredPreview" class="project-preview-copy">Complete the case-study fields to preview the published section headings.</div></details>
+          </section></details><label class="checkbox-row full-width">
+            <input id="projectPublished" type="checkbox" />
+            <span>Publish this project publicly (off by default for new projects)</span>
+          </label><div class="full-width form-actions">
+            <button id="cancelEditBtn" type="button" class="btn btn-secondary cancel-edit-btn">Cancel Edit</button>
+            <button id="projectSubmitBtn" type="submit" class="btn btn-primary">Upload & Add Project</button>
+          </div></div></section>
+        </form>
+      </section>
+
+      <section class="tab-page" id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" tabindex="0" data-page="manage" hidden>
+        <div class="admin-section-heading">
+          <span class="eyebrow">LIBRARY</span>
+          <h2>Manage projects</h2>
+          <p>Select Edit to update an existing project.</p>
+        </div>
+        <div id="adminProjects" class="manage-grid"></div>
+      </section>
+
+      <section class="tab-page" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" data-page="reviews" hidden>
+        <header class="admin-section-heading"><span class="eyebrow">PROJECT FEEDBACK</span><h2>Visitor Reviews</h2><p>Approve or hide feedback shown on case studies.</p></header>
+        
+        <div class="review-admin-stats" id="reviewAdminStats" aria-label="Review totals"></div>
+        <div class="review-admin-toolbar"><label>Search reviews <input id="reviewSearch" type="search" placeholder="Name, project, or feedback…" autocomplete="off"></label><label>Review status <select id="reviewStatusFilter"><option value="all">All reviews</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Hidden</option><option value="five">5-Stars</option></select></label><label>Project <select id="reviewProjectFilter"><option value="all">All projects</option></select></label><button type="button" id="refreshVisitorReviews" class="secondary-btn">↻ Refresh</button></div>
+        <p id="reviewAdminMessage" role="status" aria-live="polite"></p>
+        <div id="reviewAdminList" class="review-admin-list" aria-live="polite"></div>
+        <button type="button" id="reviewLoadMore" class="secondary-btn" hidden>Load more</button>
+      </section>
+      <section class="tab-page studio-settings" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" data-page="settings" hidden>
+        <header class="admin-section-heading"><span class="eyebrow">WORKSPACE CONFIGURATION</span><h2>Site settings</h2><p>Manage appearance and connections.</p></header>
+        <div class="studio-settings-grid">
+          <article class="studio-setting-card"><h3>API connection</h3><p id="studioApiDetails">Checking configured backend…</p><span id="studioApiIndicator" class="studio-status">Unverified</span></article>
+          <article class="studio-setting-card"><h3>Deployment</h3><p id="studioDeployDetails">Checking the server route. Content edits do not trigger a deployment.</p><span id="studioDeploySettingsStatus" class="studio-status">Checking route…</span></article>
+          <article class="studio-setting-card"><h3>Appearance</h3><p>Use the theme button in the Studio header to publish a colour palette.</p></article>
+          <article class="studio-setting-card"><h3>Local refresh</h3><p>Reload content. Unsaved edits will be lost.</p><button type="button" class="btn btn-secondary" id="studioRefresh">Refresh workspace</button></article>
+        </div>
+      </section>
+      <section class="tab-page" id="panel-youtube" role="tabpanel" aria-labelledby="youtubeTab" tabindex="0" data-page="youtube" hidden>
+        <div class="section-head-light"><span class="eyebrow">YOUTUBE STUDIO</span><h2>YouTube gallery</h2><p>Manage your channel and tutorials.</p></div>
+        <form id="youtubeChannelForm" class="owner-youtube-form">
+          <label class="full-width">YouTube channel link <input id="youtubeChannelInput" type="url" required maxlength="300" autocomplete="url" placeholder="https://www.youtube.com/@yourhandle"><small>Use your YouTube channel URL, not a video URL.</small></label>
+          <div class="full-width"><button id="youtubeChannelSave" class="btn btn-primary" type="submit">Save channel link</button></div>
+        </form>
+        <p id="youtubeChannelStatus" class="owner-youtube-status" aria-live="polite" role="status" hidden></p>
+        <div class="video-manager-head"><h3>Individual videos</h3><button id="ownerAddVideo" type="button" class="btn btn-primary">+ Add video</button></div>
+        <div id="ownerVideoList" aria-live="polite" class="owner-video-list"></div>
+        <p id="youtubeVideoStatus" class="owner-youtube-status" aria-live="polite" role="status" hidden></p>
+        <button id="ownerVideoEditExisting" class="btn btn-secondary owner-video-duplicate" type="button" hidden>Edit existing video</button>
+        <form id="ownerVideoForm" class="owner-youtube-form" hidden>
+          <h3 id="videoEditorHeading" class="full-width">Add video</h3>
+          <label class="full-width">YouTube video URL <input id="youtubeVideoUrl" type="url" required maxlength="300" placeholder="https://youtu.be/…"><small id="youtubeVideoIdPreview" aria-live="polite">Paste a different video URL for each new entry.</small></label>
+          <label class="full-width">Video title <input id="youtubeVideoTitle" required type="text" maxlength="160" placeholder="Power BI masterclass"></label>
+          <label class="full-width">Description <textarea id="youtubeVideoDescription" rows="3" maxlength="700" placeholder="What will visitors learn?"></textarea></label>
+          <label>Category <input id="youtubeVideoCategory" type="text" maxlength="80" value="Tutorial"></label>
+          <label>Display order <input id="youtubeVideoOrder" type="number" min="0" max="9999" value="100"></label>
+          <label class="full-width checkline"><input id="youtubeVideoPublished" type="checkbox" checked> Publish this video on my website</label>
+          <div class="full-width form-actions"><button id="ownerVideoSubmit" class="btn btn-primary" type="submit">Publish video</button><button id="ownerCancelVideo" class="btn btn-secondary" type="button">Cancel</button></div>
+        </form>
+      </section>
+
+      <p id="adminMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="studioSaveDock" class="studio-save-dock" role="region" aria-label="Unsaved changes and save controls" hidden><span class="studio-save-dock-state" id="studioSaveDockStatus" role="status" aria-live="polite">Unsaved changes</span><div class="studio-save-dock-actions" id="studioSaveDockActions"></div></div>
+      <div id="adminToast" class="admin-toast" role="status" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+<script src="admin-v52-unified.js?v=86dac1e8647a"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=draft-workspace"></script>
+  <script src="admin-workspace-health.js?v=72d9bc278af7"></script>
+  <script src="admin-experience.js?v=5d712a8310ca" defer></script>
+  <script src="admin-navigation-2026.js?v=stable-interactions" defer></script>
+  <script src="admin-studio-saas.js?v=83f67ec3eba2" defer></script>
+  <script src="admin-studio.js?v=6c02fcef1fdd" defer></script>
+<script src="compact-metric-cards.js?v=41f1e2e37f33" defer></script>
+  <script src="portfolio-case-study-fields.js?v=266a6af2588f"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.PORTFOLIO_CONFIG = {
+      url: "https://hotysnqorkqbiconjskl.supabase.co",
+      key: "sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP",
+      ownerEmail: "esoterikjoshua@gmail.com"
+    };
+  </script>
+  <script>
+
+const cfg = window.PORTFOLIO_CONFIG;
+const ownerEmailField = document.getElementById("loginEmail");
+if (ownerEmailField) ownerEmailField.value = cfg.ownerEmail || "";
+const supabaseClient = supabase.createClient(cfg.url, cfg.key);
+window.supabaseClient = supabaseClient;
+
+// The published logo is available to visitors before an owner session exists.
+async function loadSignInBranding() {
+  try {
+    const response = await fetch(cfg.url + '/rest/v1/portfolio_profile?id=eq.main&select=site_copy', {
+      headers: {apikey: cfg.key},
+      cache: 'no-store',
+      signal: AbortSignal.timeout(9000)
+    });
+    if (!response.ok) return;
+    const [profile] = await response.json();
+    if (profile && !document.getElementById('authPanel').classList.contains('hidden')) {
+      window.PortfolioBranding?.apply(profile);
+    }
+  } catch {
+    // The default mark stays visible if the published logo cannot be loaded.
+  }
+}
+void loadSignInBranding();
+
+const $ = (id) => document.getElementById(id);
+function updateBioWordCount() {
+  const bio = $("shortBio");
+  const count = $("bioWordCount");
+  if (!bio || !count) return;
+  const words = bio.value.trim().match(/\S+/gu) || [];
+  count.textContent = `${words.length.toLocaleString()} ${words.length === 1 ? "word" : "words"} · 500+ words supported`;
+}
+$("shortBio").addEventListener("input", updateBioWordCount);
+
+function setStatus(targetId, message, isError = false) {
+  const el = $(targetId);
+  if (!el) return;
+  el.textContent = message;
+  el.dataset.error = String(isError);
+  el.style.color = isError ? "var(--admin-error, #e96c59)" : "var(--admin-focus)";
+  if (targetId === 'adminMessage' && !$('adminPanel')?.classList.contains('hidden')) {
+    const toast = $('adminToast');
+    if (toast) {
+      clearTimeout(window.__adminToastTimer);
+      const actionable = /\b(saved|published|deleted|failed|unavailable|could not|error)\b/i.test(message);
+      const onSmallScreen = window.matchMedia('(max-width: 700px)').matches;
+      // Edits and background loading never create a floating message. On phones,
+      // successful saves use the persistent inline status; errors remain visible.
+      if (actionable && (isError || !onSmallScreen)) {
+        toast.textContent=message; toast.dataset.error=String(isError); toast.hidden=false;
+        window.__adminToastTimer=setTimeout(()=>{toast.hidden=true;},isError?5000:3200);
+      } else toast.hidden=true;
+    }
+  }
+  if (targetId === 'adminMessage' && /profile/i.test(message)) {
+    const nearby = $('profileSaveStatus');
+    if (nearby) { nearby.textContent=message; nearby.dataset.error=String(isError); nearby.hidden=false; }
+  }
+}
+
+function csvToArray(value) {
+  return String(value || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function slugify(text) {
+  return String(text || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") + "-" + Date.now().toString().slice(-5);
+}
+
+function extension(fileName) {
+  const parts = String(fileName || "").split(".");
+  return parts.length > 1 ? "." + parts.pop().toLowerCase() : "";
+}
+
+async function uploadToBucket(file, folder) {
+  if (!file) return null;
+  if (folder === 'reports') {
+    const allowed = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+    if (!allowed.includes(file.type)) throw new Error('Report files must be PDF, JPG, PNG or WebP.');
+    if (file.size > 20 * 1024 * 1024) throw new Error('Report file must be no larger than 20 MB.');
+  }
+  if (folder === 'gallery') {
+    if (file.type !== 'image/jpeg' || file.size > 5 * 1024 * 1024) throw new Error('Gallery pages must be JPG images smaller than 5 MB.');
+  }
+  if (folder === 'profile' || folder === 'covers' || folder === 'branding') {
+    if (!['image/png','image/jpeg','image/webp'].includes(file.type)) throw new Error('Upload a JPG, PNG or WebP image.');
+    if (file.size > (folder === 'branding' ? 2 : 5) * 1024 * 1024) throw new Error(folder === 'branding' ? 'Logo must be no larger than 2 MB.' : 'Image must be smaller than 5 MB.');
+  }
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}${extension(file.name)}`;
+  const { error } = await supabaseClient.storage
+    .from("portfolio-media")
+    .upload(path, file, { upsert: false });
+
+  if (error) throw error;
+  return path;
+}
+
+let sessionLoadInFlight = null;
+async function checkSession() {
+  if (sessionLoadInFlight) return sessionLoadInFlight;
+  sessionLoadInFlight = checkSessionInner().finally(() => {sessionLoadInFlight = null;});
+  return sessionLoadInFlight;
+}
+async function checkSessionInner() {
+  const controller = window.AdminWorkspace?.withTimeout || ((promise)=>promise);
+  let user = null, error = null;
+  try {
+    const result = await controller(supabaseClient.auth.getUser(), 10000, 'Session verification');
+    user = result?.data?.user || null;
+    error = result?.error || null;
+  } catch (err) { error = err; }
+
+  if (!error && user?.email?.toLowerCase() === cfg.ownerEmail.toLowerCase()) {
+    if ($("adminPanel").classList.contains("hidden")) adminOpenDashboard();
+    $("authPanel").classList.add("hidden");
+    $("adminPanel").classList.remove("hidden");
+    window.PortfolioStudioStartup?.sessionReady();
+    try { await loadProfile(); } catch (err) { setStatus('adminMessage','Profile unavailable: '+err.message,true); }
+    try { await loadProjects(); } catch (err) { setStatus('adminMessage','Projects unavailable: '+err.message,true); }
+    if (window.loadOwnerYoutube) try { await window.loadOwnerYoutube(); } catch(err) {setStatus('adminMessage','Video manager unavailable: '+err.message,true);}
+    window.dispatchEvent(new CustomEvent('portfolio-admin-session-ready'));
+  } else {
+    if (error?.name==='AuthSessionMissingError'||/Auth session missing/i.test(error?.message||'')) setStatus('authMessage','Sign in with your portfolio owner password to open Studio.');
+    else if (error) setStatus('authMessage', 'Could not verify your session: '+(error.message||'Connection unavailable')+'. You can retry signing in.',true);
+    $("authPanel").classList.remove("hidden");
+    $("adminPanel").classList.add("hidden");
+    window.PortfolioStudioStartup?.sessionReady();
+  }
+}
+
+$("requestPasswordReset").addEventListener("click", async () => {
+  const btn=$("requestPasswordReset");btn.disabled=true;btn.setAttribute('aria-busy','true');
+  setStatus('authMessage','Sending password-recovery email…');
+  try {
+    const {error}=await supabaseClient.auth.resetPasswordForEmail(cfg.ownerEmail,{
+      redirectTo:new URL('reset-password.html?type=recovery',location.href).href
+    });
+    if(error)throw error;
+    setStatus('authMessage','If your account exists, a password-recovery email has been sent. Use the newest email.');
+  }catch(error){setStatus('authMessage',error.message||'Could not request a recovery email.',true);}
+  finally{btn.disabled=false;btn.removeAttribute('aria-busy');}
+});
+
+$("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  setStatus("authMessage", "Signing in...");
+  const submit = $("ownerSignIn");
+  if (submit.disabled) return;
+  $("loginPassword").removeAttribute("aria-invalid");
+  $("loginForm").setAttribute("aria-busy", "true");
+  submit.disabled = true;
+  const originalButtonContent = submit.innerHTML;
+  submit.setAttribute('aria-busy', 'true');
+  submit.innerHTML = '<span>Signing in…</span><span aria-hidden="true">◌</span>';
+
+  const password = $("loginPassword").value;
+  let error = null;
+  try { ({error} = await supabaseClient.auth.signInWithPassword({email:cfg.ownerEmail,password})); }
+  catch (err) {error=err;}
+
+  submit.disabled = false;
+  $("loginForm").removeAttribute("aria-busy");
+  submit.removeAttribute('aria-busy');
+  submit.innerHTML = originalButtonContent;
+  if (error) {
+    const details = String(error.message || "");
+    const message = /invalid login credentials|invalid credentials/i.test(details)
+      ? "The password was not accepted. Check it and try again, or use Forgot password."
+      : (details || "Unable to sign in. Please try again.");
+    $("loginPassword").setAttribute("aria-invalid", "true");
+    setStatus("authMessage", message, true);
+    return;
+  }
+
+  $("loginPassword").value = "";
+  setStatus("authMessage", "Signed in successfully.");
+  await checkSession();
+});
+
+$("loginPassword").addEventListener("input", () => {
+  $("loginPassword").removeAttribute("aria-invalid");
+  const message = $("authMessage");
+  if (message?.dataset.error === "true") setStatus("authMessage", "");
+});
+
+$("togglePassword").addEventListener("click", () => {
+  const input = $("loginPassword");
+  const showing = input.type === "password";
+  input.type = showing ? "text" : "password";
+  $("togglePassword").textContent = showing ? "Hide" : "Show";
+  $("togglePassword").setAttribute("aria-pressed", String(showing));
+  $("togglePassword").setAttribute("aria-label", showing ? "Hide password" : "Show password");
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  if (window.AdminUnsaved?.hasUnsaved() && !window.confirm('You have unsaved changes. Signing out will discard these drafts. Sign out anyway?')) return;
+  window.AdminUnsaved?.setSignOutConfirmed(true);
+  const button=$("logoutBtn"); button.disabled=true;
+  try { const {error}=await supabaseClient.auth.signOut(); if(error)throw error; location.reload(); }
+  catch(err){window.AdminUnsaved?.setSignOutConfirmed(false);setStatus('adminMessage','Sign out failed: '+(err.message||'Please retry.'),true);button.disabled=false;}
+});
+
+const adminTabList = document.getElementById("adminTabList");
+adminTabList?.addEventListener("click", (event) => {
+  const btn = event.target.closest('[role="tab"]');
+  if (btn && adminTabList.contains(btn)) switchAdminTab(btn.dataset.tab);
+});
+adminTabList?.addEventListener("keydown", (event) => {
+  const activeTab = event.target.closest('[role="tab"]');
+  if (!activeTab) return;
+  const tabs = Array.from(adminTabList.querySelectorAll('[role="tab"]'))
+    .filter((tab) => !tab.hidden && getComputedStyle(tab).display !== "none");
+  const index = tabs.indexOf(activeTab);
+  if (index < 0) return;
+  let nextIndex = index;
+  if (event.key === "ArrowDown") nextIndex = (index + 1) % tabs.length;
+  else if (event.key === "ArrowUp") nextIndex = (index - 1 + tabs.length) % tabs.length;
+  else if (event.key === "Home") nextIndex = 0;
+  else if (event.key === "End") nextIndex = tabs.length - 1;
+  else return;
+  event.preventDefault();
+  switchAdminTab(tabs[nextIndex].dataset.tab);
+});
+
+let studioLogoObjectUrl = null;
+function logoPathFromProfile(profile) {
+  return window.PortfolioBranding?.getPath(profile) || '';
+}
+function paintStudioLogoPreview(path, temporaryUrl = '') {
+  const preview = $('studioLogoPreview');
+  const fallback = $('studioLogoFallback');
+  const status = $('websiteLogoStatus');
+  if (!preview || !fallback) return;
+  const src = temporaryUrl || (path ? publicStorageUrl(path) : '');
+  preview.onload = () => { preview.hidden = false; fallback.hidden = true; };
+  preview.onerror = () => { preview.hidden = true; fallback.hidden = false; if(status)status.textContent='Logo preview unavailable. Initials will remain visible.'; };
+  if (src) { preview.hidden = true; fallback.hidden = false; preview.src = src; }
+  else { preview.removeAttribute('src'); preview.hidden = true; fallback.hidden = false; }
+}
+$('websiteLogo')?.addEventListener('change', () => {
+  if (studioLogoObjectUrl) URL.revokeObjectURL(studioLogoObjectUrl);
+  studioLogoObjectUrl = null;
+  const file = $('websiteLogo').files?.[0];
+  if (file) {
+    $('removeWebsiteLogo').checked = false;
+    studioLogoObjectUrl = URL.createObjectURL(file);
+    paintStudioLogoPreview('', studioLogoObjectUrl);
+    $('websiteLogoStatus').textContent = 'Ready to upload. Save Profile to publish.';
+  } else {
+    paintStudioLogoPreview($('removeWebsiteLogo').checked ? '' : logoPathFromProfile(window.currentProfile));
+  }
+});
+$('removeWebsiteLogo')?.addEventListener('change', () => {
+  const remove = $('removeWebsiteLogo').checked;
+  if (remove) { $('websiteLogo').value = ''; paintStudioLogoPreview(''); }
+  else paintStudioLogoPreview(logoPathFromProfile(window.currentProfile));
+  $('websiteLogoStatus').textContent = remove ? 'Initials will replace the logo after Save Profile.' : '';
+});
+
+async function loadProfile() {
+  const { data, error } = await window.AdminWorkspace.readOwnerProfile(supabaseClient);
+  const recovery = $("profileRecovery");
+  if (recovery) recovery.hidden = !!data && !error;
+
+  if (error || !data) {
+    const detail = window.AdminWorkspace.explainProfileError(error);
+    const label = $("profileRecoveryDetails");if(label)label.textContent=detail;
+    window.dispatchEvent(new CustomEvent('portfolio-admin-load-error',{detail:{source:'profile',message:detail}}));
+    throw new Error(detail);
+  }
+
+  window.currentProfile = data;
+  window.PortfolioBranding?.apply(data);
+  // Do not discard a logo selection while reloading the saved profile.
+  if (!$('websiteLogo').files?.length && !$('removeWebsiteLogo').checked) {
+    paintStudioLogoPreview(logoPathFromProfile(data));
+    $('websiteLogoStatus').textContent = logoPathFromProfile(data) ? 'Custom logo is published.' : 'Using profile initials.';
+  }
+  if (recovery) recovery.hidden = true;
+  $("profileName").value = data.name || "";
+  $("publicEmail").value = data.email || "";
+  $("professionalTitle").value = data.professional_title || "";
+  $("location").value = data.location || "";
+  $("shortBio").value = data.short_bio || "";
+  updateBioWordCount();
+  $("phone").value = data.phone || "";
+  $("linkedin").value = data.linkedin_url || "";
+  $("github").value = data.github_url || "";
+  $("cvUrl").value = data.cv_url || "";
+  $("experience").value = data.experience_text || "";
+  $("experienceStartDate").value = data.experience_start_date || "";
+  $("education").value = data.education || "";
+  if (typeof window.setOwnerSkillsFromProfile === "function") window.setOwnerSkillsFromProfile(data);
+  if (typeof window.setOwnerCertificationsFromProfile === "function") window.setOwnerCertificationsFromProfile(data);
+  if (typeof window.setOwnerAboutFromProfile === "function") window.setOwnerAboutFromProfile(data);
+  if (typeof window.setOwnerHeadingsFromProfile === "function") window.setOwnerHeadingsFromProfile(data);
+  window.dispatchEvent(new CustomEvent("portfolio-admin-profile-loaded",{detail:{experience_start_date:data.experience_start_date}}));
+  $("industries").value = Array.isArray(data.industries) ? data.industries.join(", ") : "";
+}
+
+$("retryProfileLoad")?.addEventListener("click", async () => {
+  const button = $("retryProfileLoad"); button.disabled = true;
+  setStatus('adminMessage','Reconnecting to your profile…');
+  try { await loadProfile(); setStatus('adminMessage','Profile reloaded successfully.'); }
+  catch(error){setStatus('adminMessage','Profile unavailable: '+error.message,true);}
+  finally {button.disabled = false;}
+});
+
+$("profileForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const saveButton=$("saveProfileButton");if(saveButton.disabled)return;
+  saveButton.disabled=true;
+  setStatus("adminMessage", "Saving profile...");
+
+  try {
+    const exactDate = $("experienceStartDate").value;
+    if (exactDate) {
+      const parsed = new Date(exactDate + 'T00:00:00Z');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(exactDate) || !Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0,10) !== exactDate || parsed > new Date()) {
+        throw new Error('Enter a real experience start date that is not in the future.');
+      }
+    }
+    let imagePath = window.currentProfile?.profile_image_path || null;
+    const selectedFile = $("profilePicture").files[0];
+
+    if (selectedFile) {
+      imagePath = await uploadToBucket(selectedFile, "profile");
+    }
+
+    // Ordinary profile saves never modify site_copy. Only an explicit logo edit does.
+    const selectedLogo = $('websiteLogo').files?.[0] || null;
+    const logoChanged = Boolean(selectedLogo || $('removeWebsiteLogo').checked);
+    if (selectedLogo && (!['image/png','image/jpeg','image/webp'].includes(selectedLogo.type) || !/\.(?:png|jpe?g|webp)$/i.test(selectedLogo.name)))
+      throw new Error('Choose a PNG, JPG or WebP logo.');
+    if (selectedLogo && selectedLogo.size > 2 * 1024 * 1024)
+      throw new Error('Logo must be no larger than 2 MB.');
+    let nextLogoPath = logoPathFromProfile(window.currentProfile);
+    let updatedSiteCopy = null;
+    if (logoChanged) {
+      // Merge with the latest site settings; do not overwrite the saved theme or homepage copy.
+      const {data:latestCopy,error:copyError} = await supabaseClient.from('portfolio_profile')
+        .select('site_copy').eq('id','main').single();
+      if (copyError) throw copyError;
+      updatedSiteCopy = {...((latestCopy?.site_copy && typeof latestCopy.site_copy==='object' && !Array.isArray(latestCopy.site_copy)) ? latestCopy.site_copy : {})};
+      nextLogoPath = $('removeWebsiteLogo').checked ? '' : nextLogoPath;
+      if (selectedLogo) nextLogoPath = await uploadToBucket(selectedLogo, 'branding');
+      if (nextLogoPath) updatedSiteCopy['branding.logoPath'] = nextLogoPath;
+      else delete updatedSiteCopy['branding.logoPath'];
+    }
+
+    const payload = {
+      ...(logoChanged ? {site_copy: updatedSiteCopy} : {}),
+      name: $("profileName").value.trim(),
+      email: $("publicEmail").value.trim(),
+      professional_title: $("professionalTitle").value.trim(),
+      location: $("location").value.trim(),
+      short_bio: $("shortBio").value.trim(),
+      phone: $("phone").value.trim(),
+      linkedin_url: $("linkedin").value.trim(),
+      github_url: $("github").value.trim(),
+      cv_url: $("cvUrl").value.trim(),
+      experience_text: $("experience").value.trim(),
+      experience_start_date: $("experienceStartDate").value || null,
+      education: $("education").value.trim(),
+      industries: csvToArray($("industries").value),
+      profile_image_path: imagePath,
+      updated_at: new Date().toISOString()
+    };
+
+    const { data, error } = await supabaseClient
+      .from("portfolio_profile")
+      .update(payload)
+      .eq("id", "main")
+      .select("id,professional_title,experience_start_date,site_copy,updated_at");
+
+    if (error) throw error;
+    if (!data?.length) throw new Error('No profile record was updated. Confirm the main profile exists and you have update permission.');
+    if ((data[0].experience_start_date||null)!==(payload.experience_start_date||null)) throw new Error('The saved experience date was not verified. Reload the profile before editing again.');
+    if (data[0].professional_title !== payload.professional_title) throw new Error('The saved professional title differs from your entry. Reload the profile and retry.');
+    if (logoChanged && (data[0].site_copy?.['branding.logoPath'] || '') !== nextLogoPath) throw new Error('The saved logo could not be verified. Reload and try again.');
+
+    window.PortfolioPublishing?.notify("profile");
+    setStatus("adminMessage", "Profile published successfully. Open the public preview to verify the update.");
+    $('websiteLogo').value = '';
+    $('removeWebsiteLogo').checked = false;
+    if (studioLogoObjectUrl) { URL.revokeObjectURL(studioLogoObjectUrl); studioLogoObjectUrl = null; }
+    if (logoChanged) {
+      $('websiteLogoStatus').textContent = nextLogoPath ? 'Logo published.' : 'Initials restored.';
+      window.PortfolioBranding?.apply({site_copy:updatedSiteCopy});
+    }
+    $("profilePicture").value = "";
+    window.AdminUnsaved?.markSaved($("profileForm"));
+    try { await loadProfile(); }
+    catch(error) { setStatus('adminMessage','Profile saved, but the latest values could not be reloaded: '+(error.message||'Check your connection.'),true); }
+  } catch (error) {
+    setStatus("adminMessage", error.message || String(error), true);
+  } finally { saveButton.disabled=false; }
+});
+
+let editingProject = null;
+let loadedProjects = [];
+
+function publicStorageUrl(path) {
+  if (!path) return "";
+  return supabaseClient.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl;
+}
+
+async function removeStorageFiles(paths) {
+  const validPaths = (paths || []).filter(Boolean);
+  if (!validPaths.length) return;
+
+  const { error } = await supabaseClient.storage
+    .from("portfolio-media")
+    .remove(validPaths);
+
+  // Storage cleanup should not undo a successful DB edit.
+  if (error) console.warn("Old file cleanup failed:", error.message);
+}
+
+// Keep section history within the current visit.
+const adminProjectStepKey = 'portfolio-studio-project-step';
+const adminSections = new Set(['overview','homepage','services','about','skills','profile','headings','project','manage','reviews','youtube','settings']);
+const adminSteps = new Set(['overview','execution','results','media','feedback','publishing']);
+function adminReadSession(key) { try { return sessionStorage.getItem(key); } catch (_) { return null; } }
+function adminWriteSession(key,value) { try { sessionStorage.setItem(key,value); } catch (_) {} }
+function adminLocationSection() {
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('studio');
+  return requested && adminSections.has(requested) ? requested : null;
+}
+function adminOpenDashboard() {
+  const url = new URL(location.href);
+  if (url.searchParams.has('studio')) {
+    url.searchParams.delete('studio');
+    history.replaceState(history.state, '', url);
+  }
+  switchAdminTab('overview', {history:'none'});
+}
+function adminRestoreProjectStep() {
+  const step = adminReadSession(adminProjectStepKey);
+  if (!adminSteps.has(step)) return;
+  const button = document.querySelector('#projectForm [data-project-step="'+step+'"]');
+  if (button && !button.classList.contains('is-active')) button.click();
+}
+window.addEventListener('popstate', () => {
+  const section = adminLocationSection() || 'overview';
+  if (adminSections.has(section)) switchAdminTab(section, {history:'none'});
+  if (section === 'project') adminRestoreProjectStep();
+});
+document.getElementById('projectForm')?.addEventListener('click', event => {
+  const button = event.target.closest('[data-project-step]');
+  if (button && adminSteps.has(button.dataset.projectStep)) adminWriteSession(adminProjectStepKey,button.dataset.projectStep);
+});
+function switchAdminTab(tabName, options = {}) {
+  const tabs = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
+  const targetTab = tabs.find((item) => item.dataset.tab === tabName);
+  if (!targetTab) return;
+  const currentTab = tabs.find(item=>item.getAttribute('aria-selected')==='true');
+  if (currentTab && currentTab!==targetTab && window.AdminUnsaved?.confirmTabChange && !window.AdminUnsaved.confirmTabChange()) return;
+  tabs.forEach((item) => {
+    const active = item.dataset.tab === tabName;
+    item.classList.toggle("active", active);
+    item.setAttribute("aria-selected", String(active));
+    item.tabIndex = active ? 0 : -1;
+  });
+  document.querySelectorAll(".tab-page").forEach((page) => {
+    const active = page.dataset.page === tabName;
+    page.classList.toggle("active", active);
+    page.hidden = !active;
+  });
+  const preview = document.querySelector('[data-public-preview]');
+  if (preview) {
+    const sections = {
+      overview:'/', profile:'/#home', homepage:'/#featured-work', projects:'/#projects',
+      manage:'/#projects', about:'/#about', services:'/#what-i-do',
+      skills:'/#capabilities', experience:'/#experience', appearance:'/',
+      headings:'/', videos:'/#youtube', reviews:'/#projects'
+    };
+    preview.href = sections[tabName] || '/';
+    preview.setAttribute('aria-label', 'Open the matching public section in this tab');
+  }
+  if (options.history !== 'none') {
+    const url = new URL(location.href);
+    url.searchParams.set('studio',tabName);
+    const next = url.pathname + url.search + url.hash;
+    if (next !== location.pathname + location.search + location.hash) history.pushState({studio:tabName},'',next);
+  }
+  if (options.history !== 'none') targetTab.focus();
+}
+
+function clearProjectEditMode() {
+  editingProject = null;
+  $("editingProjectId").value = "";
+  window.PortfolioProjectRecovery?.refresh();
+  $("projectForm").reset();
+  updateCaseImpactStatus();
+  refreshProjectPreview();
+  $("projectReviewValidation").hidden = true;
+  document.querySelector(".project-testimonial-fold").open = false;
+  $("projectPublished").checked = false;
+  $("projectSubmitBtn").textContent = "Save Project Draft";
+  window.dispatchEvent(new Event("portfolio-project-editor-reset"));
+  $("cancelEditBtn").classList.remove("show");
+  $("editBanner").classList.remove("show");
+  $("currentFiles").classList.remove("show");
+  $("currentCoverRow").innerHTML = "";
+  $("currentReportRow").innerHTML = "";
+  $("removeCurrentCover").checked = false;
+  $("removeCurrentReport").checked = false;
+  $("coverHelp").textContent = "Choose a cover image for this project.";
+  $("reportHelp").textContent = "Upload the report file visitors should be able to open.";
+}
+
+function showCurrentFiles(project) {
+  const coverRow = $("currentCoverRow");
+  const reportRow = $("currentReportRow");
+  coverRow.innerHTML = "";
+  reportRow.innerHTML = "";
+
+  if (project.cover_path) {
+    const label = document.createElement("span");
+    label.textContent = "Cover:";
+    const link = document.createElement("a");
+    link.href = publicStorageUrl(project.cover_path);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "View current cover ↗";
+    coverRow.append(label, link);
+  } else {
+    coverRow.innerHTML = '<span class="muted-note">No cover image currently uploaded.</span>';
+  }
+
+  if (project.report_path) {
+    const label = document.createElement("span");
+    label.textContent = "Report:";
+    const link = document.createElement("a");
+    link.href = publicStorageUrl(project.report_path);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Open current report ↗";
+    reportRow.append(label, link);
+  } else {
+    reportRow.innerHTML = '<span class="muted-note">No report file currently uploaded.</span>';
+  }
+
+  $("currentFiles").classList.add("show");
+}
+
+function startEditingProject(projectId) {
+  const project = loadedProjects.find((item) => String(item.id) === String(projectId));
+  if (!project) {
+    setStatus("adminMessage", "Project could not be loaded for editing.", true);
+    return;
+  }
+
+  window.dispatchEvent(new Event("portfolio-project-editor-reset"));
+  editingProject = project;
+  $("editingProjectId").value = project.id;
+  window.PortfolioProjectRecovery?.refresh();
+  $("projectTitle").value = project.title || "";
+  $("projectCategory").value = project.category || "dashboard";
+  $("projectSummary").value = project.summary || "";
+  $("projectDescription").value = window.ProjectNarrativeFormat?.toPlainText?.(project.description || "") ?? project.description ?? "";
+  const caseFields = window.PortfolioCaseStudyFields.fromProject(project);
+  for (const key of window.PortfolioCaseStudyFields.keys) $("caseField_" + key).value = caseFields[key] || "";
+  $("caseField_impact_verified").checked = caseFields.impact_verified;
+  updateCaseImpactStatus();
+  refreshProjectPreview();
+  $("projectTools").value = Array.isArray(project.tools) ? project.tools.join(", ") : "";
+  $("projectDate").value = /^\d{4}-(0[1-9]|1[0-2])/.test(project.project_date || "") ? String(project.project_date).slice(0,7) : "";
+  const clientReview = project.client_review || {};
+  $("projectClientName").value = clientReview.name || "";
+  $("projectClientRole").value = clientReview.role || "";
+  $("projectClientCompany").value = clientReview.company || "";
+  $("projectClientQuote").value = clientReview.quote || "";
+  $("projectClientVerified").checked = clientReview.verified === true;
+  $("projectReviewValidation").hidden = true;
+  document.querySelector(".project-testimonial-fold").open = Boolean(clientReview.name || clientReview.quote);
+  $("projectUrl").value = project.external_url || "";
+  $("projectPublished").checked = Boolean(project.is_published);
+  $("projectCover").value = "";
+  $("projectReport").value = "";
+  window.PortfolioPdfGallery?.reset();window.PortfolioPdfGallery?.setExisting(project.media_gallery);
+  window.PortfolioProjectPreview?.setExisting(project);
+  $("removeCurrentCover").checked = false;
+  $("removeCurrentReport").checked = false;
+
+  $("projectSubmitBtn").textContent = "Save Project Changes";
+  $("cancelEditBtn").classList.add("show");
+  $("editBanner").classList.add("show");
+  $("editBannerTitle").textContent = `Editing: ${project.title}`;
+  $("coverHelp").textContent = project.cover_path
+    ? "Leave empty to keep the current cover, or choose a new image to replace it."
+    : "No current cover. Choose one if you want to add it.";
+  $("reportHelp").textContent = project.report_path
+    ? "Leave empty to keep the current report, or choose a new file to replace it."
+    : "No current report. Choose one if you want to add it.";
+
+  showCurrentFiles(project);
+  switchAdminTab("project");
+  $("projectTitle").focus({ preventScroll: true });
+
+  window.scrollTo({
+    top: Math.max(0, $("projectForm").getBoundingClientRect().top + window.scrollY - 120),
+    behavior: "auto"
+  });
+}
+
+$("cancelEditBtn").addEventListener("click", () => {
+  clearProjectEditMode();
+  window.AdminUnsaved?.markSaved($("projectForm"));
+  setStatus("adminMessage", "Edit cancelled.");
+});
+
+let narrativePreviewTimer;
+let lastNarrativePreview;
+function refreshProjectPreview({ deferNarrative = false } = {}) {
+  const summary = $("projectSummary").value;
+  const description = $("projectDescription").value;
+  $("projectSummaryCount").textContent = `${summary.length.toLocaleString()} / 5,000 characters`;
+  $("projectDescriptionCount").textContent = `${description.length.toLocaleString()} / 30,000 characters`;
+  $("projectPreviewTitle").textContent = $("projectTitle").value.trim() || "Project title";
+  $("projectPreviewSummary").textContent = summary.trim() || "Your short summary appears here.";
+  clearTimeout(narrativePreviewTimer);
+  const narrative = description.trim() || "Your full project description appears here.";
+  const renderNarrative = () => {
+    const formatter = window.ProjectNarrativeFormat;
+    if (!formatter || narrative === lastNarrativePreview) return;
+    formatter.render($("projectPreviewDescription"), narrative);
+    lastNarrativePreview = narrative;
+  };
+  if (deferNarrative) narrativePreviewTimer = setTimeout(renderNarrative, 180);
+  else renderNarrative();
+}
+["projectTitle", "projectSummary", "projectDescription"].forEach(id => $(id).addEventListener("input", () => refreshProjectPreview({ deferNarrative: true })));
+$("insertProjectOutline").addEventListener("click", () => {
+  const field = $("projectDescription");
+  const outline = "Business challenge\nWhat problem or decision did this project address?\n\nObjectives\nWhat did success look like?\n\nData and sources\nWhat data was used and how was it prepared?\n\nApproach and implementation\nExplain your methods, model, dashboard, analysis and decisions.\n\nKey findings\nWhat did you discover?\n\nBusiness impact and recommendations\nDescribe evidenced outcomes, limitations and next steps.";
+  if (field.value.trim() && !window.confirm("Append the case-study outline to your existing description?")) return;
+  field.value = field.value.trim() ? `${field.value.trim()}\n\n${outline}` : outline;
+  refreshProjectPreview();
+  field.focus();
+});
+refreshProjectPreview();
+
+function collectCaseStudy() {
+  const fields = {};
+  for (const key of window.PortfolioCaseStudyFields.keys) fields[key] = $("caseField_" + key).value;
+  fields.impact_verified = $("caseField_impact_verified").checked;
+  return window.PortfolioCaseStudyFields.normalize(fields);
+}
+function updateCaseImpactStatus() {
+  const draft = collectCaseStudy();
+  const preview = $("caseStructuredPreview");
+  if (preview) {
+    const labels = {problem:'Business problem',objectives:'Objectives',role:'My contribution',data_sources:'Data and sources',approach:'Approach',solution:'Solution',impact:'Results and impact',evidence:'Supporting evidence',limitations:'Limitations',learnings:'Learnings'};
+    const shown = window.PortfolioCaseStudyFields.keys.filter(key => draft[key] && (key !== 'impact' || draft.impact_verified));
+    const pending = Boolean(draft.impact && !draft.impact_verified);
+    preview.textContent = shown.length ? shown.map(key => labels[key]).join(' · ') + (pending ? ' · Impact requires confirmation' : '')
+      : pending ? 'Impact requires confirmation' : 'No structured case-study sections completed yet.';
+  }
+  const impact = $("caseField_impact").value.trim();
+  const confirmed = $("caseField_impact_verified").checked;
+  $("caseImpactEditorStatus").textContent = impact && !confirmed
+    ? "Impact has not been confirmed. Confirm its accuracy and publication permission, or remove the text before saving."
+    : impact && confirmed
+      ? "Confirmed impact can appear publicly after saving. This is owner-confirmed information, not independent third-party verification."
+      : "Only completed sections will appear; leave any irrelevant field empty.";
+}
+let caseImpactTimer;
+for (const field of document.querySelectorAll('[data-case-field]')) field.addEventListener('input', () => {
+  clearTimeout(caseImpactTimer);
+  caseImpactTimer = setTimeout(updateCaseImpactStatus, 120);
+});
+$("caseField_impact_verified").addEventListener('change', updateCaseImpactStatus);
+updateCaseImpactStatus();
+
+$("projectForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const submit=$("projectSubmitBtn");if(submit.disabled)return;
+  submit.disabled=true;
+
+  const isEditing = Boolean(editingProject);
+  const newlyUploaded = [];
+  let persisted = false;
+  setStatus("adminMessage", isEditing ? "Saving project changes..." : "Uploading project...");
+
+  try {
+    const name = $("projectClientName").value.trim();
+    const role = $("projectClientRole").value.trim();
+    const company = $("projectClientCompany").value.trim();
+    const quote = $("projectClientQuote").value.trim();
+    const verified = $("projectClientVerified").checked;
+    let validationMessage = "";
+    if (Boolean(quote) !== Boolean(name)) validationMessage = "Enter both the client name and testimonial, or leave both empty.";
+    else if (name && quote && !verified) validationMessage = "Confirm the client testimonial is genuine and publication is permitted before saving.";
+    else if (verified && (!name || !quote)) validationMessage = "Enter a client name and quotation to verify a testimonial.";
+    const reviewMessage = $("projectReviewValidation");
+    reviewMessage.textContent = validationMessage;
+    reviewMessage.hidden = !validationMessage;
+    if (validationMessage) { document.querySelector(".project-testimonial-fold").open = true; setStatus("adminMessage", validationMessage, true); reviewMessage.scrollIntoView({block:"center",behavior:"auto"}); return; }
+    const structured = collectCaseStudy();
+    const structuredHasContent = window.PortfolioCaseStudyFields.hasContent(structured);
+    if (structured.impact && !structured.impact_verified) {
+      $('caseField_impact_verified').closest('section').scrollIntoView({block:'center'});
+      $("caseField_impact_verified").focus({preventScroll:false});
+      throw new Error('Please confirm the accuracy and publication permission of your results, or clear the impact field before saving. Unconfirmed outcome claims cannot be stored publicly.');
+    }
+    const hadStructuredColumn = isEditing && Object.prototype.hasOwnProperty.call(editingProject, 'case_study');
+    if (structuredHasContent || hadStructuredColumn) {
+      // Fail before storage upload; normal project editing remains available even before the migration.
+      const probe = await supabaseClient.from('portfolio_projects').select('case_study').limit(1);
+      if (probe.error) throw new Error('Structured case studies require the V48 Supabase migration (docs/migrations/portfolio-v48-structured-case-study.sql). Apply it before publishing these fields. Your other project information was not changed.');
+    }
+    const galleryProbe=await supabaseClient.from('portfolio_projects').select('media_gallery').limit(1);
+    if(galleryProbe.error)throw new Error('Apply docs/migrations/portfolio-v52-7-pdf-gallery.sql before saving projects with gallery support.');
+    const newCoverFile = $("projectCover").files[0];
+    const newReportFile = $("projectReport").files[0];
+
+    let coverPath = isEditing ? (editingProject.cover_path || null) : null;
+    let reportPath = isEditing ? (editingProject.report_path || null) : null;
+
+    const oldCoverPath = coverPath;
+    const oldReportPath = reportPath;
+
+    if ($("removeCurrentCover").checked) coverPath = null;
+    if ($("removeCurrentReport").checked) reportPath = null;
+
+    if (newCoverFile) {
+      coverPath = await uploadToBucket(newCoverFile, "covers");
+      newlyUploaded.push(coverPath);
+    }
+
+    if (newReportFile) {
+      reportPath = await uploadToBucket(newReportFile, "reports");
+      newlyUploaded.push(reportPath);
+    }
+
+    const pdfGallery=window.PortfolioPdfGallery;
+    if(!pdfGallery?.ready())throw new Error('PDF gallery is still rendering. Wait for the images or disable gallery generation.');
+    const existingGallery=isEditing&&Array.isArray(editingProject.media_gallery)?editingProject.media_gallery:[];
+    let mediaGallery=existingGallery;
+    const galleryFiles=pdfGallery?.files()||[];
+    if(galleryFiles.length){mediaGallery=[];for(const file of galleryFiles){const path=await uploadToBucket(file,'gallery');newlyUploaded.push(path);mediaGallery.push({path});}}
+    const payload = {
+      media_gallery:mediaGallery,
+      client_review: name && quote && verified ? {name, role, company, quote, verified: true} : null,
+      title: $("projectTitle").value.trim(),
+      category: $("projectCategory").value,
+      summary: $("projectSummary").value.trim(),
+      description: window.ProjectNarrativeFormat.toPlainText($("projectDescription").value),
+      tools: csvToArray($("projectTools").value),
+      project_date: $("projectDate").value || null,
+      cover_path: coverPath,
+      report_path: reportPath,
+      external_url: $("projectUrl").value.trim() || null,
+      is_published: $("projectPublished").checked,
+      updated_at: new Date().toISOString()
+    };
+    if (structuredHasContent || hadStructuredColumn) payload.case_study = structuredHasContent ? structured : null;
+
+    let dbError = null;
+
+    if (isEditing) {
+      // Keep the same row/project identity. This prevents duplicates on the public site.
+      const result = await supabaseClient
+        .from("portfolio_projects")
+        .update(payload)
+        .eq("id", editingProject.id)
+        .select("id");
+
+      dbError = result.error || (!result.data?.length ? new Error('Project update was not confirmed; check owner permissions.') : null);
+
+      if (!dbError) {
+        const cleanup = [];
+        if (oldCoverPath && oldCoverPath !== coverPath) cleanup.push(oldCoverPath);
+        if (oldReportPath && oldReportPath !== reportPath) cleanup.push(oldReportPath);
+        if(galleryFiles.length)cleanup.push(...existingGallery.map(x=>typeof x==='string'?x:x?.path).filter(Boolean));
+        await removeStorageFiles(cleanup);
+      }
+    } else {
+      payload.slug = slugify(payload.title);
+      payload.sort_order = 100;
+
+      const result = await supabaseClient
+        .from("portfolio_projects")
+        .insert(payload)
+        .select("id");
+
+      dbError = result.error || (!result.data?.length ? new Error('Project insert was not confirmed; check owner permissions.') : null);
+    }
+
+    if (dbError) throw dbError;
+    persisted = true;
+    window.PortfolioPublishing?.notify("projects");
+
+    setStatus(
+      "adminMessage",
+      isEditing
+        ? "Project changes saved successfully. The public page will show the updated version."
+        : payload.is_published ? "Project published successfully." : "Project saved as a private draft."
+    );
+
+    window.AdminUnsaved?.markSaved($("projectForm"));
+    await window.PortfolioProjectRecovery?.saved();
+    clearProjectEditMode();
+    try { await loadProjects(); }
+    catch(error) {setStatus('adminMessage','Project saved, but the library could not be refreshed: '+(error.message||'Check your connection.'),true);}
+
+    if (isEditing) switchAdminTab("manage");
+  } catch (error) {
+    if (!persisted && newlyUploaded.length) await removeStorageFiles(newlyUploaded);
+    setStatus("adminMessage", error.message || String(error), true);
+  } finally {submit.disabled=false;}
+});
+
+async function deleteProject(projectId) {
+  const project = loadedProjects.find((item) => String(item.id) === String(projectId));
+  if (!project) return;
+
+  if (!await window.PortfolioConfirm(`Delete "${project.title}" and its uploaded files permanently? This removes the project from the public portfolio too.`)) return;
+
+  const { data: deletedRows, error } = await supabaseClient
+    .from("portfolio_projects")
+    .delete()
+    .eq("id", projectId)
+    .select("id");
+
+  if (error || !deletedRows?.length) {
+    setStatus("adminMessage", error?.message || "Delete could not be confirmed. Check owner permissions.", true);
+    return;
+  }
+
+  await removeStorageFiles([project.cover_path, project.report_path,...(Array.isArray(project.media_gallery)?project.media_gallery:[]).map(item=>typeof item==='string'?item:item?.path).filter(Boolean)]);
+
+  if (editingProject && String(editingProject.id) === String(projectId)) {
+    clearProjectEditMode();
+  }
+
+  window.PortfolioPublishing?.notify("projects");
+  setStatus("adminMessage", "Project deleted successfully.");
+  await loadProjects();
+}
+
+async function loadProjects() {
+  // Supabase REST defaults to a bounded response. Fetch in predictable pages so
+  // larger portfolios do not silently omit projects from the Admin editor.
+  const pageSize = 200;
+  const allProjects = [];
+  try {
+    for (let offset = 0; ; offset += pageSize) {
+      const request = supabaseClient.from("portfolio_projects")
+        .select("*")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: true })
+        .order("id", { ascending: true })
+        .range(offset, offset + pageSize - 1);
+      const { data, error } = await (window.AdminWorkspace?.withTimeout || ((promise)=>promise))(
+        request, 10000, 'Project loading');
+      if (error) throw error;
+      allProjects.push(...(data || []));
+      if (!data || data.length < pageSize) break;
+      if (offset + pageSize >= 5000) throw new Error('Project listing exceeds 5,000 items; refine the Admin listing.');
+    }
+  } catch (error) {
+    window.dispatchEvent(new CustomEvent('portfolio-admin-load-error',{detail:{source:'projects'}}));
+    throw error;
+  }
+
+  loadedProjects = allProjects;
+  window.portfolioProjectsSnapshot = loadedProjects;
+  window.dispatchEvent(new CustomEvent("portfolio-projects-updated", {detail:{projects:loadedProjects}}));
+
+  const container = $("adminProjects");
+  container.innerHTML = "";
+
+  if (!loadedProjects.length) {
+    container.innerHTML = '<div class="manage-card"><div><h4>No projects yet</h4><p>Add your first project from the Project editor.</p></div></div>';
+    return;
+  }
+
+  const cards = document.createDocumentFragment();
+  loadedProjects.forEach((project) => {
+    const card = document.createElement("article");
+    card.className = "manage-card";
+    card.innerHTML = `
+      <div>
+        <h4>${String(project.title || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}</h4>
+        <p>${project.category} • ${project.is_published ? "Published" : "Draft"}${project.report_path ? " • Report uploaded" : ""}</p>
+        <p class="admin-project-summary"></p>
+      </div>
+      <div class="manage-actions">
+        <button class="edit-btn" data-edit-project="${project.id}" type="button">Edit</button>
+        <button class="danger-btn" data-delete-project="${project.id}" type="button">Delete</button>
+      </div>
+    `;
+    card.querySelector(".admin-project-summary").textContent = project.summary || "No short summary added.";
+    if (project.is_published) {
+      const link=document.createElement('a');
+      link.className='btn btn-secondary';
+      link.href='/case-study.html?id='+encodeURIComponent(project.id);
+      link.target='_self';
+      link.textContent='View public →';
+      card.querySelector('.manage-actions').prepend(link);
+    }
+    cards.appendChild(card);
+  });
+
+  container.replaceChildren(cards);
+}
+
+$("adminProjects").addEventListener("click", event => {
+  const action = event.target.closest("button[data-edit-project], button[data-delete-project]");
+  if (!action) return;
+  if (action.dataset.editProject) startEditingProject(action.dataset.editProject);
+  else if (action.dataset.deleteProject) void deleteProject(action.dataset.deleteProject);
+});
+
+supabaseClient.auth.onAuthStateChange(() => {
+  void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
+});
+
+void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
+
+</script>
+  <script src="admin-pdf-gallery.js?v=1dd5f86b6938" defer></script><script src="project-narrative-format.js?v=73e8aabc278e" defer></script><script src="admin-cloud-state.js?v=14d2c2777084" defer></script><script src="admin-project-autosave.js?v=stable-interactions" defer></script><script src="admin-exact-preview.js?v=1beffaf68d0b" defer></script><script src="owner-project-draft.js?v=draft-workspace" defer></script>
+  <script src="admin-reviews.js?v=3972ebd68365" defer></script>
+  <script src="site-headings.js?v=bb53a0f9640c" defer></script>
+  <script src="owner-headings.js?v=fde6e583dfa3" defer></script>
+  <script src="owner-about.js?v=838f736a13cc" defer></script>
+  <script src="skills-taxonomy.js?v=6586ad2cc86d" defer></script>
+  <script src="owner-certifications.js?v=a02e6dcaaa41" defer></script>
+  <script src="owner-skills.js?v=3735e21f2039" defer></script>
+  <script src="owner-youtube.js?v=75a86404dcf0" defer></script>
+  <script src="ui-enhancements.js?v=65d77deede98" defer></script>
+  <script src="admin-mode-v55.js?v=0e046c34ca88" defer></script>
+  <script src="owner-palette.js?v=stable-interactions" defer></script>
+<script src="portfolio-feature-selection.js?v=571e1061440b" defer></script>
+<script src="experience-years.js?v=f09c38c1c05c" defer></script>
+<script src="owner-experience-preview.js?v=83f6521ebedc" defer></script>
+<script src="hero-introduction.js?v=0ec90c8fa2bf" defer></script>
+<script src="owner-homepage-editor.js?v=featured-process-link" defer></script>
+<script src="owner-homepage-stats.js?v=codex-stats-20261123" defer></script>
+<script src="owner-services.js?v=174dea43b565" defer></script>
+<script src="portfolio-motion.js?v=8089df2a5b8c" defer></script>
+  <script src="portfolio-publishing.js?v=9a23d3d22210" defer></script>
+  <script src="studio-v40.js?v=5823f5bfbc89" defer></script>
+  <script src="admin-public-health.js?v=95962e924d35" defer></script>
+  <script src="premium-icons-v12.js?v=1e3a8328d78a" defer></script>
+  
+  <script src="admin-background-ai.js?v=d6ed7e90b86b" defer></script>
+<script src="admin-confirm.js?v=53ac998ba185" defer></script><script src="admin-v58-40-7-9.js?v=90e42e117f8d" defer></script></body>
+</html>
