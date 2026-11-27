@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
 
-<link rel="stylesheet" href="premium-five-themes.css?v=viewport-admin-rail" data-premium-five-themes>
+<link rel="stylesheet" href="premium-five-themes.css?v=draft-workspace" data-premium-five-themes>
   <style>
     html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) {
       background: var(--v24-auth-bg) !important;
@@ -616,23 +616,23 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
         <form id="projectForm" class="owner-form">
           <input id="editingProjectId" type="hidden" value="">
           <section class="ai-draft-box full-width" aria-labelledby="aiDraftTitle">
-            <div class="ai-draft-title"><span class="ai-draft-spark" aria-hidden="true">✦</span><div><span class="eyebrow">OPTIONAL / OWNER-ONLY</span><h3 id="aiDraftTitle">Create with AI</h3><p>Upload your evidence and Gemini will populate supported empty fields automatically. Review every field before publishing.</p></div></div>
+            <div class="ai-draft-title"><span class="ai-draft-spark" aria-hidden="true">✦</span><div><h3 id="aiDraftTitle">Prepare a project draft</h3><p>Add source files and Gemini will fill supported fields in your project form.</p></div></div>
             <div class="ai-draft-grid">
               <label class="full-width"><span>Project documents or screenshots</span><input id="aiDraftFiles" type="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.jpg,.jpeg,.png,.webp" multiple aria-describedby="aiDraftFileHelp"><small id="aiDraftFileHelp">Up to 4 files: 15 MB each, 40 MB combined. PDF, DOCX, XLSX, CSV, TXT, Markdown and images. Each file is analysed separately; successful results are retained when another file fails. Larger files upload to a private temporary Supabase bucket, then are removed after analysis. Files are never attached or published automatically.</small></label>
               <label class="full-width"><span>Optional context for the AI</span><textarea id="aiDraftContext" rows="2" maxlength="600" placeholder="Example: This is a sample sales dashboard; please do not claim I implemented the source system."></textarea></label>
               <label class="ai-draft-consent full-width"><input type="checkbox" id="aiDraftConsent"><span>I confirm these materials may be processed by Google Gemini, and I have removed sensitive client or personal data. Google may use free-tier submissions to improve its products. I understand AI findings are suggestions, not independently verified facts.</span></label>
             </div>
-            <div class="ai-draft-actions"><button id="aiDraftAnalyze" type="button" class="btn btn-primary">✦ Analyse &amp; prepare draft</button><button id="aiDraftClear" type="button" class="btn btn-secondary">Clear AI suggestions</button></div>
+            <div class="ai-draft-actions"><button id="aiDraftAnalyze" type="button" class="btn btn-primary">✦ Analyse &amp; prepare draft</button><button id="aiDraftClear" type="button" class="btn btn-secondary">Reset AI draft</button></div>
             <p id="aiDraftStatus" role="status" aria-live="polite" class="ai-draft-status">Select documents to begin. Large files use temporary private storage and are removed after analysis. Nothing is published.</p>
             <div id="aiDraftExtraction" class="ai-draft-review" hidden>
               <h4>Step 1 — Verify extracted source text</h4>
-              <p class="muted-note">Check the OCR/transcription against your original file. Correct errors here, then confirm before generating project suggestions. For multi-page documents, this preview covers the first section only; later sections are processed during analysis.</p>
+              <p class="muted-note">Check the OCR/transcription against your original file. Correct errors here, then confirm before filling the project form. For multi-page documents, this preview covers the first section only; later sections are processed during analysis.</p>
               <label class="full-width"><span id="aiDraftExtractionLabel">Source transcription</span><textarea id="aiDraftExtractionText" rows="9" maxlength="12000" spellcheck="false" style="width:100%;min-height:180px"></textarea></label>
               <ul id="aiDraftExtractionWarnings" class="ai-draft-warnings"></ul>
               <label class="ai-draft-consent"><input type="checkbox" id="aiDraftExtractionConfirmed"><span>I have checked this transcription against the uploaded source and corrected any errors I noticed.</span></label>
-              <button id="aiDraftGenerate" type="button" class="btn btn-primary">Generate suggestions from reviewed evidence</button>
+              <button id="aiDraftGenerate" type="button" class="btn btn-primary">Fill project form</button>
             </div>
-            <div id="aiDraftReview" class="ai-draft-review" hidden><div class="ai-draft-review-title"><h4 id="aiDraftReviewHeading">Review suggestions by section</h4><button id="aiDraftApplyEmpty" type="button" class="btn btn-secondary">Fill empty fields only</button></div><p class="muted-note">Supported empty fields are automatically populated. Existing manual content is preserved. Remaining suggestions can be applied individually; verify all claims against your source files.</p><div id="aiDraftSuggestions" class="ai-draft-suggestions"></div><ul id="aiDraftWarnings" class="ai-draft-warnings" hidden></ul></div>
+            <details id="aiDraftReview" class="ai-draft-review" hidden><summary>Field-by-field tools</summary><div class="ai-draft-review-title"><h4 id="aiDraftReviewHeading">Review suggestions by section</h4><button id="aiDraftApplyEmpty" type="button" class="btn btn-secondary">Fill empty fields only</button></div><p class="muted-note">Supported empty fields are automatically populated. Existing manual content is preserved. Remaining suggestions can be applied individually; verify all claims against your source files.</p><div id="aiDraftSuggestions" class="ai-draft-suggestions"></div></details><ul id="aiDraftWarnings" class="ai-draft-warnings" hidden></ul>
           </section>
 <div class="project-autosave-controls full-width"><span id="projectAutosaveStatus" role="status">Private draft recovery initializes after sign-in</span><button type="button" id="projectAutosaveRestore" hidden>Restore recovery draft</button><button type="button" id="projectAutosaveDiscard" hidden>Discard recovery draft</button></div><nav class="v523-editor-nav full-width" aria-label="Project editor sections"><button type="button" data-project-step="overview">1 · Overview</button><button type="button" data-project-step="execution">2 · Project story</button><button type="button" data-project-step="results">3 · Results</button><button type="button" data-project-step="media">4 · Media</button><button type="button" data-project-step="feedback">5 · Client feedback</button><button type="button" data-project-step="publishing">6 · Preview &amp; publish</button></nav><p class="v523-editor-tip full-width">Your changes stay in the editor while navigating sections. Save a draft before leaving this page.</p><section id="projectSection_overview" class="project-editor-section full-width " aria-labelledby="projectHeading_overview"><h3 id="projectHeading_overview">Project Overview</h3><p class="muted-note">Introduce the project, its purpose and goals.</p><div class="project-section-fields"><label>
             <span>Project title</span>
@@ -771,7 +771,7 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
     </section>
   </main>
 
-<script src="admin-v52-unified.js?v=86dac1e8647a"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=9b4f566a46d7"></script>
+<script src="admin-v52-unified.js?v=86dac1e8647a"></script><script onerror="window.PortfolioStudioStartup?.fail()" src="admin-redesign.js?v=draft-workspace"></script>
   <script src="admin-workspace-health.js?v=72d9bc278af7"></script>
   <script src="admin-experience.js?v=5d712a8310ca" defer></script>
   <script src="admin-navigation-2026.js?v=stable-interactions" defer></script>
@@ -1721,7 +1721,7 @@ supabaseClient.auth.onAuthStateChange(() => {
 void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.message||'Unable to load workspace.'),true));
 
 </script>
-  <script src="admin-pdf-gallery.js?v=1dd5f86b6938" defer></script><script src="project-narrative-format.js?v=73e8aabc278e" defer></script><script src="admin-cloud-state.js?v=14d2c2777084" defer></script><script src="admin-project-autosave.js?v=stable-interactions" defer></script><script src="admin-exact-preview.js?v=1beffaf68d0b" defer></script><script src="owner-project-draft.js?v=722d15618a97" defer></script>
+  <script src="admin-pdf-gallery.js?v=1dd5f86b6938" defer></script><script src="project-narrative-format.js?v=73e8aabc278e" defer></script><script src="admin-cloud-state.js?v=14d2c2777084" defer></script><script src="admin-project-autosave.js?v=stable-interactions" defer></script><script src="admin-exact-preview.js?v=1beffaf68d0b" defer></script><script src="owner-project-draft.js?v=draft-workspace" defer></script>
   <script src="admin-reviews.js?v=3972ebd68365" defer></script>
   <script src="site-headings.js?v=bb53a0f9640c" defer></script>
   <script src="owner-headings.js?v=fde6e583dfa3" defer></script>

@@ -299,7 +299,7 @@
     }
    }
    if(run===thisRun){
-    if(latest){latest.sources=chosen.map((f,i)=>({index:i+1,name:f.name}));latest.warnings=[...new Set([...(latest.warnings||[]),...failures])];if(!onlyField){const count=autoFillReviewedDraft();status(`${count} supported fields auto-filled. Review and confirm before publishing.`, 'success');}showSuggestions();if(persistent)await window.PortfolioProjectRecovery?.flush();await checkpoint(chosen);}
+    if(latest){latest.sources=chosen.map((f,i)=>({index:i+1,name:f.name}));latest.warnings=[...new Set([...(latest.warnings||[]),...failures])];if(!onlyField){const count=autoFillReviewedDraft();status(`${count} supported fields filled in the project form. Review the draft before publishing.`, 'success');}showSuggestions();if(persistent)await window.PortfolioProjectRecovery?.flush();await checkpoint(chosen);}
     status(signal.aborted?'Analysis cancelled. Completed suggestions are retained.':failures.length?`Completed with issues. ${failures.join(' ')} Retry analysis to retry incomplete files; successful files are retained.`:onlyField?'Suggestion regenerated. Review before applying.':'AI filled supported empty fields. Review the draft and confirm all claims before publishing.',failures.length?'warn':'success');
    }
   }catch(error){if(run===thisRun)status(error.message,'error');}
@@ -315,7 +315,7 @@
   if(!['summary','description','solution'].some(f=>String(inputFor(f)?.value||latest?.suggestions?.[f]||'').trim()))status('The source did not support narrative suggestions. Review the extracted text or add documented project context.','warn');
  }
 
- function reset(){persistent=null;resumeFiles=null;rejected.clear();reviewedText=null;$('aiDraftExtraction').hidden=true;$('aiDraftExtractionConfirmed').checked=false;run++;if(controller)controller.abort();cache.clear();latest=null;$('aiDraftReview').hidden=true;$('aiDraftSuggestions').replaceChildren();$('aiDraftWarnings').replaceChildren();$('aiDraftFiles').value='';$('aiDraftContext').value='';$('aiDraftConsent').checked=false;status('Select files to begin. Large files are held temporarily in private storage and deleted after analysis.');}
+ function reset(){persistent=null;resumeFiles=null;rejected.clear();reviewedText=null;$('aiDraftExtraction').hidden=true;$('aiDraftExtractionConfirmed').checked=false;run++;if(controller)controller.abort();cache.clear();latest=null;$('aiDraftReview').hidden=true;$('aiDraftReview').open=false;$('aiDraftWarnings').hidden=true;$('aiDraftSuggestions').replaceChildren();$('aiDraftWarnings').replaceChildren();$('aiDraftFiles').value='';$('aiDraftContext').value='';$('aiDraftConsent').checked=false;status('Select files to begin. Large files are held temporarily in private storage and deleted after analysis.');}
  document.addEventListener('DOMContentLoaded',()=>{
   if(!$('aiDraftAnalyze'))return;
   const recovery=document.createElement('div');recovery.className='ai-cloud-controls';
@@ -336,7 +336,7 @@
   $('aiDraftClear').addEventListener('click',async()=>{if(persistent){if(!confirm('Delete saved AI progress and its private source files?'))return;try{await journalChain;await window.PortfolioCloudState.remove(persistent.key);await clearPrivateUploads((persistent.sources||[]).map(f=>f._stored?.path).filter(Boolean));}catch(error){status(error.message,'error');return;}}reset();});
   $('projectForm').addEventListener('reset',()=>queueMicrotask(()=>{reset();}));
   window.addEventListener('portfolio-project-editor-reset',reset);
-  $('aiDraftFiles').addEventListener('change',()=>{persistent=null;resumeFiles=null;reviewedText=null;$('aiDraftExtraction').hidden=true;$('aiDraftExtractionConfirmed').checked=false;run++;if(controller)controller.abort();cache.clear();latest=null;$('aiDraftReview').hidden=true;const items=Array.from($('aiDraftFiles').files||[]);status(items.length?`${items.length} file(s) selected. Files stay on your device until you request analysis.`:'Select documents to begin.');});
+  $('aiDraftFiles').addEventListener('change',()=>{persistent=null;resumeFiles=null;reviewedText=null;$('aiDraftExtraction').hidden=true;$('aiDraftExtractionConfirmed').checked=false;run++;if(controller)controller.abort();cache.clear();latest=null;$('aiDraftReview').hidden=true;$('aiDraftReview').open=false;$('aiDraftWarnings').hidden=true;const items=Array.from($('aiDraftFiles').files||[]);status(items.length?`${items.length} file(s) selected. Files stay on your device until you request analysis.`:'Select documents to begin.');});
   $('projectPublished').addEventListener('change',()=>{
    if(!$('projectPublished').checked||!latest)return;
    const pending=keys.filter(key=>String(latest.suggestions?.[key]||'').trim());

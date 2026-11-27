@@ -52,7 +52,7 @@
  groupFields('aboutEditorForm','A clear introduction','Start with a headline and a short introduction.',['#aboutTitleEditor','#aboutIntroEditor']);
  groupFields('aboutEditorForm','Your professional story','Give your work context, in your own voice.',['#aboutBioEditor']);
  const ai=root.querySelector('#projectForm .ai-draft-panel')||$('aiDraftTitle')?.closest('section');
- if(ai){const fold=make('details','ad-ai-workspace');const summary=make('summary');summary.append(icon('skills'),make('span','','Draft with AI'),make('small','','Optional · source-based assistance'));ai.before(fold);fold.append(summary,ai);}
+ if(ai){const fold=make('details','ad-ai-workspace');const summary=make('summary');summary.append(icon('skills'),make('span','','Draft with AI'));ai.before(fold);fold.append(summary,ai);}
  const library=$('adminProjects');if(library){
   const tools=make('div','ad-library-tools');const label=make('label','ad-library-search','Find a project');const search=make('input');search.type='search';search.placeholder='Search title, category or summary…';search.id='adProjectSearch';label.append(search);
   const filterLabel=make('label','','Visibility');const filter=make('select');filter.id='adProjectVisibility';for(const [value,text] of [['all','All projects'],['published','Published'],['draft','Drafts']]){const o=make('option','',text);o.value=value;filter.append(o);}filterLabel.append(filter);const count=make('span','ad-library-count');count.id='adProjectCount';count.setAttribute('role','status');tools.append(label,filterLabel,count);library.before(tools);const empty=make('p','ad-empty-state','No projects match these filters.');empty.hidden=true;library.after(empty);
