@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
 
-<link rel="stylesheet" href="premium-five-themes.css?v=studio-section-layout" data-premium-five-themes>
+<link rel="stylesheet" href="premium-five-themes.css?v=responsive-scroll" data-premium-five-themes>
   <style>
     html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) {
       background: var(--v24-auth-bg) !important;
@@ -1400,7 +1400,7 @@ function startEditingProject(projectId) {
 
   window.scrollTo({
     top: Math.max(0, $("projectForm").getBoundingClientRect().top + window.scrollY - 120),
-    behavior: "smooth"
+    behavior: "auto"
   });
 }
 
@@ -1496,7 +1496,7 @@ $("projectForm").addEventListener("submit", async (event) => {
     const reviewMessage = $("projectReviewValidation");
     reviewMessage.textContent = validationMessage;
     reviewMessage.hidden = !validationMessage;
-    if (validationMessage) { document.querySelector(".project-testimonial-fold").open = true; setStatus("adminMessage", validationMessage, true); reviewMessage.scrollIntoView({block:"center",behavior:window.matchMedia("(max-width: 1000px)").matches ? "auto" : "smooth"}); return; }
+    if (validationMessage) { document.querySelector(".project-testimonial-fold").open = true; setStatus("adminMessage", validationMessage, true); reviewMessage.scrollIntoView({block:"center",behavior:"auto"}); return; }
     const structured = collectCaseStudy();
     const structuredHasContent = window.PortfolioCaseStudyFields.hasContent(structured);
     if (structured.impact && !structured.impact_verified) {

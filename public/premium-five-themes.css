@@ -1898,3 +1898,22 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-
   }
   html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-heading .ad-page-actions { width: auto; }
 }
+
+/* Keep scrolling native and update the progress indicator without resizing it. */
+html:root[data-theme], html:root[data-theme] body { scroll-behavior: auto !important; }
+#progressBar {
+  width: 100% !important;
+  transform: scaleX(var(--page-scroll-progress, 0));
+  transform-origin: left center;
+  transition: none !important;
+  pointer-events: none;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) :is(#siteHeader,.case-site-nav,.qa-header) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: var(--resolved-bg, var(--site-bg)) !important;
+}
+html:root.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-top {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
