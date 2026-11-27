@@ -14,6 +14,8 @@ for(const page of pages){
    const url=match[1];
    if(!url||/^(?:https?:|data:|mailto:|tel:|#|javascript:|\/\/)/i.test(url))continue;
    const pathname=url.split(/[?#]/)[0];
+   // Vercel serves Speed Insights from a platform route, not a public file.
+   if(pathname==='/_vercel/speed-insights/script.js')continue;
    if(!pathname||/\{\{|\$\{|%[0-9A-F]{2}/i.test(pathname))continue;
    const target=path.resolve(pathname.startsWith('/')?root:path.join(root,path.dirname(page)),pathname.replace(/^\//,''));
    assert.ok(target.startsWith(root+path.sep)||target===root,`Escaping public root: ${page}: ${url}`);
