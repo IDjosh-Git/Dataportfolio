@@ -5,6 +5,11 @@
  const dock=document.getElementById('footerAiDock');
  const chat=document.getElementById('aiWindow');
  if(!launcher||!dock||!chat)return;
+ // A transform on the root element changes the containing block for every fixed
+ // descendant. Keep public-page pointer and hover effects from pushing this
+ // viewport launcher below the page while it is in floating mode.
+ document.documentElement.style.setProperty('transform','none','important');
+ document.documentElement.style.setProperty('translate','none','important');
  let docked=false;
  let frame=0;
  const smallScreen=()=>window.matchMedia('(max-width: 760px)').matches;
