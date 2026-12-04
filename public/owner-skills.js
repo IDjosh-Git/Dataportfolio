@@ -8,6 +8,9 @@
   const addButton = byId('addSkillRow');
   const saveButton = byId('saveSkillsButton');
   const status = byId('skillsSaveStatus');
+  const groupingPanel = byId('skillGroupingPanel');
+  const groupingList = byId('skillGroupingPreview');
+  const groupingButton = byId('groupExistingToolSkills');
   const taxonomy = window.PortfolioSkills;
   if (!taxonomy) { console.error('Skills taxonomy failed to load.'); return; }
   function announce(message, error = false) {
@@ -93,6 +96,74 @@
     button.setAttribute('aria-label', label);
     button.addEventListener('click', action);
     return button;
+  }
+
+  const groupingRules = [
+    { names:['dax','dax measures','data analysis expressions'], targets:[/power\s*bi/i] },
+    { names:['semantic model','semantic models','semantic modeling','semantic modelling','semantic modeling and design','semantic modelling and design'], targets:[/power\s*bi/i] },
+    { names:['data model','data modeling','data modelling','tabular modeling','tabular modelling','tmdl','tabular model definition language'], targets:[/power\s*bi/i] },
+    { names:['dashboard design','dashboard development','data visualization','data visualisation'], targets:[/power\s*bi/i,/tableau/i] },
+    { names:['excel formulas','spreadsheet formulas','pivot table','pivot tables','pivottables','lookup formulas','excel lookup formulas','xlookup','vlookup','index match','sumifs','pivot charts'], targets:[/excel/i] },
+    { names:['sql querying','sql queries','sql joins','sql query writing','common table expressions','ctes','sql window functions','window functions','query optimization','query optimisation'], targets:[/^sql$|sql server/i] },
+    { names:['pandas','python pandas','numpy','python scripting'], targets:[/python/i] }
+  ];
+  function normalizedSkillKey(value) { return String(value||'').toLocaleLowerCase().replace(/[^a-z0-9]/g,''); }
+  function isToolEntry(entry) {
+    return entry?.metadata?.kind==='tool' || /power\s*bi|microsoft\s*excel|\bexcel\b|\bpower\s*query\b|\bsql\b|tableau|\bpython\b|databricks|snowflake|postgres|mysql|mongodb|\bazure\b|\baws\b|github|docker/i.test(entry?.name||'');
+  }
+  function buildGroupingPlan(entries) {
+    const plan=[];
+    entries.forEach((source,index)=>{
+      if(!source?.name)return;
+      const sourceKey=normalizedSkillKey(source.name);
+      const rule=groupingRules.find(item=>item.names.some(name=>normalizedSkillKey(name)===sourceKey));
+      if(!rule)return;
+      const parents=entries.filter((entry,parentIndex)=>parentIndex!==index&&isToolEntry(entry)&&rule.targets.some(pattern=>pattern.test(entry.name)));
+      if(parents.length)plan.push({sourceIndex:index,skill:source.name,description:source.description||'',parents:parents.map(entry=>entry.name)});
+    });
+    return plan;
+  }
+  function refreshGroupingPanel() {
+    if(!groupingPanel||!groupingList||!groupingButton)return;
+    const plan=buildGroupingPlan(savedSkills);
+    groupingList.replaceChildren();
+    plan.forEach(item=>{
+      const li=document.createElement('li');
+      const skill=document.createElement('strong');skill.textContent=item.skill;
+      const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent=' → ';
+      const parents=document.createElement('span');parents.textContent=item.parents.join(', ');
+      li.append(skill,arrow,parents);groupingList.append(li);
+    });
+    groupingPanel.hidden=!plan.length;
+    groupingButton.disabled=busy||!plan.length;
+    groupingButton.textContent=plan.length===1?'Move 1 skill under its tool':`Move ${plan.length} skills under their tools`;
+  }
+  async function groupExistingSkills() {
+    if(busy)return;
+    const plan=buildGroupingPlan(savedSkills);
+    if(!plan.length){refreshGroupingPanel();return;}
+    const next=savedSkills.map(entry=>({...entry,metadata:{...entry.metadata,
+      related_skills:Array.isArray(entry.metadata.related_skills)?[...entry.metadata.related_skills]:[],
+      related_skill_descriptions:{...(entry.metadata.related_skill_descriptions||{})}
+    }}));
+    const removed=new Set();
+    for(const item of plan){
+      const source=next[item.sourceIndex];
+      for(const parentName of item.parents){
+        const parent=next.find(entry=>entry.name===parentName);
+        if(!parent)continue;
+        if(!parent.metadata.related_skills.some(value=>normalizedSkillKey(value)===normalizedSkillKey(source.name)))parent.metadata.related_skills.push(source.name);
+        if(source.description)parent.metadata.related_skill_descriptions[source.name]=source.description;
+      }
+      removed.add(item.sourceIndex);
+    }
+    const grouped=next.filter((_,index)=>!removed.has(index));
+    busy=true;saveButton.disabled=true;groupingButton.disabled=true;announce('Grouping the existing skills under their tools…');
+    try{
+      await persist(grouped);savedSkills=grouped;resetDraft();renderSaved();
+      announce(`Grouped ${plan.length} existing skill${plan.length===1?'':'s'} under the matching tools.`);
+    }catch(error){announce(error?.message||'Could not group the existing skills. Your saved list is unchanged.',true);}
+    finally{busy=false;saveButton.disabled=false;refreshGroupingPanel();}
   }
 
   function updateCategory(row) {
@@ -225,6 +296,7 @@
     iconInput.placeholder = 'e.g. code'; iconInput.pattern = '[a-zA-Z0-9_-]*'; iconInput.value = metadata.icon_key || '';
     iconLabel.append(iconInput);
     row.dataset.iconPng = typeof metadata.icon_png === 'string' && metadata.icon_png.startsWith('data:image/png;base64,') ? metadata.icon_png : '';
+    row.dataset.relatedSkillDescriptions = JSON.stringify(metadata.related_skill_descriptions||{});
     const brandPreview = document.createElement('span'); brandPreview.className = 'skill-brand-preview'; brandPreview.hidden = !row.dataset.iconPng;
     const brandPreviewImage = document.createElement('img'); brandPreviewImage.alt = ''; brandPreviewImage.width = 32; brandPreviewImage.height = 32;
     if (row.dataset.iconPng) brandPreviewImage.src = row.dataset.iconPng;
@@ -278,6 +350,17 @@
         const nestedLabel=document.createElement('strong');nestedLabel.textContent='Skills';
         const nestedItems=document.createElement('span');
         [...new Set(skill.metadata.related_skills.map(value=>String(value||'').trim()).filter(Boolean))].slice(0,15).forEach(label=>{
+          const chip=document.createElement('span');chip.textContent=label;
+          chip.title=skill.metadata.related_skill_descriptions?.[label]||'';
+          nestedItems.append(chip);
+        });
+        nested.append(nestedLabel,nestedItems);detail.append(nested);
+      }
+      if(skill.metadata.kind!=='capability'&&Array.isArray(skill.metadata.related_skills)&&skill.metadata.related_skills.length){
+        const nested=document.createElement('span');nested.className='v5829-related-skill-list';
+        const nestedLabel=document.createElement('strong');nestedLabel.textContent='Skills';
+        const nestedItems=document.createElement('span');
+        [...new Set(skill.metadata.related_skills.map(value=>String(value||'').trim()).filter(Boolean))].slice(0,15).forEach(label=>{
           const chip=document.createElement('span');chip.textContent=label;nestedItems.append(chip);
         });
         nested.append(nestedLabel,nestedItems);detail.append(nested);
@@ -297,6 +380,7 @@
       }));
       item.append(detail,controls);savedList.append(item);
     }
+    refreshGroupingPanel();
   }
   function load(profile){
     if(busy)return;
@@ -315,6 +399,7 @@
     document.querySelector('[data-tab="skills"]')?.click();
     form.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  groupingButton?.addEventListener('click',groupExistingSkills);
   async function persist(entries){
     if(!window.supabaseClient||!window.PORTFOLIO_CONFIG?.ownerEmail)throw Error('Admin configuration is missing.');
     const {data:userData,error:userError}=await window.supabaseClient.auth.getUser();
@@ -341,12 +426,15 @@
     const description=row.querySelector('.skill-description').value.trim();
     const rawProficiency=row.querySelector('.skill-proficiency').value.trim();
     const icon_key=row.querySelector('.skill-icon-key').value.trim();
+    const relatedSkills=[...new Set(row.querySelector('.skill-related-skills').value.split(/\n/).map(value=>value.trim()).filter(Boolean))].slice(0,15);
+    let relatedSkillDescriptions={};
+    try{const existing=JSON.parse(row.dataset.relatedSkillDescriptions||'{}');relatedSkillDescriptions=Object.fromEntries(relatedSkills.filter(value=>existing[value]).map(value=>[value,existing[value]]));}catch(_){}
     if(rawProficiency&&(!/^\d{1,3}$/.test(rawProficiency)||Number(rawProficiency)>100)){announce('Proficiency must be between 0 and 100.',true);return;}
     if(icon_key&&!/^[a-zA-Z0-9_-]{1,50}$/.test(icon_key)){announce('Icon key contains invalid characters.',true);return;}
     const metadata={category:row.querySelector('.skill-category').value,proficiency:rawProficiency===''?null:Number(rawProficiency),
       icon_key,kind:row.querySelector('.skill-kind').value,visible:row.querySelector('.skill-visible').checked,
       project_keyword:row.querySelector('.skill-project-keyword').value.trim(),
-      related_skills:[...new Set(row.querySelector('.skill-related-skills').value.split(/\n/).map(value=>value.trim()).filter(Boolean))].slice(0,15),
+      related_skills:relatedSkills,related_skill_descriptions:relatedSkillDescriptions,
       icon_png:row.dataset.iconPng||''};
     const next=savedSkills.map(x=>({...x}));
     const entry={name,description,metadata};
