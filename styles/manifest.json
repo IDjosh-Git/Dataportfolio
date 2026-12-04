@@ -34,7 +34,8 @@
       "portfolio-v45-calm-surfaces.css",
       "portfolio-v47-responsive-experience.css",
       "portfolio-v50-2-typography.css",
-      "portfolio-v59-featured-case-study.css"
+      "portfolio-v59-featured-case-study.css",
+      "portfolio-v60-toolbox-icons.css"
     ],
     "portfolio-owner.css": [
       "portfolio-v24-premium-system.css",
@@ -52,7 +53,8 @@
       "portfolio-v58-40-4-premium-theme-selector.css",
       "portfolio-v58-40-5-premium-admin-shell.css",
       "portfolio-v58-40-6-premium-components.css",
-      "portfolio-v58-40-7-9-admin-experience.css"
+      "portfolio-v58-40-7-9-admin-experience.css",
+      "portfolio-v60-toolbox-icons.css"
     ],
     "portfolio-questions.css": [
       "portfolio-v24-premium-system.css",
