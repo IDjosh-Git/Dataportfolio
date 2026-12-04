@@ -1933,3 +1933,82 @@ html[data-theme][data-palette] body:not(.owner-body) main #projects #publicProje
 html[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project:focus-within {
   border-color: var(--v45-soft-rule) !important;
 }
+
+
+/* Use self-hosted logo artwork for software tools and reduce stacked intro spacing. */
+html:root[data-theme][data-palette] body:not(.owner-body) main .v50-skill-icon > img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(var(--page-content, calc(100% - 40px)), 1320px);
+  margin: clamp(18px, 2.5vw, 30px) auto 0;
+  padding: 0 0 clamp(18px, 2.4vw, 30px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 38px);
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip__label {
+  color: var(--site-copy);
+  font-size: .75rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip__items {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2vw, 26px);
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--site-ink);
+  font-size: .875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip__item img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main#main-content .v58-page-intro {
+  margin-block-start: 0 !important;
+  padding-block-start: clamp(14px, 2vw, 24px) !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main#main-content > #what-i-do {
+  padding-block-start: clamp(14px, 2vw, 24px) !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main#main-content > #what-i-do > .v58-page-intro {
+  margin-block-start: 0 !important;
+  padding-block-start: 0 !important;
+}
+@media (max-width: 760px) {
+  html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip {
+    flex-direction: column;
+    gap: 12px;
+    margin-block-start: 16px;
+    padding-block-end: 20px;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip__items {
+    gap: 12px 18px;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip__item {
+    font-size: .8125rem;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip__item img {
+    width: 26px;
+    height: 26px;
+  }
+}
