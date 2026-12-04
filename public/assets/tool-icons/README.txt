@@ -1,7 +1,14 @@
-Tool icon credits
+Tool brand artwork sources
 
-Power BI, Power Query, Measure (used to identify DAX), Excel Workbook (used to identify Excel), and SQL Query artwork are from Microsoft's PowerBI-Icons repository: https://github.com/microsoft/PowerBI-Icons
-Copyright Microsoft Corporation. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . These marks identify tools and languages referenced in this portfolio; no Microsoft affiliation or endorsement is implied.
+Power BI and Power Query images, plus the Excel Workbook mark used for Excel, are from Microsoft's PowerBI-Icons repository:
+https://github.com/microsoft/PowerBI-Icons
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+The DAX card uses the Power BI mark because DAX is a Microsoft language within the Power BI ecosystem and has no separate application logo.
 
-Python artwork is from Simple Icons: https://github.com/simple-icons/simple-icons/blob/develop/icons/python.svg
-Licensed under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ .
+The SQL Server and Python logo images are from Devicon:
+https://github.com/devicons/devicon
+Devicon is licensed under the MIT License:
+https://github.com/devicons/devicon/blob/master/LICENSE
+
+Tool names and marks are the property of their respective owners. They are used here only to identify tools and experience; no affiliation or endorsement is implied.
