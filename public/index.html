@@ -474,6 +474,24 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         }
       }
 
+      function iconMarkupForSkill(name, iconKey) {
+        const label = (String(name || '') + ' ' + String(iconKey || '')).toLowerCase();
+        const icons = [
+          [/power bi|chart|dashboard/, '<path d="M4 19V9h3v10M10.5 19V5h3v14M17 19v-7h3v7"/>'],
+          [/dax|formula|measure/, '<path d="M18 5H7l6 7-6 7h11"/>'],
+          [/power query|query|filter/, '<path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z"/>'],
+          [/excel|spreadsheet|grid/, '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16M15 4v16M4 15h16"/>'],
+          [/sql|database|warehouse/, '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'],
+          [/python/, '<path d="M12 3H8a3 3 0 0 0-3 3v3h8v2H6a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h4v-4h8a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-4V3Z"/><path d="M9 6h.01M15 18h.01"/>'],
+          [/ai|artificial intelligence|advanced analytics|machine learning/, '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/>'],
+          [/training|facilitation|teaching|mentoring/, '<path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/>'],
+          [/semantic|model|analytics|capability|insight/, '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6m8 2h-6m-2 8v-6m-8-2h6"/>']
+        ];
+        const shape = icons.find(([pattern]) => pattern.test(label))?.[1]
+          || '<path d="M14 6a5 5 0 0 0-6 6l-5 5 4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/>';
+        return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shape + '</svg>';
+      }
+
       function renderSkills(skills, descriptions = {}, metadata = {}) {
         if (!Array.isArray(skills)) return;
         const tools = document.getElementById('publicTechnicalTools');
@@ -494,7 +512,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           card.className = kind==='tool'?'v50-technical-item':'v50-capability-item';
           card.setAttribute('aria-label',`Find projects related to ${name}`);
           const icon=document.createElement('span');icon.className='v50-skill-icon';icon.setAttribute('aria-hidden','true');
-          icon.textContent=window.PortfolioSkills?.icon(meta.icon_key) || (kind==='tool'?'⌘':'✦');
+          icon.innerHTML=iconMarkupForSkill(name, meta.icon_key);
           const copy=document.createElement('span');copy.className='v50-skill-copy';
           const title=document.createElement('strong');title.textContent=name;copy.append(title);
           if(detail){const p=document.createElement('small');p.textContent=detail;copy.append(p);}
