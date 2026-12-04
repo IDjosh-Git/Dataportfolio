@@ -52,6 +52,9 @@
     "api/project-worker.mjs": {
       "includeFiles": "node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs",
       "maxDuration": 60
+    },
+    "api/tool-icon.mjs": {
+      "maxDuration": 20
     }
   },
   "installCommand": "npm ci --include=dev"
