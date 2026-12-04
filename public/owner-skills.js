@@ -55,6 +55,8 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(result.error || 'AI could not complete the tool details.');
       nameInput.value = result.name || name;
+      const relatedSkillsInput = row.querySelector('.skill-related-skills');
+      if (Array.isArray(result.related_skills)) relatedSkillsInput.value = result.related_skills.join('\n');
       const description = row.querySelector('.skill-description');
       description.value = result.professional_application || '';
       description.setAttribute('aria-label', 'Professional application for ' + nameInput.value);
@@ -64,6 +66,7 @@
       }
       category.value = result.category || 'Tools';
       row.querySelector('.skill-kind').value = result.kind || 'tool';
+      row.querySelector('.skill-kind').dispatchEvent(new Event('change', { bubbles: true }));
       row.querySelector('.skill-project-keyword').value = result.project_keyword || nameInput.value;
       row.querySelector('.skill-icon-key').value = result.icon_slug || '';
       const png = typeof result.icon_png === 'string' && result.icon_png.startsWith('data:image/png;base64,')
@@ -76,8 +79,8 @@
       }
       updateCategory(row); updateSummary();
       announce(png
-        ? 'AI filled the tool details and prepared its PNG brand icon. Review the fields, then save.'
-        : 'AI filled the details, but could not find a brand PNG. Check the icon key and try again.', !png);
+        ? 'AI filled the tool details, related skills and PNG brand icon. Review everything, then save.'
+        : 'AI filled the details and related skills, but could not find a brand PNG. Check the icon key and try again.', !png);
     } catch (error) { announce(error?.message || 'AI could not complete the tool details.', true); }
     finally { button.disabled = false; button.textContent = original; }
   }
@@ -127,18 +130,18 @@
     const controls = document.createElement('div');
     controls.className = 'skill-row-controls';
     controls.append(
-      makeButton('↑', 'Move skill up', () => {
+      makeButton('↑', 'Move entry up', () => {
         if (row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
         refreshPositions();
       }),
-      makeButton('↓', 'Move skill down', () => {
+      makeButton('↓', 'Move entry down', () => {
         if (row.nextElementSibling) list.insertBefore(row, row.nextElementSibling.nextSibling);
         refreshPositions();
       }),
-      makeButton('Remove', 'Remove this skill', () => {
+      makeButton('Remove', 'Remove this tool or capability', () => {
         row.remove();
         refreshPositions();
-        announce('Skill removed from the editor. Save skills to publish your changes.');
+        announce('Entry removed from the editor. Save to publish your changes.');
       })
     );
     controls.children[0].classList.add('skill-up');
@@ -149,14 +152,14 @@
     heading.append(number, categoryPreview, controls);
     const nameLabel = document.createElement('label');
     const nameTitle = document.createElement('span');
-    nameTitle.textContent = 'Skill name';
+    nameTitle.textContent = metadata.kind === 'capability' ? 'Capability name' : 'Tool name';
     const nameInput = document.createElement('input');
     nameInput.className = 'skill-name';
     nameInput.type = 'text';
     nameInput.maxLength = 120;
     nameInput.required = true;
     nameInput.setAttribute('list', 'skillSuggestions');
-    nameInput.placeholder = 'e.g. Power BI';
+    nameInput.placeholder = metadata.kind === 'capability' ? 'e.g. Data storytelling' : 'e.g. Power BI';
     nameInput.value = name;
     nameLabel.append(nameTitle, nameInput);
     const descriptionLabel = document.createElement('label');
@@ -190,10 +193,25 @@
     for(const [value,label] of [['auto','Automatic (legacy)','auto'],['tool','Technical tool'],['capability','Professional capability']]){
       const option=document.createElement('option');option.value=value;option.textContent=label;kindInput.append(option);
     }
-    kindInput.value=metadata.kind||'auto';kindLabel.append(kindInput);
+    kindInput.value=metadata.kind||(name?'auto':'tool');kindLabel.append(kindInput);
     const keywordLabel=document.createElement('label');keywordLabel.textContent='Related project search term (optional)';
     const keywordInput=document.createElement('input');keywordInput.className='skill-project-keyword';keywordInput.maxLength=100;
     keywordInput.placeholder='e.g. Power BI';keywordInput.value=metadata.project_keyword||'';keywordLabel.append(keywordInput);
+    const relatedSkillsLabel=document.createElement('label');relatedSkillsLabel.className='skill-related-skills-field';
+    const relatedSkillsTitle=document.createElement('span');relatedSkillsTitle.textContent='Skills within this tool';
+    const relatedSkillsInput=document.createElement('textarea');relatedSkillsInput.className='skill-related-skills';relatedSkillsInput.rows=3;
+    relatedSkillsInput.maxLength=1000;relatedSkillsInput.placeholder='One skill per line, e.g.\nDAX\nData modelling\nDashboard development';
+    relatedSkillsInput.value=Array.isArray(metadata.related_skills)?metadata.related_skills.join('\n'):'';
+    relatedSkillsLabel.append(relatedSkillsTitle,relatedSkillsInput);
+    const isToolKind=()=>kindInput.value==='tool'||(kindInput.value==='auto'&&!/storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication|training|facilitation|teaching|mentoring|advanced analytics integration/i.test(nameInput.value));
+    const updateKindFields=()=>{
+      const tool=isToolKind();relatedSkillsLabel.hidden=!tool;
+      nameTitle.textContent=tool?'Tool name':'Capability name';
+      nameInput.placeholder=tool?'e.g. Power BI':'e.g. Data storytelling';
+      aiButton.setAttribute('aria-label',tool?'Auto-fill tool details and related skills':'Auto-fill capability details');
+      saveButton.textContent=(editingName===null?'Save ':'Update ')+(tool?'tool':'capability');
+    };
+    kindInput.addEventListener('change',updateKindFields);
     const visibleLabel=document.createElement('label');visibleLabel.className='skill-visible-row';
     const visibleInput=document.createElement('input');visibleInput.type='checkbox';visibleInput.className='skill-visible';visibleInput.checked=metadata.visible!==false;
     const visibleText=document.createElement('span');visibleText.textContent='Show publicly';visibleLabel.append(visibleInput,visibleText);
@@ -219,15 +237,16 @@
     }
     const primaryFields = document.createElement('div');
     primaryFields.className = 'skill-primary-fields';
-    primaryFields.append(nameLabel, kindLabel, categoryLabel, keywordLabel);
+    primaryFields.append(nameLabel, kindLabel, categoryLabel, keywordLabel, relatedSkillsLabel);
     const detailFields = document.createElement('div');
     detailFields.className = 'skill-detail-fields';
     detailFields.append(iconLabel, visibleLabel, toolActions);
     // Preserve legacy proficiency values during edits without displaying arbitrary skill percentages.
     proficiencyInput.type='hidden';detailFields.append(proficiencyInput);
     row.append(heading, primaryFields, descriptionLabel, detailFields);
-    nameInput.addEventListener('input', () => { updateCategory(row); updateSummary(); });
+    nameInput.addEventListener('input', () => { updateCategory(row); updateSummary(); updateKindFields(); });
     categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
+    updateKindFields();
     list.appendChild(row);
     refreshPositions();
     return row;
@@ -240,7 +259,7 @@
   let busy=false;
   function resetDraft(){
     editingName=null;list.replaceChildren();createRow();
-    saveButton.textContent='Save skill';
+    saveButton.textContent='Save tool';
   }
   function renderSaved(){
     savedList.replaceChildren();
@@ -254,11 +273,20 @@
       const name=document.createElement('strong');name.textContent=skill.name;
       const info=document.createElement('small');info.textContent=[skill.metadata.category||taxonomy.infer(skill.name),skill.description].filter(Boolean).join(' · ');
       detail.append(name,info);
+      if(skill.metadata.kind!=='capability'&&Array.isArray(skill.metadata.related_skills)&&skill.metadata.related_skills.length){
+        const nested=document.createElement('span');nested.className='v5829-related-skill-list';
+        const nestedLabel=document.createElement('strong');nestedLabel.textContent='Skills';
+        const nestedItems=document.createElement('span');
+        [...new Set(skill.metadata.related_skills.map(value=>String(value||'').trim()).filter(Boolean))].slice(0,15).forEach(label=>{
+          const chip=document.createElement('span');chip.textContent=label;nestedItems.append(chip);
+        });
+        nested.append(nestedLabel,nestedItems);detail.append(nested);
+      }
       const controls=document.createElement('div');controls.className='v5829-saved-actions';
       controls.append(makeButton('Edit','Edit '+skill.name,()=>{
         if(busy)return;
         editingName=skill.name;list.replaceChildren();createRow(skill.name,skill.description,skill.metadata);
-        saveButton.textContent='Update skill';list.querySelector('.skill-name')?.focus();
+        saveButton.textContent='Update '+(skill.metadata.kind==='capability'?'capability':'tool');list.querySelector('.skill-name')?.focus();
         announce('Editing '+skill.name+'. Save to update this skill.');
       }),makeButton('Delete','Delete '+skill.name,async()=>{
         if(busy||!window.confirm('Delete '+skill.name+'?'))return;
@@ -309,7 +337,7 @@
     event.preventDefault();if(busy)return;
     const row=list.querySelector('.skill-editor-row');if(!row)return;
     const name=row.querySelector('.skill-name').value.trim();
-    if(!name){announce('Enter a skill name.',true);row.querySelector('.skill-name').focus();return;}
+    if(!name){announce('Enter a tool or capability name.',true);row.querySelector('.skill-name').focus();return;}
     const description=row.querySelector('.skill-description').value.trim();
     const rawProficiency=row.querySelector('.skill-proficiency').value.trim();
     const icon_key=row.querySelector('.skill-icon-key').value.trim();
@@ -317,16 +345,18 @@
     if(icon_key&&!/^[a-zA-Z0-9_-]{1,50}$/.test(icon_key)){announce('Icon key contains invalid characters.',true);return;}
     const metadata={category:row.querySelector('.skill-category').value,proficiency:rawProficiency===''?null:Number(rawProficiency),
       icon_key,kind:row.querySelector('.skill-kind').value,visible:row.querySelector('.skill-visible').checked,
-      project_keyword:row.querySelector('.skill-project-keyword').value.trim(),icon_png:row.dataset.iconPng||''};
+      project_keyword:row.querySelector('.skill-project-keyword').value.trim(),
+      related_skills:[...new Set(row.querySelector('.skill-related-skills').value.split(/\n/).map(value=>value.trim()).filter(Boolean))].slice(0,15),
+      icon_png:row.dataset.iconPng||''};
     const next=savedSkills.map(x=>({...x}));
     const entry={name,description,metadata};
     const index=editingName===null?-1:next.findIndex(x=>x.name===editingName);
     if(editingName!==null&&index<0){announce('Original skill no longer exists. Reload and retry.',true);return;}
     if(next.some((x,i)=>i!==index&&x.name.toLocaleLowerCase()===name.toLocaleLowerCase())){announce('This skill is already saved.',true);return;}
     if(index>=0)next[index]=entry;else next.push(entry);
-    if(next.length>80){announce('Maximum 80 skills.',true);return;}
+    if(next.length>80){announce('Maximum 80 tools and capabilities.',true);return;}
     busy=true;saveButton.disabled=true;announce('Saving skill…');
-    try{await persist(next);savedSkills=next;resetDraft();renderSaved();announce('Skill saved successfully. The form is ready for the next entry.');}
+    try{await persist(next);savedSkills=next;resetDraft();renderSaved();announce('Tool and related skills saved successfully. The form is ready for the next entry.');}
     catch(error){announce(error?.message||'Could not save skill. Your form has been retained.',true);}
     finally{busy=false;saveButton.disabled=false;}
   });

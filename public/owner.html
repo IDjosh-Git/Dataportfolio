@@ -570,13 +570,13 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
 
       <section class="tab-page" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" data-page="skills" hidden>
         <div class="skills-editor-intro">
-          <h2>Tools &amp; skills</h2>
-          <p>Add one skill at a time. Saved skills appear below, where you can edit or remove them.</p>
+          <h2>Tools and their skills</h2>
+          <p>Add a tool as the main item, then list the skills you use within it. Professional capabilities can still be added separately.</p>
         </div>
         <form id="skillsEditorForm" class="skills-editor-form">
-          <div class="skills-editor-guide"><div class="skill-guide-icon" aria-hidden="true">✦</div><div><strong>A clear, credible capability profile</strong><span>Name the skill, choose its category and add a short description.</span></div></div>
-          <div class="skills-editor-summary" id="skillsEditorSummary" role="status" aria-live="polite"><span><strong id="skillsCount">0</strong> skills</span><span><strong id="skillsCategoryCount">0</strong> categories</span><span class="skills-summary-caption">Edit and reorder below</span></div>
-          <div id="skillEditorRows" class="skill-editor-rows"></div><h3 class="v5829-saved-title">Saved skills <span id="v5829SkillCount"></span></h3><div id="v5829SavedSkills" class="v5829-saved-list" aria-live="polite"></div>
+          <div class="skills-editor-guide"><div class="skill-guide-icon" aria-hidden="true">✦</div><div><strong>Tools first, skills underneath</strong><span>For each tool, list the related techniques and applications. Add broader capabilities as separate entries.</span></div></div>
+          <div class="skills-editor-summary" id="skillsEditorSummary" role="status" aria-live="polite"><span><strong id="skillsCount">0</strong> tools &amp; capabilities</span><span><strong id="skillsCategoryCount">0</strong> categories</span><span class="skills-summary-caption">Tools and professional capabilities</span></div>
+          <div id="skillEditorRows" class="skill-editor-rows"></div><h3 class="v5829-saved-title">Saved tools and capabilities <span id="v5829SkillCount"></span></h3><div id="v5829SavedSkills" class="v5829-saved-list" aria-live="polite"></div>
           <datalist id="skillSuggestions">
             <option value="Power BI"></option>
             <option value="DAX"></option>
@@ -1728,7 +1728,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-about.js?v=838f736a13cc" defer></script>
   <script src="skills-taxonomy.js?v=6586ad2cc86d" defer></script>
   <script src="owner-certifications.js?v=a02e6dcaaa41" defer></script>
-  <script src="owner-skills.js?v=tool-ai-png-20261204" defer></script>
+  <script src="owner-skills.js?v=tool-skill-hierarchy-20261204" defer></script>
   <script src="owner-youtube.js?v=75a86404dcf0" defer></script>
   <script src="ui-enhancements.js?v=65d77deede98" defer></script>
   <script src="admin-mode-v55.js?v=0e046c34ca88" defer></script>
