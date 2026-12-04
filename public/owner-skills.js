@@ -17,7 +17,7 @@
   }
 
   async function svgToPng(svg) {
-    if (typeof svg !== 'string' || !/^<svg[\\s>]/i.test(svg.trim()) || svg.length > 24000) throw Error('The brand image was not available.');
+    if (typeof svg !== 'string' || !/^<svg[\s>]/i.test(svg.trim()) || svg.length > 24000) throw Error('The brand image was not available.');
     const blob = new Blob([svg], { type: 'image/svg+xml' });
     const url = URL.createObjectURL(blob);
     try {
