@@ -66,16 +66,18 @@
       row.querySelector('.skill-kind').value = result.kind || 'tool';
       row.querySelector('.skill-project-keyword').value = result.project_keyword || nameInput.value;
       row.querySelector('.skill-icon-key').value = result.icon_slug || '';
-      if (result.icon_svg) {
-        const png = await svgToPng(result.icon_svg);
+      const png = typeof result.icon_png === 'string' && result.icon_png.startsWith('data:image/png;base64,')
+        ? result.icon_png : result.icon_svg ? await svgToPng(result.icon_svg) : '';
+      if (png) {
         row.dataset.iconPng = png;
         const preview = row.querySelector('.skill-brand-preview');
-        const previewImage = preview.querySelector('img');
-        previewImage.src = png;
+        preview.querySelector('img').src = png;
         preview.hidden = false;
       }
       updateCategory(row); updateSummary();
-      announce('AI filled the tool details and prepared its PNG brand icon. Review the fields, then save.');
+      announce(png
+        ? 'AI filled the tool details and prepared its PNG brand icon. Review the fields, then save.'
+        : 'AI filled the details, but could not find a brand PNG. Check the icon key and try again.', !png);
     } catch (error) { announce(error?.message || 'AI could not complete the tool details.', true); }
     finally { button.disabled = false; button.textContent = original; }
   }
