@@ -2474,3 +2474,149 @@ html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-
   display: block;
   margin-bottom: 6px;
 }
+
+/* Premium grouped tool cards and readable nested skill groups. */
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-technical-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-technical-item {
+  display: grid !important;
+  grid-template-columns: 50px minmax(0, 1fr) 18px;
+  align-items: start;
+  gap: 14px;
+  min-height: 0;
+  padding: clamp(17px, 2vw, 23px);
+  text-align: left;
+  background:
+    radial-gradient(circle at 8% 8%, color-mix(in srgb, var(--site-accent) 9%, transparent), transparent 36%),
+    color-mix(in srgb, var(--site-panel) 94%, transparent) !important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-technical-item .v50-skill-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 20%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--site-accent) 9%, var(--site-panel));
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-skill-copy {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  padding-top: 2px;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-skill-copy > strong {
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-skill-copy > small {
+  color: var(--site-ink-soft, var(--site-ink)) !important;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-related-skills {
+  gap: 7px;
+  margin-top: 6px;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-related-skills > span {
+  min-height: 27px;
+  padding-inline: 9px;
+  background: color-mix(in srgb, var(--site-accent) 9%, var(--site-panel));
+  font-size: .7rem;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-skill-arrow {
+  align-self: start;
+  margin-top: 4px;
+  color: var(--site-accent) !important;
+  font-size: 1rem;
+}
+@media(max-width:480px) {
+  html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-technical-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-technical-item {
+    grid-template-columns: 44px minmax(0, 1fr) 16px;
+    gap: 11px;
+    padding: 16px;
+  }
+  html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #what-i-do .v50-technical-item .v50-skill-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+}
+/* Theme-inverse YouTube actions stay visible in both light and dark appearances. */
+html:root[data-theme="light"][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline a {
+  background: var(--site-ink, #181a1d) !important;
+  border-color: var(--site-ink, #181a1d) !important;
+  color: var(--site-bg, #fff) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-theme="dark"][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline a {
+  background: var(--site-ink, #f5f6f7) !important;
+  border-color: var(--site-ink, #f5f6f7) !important;
+  color: var(--site-bg, #121519) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline a {
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--site-ink) 14%, transparent);
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline a :is(span, svg) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-heading__aside .cinema-channel {
+  min-height: 48px;
+  padding: 8px 14px 8px 9px;
+  border: 1px solid color-mix(in srgb, var(--site-line) 34%, transparent) !important;
+  border-radius: 999px;
+  background: var(--site-panel) !important;
+  color: var(--site-ink) !important;
+  text-decoration: none !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--site-ink) 6%, transparent);
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-heading__aside .cinema-channel > span:not(.cinema-channel__icon) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-heading__aside .cinema-channel__icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 55%, transparent);
+  border-radius: 50%;
+  background: var(--site-ink) !important;
+  color: var(--site-bg) !important;
+  -webkit-text-fill-color: var(--site-bg) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-heading__aside .cinema-channel:hover {
+  border-color: color-mix(in srgb, var(--site-accent) 48%, transparent) !important;
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--site-accent) 17%, transparent);
+}
+.owner-admin-page .skill-grouping-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 20px;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: clamp(18px, 2vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--site-line, #fff) 17%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--site-accent, #ef3f4b) 8%, var(--site-panel, #17171b));
+}
+.owner-admin-page .skill-grouping-panel[hidden] { display: none !important; }
+.owner-admin-page .skill-grouping-panel .skill-grouping-copy h3 { margin: 7px 0; font-size: 1.02rem; }
+.owner-admin-page .skill-grouping-panel .skill-grouping-copy p { margin: 0; max-width: 64ch; opacity: .78; font-size: .85rem; line-height: 1.55; }
+.owner-admin-page .skill-grouping-panel ul { grid-column: 1 / -1; display: grid; gap: 7px; margin: 0; padding-left: 20px; }
+.owner-admin-page .skill-grouping-panel li { padding-inline-start: 4px; line-height: 1.5; }
+.owner-admin-page .skill-grouping-panel button { min-height: 44px; white-space: nowrap; }
+@media(max-width:640px) {
+  .owner-admin-page .skill-grouping-panel { grid-template-columns: minmax(0, 1fr); }
+  .owner-admin-page .skill-grouping-panel button { width: 100%; white-space: normal; }
+}
