@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
 <link rel="preload" as="image" href="assets/josh-loader-logo.webp" fetchpriority="high">
 
-<link rel="stylesheet" href="premium-five-themes.css?v=responsive-scroll" data-premium-five-themes>
+<link rel="stylesheet" href="premium-five-themes.css?v=grouped-tool-skills-theme-youtube-20261204" data-premium-five-themes>
   <style>
     html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) {
       background: var(--v24-auth-bg) !important;
@@ -575,24 +575,32 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
         </div>
         <form id="skillsEditorForm" class="skills-editor-form">
           <div class="skills-editor-guide"><div class="skill-guide-icon" aria-hidden="true">✦</div><div><strong>Tools first, skills underneath</strong><span>For each tool, list the related techniques and applications. Add broader capabilities as separate entries.</span></div></div>
+          <aside class="skill-grouping-panel" id="skillGroupingPanel" hidden aria-live="polite" aria-labelledby="skillGroupingTitle">
+            <div class="skill-grouping-copy">
+              <span class="eyebrow">CLEAN UP SAVED ENTRIES</span>
+              <h3 id="skillGroupingTitle">Move tool skills under their tools</h3>
+              <p>Review these clear matches. Applying them moves the skill into the matching tool and removes its standalone entry.</p>
+            </div>
+            <ul id="skillGroupingPreview"></ul>
+            <button id="groupExistingToolSkills" class="btn btn-secondary" type="button">Move matching skills under tools</button>
+          </aside>
           <div class="skills-editor-summary" id="skillsEditorSummary" role="status" aria-live="polite"><span><strong id="skillsCount">0</strong> tools &amp; capabilities</span><span><strong id="skillsCategoryCount">0</strong> categories</span><span class="skills-summary-caption">Tools and professional capabilities</span></div>
           <div id="skillEditorRows" class="skill-editor-rows"></div><h3 class="v5829-saved-title">Saved tools and capabilities <span id="v5829SkillCount"></span></h3><div id="v5829SavedSkills" class="v5829-saved-list" aria-live="polite"></div>
           <datalist id="skillSuggestions">
             <option value="Power BI"></option>
-            <option value="DAX"></option>
-            <option value="Power Query (M)"></option>
             <option value="Microsoft Excel"></option>
             <option value="SQL"></option>
             <option value="Python"></option>
-            <option value="Data Analysis"></option>
-            <option value="Data Visualization"></option>
-            <option value="Data Cleaning"></option>
-            <option value="Data Modeling"></option>
-            <option value="Semantic Modeling"></option>
-            <option value="Business Intelligence"></option>
-            <option value="Dashboard Design"></option>
-            <option value="Data Storytelling"></option>
-            <option value="TMDL"></option>
+            <option value="Tableau"></option>
+            <option value="Power Query"></option>
+            <option value="Microsoft Fabric"></option>
+            <option value="SQL Server"></option>
+            <option value="PostgreSQL"></option>
+            <option value="Databricks"></option>
+            <option value="Snowflake"></option>
+            <option value="Azure"></option>
+            <option value="AWS"></option>
+            <option value="GitHub"></option>
           </datalist>
           <div class="skills-editor-actions">
             <button id="addSkillRow" class="btn btn-secondary" type="button" hidden>+ Add skill</button>
@@ -1728,7 +1736,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="owner-about.js?v=838f736a13cc" defer></script>
   <script src="skills-taxonomy.js?v=6586ad2cc86d" defer></script>
   <script src="owner-certifications.js?v=a02e6dcaaa41" defer></script>
-  <script src="owner-skills.js?v=tool-skill-hierarchy-20261204" defer></script>
+  <script src="owner-skills.js?v=existing-skill-migration-20261204" defer></script>
   <script src="owner-youtube.js?v=75a86404dcf0" defer></script>
   <script src="ui-enhancements.js?v=65d77deede98" defer></script>
   <script src="admin-mode-v55.js?v=0e046c34ca88" defer></script>
