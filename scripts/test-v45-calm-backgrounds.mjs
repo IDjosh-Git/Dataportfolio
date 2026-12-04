@@ -22,7 +22,7 @@ test('V45 calm palette-aware background and soft borders load on every route',()
   assert.doesNotMatch(css,/#[0-9a-f]{3,8}\b/i,'no hard-coded selected-theme colours');
 });
 
-test('V45 retires the fixed ambient blur and background grid without removing the motion controls',()=>{
+test('V45 retires the fixed ambient blur and keeps the homepage hero static',()=>{
   const source=read('styles/pages/home.css');
   const markup=read('public/index.html');
   assert.doesNotMatch(source,/@keyframes portfolio-ambient-drift/);
@@ -30,7 +30,7 @@ test('V45 retires the fixed ambient blur and background grid without removing th
   assert.match(css,/\.home-kinetic-scene/);
   assert.match(css,/\.bg-grid/);
   assert.match(css,/footer\.public-footer::after/);
-  assert.match(markup,/data-home-motion-toggle/);
+  assert.doesNotMatch(markup,/data-home-motion-toggle|class="home-kinetic-scene"/);
 });
 
 test('V45 retains clear functional input borders, keyboard focus and original project hover system',()=>{
