@@ -169,7 +169,8 @@
     const brandPreviewImage=document.createElement('img');brandPreviewImage.alt='';brandPreviewImage.hidden=true;brandPreviewImage.width=34;brandPreviewImage.height=34;brandPreviewImage.loading='lazy';
     const brandPreviewText=document.createElement('span');brandPreview.append(brandPreviewImage,brandPreviewText);
     const homeFeatureLabel=document.createElement('label');homeFeatureLabel.className='skill-homepage-feature';
-    const homeFeatureInput=document.createElement('input');homeFeatureInput.type='checkbox';homeFeatureInput.className='skill-homepage-featured';homeFeatureInput.checked=metadata.homepage_featured===true;
+    const homeFeatureInput=document.createElement('input');homeFeatureInput.type='checkbox';homeFeatureInput.className='skill-homepage-featured';const looksLikeCapability=/storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication/i.test(name)&&metadata.kind!=='tool';
+    homeFeatureInput.checked=metadata.homepage_featured===true||(metadata.homepage_featured!==false&&metadata.kind!=='capability'&&!looksLikeCapability);
     const homeFeatureText=document.createElement('span');homeFeatureText.textContent='Show this tool in the homepage icon row';homeFeatureLabel.append(homeFeatureInput,homeFeatureText);
     for (const control of [nameInput, categoryInput, proficiencyInput, iconInput, brandIconInput]) {
       control.addEventListener('input', () => { control.setCustomValidity(''); if (!control.checkValidity()) control.reportValidity(); });
@@ -185,6 +186,11 @@
     row.append(heading, primaryFields, descriptionLabel, detailFields);
     applyBrandPreview(row, metadata.brand_icon ? 'Saved icon · change the tool name to request a new match.' : 'Type a tool name to find its official logo.');
     let iconLookupTimer=0,iconLookupRevision=0,manualBrandIcon=false;
+    function updateHomepageFeature(){
+      const guessedCapability=kindInput.value==='capability'||(kindInput.value==='auto'&&/storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication/i.test(nameInput.value));
+      homeFeatureLabel.hidden=guessedCapability;
+      if(metadata.homepage_featured===undefined)homeFeatureInput.checked=!guessedCapability;
+    }
     brandIconInput.addEventListener('input',()=>{manualBrandIcon=true;applyBrandPreview(row,'Manual icon ID. Use a real ID such as logos:microsoft-power-bi.');});
     async function suggestBrandIcon(){
       const requestedName=nameInput.value.trim();
@@ -209,8 +215,10 @@
       }catch(error){if(revision===iconLookupRevision&&!manualBrandIcon)applyBrandPreview(row,error.message||'Could not find an icon. You can enter an icon ID manually.');}
       finally{if(revision===iconLookupRevision)delete brandPreview.dataset.loading;}
     }
-    nameInput.addEventListener('input', () => { updateCategory(row); updateSummary(); window.clearTimeout(iconLookupTimer);iconLookupRevision++;brandIconInput.value='';applyBrandPreview(row);if(nameInput.value.trim())iconLookupTimer=window.setTimeout(suggestBrandIcon,700); });
+    nameInput.addEventListener('input', () => { updateCategory(row); updateSummary(); updateHomepageFeature(); window.clearTimeout(iconLookupTimer);iconLookupRevision++;brandIconInput.value='';applyBrandPreview(row);if(nameInput.value.trim())iconLookupTimer=window.setTimeout(suggestBrandIcon,700); });
+    kindInput.addEventListener('change',updateHomepageFeature);
     categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
+    updateHomepageFeature();
     categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
     list.appendChild(row);
     refreshPositions();
