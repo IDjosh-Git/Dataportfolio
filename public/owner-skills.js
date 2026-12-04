@@ -50,7 +50,7 @@
     updateSummary();
   }
 
-  const brandIconId = /^(?:logos|simple-icons|devicon):[a-z0-9][a-z0-9-]{0,80}$/;
+  const brandIconId = /^(?:logos|simple-icons|devicon|fa7-brands):[a-z0-9][a-z0-9-]{0,80}$/;
   function applyBrandPreview(row, statusText = '') {
     const field=row.querySelector('.skill-brand-icon');
     const preview=row.querySelector('.skill-brand-preview');
@@ -163,7 +163,7 @@
     const brandIconLabel=document.createElement('label');brandIconLabel.className='skill-brand-icon-field';
     const brandIconTitle=document.createElement('span');brandIconTitle.textContent='Official tool icon ID';brandIconLabel.append(brandIconTitle);
     const brandIconInput=document.createElement('input');brandIconInput.className='skill-brand-icon';brandIconInput.type='text';brandIconInput.maxLength=90;
-    brandIconInput.placeholder='AI fills this when a match is found';brandIconInput.pattern='(?:logos|simple-icons|devicon):[a-z0-9][a-z0-9-]{0,80}';brandIconInput.value=metadata.brand_icon||'';
+    brandIconInput.placeholder='AI fills this when a match is found';brandIconInput.pattern='(?:logos|simple-icons|devicon|fa7-brands):[a-z0-9][a-z0-9-]{0,80}';brandIconInput.value=metadata.brand_icon||'';
     brandIconInput.setAttribute('aria-label','Official tool icon ID');brandIconLabel.append(brandIconInput);
     const brandPreview=document.createElement('div');brandPreview.className='skill-brand-preview';brandPreview.setAttribute('role','status');
     const brandPreviewImage=document.createElement('img');brandPreviewImage.alt='';brandPreviewImage.hidden=true;brandPreviewImage.width=34;brandPreviewImage.height=34;brandPreviewImage.loading='lazy';
@@ -219,7 +219,7 @@
     kindInput.addEventListener('change',updateHomepageFeature);
     categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
     updateHomepageFeature();
-    categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
+    if(nameInput.value.trim()&&!metadata.brand_icon&&kindInput.value!=='capability')iconLookupTimer=window.setTimeout(suggestBrandIcon,500);
     list.appendChild(row);
     refreshPositions();
     return row;
