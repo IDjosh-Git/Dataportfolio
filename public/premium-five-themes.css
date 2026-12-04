@@ -2144,3 +2144,96 @@ html:root[data-theme][data-palette] body:not(.owner-body) main#main-content .v58
     gap: 12px;
   }
 }
+
+
+/* Theme-aware contact option, premium video library footer, and a calm static homepage hero. */
+html:root[data-public-page="contact"][data-theme][data-palette] body:not(.owner-body) main #contact .v47-contact-option {
+  background: var(--site-panel-2, var(--site-panel)) !important;
+  color: var(--site-ink) !important;
+  border-color: color-mix(in srgb, var(--site-line) 72%, transparent) !important;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--site-ink) 7%, transparent);
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-public-page="contact"][data-theme="dark"][data-palette] body:not(.owner-body) main #contact .v47-contact-option {
+  background: color-mix(in srgb, var(--site-bg-2) 90%, var(--site-accent) 10%) !important;
+}
+html:root[data-public-page="contact"][data-theme="light"][data-palette] body:not(.owner-body) main #contact .v47-contact-option {
+  background: var(--site-panel) !important;
+}
+html:root[data-public-page="contact"][data-theme][data-palette] body:not(.owner-body) main #contact .v47-contact-option :is(strong,small) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #home .home-kinetic-scene,
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #home .home-motion-toggle {
+  display: none !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2.4vw, 24px);
+  margin-top: clamp(38px, 5vw, 64px) !important;
+  padding: clamp(18px, 2.6vw, 28px) !important;
+  border: 1px solid color-mix(in srgb, var(--site-line) 78%, transparent) !important;
+  border-radius: clamp(18px, 2.4vw, 26px);
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--site-accent) 12%, transparent), transparent 58%),
+    linear-gradient(135deg, var(--site-panel), var(--site-panel-2, var(--site-panel))) !important;
+  color: var(--site-ink) !important;
+  box-shadow: 0 18px 46px color-mix(in srgb, var(--site-ink) 8%, transparent);
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--site-ink) !important;
+  font-size: .78rem;
+  letter-spacing: .14em;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline > span:first-child::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--site-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--site-accent) 13%, transparent);
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 45%, transparent);
+  border-radius: 999px;
+  background: var(--site-accent) !important;
+  color: var(--site-on-accent, #fff) !important;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--site-accent) 28%, transparent);
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline a :is(span, svg) {
+  color: inherit !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #home .home-tool-strip__item img {
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+@media (max-width: 560px) {
+  html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline {
+    align-items: stretch;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-bottomline a {
+    width: 100%;
+  }
+}
