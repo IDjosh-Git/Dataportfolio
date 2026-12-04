@@ -142,15 +142,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
     </div>
   </article>
 </div>
-<div class="home-tool-strip" aria-label="Tool brand logos">
-  <div class="home-tool-strip__items" id="homeToolBrandLogos" role="list" aria-live="polite">
-    <span class="home-tool-strip__item" role="listitem"><img src="/assets/tool-icons/Power-BI.svg" alt="Power BI" title="Power BI" width="40" height="40" decoding="async"></span>
-    <span class="home-tool-strip__item" role="listitem"><img src="/assets/tool-icons/Power-Query.svg" alt="Power Query" title="Power Query" width="40" height="40" decoding="async"></span>
-    <span class="home-tool-strip__item" role="listitem"><img src="https://cdn.simpleicons.org/microsoftexcel/217346" alt="Excel" title="Excel" width="40" height="40" decoding="async"></span>
-    <span class="home-tool-strip__item" role="listitem"><img src="https://cdn.simpleicons.org/microsoftsqlserver/CC2927" alt="Microsoft SQL Server" title="Microsoft SQL Server" width="40" height="40" decoding="async"></span>
-    <span class="home-tool-strip__item" role="listitem"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" title="Python" width="40" height="40" decoding="async"></span>
-  </div>
-</div>
 </section>
 
 <section aria-labelledby="featuredWorkHeading" class="featured-work" id="featured-work">
@@ -502,80 +493,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         return '';
       }
 
-
-      function homeBrandIcon(name, iconKey) {
-        const label = (String(name || '') + ' ' + String(iconKey || '')).toLowerCase();
-        const aliases = [
-          { test: /power\s*query/, asset: '/assets/tool-icons/Power-Query.svg' },
-          { test: /power\s*bi|\bdax\b|measure|formula/, asset: '/assets/tool-icons/Power-BI.svg' },
-          { test: /microsoft\s*excel|\bexcel\b|spreadsheet/, slug: 'microsoftexcel', color: '217346', domain: 'microsoft.com' },
-          { test: /microsoft\s*sql\s*server|\bsql\s*server\b|\bmssql\b|^\s*sql\s*$/, slug: 'microsoftsqlserver', color: 'CC2927', domain: 'microsoft.com' },
-          { test: /\bpython\b/, slug: 'python', color: '3776AB', domain: 'python.org' },
-          { test: /\btableau\b/, slug: 'tableau', color: 'E97627', domain: 'tableau.com' },
-          { test: /\bdatabricks\b/, slug: 'databricks', color: 'FF3621', domain: 'databricks.com' },
-          { test: /\bsnowflake\b/, slug: 'snowflake', color: '29B5E8', domain: 'snowflake.com' },
-          { test: /\bpostgres(?:ql)?\b/, slug: 'postgresql', color: '4169E1', domain: 'postgresql.org' },
-          { test: /\bmysql\b/, slug: 'mysql', color: '4479A1', domain: 'mysql.com' },
-          { test: /\bmongodb\b/, slug: 'mongodb', color: '47A248', domain: 'mongodb.com' },
-          { test: /\bazure\b/, slug: 'microsoftazure', color: '0078D4', domain: 'azure.microsoft.com' },
-          { test: /\baws\b|amazon web services/, slug: 'amazonaws', color: 'FF9900', domain: 'aws.amazon.com' },
-          { test: /\bgoogle cloud\b|\bgcp\b/, slug: 'googlecloud', color: '4285F4', domain: 'cloud.google.com' },
-          { test: /\bdocker\b/, slug: 'docker', color: '2496ED', domain: 'docker.com' },
-          { test: /\bgithub\b/, slug: 'github', color: '181717', domain: 'github.com' },
-          { test: /\bgit\b/, slug: 'git', color: 'F05032', domain: 'git-scm.com' },
-          { test: /\bdbt\b/, slug: 'dbt', color: 'FF694B', domain: 'getdbt.com' }
-        ];
-        const match = aliases.find(item => item.test.test(label));
-        if (match) return { src: match.asset || ('https://cdn.simpleicons.org/' + match.slug + '/' + match.color), domain: match.domain || '' };
-        const slug = String(name || '').toLowerCase()
-          .replace(/\([^)]*\)/g, '')
-          .replace(/\b(desktop|server|studio|platform|software|tool)\b/g, '')
-          .replace(/[^a-z0-9]/g, '');
-        return { src: 'https://cdn.simpleicons.org/' + encodeURIComponent(slug), domain: slug + '.com' };
-      }
-
-      function renderHomeToolStrip(skills, metadata = {}) {
-        const strip = document.getElementById('homeToolBrandLogos');
-        if (!strip || !Array.isArray(skills)) return;
-        const seen = new Set();
-        const items = [];
-        const defaultCapabilities = /storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication|training|facilitation|teaching|mentoring|advanced analytics integration/i;
-        for (const rawName of skills) {
-          if (typeof rawName !== 'string' || !rawName.trim()) continue;
-          const name = rawName.trim();
-          const meta = metadata?.[name] || {};
-          if (meta.visible === false) continue;
-          const kind = meta.kind === 'capability' || meta.kind === 'tool'
-            ? meta.kind : (defaultCapabilities.test(name) ? 'capability' : 'tool');
-          if (kind !== 'tool') continue;
-          const icon = homeBrandIcon(name, meta.icon_key);
-          if (seen.has(icon.src)) continue;
-          seen.add(icon.src);
-          const item = document.createElement('span');
-          item.className = 'home-tool-strip__item';
-          item.setAttribute('role', 'listitem');
-          const image = document.createElement('img');
-          image.src = icon.src;
-          image.alt = name;
-          image.title = name;
-          image.width = 40;
-          image.height = 40;
-          image.decoding = 'async';
-          image.loading = 'lazy';
-          image.onerror = () => {
-            if (!image.dataset.faviconTried && icon.domain) {
-              image.dataset.faviconTried = 'true';
-              image.src = 'https://icon.horse/icon/' + encodeURIComponent(icon.domain);
-            } else {
-              item.remove();
-            }
-          };
-          item.append(image);
-          items.push(item);
-        }
-        strip.replaceChildren(...items);
-        strip.parentElement.hidden = !items.length;
-      }
 
       function renderSkills(skills, descriptions = {}, metadata = {}) {
         if (!Array.isArray(skills)) return;
@@ -955,7 +872,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         setLink("resume", profile.cv_url);
 
         renderSkills(profile.skills, profile.skill_descriptions, profile.skill_metadata);
-        renderHomeToolStrip(profile.skills, profile.skill_metadata);
         renderIndustries(profile.industries);
         if (typeof window.applySiteHeadings === "function") window.applySiteHeadings(profile);
 

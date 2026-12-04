@@ -16,6 +16,72 @@
     status.dataset.error = String(error);
   }
 
+  async function svgToPng(svg) {
+    if (typeof svg !== 'string' || !/^<svg[\s>]/i.test(svg.trim()) || svg.length > 24000) throw Error('The brand image was not available.');
+    const blob = new Blob([svg], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    try {
+      const image = new Image();
+      image.src = url;
+      await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = () => reject(Error('Could not read the brand image.')); });
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 96;
+      const context = canvas.getContext('2d');
+      const scale = Math.min(82 / image.naturalWidth, 82 / image.naturalHeight);
+      const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
+      context.drawImage(image, (96 - width) / 2, (96 - height) / 2, width, height);
+      return canvas.toDataURL('image/png');
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  async function autofillTool(row, button) {
+    const nameInput = row.querySelector('.skill-name');
+    const name = nameInput.value.trim();
+    if (!name) { announce('Enter a tool name first.', true); nameInput.focus(); return; }
+    if (!window.supabaseClient) { announce('Admin configuration is missing.', true); return; }
+    button.disabled = true;
+    const original = button.textContent;
+    button.textContent = 'Finding details…';
+    announce('AI is finding the tool details and brand icon…');
+    try {
+      const { data, error } = await window.supabaseClient.auth.getSession();
+      const token = data?.session?.access_token;
+      if (error || !token) throw Error('Sign in again to use AI tool details.');
+      const response = await fetch('/api/tool-enrich', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
+        body: JSON.stringify({ name, description: row.querySelector('.skill-description').value.trim() })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw Error(result.error || 'AI could not complete the tool details.');
+      nameInput.value = result.name || name;
+      const description = row.querySelector('.skill-description');
+      description.value = result.professional_application || '';
+      description.setAttribute('aria-label', 'Professional application for ' + nameInput.value);
+      const category = row.querySelector('.skill-category');
+      if (result.category && ![...category.options].some(option => option.value === result.category)) {
+        const option = document.createElement('option'); option.value = result.category; option.textContent = result.category; category.append(option);
+      }
+      category.value = result.category || 'Tools';
+      row.querySelector('.skill-kind').value = result.kind || 'tool';
+      row.querySelector('.skill-project-keyword').value = result.project_keyword || nameInput.value;
+      row.querySelector('.skill-icon-key').value = result.icon_slug || '';
+      const png = typeof result.icon_png === 'string' && result.icon_png.startsWith('data:image/png;base64,')
+        ? result.icon_png : result.icon_svg ? await svgToPng(result.icon_svg) : '';
+      if (png) {
+        row.dataset.iconPng = png;
+        const preview = row.querySelector('.skill-brand-preview');
+        preview.querySelector('img').src = png;
+        preview.hidden = false;
+      }
+      updateCategory(row); updateSummary();
+      announce(png
+        ? 'AI filled the tool details and prepared its PNG brand icon. Review the fields, then save.'
+        : 'AI filled the details, but could not find a brand PNG. Check the icon key and try again.', !png);
+    } catch (error) { announce(error?.message || 'AI could not complete the tool details.', true); }
+    finally { button.disabled = false; button.textContent = original; }
+  }
+
   function makeButton(text, label, action) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -140,6 +206,14 @@
     const iconInput = document.createElement('input'); iconInput.className = 'skill-icon-key'; iconInput.maxLength = 50;
     iconInput.placeholder = 'e.g. code'; iconInput.pattern = '[a-zA-Z0-9_-]*'; iconInput.value = metadata.icon_key || '';
     iconLabel.append(iconInput);
+    row.dataset.iconPng = typeof metadata.icon_png === 'string' && metadata.icon_png.startsWith('data:image/png;base64,') ? metadata.icon_png : '';
+    const brandPreview = document.createElement('span'); brandPreview.className = 'skill-brand-preview'; brandPreview.hidden = !row.dataset.iconPng;
+    const brandPreviewImage = document.createElement('img'); brandPreviewImage.alt = ''; brandPreviewImage.width = 32; brandPreviewImage.height = 32;
+    if (row.dataset.iconPng) brandPreviewImage.src = row.dataset.iconPng;
+    brandPreview.append(brandPreviewImage);
+    const aiButton = makeButton('✦ Auto-fill with AI', 'Auto-fill tool details with AI', () => autofillTool(row, aiButton));
+    aiButton.classList.add('skill-ai-autofill');
+    const toolActions = document.createElement('div'); toolActions.className = 'skill-ai-tools'; toolActions.append(aiButton, brandPreview);
     for (const control of [nameInput, categoryInput, proficiencyInput, iconInput]) {
       control.addEventListener('input', () => { control.setCustomValidity(''); if (!control.checkValidity()) control.reportValidity(); });
     }
@@ -148,7 +222,7 @@
     primaryFields.append(nameLabel, kindLabel, categoryLabel, keywordLabel);
     const detailFields = document.createElement('div');
     detailFields.className = 'skill-detail-fields';
-    detailFields.append(iconLabel, visibleLabel);
+    detailFields.append(iconLabel, visibleLabel, toolActions);
     // Preserve legacy proficiency values during edits without displaying arbitrary skill percentages.
     proficiencyInput.type='hidden';detailFields.append(proficiencyInput);
     row.append(heading, primaryFields, descriptionLabel, detailFields);
@@ -243,7 +317,7 @@
     if(icon_key&&!/^[a-zA-Z0-9_-]{1,50}$/.test(icon_key)){announce('Icon key contains invalid characters.',true);return;}
     const metadata={category:row.querySelector('.skill-category').value,proficiency:rawProficiency===''?null:Number(rawProficiency),
       icon_key,kind:row.querySelector('.skill-kind').value,visible:row.querySelector('.skill-visible').checked,
-      project_keyword:row.querySelector('.skill-project-keyword').value.trim()};
+      project_keyword:row.querySelector('.skill-project-keyword').value.trim(),icon_png:row.dataset.iconPng||''};
     const next=savedSkills.map(x=>({...x}));
     const entry={name,description,metadata};
     const index=editingName===null?-1:next.findIndex(x=>x.name===editingName);
