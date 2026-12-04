@@ -1926,7 +1926,7 @@ html[data-theme][data-palette] body:not(.owner-body) {
   --public-surface-line: color-mix(in srgb, var(--site-bg) 92%, var(--site-line) 8%);
   --public-field-line: color-mix(in srgb, var(--site-bg) 88%, var(--site-line-strong, var(--site-line)) 12%);
 }
-html[data-theme][data-palette] body:not(.owner-body) :where(*) {
+html:root[data-theme][data-palette] body:not(.owner-body) :is(*, #main-content, #siteHeader) {
   border-color: var(--v45-soft-rule) !important;
 }
 html[data-theme][data-palette] body:not(.owner-body) main #projects #publicProjectsGrid > article.project:hover,
