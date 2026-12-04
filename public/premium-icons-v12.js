@@ -33,9 +33,9 @@
   };
   function icon(name) {
     if (!Object.hasOwn(shapes,name)) return null;
-    const span = document.createElement('span'); span.className='premium-icon'; span.setAttribute('aria-hidden','true');
+    const span = document.createElement('span'); span.className='premium-icon'; span.setAttribute('aria-hidden','true'); span.style.cssText='display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:1;vertical-align:middle;margin-inline-end:.42em';
     const svg = document.createElementNS(NS,'svg');
-    for (const [key,value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.85','stroke-linecap':'round','stroke-linejoin':'round',focusable:'false'})) svg.setAttribute(key,value);
+    for (const [key,value] of Object.entries({viewBox:'0 0 24 24',width:'1em',height:'1em',fill:'none',stroke:'currentColor','stroke-width':'1.85','stroke-linecap':'round','stroke-linejoin':'round',focusable:'false'})) svg.setAttribute(key,value);
     svg.innerHTML=shapes[name]; // This data is a local fixed icon definition, never user content.
     span.append(svg);return span;
   }
@@ -49,7 +49,7 @@
     target.replaceChildren(node);
   }
   const tabs={overview:'dashboard',homepage:'home',services:'sparkles',about:'user',skills:'skills',profile:'user',headings:'file',project:'plus',manage:'projects',reviews:'star',youtube:'video',settings:'settings'};
-  const nav={home:'home',projects:'projects','what-i-do':'sparkles',about:'user',capabilities:'skills',youtube:'video',contact:'mail'};
+  const nav={home:'home',projects:'projects','what-i-do':'sparkles',about:'user',profile:'user',capabilities:'skills',certifications:'file',youtube:'video',contact:'mail','/':'home','/profile.html':'user','/projects.html':'projects','/certifications.html':'file','/contact.html':'mail'};
   function apply(root=document){
     root.querySelectorAll('#adminTabList .tab-btn[data-tab]').forEach(button=>replace(button.querySelector('.admin-nav-icon'),tabs[button.dataset.tab]||'dashboard'));
     root.querySelectorAll('.studio-kpi').forEach((el,i)=>replace(el.querySelector('.studio-kpi-icon'),['projects','skills','chart','star'][i%4]));
@@ -62,7 +62,7 @@
     root.querySelectorAll('#studioClearCache').forEach(el=>add(el,'refresh'));
     root.querySelectorAll('.owner-video-delete').forEach(el=>add(el,'trash'));
     root.querySelectorAll('.owner-video-card .btn-secondary:not(.owner-video-delete)').forEach(el=>add(el,'edit'));
-    root.querySelectorAll('.nav-links > a[href^="#"]').forEach(el=>add(el,nav[el.getAttribute('href').slice(1)]||'arrow'));
+    root.querySelectorAll('.nav-links > a[href]').forEach(el=>{const href=el.getAttribute('href')||'';const path=new URL(href,location.href).pathname;const key=href.startsWith('#')?href.slice(1):path;add(el,nav[key]||'arrow');});
     root.querySelectorAll('.hero-actions > a[href="#projects"]').forEach(el=>add(el,'projects'));
     root.querySelectorAll('.hero-actions > a[href="#contact"]').forEach(el=>add(el,'mail'));
     root.querySelectorAll('.site-header .nav-contact').forEach(el=>add(el,'message'));
