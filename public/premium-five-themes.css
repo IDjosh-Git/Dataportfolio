@@ -1946,7 +1946,7 @@ html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .h
   position: relative;
   z-index: 1;
   box-sizing: border-box;
-  width: min(var(--page-content, calc(100% - 40px)), 1320px);
+  width: min(calc(100vw - clamp(40px, 12vw, 160px)), 1320px);
   margin: clamp(18px, 2.5vw, 30px) auto 0;
   padding: 0 0 clamp(18px, 2.4vw, 30px);
   display: flex;
@@ -1965,8 +1965,8 @@ html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .h
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: clamp(16px, 2vw, 26px);
+  flex-wrap: nowrap;
+  gap: clamp(12px, 1.8vw, 24px);
 }
 html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .hero .home-tool-strip__item {
   display: inline-flex;
@@ -1986,6 +1986,8 @@ html:root[data-theme][data-palette] body:not(.owner-body) main#main-content > .h
 html:root[data-theme][data-palette] body:not(.owner-body) main#main-content .v58-page-intro {
   margin-block-start: 0 !important;
   padding-block-start: clamp(14px, 2vw, 24px) !important;
+  padding-block-end: clamp(12px, 1.8vw, 20px) !important;
+  margin-block-end: 0 !important;
 }
 html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main#main-content > #what-i-do {
   padding-block-start: clamp(14px, 2vw, 24px) !important;
