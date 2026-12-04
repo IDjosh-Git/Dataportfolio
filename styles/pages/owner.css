@@ -4061,3 +4061,23 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign :is(
     flex-wrap:wrap;
   }
 }
+
+
+/* Studio tool icon suggestion controls */
+#panel-skills .skill-brand-icon-field input { font-family: ui-monospace, Consolas, monospace; }
+#panel-skills .skill-brand-preview {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--admin-surface-2, rgba(120, 130, 150, .09));
+  color: var(--admin-muted, #667085);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+#panel-skills .skill-brand-preview img { width: 34px; height: 34px; object-fit: contain; flex: 0 0 auto; }
+#panel-skills .skill-brand-preview[data-loading="true"] { color: var(--admin-accent, #6552cb); }
+#panel-skills .skill-homepage-feature { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+#panel-skills .skill-homepage-feature input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--admin-accent, #6552cb); }
