@@ -66,7 +66,7 @@ test('hero copy and decorative controls stay responsive and usable', () => {
  assert.match(html,/id="heroBio"/);
  assert.match(css, /main #home #heroBio \{[\s\S]*?overflow:visible!important;/);
  assert.match(css, /main #home #heroBio \{[\s\S]*?max-height:none!important;/);
- assert.match(html,/data-home-motion-toggle/);
+ assert.doesNotMatch(html,/data-home-motion-toggle|class="home-kinetic-scene"/);
  assert.match(html,/id="aiLauncher"/);
  assert.match(css,/@media\(max-width:680px\)/);
  assert.match(html,/href="#projects">View Projects/);
