@@ -183,6 +183,16 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 </div>
 </section>
 
+<section class="homepage-toolbox" id="homepage-toolbox" aria-labelledby="homepageToolboxTitle" hidden>
+  <div class="container">
+    <header class="homepage-toolbox-heading">
+      <span class="eyebrow">TOOLS &amp; TECHNOLOGY</span>
+      <h2 id="homepageToolboxTitle">The tools behind the work</h2>
+      <p>Practical tools I use to turn data into useful decisions.</p>
+    </header>
+    <ul class="homepage-toolbox-list" id="homepageToolboxList" role="list" aria-label="Featured tools"></ul>
+  </div>
+</section>
 
 <section id="report-process" aria-labelledby="reportProcessHeading">
   <div class="container">
@@ -474,40 +484,74 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         }
       }
 
+      function renderHomepageToolbox(skills, metadata = {}) {
+        const section=document.getElementById('homepage-toolbox');
+        const list=document.getElementById('homepageToolboxList');
+        if(!section||!list)return;
+        list.replaceChildren();
+        const seen=new Set();
+        for(const rawName of Array.isArray(skills)?skills:[]){
+          if(typeof rawName!=='string'||!rawName.trim())continue;
+          const name=rawName.trim(),key=name.toLocaleLowerCase();
+          if(seen.has(key))continue;seen.add(key);
+          const meta=metadata?.[name]||{};
+          if(meta.visible===false||meta.homepage_featured!==true)continue;
+          const inferredCapability=/storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication/i.test(name);
+          const kind=meta.kind==='capability'?'capability':meta.kind==='tool'?'tool':inferredCapability?'capability':'tool';
+          if(kind!=='tool')continue;
+          const item=document.createElement('li');item.className='homepage-tool-item';item.setAttribute('role','listitem');
+          const iconWrap=document.createElement('span');iconWrap.className='homepage-tool-icon';
+          iconWrap.setAttribute('aria-hidden','true');
+          const fallback=document.createElement('span');fallback.className='homepage-tool-icon-fallback';
+          fallback.textContent=window.PortfolioSkills?.icon(meta.icon_key)||( /sql|database/i.test(name)?'⛁':'⌘' );
+          const brandId=typeof meta.brand_icon==='string'&&/^(?:logos|simple-icons|devicon):[a-z0-9][a-z0-9-]{0,80}$/.test(meta.brand_icon)?meta.brand_icon:'';
+          if(brandId){
+            const [prefix,iconName]=brandId.split(':');
+            const image=document.createElement('img');image.className='homepage-tool-brand-icon';image.alt='';image.width=36;image.height=36;image.loading='lazy';image.decoding='async';
+            image.src=`https://api.iconify.design/${prefix}/${iconName}.svg`;
+            image.addEventListener('error',()=>{image.hidden=true;fallback.hidden=false;},{once:true});
+            fallback.hidden=true;iconWrap.append(image,fallback);
+          }else iconWrap.append(fallback);
+          const label=document.createElement('span');label.className='homepage-tool-name';label.textContent=name;
+          item.append(iconWrap,label);list.append(item);
+        }
+        section.hidden=list.children.length===0;
+      }
+
       function renderSkills(skills, descriptions = {}, metadata = {}) {
         if (!Array.isArray(skills)) return;
         const tools = document.getElementById('publicTechnicalTools');
         const capabilities = document.getElementById('publicCapabilities');
-        if (!tools || !capabilities) return;
-        tools.replaceChildren(); capabilities.replaceChildren();
-        const seen = new Set();
-        const entries = skills.filter(name=>typeof name==='string' && name.trim()).map(name=>name.trim())
-          .filter(name=>{const id=name.toLocaleLowerCase();if(seen.has(id))return false;seen.add(id);return true;});
-        const defaultCapabilities = /storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication/i;
-        for (const name of entries) {
-          const meta = metadata?.[name] || {};
-          if(meta.visible===false)continue;
-          const kind = meta.kind === 'capability' || meta.kind === 'tool' ? meta.kind : (defaultCapabilities.test(name)?'capability':'tool');
-          const detail = String(descriptions?.[name]||'').trim();
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = kind==='tool'?'v50-technical-item':'v50-capability-item';
-          card.setAttribute('aria-label',`Find projects related to ${name}`);
-          const icon=document.createElement('span');icon.className='v50-skill-icon';icon.setAttribute('aria-hidden','true');
-          icon.textContent=window.PortfolioSkills?.icon(meta.icon_key) || (kind==='tool'?'⌘':'✦');
-          const copy=document.createElement('span');copy.className='v50-skill-copy';
-          const title=document.createElement('strong');title.textContent=name;copy.append(title);
-          if(detail){const p=document.createElement('small');p.textContent=detail;copy.append(p);}
-          const arrow=document.createElement('span');arrow.className='v50-skill-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
-          card.append(icon,copy,arrow);
-          const keyword=String(meta.project_keyword||name).trim();
-          card.addEventListener('click',()=>{
-            location.assign('/projects.html?' + new URLSearchParams({q:keyword}));
-          });
-          (kind==='tool'?tools:capabilities).append(card);
+        if (tools && capabilities) {
+          tools.replaceChildren(); capabilities.replaceChildren();
+          const seen = new Set();
+          const entries = skills.filter(name=>typeof name==='string' && name.trim()).map(name=>name.trim())
+            .filter(name=>{const id=name.toLocaleLowerCase();if(seen.has(id))return false;seen.add(id);return true;});
+          const defaultCapabilities = /storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication/i;
+          for (const name of entries) {
+            const meta = metadata?.[name] || {};
+            if(meta.visible===false)continue;
+            const kind = meta.kind === 'capability' || meta.kind === 'tool' ? meta.kind : (defaultCapabilities.test(name)?'capability':'tool');
+            const detail = String(descriptions?.[name]||'').trim();
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = kind==='tool'?'v50-technical-item':'v50-capability-item';
+            card.setAttribute('aria-label',`Find projects related to ${name}`);
+            const icon=document.createElement('span');icon.className='v50-skill-icon';icon.setAttribute('aria-hidden','true');
+            icon.textContent=window.PortfolioSkills?.icon(meta.icon_key) || (kind==='tool'?'⌘':'✦');
+            const copy=document.createElement('span');copy.className='v50-skill-copy';
+            const title=document.createElement('strong');title.textContent=name;copy.append(title);
+            if(detail){const p=document.createElement('small');p.textContent=detail;copy.append(p);}
+            const arrow=document.createElement('span');arrow.className='v50-skill-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+            card.append(icon,copy,arrow);
+            const keyword=String(meta.project_keyword||name).trim();
+            card.addEventListener('click',()=>location.assign('/projects.html?' + new URLSearchParams({q:keyword})));
+            (kind==='tool'?tools:capabilities).append(card);
+          }
+          tools.parentElement.hidden=!tools.children.length;
+          capabilities.parentElement.hidden=!capabilities.children.length;
         }
-        tools.parentElement.hidden=!tools.children.length;
-        capabilities.parentElement.hidden=!capabilities.children.length;
+        renderHomepageToolbox(skills,metadata);
       }
 
       function renderIndustries(industries) {
