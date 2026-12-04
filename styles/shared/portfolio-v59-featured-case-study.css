@@ -9,7 +9,7 @@ html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featur
   min-height: 0 !important;
   overflow: hidden !important;
   border-radius: clamp(22px, 2.2vw, 30px) !important;
-  border: 1px solid var(--site-line) !important;
+  border: 1px solid color-mix(in srgb, var(--site-line) 24%, transparent) !important;
   background: var(--site-panel) !important;
   box-shadow: 0 28px 80px color-mix(in srgb, var(--site-ink) 9%, transparent) !important;
 }
@@ -27,7 +27,7 @@ html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featur
   padding: clamp(18px, 3vw, 38px) !important;
   overflow: hidden !important;
   border: 0 !important;
-  border-right: 1px solid var(--site-line) !important;
+  border-right: 0 !important;
   border-radius: 0 !important;
   background:
     radial-gradient(ellipse at 18% 12%, color-mix(in srgb, var(--site-accent) 12%, transparent), transparent 42%),
@@ -41,7 +41,7 @@ html[data-palette][data-theme] body:not(.owner-body) main .featured-work .featur
   height: 100% !important;
   min-height: 0 !important;
   overflow: hidden !important;
-  border: 1px solid color-mix(in srgb, var(--site-line) 78%, transparent) !important;
+  border: 0 !important;
   border-radius: clamp(14px, 1.8vw, 22px) !important;
   background: var(--site-panel) !important;
   box-shadow: 0 18px 46px color-mix(in srgb, var(--site-ink) 12%, transparent) !important;
@@ -77,7 +77,7 @@ html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featur
 
 html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featuredProjectCard .featured-project-kicker .chip {
   padding: 7px 11px !important;
-  border: 1px solid var(--site-line) !important;
+  border: 1px solid color-mix(in srgb, var(--site-line) 38%, transparent) !important;
   border-radius: 999px !important;
   background: var(--site-panel-2) !important;
   color: var(--site-ink) !important;
@@ -143,6 +143,7 @@ html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featur
   margin: 18px 0 0 !important;
   padding: 14px 16px !important;
   border-radius: 14px !important;
+  border-color: color-mix(in srgb, var(--site-line) 35%, transparent) !important;
 }
 
 @media (max-width: 820px) {
@@ -158,7 +159,7 @@ html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featur
     min-height: 0 !important;
     aspect-ratio: 16 / 10 !important;
     border-right: 0 !important;
-    border-bottom: 1px solid var(--site-line) !important;
+    border-bottom: 0 !important;
   }
 
   html[data-palette][data-theme] body:not(.owner-body) main .featured-work #featuredProjectCard > .featured-project-content {
