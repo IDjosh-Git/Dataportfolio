@@ -1920,11 +1920,11 @@ html:root.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign
 
 
 /* Quiet, consistent borders across every public surface. */
-html[data-theme][data-palette] body:not(.owner-body) {
-  --v45-soft-rule: color-mix(in srgb, var(--site-bg) 92%, var(--site-line) 8%);
-  --v45-soft-frame: color-mix(in srgb, var(--site-bg) 93%, var(--site-line-strong, var(--site-line)) 7%);
-  --public-surface-line: color-mix(in srgb, var(--site-bg) 92%, var(--site-line) 8%);
-  --public-field-line: color-mix(in srgb, var(--site-bg) 88%, var(--site-line-strong, var(--site-line)) 12%);
+html:root[data-theme][data-palette] body:not(.owner-body) {
+  --v45-soft-rule: color-mix(in srgb, var(--site-bg) 94%, var(--site-line) 6%);
+  --v45-soft-frame: color-mix(in srgb, var(--site-bg) 94%, var(--site-line-strong, var(--site-line)) 6%);
+  --public-surface-line: color-mix(in srgb, var(--public-surface) 94%, var(--public-surface-ink) 6%);
+  --public-field-line: color-mix(in srgb, var(--public-surface) 90%, var(--public-surface-ink) 10%);
 }
 html:root[data-theme][data-palette] body:not(.owner-body) :is(*, #main-content, #siteHeader) {
   border-color: var(--v45-soft-rule) !important;
