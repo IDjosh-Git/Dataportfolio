@@ -50,6 +50,26 @@
     updateSummary();
   }
 
+  const brandIconId = /^(?:logos|simple-icons|devicon):[a-z0-9][a-z0-9-]{0,80}$/;
+  function applyBrandPreview(row, statusText = '') {
+    const field=row.querySelector('.skill-brand-icon');
+    const preview=row.querySelector('.skill-brand-preview');
+    const image=preview?.querySelector('img');
+    const text=preview?.querySelector('span');
+    const value=field?.value.trim()||'';
+    if(!preview||!image||!text)return;
+    if(brandIconId.test(value)){
+      const [prefix,name]=value.split(':');
+      image.src=`https://api.iconify.design/${prefix}/${name}.svg`;
+      image.hidden=false;
+      text.textContent=statusText||`Icon preview · ${value}`;
+      preview.dataset.hasIcon='true';
+    }else{
+      image.removeAttribute('src');image.hidden=true;
+      text.textContent=statusText||'Type a tool name to find its official logo.';
+      preview.dataset.hasIcon='false';
+    }
+  }
   function createRow(name = '', description = '', metadata = {}) {
     const row = document.createElement('article');
     row.className = 'skill-editor-row';
@@ -136,11 +156,22 @@
     proficiencyInput.type = 'number'; proficiencyInput.min = '0'; proficiencyInput.max = '100'; proficiencyInput.step = '1';
     proficiencyInput.value = Number.isInteger(metadata.proficiency) ? String(metadata.proficiency) : '';
     proficiencyLabel.append(proficiencyInput);
-    const iconLabel = document.createElement('label'); iconLabel.textContent = 'Icon key (optional)';
+    const iconLabel = document.createElement('label'); iconLabel.textContent = 'Fallback symbol (optional)';
     const iconInput = document.createElement('input'); iconInput.className = 'skill-icon-key'; iconInput.maxLength = 50;
     iconInput.placeholder = 'e.g. code'; iconInput.pattern = '[a-zA-Z0-9_-]*'; iconInput.value = metadata.icon_key || '';
     iconLabel.append(iconInput);
-    for (const control of [nameInput, categoryInput, proficiencyInput, iconInput]) {
+    const brandIconLabel=document.createElement('label');brandIconLabel.className='skill-brand-icon-field';
+    const brandIconTitle=document.createElement('span');brandIconTitle.textContent='Official tool icon ID';brandIconLabel.append(brandIconTitle);
+    const brandIconInput=document.createElement('input');brandIconInput.className='skill-brand-icon';brandIconInput.type='text';brandIconInput.maxLength=90;
+    brandIconInput.placeholder='AI fills this when a match is found';brandIconInput.pattern='(?:logos|simple-icons|devicon):[a-z0-9][a-z0-9-]{0,80}';brandIconInput.value=metadata.brand_icon||'';
+    brandIconInput.setAttribute('aria-label','Official tool icon ID');brandIconLabel.append(brandIconInput);
+    const brandPreview=document.createElement('div');brandPreview.className='skill-brand-preview';brandPreview.setAttribute('role','status');
+    const brandPreviewImage=document.createElement('img');brandPreviewImage.alt='';brandPreviewImage.hidden=true;brandPreviewImage.width=34;brandPreviewImage.height=34;brandPreviewImage.loading='lazy';
+    const brandPreviewText=document.createElement('span');brandPreview.append(brandPreviewImage,brandPreviewText);
+    const homeFeatureLabel=document.createElement('label');homeFeatureLabel.className='skill-homepage-feature';
+    const homeFeatureInput=document.createElement('input');homeFeatureInput.type='checkbox';homeFeatureInput.className='skill-homepage-featured';homeFeatureInput.checked=metadata.homepage_featured===true;
+    const homeFeatureText=document.createElement('span');homeFeatureText.textContent='Show this tool in the homepage icon row';homeFeatureLabel.append(homeFeatureInput,homeFeatureText);
+    for (const control of [nameInput, categoryInput, proficiencyInput, iconInput, brandIconInput]) {
       control.addEventListener('input', () => { control.setCustomValidity(''); if (!control.checkValidity()) control.reportValidity(); });
     }
     const primaryFields = document.createElement('div');
@@ -148,11 +179,38 @@
     primaryFields.append(nameLabel, kindLabel, categoryLabel, keywordLabel);
     const detailFields = document.createElement('div');
     detailFields.className = 'skill-detail-fields';
-    detailFields.append(iconLabel, visibleLabel);
+    detailFields.append(brandIconLabel, brandPreview, homeFeatureLabel, iconLabel, visibleLabel);
     // Preserve legacy proficiency values during edits without displaying arbitrary skill percentages.
     proficiencyInput.type='hidden';detailFields.append(proficiencyInput);
     row.append(heading, primaryFields, descriptionLabel, detailFields);
-    nameInput.addEventListener('input', () => { updateCategory(row); updateSummary(); });
+    applyBrandPreview(row, metadata.brand_icon ? 'Saved icon · change the tool name to request a new match.' : 'Type a tool name to find its official logo.');
+    let iconLookupTimer=0,iconLookupRevision=0,manualBrandIcon=false;
+    brandIconInput.addEventListener('input',()=>{manualBrandIcon=true;applyBrandPreview(row,'Manual icon ID. Use a real ID such as logos:microsoft-power-bi.');});
+    async function suggestBrandIcon(){
+      const requestedName=nameInput.value.trim();
+      if(!requestedName||requestedName.length>100||kindInput.value==='capability')return;
+      const revision=++iconLookupRevision;manualBrandIcon=false;
+      brandPreview.dataset.loading='true';brandPreview.querySelector('span').textContent='AI is finding the official logo…';
+      try{
+        const sessionResult=await window.supabaseClient?.auth.getSession();
+        const accessToken=sessionResult?.data?.session?.access_token;
+        if(!accessToken)throw Error('Sign in again to request an AI icon.');
+        const response=await fetch('/api/tool-icon',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+accessToken},body:JSON.stringify({toolName:requestedName}),cache:'no-store'});
+        const result=await response.json().catch(()=>({}));
+        if(revision!==iconLookupRevision||nameInput.value.trim()!==requestedName||manualBrandIcon)return;
+        if(!response.ok)throw Error(result.error||'Icon suggestion is unavailable.');
+        if(result.iconId&&brandIconId.test(result.iconId)){
+          brandIconInput.value=result.iconId;
+          applyBrandPreview(row,'AI matched an official logo · '+result.iconId);
+        }else{
+          brandIconInput.value='';
+          applyBrandPreview(row,result.message||'No exact official logo was found. Try the product name, such as SQL Server or PostgreSQL.');
+        }
+      }catch(error){if(revision===iconLookupRevision&&!manualBrandIcon)applyBrandPreview(row,error.message||'Could not find an icon. You can enter an icon ID manually.');}
+      finally{if(revision===iconLookupRevision)delete brandPreview.dataset.loading;}
+    }
+    nameInput.addEventListener('input', () => { updateCategory(row); updateSummary(); window.clearTimeout(iconLookupTimer);iconLookupRevision++;brandIconInput.value='';applyBrandPreview(row);if(nameInput.value.trim())iconLookupTimer=window.setTimeout(suggestBrandIcon,700); });
+    categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
     categoryInput.addEventListener('change', () => { updateCategory(row); updateSummary(); });
     list.appendChild(row);
     refreshPositions();
@@ -239,10 +297,13 @@
     const description=row.querySelector('.skill-description').value.trim();
     const rawProficiency=row.querySelector('.skill-proficiency').value.trim();
     const icon_key=row.querySelector('.skill-icon-key').value.trim();
+    const brand_icon=row.querySelector('.skill-brand-icon').value.trim();
+    if(brand_icon&&!brandIconId.test(brand_icon)){announce('Use a valid official icon ID, such as logos:microsoft-power-bi.',true);return;}
     if(rawProficiency&&(!/^\d{1,3}$/.test(rawProficiency)||Number(rawProficiency)>100)){announce('Proficiency must be between 0 and 100.',true);return;}
     if(icon_key&&!/^[a-zA-Z0-9_-]{1,50}$/.test(icon_key)){announce('Icon key contains invalid characters.',true);return;}
     const metadata={category:row.querySelector('.skill-category').value,proficiency:rawProficiency===''?null:Number(rawProficiency),
-      icon_key,kind:row.querySelector('.skill-kind').value,visible:row.querySelector('.skill-visible').checked,
+      icon_key,brand_icon:row.querySelector('.skill-brand-icon').value.trim(),homepage_featured:row.querySelector('.skill-homepage-featured').checked,
+      kind:row.querySelector('.skill-kind').value,visible:row.querySelector('.skill-visible').checked,
       project_keyword:row.querySelector('.skill-project-keyword').value.trim()};
     const next=savedSkills.map(x=>({...x}));
     const entry={name,description,metadata};
