@@ -495,7 +495,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           const name=rawName.trim(),key=name.toLocaleLowerCase();
           if(seen.has(key))continue;seen.add(key);
           const meta=metadata?.[name]||{};
-          if(meta.visible===false||meta.homepage_featured!==true)continue;
+          if(meta.visible===false||meta.homepage_featured===false)continue;
           const inferredCapability=/storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication/i.test(name);
           const kind=meta.kind==='capability'?'capability':meta.kind==='tool'?'tool':inferredCapability?'capability':'tool';
           if(kind!=='tool')continue;
@@ -504,7 +504,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           iconWrap.setAttribute('aria-hidden','true');
           const fallback=document.createElement('span');fallback.className='homepage-tool-icon-fallback';
           fallback.textContent=window.PortfolioSkills?.icon(meta.icon_key)||( /sql|database/i.test(name)?'⛁':'⌘' );
-          const brandId=typeof meta.brand_icon==='string'&&/^(?:logos|simple-icons|devicon):[a-z0-9][a-z0-9-]{0,80}$/.test(meta.brand_icon)?meta.brand_icon:'';
+          const brandId=typeof meta.brand_icon==='string'&&/^(?:logos|simple-icons|devicon|fa7-brands):[a-z0-9][a-z0-9-]{0,80}$/.test(meta.brand_icon)?meta.brand_icon:'';
           if(brandId){
             const [prefix,iconName]=brandId.split(':');
             const image=document.createElement('img');image.className='homepage-tool-brand-icon';image.alt='';image.width=36;image.height=36;image.loading='lazy';image.decoding='async';
