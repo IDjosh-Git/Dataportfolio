@@ -4,15 +4,17 @@ import fs from 'node:fs';
 const root = fs.readFileSync('public/owner.html','utf8');
 const css = fs.readFileSync('public/portfolio-owner.css','utf8');
 const canonical = fs.readFileSync('styles/shared/portfolio-v55-theme-studio.css','utf8');
-test('header retains four interactive controls in the intended order',()=>{
- const header=root.match(/<div class="admin-top-actions admin-toolbar-v5830">([\s\S]*?)<\/div>\s*<\/div>\s*<button class="admin-mobile-nav-toggle"/);
- assert.ok(header,'admin header exists');
- for(const item of ['id="adminModeIcon"','class="admin-appearance-editor"','data-public-preview','id="logoutBtn"']) assert.ok(header[1].includes(item),item);
-});
-test('mobile header uses one row of four columns and retains accessible touch targets',()=>{
- assert.match(canonical,/grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)\s*!important/);
- assert.match(canonical,/min-height:\s*44px\s*!important/);
- assert.ok(css.includes('grid-template-columns:repeat(4,minmax(0,1fr))!important')); 
+test('mobile Sections and existing header actions share the toolbar',()=>{
+ const start=root.indexOf('<div class="admin-top-actions admin-toolbar-v5830">');
+ const end=root.indexOf('id="adminMobileNavBackdrop"',start);
+ assert.ok(start>=0 && end>start);
+ const toolbar=root.slice(start,end);
+ const items=['id="adminMobileNavToggle"','id="adminModeIcon"','class="admin-appearance-editor"','data-public-preview','id="logoutBtn"'];
+ const positions=items.map(item=>toolbar.indexOf(item));
+ assert.ok(positions.every((position,index)=>position>=0 && (index===0 || position>positions[index-1])));
+ assert.doesNotMatch(toolbar,/admin-mobile-chevron/);
+ assert.match(root,/\.admin-top-actions\.admin-toolbar-v5830\s*\{[^}]*flex-wrap:\s*nowrap\s*!important/);
+ assert.match(root,/#adminMobileNavToggle\s*\{[^}]*min-height:\s*44px\s*!important/);
 });
 test('status notification is fixed and cannot reflow header',()=>{
  assert.match(canonical,/\.admin-appearance-status\s*\{\s*position:\s*fixed\s*!important/);
