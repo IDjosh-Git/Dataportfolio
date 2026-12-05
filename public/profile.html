@@ -43,7 +43,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=tool-skills-full-20261205" />
+<link rel="stylesheet" href="portfolio-home.css?v=premium-profile-tool-cards-20261205" />
 
 <style id="public-first-paint">html.public-page-startup:not(.public-nav-ready) body > :not(.site-load-indicator){visibility:hidden!important}html.public-page-startup:not(.public-nav-ready) body{background:var(--startup-surface)!important}</style>
 <link rel="stylesheet" href="unified-glass-loader.css?v=295961806fcb" data-unified-loader>
@@ -469,10 +469,14 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       }
 
       function toolImageForSkill(name, iconKey) {
-        const label = (String(name || '') + ' ' + String(iconKey || '')).toLowerCase();
+        const toolName = String(name || '').trim().toLowerCase();
+        const label = (toolName + ' ' + String(iconKey || '')).toLowerCase();
+        if (/power\s*bi/.test(toolName)) return '/assets/tool-icons/Power-BI.svg';
+        if (/excel|spreadsheet/.test(toolName)) return '/assets/tool-icons/Excel.svg';
+        if (/power\s*query/.test(toolName)) return '/assets/tool-icons/Power-Query.svg';
+        if (/\bdax\b|measure|formula/.test(label)) return '/assets/tool-icons/Power-BI.svg';
         if (/power\s*bi/.test(label)) return '/assets/tool-icons/Power-BI.svg';
         if (/power\s*query/.test(label)) return '/assets/tool-icons/Power-Query.svg';
-        if (/\bdax\b|measure|formula/.test(label)) return '/assets/tool-icons/Power-BI.svg';
         if (/excel|spreadsheet/.test(label)) return '/assets/tool-icons/Excel.svg';
         if (/\bsql\b|database|warehouse/.test(label)) return '/assets/tool-icons/SQL.svg';
         if (/\bpython\b/.test(label)) return '/assets/tool-icons/Python.svg';
@@ -550,7 +554,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           const icon=document.createElement('span');icon.className='v50-skill-icon';icon.setAttribute('aria-hidden','true');
           const savedPng=kind==='tool'&&typeof meta.icon_png==='string'&&meta.icon_png.startsWith('data:image/png;base64,')?meta.icon_png:'';
           const toolImage=kind==='tool'?toolImageForSkill(name,meta.icon_key):'';
-          if(savedPng){const image=document.createElement('img');image.src=savedPng;image.alt='';image.width=36;image.height=36;image.decoding='async';icon.append(image);}else if(toolImage){const image=document.createElement('img');image.src=toolImage;image.alt='';image.width=32;image.height=32;image.decoding='async';image.loading='lazy';icon.append(image);}else{icon.innerHTML=iconMarkupForSkill(name,meta.icon_key);}
+          if(toolImage){const image=document.createElement('img');image.src=toolImage;image.alt='';image.width=32;image.height=32;image.decoding='async';image.loading='lazy';icon.append(image);}else if(savedPng){const image=document.createElement('img');image.src=savedPng;image.alt='';image.width=36;image.height=36;image.decoding='async';icon.append(image);}else{icon.innerHTML=iconMarkupForSkill(name,meta.icon_key);}
           const copy=document.createElement('span');copy.className='v50-skill-copy';
           const title=document.createElement('strong');title.textContent=name;copy.append(title);
           if(detail){const p=document.createElement('small');p.textContent=detail;copy.append(p);}
