@@ -2639,14 +2639,32 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-
   margin: 0 auto;
   color: var(--site-ink);
 }
-.insight-workflow::before {
+.insight-workflow::before,
+.insight-workflow::after {
   position: absolute;
   z-index: -1;
-  inset: 10% -3% -6%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, color-mix(in srgb, var(--insight-accent) 18%, transparent), transparent 70%);
+  inset: -18px -10px -20px;
+  border-radius: 32px;
   content: "";
   pointer-events: none;
+}
+.insight-workflow::before {
+  --insight-backdrop: #faf6f4;
+  --insight-grid: color-mix(in srgb, var(--insight-accent) 10%, transparent);
+  background:
+    linear-gradient(var(--insight-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--insight-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--insight-backdrop);
+  mask-image: radial-gradient(ellipse at center, #000 26%, transparent 75%);
+}
+html[data-theme="dark"] .insight-workflow::before {
+  --insight-backdrop: #251c27;
+  --insight-grid: color-mix(in srgb, var(--insight-accent) 16%, transparent);
+}
+.insight-workflow::after {
+  background: radial-gradient(ellipse at 62% 72%, color-mix(in srgb, var(--insight-accent) 32%, transparent), transparent 68%);
+  opacity: .56;
+  animation: insight-backdrop-glow var(--insight-cycle) ease-in-out infinite;
 }
 .insight-inputs {
   display: grid;
@@ -2698,18 +2716,22 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-
 }
 .insight-connector::after {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
   background: var(--insight-accent);
-  box-shadow: 0 0 8px var(--insight-accent);
+  box-shadow: 0 0 9px var(--insight-accent);
+  transform: translate(-50%, -50%);
   opacity: 0;
   content: "";
 }
 .insight-connector--model::after {
-  transform-origin: left;
   animation: insight-travel-x var(--insight-cycle) .45s ease-out infinite;
 }
 .insight-connector--dashboard::after {
-  transform-origin: top;
+  left: 50%;
   animation: insight-travel-y var(--insight-cycle) 1.45s ease-out infinite;
 }
 .insight-dashboard {
@@ -2768,17 +2790,55 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-
 .insight-chart-grid { stroke: var(--insight-line); }
 .insight-chart-area { fill: url(#heroInsightGradient); opacity: .13; }
 .insight-chart-line { stroke: url(#heroInsightGradient); stroke-width: 2.6; stroke-linecap: round; }
+.insight-chart-trace {
+  stroke: var(--insight-accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: insight-trace var(--insight-cycle) ease-in-out infinite;
+}
+@keyframes insight-trace {
+  0%, 35% { stroke-dashoffset: 100; opacity: 0; }
+  38% { opacity: 1; }
+  54% { stroke-dashoffset: 0; opacity: 1; }
+  65%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.insight-stage-diagram .insight-diagram-accent {
+  stroke-dasharray: 120;
+  animation: insight-diagram-reveal var(--insight-cycle) ease-out infinite;
+}
+.insight-stage--model .insight-diagram-accent { animation-delay: 1s; }
+@keyframes insight-diagram-reveal {
+  0% { stroke-dashoffset: 120; }
+  12%, 100% { stroke-dashoffset: 0; }
+}
+@media (hover: hover) {
+  .insight-stage:hover,
+  .insight-dashboard:hover {
+    border-color: color-mix(in srgb, var(--insight-accent) 56%, var(--insight-line));
+    box-shadow: 0 16px 38px color-mix(in srgb, var(--insight-accent) 14%, transparent);
+    animation-play-state: paused;
+  }
+}
 .insight-chart-point { fill: var(--site-panel); stroke: var(--insight-accent); stroke-width: 2; }
 .insight-chart-point--end { fill: var(--insight-accent); }
 @keyframes insight-travel-x {
-  0% { opacity: 0; transform: scaleX(0); }
-  9% { opacity: 1; transform: scaleX(1); }
-  16%, 100% { opacity: 0; transform: scaleX(1); }
+  0% { left: 0; opacity: 0; }
+  2% { opacity: 1; }
+  10% { left: 100%; opacity: 1; }
+  12%, 100% { left: 100%; opacity: 0; }
 }
 @keyframes insight-travel-y {
-  0% { opacity: 0; transform: scaleY(0); }
-  9% { opacity: 1; transform: scaleY(1); }
-  16%, 100% { opacity: 0; transform: scaleY(1); }
+  0% { top: 0; opacity: 0; }
+  2% { opacity: 1; }
+  10% { top: 100%; opacity: 1; }
+  12%, 100% { top: 100%; opacity: 0; }
+}
+@keyframes insight-backdrop-glow {
+  0%, 30%, 72%, 100% { opacity: .56; }
+  48% { opacity: 1; }
 }
 @keyframes insight-stage-highlight {
   0%, 21%, 100% { border-color: var(--insight-line); }
@@ -2787,7 +2847,7 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-
 .insight-chart-point--end {
   transform-box: fill-box;
   transform-origin: center;
-  animation: insight-chart-pulse var(--insight-cycle) 2.15s ease-in-out infinite;
+  animation: insight-chart-pulse var(--insight-cycle) 2.65s ease-in-out infinite;
 }
 @keyframes insight-chart-pulse {
   0%, 24%, 100% { transform: scale(1); }
@@ -2797,11 +2857,14 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-
   .insight-inputs { grid-template-columns: minmax(0, 1fr); justify-items: center; width: 84%; }
   .insight-stage { width: 100%; grid-template-columns: minmax(0, 1fr) 70px; align-items: center; }
   .insight-connector--model { width: 1px; height: 16px; }
-  .insight-connector--model::after { transform-origin: top; animation-name: insight-travel-y; }
+  .insight-connector--model::after { left: 50%; animation-name: insight-travel-y; }
   .insight-connector--dashboard { height: 16px; margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .insight-workflow::after,
   .insight-connector::after,
+  .insight-diagram-accent,
+  .insight-chart-trace,
   .insight-stage,
   .insight-dashboard,
   .insight-chart-point--end { animation: none; }
