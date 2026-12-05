@@ -3,6 +3,8 @@
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
   const shapes = {
+    type:'<path d="M4 7V4h16v3M12 4v16M8 20h8"/>',
+    review:'<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M7 18v3l4-3m-3-7 3 3 5-5"/>',
     home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/>',
     projects:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M3 10h18M10 10v2h4v-2"/>',
     layers:'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>',
@@ -48,12 +50,20 @@
     const node=icon(name); if(!target || !node) return;
     target.replaceChildren(node);
   }
-  const tabs={overview:'dashboard',homepage:'home',services:'sparkles',about:'user',skills:'skills',profile:'user',headings:'file',project:'plus',manage:'projects',reviews:'star',youtube:'video',settings:'settings'};
+  function replaceTile(target, name) {
+    const node = icon(name);
+    if (!target || !node) return;
+    node.classList.add('premium-icon--tile');
+    node.style.marginInlineEnd = '0';
+    target.replaceChildren(node);
+  }
+  const tabs={overview:'dashboard',homepage:'home',services:'layers',about:'user',skills:'skills',profile:'user',headings:'type',project:'edit',manage:'projects',reviews:'review',youtube:'video',settings:'settings'};
   const nav={home:'home',projects:'projects','what-i-do':'sparkles',about:'user',profile:'user',capabilities:'skills',certifications:'file',youtube:'video',contact:'mail','/':'home','/profile.html':'user','/projects.html':'projects','/certifications.html':'file','/contact.html':'mail'};
   function apply(root=document){
-    root.querySelectorAll('#adminTabList .tab-btn[data-tab]').forEach(button=>replace(button.querySelector('.admin-nav-icon'),tabs[button.dataset.tab]||'dashboard'));
-    root.querySelectorAll('.studio-kpi').forEach((el,i)=>replace(el.querySelector('.studio-kpi-icon'),['projects','skills','chart','star'][i%4]));
-    root.querySelectorAll('.admin-rail-mark').forEach(el=>replace(el,'dashboard'));
+    root.querySelectorAll('#adminTabList .tab-btn[data-tab]').forEach(button=>replaceTile(button.querySelector('.admin-nav-icon'),tabs[button.dataset.tab]||'dashboard'));
+    const dashboard = { manage: 'projects', skills: 'layers', homepage: 'chart', reviews: 'review' };
+    root.querySelectorAll('.studio-kpi-icon[data-dashboard-icon]').forEach(el=>replaceTile(el,dashboard[el.dataset.dashboardIcon]));
+    root.querySelectorAll('.admin-rail-mark').forEach(el=>replaceTile(el,'dashboard'));
     root.querySelectorAll('.auth-field-icon').forEach((el,i)=>replace(el,i===0?'mail':'lock'));
     root.querySelectorAll('.auth-lock').forEach(el=>replace(el,'shield'));
     root.querySelectorAll('.admin-workspace-search > span[aria-hidden="true"]').forEach(el=>replace(el,'search'));
