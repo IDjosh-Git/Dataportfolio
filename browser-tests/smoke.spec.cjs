@@ -94,12 +94,12 @@ test('featured report follows the homepage project and recovers from a broken sc
   const projects = [
     {
       id: 'demo-a', title: 'Fleet report', is_published: true,
-      media_gallery: ['gallery/missing-a.png', 'gallery/report-a.png'],
+      media_gallery: ['gallery/missing-a.png', 'gallery/report-a.png', 'gallery/report-a-second.png'],
       case_study: { data_sources: 'Rental records.', approach: 'Trips by vehicle.', objectives: 'Which vehicles need attention?' }
     },
     {
       id: 'demo-b', title: 'Sales report', is_published: true,
-      media_gallery: ['gallery/missing-b.png', 'gallery/report-b.png'],
+      media_gallery: ['gallery/missing-b.png', 'gallery/report-b.png', 'gallery/report-b-second.png'],
       case_study: { data_sources: 'Sales records.', approach: 'Orders by region.', objectives: 'Where did sales change?' }
     },
   ];
@@ -111,7 +111,8 @@ test('featured report follows the homepage project and recovers from a broken sc
     body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3uoAAAAASUVORK5CYII=', 'base64'),
   }));
   await page.goto('http://127.0.0.1:4173/');
-  await expect(page.locator('#heroInsightReportLabel')).toHaveText('This week’s featured report');
+  await expect(page.locator('#heroInsightReportTitle')).toHaveText(/Fleet report|Sales report/);
+  await expect(page.locator('#heroInsightWorkflow')).not.toContainText('featured report');
   const current = await page.locator('#heroInsightReportTitle').textContent();
   const selected = projects.find(project => project.title === current);
   expect(selected).toBeDefined();
@@ -123,10 +124,11 @@ test('featured report follows the homepage project and recovers from a broken sc
   await expect(page.locator('#heroInsightExample')).toBeHidden();
   expect(await page.locator('#heroInsightWorkflow').evaluate(element => element.getBoundingClientRect().right)).toBeLessThanOrEqual(391);
 
+  await expect(page.locator('#heroInsightImageLink')).toHaveAttribute('href', /gallery\/report-[ab]-second\.png$/, { timeout: 12000 });
+
   const next = projects.find(project => project !== selected);
   copy = { 'homepage.featuredProjectId': next.id };
   await page.reload();
-  await expect(page.locator('#heroInsightReportLabel')).toHaveText('Featured report');
   await expect(page.locator('#heroInsightReportTitle')).toHaveText(next.title);
   await expect(page.locator('#heroInsightCaseStudy')).toHaveAttribute('href', 'case-study.html?id=' + next.id);
 });
