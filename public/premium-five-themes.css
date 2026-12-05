@@ -2787,6 +2787,7 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-
 /* Pair a dark action surface with white text in light mode, including icon labels. */
 html:root[data-theme="light"][data-palette] body:not(.owner-body) .site-header .mobile-panel-footer > a[href="/contact.html"],
 html:root[data-theme="light"][data-palette] body:not(.owner-body) .site-header a.nav-contact,
+html:root[data-theme="light"][data-palette] body:not(.owner-body) main #contact #contactSubmit,
 html:root[data-theme="light"][data-palette] body:not(.owner-body) main #contact a.v47-contact-option[data-profile-link="email"],
 html:root[data-theme="light"][data-palette] body:not(.owner-body) main #contact .contact-fallback a[data-profile-link="email"] {
   background: #342632 !important;
