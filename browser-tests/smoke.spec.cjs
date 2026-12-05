@@ -138,3 +138,24 @@ test('project gallery curates, sorts, and searches one set of cards', async ({ p
   await expect(page.locator('#publicProjectsGrid .project:visible h3')).toHaveText(['Hospital sample']);
   await expect(cards).toHaveCount(4);
 });
+
+test('homepage places the featured report and copy in distinct desktop columns', async ({ page }) => {
+  await page.route(/\/rest\/v1\/portfolio_projects\?/, route => route.fulfill({ json: [{
+    id: '5776436b-88a0-4c5a-a85b-b2e306d391dd', title: 'Featured report', category: 'dashboard',
+    summary: 'Example report summary', is_published: true
+  }] }));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('http://127.0.0.1:4173/');
+  const card = page.locator('#featuredProjectCard');
+  await expect(card).toBeVisible();
+  const cover = card.locator(':scope > .featured-project-cover');
+  const copy = card.locator(':scope > .featured-project-content');
+  const desktop = await Promise.all([cover.boundingBox(), copy.boundingBox()]);
+  expect(desktop[1].x).toBeGreaterThan(desktop[0].x);
+  expect(desktop[0].x + desktop[0].width).toBeLessThanOrEqual(desktop[1].x + 1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobile = await Promise.all([cover.boundingBox(), copy.boundingBox()]);
+  expect(mobile[1].y).toBeGreaterThan(mobile[0].y);
+  expect(mobile[1].x).toBeCloseTo(mobile[0].x);
+});
