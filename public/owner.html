@@ -148,6 +148,76 @@
       block-size: 18px !important;
       margin: 0 !important;
     }
+    @media (max-width: 1000px) {
+      html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-top {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        padding-inline: clamp(12px, 4vw, 20px) !important;
+      }
+      html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-top-actions.admin-toolbar-v5830 {
+        order: -1;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        flex: 0 0 auto !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        gap: clamp(4px, 1vw, 8px) !important;
+      }
+      html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-toolbar-v5830 #adminMobileNavToggle {
+        position: static !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-height: 44px !important;
+        gap: 6px !important;
+        padding: 0 10px !important;
+        margin: 0 auto 0 0 !important;
+        border: 1px solid color-mix(in srgb, var(--ad-line) 72%, var(--admin-primary, currentColor)) !important;
+        border-radius: 12px !important;
+        background: color-mix(in srgb, var(--admin-surface-raised, var(--ad-sidebar)) 94%, var(--admin-primary, currentColor)) !important;
+        color: var(--admin-ink, var(--ad-sidebar-text)) !important;
+        font-size: .8rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        white-space: nowrap;
+        box-shadow: inset 0 1px rgb(255 255 255 / .08);
+      }
+      html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-toolbar-v5830 #adminMobileNavToggle[aria-expanded="true"] {
+        border-color: var(--admin-primary, currentColor) !important;
+      }
+      html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-toolbar-v5830 #adminMobileNavToggle svg {
+        display: block;
+        width: 17px;
+        height: 17px;
+      }
+      html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-top-actions.admin-toolbar-v5830 > .admin-appearance-editor {
+        display: flex !important;
+        align-self: center !important;
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        min-height: 44px !important;
+        padding: 0 !important;
+        border: 0 !important;
+      }
+      html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-toolbar-v5830 .admin-appearance-description {
+        display: none !important;
+      }
+      html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-toolbar-v5830 :is(#adminModeIcon, .palette-toggle, .admin-view-site, #logoutBtn) {
+        align-self: center !important;
+        box-sizing: border-box !important;
+        flex: 0 0 auto !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        padding: 0 !important;
+      }
+    }
   </style>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
@@ -188,9 +258,14 @@
         <div>
           <span class="eyebrow">PRIVATE CONTENT WORKSPACE · ADMIN</span>
           <h1 id="adminTitle">Portfolio Studio</h1>
+          <span class="sr-only" id="adminMobileCurrent">Dashboard</span>
           <p>Edit your portfolio and manage publishing.</p>
         </div>
         <div class="admin-top-actions admin-toolbar-v5830">
+          <button class="admin-mobile-nav-toggle" id="adminMobileNavToggle" type="button" aria-expanded="false" aria-controls="adminNavigationRail" aria-haspopup="dialog">
+            <svg class="admin-toolbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span>Sections</span>
+          </button>
           <button type="button" id="adminModeIcon" class="admin-mode-icon" data-mode="dark" aria-label="Switch admin to light mode" title="Switch admin appearance"><span class="admin-mode-glyph" aria-hidden="true"><svg class="admin-toolbar-icon admin-toolbar-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="admin-toolbar-icon admin-toolbar-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg></span></button>
           <div class="admin-appearance-editor" aria-label="Published website appearance">
             <div class="admin-appearance-description" aria-hidden="true"><span class="admin-appearance-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8c-.6-.7-.2-1.7.7-1.7h1.8A3.6 3.6 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="17.5" cy="11" r=".8"/></svg></span><strong>Website theme</strong><small>Published website colours</small></div>
@@ -246,7 +321,6 @@
         </div>
       </div>
 
-      <button class="admin-mobile-nav-toggle" id="adminMobileNavToggle" type="button" aria-expanded="false" aria-controls="adminNavigationRail" aria-haspopup="dialog"><span class="admin-mobile-nav-symbol" aria-hidden="true">☰</span><span class="admin-mobile-nav-copy"><strong>Sections</strong><small id="adminMobileCurrent">Dashboard</small></span><span class="admin-mobile-chevron" aria-hidden="true">⌄</span></button>
       <div class="admin-mobile-nav-backdrop" id="adminMobileNavBackdrop" hidden></div>
       <aside class="admin-navigation-rail" id="adminNavigationRail" aria-label="Admin navigation">
         <div class="admin-mobile-drawer-header"><div><strong>Navigate Studio</strong><small>Find a section to edit</small></div><button type="button" class="admin-mobile-nav-close" id="adminMobileNavClose" aria-label="Close sections">✕</button></div>
