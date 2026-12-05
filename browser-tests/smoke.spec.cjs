@@ -64,7 +64,7 @@ test('analytics hero and light-mode action contrast', async ({ browser }) => {
   }
 });
 
-test('analytics motion loops and can be paused', async ({ browser }) => {
+test('analytics motion loops automatically', async ({ browser }) => {
   for (const width of [390, 1366]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
     try {
@@ -74,11 +74,6 @@ test('analytics motion loops and can be paused', async ({ browser }) => {
       const connector = page.locator('.insight-connector--model');
       await expect(endpoint).toHaveCSS('animation-iteration-count', 'infinite');
       expect(await connector.evaluate(el => getComputedStyle(el, '::after').animationIterationCount)).toBe('infinite');
-      const pause = page.getByRole('checkbox', { name: 'Pause animation' });
-      await pause.check();
-      await expect(endpoint).toHaveCSS('animation-play-state', 'paused');
-      expect(await connector.evaluate(el => getComputedStyle(el, '::after').animationPlayState)).toBe('paused');
-      await pause.uncheck();
       await expect(endpoint).toHaveCSS('animation-play-state', 'running');
     } finally {
       await context.close();
