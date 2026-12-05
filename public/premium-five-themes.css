@@ -3241,3 +3241,48 @@ html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-bod
     grid-area: 1 / 2 / 2 / 3 !important;
   }
 }
+
+/* A single lead walkthrough followed by a responsive video gallery. */
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-stage__layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube #youtubeVideoGrid:not(.is-filmstrip) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-tile__visual {
+  aspect-ratio: 16 / 9;
+  min-height: 0 !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-tile__description {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#youtube .cinema-case-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block-start: .4rem;
+  color: var(--site-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font: 650 .82rem/1.35 Inter, sans-serif;
+}
+#youtube .cinema-feature__card > .cinema-case-link { margin-inline: 1rem; }
+@media (max-width: 1000px) {
+  html:root[data-theme][data-palette] body:not(.owner-body) main #youtube #youtubeVideoGrid:not(.is-filmstrip) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  html:root[data-theme][data-palette] body:not(.owner-body) main #youtube #youtubeVideoGrid:not(.is-filmstrip) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip .hero-stat-detail {
+  font: 450 clamp(.72rem, .83vw, .8rem)/1.45 Inter, system-ui, sans-serif !important;
+  color: var(--site-muted, var(--site-ink)) !important;
+  letter-spacing: normal !important;
+}

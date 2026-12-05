@@ -13,7 +13,6 @@
   const stage = $('#cinemaStage');
   const soloNote = $('#cinemaSoloNote');
   const feature = $('#cinemaFeature');
-  const queue = $('#cinemaQueue');
   const countDisplay = $('#cinemaVideoCount');
   const filters = $('#youtubeFilters');
   const search = $('#youtubeSearch');
@@ -84,19 +83,32 @@
     });
   }
   function safeText(value, max = 300) { return String(value ?? '').trim().slice(0, max); }
+  const leadVideo = 'YzDyW75q0X8';
+  const walkthroughs = {
+    B6JmACmhGi8: ['WatchSales', 'Watch Sales Dashboard Walkthrough', 'See how the dashboard tracks watch sales over time.'],
+    V1lG6AtPBlA: ['Weather Forecast', '2025 Weather Forecast Report', 'Explore how the report presents forecast trends.'],
+    x11cbevMOQE: ['Order Tracker', 'Order Tracking Walkthrough', 'Follow the steps for tracking orders.'],
+    'TG_IqUQw-2c': ['Coca Cola Sales', 'Coca-Cola Sales Dashboard Walkthrough', 'See how the report tracks sales and order fulfilment.', '904677b5-b438-447a-a628-bc5578c0ba88'],
+    lQzAfNY9QII: ['Sunrise Coffee Chain', 'Sunrise Coffee Chain Performance Walkthrough', 'Compare store profitability, loyalty value, and product mix.', '30252fc8-9b3a-4329-a8ea-7cee72fb105f'],
+    YzDyW75q0X8: ['Turning hospital data into operational insight', 'Turning hospital data into operational insight', 'See how a Power BI dashboard brings hospital operations and clinical measures into one view.', '5460cdee-ef9e-44f2-9903-93f31f3551ee']
+  };
   function normalizeVideos(records) {
     const used = new Set();
     return (Array.isArray(records) ? records : []).filter(item => item && item.is_published !== false).map(item => {
       const id = videoId(item.youtube_id);
       if (!id || used.has(id)) return null;
       used.add(id);
+      const details = walkthroughs[id];
+      const savedTitle = safeText(item.title, 200);
       return {
         id,
-        title: safeText(item.title, 200) || 'Untitled video',
+        title: (savedTitle === details?.[0] ? details[1] : savedTitle) || 'Untitled video',
+        shortDescription: details?.[2] || safeText(item.description, 700),
+        caseStudy: details?.[3],
         description: safeText(item.description, 700),
         category: safeText(item.category, 60) || 'Tutorials'
       };
-    }).filter(Boolean);
+    }).filter(Boolean).sort((a, b) => Number(b.id === leadVideo) - Number(a.id === leadVideo));
   }
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -224,6 +236,12 @@
     if (event.key === 'ArrowRight' && !event.altKey && !event.ctrlKey) {event.preventDefault();navigatePlayer(1);}
   });
 
+  function createCaseLink(video) {
+    if (!video.caseStudy) return null;
+    const link = el('a', 'cinema-case-link', 'View case study ↗');
+    link.href = '/case-study.html?id=' + encodeURIComponent(video.caseStudy);
+    return link;
+  }
   function createFeature(video, index) {
     const card = el('article', 'cinema-feature__card cinema-enter');
     card.style.setProperty('--enter-delay', '70ms');
@@ -233,31 +251,20 @@
     const photo = poster(video, true);
     const scrim = el('span', 'cinema-feature__scrim');
     const top = el('span', 'cinema-feature__top');
-    top.append(el('span', 'cinema-chip cinema-chip--featured', '✳ FEATURED PREMIERE'), el('span', 'cinema-feature__time', `${twoDigits(index+1)} / ${twoDigits(visible.length)}`));
+    top.append(el('span', 'cinema-chip cinema-chip--featured', 'Featured walkthrough'));
     const content = el('span', 'cinema-feature__content');
     const overline = el('span', 'cinema-feature__genre', `${categoryText(video)}   •   WATCH NOW`);
     const title = el('span', 'cinema-feature__title', video.title);
-    const desc = el('span', 'cinema-feature__description', video.description || 'A fresh perspective, one frame at a time.');
+    const desc = el('span', 'cinema-feature__description', video.shortDescription);
     const action = el('span', 'cinema-feature__action');
-    action.append(playIcon('cinema-play--hero'), el('span','cinema-feature__watch','PLAY FEATURED VIDEO'), el('span','cinema-feature__arrow','↗'));
+    action.append(playIcon('cinema-play--hero'), el('span','cinema-feature__watch','Watch walkthrough'), el('span','cinema-feature__arrow','↗'));
     content.append(overline, title, desc, action);
     button.append(photo, scrim, top, content);
     button.addEventListener('click', () => play(video, index, button));
     card.append(button);
+    const caseLink = createCaseLink(video);
+    if (caseLink) card.append(caseLink);
     return card;
-  }
-  function createQueueItem(video, index) {
-    const button = el('button', 'cinema-queue__item cinema-enter');
-    button.type = 'button';
-    button.style.setProperty('--enter-delay', `${120+index*70}ms`);
-    button.setAttribute('aria-label', `Play ${video.title}`);
-    const visual = el('span', 'cinema-queue__thumb');
-    visual.append(poster(video), playIcon('cinema-play--small'));
-    const text = el('span', 'cinema-queue__text');
-    text.append(el('span', 'cinema-queue__category', categoryText(video)), el('span', 'cinema-queue__title', video.title), el('span', 'cinema-queue__link', `PLAY EPISODE  ↗`));
-    button.append(visual, text);
-    button.addEventListener('click', () => play(video, index, button));
-    return button;
   }
   function createTile(video, index) {
     const article = el('article', 'cinema-tile cinema-enter');
@@ -268,24 +275,27 @@
     visual.setAttribute('aria-label', `Play ${video.title}`);
     visual.append(poster(video));
     const top = el('span', 'cinema-tile__top');
-    top.append(el('span','cinema-chip',categoryText(video)),el('span','cinema-tile__number',twoDigits(index+1)));
-    visual.append(top, playIcon('cinema-play--tile'), el('span','cinema-tile__overlay','PLAY FILM ↗'));
+    top.append(el('span','cinema-chip',categoryText(video)));
+    visual.append(top, playIcon('cinema-play--tile'));
     visual.addEventListener('click', () => play(video, index, visual));
     const copy = el('div', 'cinema-tile__copy');
-    const number = el('span','cinema-tile__index',`${twoDigits(index+1)} / ${twoDigits(visible.length)}`);
     const title = el('h4','cinema-tile__title');
     const titleButton = el('button','cinema-tile__title-button',video.title);
     titleButton.type='button'; titleButton.setAttribute('aria-label',`Play ${video.title} in pop-up player`);
     titleButton.addEventListener('click',()=>play(video,index,titleButton));
     title.append(titleButton);
-    const description = el('p','cinema-tile__description',video.description || 'A new lesson from the creator studio.');
+    const description = el('p','cinema-tile__description',video.shortDescription);
     const watch = el('button','cinema-tile__watch','Play video');
     watch.type='button'; watch.setAttribute('aria-label',`Open ${video.title} in video player`);
     watch.addEventListener('click',()=>play(video,index,watch));
     const external = el('a','cinema-tile__external','WATCH ON YOUTUBE ↗');
     external.href = ytWatch(video.id);
     external.target = '_blank'; external.rel = 'noopener noreferrer';
-    copy.append(number,title,description,watch,external);
+    copy.append(title);
+    if (video.shortDescription) copy.append(description);
+    copy.append(watch,external);
+    const caseLink = createCaseLink(video);
+    if (caseLink) copy.append(caseLink);
     inside.append(visual,copy);
     article.append(inside);
     return article;
@@ -323,9 +333,9 @@
   }
   function render() {
     const query = (search.value || '').trim().toLocaleLowerCase();
-    visible = videos.filter(v => (category === 'all' || v.category === category) && (!query || [v.title,v.description,v.category].some(s => s.toLocaleLowerCase().includes(query))));
+    visible = videos.filter(v => (category === 'all' || v.category === category) && (!query || [v.title,v.description,v.shortDescription,v.category].some(s => s.toLocaleLowerCase().includes(query))));
     if (revealObserver) revealObserver.disconnect();
-    feature.replaceChildren(); queue.replaceChildren(); grid.replaceChildren();
+    feature.replaceChildren(); grid.replaceChildren();
     grid.scrollLeft = 0;
     if (!visible.length) {
       soloNote.hidden = true;
@@ -339,11 +349,7 @@
     soloNote.hidden = visible.length !== 1;
     stage.hidden = false;
     feature.append(createFeature(visible[0],0));
-    const queueItems = visible.slice(1, 3);
-    queue.hidden = queueItems.length === 0;
-    stage.classList.toggle('cinema-stage--solo', !queueItems.length);
-    queue.append(el('div','cinema-queue__heading','UP NEXT  /  THE EDIT'));
-    queueItems.forEach((video,i) => queue.append(createQueueItem(video,i+1)));
+    stage.classList.add('cinema-stage--solo');
     const fragment = document.createDocumentFragment();
     visible.slice(1).forEach((video,i) => fragment.append(createTile(video,i+1)));
     grid.append(fragment);
