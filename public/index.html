@@ -114,47 +114,48 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 </div>
 </div>
 <div class="hero-right reveal">
-  <div class="hero-insight-scene" role="img" aria-label="Illustration of raw data flowing through a semantic model into a clear reporting view">
-    <div class="hero-insight-orbit hero-insight-orbit--outer" aria-hidden="true"></div>
-    <div class="hero-insight-orbit hero-insight-orbit--inner" aria-hidden="true"></div>
-    <article class="hero-insight-panel" aria-hidden="true">
-      <header class="hero-insight-heading">
-        <span class="hero-insight-kicker"><i></i> ANALYTICS WORKFLOW</span>
-        <span class="hero-insight-index">01 — 03</span>
-      </header>
-      <div class="hero-insight-flow">
-        <div class="hero-insight-node hero-insight-node--source">
-          <span class="hero-insight-node-icon hero-insight-node-icon--source"><i></i><i></i><i></i></span>
-          <span class="hero-insight-node-copy"><small>01 / SOURCE</small><strong>Raw data</strong><span>Tables · files · events</span></span>
-          <span class="hero-insight-node-state" aria-hidden="true"></span>
-        </div>
-        <div class="hero-insight-connector" aria-hidden="true"><i></i></div>
-        <div class="hero-insight-node hero-insight-node--model">
-          <span class="hero-insight-node-icon hero-insight-node-icon--model"><i></i><i></i><i></i></span>
-          <span class="hero-insight-node-copy"><small>02 / STRUCTURE</small><strong>Semantic model</strong><span>Measures · relationships</span></span>
-          <span class="hero-insight-node-state" aria-hidden="true"></span>
-        </div>
-        <div class="hero-insight-connector" aria-hidden="true"><i></i></div>
-        <div class="hero-insight-result">
-          <div class="hero-insight-result-head"><span>03 / INSIGHT</span><span class="hero-insight-result-spark" aria-hidden="true">✳</span></div>
-          <div class="hero-insight-chart-label"><strong>Reporting view</strong><span>Clear signals</span></div>
-          <svg class="hero-insight-chart" viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="heroInsightGradient" x1="14" y1="112" x2="406" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="var(--site-accent)"/><stop offset="1" stop-color="var(--site-accent-2)"/></linearGradient></defs>
-            <path class="hero-insight-chart-grid" d="M8 22H412M8 58H412M8 94H412M8 130H412"/>
-            <path class="hero-insight-chart-area" d="M14 112C56 108 64 86 105 91C147 96 153 57 197 68C234 78 245 88 281 59C318 29 331 45 365 34C385 27 397 23 406 18V142H14V112Z"/>
-            <path class="hero-insight-chart-line" pathLength="520" d="M14 112C56 108 64 86 105 91C147 96 153 57 197 68C234 78 245 88 281 59C318 29 331 45 365 34C385 27 397 23 406 18"/>
-            <circle class="hero-insight-chart-point" cx="281" cy="59" r="4"/>
-            <circle class="hero-insight-chart-point hero-insight-chart-point--end" cx="406" cy="18" r="5"/>
-          </svg>
-          <div class="hero-insight-result-foot"><span><i></i> BUILT FOR ACTION</span><strong>From data to better decisions</strong></div>
-        </div>
+  <figure class="insight-workflow" role="img" aria-label="Illustrative analytics workflow. Raw data is organised into a semantic model and presented as a dashboard with key metrics and a trend.">
+    <div class="insight-inputs" aria-hidden="true">
+      <div class="insight-stage insight-stage--source">
+        <strong>Raw data</strong>
+        <svg class="insight-stage-diagram" viewBox="0 0 108 48" fill="none" focusable="false">
+          <rect x="1" y="1" width="106" height="46" rx="6"/>
+          <path d="M1 12h106M34 12v35m36-35v35M1 24h106M1 35h106"/>
+          <path class="insight-diagram-accent" d="M8 18h18m17 12h18m17 11h19"/>
+        </svg>
       </div>
-      <footer class="hero-insight-footer"><span class="hero-insight-footer-mark">↗</span><span>Power BI <i>·</i> Modeling <i>·</i> DAX</span><span class="hero-insight-footer-status"><i></i> Insight in motion</span></footer>
-    </article>
-    <div class="hero-insight-orb hero-insight-orb--one" aria-hidden="true"></div>
-    <div class="hero-insight-orb hero-insight-orb--two" aria-hidden="true"></div>
-    <div class="hero-insight-float hero-insight-float--top" aria-hidden="true"><span>01</span> SHAPE THE DATA</div>
-    <div class="hero-insight-float hero-insight-float--bottom" aria-hidden="true"><span>02</span> MAKE IT CLEAR</div>
-  </div>
+      <span class="insight-connector insight-connector--model"></span>
+      <div class="insight-stage insight-stage--model">
+        <strong>Semantic model</strong>
+        <svg class="insight-stage-diagram" viewBox="0 0 108 48" fill="none" focusable="false">
+          <path class="insight-diagram-accent" d="M34 24h13m21 0h10m-10 0V10h10m-10 14v14h10"/>
+          <rect x="1" y="14" width="33" height="20" rx="4"/>
+          <rect x="47" y="16" width="21" height="16" rx="3"/>
+          <rect x="78" y="3" width="29" height="14" rx="3"/>
+          <rect x="78" y="31" width="29" height="14" rx="3"/>
+          <path d="M7 22h20m-20 5h13m64-17h17m-17 32h17"/>
+        </svg>
+      </div>
+    </div>
+    <span class="insight-connector insight-connector--dashboard" aria-hidden="true"></span>
+    <div class="insight-dashboard" aria-hidden="true">
+      <div class="insight-dashboard-heading"><strong>Performance overview</strong><span>Illustrative data</span></div>
+      <div class="insight-metrics">
+        <div><span>Revenue</span><strong>$128k</strong></div>
+        <div><span>Margin</span><strong>24.6%</strong></div>
+      </div>
+      <div class="insight-trend">
+        <strong>Revenue trend</strong>
+        <svg class="insight-chart" viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="heroInsightGradient" x1="14" y1="112" x2="406" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="var(--site-accent)"/><stop offset="1" stop-color="var(--site-accent-2)"/></linearGradient></defs>
+            <path class="insight-chart-grid" d="M8 22H412M8 58H412M8 94H412M8 130H412"/>
+            <path class="insight-chart-area" d="M14 112C56 108 64 86 105 91C147 96 153 57 197 68C234 78 245 88 281 59C318 29 331 45 365 34C385 27 397 23 406 18V142H14V112Z"/>
+            <path class="insight-chart-line" d="M14 112C56 108 64 86 105 91C147 96 153 57 197 68C234 78 245 88 281 59C318 29 331 45 365 34C385 27 397 23 406 18"/>
+            <circle class="insight-chart-point" cx="281" cy="59" r="4"/>
+            <circle class="insight-chart-point insight-chart-point--end" cx="406" cy="18" r="5"/>
+          </svg>
+      </div>
+    </div>
+  </figure>
   <div class="hero-profile-data-bridge" aria-hidden="true">
     <img id="publicProfileImage" alt="" decoding="async" fetchpriority="high" loading="eager" hidden />
   </div>
