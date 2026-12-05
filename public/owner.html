@@ -127,6 +127,27 @@
         padding: clamp(16px, 5vw, 34px) !important;
       }
     }
+    /* Keep glyphs aligned when sidebar labels wrap or a tab is selected. */
+    html.owner-admin-page body.owner-body #adminPanel #adminNavigationRail #adminTabList .tab-btn {
+      align-items: center !important;
+    }
+    html.owner-admin-page body.owner-body #adminPanel #adminNavigationRail #adminTabList .tab-btn > .admin-nav-icon {
+      display: grid !important;
+      place-items: center !important;
+      align-self: center !important;
+      flex: 0 0 28px !important;
+      inline-size: 28px !important;
+      block-size: 28px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      line-height: 1 !important;
+    }
+    html.owner-admin-page body.owner-body #adminPanel #adminNavigationRail #adminTabList .tab-btn > .admin-nav-icon svg {
+      display: block !important;
+      inline-size: 18px !important;
+      block-size: 18px !important;
+      margin: 0 !important;
+    }
   </style>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
