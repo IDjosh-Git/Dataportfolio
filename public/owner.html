@@ -142,11 +142,26 @@
       margin: 0 !important;
       line-height: 1 !important;
     }
-    html.owner-admin-page body.owner-body #adminPanel #adminNavigationRail #adminTabList .tab-btn > .admin-nav-icon svg {
-      display: block !important;
-      inline-size: 18px !important;
-      block-size: 18px !important;
+    html.owner-admin-page body.owner-body #adminPanel :is(.admin-nav-icon, .studio-kpi-icon, .admin-rail-mark) {
+      display: grid !important;
+      place-items: center !important;
+    }
+    html.owner-admin-page body.owner-body #adminPanel :is(.admin-nav-icon, .studio-kpi-icon, .admin-rail-mark) > .premium-icon--tile {
+      display: grid !important;
+      place-items: center !important;
       margin: 0 !important;
+      padding: 0 !important;
+      line-height: 1 !important;
+    }
+    html.owner-admin-page body.owner-body #adminPanel :is(.admin-nav-icon, .studio-kpi-icon, .admin-rail-mark) > .premium-icon--tile > svg {
+      display: block !important;
+      width: 18px !important;
+      height: 18px !important;
+      margin: 0 !important;
+    }
+    html.owner-admin-page body.owner-body #adminPanel #panel-overview .studio-kpi-icon > .premium-icon--tile > svg {
+      width: 20px !important;
+      height: 20px !important;
     }
     @media (max-width: 1000px) {
       html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .admin-top {
