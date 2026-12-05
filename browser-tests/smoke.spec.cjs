@@ -75,7 +75,7 @@ test('analytics motion loops automatically', async ({ browser }) => {
       const endpoint = page.locator('.insight-chart-point--end');
       const connector = page.locator('.insight-connector--model');
       await expect(endpoint).toHaveCSS('animation-iteration-count', 'infinite');
-      await expect(page.locator('.insight-float-label')).toHaveText(['Clean & validate', 'Connect & calculate', 'Track performance']);
+      await expect(page.locator('.insight-float-label')).toHaveText(['Raw Data', 'Data Model', 'Dashboard']);
       await expect(page.locator('[data-insight-count]')).toHaveText(['$128k', '24.6%']);
       expect(await page.locator('.insight-dashboard').evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('insight-border-travel');
       await expect(page.locator('.insight-chart-trace')).toHaveCSS('animation-iteration-count', 'infinite');
@@ -116,7 +116,9 @@ test('featured report follows the homepage project and recovers from a broken sc
   const selected = projects.find(project => project.title === current);
   expect(selected).toBeDefined();
   await expect(page.locator('#featuredProjectCard [data-featured="title"]').first()).toHaveText(selected.title);
-  await expect(page.locator('#heroInsightDecisionText')).toHaveText(selected.case_study.objectives);
+  await expect(page.locator('#heroInsightWorkflow .insight-float-label')).toHaveText(['Raw Data', 'Data Model', 'Dashboard']);
+  await expect(page.locator('#heroInsightWorkflow')).not.toContainText(selected.case_study.objectives);
+  await expect(page.locator('#heroInsightWorkflow')).not.toContainText(selected.case_study.data_sources);
   await expect(page.locator('#heroInsightImageLink')).toHaveAttribute('href', /gallery\/report-[ab]\.png$/);
   await expect(page.locator('#heroInsightExample')).toBeHidden();
   expect(await page.locator('#heroInsightWorkflow').evaluate(element => element.getBoundingClientRect().right)).toBeLessThanOrEqual(391);
