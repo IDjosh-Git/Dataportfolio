@@ -80,3 +80,12 @@ html[data-palette][data-theme] body:not(.owner-body) main #profile .industry-tag
 @keyframes industry-chip-enter{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){html[data-palette][data-theme] body:not(.owner-body) main #profile .industry-tags{gap:8px}html[data-palette][data-theme] body:not(.owner-body) main #profile .industry-tags>span{max-width:100%;padding:9px 12px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){html[data-palette][data-theme] body:not(.owner-body) main #profile .industry-tags>span{animation:none;transition:none}html[data-palette][data-theme] body:not(.owner-body) main #profile .industry-tags>span:hover{transform:none;filter:none}}
+
+/* Keep the editorial bio row and full-bleed portrait from collapsing. */
+html[data-palette][data-theme] body:not(.owner-body) main #about .about-feature-layout{grid-template-rows:auto!important;align-items:stretch!important}
+html[data-palette][data-theme] body:not(.owner-body) main #about :is(.about-story-panel,.about-portrait-panel){height:auto!important;min-height:clamp(440px,48vw,620px)!important;align-self:stretch!important}
+html[data-palette][data-theme] body:not(.owner-body) main #about .about-portrait-panel{overflow:hidden!important}
+html[data-palette][data-theme] body:not(.owner-body) main #about .about-portrait-art{inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important}
+html[data-palette][data-theme] body:not(.owner-body) main #about .about-portrait-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover!important}
+@media(max-width:900px){html[data-palette][data-theme] body:not(.owner-body) main #about :is(.about-story-panel,.about-portrait-panel){min-height:clamp(410px,72vw,560px)!important}}
+@media(max-width:520px){html[data-palette][data-theme] body:not(.owner-body) main #about .about-story-panel{min-height:0!important;height:auto!important}html[data-palette][data-theme] body:not(.owner-body) main #about .about-portrait-panel{min-height:clamp(380px,112vw,500px)!important}}
