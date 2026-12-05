@@ -87,7 +87,7 @@
  const processFields={"homepage.reportProcess.title":90,"homepage.reportProcess.1.title":75,"homepage.reportProcess.1.body":240,"homepage.reportProcess.2.title":75,"homepage.reportProcess.2.body":240,"homepage.reportProcess.3.title":75,"homepage.reportProcess.3.body":240};
  const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId','homepage.featuredVisible',...profileKeys,...Object.keys(processFields)];
  const defaults={
-  'hero.title':'Clear analytics.','hero.highlight':'Better decisions.',
+  'hero.title':'Data Analyst & Power BI Developer','hero.highlight':'Clear reports for business decisions',
   'hero.subtitle':'','hero.workButton':'View Projects ↗', 'hero.contactButton':'Contact Me',
   'homepage.featuredProjectId':'', 'homepage.featuredVisible':'show',
   ...{"homepage.reportProcess.title":"How I Build Reports","homepage.reportProcess.1.title":"Define the decision","homepage.reportProcess.1.body":"Start with the business question, who needs the answer, and what they need to decide.","homepage.reportProcess.2.title":"Build and validate the model","homepage.reportProcess.2.body":"Structure the data, write the DAX measures, and check the results against the source before relying on them.","homepage.reportProcess.3.title":"Design for the reader","homepage.reportProcess.3.body":"Put the key answer first, then give readers the comparisons and detail they need to investigate."},
@@ -99,7 +99,7 @@
  function values(){
   const obj={};for(const key of keys)obj[key]=form.elements.namedItem(key)?.value.trim()??'';
   if(!clean(obj['hero.title'],160)||!obj['hero.title'])throw Error('Enter a hero headline (up to 160 characters).');
-  if(!clean(obj['hero.highlight'],160)||!obj['hero.highlight'])throw Error('Enter the highlighted headline (up to 160 characters).');
+  if(!clean(obj['hero.highlight'],160)||!obj['hero.highlight'])throw Error('Enter a hero subheading (up to 160 characters).');
   if(!clean(obj['hero.subtitle'],1200))throw Error('The introduction cannot exceed 1,200 characters.');
   for(const key of ['hero.workButton','hero.contactButton'])if(!clean(obj[key],80)||!obj[key])throw Error('Both call-to-action buttons need a label (up to 80 characters).');
   for(const key of profileKeys)if(!clean(obj[key],profileLimits[key]))throw Error('Profile card text is too long or contains unsupported characters.');
@@ -208,7 +208,8 @@
  }
  function makePreview(){
   const current=values();preview.hidden=false;
-  document.getElementById('homePreviewTitle').textContent=current['hero.title']+' '+current['hero.highlight'];
+  document.getElementById('homePreviewTitle').textContent=current['hero.title'];
+  document.getElementById('homePreviewSubheading').textContent=current['hero.highlight'];
   document.getElementById('homePreviewIntro').textContent=effectiveIntroduction(current['hero.subtitle']);
   document.getElementById('homePreviewProjects').textContent=current['hero.workButton'];
   document.getElementById('homePreviewContact').textContent=current['hero.contactButton'];
