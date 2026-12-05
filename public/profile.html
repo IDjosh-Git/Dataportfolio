@@ -490,8 +490,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           .filter(name=>{const id=name.toLocaleLowerCase();if(seen.has(id))return false;seen.add(id);return true;});
         const defaultCapabilities = /storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication|training|facilitation|teaching|mentoring|advanced analytics integration/i;
         const kindFor = name => {
-          const savedKind = metadata?.[name]?.kind;
-          return savedKind === 'tool' || savedKind === 'capability' ? savedKind : (defaultCapabilities.test(name) ? 'capability' : 'tool');
+          const meta = metadata?.[name] || {};
+          return meta.kind === 'capability' || meta.kind === 'tool' ? meta.kind : (defaultCapabilities.test(name) ? 'capability' : 'tool');
         };
         const normalizeSkill = value => String(value || '').toLocaleLowerCase().replace(/[^a-z0-9]/g, '');
         const sharedSkillRules = [
