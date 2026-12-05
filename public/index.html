@@ -114,48 +114,51 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 </div>
 </div>
 <div class="hero-right reveal">
-  <figure class="insight-workflow" role="img" aria-label="Illustrative analytics workflow. Raw data is organised into a semantic model and presented as a dashboard with key metrics and a trend.">
-    <div class="insight-inputs" aria-hidden="true">
-      <div class="insight-stage insight-stage--source">
-        <strong>Raw data</strong>
-        <svg class="insight-stage-diagram" viewBox="0 0 108 48" fill="none" focusable="false">
-          <rect x="1" y="1" width="106" height="46" rx="6"/>
-          <path d="M1 12h106M34 12v35m36-35v35M1 24h106M1 35h106"/>
-          <path class="insight-diagram-accent" d="M8 18h18m17 12h18m17 11h19"/>
-        </svg>
-      </div>
-      <span class="insight-connector insight-connector--model"></span>
-      <div class="insight-stage insight-stage--model">
-        <strong>Semantic model</strong>
-        <svg class="insight-stage-diagram" viewBox="0 0 108 48" fill="none" focusable="false">
-          <path class="insight-diagram-accent" d="M34 24h13m21 0h10m-10 0V10h10m-10 14v14h10"/>
-          <rect x="1" y="14" width="33" height="20" rx="4"/>
-          <rect x="47" y="16" width="21" height="16" rx="3"/>
-          <rect x="78" y="3" width="29" height="14" rx="3"/>
-          <rect x="78" y="31" width="29" height="14" rx="3"/>
-          <path d="M7 22h20m-20 5h13m64-17h17m-17 32h17"/>
-        </svg>
-      </div>
-    </div>
-    <span class="insight-connector insight-connector--dashboard" aria-hidden="true"></span>
-    <div class="insight-dashboard" aria-hidden="true">
-      <div class="insight-dashboard-heading"><strong>Performance overview</strong><span>Illustrative data</span></div>
-      <div class="insight-metrics">
-        <div><span>Revenue</span><strong>$128k</strong></div>
-        <div><span>Margin</span><strong>24.6%</strong></div>
-      </div>
-      <div class="insight-trend">
-        <strong>Revenue trend</strong>
-        <svg class="insight-chart" viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="heroInsightGradient" x1="14" y1="112" x2="406" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="var(--site-accent)"/><stop offset="1" stop-color="var(--site-accent-2)"/></linearGradient></defs>
-            <path class="insight-chart-grid" d="M8 22H412M8 58H412M8 94H412M8 130H412"/>
-            <path class="insight-chart-area" d="M14 112C56 108 64 86 105 91C147 96 153 57 197 68C234 78 245 88 281 59C318 29 331 45 365 34C385 27 397 23 406 18V142H14V112Z"/>
-            <path class="insight-chart-line" d="M14 112C56 108 64 86 105 91C147 96 153 57 197 68C234 78 245 88 281 59C318 29 331 45 365 34C385 27 397 23 406 18"/>
-            <circle class="insight-chart-point" cx="281" cy="59" r="4"/>
-            <circle class="insight-chart-point insight-chart-point--end" cx="406" cy="18" r="5"/>
+  <div class="insight-visual">
+    <figure class="insight-workflow" role="img" aria-label="Illustrative analytics workflow. Raw data is organised into a semantic model and presented as a dashboard with key metrics and a trend.">
+      <div class="insight-inputs" aria-hidden="true">
+        <div class="insight-stage insight-stage--source">
+          <strong>Raw data</strong>
+          <svg class="insight-stage-diagram" viewBox="0 0 108 48" fill="none" focusable="false">
+            <rect x="1" y="1" width="106" height="46" rx="6"/>
+            <path d="M1 12h106M34 12v35m36-35v35M1 24h106M1 35h106"/>
+            <path class="insight-diagram-accent" d="M8 18h18m17 12h18m17 11h19"/>
           </svg>
+        </div>
+        <span class="insight-connector insight-connector--model"></span>
+        <div class="insight-stage insight-stage--model">
+          <strong>Semantic model</strong>
+          <svg class="insight-stage-diagram" viewBox="0 0 108 48" fill="none" focusable="false">
+            <path class="insight-diagram-accent" d="M34 24h13m21 0h10m-10 0V10h10m-10 14v14h10"/>
+            <rect x="1" y="14" width="33" height="20" rx="4"/>
+            <rect x="47" y="16" width="21" height="16" rx="3"/>
+            <rect x="78" y="3" width="29" height="14" rx="3"/>
+            <rect x="78" y="31" width="29" height="14" rx="3"/>
+            <path d="M7 22h20m-20 5h13m64-17h17m-17 32h17"/>
+          </svg>
+        </div>
       </div>
-    </div>
-  </figure>
+      <span class="insight-connector insight-connector--dashboard" aria-hidden="true"></span>
+      <div class="insight-dashboard" aria-hidden="true">
+        <div class="insight-dashboard-heading"><strong>Performance overview</strong><span>Illustrative data</span></div>
+        <div class="insight-metrics">
+          <div><span>Revenue</span><strong>$128k</strong></div>
+          <div><span>Margin</span><strong>24.6%</strong></div>
+        </div>
+        <div class="insight-trend">
+          <strong>Revenue trend</strong>
+          <svg class="insight-chart" viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="heroInsightGradient" x1="14" y1="112" x2="406" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="var(--site-accent)"/><stop offset="1" stop-color="var(--site-accent-2)"/></linearGradient></defs>
+              <path class="insight-chart-grid" d="M8 22H412M8 58H412M8 94H412M8 130H412"/>
+              <path class="insight-chart-area" d="M14 112C56 108 64 86 105 91C147 96 153 57 197 68C234 78 245 88 281 59C318 29 331 45 365 34C385 27 397 23 406 18V142H14V112Z"/>
+              <path class="insight-chart-line" d="M14 112C56 108 64 86 105 91C147 96 153 57 197 68C234 78 245 88 281 59C318 29 331 45 365 34C385 27 397 23 406 18"/>
+              <circle class="insight-chart-point" cx="281" cy="59" r="4"/>
+              <circle class="insight-chart-point insight-chart-point--end" cx="406" cy="18" r="5"/>
+            </svg>
+        </div>
+      </div>
+    </figure>
+    <label class="insight-motion-control"><input type="checkbox"> Pause animation</label>
+  </div>
   <div class="hero-profile-data-bridge" aria-hidden="true">
     <img id="publicProfileImage" alt="" decoding="async" fetchpriority="high" loading="eager" hidden />
   </div>
