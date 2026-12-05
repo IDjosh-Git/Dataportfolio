@@ -54,10 +54,23 @@
           : i === 0 && projectsCount !== null ? projectsCount
           : i === 2 && industriesCount !== null ? industriesCount
           : entries[i].value.trim();
-        if (i === 1) val.title = calculated.detail;
+        if (i === 1) {
+          val.title = calculated.detail;
+          const since = /^Since (\d{4})$/.exec(calculated.value);
+          if (since && root.classList.contains('hero-stats-strip')) {
+            const prefix = document.createElement('small');
+            prefix.className = 'hero-stat-since';
+            prefix.textContent = 'Since';
+            val.replaceChildren(prefix, ' ' + since[1]);
+          }
+        }
       }
-      if (label) label.textContent = i === 1 && entries[i].label.trim() === 'Experience since'
-        ? 'Professional experience' : entries[i].label.trim();
+      if (label) {
+        const text = entries[i].label.trim();
+        label.textContent = i === 1 && text === 'Experience since' ? 'Professional experience'
+          : i === 2 && /^(Industry Experience|Industry categories)$/i.test(text) ? 'Industries covered'
+          : text;
+      }
     }
     root.setAttribute('aria-busy', 'false');
   }
