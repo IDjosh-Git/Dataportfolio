@@ -3372,6 +3372,7 @@ html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-bod
   from { opacity: .55; transform: translateY(.3rem); }
   to { opacity: 1; transform: translateY(0); }
 }
+html[data-public-page="home"] .site-load-indicator .site-load-brand-caption { display: none !important; }
 html[data-public-page="home"].public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-brand-mark {
   width: clamp(44px, 9vw, 64px) !important;
   height: clamp(44px, 9vw, 64px) !important;
