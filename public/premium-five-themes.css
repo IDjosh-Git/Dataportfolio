@@ -3196,6 +3196,21 @@ html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-bod
   grid-template-columns: minmax(0, 1fr) !important;
   grid-template-rows: auto auto !important;
   align-items: stretch;
+  --featured-glass-highlight: color-mix(in srgb, var(--site-panel) 80%, var(--site-accent));
+  --featured-glass-shade: color-mix(in srgb, var(--site-panel) 87%, var(--site-ink));
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--featured-glass-highlight) 30%, transparent),
+    color-mix(in srgb, var(--site-panel) 30%, transparent) 52%,
+    color-mix(in srgb, var(--featured-glass-shade) 30%, transparent)) !important;
+  border: 1px solid color-mix(in srgb, var(--site-line) 28%, transparent) !important;
+  box-shadow: 0 15px 42px color-mix(in srgb, var(--site-ink) 8%, transparent) !important;
+}
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #featured-work #featuredProjectCard > :is(.featured-project-cover, .featured-project-content) {
+  border: 0 !important;
+}
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #featured-work #featuredProjectCard > .featured-project-content,
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #featured-work #featuredProjectCard > .featured-project-cover:has(.featured-project-image[src]:not([hidden])) {
+  background: transparent !important;
 }
 html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #featured-work #featuredProjectCard > .featured-project-cover {
   grid-area: 1 / 1 / 2 / 2 !important;
