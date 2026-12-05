@@ -99,9 +99,10 @@
   }
 
   const groupingRules = [
-    { names:['dax','dax measures','data analysis expressions'], targets:[/power\s*bi/i] },
-    { names:['semantic model','semantic models','semantic modeling','semantic modelling','semantic modeling and design','semantic modelling and design'], targets:[/power\s*bi/i] },
-    { names:['data model','data modeling','data modelling','tabular modeling','tabular modelling','tmdl','tabular model definition language'], targets:[/power\s*bi/i] },
+    { names:['dax','dax measures','data analysis expressions'], targets:[/power\s*bi/i,/excel/i] },
+    { names:['semantic model','semantic models','semantic modeling','semantic modelling','semantic modeling and design','semantic modelling and design'], targets:[/power\s*bi/i,/excel/i] },
+    { names:['svg data visualization','svg data visualisation','svg visualization','svg visualisation','svg visuals','data visualization using svg','data visualisation using svg'], targets:[/power\s*bi/i,/excel/i] },
+    { names:['data model','data modeling','data modelling','tabular modeling','tabular modelling','tmdl','tabular model definition language'], targets:[/power\s*bi/i,/excel/i] },
     { names:['dashboard design','dashboard development','data visualization','data visualisation'], targets:[/power\s*bi/i,/tableau/i] },
     { names:['excel formulas','spreadsheet formulas','pivot table','pivot tables','pivottables','lookup formulas','excel lookup formulas','xlookup','vlookup','index match','sumifs','pivot charts'], targets:[/excel/i] },
     { names:['sql querying','sql queries','sql joins','sql query writing','common table expressions','ctes','sql window functions','window functions','query optimization','query optimisation'], targets:[/^sql$|sql server/i] },
@@ -112,15 +113,31 @@
     return entry?.metadata?.kind==='tool' || /power\s*bi|microsoft\s*excel|\bexcel\b|\bpower\s*query\b|\bsql\b|tableau|\bpython\b|databricks|snowflake|postgres|mysql|mongodb|\bazure\b|\baws\b|github|docker/i.test(entry?.name||'');
   }
   function buildGroupingPlan(entries) {
-    const plan=[];
-    entries.forEach((source,index)=>{
-      if(!source?.name)return;
-      const sourceKey=normalizedSkillKey(source.name);
-      const rule=groupingRules.find(item=>item.names.some(name=>normalizedSkillKey(name)===sourceKey));
+    const candidates=new Map();
+    function addCandidate(skill,description,sourceIndex=null) {
+      const value=String(skill||'').trim();
+      if(!value)return;
+      const key=normalizedSkillKey(value);
+      const rule=groupingRules.find(item=>item.names.some(name=>normalizedSkillKey(name)===key));
       if(!rule)return;
-      const parents=entries.filter((entry,parentIndex)=>parentIndex!==index&&isToolEntry(entry)&&rule.targets.some(pattern=>pattern.test(entry.name)));
-      if(parents.length)plan.push({sourceIndex:index,skill:source.name,description:source.description||'',parents:parents.map(entry=>entry.name)});
+      const candidate=candidates.get(key)||{skill:value,description:description||'',sourceIndexes:new Set(),rule};
+      if(!candidate.description&&description)candidate.description=description;
+      if(Number.isInteger(sourceIndex))candidate.sourceIndexes.add(sourceIndex);
+      candidates.set(key,candidate);
+    }
+    entries.forEach((entry,index)=>{
+      if(!entry?.name)return;
+      if(!isToolEntry(entry))addCandidate(entry.name,entry.description,index);
+      if(isToolEntry(entry)&&Array.isArray(entry.metadata?.related_skills)){
+        entry.metadata.related_skills.forEach(skill=>addCandidate(skill,entry.metadata.related_skill_descriptions?.[skill]));
+      }
     });
+    const plan=[];
+    for(const candidate of candidates.values()){
+      const targets=entries.filter(entry=>isToolEntry(entry)&&candidate.rule.targets.some(pattern=>pattern.test(entry.name)));
+      const parents=targets.filter(parent=>!(parent.metadata?.related_skills||[]).some(skill=>normalizedSkillKey(skill)===normalizedSkillKey(candidate.skill))).map(parent=>parent.name);
+      if(candidate.sourceIndexes.size||parents.length)plan.push({skill:candidate.skill,description:candidate.description,sourceIndexes:[...candidate.sourceIndexes],parents,targets:targets.map(entry=>entry.name)});
+    }
     return plan;
   }
   function refreshGroupingPanel() {
@@ -131,12 +148,12 @@
       const li=document.createElement('li');
       const skill=document.createElement('strong');skill.textContent=item.skill;
       const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent=' → ';
-      const parents=document.createElement('span');parents.textContent=item.parents.join(', ');
+      const parents=document.createElement('span');parents.textContent=item.parents.length?item.parents.join(', '):'already under '+item.targets.join(', ');
       li.append(skill,arrow,parents);groupingList.append(li);
     });
     groupingPanel.hidden=!plan.length;
     groupingButton.disabled=busy||!plan.length;
-    groupingButton.textContent=plan.length===1?'Move 1 skill under its tool':`Move ${plan.length} skills under their tools`;
+    groupingButton.textContent=plan.length===1?'Apply 1 tool skill update':`Apply ${plan.length} tool skill updates`;
   }
   async function groupExistingSkills() {
     if(busy)return;
@@ -148,20 +165,19 @@
     }}));
     const removed=new Set();
     for(const item of plan){
-      const source=next[item.sourceIndex];
       for(const parentName of item.parents){
         const parent=next.find(entry=>entry.name===parentName);
         if(!parent)continue;
-        if(!parent.metadata.related_skills.some(value=>normalizedSkillKey(value)===normalizedSkillKey(source.name)))parent.metadata.related_skills.push(source.name);
-        if(source.description)parent.metadata.related_skill_descriptions[source.name]=source.description;
+        if(!parent.metadata.related_skills.some(value=>normalizedSkillKey(value)===normalizedSkillKey(item.skill)))parent.metadata.related_skills.push(item.skill);
+        if(item.description)parent.metadata.related_skill_descriptions[item.skill]=item.description;
       }
-      removed.add(item.sourceIndex);
+      item.sourceIndexes.forEach(index=>removed.add(index));
     }
     const grouped=next.filter((_,index)=>!removed.has(index));
-    busy=true;saveButton.disabled=true;groupingButton.disabled=true;announce('Grouping the existing skills under their tools…');
+    busy=true;saveButton.disabled=true;groupingButton.disabled=true;announce('Updating skill assignments under their tools…');
     try{
       await persist(grouped);savedSkills=grouped;resetDraft();renderSaved();
-      announce(`Grouped ${plan.length} existing skill${plan.length===1?'':'s'} under the matching tools.`);
+      announce(`Updated ${plan.length} tool skill assignment${plan.length===1?'':'s'}.`);
     }catch(error){announce(error?.message||'Could not group the existing skills. Your saved list is unchanged.',true);}
     finally{busy=false;saveButton.disabled=false;refreshGroupingPanel();}
   }

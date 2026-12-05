@@ -6757,3 +6757,8 @@ html[data-public-page] :is(.hero-intro,.profile-meta,.featured-project-content,.
     overflow-y:auto;overscroll-behavior-y:contain;
   }
 }
+/* Keep every nested tool skill readable at all viewport sizes. */
+#profile .v50-skill-copy{min-width:0;overflow:visible}
+#profile .v50-skill-copy strong{max-width:100%;white-space:normal;overflow:visible;text-overflow:clip}
+#profile .v50-related-skills{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;min-width:0;max-width:100%;overflow:visible;white-space:normal}
+#profile .v50-related-skills>span{display:inline-flex;align-items:center;max-width:100%;padding:5px 9px;border:1px solid color-mix(in srgb,var(--site-line) 72%,transparent);border-radius:999px;background:color-mix(in srgb,var(--site-panel-2) 82%,transparent);color:var(--site-copy);font-size:.68rem;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal}
