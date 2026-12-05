@@ -1,0 +1,97 @@
+/* V42: remove the *outer* header backing, keep the navigational control panel. */
+html[data-palette][data-theme] body:not(.owner-body) .site-header {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* The actual navigation remains clearly distinguishable and readable in every palette. */
+html[data-palette][data-theme] body:not(.owner-body) .site-header .nav-shell {
+  background: var(--site-panel) !important;
+  border: 1px solid var(--site-line) !important;
+}
+/* Studio's outer frame no longer paints a second card behind its top navigation. */
+html.owner-admin-page[data-palette] body.owner-body #adminPanel {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+/* Owner top navigation is no longer nested in an oversized painted card. */
+html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-top {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* Custom logo: never crop an uploaded square/transparent logo or hide the initials before loading. */
+[data-brand-logo][hidden] { display: none !important; }
+:where(.brand-mark,.owner-login-mark,.case-brand-monogram,.qa-brand-monogram) > [data-brand-logo]:not([hidden]) {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  border-radius: inherit;
+}
+:where(.brand-mark,.owner-login-mark,.case-brand-monogram,.qa-brand-monogram).has-custom-logo > [data-brand-fallback] {
+  display: none !important;
+}
+/* The preview and upload share the existing profile Save action. */
+.studio-brand-editor {
+  display: grid;
+  grid-template-columns: minmax(75px, 110px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px,2.5vw,22px);
+  padding: clamp(15px,2.5vw,24px);
+  background: var(--admin-surface-raised, var(--admin-surface));
+  border: 1px solid var(--admin-line);
+  border-radius: 16px;
+}
+.studio-brand-logo-preview {
+  display: grid;
+  place-items: center;
+  width: min(100%, 110px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--admin-line);
+  background: var(--admin-surface);
+  color: var(--admin-ink, var(--text));
+  font-weight: 800;
+  font-size: 1.45rem;
+}
+.studio-brand-logo-preview img:not([hidden]) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.studio-brand-fields { display: grid; gap: 8px; min-width: 0; }
+.studio-brand-fields h3 { margin: 0; font-size: 1.05rem; }
+.studio-brand-fields p { margin: 0; font-size: .82rem; line-height: 1.5; }
+.studio-brand-fields label { font-size: .82rem; font-weight: 650; }
+.studio-brand-fields small { font-size: .74rem; line-height: 1.4; }
+.studio-brand-fields #websiteLogo { width: 100%; min-width: 0; }
+.studio-brand-fields .studio-brand-remove { display: inline-flex; align-items: center; gap: 9px; font-weight: 500; }
+.studio-brand-remove input { width: 18px; height: 18px; flex: 0 0 auto; }
+.studio-brand-status { min-height: 1em; color: var(--admin-muted, var(--text-soft)); }
+@media (max-width: 460px) {
+  .studio-brand-editor { grid-template-columns: 68px minmax(0,1fr); padding: 12px; gap: 10px; }
+  .studio-brand-logo-preview { border-radius: 12px; }
+  .studio-brand-fields h3 { font-size: .96rem; }
+  .studio-brand-fields p { font-size: .75rem; }
+}
+
+.studio-brand-fields #websiteLogo::file-selector-button {
+  border: 1px solid var(--admin-line);
+  background: var(--admin-surface);
+  color: inherit;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-right: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.studio-brand-fields #websiteLogo:focus-visible {
+  outline: 3px solid var(--admin-focus,var(--site-accent));
+  outline-offset: 3px;
+}
