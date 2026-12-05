@@ -3117,3 +3117,93 @@ html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-bod
   line-height: 1.2 !important;
   letter-spacing: -.025em;
 }
+
+/* Portfolio gallery uses the same visual hierarchy across all project types. */
+html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: clamp(16px, 2vw, 28px) !important;
+  align-items: stretch;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid .project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--site-line) !important;
+  border-radius: 19px !important;
+  background: var(--site-panel) !important;
+  overflow: hidden;
+  box-shadow: 0 9px 24px rgb(18 15 26 / .09);
+}
+html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid .project.curated-project {
+  border-block-start: 2px solid var(--site-accent) !important;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid .project:focus-within {
+  border-color: var(--site-accent) !important;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid .project-cover {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 10;
+  background: color-mix(in srgb, var(--site-panel) 92%, var(--site-accent)) !important;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid .project-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid .project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .65rem;
+  padding: clamp(15px, 2vw, 23px) !important;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid .project-body p {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid .project-actions { margin-top: auto !important; }
+.project-sort { display: inline-flex; align-items: center; gap: .55rem; }
+.project-sort select {
+  min-height: 40px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--site-line);
+  border-radius: 9px;
+  background: var(--site-panel);
+  color: var(--site-ink);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid .project:hover {
+    translate: 0 -3px;
+    border-color: var(--site-accent) !important;
+  }
+}
+@media (max-width: 1099px) {
+  html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 599px) {
+  html:root[data-public-page="projects"][data-theme][data-palette] main #publicProjectsGrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+html:root[data-public-page="home"][data-theme][data-palette] main #featured-work #featuredProjectCard {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
+}
+html:root[data-public-page="home"][data-theme][data-palette] main #featured-work .featured-project-image { object-fit: contain !important; }
+html:root[data-public-page="home"][data-theme][data-palette] main #featured-work [data-featured="summary"] {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+html:root[data-public-page="home"][data-theme][data-palette] main #featured-work [data-gallery-step] { min-width: 44px; min-height: 44px; }
+@media (max-width: 767px) {
+  html:root[data-public-page="home"][data-theme][data-palette] main #featured-work #featuredProjectCard {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

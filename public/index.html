@@ -1212,7 +1212,9 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           processLink.firstElementChild.textContent = 'See the ' + title + ' case study';
         }
         const category = String(project.category || "Project");
-        const summary = String(project.summary || project.description || "Published portfolio project.");
+        const isFleet = project.id === '5776436b-88a0-4c5a-a85b-b2e306d391dd';
+        const summary = isFleet ? 'See booking trends, utilisation and profitability by vehicle.' :
+          String(project.summary || project.description || "Published portfolio project.");
         const tools = Array.isArray(project.tools) && project.tools.length ? project.tools.join(" • ") : "Tools not listed";
         card.querySelectorAll('[data-featured="title"]').forEach(function (el) { el.textContent = title; });
         const categoryEl = card.querySelector('[data-featured="category"]');
@@ -1225,7 +1227,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         const summaryEl = card.querySelector('[data-featured="summary"]');
         if (summaryEl) summaryEl.textContent = summary;
         const questionEl = card.querySelector('[data-featured="question"]');
-        const question = window.PortfolioCaseStudyFields?.fromProject(project).problem?.trim() || '';
+        const question = isFleet ? 'Which vehicles are earning their keep?' :
+          window.PortfolioCaseStudyFields?.fromProject(project)?.problem?.trim() || '';
         if (questionEl) {
           questionEl.textContent = question;
           questionEl.hidden = !question || question === summary;
