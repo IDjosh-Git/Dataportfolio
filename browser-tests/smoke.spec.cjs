@@ -52,7 +52,7 @@ test('analytics hero and light-mode action contrast', async ({ browser }) => {
         });
         const selectors = route === '/'
           ? ['.nav-contact', '.mobile-panel-footer > a']
-          : ['.v47-contact-option[data-profile-link="email"]', '.contact-fallback a'];
+          : ['#contactSubmit', '.v47-contact-option[data-profile-link="email"]', '.contact-fallback a'];
         for (const selector of selectors) {
           await expect(page.locator(selector)).toHaveCSS('color', 'rgb(255, 255, 255)');
           await expect(page.locator(selector)).toHaveCSS('background-color', 'rgb(52, 38, 50)');
