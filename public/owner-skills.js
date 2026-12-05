@@ -372,15 +372,6 @@
         });
         nested.append(nestedLabel,nestedItems);detail.append(nested);
       }
-      if(skill.metadata.kind!=='capability'&&Array.isArray(skill.metadata.related_skills)&&skill.metadata.related_skills.length){
-        const nested=document.createElement('span');nested.className='v5829-related-skill-list';
-        const nestedLabel=document.createElement('strong');nestedLabel.textContent='Skills';
-        const nestedItems=document.createElement('span');
-        [...new Set(skill.metadata.related_skills.map(value=>String(value||'').trim()).filter(Boolean))].slice(0,15).forEach(label=>{
-          const chip=document.createElement('span');chip.textContent=label;nestedItems.append(chip);
-        });
-        nested.append(nestedLabel,nestedItems);detail.append(nested);
-      }
       const controls=document.createElement('div');controls.className='v5829-saved-actions';
       controls.append(makeButton('Edit','Edit '+skill.name,()=>{
         if(busy)return;
