@@ -11,6 +11,7 @@
   function finish() {
     if (finished) return;
     finished = true;
+    if (root.dataset.publicPage === 'home') root.classList.remove('site-palette-pending');
     root.classList.add('public-nav-ready', 'page-ready');
     observeFeaturedWork();
     startHeroMotion();
@@ -68,7 +69,7 @@
   function ready() {
     const reveal = () => window.requestAnimationFrame(finish);
     const appearance = window.PortfolioSitePalette?.ready;
-    if (appearance) appearance.then(reveal, reveal);
+    if (appearance && root.dataset.publicPage !== 'home') appearance.then(reveal, reveal);
     else reveal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });

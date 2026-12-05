@@ -26,6 +26,7 @@ test('analytics hero and light-mode action contrast', async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
     try {
       const page = await context.newPage();
+      await page.route('**/rest/v1/portfolio_projects?**', route => route.fulfill({ json: [] }));
       await page.goto('http://127.0.0.1:4173/');
       const hero = page.getByRole('img', { name: /illustrative analytics workflow/i });
       await expect(hero).toBeVisible();
@@ -69,6 +70,7 @@ test('analytics motion loops automatically', async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
     try {
       const page = await context.newPage();
+      await page.route('**/rest/v1/portfolio_projects?**', route => route.fulfill({ json: [] }));
       await page.goto('http://127.0.0.1:4173/');
       const endpoint = page.locator('.insight-chart-point--end');
       const connector = page.locator('.insight-connector--model');
@@ -84,6 +86,47 @@ test('analytics motion loops automatically', async ({ browser }) => {
       await context.close();
     }
   }
+});
+
+test('featured report follows the homepage project and recovers from a broken screenshot', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let copy = { 'homepage.featuredProjectId': '__weekly__' };
+  const projects = [
+    {
+      id: 'demo-a', title: 'Fleet report', is_published: true,
+      media_gallery: ['gallery/missing-a.png', 'gallery/report-a.png'],
+      case_study: { data_sources: 'Rental records.', approach: 'Trips by vehicle.', objectives: 'Which vehicles need attention?' }
+    },
+    {
+      id: 'demo-b', title: 'Sales report', is_published: true,
+      media_gallery: ['gallery/missing-b.png', 'gallery/report-b.png'],
+      case_study: { data_sources: 'Sales records.', approach: 'Orders by region.', objectives: 'Where did sales change?' }
+    },
+  ];
+  await page.route('**/rest/v1/portfolio_projects?**', route => route.fulfill({ json: projects }));
+  await page.route('**/rest/v1/portfolio_profile?**', route => route.fulfill({ json: [{ site_copy: copy }] }));
+  await page.route('**/gallery/missing-*.png', route => route.fulfill({ status: 404 }));
+  await page.route('**/gallery/report-*.png', route => route.fulfill({
+    contentType: 'image/png',
+    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3uoAAAAASUVORK5CYII=', 'base64'),
+  }));
+  await page.goto('http://127.0.0.1:4173/');
+  await expect(page.locator('#heroInsightReportLabel')).toHaveText('This week’s featured report');
+  const current = await page.locator('#heroInsightReportTitle').textContent();
+  const selected = projects.find(project => project.title === current);
+  expect(selected).toBeDefined();
+  await expect(page.locator('#featuredProjectCard [data-featured="title"]').first()).toHaveText(selected.title);
+  await expect(page.locator('#heroInsightDecisionText')).toHaveText(selected.case_study.objectives);
+  await expect(page.locator('#heroInsightImageLink')).toHaveAttribute('href', /gallery\/report-[ab]\.png$/);
+  await expect(page.locator('#heroInsightExample')).toBeHidden();
+  expect(await page.locator('#heroInsightWorkflow').evaluate(element => element.getBoundingClientRect().right)).toBeLessThanOrEqual(391);
+
+  const next = projects.find(project => project !== selected);
+  copy = { 'homepage.featuredProjectId': next.id };
+  await page.reload();
+  await expect(page.locator('#heroInsightReportLabel')).toHaveText('Featured report');
+  await expect(page.locator('#heroInsightReportTitle')).toHaveText(next.title);
+  await expect(page.locator('#heroInsightCaseStudy')).toHaveAttribute('href', 'case-study.html?id=' + next.id);
 });
 
 test('portfolio stats stay aligned on narrow screens', async ({ page }) => {
