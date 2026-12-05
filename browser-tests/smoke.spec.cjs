@@ -85,3 +85,28 @@ test('analytics motion loops automatically', async ({ browser }) => {
     }
   }
 });
+
+test('portfolio stats stay aligned on narrow screens', async ({ page }) => {
+  for (const width of [320, 390, 667]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('http://127.0.0.1:4173/');
+    const strip = page.getByRole('list', { name: 'Portfolio quick statistics' });
+    const rows = strip.getByRole('listitem');
+    await expect(rows).toHaveCount(3);
+    const layout = await rows.evaluateAll(items => items.map(item => {
+      const row = item.getBoundingClientRect();
+      const copy = item.querySelector('.hero-stat-copy').getBoundingClientRect();
+      const value = item.querySelector('[data-home-stat-value]').getBoundingClientRect();
+      return { top: row.top, left: row.left, right: row.right, copyLeft: copy.left, copyRight: copy.right, valueRight: value.right };
+    }));
+    for (const [index, row] of layout.entries()) {
+      expect(row.left).toBeCloseTo(layout[0].left);
+      expect(row.copyLeft).toBeGreaterThan(row.valueRight);
+      expect(row.copyRight).toBeLessThan(row.right);
+      expect(row.right).toBeLessThanOrEqual(width);
+      if (index > 0) expect(row.top).toBeGreaterThan(layout[index - 1].top);
+    }
+    await expect(strip.getByRole('link', { name: /Browse projects/ })).toHaveAttribute('href', '/projects.html');
+    await expect(strip.getByRole('link', { name: /View industries/ })).toHaveAttribute('href', '/profile.html#industry-experience');
+  }
+});

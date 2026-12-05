@@ -2983,7 +2983,7 @@ html:root[data-theme="light"][data-palette] body:not(.owner-body) main #contact 
 }
 
 /* Shared surface for the homepage portfolio statistics */
-html:root[data-theme][data-palette] main #home .hero-stats-strip {
+html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip {
   position: relative;
   gap: 0 !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -2992,7 +2992,7 @@ html:root[data-theme][data-palette] main #home .hero-stats-strip {
   background: color-mix(in srgb, var(--site-panel) 94%, var(--site-accent));
   box-shadow: 0 10px 30px color-mix(in srgb, #17101b 7%, transparent);
 }
-html:root[data-theme="dark"][data-palette] main #home .hero-stats-strip {
+html:root[data-theme="dark"][data-palette] body:not(.owner-body) main #home .hero-stats-strip {
   background: color-mix(in srgb, var(--site-panel) 89%, var(--site-accent));
 }
 .hero-stats-strip::before {
@@ -3005,7 +3005,7 @@ html:root[data-theme="dark"][data-palette] main #home .hero-stats-strip {
   background: var(--site-accent);
   content: "";
 }
-html:root[data-theme][data-palette] main #home .hero-stats-strip .home-stat {
+html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip .home-stat {
   grid-column: auto;
   justify-content: start;
   padding: clamp(11px, 1.35vw, 18px) !important;
@@ -3016,10 +3016,10 @@ html:root[data-theme][data-palette] main #home .hero-stats-strip .home-stat {
   translate: none;
   animation: none;
 }
-html:root[data-theme][data-palette] main #home .hero-stats-strip .home-stat + .home-stat {
+html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip .home-stat + .home-stat {
   border-inline-start: 1px solid var(--site-line) !important;
 }
-html:root[data-theme][data-palette] main #home .hero-stats-strip [data-home-stat-value] {
+html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip [data-home-stat-value] {
   font: 650 clamp(1.17rem, 2.25vw, 1.9rem)/1.08 "Space Grotesk", Inter, sans-serif !important;
   font-variant-numeric: tabular-nums;
 }
@@ -3044,22 +3044,46 @@ html:root[data-theme][data-palette] main #home .hero-stats-strip [data-home-stat
   text-decoration-color: var(--site-accent);
 }
 #industry-experience { scroll-margin-top: 6rem; }
-@media (max-width: 600px) {
-  html:root[data-theme][data-palette] main #home .hero-stats-strip {
+.hero-stat-copy { min-width: 0; }
+@media (max-width: 767px) {
+  html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip {
     grid-template-columns: minmax(0, 1fr) !important;
+    text-align: start;
   }
-  html:root[data-theme][data-palette] main #home .hero-stats-strip .home-stat {
+  html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip .home-stat {
     display: grid !important;
-    grid-template-columns: minmax(5.8rem, .7fr) minmax(0, 1fr);
-    align-items: baseline;
-    gap: .22rem .65rem;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    gap: .9rem;
+    padding: .8rem .95rem !important;
   }
-  html:root[data-theme][data-palette] main #home .hero-stats-strip .home-stat + .home-stat {
+  html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip .home-stat + .home-stat {
     border-inline-start: 0 !important;
     border-block-start: 1px solid var(--site-line) !important;
   }
-  html:root[data-theme][data-palette] main #home .hero-stats-strip [data-home-stat-label] { margin: 0 !important; }
-  .hero-stats-strip :is(.hero-stat-detail, .hero-stat-link) { grid-column: 2; margin: 0; }
+  html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip [data-home-stat-value] {
+    font-size: 1.55rem !important;
+    overflow-wrap: normal;
+  }
+  .hero-stats-strip .hero-stat-since { display: block; margin-bottom: .12rem; }
+  html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats-strip [data-home-stat-label] {
+    margin: 0 !important;
+    font-size: .83rem !important;
+  }
+  .hero-stats-strip .hero-stat-detail,
+  .hero-stats-strip .hero-stat-link {
+    max-width: 100%;
+    margin: .18rem 0 0;
+    font-size: .75rem;
+    overflow-wrap: normal;
+  }
+  .hero-stats-strip .hero-stat-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    min-height: 28px;
+    text-decoration-color: var(--site-line);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-stats-strip { animation: hero-stats-enter .32s ease-out both; }
