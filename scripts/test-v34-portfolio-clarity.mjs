@@ -36,7 +36,9 @@ test('curated view does not hide projects from categories or search', () => {
  assert.match(html,/const INITIAL_PROJECTS = 6/);
  assert.match(html,/const isBrowsing = filter !== "all" \|\| Boolean\(query\)/);
  assert.match(html,/isBrowsing \|\| projectLibraryExpanded \|\| shown < INITIAL_PROJECTS/);
- assert.match(projects,/id="projectShowAll" aria-controls="publicProjectsGrid" aria-expanded="false" hidden/);
+ assert.match(projects,/id="projectSort"/);
+ assert.match(projects,/const showCurated = .*filter === 'all' && !query/);
+ assert.match(projects,/card\.hidden = !match/);
  assert.match(html,/query \|\| content\.includes\(query\)/);
  assert.match(css,/article\.project\[hidden\] \{display:none!important;\}/);
  assert.match(html,/showAllProjectsButton\?\.addEventListener\("click"/);

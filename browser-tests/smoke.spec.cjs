@@ -110,3 +110,31 @@ test('portfolio stats stay aligned on narrow screens', async ({ page }) => {
     await expect(strip.getByRole('link', { name: /View industries/ })).toHaveAttribute('href', '/profile.html#industry-experience');
   }
 });
+
+test('project gallery curates, sorts, and searches one set of cards', async ({ page }) => {
+  const projects = [
+    ['5776436b-88a0-4c5a-a85b-b2e306d391dd', 'Fleet sample', 'dashboard', '2026-01-01'],
+    ['5460cdee-ef9e-44f2-9903-93f31f3551ee', 'Hospital sample', 'dashboard', '2026-01-02'],
+    ['30252fc8-9b3a-4329-a8ea-7cee72fb105f', 'Coffee sample', 'dashboard', '2026-01-03'],
+    ['86aa3a68-34d0-4237-bdc8-6a3df4220050', 'Analysis sample', 'analysis', '2026-01-04'],
+  ].map(([id, title, category, created_at]) => ({
+    id, title, category, created_at, is_published: true,
+    summary: title + ' summary', tools: ['Power BI', 'Excel', 'DAX', 'SQL'],
+  }));
+  await page.route(/\/rest\/v1\/portfolio_projects\?/, route => route.fulfill({ json: projects }));
+  await page.goto('http://127.0.0.1:4173/projects.html');
+  const cards = page.locator('#publicProjectsGrid .project');
+  const titles = cards.locator('h3');
+  const sort = page.getByLabel('Sort', { exact: true });
+  await expect(titles).toHaveText(['Fleet sample', 'Hospital sample', 'Coffee sample', 'Analysis sample']);
+  await expect(cards.first().locator('.project-tech-pill')).toHaveCount(3);
+  await sort.selectOption('newest');
+  await expect(titles).toHaveText(['Analysis sample', 'Coffee sample', 'Hospital sample', 'Fleet sample']);
+  await sort.selectOption('title');
+  await expect(titles).toHaveText(['Analysis sample', 'Coffee sample', 'Fleet sample', 'Hospital sample']);
+  await page.getByRole('searchbox', { name: 'Search portfolio projects' }).fill('SQL');
+  await expect(page.locator('#publicProjectsGrid .project:visible')).toHaveCount(4);
+  await page.getByRole('searchbox', { name: 'Search portfolio projects' }).fill('hospital');
+  await expect(page.locator('#publicProjectsGrid .project:visible h3')).toHaveText('Hospital sample');
+  await expect(cards).toHaveCount(4);
+});
