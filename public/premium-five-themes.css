@@ -2627,17 +2627,6 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-
   min-width: 0;
   margin-inline: auto;
 }
-.insight-motion-control {
-  display: flex;
-  align-items: center;
-  justify-content: end;
-  gap: .4rem;
-  margin-block-start: .5rem;
-  color: var(--site-ink);
-  font-size: .75rem;
-  line-height: 1.5;
-}
-.insight-motion-control input { accent-color: var(--site-accent); }
 .insight-workflow {
   --insight-cycle: 6s;
   --insight-accent: var(--site-accent, #a23a62);
@@ -2804,10 +2793,6 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-
   0%, 24%, 100% { transform: scale(1); }
   11% { transform: scale(1.65); }
 }
-.insight-visual:has(.insight-motion-control input:checked) :is(.insight-stage, .insight-dashboard, .insight-chart-point--end),
-.insight-visual:has(.insight-motion-control input:checked) .insight-connector::after {
-  animation-play-state: paused;
-}
 @media (max-width: 600px) {
   .insight-inputs { grid-template-columns: minmax(0, 1fr); justify-items: center; width: 84%; }
   .insight-stage { width: 100%; grid-template-columns: minmax(0, 1fr) 70px; align-items: center; }
@@ -2816,7 +2801,6 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube .cinema-
   .insight-connector--dashboard { height: 16px; margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .insight-motion-control { display: none; }
   .insight-connector::after,
   .insight-stage,
   .insight-dashboard,
