@@ -176,7 +176,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         </div>
         <div class="insight-report" id="heroInsightReport" hidden>
           <div class="insight-report-heading">
-            <span id="heroInsightReportLabel">Featured report</span>
             <strong id="heroInsightReportTitle"></strong>
           </div>
           <div class="insight-report-frame">
@@ -1205,7 +1204,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       function setFeaturedMode(mode){
         featuredMode=mode==='weekly'?'weekly':'manual';
         document.getElementById('featuredWeekLabel').hidden = featuredMode !== 'weekly';
-        document.getElementById('heroInsightReportLabel').textContent = featuredMode === 'weekly' ? 'This week’s featured report' : 'Featured report';
       }
 
       function renderFeaturedProject(project) {
@@ -1278,6 +1276,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
       let heroInsightSignature = '';
       let heroInsightRequest;
+      let heroInsightTimer;
       function renderHeroInsight(project, title, paths = []) {
         const workflow = document.getElementById('heroInsightWorkflow');
         const report = document.getElementById('heroInsightReport');
@@ -1292,6 +1291,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           if (workflow.dataset.exampleLabel) workflow.setAttribute('aria-label', workflow.dataset.exampleLabel);
           workflow.querySelector('.insight-inputs').setAttribute('aria-hidden', 'true');
           dashboard.setAttribute('aria-hidden', 'true');
+          clearTimeout(heroInsightTimer);
           heroInsightSignature = '';
           heroInsightRequest = null;
           return;
@@ -1307,6 +1307,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
         const signature = JSON.stringify([project.id, title, paths]);
         if (heroInsightSignature === signature) return;
+        clearTimeout(heroInsightTimer);
         heroInsightSignature = signature;
         const request = heroInsightRequest = {};
         const link = document.getElementById('heroInsightImageLink');
@@ -1316,13 +1317,27 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         status.hidden = false;
         status.textContent = 'Loading report preview';
 
+        const previews = [...paths];
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function schedulePreview(index) {
+          if (previews.length < 2) return;
+          heroInsightTimer = setTimeout(() => {
+            if (heroInsightRequest !== request) return;
+            if (reducedMotion.matches || document.hidden || link.matches(':hover, :focus-within')) {
+              schedulePreview(index);
+              return;
+            }
+            loadPreview((index + 1) % previews.length);
+          }, 6000);
+        }
+
         function loadPreview(index) {
           if (heroInsightRequest !== request) return;
-          if (!paths[index]) {
-            status.textContent = 'Report preview unavailable';
+          if (!previews.length) {
+            if (link.hidden) status.textContent = 'Report preview unavailable';
             return;
           }
-          const url = publicStorageUrl(paths[index]);
+          const url = publicStorageUrl(previews[index]);
           const image = new Image(640, 360);
           image.id = 'heroInsightImage';
           image.alt = title + ' report screenshot';
@@ -1333,8 +1348,14 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
             link.href = url;
             link.hidden = false;
             status.hidden = true;
+            schedulePreview(index);
           };
-          image.onerror = () => loadPreview(index + 1);
+          image.onerror = () => {
+            if (heroInsightRequest !== request) return;
+            previews.splice(index, 1);
+            if (!link.hidden && previews.length < 2) return;
+            loadPreview(index < previews.length ? index : 0);
+          };
           image.src = url;
         }
         loadPreview(0);
