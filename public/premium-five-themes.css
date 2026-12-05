@@ -3105,3 +3105,15 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #home .hero-stats
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* The hero title carries the role; the subheading explains the outcome. */
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-intro > .hero-subheading {
+  margin: .65rem 0 0 !important;
+  color: var(--site-accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-family: "Space Grotesk", Inter, sans-serif !important;
+  font-size: clamp(1.25rem, 2.55vw, 2.1rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.025em;
+}
