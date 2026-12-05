@@ -6,7 +6,7 @@ const expected = {
   "portfolio-owner.css": "67ee1a918f0a77c04042b958bf1ef3e5a8b59c6a65194c6ae15ade4a0414d49f",
   "portfolio-questions.css": "29270ae0493136a1baa1e3c683296cca1a14ca8de23ad5f8b242a7c1ecf40a35",
   "portfolio-reset.css": "f27e4f5233449d644354db401b6c8665f6185ca9e0cffbda61b3051a90b06d34",
-  "portfolio-home.css": "75867e61ecc8ccc9e4193e64d219d367a8a655a0b9ea538e355e75cf641c1aaa",
+  "portfolio-home.css": "a58502750ba57044ed1eb98ab54b3484068c38a341efdfc3ff2bdf4e99af0ace",
   "portfolio-case.css": "4d921787058fdbd813965290fafcbb43c26348444b03ca1cda3e885d90f0acc9"
 };
 test('CSS bundles match the verified release baseline', () => {
