@@ -73,6 +73,9 @@ test('analytics motion loops automatically', async ({ browser }) => {
       const endpoint = page.locator('.insight-chart-point--end');
       const connector = page.locator('.insight-connector--model');
       await expect(endpoint).toHaveCSS('animation-iteration-count', 'infinite');
+      await expect(page.locator('.insight-float-label')).toHaveText(['Clean & validate', 'Connect & calculate', 'Track performance']);
+      await expect(page.locator('[data-insight-count]')).toHaveText(['$128k', '24.6%']);
+      expect(await page.locator('.insight-dashboard').evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('insight-border-travel');
       await expect(page.locator('.insight-chart-trace')).toHaveCSS('animation-iteration-count', 'infinite');
       expect(await page.locator('.insight-workflow').evaluate(el => getComputedStyle(el, '::after').animationDuration)).toBe('6s');
       expect(await connector.evaluate(el => getComputedStyle(el, '::after').animationIterationCount)).toBe('infinite');
