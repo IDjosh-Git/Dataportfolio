@@ -135,6 +135,6 @@ test('project gallery curates, sorts, and searches one set of cards', async ({ p
   await page.getByRole('searchbox', { name: 'Search portfolio projects' }).fill('SQL');
   await expect(page.locator('#publicProjectsGrid .project:visible')).toHaveCount(4);
   await page.getByRole('searchbox', { name: 'Search portfolio projects' }).fill('hospital');
-  await expect(page.locator('#publicProjectsGrid .project:visible h3')).toHaveText('Hospital sample');
+  await expect(page.locator('#publicProjectsGrid .project:visible h3')).toHaveText(['Hospital sample']);
   await expect(cards).toHaveCount(4);
 });
