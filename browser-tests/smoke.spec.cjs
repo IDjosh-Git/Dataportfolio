@@ -20,3 +20,46 @@ for (const route of pages) {
     }
   });
 }
+
+test('analytics hero and light-mode action contrast', async ({ browser }) => {
+  for (const width of [390, 1366]) {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
+    try {
+      const page = await context.newPage();
+      await page.goto('http://127.0.0.1:4173/');
+      const hero = page.getByRole('img', { name: /illustrative analytics workflow/i });
+      await expect(hero).toBeVisible();
+      const stages = hero.locator('.insight-stage');
+      await expect(stages).toHaveCount(2);
+      const [source, model, dashboard] = await Promise.all([
+        stages.nth(0).boundingBox(),
+        stages.nth(1).boundingBox(),
+        hero.locator('.insight-dashboard').boundingBox(),
+      ]);
+      expect(dashboard.width).toBeGreaterThan(source.width);
+      expect(dashboard.x + dashboard.width).toBeLessThanOrEqual(width + 1);
+      if (width === 390) expect(model.y).toBeGreaterThan(source.y);
+      else expect(model.x).toBeGreaterThan(source.x);
+      await expect(hero.locator('.insight-connector--model')).toHaveCSS('position', 'relative');
+      expect(await hero.locator('.insight-connector--model').evaluate(el =>
+        getComputedStyle(el, '::after').animationName
+      )).toBe('none');
+
+      for (const route of ['/', '/contact.html']) {
+        if (route !== '/') await page.goto('http://127.0.0.1:4173' + route);
+        await page.evaluate(() => {
+          document.documentElement.dataset.theme = 'light';
+        });
+        const selectors = route === '/'
+          ? ['.nav-contact', '.mobile-panel-footer > a']
+          : ['.v47-contact-option[data-profile-link="email"]', '.contact-fallback a'];
+        for (const selector of selectors) {
+          await expect(page.locator(selector)).toHaveCSS('color', 'rgb(255, 255, 255)');
+          await expect(page.locator(selector)).toHaveCSS('background-color', 'rgb(52, 38, 50)');
+        }
+      }
+    } finally {
+      await context.close();
+    }
+  }
+});
