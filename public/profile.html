@@ -489,10 +489,59 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         const entries = skills.filter(name=>typeof name==='string' && name.trim()).map(name=>name.trim())
           .filter(name=>{const id=name.toLocaleLowerCase();if(seen.has(id))return false;seen.add(id);return true;});
         const defaultCapabilities = /storytelling|dashboard (development|design)|reporting automation|semantic|kpi|data (cleaning|modelling|modeling)|data analysis|business analysis|data visualization|data visualisation|analytics strategy|project management|data engineering|reporting and|communication|training|facilitation|teaching|mentoring|advanced analytics integration/i;
+        const kindFor = name => {
+          const meta = metadata?.[name] || {};
+          return meta.kind === 'capability' || meta.kind === 'tool' ? meta.kind : (defaultCapabilities.test(name) ? 'capability' : 'tool');
+        };
+        const normalizeSkill = value => String(value || '').toLocaleLowerCase().replace(/[^a-z0-9]/g, '');
+        const sharedSkillRules = [
+          { names:['dax','dax measures','data analysis expressions'], targets:[/power\s*bi/i,/excel/i] },
+          { names:['semantic model','semantic models','semantic modeling','semantic modelling','semantic modeling and design','semantic modelling and design'], targets:[/power\s*bi/i,/excel/i] },
+          { names:['svg data visualization','svg data visualisation','svg visualization','svg visualisation','svg visuals','data visualization using svg','data visualisation using svg'], targets:[/power\s*bi/i,/excel/i] }
+        ];
+        const sharedSkillRuleFor = value => sharedSkillRules.find(item => item.names.some(name => normalizeSkill(name) === normalizeSkill(value)));
+        const toolNames = entries.filter(name => kindFor(name) === 'tool' && !sharedSkillRuleFor(name));
+        const toolSkills = new Map(toolNames.map(name => [name, new Map()]));
+        const groupedStandalone = new Set();
+        function relatedDescription(meta, skill) {
+          const details = meta?.related_skill_descriptions || {};
+          const match = Object.entries(details).find(([key]) => normalizeSkill(key) === normalizeSkill(skill));
+          return String(match?.[1] || '').trim();
+        }
+        function addToolSkill(toolName, skill, detail) {
+          const label = String(skill || '').trim();
+          const list = toolSkills.get(toolName);
+          if (!label || !list) return;
+          const key = normalizeSkill(label);
+          const current = list.get(key);
+          if (!current) list.set(key, { name:label, description:String(detail || '').trim() });
+          else if (!current.description && detail) current.description = String(detail).trim();
+        }
+        for (const toolName of toolNames) {
+          const meta = metadata?.[toolName] || {};
+          if (Array.isArray(meta.related_skills)) {
+            meta.related_skills.forEach(skill => addToolSkill(toolName, skill, relatedDescription(meta, skill)));
+          }
+        }
+        for (const sourceName of entries) {
+          const sourceMeta = metadata?.[sourceName] || {};
+          const sourceIsTool = toolNames.includes(sourceName);
+          const sources = [...(sourceIsTool && Array.isArray(sourceMeta.related_skills) ? sourceMeta.related_skills : []), sourceName];
+          for (const rawSkill of sources) {
+            const skill = String(rawSkill || '').trim();
+            const normalized = normalizeSkill(skill);
+            const rule = sharedSkillRuleFor(skill);
+            if (!rule) continue;
+            const targets = toolNames.filter(name => rule.targets.some(pattern => pattern.test(name)));
+            if (!sourceIsTool && targets.length) groupedStandalone.add(normalized);
+            const detail = sourceName === skill ? String(descriptions?.[skill] || '').trim() : relatedDescription(sourceMeta, skill);
+            targets.forEach(name => addToolSkill(name, skill, detail));
+          }
+        }
         for (const name of entries) {
           const meta = metadata?.[name] || {};
-          if(meta.visible===false)continue;
-          const kind = meta.kind === 'capability' || meta.kind === 'tool' ? meta.kind : (defaultCapabilities.test(name)?'capability':'tool');
+          if(meta.visible===false || groupedStandalone.has(normalizeSkill(name)))continue;
+          const kind = kindFor(name);
           const detail = String(descriptions?.[name]||'').trim();
           const card = document.createElement('button');
           card.type = 'button';
@@ -505,12 +554,15 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           const copy=document.createElement('span');copy.className='v50-skill-copy';
           const title=document.createElement('strong');title.textContent=name;copy.append(title);
           if(detail){const p=document.createElement('small');p.textContent=detail;copy.append(p);}
-          if(kind==='tool'&&Array.isArray(meta.related_skills)&&meta.related_skills.length){
+          const nestedSkills = kind==='tool' ? [...(toolSkills.get(name)?.values() || [])] : [];
+          if(nestedSkills.length){
             const list=document.createElement('span');list.className='v50-related-skills';list.setAttribute('aria-label','Skills used with '+name);
-            [...new Set(meta.related_skills.map(value=>String(value||'').trim()).filter(Boolean))].slice(0,15).forEach(skill=>{
-              const chip=document.createElement('span');chip.textContent=skill;chip.title=String(meta.related_skill_descriptions?.[skill]||'');list.append(chip);
+            const label=document.createElement('strong');label.className='v50-related-skills-label';label.textContent='Skills';
+            const chips=document.createElement('span');chips.className='v50-related-skill-chips';
+            nestedSkills.forEach(skill=>{
+              const chip=document.createElement('span');chip.textContent=skill.name;chip.title=skill.description;chips.append(chip);
             });
-            if(list.children.length)copy.append(list);
+            list.append(label,chips);copy.append(list);
           }
           const arrow=document.createElement('span');arrow.className='v50-skill-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
           card.append(icon,copy,arrow);
