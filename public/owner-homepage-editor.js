@@ -85,8 +85,10 @@
   'homepage.profileEyebrow':110,'homepage.profileLink':80,'homepage.profileFallback':140,'homepage.profileWatermark':80,
   'homepage.profileSupportingMode':6,'homepage.profileSupportingFact':120};
  const processFields={"homepage.reportProcess.title":90,"homepage.reportProcess.1.title":75,"homepage.reportProcess.1.body":240,"homepage.reportProcess.2.title":75,"homepage.reportProcess.2.body":240,"homepage.reportProcess.3.title":75,"homepage.reportProcess.3.body":240};
- const keys=['hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId','homepage.featuredVisible',...profileKeys,...Object.keys(processFields)];
+ const curatedKeys = ['projects.curated.1', 'projects.curated.2', 'projects.curated.3'];
+ const keys=[...curatedKeys,'hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId','homepage.featuredVisible',...profileKeys,...Object.keys(processFields)];
  const defaults={
+  ...Object.fromEntries(curatedKeys.map((key,index)=>[key,["5776436b-88a0-4c5a-a85b-b2e306d391dd","5460cdee-ef9e-44f2-9903-93f31f3551ee","30252fc8-9b3a-4329-a8ea-7cee72fb105f"][index]])),
   'hero.title':'Data Analyst & Power BI Developer','hero.highlight':'Clear reports for business decisions',
   'hero.subtitle':'','hero.workButton':'View Projects ↗', 'hero.contactButton':'Contact Me',
   'homepage.featuredProjectId':'', 'homepage.featuredVisible':'show',
@@ -98,6 +100,9 @@
  function clean(v,max){return typeof v==='string'&&v.length<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(v);}
  function values(){
   const obj={};for(const key of keys)obj[key]=form.elements.namedItem(key)?.value.trim()??'';
+  const curated = curatedKeys.map(key => obj[key]).filter(Boolean);
+  if (new Set(curated).size !== curated.length) throw Error('Choose a different project for each curated position.');
+  if (curated.some(id => !projects?.some(project => String(project.id) === id && project.is_published))) throw Error('Curated positions must use published projects.');
   if(!clean(obj['hero.title'],160)||!obj['hero.title'])throw Error('Enter a hero headline (up to 160 characters).');
   if(!clean(obj['hero.highlight'],160)||!obj['hero.highlight'])throw Error('Enter a hero subheading (up to 160 characters).');
   if(!clean(obj['hero.subtitle'],1200))throw Error('The introduction cannot exceed 1,200 characters.');
@@ -156,6 +161,19 @@
     hint.dataset.error='true';
   } else {hint.textContent='Pin your strongest published project; weekly rotation is optional.';hint.dataset.error='false';}
   select.value=previous;
+  for (const key of curatedKeys) {
+    const field = form.elements.namedItem(key);
+    const selected = field.dataset.optionsReady ? field.value : initial[key] || '';
+    field.replaceChildren(new Option('Leave empty', ''));
+    for (const project of projects.filter(item => item.is_published && item.id && item.title)) {
+      field.add(new Option(project.title, String(project.id)));
+    }
+    if (selected && ![...field.options].some(option => option.value === selected)) {
+      field.add(new Option('Unavailable project — choose a replacement', selected));
+    }
+    field.value = selected;
+    field.dataset.optionsReady = 'true';
+  }
   updateOverview();
  }
  function updateOverview(){
@@ -198,7 +216,10 @@
     const copy=currentCopy(lastProfile);
     initial={};for(const key of keys){
       const current=typeof copy[key]==='string'?copy[key]:defaults[key];
-      initial[key]=current;form.elements.namedItem(key).value=current;
+      initial[key]=current;
+      const field = form.elements.namedItem(key);
+      if (curatedKeys.includes(key)) delete field.dataset.optionsReady;
+      else field.value=current;
     }
     updateProjects(projectResponse.data||[]);
     updateSupportingEditor();

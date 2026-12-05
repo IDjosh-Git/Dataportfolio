@@ -525,8 +525,14 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
                 <label><span>Featured case study</span><select id="homeFeaturedProject" name="homepage.featuredProjectId"><option value="">Feature first published project (stable default)</option><option value="__weekly__">Rotate published projects weekly</option></select><small id="homeFeaturedHint">Select a published project for best results. Rotation is optional.</small></label>
                 <label><span>Showcase visibility</span><select name="homepage.featuredVisible"><option value="show">Show featured project</option><option value="hide">Hide Spotlight until ready</option></select></label>
               </div>
+              <fieldset class="homepage-editor-fields">
+                <legend>Projects page · curated order</legend>
+                <label><span>Position 1</span><select name="projects.curated.1"><option value="">Leave empty</option></select></label>
+                <label><span>Position 2</span><select name="projects.curated.2"><option value="">Leave empty</option></select></label>
+                <label><span>Position 3</span><select name="projects.curated.3"><option value="">Leave empty</option></select></label>
+              </fieldset>
             </section>
-            <p class="admin-save-scope">Saves hero, profile card and featured project. Quick stats save separately.</p>
+            <p class="admin-save-scope">Saves hero, profile card and featured project settings, plus the Projects page order. Quick stats save separately.</p>
             <div class="owner-homepage-actions">
               <span id="homeDirtyBadge" class="admin-form-state" role="status" aria-live="polite">No unsaved homepage changes</span>
               <button id="homePreviewBtn" class="btn btn-secondary" type="button">Preview draft</button>

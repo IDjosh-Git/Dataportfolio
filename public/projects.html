@@ -123,7 +123,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
     <div class="project-filter-field">
       <span class="project-control-caption" id="projectCategoryLabel">Categories</span>
       <div class="filters" role="group" aria-labelledby="projectCategoryLabel">
-        <button type="button" class="filter-btn active" data-filter="all" data-site-copy="projectTools.all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn active" data-filter="all" data-site-copy="projectTools.all" aria-pressed="true">All projects</button>
         <button type="button" class="filter-btn" data-filter="dashboard" data-site-copy="projectTools.dashboards" aria-pressed="false">Dashboards</button>
         <button type="button" class="filter-btn" data-filter="analysis" data-site-copy="projectTools.analysis" aria-pressed="false">Analysis</button>
         <button type="button" class="filter-btn" data-filter="report" data-site-copy="projectTools.reports" aria-pressed="false">Reports</button>
@@ -141,7 +141,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
     </div>
   </div>
 </div>
-<div class="project-results-bar"><p aria-live="polite" class="project-result-count" id="projectResultCount" role="status"></p><div class="project-results-actions"><button type="button" class="project-show-all" id="projectShowAll" aria-controls="publicProjectsGrid" aria-expanded="false" hidden>Show all projects <span aria-hidden="true">↗</span></button><button type="button" class="project-reset-inline" id="projectResetInline">Reset filters <span aria-hidden="true">↺</span></button></div></div>
+<div class="project-results-bar"><p aria-live="polite" class="project-result-count" id="projectResultCount" role="status"></p><div class="project-results-actions"><label class="project-sort">Sort <select id="projectSort" aria-label="Sort"><option value="default">Curated first</option><option value="newest">Newest first</option><option value="title">A–Z</option></select></label><button type="button" class="project-reset-inline" id="projectResetInline">Reset filters <span aria-hidden="true">↺</span></button></div></div>
 <div class="project-empty" hidden="" id="projectEmpty">
 <span aria-hidden="true">⌕</span>
 <h3 data-site-copy="projectTools.emptyTitle">No projects found</h3><p data-site-copy="projectTools.emptyText">Try a different term or category.</p>
@@ -707,6 +707,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       function applyProfile(profile) {
         window.portfolioProfile = profile;
         if (!profile) return;
+        filterProjects(document.querySelector('.filter-btn.active')?.dataset.filter || 'all');
 
         const name = typeof profile.name === "string" ? profile.name.trim() : "";
         const title = typeof profile.professional_title === "string" ? profile.professional_title.trim() : ""; // Render the complete saved title verbatim; no token slicing or hardcoded roles.
@@ -1010,9 +1011,15 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           if (chipEl) chipEl.textContent = project.category;
         }
         if (project.title && titleEl) titleEl.textContent = project.title;
-        if (project.summary && summaryEl) summaryEl.textContent = clarifyProjectSummary(project.summary);
-        if (toolsEl && Array.isArray(project.tools) && project.tools.length) {
-          toolsEl.textContent = project.tools.join(" • ");
+        const fullSummary = String(project.summary || project.description || '');
+        const problem = window.PortfolioCaseStudyFields?.fromProject(project)?.problem?.trim();
+        if (summaryEl && (problem || fullSummary)) summaryEl.textContent = problem || fullSummary;
+        card.dataset.searchCopy = [fullSummary, project.description, ...(Array.isArray(project.tools) ? project.tools : [])].filter(Boolean).join(' ');
+        card.dataset.publishedDate = project.created_at || project.project_date || '';
+        if (toolsEl) {
+          const tags = Array.isArray(project.tools) ? project.tools.filter(tool => typeof tool === 'string' && tool.trim()) : [];
+          toolsEl.hidden = tags.length === 0;
+          toolsEl.textContent = tags.slice(0, 3).join(" • ");
           delete toolsEl.dataset.pillsReady;
         }
         if (coverEl && !project.cover_path) {
@@ -1024,22 +1031,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           attachProjectImageFallback(coverEl, project.title);
         }
 
-        if (topEl && (project.report_path || project.cover_path || project.external_url) && !topEl.querySelector(".uploaded-badge")) {
-          const badge = document.createElement("span");
-          badge.className = "uploaded-badge";
-          badge.textContent = "Project files";
-          topEl.appendChild(badge);
-        }
-
-        if (actionsEl) {
-          actionsEl.innerHTML = "";
-          if (project.report_path) {
-            actionsEl.appendChild(createActionButton("View report ↗", publicStorageUrl(project.report_path), "secondary"));
-          }
-          if (project.external_url) {
-            actionsEl.appendChild(createActionButton(/^https:\/\/app\.powerbi\.com\//i.test(project.external_url) ? "Open Power BI report ↗" : "Open project site ↗", project.external_url, "secondary"));
-          }
-        }
+        topEl?.querySelector('.uploaded-badge')?.remove();
+        actionsEl?.querySelectorAll(':scope > :not(.solara-case-link)').forEach(link => link.remove());
         setProjectDetails(card, project);
         polishProjectFooter(card);
       }
@@ -1269,48 +1262,48 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         if (!document.hidden) refreshProjectsWhenReturning();
       });
 
-      const INITIAL_PROJECTS = 6;
-      let projectLibraryExpanded = false;
-      const showAllProjectsButton = document.getElementById("projectShowAll");
+      const projectSort = document.getElementById('projectSort');
+      const curatedDefaults = ["5776436b-88a0-4c5a-a85b-b2e306d391dd","5460cdee-ef9e-44f2-9903-93f31f3551ee","30252fc8-9b3a-4329-a8ea-7cee72fb105f"];
       function filterProjects(filter) {
-        const input = document.getElementById("projectSearch");
-        const query = (input?.value || "").trim().toLocaleLowerCase();
-        const cards = Array.from(document.querySelectorAll("#publicProjectsGrid .project"));
-        const isBrowsing = filter !== "all" || Boolean(query);
-        let matches = 0;
-        let shown = 0;
-        cards.forEach(function (card) {
-          const category = (card.dataset.category || "").toLowerCase();
-          const content = (card.textContent || "").toLocaleLowerCase();
-          const match = (filter === "all" || filter === category) && (!query || content.includes(query));
-          if (match) matches++;
-          // Limit only the default All view. Search and categories cover EVERY published project.
-          const show = match && (isBrowsing || projectLibraryExpanded || shown < INITIAL_PROJECTS);
-          if (card.hidden === show) card.hidden = !show;
-          const display = show ? "" : "none";
-          if (card.style.display !== display) card.style.display = display;
-          if (show) shown++;
+        const query = (document.getElementById('projectSearch')?.value || '').trim().toLocaleLowerCase();
+        const grid = document.getElementById('publicProjectsGrid');
+        if (!grid) return;
+        const cards = [...grid.querySelectorAll('.project')];
+        const copy = window.portfolioProfile?.site_copy || {};
+        const curated = curatedDefaults.map((id, index) => copy['projects.curated.' + (index + 1)] ?? id);
+        const showCurated = projectSort?.value === 'default' && filter === 'all' && !query;
+        const rank = card => {
+          const index = curated.indexOf(card.dataset.liveProjectId || card.dataset.projectId);
+          return index === -1 ? curated.length : index;
+        };
+        const title = card => card.querySelector('h3')?.textContent?.trim() || '';
+        const date = card => Date.parse(card.dataset.publishedDate) || 0;
+        const ordered = [...cards].sort((left, right) => {
+          if (showCurated) {
+            const difference = rank(left) - rank(right);
+            if (difference) return difference;
+          }
+          return (projectSort?.value === 'title' ? 0 : date(right) - date(left)) || title(left).localeCompare(title(right));
         });
-        const count = document.getElementById("projectResultCount");
-        if (count) count.textContent = isBrowsing || projectLibraryExpanded || matches <= INITIAL_PROJECTS
-          ? matches + (matches === 1 ? " project" : " projects") + " shown"
-          : "Showing " + shown + " of " + matches + " projects";
-        const empty = document.getElementById("projectEmpty");
+        if (ordered.some((card, index) => card !== cards[index])) grid.append(...ordered);
+
+        let matches = 0;
+        for (const card of ordered) {
+          const category = (card.dataset.category || '').toLowerCase();
+          const content = ((card.textContent || '') + ' ' + (card.dataset.searchCopy || '')).toLocaleLowerCase();
+          const match = (filter === 'all' || filter === category) && (!query || content.includes(query));
+          card.hidden = !match;
+          card.style.display = match ? '' : 'none';
+          card.classList.toggle('curated-project', match && showCurated && rank(card) < curated.length);
+          if (match) matches++;
+        }
+        const count = document.getElementById('projectResultCount');
+        if (count) count.textContent = matches + (matches === 1 ? ' project' : ' projects') + ' shown';
+        const empty = document.getElementById('projectEmpty');
         if (empty) empty.hidden = matches > 0;
-        if (showAllProjectsButton) {
-          showAllProjectsButton.hidden = isBrowsing || cards.length <= INITIAL_PROJECTS;
-          showAllProjectsButton.setAttribute("aria-expanded", String(projectLibraryExpanded));
-          showAllProjectsButton.firstChild.textContent = projectLibraryExpanded ? "Show fewer projects " : "Show all " + cards.length + " projects ";
-        }
       }
-      showAllProjectsButton?.addEventListener("click", function () {
-        projectLibraryExpanded = !projectLibraryExpanded;
-        filterProjects(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
-        if (!projectLibraryExpanded) {
-          const grid = document.getElementById("publicProjectsGrid");
-          // Collapse without moving keyboard focus to an element that has been hidden.
-          if (grid?.contains(document.activeElement)) showAllProjectsButton.focus();
-        }
+      projectSort?.addEventListener('change', () => {
+        filterProjects(document.querySelector('.filter-btn.active')?.dataset.filter || 'all');
       });
       const projectSearch = document.getElementById("projectSearch");
       if (projectSearch) projectSearch.value = new URLSearchParams(location.search).get("q") || "";
