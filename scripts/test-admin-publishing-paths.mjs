@@ -31,12 +31,12 @@ test('Project moderation and published case-study feedback are connected',()=>{
  assert(moderation.includes(".update({status,reviewed_at:"));
  assert(publicCase.includes('project_reviews'));
 });
-test('Appearance is saved remotely; SQL migration no longer required',()=>{
+test('Appearance is saved in one remote update',()=>{
  const js=read('public/owner-palette.js');const boot=read('public/site-palette-bootstrap.js');
  assert(owner.includes('id="adminAppearanceSlot"'));
  assert(!owner.includes('data-theme-switch'));
  assert(js.includes("'appearance.mode': mode"));
- assert(js.includes(".update({site_copy: patch, updated_at: now})"));
+ assert(js.includes(".update({active_palette: palette, site_copy: patch, updated_at: now})"));
  assert(boot.includes("const endpoint = `${profileEndpoint}?select=active_palette,site_copy&id=eq.main`"));
  assert(!js.includes('active_theme_mode'));
 });
