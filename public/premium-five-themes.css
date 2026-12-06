@@ -3522,3 +3522,59 @@ html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppea
 @media (max-width: 700px) {
   #ownerPaletteMenu .v55-theme-preview { box-shadow: none; }
 }
+
+/* Full-width live preview, palette grid, and grouped colour controls. */
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-theme-workspace {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 1rem !important;
+}
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .v55-theme-preview {
+  grid-column: 1 / -1;
+  grid-row: auto !important;
+  margin: 0 !important;
+}
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .v55-preview-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem .85rem;
+}
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .v55-preview-content > :not(.v55-preview-cta) { grid-column: 1; }
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .v55-preview-cta { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-theme-controls .studio-palette-choice-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-customize-theme {
+  margin-top: 1rem;
+  border-radius: 1rem;
+  border-color: var(--studio-tile-line);
+  background: var(--studio-tile-surface);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--studio-tile-ink) 6%, transparent);
+}
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-customize-theme > summary {
+  padding: .9rem 1rem;
+  color: var(--studio-tile-ink);
+  font-size: .9rem;
+}
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-customize-content {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu :is(.studio-quick-colours, .studio-customize-footer) { grid-column: 1 / -1; }
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-role-colours {
+  margin: 0;
+  padding: .7rem;
+  border: 1px solid var(--studio-tile-line);
+  border-radius: .75rem;
+}
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-role-colours legend { padding-inline: .3rem; font-weight: 750; }
+html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-colour-fields label {
+  background: color-mix(in srgb, var(--studio-tile-ink) 4%, var(--studio-tile-surface));
+  border-color: transparent;
+}
+@media (max-width: 560px) {
+  html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-customize-content { grid-template-columns: minmax(0, 1fr); }
+  html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-palette-choice-grid .palette-choice strong { font-size: .75rem !important; }
+  html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-palette-choice-grid .palette-choice small { font-size: .62rem !important; }
+}
