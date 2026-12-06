@@ -38,7 +38,7 @@
       background: radial-gradient(ellipse at 24% 4%, #242631, transparent 54%), var(--signin-base) !important;
       overflow-y: auto !important;
     }
-    html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)):is([data-admin-mode="light"], [data-theme="light"]:not([data-admin-mode])) {
+    html.owner-admin-page[data-theme][data-palette]:is([data-admin-mode="light"], [data-theme="light"]:not([data-admin-mode])) body.owner-body:has(#authPanel:not(.hidden)) {
       --signin-base: #F1F4F8;
       --signin-surface: #FFFFFF;
       --signin-field: #F5F7FA;
