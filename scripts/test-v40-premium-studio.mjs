@@ -17,16 +17,17 @@ test('one public-site navigation action per authentication state',()=>{
   assert.doesNotMatch(html,/id="studioClearCache"|id="studioSettingsTheme"/);
   assert.match(html,/View public portfolio/); // login-only, hidden after authentication
 });
-test('theme panel offers five palettes and two intentional public default-mode controls',()=>{
-  assert.equal((html.match(/data-palette-choice=/g)||[]).length,5);
+test('theme panel offers six palettes and two intentional public default-mode controls',()=>{
+  assert.equal((html.match(/data-palette-choice=/g)||[]).length,6);
   assert.equal((html.match(/data-site-mode-choice=/g)||[]).length,2);
+  assert.equal((html.match(/data-preview-mode-choice=/g)||[]).length,2);
   assert.match(html,/data-site-mode-choice="light"/);
   assert.match(html,/data-site-mode-choice="dark"/);
   assert.match(html,/class="admin-default-modes" role="group"/);
   assert.match(html,/id="ownerPaletteMenu"[^>]*role="dialog"/);
   assert.match(html,/class="studio-palette-choice-grid" role="radiogroup"/);
   assert.match(html,/id="studioAppearanceClose"/);
-  assert.match(html,/Preview changes here, then select Apply Theme to publish/);
+  assert.match(html,/Preview either mode here/);
   assert.match(html,/id="studioApplyTheme"/);
   assert.match(palette,/data-site-mode-choice/);
   assert.match(palette,/studioAppearanceClose/);

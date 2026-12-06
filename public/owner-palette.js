@@ -5,12 +5,11 @@
   const picker = document.querySelector('#adminAppearanceSlot [data-palette-picker]');
   const slot = document.getElementById('adminAppearanceSlot');
   const modeChoices = [...document.querySelectorAll('[data-site-mode-choice]')];
+  const previewChoices = [...document.querySelectorAll('[data-preview-mode-choice]')];
   const modeTrack = document.querySelector('#adminPanel .admin-default-modes');
   if (!picker || !slot) return;
-  const allowed = ['orange', 'blue', 'mint', 'galactic', 'monochrome'];
-  const labels = {orange:'Signature Orange',blue:'Executive Blue',mint:'Emerald Professional',galactic:'Royal Plum',monochrome:'Classic Black'};
-  const darkMeta = Object.fromEntries(allowed.map(key => [key, '#0D0D0F']));
-  const lightMeta = Object.fromEntries(allowed.map(key => [key, '#FFFFFF']));
+  const allowed = ['orange', 'blue', 'mint', 'galactic', 'monochrome', 'teal'];
+  const labels = {orange:'Signature Orange',blue:'Executive Blue',mint:'Emerald Professional',galactic:'Royal Plum',monochrome:'Classic Black',teal:'Petrol Teal'};
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const backdrop = picker.querySelector('[data-palette-backdrop]');
@@ -21,11 +20,12 @@
   let publishedPalette = allowed.includes(root.dataset.palette) ? root.dataset.palette : 'orange';
   let draftPalette = publishedPalette;
   let draftMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
+  let previewMode = draftMode;
+  const contrastNotice = document.getElementById('studioContrastNotice');
   const applyButton = document.getElementById('studioApplyTheme');
   const resetButton = document.getElementById('studioResetDraft');
   const draftStatus = document.getElementById('studioDraftStatus');
   const previewFrame = document.querySelector('.v55-theme-preview');
-  const accents = {orange:'#FF6600',blue:'#173B70',mint:'#176B56',galactic:'#7545A0',monochrome:'#777777'};
   const colourInputs = [...menu.querySelectorAll('[data-theme-colour]')];
   const restore = document.getElementById('studioRestoreTheme');
   let publishedThemes = window.PortfolioSitePalette?.getThemeColours() || {};
@@ -62,7 +62,7 @@
       if (busy) return;
       const role=input.dataset.themeColour;
       const theme=(draftThemes[draftPalette] ||= {});
-      const target=modeRoles.has(role)?(theme[draftMode] ||= {}):theme;
+      const target=modeRoles.has(role)?(theme[previewMode] ||= {}):theme;
       target[role]=input.value.toUpperCase();
       scheduleDraftUI();
     });
@@ -76,13 +76,18 @@
     if (previewFrameRequest) cancelAnimationFrame(previewFrameRequest);
     previewFrameRequest = 0;
     const values = draftThemes[draftPalette] || {};
-    const brand = values.brand || accents[draftPalette];
-    const palette = window.PortfolioSitePalette?.resolvePalette(values,brand,draftMode);
+    for (const choice of choices) {
+      const key = choice.dataset.paletteChoice;
+      const sample = window.PortfolioSitePalette?.resolveTheme(key, draftThemes[key], previewMode);
+      if (!sample) continue;
+      for (const role of ['bg', 'surface', 'primary']) choice.style.setProperty(`--studio-swatch-${role}`, sample[role]);
+    }
+    const palette = window.PortfolioSitePalette?.resolveTheme(draftPalette,values,previewMode);
     if (palette) {
-      const defaults = {...palette,background:palette.bg};
+      const defaults = {...palette,background:palette.bg,text:palette.requestedText};
       for (const input of colourInputs) {
         const role = input.dataset.themeColour;
-        input.value = (modeRoles.has(role) ? values[draftMode]?.[role] : values[role]) || defaults[role];
+        input.value = (modeRoles.has(role) ? values[previewMode]?.[role] : values[role]) || defaults[role];
         const valueLabel = valueLabels.get(input);
         if (valueLabel) valueLabel.textContent = input.value.toUpperCase();
         input.disabled = busy;
@@ -94,17 +99,25 @@
         if(node) for(const [key,value] of Object.entries(properties)) node.style.setProperty(key,value,'important');
       };
       paint('.v55-preview-frame',{background:palette.bg,color:palette.text});
-      paint('.v55-preview-nav',{'border-color':palette.secondary,color:palette.link,'box-shadow':'inset 0 -2px '+brand});
+      paint('.v55-preview-nav',{'border-color':palette.secondary,color:palette.link,'box-shadow':'inset 0 -1px '+palette.secondary});
+      paint('.studio-preview-dashboard',{background:palette.surface,color:palette.surfaceText,'--preview-chart':palette.surfaceLink});
+      paint('.studio-preview-hero',{'--preview-brand':palette.brand});
       paint('.v55-preview-content',{background:palette.surface,color:palette.surfaceText});
       paint('.v55-preview-cta',{background:palette.primary,color:palette.onPrimary,'border-color':palette.primary});
+      if (contrastNotice) {
+        const adjusted = palette.text !== palette.requestedText || palette.surfaceText !== palette.requestedText;
+        contrastNotice.hidden = !adjusted;
+        contrastNotice.textContent = adjusted ? `Adjusted text for contrast · Page ${palette.text} · Cards ${palette.surfaceText}` : '';
+      }
     }
     const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode || customized();
-    if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Apply Theme'; }
+    if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Publish theme'; }
     if (resetButton) resetButton.disabled = busy || !dirty;
     if (draftStatus) draftStatus.textContent = busy ? 'Publishing website theme…' : dirty ? 'Unsaved preview · not published' : 'Current published theme';
+    for (const button of previewChoices) button.setAttribute('aria-pressed', String(button.dataset.previewModeChoice === previewMode));
     if (previewFrame) {
-      previewFrame.style.setProperty('--v5837-preview-accent', accents[draftPalette]);
-      previewFrame.dataset.previewMode = draftMode;
+      if (palette) previewFrame.style.setProperty('--v5837-preview-accent', palette.brand);
+      previewFrame.dataset.previewMode = previewMode;
       previewFrame.dataset.previewPalette = draftPalette;
     }
   }
@@ -126,15 +139,19 @@
     choices.forEach(choice => {
       const active = choice.dataset.paletteChoice === palette;
       choice.dataset.active = String(active);
+      choice.dataset.published = String(choice.dataset.paletteChoice === publishedPalette);
+      choice.tabIndex = active ? 0 : -1;
+      const published = choice.querySelector('[data-theme-published]');
+      if (published) published.hidden = choice.dataset.published !== 'true';
       choice.setAttribute('aria-checked', String(active));
     });
     const label = toggle.querySelector('[data-palette-current]');
-    if (label) label.textContent = labels[palette];
+    if (label) label.textContent = labels[publishedPalette];
     const previewName = document.getElementById("v55PreviewPalette");
     if (previewName) previewName.textContent = labels[palette];
     if (menu) menu.dataset.previewPalette = palette;
     const icon = toggle.querySelector('.palette-toggle-icon');
-    if (icon) icon.dataset.palette = palette;
+    if (icon) icon.dataset.palette = publishedPalette;
 
   }
   function paintMode(value) {
@@ -222,57 +239,50 @@
     draftPalette = publishedPalette;
     draftThemes = structuredClone(publishedThemes);
     draftMode = publishedMode;
+    previewMode = publishedMode;
     paintPalette(draftPalette);
     paintMode(draftMode);
     updateDraftUI();
   }
-  async function persistMode(mode, client) {
+  async function persistAppearance(palette, mode, client) {
     const {data: row, error: readError} = await client.from('portfolio_profile')
       .select('site_copy,updated_at').eq('id', 'main').single();
     if (readError || !row) throw readError || Error('Website profile not found.');
     const patch = {...currentCopy(row), 'appearance.mode': mode, 'appearance.themes': structuredClone(draftThemes)};
     const now = new Date().toISOString();
     const {data: saved, error: saveError} = await client.from('portfolio_profile')
-      .update({site_copy: patch, updated_at: now}).eq('id', 'main')
-      .eq('updated_at', row.updated_at).select('site_copy,updated_at').single();
-    if (saveError || currentCopy(saved)['appearance.mode'] !== mode ||
+      .update({active_palette: palette, site_copy: patch, updated_at: now}).eq('id', 'main')
+      .eq('updated_at', row.updated_at).select('active_palette,site_copy,updated_at').single();
+    if (saveError || saved?.active_palette !== palette || currentCopy(saved)['appearance.mode'] !== mode ||
         Object.entries(draftThemes).some(([theme,values])=>Object.entries(values).some(([role,value])=>JSON.stringify(currentCopy(saved)['appearance.themes']?.[theme]?.[role], value && typeof value==='object' ? Object.keys(value).sort() : undefined) !== JSON.stringify(value, value && typeof value==='object' ? Object.keys(value).sort() : undefined))))
       throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
   }
   async function applyDraft() {
     if (busy || (draftPalette === publishedPalette && draftMode === publishedMode && !customized())) return;
     disable(true);
+    let feedback;
+    let failed = false;
     try {
       const client = await getOwner();
       const nextPalette = draftPalette, nextMode = draftMode;
-      // Persist mode before palette. Keep the draft open on partial failure so
-      // the owner can retry; never claim success until both writes confirm.
-      if (nextMode !== publishedMode || customized()) {
-        await persistMode(nextMode, client);
-        publishedMode = nextMode;
-        publishedThemes = structuredClone(draftThemes);
-      }
-      if (nextPalette !== publishedPalette) {
-        const {data, error} = await client.from('portfolio_profile')
-          .update({active_palette: nextPalette}).eq('id', 'main').select('active_palette').single();
-        if (error || data?.active_palette !== nextPalette)
-          throw error || Error('Palette change was not confirmed by the server.');
-        publishedPalette = nextPalette;
-      }
+      await persistAppearance(nextPalette, nextMode, client);
+      publishedPalette = nextPalette;
+      publishedMode = nextMode;
+      publishedThemes = structuredClone(draftThemes);
+      paintPalette(draftPalette);
       window.PortfolioSitePalette?.setThemeColours(publishedThemes);
       window.PortfolioSitePalette?.apply(publishedPalette);
-      window.PortfolioSitePalette?.applyMode(publishedMode, true);
+      window.PortfolioSitePalette?.applyMode(publishedMode);
       root.dataset.siteMode = publishedMode;
-      root.dataset.theme = publishedMode;
-      root.style.colorScheme = publishedMode;
-      try { localStorage.removeItem('idowu-portfolio-theme'); } catch (_) {}
       window.PortfolioPublishing?.notify('appearance');
-      status(`${labels[publishedPalette]} · ${publishedMode} published successfully.`);
-      updateDraftUI();
+      feedback = `${labels[publishedPalette]} · ${publishedMode} published successfully.`;
     } catch (error) {
-      status(`${error.message || 'Could not publish theme.'} Review the preview and retry.`, true);
-      updateDraftUI();
-    } finally { disable(false); }
+      failed = true;
+      feedback = `${error.message || 'Could not publish theme.'} Review the preview and retry.`;
+    } finally {
+      disable(false);
+      status(feedback, failed);
+    }
   }
 
   toggle.addEventListener('click', () => menu.hidden ? open() : close());
@@ -284,7 +294,7 @@
   window.addEventListener('orientationchange', updateMobileViewport);
   document.addEventListener('keydown', e => {
     if (e.key !== 'Tab' || menu.hidden || !window.matchMedia('(max-width: 700px)').matches) return;
-    const focusable=[...menu.querySelectorAll('button,input,select,summary')].filter(node=>!node.disabled && node.getClientRects().length);
+    const focusable=[...menu.querySelectorAll('button,input,select,summary')].filter(node=>!node.disabled && node.tabIndex >= 0 && node.getClientRects().length);
     const first=focusable[0],last=focusable[focusable.length-1];
     if (e.shiftKey && document.activeElement === first) {e.preventDefault();last.focus();}
     else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}
@@ -294,6 +304,10 @@
     stagePalette(palette);
   }));
   modeChoices.forEach(button => button.addEventListener('click', () => stageMode(button.dataset.siteModeChoice)));
+  previewChoices.forEach(button => button.addEventListener('click', () => {
+    previewMode = button.dataset.previewModeChoice;
+    updateDraftUI();
+  }));
   applyButton?.addEventListener('click', () => void applyDraft());
   resetButton?.addEventListener('click', resetDraft);
   document.addEventListener('click', e => {
@@ -302,9 +316,11 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !menu.hidden) { close(); toggle.focus({preventScroll:true}); }
-    if (['ArrowDown', 'ArrowUp'].includes(e.key) && choices.includes(document.activeElement)) {
+    if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key) && choices.includes(document.activeElement)) {
       e.preventDefault(); const i = choices.indexOf(document.activeElement);
-      choices[(i + (e.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length].focus();
+      const next = choices[(i + (['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : -1) + choices.length) % choices.length];
+      stagePalette(next.dataset.paletteChoice);
+      next.focus();
     }
     if (e.key === 'ArrowDown' && document.activeElement === toggle) { e.preventDefault(); open(); }
   });
