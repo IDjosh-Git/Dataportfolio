@@ -4,13 +4,15 @@
 (() => {
   'use strict';
   let lastRefresh = 0;
-  let pending = false;
+  let publicationPending = false;
   let busy = false;
   const minimumGap = 1500;
   async function refresh(reason = 'return') {
-    if (document.hidden) return;
-    if (busy) { pending = true; return; }
-    if (Date.now() - lastRefresh < minimumGap && reason !== 'published' && reason !== 'queued') return;
+    if (reason === 'published') publicationPending = true;
+    if (document.hidden || busy) return;
+    if (publicationPending) reason = 'published';
+    if (Date.now() - lastRefresh < minimumGap && reason !== 'published') return;
+    publicationPending = false;
     lastRefresh = Date.now();
     busy = true;
     try {
@@ -25,7 +27,7 @@
       window.dispatchEvent(new CustomEvent('portfolio-public-data-refreshed', {detail:{reason}}));
     } finally {
       busy = false;
-      if (pending) { pending = false; void refresh('queued'); }
+      if (publicationPending) void refresh('published');
     }
   }
   window.PortfolioLiveRefresh = Object.freeze({refresh});
