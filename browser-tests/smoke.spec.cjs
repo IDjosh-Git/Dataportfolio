@@ -304,3 +304,48 @@ test('theme studio stacks the live preview and keeps three columns without horiz
     expect(geometry.overflow).toBeLessThanOrEqual(1);
   }
 });
+
+
+test('theme colour rows apply presets and custom hex to the selected role and mode', async ({ page }) => {
+  await page.route('**/owner.html', async route => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    await route.fulfill({ response, body: html });
+  });
+  await page.route('**/rest/v1/portfolio_profile?**', route => route.fulfill({
+    json: [{ active_palette: 'teal', site_copy: { 'appearance.mode': 'light' } }],
+  }));
+  await page.goto('http://127.0.0.1:4173/owner.html');
+  await page.addScriptTag({ url: '/site-palette-bootstrap.js' });
+  await page.evaluate(() => window.PortfolioSitePalette.ready);
+  await page.addScriptTag({ url: '/owner-palette.js' });
+  await page.evaluate(() => {
+    document.querySelector('#adminAppearanceSlot [data-palette-toggle]').click();
+    document.querySelector('.studio-customize-theme').open = true;
+  });
+  const editor = page.locator('#ownerPaletteMenu');
+  await expect(editor.locator('#studioSwatchRole')).toHaveCount(0);
+  const brand = editor.locator('[data-edit-colour="brand"]');
+  const background = editor.locator('[data-edit-colour="background"]');
+  const select = selector => editor.locator(selector).evaluate(button => button.click());
+
+  await brand.evaluate(button => button.click());
+  await expect(brand).toHaveAttribute('aria-expanded', 'true');
+  await select('[data-studio-swatch="#FFD600"]');
+  await expect(brand.locator('.studio-colour-value')).toHaveText('#FFD600');
+
+  await background.evaluate(button => button.click());
+  const hex = editor.locator('#studioColourHex');
+  await hex.evaluate(input => {
+    input.value = '#123456';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(background.locator('.studio-colour-value')).toHaveText('#123456');
+  await select('[data-site-mode-choice="dark"]');
+  await expect(editor.locator('#studioModeColourLegend')).toHaveText('Dark mode colours');
+  await expect(background.locator('.studio-colour-value')).not.toHaveText('#123456');
+  await expect(brand.locator('.studio-colour-value')).toHaveText('#FFD600');
+  await select('[data-site-mode-choice="light"]');
+  await expect(background.locator('.studio-colour-value')).toHaveText('#123456');
+  await expect(editor.locator('#studioApplyTheme')).toBeEnabled();
+});
