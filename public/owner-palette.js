@@ -5,11 +5,12 @@
   const picker = document.querySelector('#adminAppearanceSlot [data-palette-picker]');
   const slot = document.getElementById('adminAppearanceSlot');
   const modeChoices = [...document.querySelectorAll('[data-site-mode-choice]')];
-  const previewChoices = [...document.querySelectorAll('[data-preview-mode-choice]')];
   const modeTrack = document.querySelector('#adminPanel .admin-default-modes');
   if (!picker || !slot) return;
   const allowed = ['orange', 'blue', 'mint', 'galactic', 'monochrome', 'teal'];
   const labels = {orange:'Signature Orange',blue:'Executive Blue',mint:'Emerald Professional',galactic:'Royal Plum',monochrome:'Classic Black',teal:'Petrol Teal'};
+  const darkMeta = Object.fromEntries(allowed.map(key => [key, '#0D0D0F']));
+  const lightMeta = Object.fromEntries(allowed.map(key => [key, '#FFFFFF']));
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const backdrop = picker.querySelector('[data-palette-backdrop]');
@@ -20,12 +21,11 @@
   let publishedPalette = allowed.includes(root.dataset.palette) ? root.dataset.palette : 'orange';
   let draftPalette = publishedPalette;
   let draftMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
-  let previewMode = draftMode;
-  const contrastNotice = document.getElementById('studioContrastNotice');
   const applyButton = document.getElementById('studioApplyTheme');
   const resetButton = document.getElementById('studioResetDraft');
   const draftStatus = document.getElementById('studioDraftStatus');
   const previewFrame = document.querySelector('.v55-theme-preview');
+  const accents = {orange:'#FF6600',blue:'#173B70',mint:'#176B56',galactic:'#7545A0',monochrome:'#777777',teal:'#46B2B8'};
   const colourInputs = [...menu.querySelectorAll('[data-theme-colour]')];
   const restore = document.getElementById('studioRestoreTheme');
   let publishedThemes = window.PortfolioSitePalette?.getThemeColours() || {};
@@ -62,7 +62,7 @@
       if (busy) return;
       const role=input.dataset.themeColour;
       const theme=(draftThemes[draftPalette] ||= {});
-      const target=modeRoles.has(role)?(theme[previewMode] ||= {}):theme;
+      const target=modeRoles.has(role)?(theme[draftMode] ||= {}):theme;
       target[role]=input.value.toUpperCase();
       scheduleDraftUI();
     });
@@ -76,18 +76,13 @@
     if (previewFrameRequest) cancelAnimationFrame(previewFrameRequest);
     previewFrameRequest = 0;
     const values = draftThemes[draftPalette] || {};
-    for (const choice of choices) {
-      const key = choice.dataset.paletteChoice;
-      const sample = window.PortfolioSitePalette?.resolveTheme(key, draftThemes[key], previewMode);
-      if (!sample) continue;
-      for (const role of ['bg', 'surface', 'primary']) choice.style.setProperty(`--studio-swatch-${role}`, sample[role]);
-    }
-    const palette = window.PortfolioSitePalette?.resolveTheme(draftPalette,values,previewMode);
+    const brand = values.brand || accents[draftPalette];
+    const palette = window.PortfolioSitePalette?.resolveTheme(draftPalette,values,draftMode);
     if (palette) {
-      const defaults = {...palette,background:palette.bg,text:palette.requestedText};
+      const defaults = {...palette,background:palette.bg};
       for (const input of colourInputs) {
         const role = input.dataset.themeColour;
-        input.value = (modeRoles.has(role) ? values[previewMode]?.[role] : values[role]) || defaults[role];
+        input.value = (modeRoles.has(role) ? values[draftMode]?.[role] : values[role]) || defaults[role];
         const valueLabel = valueLabels.get(input);
         if (valueLabel) valueLabel.textContent = input.value.toUpperCase();
         input.disabled = busy;
@@ -99,25 +94,17 @@
         if(node) for(const [key,value] of Object.entries(properties)) node.style.setProperty(key,value,'important');
       };
       paint('.v55-preview-frame',{background:palette.bg,color:palette.text});
-      paint('.v55-preview-nav',{'border-color':palette.secondary,color:palette.link,'box-shadow':'inset 0 -1px '+palette.secondary});
-      paint('.studio-preview-dashboard',{background:palette.surface,color:palette.surfaceText,'--preview-chart':palette.surfaceLink});
-      paint('.studio-preview-hero',{'--preview-brand':palette.brand});
+      paint('.v55-preview-nav',{'border-color':palette.secondary,color:palette.link,'box-shadow':'inset 0 -2px '+brand});
       paint('.v55-preview-content',{background:palette.surface,color:palette.surfaceText});
       paint('.v55-preview-cta',{background:palette.primary,color:palette.onPrimary,'border-color':palette.primary});
-      if (contrastNotice) {
-        const adjusted = palette.text !== palette.requestedText || palette.surfaceText !== palette.requestedText;
-        contrastNotice.hidden = !adjusted;
-        contrastNotice.textContent = adjusted ? `Adjusted text for contrast · Page ${palette.text} · Cards ${palette.surfaceText}` : '';
-      }
     }
     const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode || customized();
-    if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Publish theme'; }
+    if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Apply Theme'; }
     if (resetButton) resetButton.disabled = busy || !dirty;
     if (draftStatus) draftStatus.textContent = busy ? 'Publishing website theme…' : dirty ? 'Unsaved preview · not published' : 'Current published theme';
-    for (const button of previewChoices) button.setAttribute('aria-pressed', String(button.dataset.previewModeChoice === previewMode));
     if (previewFrame) {
-      if (palette) previewFrame.style.setProperty('--v5837-preview-accent', palette.brand);
-      previewFrame.dataset.previewMode = previewMode;
+      previewFrame.style.setProperty('--v5837-preview-accent', accents[draftPalette]);
+      previewFrame.dataset.previewMode = draftMode;
       previewFrame.dataset.previewPalette = draftPalette;
     }
   }
@@ -139,19 +126,15 @@
     choices.forEach(choice => {
       const active = choice.dataset.paletteChoice === palette;
       choice.dataset.active = String(active);
-      choice.dataset.published = String(choice.dataset.paletteChoice === publishedPalette);
-      choice.tabIndex = active ? 0 : -1;
-      const published = choice.querySelector('[data-theme-published]');
-      if (published) published.hidden = choice.dataset.published !== 'true';
       choice.setAttribute('aria-checked', String(active));
     });
     const label = toggle.querySelector('[data-palette-current]');
-    if (label) label.textContent = labels[publishedPalette];
+    if (label) label.textContent = labels[palette];
     const previewName = document.getElementById("v55PreviewPalette");
     if (previewName) previewName.textContent = labels[palette];
     if (menu) menu.dataset.previewPalette = palette;
     const icon = toggle.querySelector('.palette-toggle-icon');
-    if (icon) icon.dataset.palette = publishedPalette;
+    if (icon) icon.dataset.palette = palette;
 
   }
   function paintMode(value) {
@@ -239,7 +222,6 @@
     draftPalette = publishedPalette;
     draftThemes = structuredClone(publishedThemes);
     draftMode = publishedMode;
-    previewMode = publishedMode;
     paintPalette(draftPalette);
     paintMode(draftMode);
     updateDraftUI();
@@ -294,7 +276,7 @@
   window.addEventListener('orientationchange', updateMobileViewport);
   document.addEventListener('keydown', e => {
     if (e.key !== 'Tab' || menu.hidden || !window.matchMedia('(max-width: 700px)').matches) return;
-    const focusable=[...menu.querySelectorAll('button,input,select,summary')].filter(node=>!node.disabled && node.tabIndex >= 0 && node.getClientRects().length);
+    const focusable=[...menu.querySelectorAll('button,input,select,summary')].filter(node=>!node.disabled && node.getClientRects().length);
     const first=focusable[0],last=focusable[focusable.length-1];
     if (e.shiftKey && document.activeElement === first) {e.preventDefault();last.focus();}
     else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}
@@ -304,10 +286,6 @@
     stagePalette(palette);
   }));
   modeChoices.forEach(button => button.addEventListener('click', () => stageMode(button.dataset.siteModeChoice)));
-  previewChoices.forEach(button => button.addEventListener('click', () => {
-    previewMode = button.dataset.previewModeChoice;
-    updateDraftUI();
-  }));
   applyButton?.addEventListener('click', () => void applyDraft());
   resetButton?.addEventListener('click', resetDraft);
   document.addEventListener('click', e => {
@@ -316,11 +294,9 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !menu.hidden) { close(); toggle.focus({preventScroll:true}); }
-    if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key) && choices.includes(document.activeElement)) {
+    if (['ArrowDown', 'ArrowUp'].includes(e.key) && choices.includes(document.activeElement)) {
       e.preventDefault(); const i = choices.indexOf(document.activeElement);
-      const next = choices[(i + (['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : -1) + choices.length) % choices.length];
-      stagePalette(next.dataset.paletteChoice);
-      next.focus();
+      choices[(i + (e.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length].focus();
     }
     if (e.key === 'ArrowDown' && document.activeElement === toggle) { e.preventDefault(); open(); }
   });
