@@ -31,28 +31,76 @@
   let publishedThemes = window.PortfolioSitePalette?.getThemeColours() || {};
   let draftThemes = structuredClone(publishedThemes);
   const modeRoles=new Set(['background','surface','text']);
-  const swatchRole = menu.querySelector('#studioSwatchRole');
-  const swatches = [...menu.querySelectorAll('[data-studio-swatch]')];
-  const swatchInput = () => colourInputs.find(input => input.dataset.themeColour === swatchRole?.value);
+  const rolePicker = menu.querySelector('#studioRolePicker');
+  const pickerTitle = menu.querySelector('#studioRolePickerTitle');
+  const hexInput = menu.querySelector('#studioColourHex');
+  const hexHint = menu.querySelector('#studioColourHexHint');
+  const swatches = [...rolePicker.querySelectorAll('[data-studio-swatch]')];
+  const triggers = new Map([...menu.querySelectorAll('[data-edit-colour]')].map(button => [button.dataset.editColour, button]));
+  let activeColour = null;
+
   function syncSwatches() {
-    const selected = swatchInput()?.value.toUpperCase();
-    if (swatchRole) swatchRole.disabled = busy;
+    const selected = activeColour?.value.toUpperCase() || '';
+    if (document.activeElement !== hexInput) hexInput.value = selected;
+    hexInput.disabled = busy;
     for (const swatch of swatches) {
       swatch.disabled = busy;
       swatch.setAttribute('aria-pressed', String(swatch.dataset.studioSwatch === selected));
     }
   }
-  swatchRole?.addEventListener('change', syncSwatches);
-  for (const swatch of swatches) {
-    swatch.addEventListener('click', () => {
-      const input = swatchInput();
-      if (!input || busy) return;
-      input.value = swatch.dataset.studioSwatch;
-      input.dispatchEvent(new Event('input', { bubbles: true }));
+  function closeRolePicker(restoreFocus = false) {
+    if (!activeColour) return;
+    const button = triggers.get(activeColour.dataset.themeColour);
+    button.setAttribute('aria-expanded', 'false');
+    rolePicker.hidden = true;
+    activeColour = null;
+    if (restoreFocus) button.focus({preventScroll:true});
+  }
+  for (const input of colourInputs) {
+    const button = triggers.get(input.dataset.themeColour);
+    button.addEventListener('click', () => {
+      if (activeColour === input) { closeRolePicker(); return; }
+      closeRolePicker();
+      activeColour = input;
+      button.closest('.studio-role-row').after(rolePicker);
+      pickerTitle.textContent = button.getAttribute('aria-label');
+      hexInput.value = input.value.toUpperCase();
+      hexInput.removeAttribute('aria-invalid');
+      hexHint.hidden = true;
+      rolePicker.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      syncSwatches();
+      rolePicker.querySelector('button').focus({preventScroll:true});
     });
   }
+  function applyColour(value) {
+    if (!activeColour || busy) return;
+    activeColour.value = value;
+    activeColour.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  for (const swatch of swatches) {
+    swatch.addEventListener('click', () => {
+      applyColour(swatch.dataset.studioSwatch);
+      hexInput.value = swatch.dataset.studioSwatch;
+      hexInput.removeAttribute('aria-invalid');
+      hexHint.hidden = true;
+    });
+  }
+  hexInput.addEventListener('input', () => {
+    const digits = hexInput.value.trim().replace(/^#/, '');
+    const valid = /^[0-9a-f]{6}$/i.test(digits);
+    hexInput.setAttribute('aria-invalid', String(!valid));
+    hexHint.hidden = valid;
+    if (valid) applyColour('#' + digits);
+  });
+  rolePicker.querySelector('#studioRolePickerDone').addEventListener('click', () => closeRolePicker(true));
+  rolePicker.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      closeRolePicker(true);
+    }
+  });
   let previewFrameRequest = 0;
-  const valueLabels = new Map(colourInputs.map(input => [input, input.closest('label')?.querySelector('.studio-colour-value')]));
   function scheduleDraftUI() {
     if (!previewFrameRequest) previewFrameRequest = requestAnimationFrame(updateDraftUI);
   }
@@ -83,8 +131,10 @@
       for (const input of colourInputs) {
         const role = input.dataset.themeColour;
         input.value = (modeRoles.has(role) ? values[draftMode]?.[role] : values[role]) || defaults[role];
-        const valueLabel = valueLabels.get(input);
-        if (valueLabel) valueLabel.textContent = input.value.toUpperCase();
+        const button = triggers.get(role);
+        button.querySelector('.studio-colour-value').textContent = input.value.toUpperCase();
+        button.style.setProperty('--studio-role-value', input.value);
+        button.disabled = busy;
         input.disabled = busy;
       }
       syncSwatches();
@@ -140,6 +190,7 @@
   function paintMode(value) {
     const mode = value === 'light' || value === 'dark' ? value : (root.dataset.siteMode === 'light' ? 'light' : 'dark');
     if (modeTrack) modeTrack.dataset.mode = mode;
+    menu.querySelector('#studioModeColourLegend').textContent = mode === 'light' ? 'Light mode colours' : 'Dark mode colours';
     modeChoices.forEach(button => {
       const selected = button.dataset.siteModeChoice === mode;
       button.dataset.active = String(selected);
@@ -160,6 +211,7 @@
     sheetHost.style.setProperty('--studio-sheet-bottom-offset', `${offset}px`);
   }
   function close() {
+    closeRolePicker();
     menu.hidden = true;
     if (backdrop) backdrop.hidden = true;
     document.body.classList.remove('admin-palette-open');
@@ -207,18 +259,21 @@
   }
   function stagePalette(palette) {
     if (busy || !allowed.includes(palette)) return;
+    closeRolePicker();
     draftPalette = palette;
     paintPalette(draftPalette);
     updateDraftUI();
   }
   function stageMode(mode) {
     if (busy || !['dark', 'light'].includes(mode)) return;
+    closeRolePicker();
     draftMode = mode;
     paintMode(mode);
     updateDraftUI();
   }
   function resetDraft() {
     if (busy) return;
+    closeRolePicker();
     draftPalette = publishedPalette;
     draftThemes = structuredClone(publishedThemes);
     draftMode = publishedMode;
