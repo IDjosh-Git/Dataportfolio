@@ -2568,7 +2568,7 @@ html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-
   overflow-wrap: anywhere;
 }
 html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #capabilities .v50-toolkit-section:not([hidden]) + .v50-capability-section {
-  margin-block-start: clamp(16px, 2vw, 32px);
+  margin-block-start: clamp(32px, 4vw, 64px);
 }
 @media (max-width: 970px) {
   html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main #capabilities .v50-technical-item { flex-basis: 44%; }
