@@ -557,6 +557,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           const copy=document.createElement('span');copy.className='v50-skill-copy';
           const title=document.createElement('strong');title.textContent=name;copy.append(title);
           if(detail){const p=document.createElement('small');p.textContent=detail;copy.append(p);}
+          const arrow=document.createElement('span');arrow.className='v50-skill-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+          card.append(icon,copy,arrow);
           const nestedSkills = kind==='tool' ? [...(toolSkills.get(name)?.values() || [])] : [];
           if(nestedSkills.length){
             const list=document.createElement('span');list.className='v50-related-skills';list.setAttribute('aria-label','Skills used with '+name);
@@ -565,10 +567,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
             nestedSkills.forEach(skill=>{
               const chip=document.createElement('span');chip.textContent=skill.name;chip.title=skill.description;chips.append(chip);
             });
-            list.append(label,chips);copy.append(list);
+            list.append(label,chips);card.append(list);
           }
-          const arrow=document.createElement('span');arrow.className='v50-skill-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
-          card.append(icon,copy,arrow);
           const keyword=String(meta.project_keyword||name).trim();
           card.addEventListener('click',()=>{
             location.assign('/projects.html?' + new URLSearchParams({q:keyword}));

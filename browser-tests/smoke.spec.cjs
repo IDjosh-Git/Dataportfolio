@@ -206,3 +206,29 @@ test('homepage places the featured report and copy in distinct desktop columns',
   expect(mobile[1].y).toBeGreaterThan(mobile[0].y);
   expect(mobile[1].x).toBeCloseTo(mobile[0].x);
 });
+
+
+test('profile tool cards size to their content and fill the last row', async ({ page }) => {
+  await page.route('**/rest/v1/portfolio_profile?**', route => route.fulfill({ json: [{
+    skills: ['Power BI', 'Excel', 'SQL', 'Claude', 'Dashboard design'],
+    skill_metadata: {
+      'Power BI': { related_skills: Array.from({ length: 15 }, (_, index) => 'Reporting workflow ' + index) },
+      'Dashboard design': { kind: 'capability' }
+    }
+  }] }));
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('http://127.0.0.1:4173/profile.html');
+  const cards = page.locator('#publicTechnicalTools > button');
+  await expect(cards).toHaveCount(4);
+  const [tall, short, last] = await Promise.all([0, 1, 3].map(index => cards.nth(index).boundingBox()));
+  expect(tall.height).toBeGreaterThan(short.height);
+  expect(last.width).toBeGreaterThan(tall.width * 2);
+  const capabilities = await page.locator('.v50-capability-section').boundingBox();
+  expect(capabilities.y - (last.y + last.height)).toBeGreaterThan(40);
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  const card = await cards.first().boundingBox();
+  const chips = await cards.first().locator('.v50-related-skill-chips').boundingBox();
+  expect(chips.width).toBeGreaterThan(card.width * .8);
+  expect(card.x + card.width).toBeLessThanOrEqual(361);
+});
