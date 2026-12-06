@@ -311,6 +311,77 @@
 @media (max-width: 560px) {
   #ownerPaletteMenu #themeStudioScroll .studio-customize-content { grid-template-columns: minmax(0,1fr); }
 }
+
+#ownerPaletteMenu #themeStudioScroll .studio-role-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: .55rem;
+  padding: .35rem .55rem;
+  min-inline-size: 0;
+  border-radius: .65rem;
+  background: color-mix(in srgb, var(--admin-ink, currentColor) 5%, transparent);
+}
+#ownerPaletteMenu #themeStudioScroll .studio-role-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .3rem .55rem;
+  border: 1px solid var(--admin-line);
+  border-radius: .55rem;
+  background: var(--admin-surface);
+  color: var(--admin-ink);
+  font: 600 .77rem ui-monospace, monospace;
+  cursor: pointer;
+}
+#ownerPaletteMenu .studio-role-chip {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: .3rem;
+  border: 1px solid var(--admin-line);
+  background: var(--studio-role-value);
+}
+#ownerPaletteMenu #themeStudioScroll .studio-role-picker:not([hidden]) {
+  display: grid;
+  gap: .65rem;
+  padding: .75rem;
+  border: 1px solid var(--admin-line);
+  border-radius: .75rem;
+  background: var(--admin-surface);
+}
+#ownerPaletteMenu #studioRolePicker .studio-colour-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(3.45rem, 100%), 1fr));
+  gap: .35rem;
+}
+#ownerPaletteMenu #studioRolePicker .studio-colour-swatches button {
+  min-width: 0;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+#ownerPaletteMenu .studio-role-picker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+#ownerPaletteMenu :is(#studioRolePickerDone,#studioColourHex) {
+  min-height: 44px;
+  padding: .35rem .6rem;
+  border: 1px solid var(--admin-line);
+  border-radius: .5rem;
+  background: var(--admin-surface);
+  color: var(--admin-ink);
+}
+#ownerPaletteMenu .studio-hex-field {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+#ownerPaletteMenu #studioColourHex { width: 8ch; box-sizing: content-box; font-family: monospace; }
+#ownerPaletteMenu [hidden] { display: none !important; }
 </style>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
@@ -387,21 +458,24 @@
 <details class="studio-customize-theme">
   <summary>Customize selected theme</summary>
   <div class="studio-customize-content">
-    <div class="studio-quick-colours">
-    <label for="studioSwatchRole">Apply a swatch to</label>
-    <select id="studioSwatchRole"><option value="primary">Primary actions</option><option value="brand">Brand</option><option value="secondary">Secondary accents</option><option value="background">Page background</option><option value="surface">Cards and panels</option><option value="text">Text</option></select>
-    <div class="studio-colour-swatches" role="group" aria-label="Preset colours"><button type="button" data-studio-swatch="#FFD600" aria-label="Yellow #FFD600" title="Yellow #FFD600" aria-pressed="false"><span style="background:#FFD600" aria-hidden="true"></span><small>Yellow</small></button><button type="button" data-studio-swatch="#F5B700" aria-label="Gold #F5B700" title="Gold #F5B700" aria-pressed="false"><span style="background:#F5B700" aria-hidden="true"></span><small>Gold</small></button><button type="button" data-studio-swatch="#F97316" aria-label="Orange #F97316" title="Orange #F97316" aria-pressed="false"><span style="background:#F97316" aria-hidden="true"></span><small>Orange</small></button><button type="button" data-studio-swatch="#F87171" aria-label="Coral #F87171" title="Coral #F87171" aria-pressed="false"><span style="background:#F87171" aria-hidden="true"></span><small>Coral</small></button><button type="button" data-studio-swatch="#DC2626" aria-label="Red #DC2626" title="Red #DC2626" aria-pressed="false"><span style="background:#DC2626" aria-hidden="true"></span><small>Red</small></button><button type="button" data-studio-swatch="#DB2777" aria-label="Rose #DB2777" title="Rose #DB2777" aria-pressed="false"><span style="background:#DB2777" aria-hidden="true"></span><small>Rose</small></button><button type="button" data-studio-swatch="#F472B6" aria-label="Pink #F472B6" title="Pink #F472B6" aria-pressed="false"><span style="background:#F472B6" aria-hidden="true"></span><small>Pink</small></button><button type="button" data-studio-swatch="#7C3AED" aria-label="Purple #7C3AED" title="Purple #7C3AED" aria-pressed="false"><span style="background:#7C3AED" aria-hidden="true"></span><small>Purple</small></button><button type="button" data-studio-swatch="#4F46E5" aria-label="Indigo #4F46E5" title="Indigo #4F46E5" aria-pressed="false"><span style="background:#4F46E5" aria-hidden="true"></span><small>Indigo</small></button><button type="button" data-studio-swatch="#2563EB" aria-label="Blue #2563EB" title="Blue #2563EB" aria-pressed="false"><span style="background:#2563EB" aria-hidden="true"></span><small>Blue</small></button><button type="button" data-studio-swatch="#38BDF8" aria-label="Sky blue #38BDF8" title="Sky blue #38BDF8" aria-pressed="false"><span style="background:#38BDF8" aria-hidden="true"></span><small>Sky blue</small></button><button type="button" data-studio-swatch="#0D9488" aria-label="Teal #0D9488" title="Teal #0D9488" aria-pressed="false"><span style="background:#0D9488" aria-hidden="true"></span><small>Teal</small></button><button type="button" data-studio-swatch="#16A34A" aria-label="Green #16A34A" title="Green #16A34A" aria-pressed="false"><span style="background:#16A34A" aria-hidden="true"></span><small>Green</small></button><button type="button" data-studio-swatch="#84CC16" aria-label="Lime #84CC16" title="Lime #84CC16" aria-pressed="false"><span style="background:#84CC16" aria-hidden="true"></span><small>Lime</small></button><button type="button" data-studio-swatch="#FFF3D6" aria-label="Cream #FFF3D6" title="Cream #FFF3D6" aria-pressed="false"><span style="background:#FFF3D6" aria-hidden="true"></span><small>Cream</small></button><button type="button" data-studio-swatch="#FFFFFF" aria-label="White #FFFFFF" title="White #FFFFFF" aria-pressed="false"><span style="background:#FFFFFF" aria-hidden="true"></span><small>White</small></button><button type="button" data-studio-swatch="#64748B" aria-label="Slate #64748B" title="Slate #64748B" aria-pressed="false"><span style="background:#64748B" aria-hidden="true"></span><small>Slate</small></button><button type="button" data-studio-swatch="#1E293B" aria-label="Charcoal #1E293B" title="Charcoal #1E293B" aria-pressed="false"><span style="background:#1E293B" aria-hidden="true"></span><small>Charcoal</small></button><button type="button" data-studio-swatch="#000000" aria-label="Black #000000" title="Black #000000" aria-pressed="false"><span style="background:#000000" aria-hidden="true"></span><small>Black</small></button><button type="button" data-studio-swatch="#92400E" aria-label="Brown #92400E" title="Brown #92400E" aria-pressed="false"><span style="background:#92400E" aria-hidden="true"></span><small>Brown</small></button></div>
-  </div>
+    
     <fieldset class="studio-role-colours">
   <legend>Shared colours</legend>
   <p>These apply in light and dark mode.</p>
-  <div class="studio-colour-fields"><label><span>Brand<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="brand"></label><label><span>Primary actions<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="primary"></label><label><span>Secondary accents<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="secondary"></label></div>
+  <div class="studio-colour-fields"><div class="studio-role-row"><span>Brand</span><button type="button" class="studio-role-trigger" data-edit-colour="brand" aria-label="Choose colour for Brand" aria-expanded="false" aria-controls="studioRolePicker"><span class="studio-role-chip" aria-hidden="true"></span><span class="studio-colour-value"></span></button><input type="color" data-theme-colour="brand" hidden></div><div class="studio-role-row"><span>Primary actions</span><button type="button" class="studio-role-trigger" data-edit-colour="primary" aria-label="Choose colour for Primary actions" aria-expanded="false" aria-controls="studioRolePicker"><span class="studio-role-chip" aria-hidden="true"></span><span class="studio-colour-value"></span></button><input type="color" data-theme-colour="primary" hidden></div><div class="studio-role-row"><span>Secondary accents</span><button type="button" class="studio-role-trigger" data-edit-colour="secondary" aria-label="Choose colour for Secondary accents" aria-expanded="false" aria-controls="studioRolePicker"><span class="studio-role-chip" aria-hidden="true"></span><span class="studio-colour-value"></span></button><input type="color" data-theme-colour="secondary" hidden></div></div>
 </fieldset>
     <fieldset class="studio-role-colours">
-  <legend>Mode-specific colours</legend>
+  <legend id="studioModeColourLegend">Dark mode colours</legend>
   <p>Switch between Light and Dark above to edit each mode.</p>
-  <div class="studio-colour-fields"><label><span>Page background<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="background"></label><label><span>Cards and panels<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="surface"></label><label><span>Text<small class="studio-colour-value" aria-hidden="true"></small></span><input type="color" data-theme-colour="text"></label></div>
+  <div class="studio-colour-fields"><div class="studio-role-row"><span>Page background</span><button type="button" class="studio-role-trigger" data-edit-colour="background" aria-label="Choose colour for Page background" aria-expanded="false" aria-controls="studioRolePicker"><span class="studio-role-chip" aria-hidden="true"></span><span class="studio-colour-value"></span></button><input type="color" data-theme-colour="background" hidden></div><div class="studio-role-row"><span>Cards and panels</span><button type="button" class="studio-role-trigger" data-edit-colour="surface" aria-label="Choose colour for Cards and panels" aria-expanded="false" aria-controls="studioRolePicker"><span class="studio-role-chip" aria-hidden="true"></span><span class="studio-colour-value"></span></button><input type="color" data-theme-colour="surface" hidden></div><div class="studio-role-row"><span>Text</span><button type="button" class="studio-role-trigger" data-edit-colour="text" aria-label="Choose colour for Text" aria-expanded="false" aria-controls="studioRolePicker"><span class="studio-role-chip" aria-hidden="true"></span><span class="studio-colour-value"></span></button><input type="color" data-theme-colour="text" hidden></div></div>
 </fieldset>
+    <div class="studio-role-picker" id="studioRolePicker" hidden>
+      <div class="studio-role-picker-head"><strong id="studioRolePickerTitle">Choose colour</strong><button type="button" id="studioRolePickerDone">Done</button></div>
+      <div class="studio-colour-swatches" role="group" aria-label="Preset colours"><button type="button" data-studio-swatch="#FFD600" aria-label="Yellow #FFD600" title="Yellow #FFD600" aria-pressed="false"><span style="background:#FFD600" aria-hidden="true"></span><small>Yellow</small></button><button type="button" data-studio-swatch="#F5B700" aria-label="Gold #F5B700" title="Gold #F5B700" aria-pressed="false"><span style="background:#F5B700" aria-hidden="true"></span><small>Gold</small></button><button type="button" data-studio-swatch="#F97316" aria-label="Orange #F97316" title="Orange #F97316" aria-pressed="false"><span style="background:#F97316" aria-hidden="true"></span><small>Orange</small></button><button type="button" data-studio-swatch="#F87171" aria-label="Coral #F87171" title="Coral #F87171" aria-pressed="false"><span style="background:#F87171" aria-hidden="true"></span><small>Coral</small></button><button type="button" data-studio-swatch="#DC2626" aria-label="Red #DC2626" title="Red #DC2626" aria-pressed="false"><span style="background:#DC2626" aria-hidden="true"></span><small>Red</small></button><button type="button" data-studio-swatch="#DB2777" aria-label="Rose #DB2777" title="Rose #DB2777" aria-pressed="false"><span style="background:#DB2777" aria-hidden="true"></span><small>Rose</small></button><button type="button" data-studio-swatch="#F472B6" aria-label="Pink #F472B6" title="Pink #F472B6" aria-pressed="false"><span style="background:#F472B6" aria-hidden="true"></span><small>Pink</small></button><button type="button" data-studio-swatch="#7C3AED" aria-label="Purple #7C3AED" title="Purple #7C3AED" aria-pressed="false"><span style="background:#7C3AED" aria-hidden="true"></span><small>Purple</small></button><button type="button" data-studio-swatch="#4F46E5" aria-label="Indigo #4F46E5" title="Indigo #4F46E5" aria-pressed="false"><span style="background:#4F46E5" aria-hidden="true"></span><small>Indigo</small></button><button type="button" data-studio-swatch="#2563EB" aria-label="Blue #2563EB" title="Blue #2563EB" aria-pressed="false"><span style="background:#2563EB" aria-hidden="true"></span><small>Blue</small></button><button type="button" data-studio-swatch="#38BDF8" aria-label="Sky blue #38BDF8" title="Sky blue #38BDF8" aria-pressed="false"><span style="background:#38BDF8" aria-hidden="true"></span><small>Sky blue</small></button><button type="button" data-studio-swatch="#0D9488" aria-label="Teal #0D9488" title="Teal #0D9488" aria-pressed="false"><span style="background:#0D9488" aria-hidden="true"></span><small>Teal</small></button><button type="button" data-studio-swatch="#16A34A" aria-label="Green #16A34A" title="Green #16A34A" aria-pressed="false"><span style="background:#16A34A" aria-hidden="true"></span><small>Green</small></button><button type="button" data-studio-swatch="#84CC16" aria-label="Lime #84CC16" title="Lime #84CC16" aria-pressed="false"><span style="background:#84CC16" aria-hidden="true"></span><small>Lime</small></button><button type="button" data-studio-swatch="#FFF3D6" aria-label="Cream #FFF3D6" title="Cream #FFF3D6" aria-pressed="false"><span style="background:#FFF3D6" aria-hidden="true"></span><small>Cream</small></button><button type="button" data-studio-swatch="#FFFFFF" aria-label="White #FFFFFF" title="White #FFFFFF" aria-pressed="false"><span style="background:#FFFFFF" aria-hidden="true"></span><small>White</small></button><button type="button" data-studio-swatch="#64748B" aria-label="Slate #64748B" title="Slate #64748B" aria-pressed="false"><span style="background:#64748B" aria-hidden="true"></span><small>Slate</small></button><button type="button" data-studio-swatch="#1E293B" aria-label="Charcoal #1E293B" title="Charcoal #1E293B" aria-pressed="false"><span style="background:#1E293B" aria-hidden="true"></span><small>Charcoal</small></button><button type="button" data-studio-swatch="#000000" aria-label="Black #000000" title="Black #000000" aria-pressed="false"><span style="background:#000000" aria-hidden="true"></span><small>Black</small></button><button type="button" data-studio-swatch="#92400E" aria-label="Brown #92400E" title="Brown #92400E" aria-pressed="false"><span style="background:#92400E" aria-hidden="true"></span><small>Brown</small></button></div>
+  
+      <label class="studio-hex-field">Hex colour <input id="studioColourHex" type="text" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#126671" aria-describedby="studioColourHexHint"></label>
+      <small id="studioColourHexHint" hidden>Enter six hex digits, such as #126671.</small>
+    </div>
     <div class="studio-customize-footer"><button type="button" id="studioRestoreTheme">Restore theme defaults</button></div>
   </div>
 </details>
