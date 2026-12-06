@@ -287,6 +287,13 @@ test('theme studio stacks the live preview and keeps three columns without horiz
       const palette = workspace.querySelector('#themeStudioPalettes');
       const tiles = [...palette.children].map(tile => tile.getBoundingClientRect());
       const scroll = workspace.closest('#themeStudioScroll');
+      const footer = scroll.parentElement.querySelector('#themeStudioFooter');
+      const footerTop = footer.getBoundingClientRect().top;
+      const scrollBottom = scroll.getBoundingClientRect().bottom;
+      const actions = footer.querySelector('.v5837-studio-actions');
+      scroll.scrollTop = scroll.scrollHeight;
+      const footerStayedPut = footer.getBoundingClientRect().top === footerTop;
+
       return {
         previewBottom: preview.bottom,
         previewWidth: preview.width,
@@ -294,6 +301,9 @@ test('theme studio stacks the live preview and keeps three columns without horiz
         firstTop: tiles[0].top,
         columns: getComputedStyle(palette).gridTemplateColumns.split(' ').length,
         secondRow: tiles[3].top > tiles[0].top && tiles[2].top === tiles[0].top,
+        footerSeparated: footerTop >= scrollBottom && !scroll.contains(footer),
+        footerStayedPut,
+        actionsInFlow: getComputedStyle(actions).position === 'static',
         overflow: scroll.scrollWidth - scroll.clientWidth
       };
     });
@@ -302,6 +312,9 @@ test('theme studio stacks the live preview and keeps three columns without horiz
     expect(geometry.columns).toBe(3);
     expect(geometry.secondRow).toBe(true);
     expect(geometry.overflow).toBeLessThanOrEqual(1);
+    expect(geometry.footerSeparated).toBe(true);
+    expect(geometry.footerStayedPut).toBe(true);
+    expect(geometry.actionsInFlow).toBe(true);
   }
 });
 
