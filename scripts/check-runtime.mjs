@@ -11,7 +11,12 @@ for(const file of [...walk('public'),...walk('api'),...walk('lib'),...walk('netl
 for(const [file,expectedStylesheets] of Object.entries(pages)){
  const bundle=expectedStylesheets[0];
  const html=fs.readFileSync('public/'+file,'utf8');const css=fs.readFileSync('public/'+bundle,'utf8');
- const linked=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css)(?:\?[^"']*)?["'][^>]*>/gi)].map(m=>m[1]).filter(u=>!/^https?:/.test(u));assert.deepEqual(linked,expectedStylesheets,`${file}: unexpected stylesheet order or missing stylesheet`);
+ const linked=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css)(?:\?[^"']*)?["'][^>]*>/gi)].map(m=>m[1]).filter(u=>!/^https?:/.test(u));const route = file === 'index.html' ? 'home' : file === 'owner.html' ? 'owner' : '';
+ const variant = route && `premium-five-themes-${route}.css`;
+ const expected = variant && fs.existsSync(path.join('public',variant))
+   ? expectedStylesheets.map(name => name === 'premium-five-themes.css' ? variant : name)
+   : expectedStylesheets;
+ assert.deepEqual(linked,expected,`${file}: unexpected stylesheet order or missing stylesheet`);
  for(const stylesheet of linked)assert(fs.existsSync(path.join('public',stylesheet)),`${file}: missing stylesheet ${stylesheet}`);
  assert(html.includes('name="viewport"'));assert(html.includes('site-palette-bootstrap.js'));assert(css.includes('prefers-reduced-motion:reduce'));assert(css.includes(':focus-visible'));assert(css.includes('[hidden]{display:none!important}'));
  for(const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)){
