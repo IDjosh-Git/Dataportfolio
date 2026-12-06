@@ -124,6 +124,7 @@ test('featured report follows the homepage project and recovers from a broken sc
   await expect(page.locator('#heroInsightExample')).toBeHidden();
   expect(await page.locator('#heroInsightWorkflow').evaluate(element => element.getBoundingClientRect().right)).toBeLessThanOrEqual(391);
 
+  await page.locator('#heroInsightImageLink').scrollIntoViewIfNeeded();
   await expect(page.locator('#heroInsightImageLink')).toHaveAttribute('href', /gallery\/report-[ab]-second\.png$/, { timeout: 12000 });
 
   const next = projects.find(project => project !== selected);
