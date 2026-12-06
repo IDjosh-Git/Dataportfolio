@@ -282,26 +282,72 @@
   min-inline-size: 0 !important;
   max-inline-size: 100% !important;
 }
-#ownerPaletteMenu #themeStudioScroll .v5837-studio-actions {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  backdrop-filter: none !important;
-  padding-inline: 0 !important;
+
+#ownerPaletteMenu:not([hidden]):has(> #themeStudioFooter) {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+  overflow: hidden !important;
 }
-#ownerPaletteMenu #themeStudioScroll .studio-appearance-help {
-  display: block !important;
-  box-sizing: border-box;
-  inline-size: 100% !important;
-  max-inline-size: none !important;
+#ownerPaletteMenu > #themeStudioScroll { min-block-size: 0 !important; }
+#ownerPaletteMenu > #themeStudioFooter {
+  --studio-glass: var(--admin-surface-raised, #F8FAFD);
+  position: relative;
+  min-inline-size: 0;
+  padding: .65rem .75rem .55rem;
+  margin-block-start: .4rem;
+  border-block-start: 1px solid var(--admin-line, #DDE4EE);
+  border-radius: .7rem;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--studio-glass) 92%, white 8%), var(--studio-glass));
+  color: var(--admin-ink, #17202D);
+  box-shadow: 0 -5px 16px #1018270A;
+}
+html[data-admin-mode="dark"] #ownerPaletteMenu > #themeStudioFooter {
+  --studio-glass: var(--admin-surface-raised, #222D3B);
+}
+@supports (backdrop-filter: blur(12px)) {
+  #ownerPaletteMenu > #themeStudioFooter {
+    background: linear-gradient(150deg,
+      color-mix(in srgb, var(--studio-glass) 94%, transparent),
+      color-mix(in srgb, var(--studio-glass) 98%, transparent));
+    backdrop-filter: blur(12px);
+  }
+}
+#ownerPaletteMenu #themeStudioFooter > .v5837-studio-actions {
+  position: static !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .75rem !important;
+  min-inline-size: 0;
+  margin: 0 !important;
+  padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+#ownerPaletteMenu #themeStudioFooter #studioDraftStatus { overflow-wrap: anywhere; }
+#ownerPaletteMenu #themeStudioFooter > .studio-appearance-help {
+  position: static !important;
+  display: block !important;
+  max-inline-size: none !important;
+  width: 100% !important;
+  margin: .25rem 0 0 !important;
   padding: 0 !important;
-  margin: .35rem 0 .15rem !important;
-  font-size: .78rem !important;
-  line-height: 1.35;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: .77rem !important;
+}
+@media (max-width: 480px) {
+  #ownerPaletteMenu #themeStudioFooter .v5837-studio-action-buttons {
+    display: flex !important;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .35rem;
+  }
 }
 #ownerPaletteMenu #themeStudioScroll .studio-customize-content {
   display: grid;
@@ -479,8 +525,10 @@
     <div class="studio-customize-footer"><button type="button" id="studioRestoreTheme">Restore theme defaults</button></div>
   </div>
 </details>
-        <div class="v5837-studio-actions"><span id="studioDraftStatus" role="status" aria-live="polite">Current published theme</span><div class="v5837-studio-action-buttons"><button type="button" id="studioResetDraft" class="v5837-studio-reset">Reset preview</button><button type="button" id="studioApplyTheme" class="v5837-studio-apply" disabled>Apply Theme</button></div></div><p class="studio-appearance-help">Preview, then select Apply Theme.</p>
         </div>
+        <footer id="themeStudioFooter">
+        <div class="v5837-studio-actions"><span id="studioDraftStatus" role="status" aria-live="polite">Current published theme</span><div class="v5837-studio-action-buttons"><button type="button" id="studioResetDraft" class="v5837-studio-reset">Reset preview</button><button type="button" id="studioApplyTheme" class="v5837-studio-apply" disabled>Apply Theme</button></div></div><p class="studio-appearance-help">Preview, then select Apply Theme.</p>
+        </footer>
 </div>
               </div>
               </div></div>
