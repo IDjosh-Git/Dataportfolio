@@ -26,7 +26,7 @@ test('theme panel offers six palettes and two intentional public default-mode co
   assert.match(html,/id="ownerPaletteMenu"[^>]*role="dialog"/);
   assert.match(html,/class="studio-palette-choice-grid" role="radiogroup"/);
   assert.match(html,/id="studioAppearanceClose"/);
-  assert.match(html,/Preview changes here, then select Apply Theme to publish/);
+  assert.match(html,/Preview, then select Apply Theme\./);
   assert.match(html,/id="studioApplyTheme"/);
   assert.match(palette,/data-site-mode-choice/);
   assert.match(palette,/studioAppearanceClose/);
