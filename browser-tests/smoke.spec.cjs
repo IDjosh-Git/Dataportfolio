@@ -362,3 +362,28 @@ test('theme colour rows apply presets and custom hex to the selected role and mo
   await expect(background.locator('.studio-colour-value')).toHaveText('#123456');
   await expect(editor.locator('#studioApplyTheme')).toBeEnabled();
 });
+
+
+test('sign-in card fits desktop and mobile in light and dark', async ({ page }) => {
+  await page.route('**/owner.html', async route => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    await route.fulfill({ response, body: html });
+  });
+  for (const [width, mode] of [[1200, 'dark'], [360, 'light']]) {
+    await page.setViewportSize({ width, height: 620 });
+    await page.goto('http://127.0.0.1:4173/owner.html');
+    await page.evaluate(mode => Object.assign(document.documentElement.dataset, {
+      theme: mode, adminMode: mode, palette: 'teal', studioStartup: 'ready'
+    }), mode);
+    const card = page.locator('#authPanel');
+    await expect(card.locator('#loginPassword')).toBeVisible();
+    await expect(card.locator('#loginEmail')).toHaveAttribute('readonly', '');
+    expect(await card.locator('.auth-feedback-slot').evaluate(node => node.getBoundingClientRect().height)).toBeGreaterThan(25);
+    await expect(card.locator('.auth-content')).toHaveCSS('background-color', mode === 'dark' ? 'rgb(26, 35, 48)' : 'rgb(255, 255, 255)');
+    if (width < 761) await expect(card.locator('.signin-cover')).toBeHidden();
+    else await expect(card.locator('.auth-brand')).toBeHidden();
+    expect(await card.evaluate(node => node.getBoundingClientRect().right)).toBeLessThanOrEqual(width);
+    await expect(card.locator('#ownerSignIn')).toBeEnabled();
+  }
+});
