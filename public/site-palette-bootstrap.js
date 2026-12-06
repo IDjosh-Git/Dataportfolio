@@ -3,7 +3,7 @@
   // The selected palette belongs to the site, not to a visitor's browser.
   // Run in <head>, before the stylesheets can paint the wrong palette.
   const root = document.documentElement;
-  const valid = new Set(['orange','blue','mint','galactic','monochrome']);
+  const valid = new Set(['orange','blue','mint','galactic','monochrome','teal']);
   const aliases = Object.freeze({wine:'galactic',solara:'mint',agency:'blue',alpine:'blue',midnight:'blue'});
   const normalize = value => valid.has(value) ? value : (aliases[value] || 'orange');
   const appearanceKey = 'idowu-portfolio-published-appearance-v1';
@@ -11,12 +11,13 @@
   const endpoint = `${profileEndpoint}?select=active_palette,site_copy&id=eq.main`;
   const publishableKey = 'sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP';
   const modes = new Set(['light', 'dark']);
-  const tabColors = Object.freeze({
-    orange:{dark:'#0D0D0F',light:'#FFFFFF'},
-    blue:{dark:'#0D0D0F',light:'#FFFFFF'},
-    mint:{dark:'#0D0D0F',light:'#FFFFFF'},
-    galactic:{dark:'#0D0D0F',light:'#FFFFFF'},
-    monochrome:{dark:'#0D0D0F',light:'#FFFFFF'}
+  const presets = Object.freeze({
+    orange: { brand:'#EA713E', primary:'#AE401E', secondary:'#D88256', light:{background:'#FBF7F3',surface:'#FFFFFF',text:'#2A1B17'}, dark:{background:'#171110',surface:'#251B18',text:'#FFF1EA'} },
+    blue: { brand:'#6596EC', primary:'#2957AE', secondary:'#739CE3', light:{background:'#F3F7FD',surface:'#FFFFFF',text:'#142745'}, dark:{background:'#101827',surface:'#1A273C',text:'#EDF4FF'} },
+    mint: { brand:'#52AF89', primary:'#176849', secondary:'#56A989', light:{background:'#F1F8F3',surface:'#FFFFFF',text:'#152F25'}, dark:{background:'#101B17',surface:'#1A2A23',text:'#EAF9F0'} },
+    galactic: { brand:'#AC81DF', primary:'#6941A3', secondary:'#A987D4', light:{background:'#F8F4FB',surface:'#FFFFFF',text:'#2B1C3B'}, dark:{background:'#1A1424',surface:'#2A2036',text:'#F7EFFF'} },
+    monochrome: { brand:'#858A94', primary:'#424854', secondary:'#838A96', light:{background:'#F4F5F7',surface:'#FFFFFF',text:'#1C2028'}, dark:{background:'#141619',surface:'#21252A',text:'#F4F5F7'} },
+    teal: { brand:'#46B2B8', primary:'#126671', secondary:'#56AEB4', light:{background:'#EEF8F8',surface:'#FFFFFF',text:'#142E33'}, dark:{background:'#101C20',surface:'#1A2A30',text:'#E8F8FA'} }
   });
 
   let accent = '';
@@ -104,9 +105,25 @@
       surfaceLink:contrast(primary,surface)>=4.5?primary:ink(surface)
     };
   }
+  function resolveTheme(key, values = {}, mode = 'dark') {
+    const preset = presets[normalize(key)];
+    const modeValues = { ...preset[mode] };
+    // Legacy overrides were shared across both modes.
+    for (const role of ['background', 'surface', 'text']) {
+      if (values[role]) delete modeValues[role];
+    }
+    const resolved = resolvePalette({
+      ...preset,
+      ...values,
+      primary: values.primary || values.brand || preset.primary,
+      [mode]: { ...modeValues, ...values[mode] }
+    }, values.brand || preset.brand, mode);
+    return { ...resolved, requestedText: values[mode]?.text || values.text || preset[mode].text };
+  }
+
   function paintRoles(mode) {
-    const preset = {orange:'#FF6600',blue:'#173B70',mint:'#176B56',galactic:'#7545A0',monochrome:'#777777'};
-    const palette=resolvePalette({...colours,...themeColours[root.dataset.palette]},accent || preset[root.dataset.palette],mode);
+    const key = normalize(root.dataset.palette);
+    const { requestedText, ...palette } = resolveTheme(key, themeColours[key], mode);
     for(const [key,value] of Object.entries(palette)) root.style.setProperty('--resolved-'+key,value);
     return palette;
   }
@@ -116,13 +133,13 @@
     root.dataset.palette = palette;
     setAccent(themeColours[palette]?.brand);
     setColours(themeColours[palette]);
-    if (themeColours[palette]?.light || themeColours[palette]?.dark) root.setAttribute('data-public-colours','');
+    root.setAttribute('data-public-colours','');
     const mode = root.dataset.theme === 'light' ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
     const resolved = paintRoles(mode);
-    if (meta) meta.content = root.hasAttribute('data-public-colours') ? resolved.bg : tabColors[palette][mode];
+    if (meta) meta.content = resolved.bg;
     const icon = document.getElementById('themeFavicon');
-    if (icon && icon.dataset.customLogo !== "true") icon.href = `assets/portfolio-mark-${palette}.svg`;
+    if (icon && icon.dataset.customLogo !== "true") icon.href = `assets/portfolio-mark-${palette === 'teal' ? 'mint' : palette}.svg`;
     window.dispatchEvent(new CustomEvent('portfolio-palette-change', { detail: { palette } }));
     return true;
   }
@@ -196,11 +213,11 @@
       const resolved=paintRoles(mode);
       const meta=document.querySelector('meta[name="theme-color"]');
       if (meta && valid.has(root.dataset.palette)) {
-        meta.content=root.hasAttribute('data-public-colours')?resolved.bg:tabColors[root.dataset.palette][mode];
+        meta.content=resolved.bg;
       }
     })
       .observe(root,{attributes:true,attributeFilter:['data-theme']});
   }
   const ready = refresh();
-  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours}), resolvePalette, setThemeColours, getThemeColours:()=>JSON.parse(JSON.stringify(themeColours))});
+  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours}), resolvePalette, resolveTheme, setThemeColours, getThemeColours:()=>JSON.parse(JSON.stringify(themeColours))});
 })();
