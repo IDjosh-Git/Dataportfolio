@@ -379,7 +379,7 @@ test('sign-in card fits desktop and mobile in light and dark', async ({ page }) 
     const card = page.locator('#authPanel');
     await expect(card.locator('#loginPassword')).toBeVisible();
     await expect(card.locator('#loginEmail')).toHaveAttribute('readonly', '');
-    await expect(card.locator('#authMessage')).toHaveCSS('display', 'block');
+    expect(await card.locator('.auth-feedback-slot').evaluate(node => node.getBoundingClientRect().height)).toBeGreaterThan(25);
     await expect(card.locator('.auth-content')).toHaveCSS('background-color', mode === 'dark' ? 'rgb(26, 35, 48)' : 'rgb(255, 255, 255)');
     if (width < 761) await expect(card.locator('.signin-cover')).toBeHidden();
     else await expect(card.locator('.auth-brand')).toBeHidden();

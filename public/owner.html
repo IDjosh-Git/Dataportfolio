@@ -99,14 +99,14 @@
       font: 650 clamp(2rem, 4vw, 3.3rem)/1 "Space Grotesk", Inter, sans-serif;
       letter-spacing: -.055em;
     }
-    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content {
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-content {
       min-width: 0;
       padding: clamp(24px, 5vw, 48px) !important;
       background: var(--signin-surface) !important;
       color: var(--signin-ink) !important;
     }
-    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content::before,
-    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content-heading::before {
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-content::before,
+    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-content-heading::before {
       content: none !important;
     }
     #authPanel #loginTitle { color: var(--signin-ink) !important; }
@@ -136,16 +136,15 @@
       background: #F28C54 !important;
       color: #23150F !important;
     }
+    #authPanel .auth-feedback-slot { min-block-size: 2.7em; }
     #authPanel #authMessage {
-      display: block !important;
-      min-block-size: 2.7em;
       margin: 0;
       line-height: 1.35;
       overflow-wrap: anywhere;
     }
     #authPanel :is(input,button,a):focus-visible { outline: 2px solid var(--signin-accent); outline-offset: 3px; }
     @media (min-width: 761px) {
-      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-brand { display: none !important; }
+      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-brand { display: none !important; }
     }
     @media (max-width: 760px) {
       html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) > .owner-shell {
@@ -157,10 +156,10 @@
         border-radius: 19px !important;
       }
       #authPanel .signin-cover { display: none !important; }
-      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content {
+      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-content {
         padding: clamp(16px, 5vw, 28px) !important;
       }
-      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-brand {
+      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-brand {
         display: flex !important;
         margin-bottom: .8rem !important;
         padding-bottom: .6rem !important;
@@ -497,7 +496,7 @@ html[data-admin-mode="dark"] #ownerPaletteMenu > #themeStudioFooter {
           <button type="submit" id="ownerSignIn" class="btn btn-primary"><span>Sign in to Studio</span><span aria-hidden="true">↗</span></button>
           <p id="loginFormHelp" class="auth-form-help">Use your existing portfolio owner credentials.</p>
         </form>
-        <p id="authMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="auth-feedback-slot"><p id="authMessage" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p></div>
         <div class="owner-login-note"><span><span class="auth-lock" aria-hidden="true">◇</span> Private owner workspace</span><a href="/" target="_self">View public portfolio <span aria-hidden="true">→</span></a></div>
       </div>
     </section>
