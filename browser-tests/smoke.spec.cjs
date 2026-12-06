@@ -242,11 +242,12 @@ test('published Petrol Teal survives the public theme toggle and reload', async 
   const root = page.locator('html');
   await expect(root).toHaveAttribute('data-palette', 'teal');
   await expect(root).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(238, 248, 248)');
+  await expect(root).toHaveCSS('background-color', 'rgb(238, 248, 248)');
   await page.locator('[data-theme-switch]:visible').first().click();
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await expect(root).toHaveAttribute('data-palette', 'teal');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 28, 32)');
+  await expect(root).toHaveCSS('background-color', 'rgb(16, 28, 32)');
+  await expect(root).toHaveCSS('--resolved-primary', '#69D4D3');
   await expect(page.locator('#themeFavicon')).toHaveAttribute('href', /portfolio-mark-teal/);
   await page.reload();
   await expect(root).toHaveAttribute('data-theme', 'dark');
