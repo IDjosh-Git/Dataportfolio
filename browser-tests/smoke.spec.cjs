@@ -232,3 +232,24 @@ test('profile tool cards size to their content and fill the last row', async ({ 
   expect(chips.width).toBeGreaterThan(card.width * .8);
   expect(card.x + card.width).toBeLessThanOrEqual(361);
 });
+
+
+test('published Petrol Teal survives the public theme toggle and reload', async ({ page }) => {
+  await page.route('**/rest/v1/portfolio_profile?**', route => route.fulfill({ json: [{
+    active_palette: 'teal', site_copy: { 'appearance.mode': 'light' }
+  }] }));
+  await page.goto('http://127.0.0.1:4173/');
+  const root = page.locator('html');
+  await expect(root).toHaveAttribute('data-palette', 'teal');
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await expect(root).toHaveCSS('background-color', 'rgb(238, 248, 248)');
+  await page.locator('[data-theme-switch]:visible').first().click();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await expect(root).toHaveAttribute('data-palette', 'teal');
+  await expect(root).toHaveCSS('background-color', 'rgb(16, 28, 32)');
+  await expect(root).toHaveCSS('--resolved-primary', '#69D4D3');
+  await expect(page.locator('#themeFavicon')).toHaveAttribute('href', /portfolio-mark-teal/);
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await expect(root).toHaveAttribute('data-palette', 'teal');
+});
