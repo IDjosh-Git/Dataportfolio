@@ -254,3 +254,53 @@ test('published Petrol Teal survives the public theme toggle and reload', async 
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await expect(root).toHaveAttribute('data-palette', 'teal');
 });
+
+
+test('theme studio stacks the live preview and keeps three columns without horizontal scrolling', async ({ page }) => {
+  // Render the shipped panel in a layout fixture. The admin session is not needed.
+  await page.route('**/owner.html', async route => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    await route.fulfill({ response, body: html });
+  });
+  for (const width of [1200, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('http://127.0.0.1:4173/owner.html');
+    await page.evaluate(width => {
+      const root = document.documentElement;
+      root.dataset.palette = 'teal';
+      root.dataset.theme = 'light';
+      root.dataset.adminMode = 'light';
+      root.dataset.studioStartup = 'ready';
+      const panel = document.querySelector('#ownerPaletteMenu');
+      const host = document.createElement('div');
+      host.id = width < 700 ? 'studioAppearancePortal' : 'adminPanel';
+      document.querySelector('#adminPanel').id = 'fixture-original-admin';
+      document.body.replaceChildren(host);
+      host.append(panel);
+      panel.hidden = false;
+      panel.style.setProperty('position', 'relative', 'important');
+      panel.style.setProperty('width', Math.min(width - 20, 760) + 'px', 'important');
+    }, width);
+    const geometry = await page.locator('#themeStudioWorkspace').evaluate(workspace => {
+      const preview = workspace.querySelector('.v55-theme-preview').getBoundingClientRect();
+      const palette = workspace.querySelector('#themeStudioPalettes');
+      const tiles = [...palette.children].map(tile => tile.getBoundingClientRect());
+      const scroll = workspace.closest('#themeStudioScroll');
+      return {
+        previewBottom: preview.bottom,
+        previewWidth: preview.width,
+        workspaceWidth: workspace.clientWidth,
+        firstTop: tiles[0].top,
+        columns: getComputedStyle(palette).gridTemplateColumns.split(' ').length,
+        secondRow: tiles[3].top > tiles[0].top && tiles[2].top === tiles[0].top,
+        overflow: scroll.scrollWidth - scroll.clientWidth
+      };
+    });
+    expect(geometry.previewBottom).toBeLessThan(geometry.firstTop);
+    expect(geometry.previewWidth).toBeCloseTo(geometry.workspaceWidth, 0);
+    expect(geometry.columns).toBe(3);
+    expect(geometry.secondRow).toBe(true);
+    expect(geometry.overflow).toBeLessThanOrEqual(1);
+  }
+});
