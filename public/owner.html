@@ -28,10 +28,28 @@
 <link rel="stylesheet" href="premium-five-themes.css?v=grouped-tool-skills-theme-youtube-20261204" data-premium-five-themes>
   <style>
     html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) {
-      background: var(--v24-auth-bg) !important;
+      --signin-base: #10151E;
+      --signin-surface: #1A2330;
+      --signin-field: #141D29;
+      --signin-ink: #F3F6FA;
+      --signin-muted: #BAC7D7;
+      --signin-line: #45546A;
+      --signin-accent: #FFA269;
+      background: radial-gradient(ellipse at 24% 4%, #242631, transparent 54%), var(--signin-base) !important;
+      overflow-y: auto !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)):is([data-admin-mode="light"], [data-theme="light"]:not([data-admin-mode])) {
+      --signin-base: #F1F4F8;
+      --signin-surface: #FFFFFF;
+      --signin-field: #F5F7FA;
+      --signin-ink: #172434;
+      --signin-muted: #495C72;
+      --signin-line: #BAC7D7;
+      --signin-accent: #993C17;
+      background: radial-gradient(ellipse at 24% 4%, #F7ECE5, transparent 54%), var(--signin-base) !important;
     }
     html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) > .owner-shell {
-      width: min(100% - 40px, 1080px) !important;
+      width: min(100% - 40px, 880px) !important;
       max-width: none !important;
       min-height: 100svh !important;
       padding: clamp(16px, 4vh, 48px) 0 !important;
@@ -39,46 +57,32 @@
     }
     html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel.auth-panel:not(.hidden) {
       display: grid !important;
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+      grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr) !important;
       width: 100% !important;
       max-width: none !important;
+      min-height: 0 !important;
       margin: 0 !important;
-      border-radius: 28px !important;
-      background: var(--v24-auth-surface) !important;
-      box-shadow: 0 26px 80px rgb(0 0 0 / .18) !important;
+      overflow: hidden;
+      border: 1px solid var(--signin-line) !important;
+      border-radius: 25px !important;
+      background: color-mix(in srgb, var(--signin-surface) 96%, transparent) !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 22px 65px #060d192E !important;
     }
     #authPanel .signin-cover {
       position: relative;
-      display: grid;
-      align-items: end;
-      isolation: isolate;
-      overflow: hidden;
-      padding: clamp(30px, 5vw, 62px);
-      background: radial-gradient(ellipse at 70% 16%, #69351f, transparent 68%), #18171a;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1.15rem;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      background: radial-gradient(ellipse at 95% 0%, #523522, transparent 74%), #17212F;
       color: #fff;
     }
-    #authPanel .signin-cover::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background-image: linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px);
-      background-size: 40px 40px;
-      mask-image: linear-gradient(#000 10%, transparent 90%);
-    }
     #authPanel .signin-cover-mark {
-      position: absolute;
-      left: 50%;
-      top: 40%;
-      width: min(62%, 260px);
+      width: clamp(52px, 7vw, 76px);
       aspect-ratio: 1;
-      transform: translate(-50%, -50%) rotate(-8deg);
-      padding: 17%;
-      box-sizing: content-box;
-      max-width: 145px;
-      border: 1px solid #ffffff33;
-      border-radius: 28%;
-      background: radial-gradient(circle, #ff84201c, transparent 72%);
     }
     #authPanel .signin-cover-mark img,
     #authPanel .owner-login-mark > [data-brand-logo] {
@@ -90,41 +94,76 @@
     #authPanel .signin-cover-mark.has-custom-logo > [data-brand-fallback],
     #authPanel .owner-login-mark > img[hidden] { display: none !important; }
     #authPanel .signin-cover-title {
-      position: relative;
       margin: 0;
       color: #fff;
-      font: 650 clamp(2.6rem, 5vw, 4.4rem)/.96 "Space Grotesk", Inter, sans-serif;
-      letter-spacing: -.065em;
+      font: 650 clamp(2rem, 4vw, 3.3rem)/1 "Space Grotesk", Inter, sans-serif;
+      letter-spacing: -.055em;
     }
     html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content {
       min-width: 0;
-      padding: clamp(30px, 5vw, 62px) !important;
-      background: var(--v24-auth-surface) !important;
+      padding: clamp(24px, 5vw, 48px) !important;
+      background: var(--signin-surface) !important;
+      color: var(--signin-ink) !important;
     }
     html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content::before,
     html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content-heading::before {
       content: none !important;
     }
-    html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-brand {
-      margin-bottom: clamp(20px, 4vh, 34px) !important;
-      padding-bottom: 16px !important;
+    #authPanel #loginTitle { color: var(--signin-ink) !important; }
+    #authPanel :is(.auth-content-heading p,.auth-form-help,.owner-login-note,#authMessage) {
+      color: var(--signin-muted) !important;
     }
+    #authPanel #authMessage[data-error="true"] { color: var(--signin-accent) !important; }
     #authPanel .auth-password-heading { flex-wrap: wrap; gap: 2px 10px; }
-    #authPanel .auth-field-wrap input { min-width: 0; font-size: 16px !important; }
-    #authPanel :is(#togglePassword,#requestPasswordReset) { min-height: 44px; }
-    #authPanel #authMessage { overflow-wrap: anywhere; }
-    #authPanel #authMessage:empty { display: none; }
+    #authPanel #loginForm .auth-field-wrap {
+      min-width: 0;
+      border-color: var(--signin-line) !important;
+      background: var(--signin-field) !important;
+      color: var(--signin-ink) !important;
+    }
+    #authPanel #loginForm :is(#loginEmail,#loginPassword) {
+      width: 100%;
+      min-width: 0;
+      font-size: 16px !important;
+      background: transparent !important;
+      color: var(--signin-ink) !important;
+    }
+    #authPanel #loginEmail { text-overflow: ellipsis; }
+    #authPanel #loginPassword::placeholder { color: var(--signin-muted); }
+    #authPanel :is(#togglePassword,#requestPasswordReset) { min-height: 44px; color: var(--signin-accent) !important; }
+    #authPanel #loginForm #ownerSignIn {
+      min-height: 48px;
+      background: #F28C54 !important;
+      color: #23150F !important;
+    }
+    #authPanel #authMessage {
+      display: block !important;
+      min-block-size: 2.7em;
+      margin: 0;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    #authPanel :is(input,button,a):focus-visible { outline: 2px solid var(--signin-accent); outline-offset: 3px; }
+    @media (min-width: 761px) {
+      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-brand { display: none !important; }
+    }
     @media (max-width: 760px) {
       html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden)) > .owner-shell {
         width: min(100% - 24px, 520px) !important;
+        padding-block: 12px !important;
       }
       html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel.auth-panel:not(.hidden) {
         grid-template-columns: minmax(0, 1fr) !important;
-        border-radius: 22px !important;
+        border-radius: 19px !important;
       }
-      #authPanel .signin-cover { display: none; }
+      #authPanel .signin-cover { display: none !important; }
       html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-content {
-        padding: clamp(16px, 5vw, 34px) !important;
+        padding: clamp(16px, 5vw, 28px) !important;
+      }
+      html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel .auth-brand {
+        display: flex !important;
+        margin-bottom: .8rem !important;
+        padding-bottom: .6rem !important;
       }
     }
     /* Keep glyphs aligned when sidebar labels wrap or a tab is selected. */
@@ -448,10 +487,10 @@ html[data-admin-mode="dark"] #ownerPaletteMenu > #themeStudioFooter {
         </div>
         <div class="auth-content-heading">
           <h1 id="loginTitle">Sign in<span class="auth-title-period">.</span></h1>
-          <p>Manage your portfolio, review drafts, and update your published work.</p>
+          <p>Manage your portfolio and published work.</p>
         </div>
         <form id="loginForm" class="owner-form compact-form" aria-describedby="loginFormHelp">
-          <label for="loginEmail"><span>Email address</span></label>
+          <label for="loginEmail"><span>Owner account</span></label>
           <div class="auth-field-wrap"><span class="auth-field-icon" aria-hidden="true">@</span><input id="loginEmail" name="email" type="email" value="esoterikjoshua@gmail.com" autocomplete="username" autocapitalize="none" spellcheck="false" readonly aria-label="Studio owner email address" /></div>
           <div class="auth-password-heading"><label for="loginPassword">Password</label><button type="button" class="owner-forgot" id="requestPasswordReset">Forgot password?</button></div>
           <span class="password-field auth-field-wrap"><span class="auth-field-icon" aria-hidden="true">◇</span><input id="loginPassword" name="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Enter your password" /><button type="button" id="togglePassword" class="password-toggle" aria-controls="loginPassword" aria-pressed="false" aria-label="Show password">Show</button></span>
