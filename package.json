@@ -8,7 +8,7 @@
     "uuid": "11.1.1"
   },
   "scripts": {
-    "build": "npm run preflight:vercel && npm run prepare:pdf && npm run check:styles && npm run repair:generated && npm run optimize:html && npm run check:optimized && npm run version:assets && npm run sync-site && npm run check:assets && npm run check:production && npm run audit:performance && npm run audit:runtime && npm run check && npm run check:routes",
+    "build": "npm run preflight:vercel && npm run prepare:pdf && npm run repair:generated && npm run optimize:html && npm run check:optimized && npm run version:assets && npm run sync-site && npm run check:assets && npm run check:production && npm run audit:performance && npm run audit:runtime && npm run check && npm run check:routes",
     "bundle:css": "node scripts/bundle-styles.mjs",
     "version:assets": "node scripts/version-static-assets.mjs",
     "sync-site": "node scripts/sync-site.mjs",

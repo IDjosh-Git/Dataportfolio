@@ -1323,7 +1323,9 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           if (previews.length < 2) return;
           heroInsightTimer = setTimeout(() => {
             if (heroInsightRequest !== request) return;
-            if (reducedMotion.matches || document.hidden || link.matches(':hover, :focus-within')) {
+            const bounds = link.getBoundingClientRect();
+            if (reducedMotion.matches || document.hidden || bounds.bottom <= 0 || bounds.top >= window.innerHeight ||
+                link.matches(':hover, :focus-within')) {
               schedulePreview(index);
               return;
             }
