@@ -1,0 +1,25 @@
+/* V58.31 — Paint the entire private Studio canvas, not only its content panel.
+   The root canvas is visible beneath short pages, during scrolling, and around
+   the fixed navigation rail. Scope to the private owner page only. */
+html.owner-admin-page[data-admin-mode="dark"] {
+  background-color: #0f172a !important;
+  color-scheme: dark;
+}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body {
+  min-height: 100dvh;
+  background: #0f172a !important;
+  background-image: none !important;
+}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body > .owner-shell {
+  min-height: 100dvh;
+  background-color: #0f172a !important;
+}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body #adminPanel#adminPanel.admin-redesign:not(.hidden) {
+  min-height: 100dvh;
+  background-color: #0f172a !important;
+}
+/* Make the light-mode canvas equally deterministic after switching back. */
+html.owner-admin-page[data-admin-mode="light"] {background-color:#f6f8fc !important;color-scheme:light;}
+html.owner-admin-page[data-admin-mode="light"] body.owner-body {min-height:100dvh;background:#f6f8fc !important;background-image:none !important;}
+html.owner-admin-page[data-admin-mode="light"] body.owner-body > .owner-shell {min-height:100dvh;background-color:#f6f8fc !important;}
+html.owner-admin-page[data-admin-mode="light"] body.owner-body #adminPanel#adminPanel.admin-redesign:not(.hidden) {min-height:100dvh;background-color:#f6f8fc !important;}

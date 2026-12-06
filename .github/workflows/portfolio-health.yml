@@ -1,0 +1,28 @@
+name: Portfolio live health monitor
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check live portfolio (configure PORTFOLIO_HEALTH_URL repository variable)
+        env:
+          PORTFOLIO_HEALTH_URL: ${{ vars.PORTFOLIO_HEALTH_URL }}
+        run: node scripts/check-deployed-health.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-health-report
+          path: reports/deployed-health.json
+          if-no-files-found: ignore

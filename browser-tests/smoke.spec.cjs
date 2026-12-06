@@ -1,0 +1,234 @@
+const { test, expect } = require('@playwright/test');
+const pages = ['/', '/projects.html', '/certifications.html', '/profile.html', '/contact.html', '/owner.html'];
+for (const route of pages) {
+  test(`mobile and desktop smoke ${route}`, async ({ browser }) => {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
+      const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      const localErrors = [];
+      page.on('pageerror', error => { if (!/network|fetch|supabase|unauthorized|authentication/i.test(error.message)) localErrors.push(error.message); });
+      const response = await page.goto(`http://127.0.0.1:4173${route}`, { waitUntil: 'domcontentloaded' });
+      expect(response.status()).toBeLessThan(400);
+      await expect(page.locator('body')).toBeVisible();
+      expect(await page.title()).not.toBe('');
+      // Only validate layout when all page-specific boot scripts have had a chance to run.
+      await page.waitForTimeout(700);
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBeLessThanOrEqual(viewport.width + 8);
+      expect(localErrors, `Unexpected browser exceptions at ${route}`).toEqual([]);
+      await context.close();
+    }
+  });
+}
+
+test('analytics hero and light-mode action contrast', async ({ browser }) => {
+  for (const width of [390, 1366]) {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
+    try {
+      const page = await context.newPage();
+      await page.route('**/rest/v1/portfolio_projects?**', route => route.fulfill({ json: [] }));
+      await page.goto('http://127.0.0.1:4173/');
+      const hero = page.getByRole('img', { name: /illustrative analytics workflow/i });
+      await expect(hero).toBeVisible();
+      const stages = hero.locator('.insight-stage');
+      await expect(stages).toHaveCount(2);
+      const [source, model, dashboard] = await Promise.all([
+        stages.nth(0).boundingBox(),
+        stages.nth(1).boundingBox(),
+        hero.locator('.insight-dashboard').boundingBox(),
+      ]);
+      expect(dashboard.width).toBeGreaterThan(source.width);
+      expect(dashboard.x + dashboard.width).toBeLessThanOrEqual(width + 1);
+      if (width === 390) expect(model.y).toBeGreaterThan(source.y);
+      else expect(model.x).toBeGreaterThan(source.x);
+      await expect(hero.locator('.insight-connector--model')).toHaveCSS('position', 'relative');
+      expect(await hero.locator('.insight-connector--model').evaluate(el =>
+        getComputedStyle(el, '::after').animationName
+      )).toBe('none');
+
+      for (const route of ['/', '/contact.html']) {
+        if (route !== '/') await page.goto('http://127.0.0.1:4173' + route);
+        await page.evaluate(() => {
+          document.documentElement.dataset.theme = 'light';
+        });
+        const selectors = route === '/'
+          ? ['.nav-contact', '.mobile-panel-footer > a']
+          : ['#contactSubmit', '.v47-contact-option[data-profile-link="email"]', '.contact-fallback a'];
+        for (const selector of selectors) {
+          await expect(page.locator(selector)).toHaveCSS('color', 'rgb(255, 255, 255)');
+          await expect(page.locator(selector)).toHaveCSS('background-color', 'rgb(52, 38, 50)');
+        }
+      }
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test('analytics motion loops automatically', async ({ browser }) => {
+  for (const width of [390, 1366]) {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
+    try {
+      const page = await context.newPage();
+      await page.route('**/rest/v1/portfolio_projects?**', route => route.fulfill({ json: [] }));
+      await page.goto('http://127.0.0.1:4173/');
+      const endpoint = page.locator('.insight-chart-point--end');
+      const connector = page.locator('.insight-connector--model');
+      await expect(endpoint).toHaveCSS('animation-iteration-count', 'infinite');
+      await expect(page.locator('.insight-float-label')).toHaveText(['Raw Data', 'Data Model', 'Dashboard']);
+      await expect(page.locator('[data-insight-count]')).toHaveText(['$128k', '24.6%']);
+      expect(await page.locator('.insight-dashboard').evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('insight-border-travel');
+      await expect(page.locator('.insight-chart-trace')).toHaveCSS('animation-iteration-count', 'infinite');
+      expect(await page.locator('.insight-workflow').evaluate(el => getComputedStyle(el, '::after').animationDuration)).toBe('6s');
+      expect(await connector.evaluate(el => getComputedStyle(el, '::after').animationIterationCount)).toBe('infinite');
+      await expect(endpoint).toHaveCSS('animation-play-state', 'running');
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test('featured report follows the homepage project and recovers from a broken screenshot', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let copy = { 'homepage.featuredProjectId': '__weekly__' };
+  const projects = [
+    {
+      id: 'demo-a', title: 'Fleet report', is_published: true,
+      media_gallery: ['gallery/missing-a.png', 'gallery/report-a.png', 'gallery/report-a-second.png'],
+      case_study: { data_sources: 'Rental records.', approach: 'Trips by vehicle.', objectives: 'Which vehicles need attention?' }
+    },
+    {
+      id: 'demo-b', title: 'Sales report', is_published: true,
+      media_gallery: ['gallery/missing-b.png', 'gallery/report-b.png', 'gallery/report-b-second.png'],
+      case_study: { data_sources: 'Sales records.', approach: 'Orders by region.', objectives: 'Where did sales change?' }
+    },
+  ];
+  await page.route('**/rest/v1/portfolio_projects?**', route => route.fulfill({ json: projects }));
+  await page.route('**/rest/v1/portfolio_profile?**', route => route.fulfill({ json: [{ site_copy: copy }] }));
+  await page.route('**/gallery/missing-*.png', route => route.fulfill({ status: 404 }));
+  await page.route('**/gallery/report-*.png', route => route.fulfill({
+    contentType: 'image/png',
+    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3uoAAAAASUVORK5CYII=', 'base64'),
+  }));
+  await page.goto('http://127.0.0.1:4173/');
+  await expect(page.locator('#heroInsightReportTitle')).toHaveText(/Fleet report|Sales report/);
+  await expect(page.locator('#heroInsightWorkflow')).not.toContainText('featured report');
+  const current = await page.locator('#heroInsightReportTitle').textContent();
+  const selected = projects.find(project => project.title === current);
+  expect(selected).toBeDefined();
+  await expect(page.locator('#featuredProjectCard [data-featured="title"]').first()).toHaveText(selected.title);
+  await expect(page.locator('#heroInsightWorkflow .insight-float-label')).toHaveText(['Raw Data', 'Data Model', 'Dashboard']);
+  await expect(page.locator('#heroInsightWorkflow')).not.toContainText(selected.case_study.objectives);
+  await expect(page.locator('#heroInsightWorkflow')).not.toContainText(selected.case_study.data_sources);
+  await expect(page.locator('#heroInsightImageLink')).toHaveAttribute('href', /gallery\/report-[ab]\.png$/);
+  await expect(page.locator('#heroInsightExample')).toBeHidden();
+  expect(await page.locator('#heroInsightWorkflow').evaluate(element => element.getBoundingClientRect().right)).toBeLessThanOrEqual(391);
+
+  await expect(page.locator('#heroInsightImageLink')).toHaveAttribute('href', /gallery\/report-[ab]-second\.png$/, { timeout: 12000 });
+
+  const next = projects.find(project => project !== selected);
+  copy = { 'homepage.featuredProjectId': next.id };
+  await page.reload();
+  await expect(page.locator('#heroInsightReportTitle')).toHaveText(next.title);
+  await expect(page.locator('#heroInsightCaseStudy')).toHaveAttribute('href', 'case-study.html?id=' + next.id);
+});
+
+test('portfolio stats stay aligned on narrow screens', async ({ page }) => {
+  for (const width of [320, 390, 667]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('http://127.0.0.1:4173/');
+    const strip = page.getByRole('list', { name: 'Portfolio quick statistics' });
+    const rows = strip.getByRole('listitem');
+    await expect(rows).toHaveCount(3);
+    const layout = await rows.evaluateAll(items => items.map(item => {
+      const row = item.getBoundingClientRect();
+      const copy = item.querySelector('.hero-stat-copy').getBoundingClientRect();
+      const value = item.querySelector('[data-home-stat-value]').getBoundingClientRect();
+      return { top: row.top, left: row.left, right: row.right, copyLeft: copy.left, copyRight: copy.right, valueRight: value.right };
+    }));
+    for (const [index, row] of layout.entries()) {
+      expect(row.left).toBeCloseTo(layout[0].left);
+      expect(row.copyLeft).toBeGreaterThan(row.valueRight);
+      expect(row.copyRight).toBeLessThan(row.right);
+      expect(row.right).toBeLessThanOrEqual(width);
+      if (index > 0) expect(row.top).toBeGreaterThan(layout[index - 1].top);
+    }
+    await expect(strip.getByRole('link', { name: /Browse projects/ })).toHaveAttribute('href', '/projects.html');
+    await expect(strip.getByRole('link', { name: /View industries/ })).toHaveAttribute('href', '/profile.html#industry-experience');
+  }
+});
+
+test('project gallery curates, sorts, and searches one set of cards', async ({ page }) => {
+  const projects = [
+    ['5776436b-88a0-4c5a-a85b-b2e306d391dd', 'Fleet sample', 'dashboard', '2026-01-01'],
+    ['5460cdee-ef9e-44f2-9903-93f31f3551ee', 'Hospital sample', 'dashboard', '2026-01-02'],
+    ['30252fc8-9b3a-4329-a8ea-7cee72fb105f', 'Coffee sample', 'dashboard', '2026-01-03'],
+    ['86aa3a68-34d0-4237-bdc8-6a3df4220050', 'Analysis sample', 'analysis', '2026-01-04'],
+  ].map(([id, title, category, created_at]) => ({
+    id, title, category, created_at, is_published: true,
+    summary: title + ' summary', tools: ['Power BI', 'Excel', 'DAX', 'SQL'],
+  }));
+  await page.route(/\/rest\/v1\/portfolio_projects\?/, route => route.fulfill({ json: projects }));
+  await page.goto('http://127.0.0.1:4173/projects.html');
+  const cards = page.locator('#publicProjectsGrid .project');
+  const titles = cards.locator('h3');
+  const sort = page.getByLabel('Sort', { exact: true });
+  await expect(titles).toHaveText(['Fleet sample', 'Hospital sample', 'Coffee sample', 'Analysis sample']);
+  await expect(cards.first().locator('.project-tech-pill')).toHaveCount(3);
+  await sort.selectOption('newest');
+  await expect(titles).toHaveText(['Analysis sample', 'Coffee sample', 'Hospital sample', 'Fleet sample']);
+  await sort.selectOption('title');
+  await expect(titles).toHaveText(['Analysis sample', 'Coffee sample', 'Fleet sample', 'Hospital sample']);
+  await page.getByRole('searchbox', { name: 'Search portfolio projects' }).fill('SQL');
+  await expect(page.locator('#publicProjectsGrid .project:visible')).toHaveCount(4);
+  await page.getByRole('searchbox', { name: 'Search portfolio projects' }).fill('hospital');
+  await expect(page.locator('#publicProjectsGrid .project:visible h3')).toHaveText(['Hospital sample']);
+  await expect(cards).toHaveCount(4);
+});
+
+test('homepage places the featured report and copy in distinct desktop columns', async ({ page }) => {
+  await page.route(/\/rest\/v1\/portfolio_projects\?/, route => route.fulfill({ json: [{
+    id: '5776436b-88a0-4c5a-a85b-b2e306d391dd', title: 'Featured report', category: 'dashboard',
+    summary: 'Example report summary', is_published: true
+  }] }));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('http://127.0.0.1:4173/');
+  const card = page.locator('#featuredProjectCard');
+  await expect(card).toBeVisible();
+  const cover = card.locator(':scope > .featured-project-cover');
+  const copy = card.locator(':scope > .featured-project-content');
+  const desktop = await Promise.all([cover.boundingBox(), copy.boundingBox()]);
+  expect(desktop[1].x).toBeGreaterThan(desktop[0].x);
+  expect(desktop[0].x + desktop[0].width).toBeLessThanOrEqual(desktop[1].x + 1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobile = await Promise.all([cover.boundingBox(), copy.boundingBox()]);
+  expect(mobile[1].y).toBeGreaterThan(mobile[0].y);
+  expect(mobile[1].x).toBeCloseTo(mobile[0].x);
+});
+
+
+test('profile tool cards size to their content and fill the last row', async ({ page }) => {
+  await page.route('**/rest/v1/portfolio_profile?**', route => route.fulfill({ json: [{
+    skills: ['Power BI', 'Excel', 'SQL', 'Claude', 'Dashboard design'],
+    skill_metadata: {
+      'Power BI': { related_skills: Array.from({ length: 15 }, (_, index) => 'Reporting workflow ' + index) },
+      'Dashboard design': { kind: 'capability' }
+    }
+  }] }));
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('http://127.0.0.1:4173/profile.html');
+  const cards = page.locator('#publicTechnicalTools > button');
+  await expect(cards).toHaveCount(4);
+  const [tall, short, last] = await Promise.all([0, 1, 3].map(index => cards.nth(index).boundingBox()));
+  expect(tall.height).toBeGreaterThan(short.height);
+  expect(last.width).toBeGreaterThan(tall.width * 2);
+  const capabilities = await page.locator('.v50-capability-section').boundingBox();
+  expect(capabilities.y - (last.y + last.height)).toBeGreaterThan(40);
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  const card = await cards.first().boundingBox();
+  const chips = await cards.first().locator('.v50-related-skill-chips').boundingBox();
+  expect(chips.width).toBeGreaterThan(card.width * .8);
+  expect(card.x + card.width).toBeLessThanOrEqual(361);
+});

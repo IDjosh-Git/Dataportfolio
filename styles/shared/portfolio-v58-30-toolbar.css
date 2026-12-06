@@ -1,0 +1,71 @@
+/* V58.30: compact four-control admin toolbar. Preserve existing IDs, event handlers,
+   Theme Studio dialog, admin mode and Supabase sign-out behavior. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-top-actions.admin-toolbar-v5830 {
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex-wrap:wrap!important;gap:9px!important;min-width:0!important;max-width:100%!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-appearance-editor {
+  display:flex!important;align-items:center!important;min-width:0!important;max-width:none!important;
+  width:auto!important;padding:0!important;margin:0!important;border:0!important;
+  background:transparent!important;background-image:none!important;box-shadow:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 :is(.admin-appearance-controls,.palette-picker,#adminAppearanceSlot) {
+  display:flex;align-items:center;min-width:0!important;width:auto!important;max-width:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-appearance-description {display:none!important;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 :is(.admin-mode-icon,.palette-toggle,.admin-view-site,.admin-sign-out) {
+  box-sizing:border-box;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;height:42px!important;min-height:42px!important;max-height:42px!important;
+  padding:0 13px!important;margin:0!important;border:1px solid var(--admin-line,#334155)!important;
+  border-radius:11px!important;background:var(--admin-surface-raised,#1e293b)!important;
+  color:var(--admin-ink,#f8fafc)!important;box-shadow:none!important;
+  font:650 12px/1.2 inherit;text-decoration:none!important;white-space:nowrap!important;
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-mode-icon {
+  flex:0 0 42px!important;width:42px!important;min-width:42px!important;padding:0!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .palette-toggle {
+  min-width:135px!important;width:auto!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-view-site {
+  background:var(--ad-accent,#5143bd)!important;color:var(--ad-on-accent,#fff)!important;border-color:var(--ad-accent,#5143bd)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-view-site:hover {
+  background:#493bb6!important;border-color:#493bb6!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-sign-out {
+  color:var(--admin-muted,#cbd5e1)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 :is(.admin-mode-icon,.palette-toggle,.admin-sign-out):hover {
+  border-color:#7b70e8!important;background:var(--admin-surface,#253047)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 :is(button,a):focus-visible {
+  outline:3px solid #a99fff!important;outline-offset:3px!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-appearance-status:empty {display:none!important;}
+/* Preserve the Theme Studio popup: only the trigger is compacted. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .palette-menu {
+  width:min(440px,calc(100vw - 24px));max-height:min(78vh,740px);overflow-y:auto;
+}
+@media(max-width:900px) {
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 {
+    justify-content:flex-start!important;width:100%!important;flex:1 1 100%!important;
+  }
+}
+@media(max-width:540px) {
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 {
+    display:flex!important;flex-wrap:wrap!important;gap:7px!important;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .palette-toggle {
+    min-width:0!important;width:auto!important;padding:0 10px!important;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-view-site {padding:0 10px!important;}
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-sign-out {
+    flex:0 0 42px!important;min-width:42px!important;width:42px!important;padding:0!important;
+  }
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-sign-out-label {display:none!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 :is(button,a){transition:none!important;}
+}

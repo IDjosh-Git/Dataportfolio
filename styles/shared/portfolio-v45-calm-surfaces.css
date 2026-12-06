@@ -1,0 +1,183 @@
+/*
+ * V45 · Calm backgrounds and soft-border design system.
+ * All colours resolve through the selected palette's existing semantic tokens.
+ * Public, Studio and secondary routes share the treatment, without replacing
+ * content, functional form outlines or the V34 project hover interaction.
+ */
+html[data-palette][data-theme] body:not(.owner-body) {
+  --v45-page: var(--site-bg);
+  --v45-soft-rule: color-mix(in srgb, var(--site-line) 72%, transparent);
+  --v45-soft-frame: color-mix(in srgb, var(--site-line-strong) 50%, transparent);
+  --v45-quiet-surface: color-mix(in srgb, var(--site-panel) 35%, var(--site-bg));
+  --v45-card-shadow: 0 5px 24px rgb(var(--site-shadow-rgb) / .045);
+  background: var(--v45-page) !important;
+  background-image: none !important;
+}
+/* Never paint the old fixed grid, blurred orbit layers or scattered dots.
+   These nodes are left in the DOM for compatibility with the motion controls. */
+html[data-palette][data-theme] body:not(.owner-body) :is(.top-bg, .bg-grid, .hero-ambient, .ambient-glow) {
+  display:none !important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #home .home-kinetic-scene,
+html[data-palette][data-theme] body:not(.owner-body) main .projects-zone::before,
+html[data-palette][data-theme] body:not(.owner-body) main #about.about-editorial::before,
+html[data-palette][data-theme] body:not(.owner-body) footer.public-footer::after {
+  content:none !important;
+  display:none !important;
+  background:none !important;
+}
+/* An intentionally static, very light hero tint retains the site's visual identity. */
+html[data-palette][data-theme] body:not(.owner-body) main #home.hero {
+  background: radial-gradient(ellipse 60% 67% at 96% 17%,
+    color-mix(in srgb, var(--site-accent) 7%, transparent), transparent 75%),
+    linear-gradient(180deg, var(--site-bg), var(--site-bg)) !important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #home.hero::before,
+html[data-palette][data-theme] body:not(.owner-body) main #home.hero::after {
+  content:none !important;
+  background:none !important;
+}
+/* Calm editorial rhythm: no repeat grid or fixed gradients behind content. */
+html[data-palette][data-theme] body:not(.owner-body) main :is(
+  .featured-work, .projects-zone, .portfolio-offer, .about-editorial,
+  .youtube-section, .ai-section, #contact, .quick-strip
+) {
+  background:transparent !important;
+  background-image:none !important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main :is(
+  .projects-zone, .youtube-section, .ai-section
+) {
+  background-color: var(--v45-quiet-surface) !important;
+}
+/* Just one quiet separation at the footer; no vertical grid overlay. */
+html[data-palette][data-theme] body:not(.owner-body) footer.public-footer {
+  background: linear-gradient(180deg, var(--site-bg), var(--site-bg-2)) !important;
+  border-top:1px solid var(--v45-soft-rule) !important;
+  box-shadow:none !important;
+}
+/* Contact banner stays a gentle brand moment instead of a high-contrast box. */
+html[data-palette][data-theme] body:not(.owner-body) footer.public-footer .footer-contact-band {
+  background: linear-gradient(130deg,
+    color-mix(in srgb,var(--site-accent) 5%,var(--site-panel)),
+    var(--site-panel-2)) !important;
+  border:1px solid var(--v45-soft-frame) !important;
+  box-shadow:0 10px 32px rgb(var(--site-shadow-rgb) / .045) !important;
+}
+html[data-palette][data-theme] body:not(.owner-body) footer.public-footer .footer-contact-band::after {
+  content:none !important;
+  display:none !important;
+}
+/* Navigation is defined by its softly raised surface, not by a thick frame. */
+html[data-palette][data-theme] body:not(.owner-body) .site-header .nav-shell {
+  border-color:var(--v45-soft-rule) !important;
+  box-shadow:0 4px 20px rgb(var(--site-shadow-rgb) / .055) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+/* Common public content surfaces. Do not change button borders or active filters. */
+html[data-palette][data-theme] body:not(.owner-body) main :is(
+  .offer-item, .skill-industry-group, .about-service-panel,
+  .contact-email-card, .cta-card, .why-card, .visitor-review-card,
+  .ai-visual, .qa-card, .case-section
+) {
+  border-color:var(--v45-soft-rule) !important;
+  box-shadow:var(--v45-card-shadow) !important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #publicProjectsGrid > article.project,
+html[data-palette][data-theme] body:not(.owner-body) main #featuredProjectCard,
+html[data-palette][data-theme] body:not(.owner-body) main #contact .contact-panel {
+  border-color:var(--v45-soft-rule) !important;
+  box-shadow:var(--v45-card-shadow) !important;
+}
+/* Keep the existing V34 hover lift; only give the border a tasteful state. */
+@media (hover:hover) and (pointer:fine) {
+  html[data-palette][data-theme] body:not(.owner-body) main #projects #publicProjectsGrid > article.project:hover {
+    border-color:color-mix(in srgb,var(--site-accent) 23%,var(--site-line)) !important;
+  }
+}
+html[data-palette][data-theme] body:not(.owner-body) main #projects #publicProjectsGrid > article.project:focus-within {
+  border-color:var(--site-accent) !important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .contact-panel {
+  background:var(--site-panel) !important;
+  background-image:none !important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #contact .contact-email-card {
+  background:var(--site-panel) !important;
+  background-image:none !important;
+}
+/* Functional input affordances remain stronger than decorative hairlines. */
+html[data-palette][data-theme] body:not(.owner-body) :is(
+  .contact-form input:not([type="checkbox"]), .contact-form textarea,
+  .project-search input, .qa-search-group input, .qa-ai-card textarea
+) {
+  border-color:var(--site-line-strong) !important;
+}
+/* Active fields retain their visible focus border instead of inheriting a soft card rule. */
+html[data-palette][data-theme] body:not(.owner-body) :is(
+  .contact-form input, .contact-form textarea,
+  .project-search input, .qa-search-group input, .qa-ai-card textarea
+):focus-visible {
+  border-color:var(--site-accent) !important;
+}
+/* No hardcoded blush on monochrome or on custom palettes. */
+html[data-palette="monochrome"][data-theme] body:not(.owner-body) main #home.hero {
+  background:var(--site-bg) !important;
+}
+
+/* Studio: same restrained layering, independent of the public palette tokens. */
+html.owner-admin-page[data-palette][data-theme] body.owner-body {
+  --v45-studio-rule:color-mix(in srgb,var(--admin-line) 73%,transparent);
+  --v45-studio-shadow:0 4px 19px rgb(var(--admin-shadow-rgb) / .045);
+  background:var(--admin-bg) !important;
+  background-color:var(--admin-bg) !important;
+  background-image:none !important;
+}
+html.owner-admin-page[data-palette] body.owner-body #adminPanel :is(
+  .studio-card, .studio-kpi, .studio-setting-card, .manage-card,
+  .studio-service-editor-card, .skill-editor-row, .headings-editor-card,
+  .owner-video-card, .owner-homepage-preview, .project-admin-preview,
+  .admin-workspace-card, .review-admin-stat, .overview-case-study
+) {
+  border-color:var(--v45-studio-rule) !important;
+  box-shadow:var(--v45-studio-shadow) !important;
+}
+/* Avoid flattening alerts, error states, selected tabs and interactive inputs. */
+html.owner-admin-page[data-palette] body.owner-body #adminPanel :is(
+  .admin-section-heading, .admin-top, .studio-command-bar
+) {
+  border-color:var(--v45-studio-rule) !important;
+  box-shadow:none !important;
+}
+html.owner-admin-page[data-palette] body.owner-body :is(
+  .owner-form input:not([type="checkbox"]), .owner-form select,
+  .owner-form textarea, .owner-youtube-form input, .owner-youtube-form textarea
+) {
+  border-color:var(--admin-line) !important;
+}
+html.owner-admin-page[data-palette][data-theme] body.owner-body :is(
+  .owner-form input, .owner-form select, .owner-form textarea,
+  .owner-youtube-form input, .owner-youtube-form textarea
+):focus-visible {
+  border-color:var(--admin-focus,var(--admin-primary)) !important;
+  outline:3px solid var(--admin-focus,var(--admin-primary)) !important;
+}
+html.owner-admin-page[data-palette] body.owner-body :is(input,select,textarea,button,a):focus-visible,
+html[data-palette][data-theme] body:not(.owner-body) :is(a,button,input,textarea,select):focus-visible {
+  outline-offset:3px !important;
+}
+/* Mobile and reduced motion: zero animated ambient paint and no fixed backdrop. */
+@media (max-width:700px) {
+  html[data-palette][data-theme] body:not(.owner-body) main #home.hero {
+    background:linear-gradient(180deg,
+      color-mix(in srgb,var(--site-accent) 3%,var(--site-bg)),
+      var(--site-bg)) !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-palette][data-theme] body:not(.owner-body) main #home.hero,
+  html[data-palette][data-theme] body:not(.owner-body) footer.public-footer {
+    background-attachment:scroll !important;
+  }
+}

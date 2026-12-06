@@ -1,0 +1,34 @@
+/* V58.33: viewport-safe layouts; preserves existing forms, controls and navigation. */
+html.owner-admin-page,html.owner-admin-page body.owner-body{max-width:100%;overflow-x:clip}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel{box-sizing:border-box;min-width:0;max-width:100%;}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel :is(.tab-page,.admin-top,.admin-top-actions,.owner-form,.studio-kpi-grid,.admin-overview-foot,.studio-command-bar,.admin-section-heading){min-width:0;max-width:100%;box-sizing:border-box}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel :is(input,textarea,select){max-width:100%;box-sizing:border-box}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel :is(img,video,canvas,svg){max-width:100%}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel :is(.table-wrap,.table-responsive,.owner-table-wrap,.admin-table-wrap){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel table{max-width:100%}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel :is(.palette-menu,[role="dialog"]){max-width:min(100%,calc(100vw - 24px));box-sizing:border-box}
+@media(max-width:1000px){
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-top{flex-wrap:wrap!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-top-actions.admin-toolbar-v5830{width:100%!important;justify-content:flex-start!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail{max-width:min(360px,calc(100vw - 28px))!important}
+}
+@media(max-width:767px){
+html.owner-admin-page body.owner-body #adminPanel#adminPanel{padding:clamp(12px,3vw,22px)!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-top{gap:12px!important;padding:12px 0 16px!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-top h1{font-size:clamp(1.5rem,6vw,2rem)!important;overflow-wrap:anywhere}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel :is(.owner-form,.studio-kpi-grid,.admin-overview-foot){grid-template-columns:minmax(0,1fr)!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .owner-form :is(.full-width,[class*="field"]){min-width:0}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel :is(.studio-card,.owner-card,.manage-card,.admin-workspace-card){max-width:100%;min-width:0}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 :is(.palette-toggle,.admin-view-site){min-height:44px!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-mode-icon{height:44px!important;min-height:44px!important;width:44px!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-sign-out{height:44px!important;min-height:44px!important;width:44px!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel :is(.owner-form button[type="submit"],.owner-form .btn-primary){min-height:44px}
+}
+@media(max-width:380px){
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-top-actions.admin-toolbar-v5830{gap:6px!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .palette-toggle{padding-inline:8px!important;font-size:11px!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .admin-view-site{padding-inline:8px!important;font-size:11px!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .palette-menu{max-width:calc(100vw - 16px)!important}
+}
+@media(max-height:640px) and (max-width:1000px){html.owner-admin-page body.owner-body #adminPanel#adminPanel .admin-navigation-rail{max-height:100dvh!important;overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){html.owner-admin-page body.owner-body #adminPanel#adminPanel *{scroll-behavior:auto!important}}

@@ -1,0 +1,1 @@
+export async function handler(event){return {statusCode:event.httpMethod==='GET'?200:405,headers:{'cache-control':'no-store','content-type':'application/json'},body:JSON.stringify({status:event.httpMethod==='GET'?'reachable':'method_not_allowed'})};}

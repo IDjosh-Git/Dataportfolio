@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const html=readFileSync('public/index.html','utf8');
+const css=readFileSync('public/portfolio-home.css','utf8');
+const dock=readFileSync('public/footer-ai-dock.js','utf8');
+test('V44 footer has a single icon-only Studio link in the footer bottom',()=>{
+ const links=[...html.matchAll(/<a\b[^>]*href="owner\.html"[^>]*>/g)];
+ assert.equal(links.length,1,'No duplicate public footer admin links');
+ assert.match(links[0][0],/class="footer-admin-access"/);
+ assert.match(links[0][0],/target="_self"/);
+ assert.match(links[0][0],/aria-label="Portfolio Studio/);
+ assert.match(links[0][0],/title="Portfolio Studio"/);
+ assert.doesNotMatch(html,/class="admin-login footer-admin-card"|OWNER ACCESS|Manage portfolio content/);
+ assert.match(html,/class="footer-ai-dock" id="footerAiDock"/);
+});
+test('V44 floating assistant stays fixed while browsing and docks without duplication',()=>{
+ assert.equal([...html.matchAll(/id="aiLauncher"/g)].length,1);
+ assert.equal([...html.matchAll(/id="aiWindow"/g)].length,1);
+ assert.match(html,/footer-ai-dock\.js\?v=/);
+ assert.doesNotMatch(dock,/appendChild\(launcher\)/);
+ assert.doesNotMatch(dock,/insertBefore\(launcher,floatingNext\)/);
+ assert.match(dock,/intersectionRect\.width>0&&entry\.intersectionRect\.height>0/);
+ assert.match(dock,/position','fixed'/);
+ assert.doesNotMatch(dock,/addEventListener\('scroll'/);
+ assert.match(dock,/position','absolute'/);
+ assert.match(dock,/window\.scrollY\+dockRect\.top/);
+ assert.match(dock,/smallScreen\(\)\?12:23/);
+ assert.match(dock,/else restoreFloatingStyles/);
+ assert.match(dock,/launcher\.classList\.toggle\('ai-launcher-docked',next\)/);
+ assert.match(css,/footer-admin-access/);
+ assert.match(css,/footer-ai-dock #aiLauncher/);
+});

@@ -1,0 +1,172 @@
+/* V58.37: Theme Studio staged public-site preview, no global theme changes before Apply. */
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 0;border-top:1px solid rgba(148,163,184,.22)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #studioDraftStatus{font-size:.8rem;color:var(--text-muted,#94a3b8)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons{display:flex;flex-wrap:wrap;gap:8px}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button{min-height:42px;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-reset{border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-apply{border:1px solid var(--ad-accent,#5143bd);background:var(--ad-accent,#5143bd);color:var(--ad-on-accent,#fff)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button:disabled{opacity:.48;cursor:not-allowed}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview .v55-preview-cta{background:var(--v5837-preview-accent,var(--ad-accent,#5143bd))!important;border-color:var(--v5837-preview-accent,var(--ad-accent,#5143bd))!important;color:var(--ad-on-accent,#fff)!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview[data-preview-mode="dark"] .v55-preview-frame{background:#131d30!important;color:#f8fafc!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview[data-preview-mode="light"] .v55-preview-frame{background:#f7f9fc!important;color:#172338!important}
+@media(max-width:520px){html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{align-items:stretch;flex-direction:column}html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons{display:grid;grid-template-columns:1fr 1fr}html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button{min-width:0;padding:10px 8px}}
+
+/* V58.38: one visible admin presentation. Older markup stays bound for compatibility. */
+/* Legacy headings are presentation-only; the composed heading is the single visible hero. */
+html.owner-admin-page body.owner-body #adminPanel .tab-page > :is(.admin-section-heading,.about-editor-intro,.skills-editor-intro,.headings-editor-intro,.section-head-light),
+html.owner-admin-page body.owner-body #adminPanel .tab-page .ad-page-body > :is(.admin-section-heading,.about-editor-intro,.skills-editor-intro,.headings-editor-intro,.section-head-light),
+html.owner-admin-page body.owner-body #adminPanel .ad-legacy-heading {display:none!important}
+/* No legacy decorative sheets or page backgrounds inside the private workspace. */
+html.owner-admin-page body.owner-body #adminPanel :is(.tab-page,.ad-page-body,.ad-page-layout,.admin-content,.admin-main) {background-image:none!important;min-width:0}
+html.owner-admin-page body.owner-body #adminPanel .tab-page::before,
+html.owner-admin-page body.owner-body #adminPanel .tab-page::after {content:none!important;display:none!important}
+/* The actual, current hero created by admin-redesign.js receives the page accent. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading {
+ position:relative;isolation:isolate;overflow:hidden;align-items:center;
+ margin:0 0 clamp(18px,2.4vw,28px);padding:clamp(16px,2.2vw,26px);
+ border:1px solid var(--page-border,rgba(102,85,232,.22));border-radius:16px;
+ background:linear-gradient(110deg,var(--page-tint,rgba(102,85,232,.09)),transparent 85%);
+ box-shadow:none;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading .ad-kicker {color:var(--page-accent,var(--ad-accent,#5143bd))}
+/* A single quiet surface hierarchy, no competing borders or nested glass layers. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-layout,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-body {box-shadow:none;background:transparent;border:0}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-guide {box-shadow:none}
+@media(max-width:767px){html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .tab-page .ad-page-heading {flex-direction:column;align-items:stretch;gap:12px;padding:16px}html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign .ad-page-heading .ad-page-actions {width:100%}}
+
+/* V58.39.10: viewport-safe compact Theme Studio. */
+@media(min-width:701px){
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel#adminPanel .admin-toolbar-v5830 .palette-menu:not([hidden]){
+   box-sizing:border-box!important;width:min(760px,calc(100vw - 48px))!important;
+   max-width:calc(100vw - 48px)!important;max-height:min(80dvh,720px)!important;
+   overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;padding:16px 20px!important;
+ }
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .studio-palette-choice-grid{
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   gap:7px!important;
+ }
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .studio-palette-choice-grid .palette-choice{
+   min-width:0!important;min-height:48px!important;
+ }
+}
+/* Small screens use the existing viewport-safe sheet; scroll the sheet only if it cannot fit. */
+
+/* V58.39.10 — remove ONLY the intermediary Projects page/form canvas.
+   Keep the individual project section cards, autosave strip, AI disclosure and tabs intact. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project.tab-page,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-layout,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-body,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project #projectForm.owner-form {
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project #projectForm.owner-form {
+  border-color:transparent!important;
+}
+/* Compact the modal content, without altering its buttons or theme state. */
+@media(min-width:701px){
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .studio-appearance-sheet-head{padding-bottom:9px!important}
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .studio-appearance-group-title{margin-top:10px!important;margin-bottom:7px!important}
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .v55-theme-preview{margin-top:10px!important;margin-bottom:10px!important;padding:10px!important}
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .v55-preview-frame{min-height:108px!important}
+ html.owner-admin-page[data-palette] body.owner-body #adminPanel .admin-toolbar-v5830 .v5837-studio-actions{margin-top:10px!important;padding:10px 0!important}
+}
+
+/* V58.39.11: the runtime wraps #projectForm inside .ad-page-body.
+   Strip only the redundant editor canvas on every wizard step. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-layout,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project .ad-page-body,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project #projectForm.owner-form {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel.admin-redesign #panel-project #projectForm.owner-form {
+  border:0!important;
+}
+/* Preserve the six individual cards and the original AI drafting panel. */
+
+/* V58.39.15: premium compact Theme Studio; isolated from the admin header. */
+html.owner-admin-page body.owner-body #adminPanel .admin-toolbar-v5830 .palette-picker:has(.palette-menu:not([hidden])){z-index:10000!important}
+html.owner-admin-page body.owner-body #adminPanel .admin-toolbar-v5830 .palette-menu:not([hidden]),
+html.owner-admin-page body.owner-body #studioAppearancePortal .palette-menu:not([hidden]){
+ z-index:100100!important;box-sizing:border-box!important;width:min(744px,calc(100vw - 32px))!important;
+ max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 32px)!important;
+ padding:18px 22px 14px!important;border-radius:22px!important;
+ border:1px solid var(--ad-line,#dce3ee)!important;background:var(--ad-surface,#fff)!important;
+ color:var(--ad-ink,#172338)!important;box-shadow:0 28px 90px #090f2c55,0 6px 20px #0a173020!important;
+ overflow:visible!important;overscroll-behavior:contain;
+}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-appearance-sheet-head{display:flex;align-items:center;gap:14px;padding:0 0 10px!important;margin:0!important;border-bottom:1px solid var(--ad-line,#dce3ee)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-appearance-sheet-head h2{font-size:21px!important;letter-spacing:-.04em;margin:2px 0!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-appearance-sheet-head p{font-size:12px!important;margin:0!important;color:var(--ad-muted,#64748b)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 8px!important;padding:9px 12px;border-radius:13px;background:var(--ad-raised,#f5f7fb);border:1px solid var(--ad-line,#e2e8f0)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .studio-appearance-group-title{margin:0!important;font-size:12px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes{display:flex!important;gap:5px!important;padding:3px;border-radius:11px;background:var(--ad-surface,#fff);border:1px solid var(--ad-line,#e2e8f0)}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:33px!important;padding:5px 12px!important;border-radius:8px!important;font-size:12px!important;font-weight:700}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-icon{font-size:16px;line-height:1}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-palette-choice-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-palette-choice-grid .palette-choice{min-height:48px!important;padding:8px 10px!important;border-radius:11px!important;box-shadow:none!important;gap:9px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-palette-choice-grid .palette-choice strong{font-size:12px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-palette-choice-grid .palette-choice small{display:none!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-palette-choice-grid .palette-swatch{width:27px!important;height:27px!important;flex:0 0 27px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-appearance-group-title{margin:8px 0 6px!important;font-size:11px!important;letter-spacing:.045em}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview{margin:9px 0 7px!important;padding:9px 11px!important;border-radius:13px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview-title{margin-bottom:6px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-preview-nav{padding:6px 10px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-preview-content{padding:9px 12px!important;gap:3px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-preview-content strong{font-size:16px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-preview-cta{padding:5px 9px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{margin:7px 0 0!important;padding:9px 0 0!important;gap:8px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-action-buttons button{min-height:36px!important;padding:7px 13px!important;border-radius:10px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #studioDraftStatus{font-size:11px!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) #studioDraftStatus[data-error="true"]{color:#dc2626!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-appearance-help{font-size:10.5px!important;line-height:1.35!important;margin:7px 0 0!important;padding:8px 10px!important;border-radius:9px;background:var(--ad-raised,#f5f7fb);color:var(--ad-muted,#64748b)!important}
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body :is(#adminPanel,#studioAppearancePortal) .palette-menu:not([hidden]){background:var(--ad-surface,#172238)!important;border-color:var(--ad-line,#344257)!important;box-shadow:0 28px 90px #0009!important}
+@media(max-width:700px){
+ html.owner-admin-page body.owner-body #studioAppearancePortal .palette-menu:not([hidden]){width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;padding:12px!important;border-radius:17px!important}
+ html.owner-admin-page body.owner-body #studioAppearancePortal .studio-palette-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ html.owner-admin-page body.owner-body #studioAppearancePortal .studio-palette-choice-grid .palette-choice{min-height:42px!important;padding:6px!important}
+ html.owner-admin-page body.owner-body #studioAppearancePortal .studio-mode-section{padding:6px 8px!important}
+ html.owner-admin-page body.owner-body #studioAppearancePortal .studio-appearance-help{font-size:10px!important}
+}
+@media(max-height:650px){html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .palette-menu:not([hidden]){overflow-y:auto!important;max-height:calc(100dvh - 20px)!important}}
+
+/* V58.39.16: Theme Studio footer and appearance contrast refinement. */
+@media (min-width:701px){
+ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .palette-menu:not([hidden]){padding:14px 20px 12px!important;max-height:calc(100dvh - 28px)!important}
+ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-appearance-sheet-head{padding-bottom:7px!important}
+ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section{margin:7px 0 6px!important;padding:7px 10px!important}
+ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-palette-choice-grid{gap:6px!important}
+ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-palette-choice-grid .palette-choice{min-height:44px!important;padding:6px 9px!important}
+ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-theme-preview{margin:6px 0 5px!important;padding:7px 10px!important}
+ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v55-preview-content{padding:6px 10px!important}
+ html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{margin-top:5px!important;padding-top:6px!important}
+}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .studio-appearance-group-title{color:var(--ad-ink,var(--admin-ink,#172338))!important;font-size:12px!important;font-weight:800!important;letter-spacing:0!important;line-height:1.3!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;flex:0 0 min(300px,55%)!important;width:min(300px,55%)!important;max-width:300px!important;min-width:0!important;background:var(--ad-surface,#fff)!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button{display:inline-flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;color:var(--ad-ink,var(--admin-ink,#172338))!important;background:transparent!important;border:1px solid transparent!important;white-space:nowrap!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button[data-active="true"],
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button[aria-pressed="true"]{color:var(--ad-ink,var(--admin-ink,#1b2638))!important;background:color-mix(in srgb,var(--ad-accent,#5143bd) 14%,var(--ad-surface,#fffefa))!important;border-color:var(--ad-accent,#5143bd)!important;box-shadow:0 1px 5px #00000012!important}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-mode-section .admin-default-modes button:focus-visible{outline:2px solid var(--admin-focus,var(--ad-accent,#5143bd))!important;outline-offset:2px}
+html.owner-admin-page body.owner-body :is(#adminPanel,#studioAppearancePortal) .studio-appearance-help{display:block!important;position:static!important;float:none!important;clear:both!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;grid-column:1/-1!important;flex:0 0 100%!important;column-count:1!important;white-space:normal!important;overflow-wrap:normal!important;color:var(--ad-ink,var(--admin-ink,#172338))!important;background:var(--ad-raised,#f5f7fb)!important;border:1px solid var(--ad-line,#e2e8f0)!important;font-size:11px!important;line-height:1.45!important;margin:7px 0 0!important;padding:8px 12px!important}
+@media(max-width:700px){
+ html.owner-admin-page body.owner-body #studioAppearancePortal .studio-mode-section{flex-wrap:wrap!important}
+ html.owner-admin-page body.owner-body #studioAppearancePortal .studio-mode-section .admin-default-modes{flex:1 1 100%!important;width:100%!important;max-width:none!important}
+ html.owner-admin-page body.owner-body #studioAppearancePortal .studio-appearance-help{font-size:10.5px!important;padding:8px!important}
+}
+
+/* V58.39.19 — phase 3: adaptive Theme Studio finishing */
+:is(#adminPanel,#studioAppearancePortal) .palette-menu :is(button,[role="button"]):focus-visible{outline:2px solid var(--premium-focus,#7664db);outline-offset:2px}
+:is(#adminPanel,#studioAppearancePortal) .palette-menu :is(button,[role="button"]):disabled{opacity:.58;cursor:not-allowed}
+:is(#adminPanel,#studioAppearancePortal) .studio-appearance-help{max-width:100%;overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:700px){
+ :is(#adminPanel,#studioAppearancePortal) .palette-menu{box-sizing:border-box;max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+ :is(#adminPanel,#studioAppearancePortal) .studio-palette-choice-grid{min-width:0}
+ :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions{display:flex;flex-wrap:wrap;gap:8px}
+ :is(#adminPanel,#studioAppearancePortal) .v5837-studio-actions button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){:is(#adminPanel,#studioAppearancePortal) .palette-menu *{scroll-behavior:auto!important;transition:none!important}}
