@@ -759,15 +759,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           if (profileRefreshQueued) { profileRefreshQueued=false; void loadPublicProfile(); }
         }
       }
-      let lastProfileReturn=0;
-      function refreshProfileOnReturn(){
-        if(document.hidden || Date.now()-lastProfileReturn<1500)return;
-        lastProfileReturn=Date.now();loadPublicProfile();
-      }
-      window.addEventListener('pageshow',event=>{if(event.persisted)refreshProfileOnReturn();});
-      window.addEventListener('focus',refreshProfileOnReturn);
-      document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshProfileOnReturn();});
-
 
       function polishProjectFooter(card) {
         const tools = card.querySelector('.project-tools');
