@@ -106,7 +106,8 @@
     };
   }
   function resolveTheme(key, values = {}, mode = 'dark') {
-    const preset = presets[normalize(key)];
+    const paletteKey = normalize(key);
+    const preset = presets[paletteKey];
     const modeValues = { ...preset[mode] };
     // Legacy overrides were shared across both modes.
     for (const role of ['background', 'surface', 'text']) {
@@ -115,7 +116,7 @@
     const resolved = resolvePalette({
       ...preset,
       ...values,
-      primary: values.primary || values.brand || preset.primary,
+      primary: values.primary || values.brand || (paletteKey === 'teal' && mode === 'dark' ? '#69D4D3' : preset.primary),
       [mode]: { ...modeValues, ...values[mode] }
     }, values.brand || preset.brand, mode);
     return { ...resolved, requestedText: values[mode]?.text || values.text || preset[mode].text };
@@ -139,7 +140,7 @@
     const resolved = paintRoles(mode);
     if (meta) meta.content = resolved.bg;
     const icon = document.getElementById('themeFavicon');
-    if (icon && icon.dataset.customLogo !== "true") icon.href = `assets/portfolio-mark-${palette === 'teal' ? 'mint' : palette}.svg`;
+    if (icon && icon.dataset.customLogo !== "true") icon.href = `assets/portfolio-mark-${palette}.svg`;
     window.dispatchEvent(new CustomEvent('portfolio-palette-change', { detail: { palette } }));
     return true;
   }
@@ -219,5 +220,5 @@
       .observe(root,{attributes:true,attributeFilter:['data-theme']});
   }
   const ready = refresh();
-  window.PortfolioSitePalette = Object.freeze({ready, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours}), resolvePalette, resolveTheme, setThemeColours, getThemeColours:()=>JSON.parse(JSON.stringify(themeColours))});
+  window.PortfolioSitePalette = Object.freeze({ready, normalize, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours}), resolvePalette, resolveTheme, setThemeColours, getThemeColours:()=>JSON.parse(JSON.stringify(themeColours))});
 })();

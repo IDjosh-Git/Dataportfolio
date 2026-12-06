@@ -10,12 +10,14 @@
     mint: { dark: '#071715', light: '#f6fbf9' },
     galactic: { dark: '#0f1a2f', light: '#e9e9f0' },
     alpine: { dark: '#1a2032', light: '#f5f5fa' },
-    monochrome: { dark: '#000000', light: '#ffffff' }
+    monochrome: { dark: '#000000', light: '#ffffff' },
+    teal: { dark: '#101C20', light: '#EEF8F8' }
   };
 
   function normalizedPalette(value) {
+    if (window.PortfolioSitePalette?.normalize) return window.PortfolioSitePalette.normalize(value);
     if (value === 'midnight') return 'blue';
-    return ['wine','blue','orange','solara','agency','mint','galactic','alpine','monochrome'].includes(value) ? value : 'wine';
+    return ['wine','blue','orange','solara','agency','mint','galactic','alpine','monochrome','teal'].includes(value) ? value : 'wine';
   }
 
   function preferred() {
@@ -30,11 +32,14 @@
     const palette = normalizedPalette(root.dataset.palette);
     const theme = root.dataset.theme === 'light' ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = metaByPalette[palette][theme];
+    if (meta) {
+      const source = window.PortfolioSitePalette;
+      meta.content = source?.resolveTheme(palette, source.getThemeColours()[palette], theme).bg || metaByPalette[palette][theme];
+    }
 
     // Keep the browser-tab mark in the same palette as the visible website logo.
     const favicon = document.getElementById('themeFavicon');
-    if (favicon) favicon.href = `assets/portfolio-mark-${palette}.svg`;
+    if (favicon && favicon.dataset.customLogo !== 'true') favicon.href = `assets/portfolio-mark-${palette}.svg`;
   }
 
   function setTheme(theme) {
@@ -55,7 +60,7 @@
     window.dispatchEvent(new CustomEvent('owner-theme-updated'));
   }
 
-  // Keep old “midnight” preferences compatible while enforcing the five-theme system.
+  // Keep old “midnight” preferences compatible with the palette registry.
   const normalized = normalizedPalette(root.dataset.palette);
   if (root.dataset.palette !== normalized) root.dataset.palette = normalized;
 
