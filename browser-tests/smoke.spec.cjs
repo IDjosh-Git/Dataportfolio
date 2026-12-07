@@ -370,7 +370,7 @@ test('sign-in card fits desktop and mobile in light and dark', async ({ page }) 
     const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     await route.fulfill({ response, body: html });
   });
-  for (const [width, mode] of [[1200, 'dark'], [360, 'light']]) {
+  for (const [width, mode] of [[1200, 'dark'], [1200, 'light'], [360, 'dark'], [360, 'light']]) {
     await page.setViewportSize({ width, height: 620 });
     await page.goto('http://127.0.0.1:4173/owner.html');
     await page.evaluate(mode => Object.assign(document.documentElement.dataset, {
@@ -385,5 +385,40 @@ test('sign-in card fits desktop and mobile in light and dark', async ({ page }) 
     else await expect(card.locator('.auth-brand')).toBeHidden();
     expect(await card.evaluate(node => node.getBoundingClientRect().right)).toBeLessThanOrEqual(width);
     await expect(card.locator('#ownerSignIn')).toBeEnabled();
+    const contrasts = await card.evaluate(panel => {
+      const luminance = color => {
+        const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number);
+        const linear = channels.map(channel => {
+          const value = channel / 255;
+          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+      };
+      const feedback = panel.querySelector('#authMessage');
+      feedback.textContent = 'Unable to sign in.';
+      feedback.dataset.error = 'true';
+      const pairs = [
+        ['#loginTitle', '.auth-content'],
+        ['label[for="loginEmail"] span', '.auth-content'],
+        ['label[for="loginPassword"]', '.auth-content'],
+        ['#loginEmail', '.auth-field-wrap'],
+        ['#loginPassword', '.password-field', '::placeholder'],
+        ['#togglePassword', '.password-field'],
+        ['#requestPasswordReset', '.auth-content'],
+        ['#ownerSignIn span', '#ownerSignIn'],
+        ['.owner-login-note a', '.auth-content'],
+        ['#authMessage', '#authMessage']
+      ];
+      return pairs.map(([selector, surface, pseudo]) => {
+        const foregroundStyle = getComputedStyle(panel.querySelector(selector), pseudo);
+        const foreground = luminance(foregroundStyle.webkitTextFillColor || foregroundStyle.color);
+        const background = luminance(getComputedStyle(panel.querySelector(surface)).backgroundColor);
+        return [selector + (pseudo || ''), (Math.max(foreground, background) + 0.05) /
+          (Math.min(foreground, background) + 0.05)];
+      });
+    });
+    for (const [selector, ratio] of contrasts) {
+      expect(ratio, `${mode} mode contrast for ${selector}`).toBeGreaterThanOrEqual(4.5);
+    }
   }
 });
