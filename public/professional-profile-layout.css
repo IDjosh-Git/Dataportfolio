@@ -122,13 +122,16 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
   inset: auto !important;
   width: 100% !important;
   height: auto !important;
-  aspect-ratio: 4 / 5;
+  display: block !important;
+  aspect-ratio: auto;
+  max-height: none !important;
   border-radius: 0;
 }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame::after { content: none; }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame #aboutPortraitImage {
-  inset: 0 !important;
+  position: static !important;
   width: 100% !important;
+  height: auto !important;
   object-fit: contain !important;
   object-position: center !important;
   transform: none !important;
