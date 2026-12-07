@@ -56,3 +56,59 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
 @media (max-width: 560px) {
   html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-grid { grid-template-columns: minmax(0,1fr) !important; }
 }
+
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .portfolio-offer-heading { margin-block-end: clamp(18px, 3vw, 34px) !important; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-item {
+  display: grid !important;
+  grid-template-rows: auto 1fr auto;
+  align-content: start;
+  justify-content: stretch;
+  border: 1px solid var(--public-surface-line, var(--site-line)) !important;
+  border-radius: 18px !important;
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--public-surface-link, var(--site-accent)) 8%, transparent), transparent 62%) !important;
+  box-shadow: 0 12px 30px rgb(var(--site-shadow-rgb, 18 24 34) / .08);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-item .service-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-item .service-card-foot {
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--public-surface-line, var(--site-line));
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-item:focus-visible {
+  outline: 2px solid var(--public-surface-link, var(--site-accent));
+  outline-offset: 3px;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-editorial-header { margin-block-end: clamp(18px, 3vw, 32px) !important; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout { align-items: start; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(12px, 1.7vw, 20px);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel :is(#aboutStoryHeading,.about-story-reading,.about-bio-toggle,.about-approach-highlight,.about-story-actions) { margin-block: 0 !important; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-reading :is(#aboutBio,#aboutBioPreview) { margin: 0; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-actions { gap: 10px; flex-wrap: wrap; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-portrait-identity {
+  background: rgb(14 22 34 / 20%) !important;
+  border: 1px solid rgb(255 255 255 / 35%) !important;
+  border-radius: 16px;
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  box-shadow: 0 8px 24px rgb(8 13 22 / 18%);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-portrait-identity :is(strong,[data-profile-title]) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 1px 4px #0b1320, 0 1px 10px #0b1320;
+}
+html[data-public-page="profile"] #aboutBioDialog #aboutBioFull {
+  padding: clamp(18px, 4vw, 32px);
+  line-height: 1.75;
+}
+html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p { margin: 0 0 1em; }
+html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p:last-child { margin-bottom: 0; }
