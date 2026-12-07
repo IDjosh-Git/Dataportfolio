@@ -45,3 +45,17 @@ html[data-theme][data-palette] #caseMain #caseDetail #caseSectionNav a[aria-curr
 @media (max-width: 800px) {
   html[data-theme][data-palette] #caseMain #caseDetail #caseSectionNav { grid-template-columns: repeat(auto-fit,minmax(min(120px,100%),1fr)); gap: 4px; }
 }
+
+/* Project fact cards wrap at their natural widths. */
+html[data-theme][data-palette] #caseMain #caseFacts .case-facts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+#caseMain #caseFacts .case-facts-grid > .case-fact {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: 100%;
+}
