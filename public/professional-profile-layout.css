@@ -166,3 +166,43 @@ html[data-public-page="profile"] #aboutBioDialog #aboutBioFull {
 }
 html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p { margin: 0 0 1em; }
 html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p:last-child { margin-bottom: 0; }
+
+/* Align the bio and portrait at the top while their content sets each height. */
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout {
+  --bio-card-radius: clamp(16px, 2.5vw, 26px);
+  --bio-card-edge: var(--public-surface-line, var(--site-line));
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important;
+  grid-auto-rows: auto !important;
+  align-items: start !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout > :is(.about-story-panel, .about-portrait-panel) {
+  align-self: start !important;
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 0 !important;
+  border: 1px solid var(--bio-card-edge) !important;
+  border-radius: var(--bio-card-radius) !important;
+  box-shadow: 0 10px 28px rgb(var(--site-shadow-rgb, 18 24 34) / .08);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout > .about-story-panel {
+  justify-content: flex-start !important;
+  padding: clamp(20px, 3.2vw, 42px) !important;
+  background: var(--public-surface, var(--site-panel)) !important;
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--public-surface-link, var(--site-accent)) 5%, transparent), transparent 68%) !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel #aboutStoryHeading {
+  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+  line-height: 1.15;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel #aboutApproachHighlight {
+  width: 100%;
+  padding: clamp(14px, 2vw, 20px) 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--bio-card-edge) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+@media (max-width: 800px) {
+  html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout { grid-template-columns: minmax(0, 1fr) !important; }
+}

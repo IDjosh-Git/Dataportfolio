@@ -12,9 +12,12 @@
       function update() {
         const text = bio.textContent.trim();
         const limit = 245;
-        const shorten = text.length > limit;
+        const firstParagraph = document.documentElement.dataset.publicPage === "profile"
+          ? text.split(/\n\s*\n/, 1)[0]
+          : null;
+        const shorten = firstParagraph !== null ? firstParagraph.length < text.length : text.length > limit;
         const cutoff = text.lastIndexOf(" ", limit);
-        preview.textContent = shorten ? text.slice(0, cutoff > 0 ? cutoff : limit).trimEnd() + "…" : "";
+        preview.textContent = shorten ? (firstParagraph ?? text.slice(0, cutoff > 0 ? cutoff : limit).trimEnd() + "…") : "";
         preview.hidden = !shorten;
         bio.hidden = shorten;
         toggle.hidden = !shorten;
