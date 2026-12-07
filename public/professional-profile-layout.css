@@ -12,7 +12,16 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content :is(#wh
 }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .v58-page-intro {
   box-sizing: border-box;
-  padding-block: clamp(28px,5vw,64px) clamp(24px,4vw,48px) !important;
+  --profile-hero-accent: var(--public-surface-link, var(--site-accent));
+  padding: clamp(24px, 5vw, 62px) clamp(18px, 4vw, 48px) !important;
+  margin-block-end: clamp(24px, 4vw, 48px) !important;
+  border: 1px solid var(--public-surface-line, var(--site-line)) !important;
+  border-radius: clamp(16px, 2.4vw, 28px);
+  color: var(--public-surface-ink, var(--site-ink));
+  background:
+    radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--profile-hero-accent) 24%, transparent), transparent 64%),
+    linear-gradient(120deg, var(--public-surface, var(--site-panel)), color-mix(in srgb, var(--profile-hero-accent) 9%, var(--public-surface, var(--site-panel)))) !important;
+  box-shadow: 0 14px 36px rgb(var(--site-shadow-rgb, 18 24 34) / .09);
 }
 html[data-public-page="profile"][data-theme][data-palette] #main-content :is(.v58-page-intro,.portfolio-offer-heading,.about-editorial-intro) p {
   max-inline-size: 68ch;
@@ -94,7 +103,7 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-reading :is(#aboutBio,#aboutBioPreview) { margin: 0; }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-actions { gap: 10px; flex-wrap: wrap; }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-portrait-identity {
-  background: rgb(14 22 34 / 20%) !important;
+  background: rgb(255 255 255 / 20%) !important;
   border: 1px solid rgb(255 255 255 / 35%) !important;
   border-radius: 16px;
   backdrop-filter: blur(14px) saturate(135%);
@@ -104,7 +113,7 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-portrait-identity :is(strong,[data-profile-title]) {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
-  text-shadow: 0 1px 4px #0b1320, 0 1px 10px #0b1320;
+  text-shadow: 0 1px 2px #101923, 0 0 5px #101923, 0 0 10px #101923;
 }
 html[data-public-page="profile"] #aboutBioDialog #aboutBioFull {
   padding: clamp(18px, 4vw, 32px);
