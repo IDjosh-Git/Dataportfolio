@@ -7,6 +7,26 @@
  const adminPreview=params.get('admin_preview')==='1';
  const $=q=>document.getElementById(q);
  const readURL=path=>api+'/storage/v1/object/public/portfolio-media/'+String(path).split('/').map(encodeURIComponent).join('/');
+ let caseNavEntries=[];
+ let caseNavFrame=0;
+ function updateCaseLocation(){
+  caseNavFrame=0;
+  if($('caseDetail').hidden||!caseNavEntries.length)return;
+  let active=caseNavEntries[0].link;
+  for(const {link,section} of caseNavEntries){
+   const offset=parseFloat(getComputedStyle(section).scrollMarginTop)||0;
+   if(section.getBoundingClientRect().top<=offset+16)active=link;
+  }
+  for(const {link} of caseNavEntries){
+   if(link===active)link.setAttribute('aria-current','location');
+   else link.removeAttribute('aria-current');
+  }
+ }
+ function scheduleCaseLocation(){
+  if(!caseNavFrame)caseNavFrame=requestAnimationFrame(updateCaseLocation);
+ }
+ window.addEventListener('scroll',scheduleCaseLocation,{passive:true});
+ window.addEventListener('resize',scheduleCaseLocation);
  function hrefExternal(value){if(typeof value!=='string'||!value.trim())return null;try{const url=new URL(value,location.href);return url.protocol==='https:'?url.href:null}catch(_){return null}}
  function clarify(text){return String(text||'').replace(/\breal-time\s+/gi,'').replace(/\blive shipment mapping\b/gi,'shipment mapping').replace(/\blive completion-rate\b/gi,'completion-rate')}
  function create(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
@@ -121,15 +141,19 @@
   $('caseEvidence').hidden=!(evidenceNotes||links.childElementCount);
   const gallery=$('caseMediaGalleryList');gallery.replaceChildren();const previewImages=adminPreview&&Array.isArray(p.preview_gallery_urls)?p.preview_gallery_urls.filter(url=>typeof url==='string'&&url.startsWith('blob:'+location.origin+'/')).slice(0,12):[];for(const url of previewImages){const figure=create('figure'),image=create('img');image.src=url;image.alt='Unsaved PDF page preview';figure.append(image);gallery.append(figure);}const images=previewImages.length?[]:Array.isArray(p.media_gallery)?p.media_gallery.slice(0,24):[];for(const item of images){const path=typeof item==='string'?item:item?.path;if(!path||path.split('/').some(part=>!part||part==='.'||part==='..')||!/^gallery\/[a-zA-Z0-9_./-]+$/.test(path))continue;const figure=create('figure');const image=create('img');image.loading='lazy';image.alt='Project evidence image';image.src=readURL(path);figure.append(image);gallery.append(figure);} $('caseMediaGallery').hidden=!gallery.children.length;
   // Sidebar links match the visible sections: no broken anchors to unpublished material.
+  caseNavEntries=[];
   for (const link of $('caseSectionNav').querySelectorAll('a[href^="#"]')) {
     const section=$(link.getAttribute('href').slice(1));
     link.hidden=!section||section.hidden;
+    if(link.hidden)link.removeAttribute('aria-current');
+    else caseNavEntries.push({link,section});
   }
   safeImage($('caseHeroMedia'),p);
   const other=projects.filter(q=>q.id!==p.id).slice(0,3);const list=$('caseRelatedList');list.replaceChildren();list.className='case-related-list';
   other.forEach((q,index)=>{const card=create('a');card.href='case-study.html?id='+encodeURIComponent(String(q.id));card.append(create('span','',String(index+1).padStart(2,'0')+' / '+(q.category||'PROJECT').toUpperCase()),create('strong','',q.title),create('span','','OPEN CASE STUDY ↗'));list.append(card)});
   $('caseRelated').hidden=!other.length;
-  $('caseDetail').hidden=false;$('caseLoading').hidden=true;
+  $('caseDetail').hidden=false;
+  scheduleCaseLocation();$('caseLoading').hidden=true;
  }
  // The monogram is styled through shared palette tokens; no redundant image swapping.
  let progressFrame=0;
