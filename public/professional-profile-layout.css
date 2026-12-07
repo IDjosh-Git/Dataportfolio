@@ -108,9 +108,8 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
   align-self: start;
   height: auto !important;
   min-height: 0 !important;
-  max-width: 480px;
+  max-width: none;
   width: 100%;
-  justify-self: center;
   padding: 0 !important;
   overflow: hidden;
   border: 1px solid var(--public-surface-line, var(--site-line)) !important;
@@ -128,11 +127,10 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
 }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame::after { content: none; }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame #aboutPortraitImage {
-  inset: 0 auto 0 -5% !important;
-  width: 145% !important;
-  max-width: none !important;
-  object-fit: cover !important;
-  object-position: center 18% !important;
+  inset: 0 !important;
+  width: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
   transform: none !important;
 }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitCaption {
