@@ -33,7 +33,8 @@
       --signin-field: #141D29;
       --signin-ink: #F3F6FA;
       --signin-muted: #BAC7D7;
-      --signin-line: #45546A;
+      --signin-line: #718298;
+      --signin-error: #FFB4AB;
       --signin-accent: #FFA269;
       background: radial-gradient(ellipse at 24% 4%, #242631, transparent 54%), var(--signin-base) !important;
       overflow-y: auto !important;
@@ -44,7 +45,8 @@
       --signin-field: #F5F7FA;
       --signin-ink: #172434;
       --signin-muted: #495C72;
-      --signin-line: #BAC7D7;
+      --signin-line: #75879C;
+      --signin-error: #992B24;
       --signin-accent: #993C17;
       background: radial-gradient(ellipse at 24% 4%, #F7ECE5, transparent 54%), var(--signin-base) !important;
     }
@@ -109,32 +111,54 @@
     html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-content-heading::before {
       content: none !important;
     }
-    #authPanel #loginTitle { color: var(--signin-ink) !important; }
-    #authPanel :is(.auth-content-heading p,.auth-form-help,.owner-login-note,#authMessage) {
-      color: var(--signin-muted) !important;
+    html.owner-admin-page body.owner-body #authPanel#authPanel {
+      --v24-auth-ink: var(--signin-ink);
+      --v24-auth-copy: var(--signin-muted);
+      --v24-auth-muted: var(--signin-muted);
+      --v24-auth-field: var(--signin-field);
+      --v24-auth-border: var(--signin-line);
+      --v24-auth-on-button: #23150F;
     }
-    #authPanel #authMessage[data-error="true"] { color: var(--signin-accent) !important; }
     #authPanel .auth-password-heading { flex-wrap: wrap; gap: 2px 10px; }
-    #authPanel #loginForm .auth-field-wrap {
+    html.owner-admin-page[data-theme][data-palette] #authPanel#authPanel #loginForm .auth-field-wrap {
       min-width: 0;
       border-color: var(--signin-line) !important;
       background: var(--signin-field) !important;
       color: var(--signin-ink) !important;
     }
-    #authPanel #loginForm :is(#loginEmail,#loginPassword) {
+    html.owner-admin-page[data-theme][data-palette] #authPanel#authPanel #loginForm :is(#loginEmail,#loginPassword) {
       width: 100%;
       min-width: 0;
       font-size: 16px !important;
       background: transparent !important;
       color: var(--signin-ink) !important;
+      -webkit-text-fill-color: var(--signin-ink) !important;
+      opacity: 1 !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] #authPanel#authPanel #loginForm :is(#loginEmail,#loginPassword):autofill {
+      box-shadow: inset 0 0 0 1000px var(--signin-field) !important;
     }
     #authPanel #loginEmail { text-overflow: ellipsis; }
-    #authPanel #loginPassword::placeholder { color: var(--signin-muted); }
-    #authPanel :is(#togglePassword,#requestPasswordReset) { min-height: 44px; color: var(--signin-accent) !important; }
-    #authPanel #loginForm #ownerSignIn {
+    html.owner-admin-page[data-theme][data-palette] #authPanel#authPanel :is(#togglePassword,#requestPasswordReset,.owner-login-note a,.auth-title-period) {
+      color: var(--signin-accent) !important;
+      -webkit-text-fill-color: var(--signin-accent) !important;
+      opacity: 1 !important;
+    }
+    #authPanel :is(#togglePassword,#requestPasswordReset) { min-height: 44px; }
+    html.owner-admin-page[data-theme][data-palette] #authPanel#authPanel #loginForm #ownerSignIn {
       min-height: 48px;
       background: #F28C54 !important;
       color: #23150F !important;
+      -webkit-text-fill-color: #23150F !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] #authPanel#authPanel #authMessage:not(:empty) {
+      background: var(--signin-field) !important;
+      color: var(--signin-ink) !important;
+      -webkit-text-fill-color: var(--signin-ink) !important;
+    }
+    html.owner-admin-page[data-theme][data-palette] #authPanel#authPanel #authMessage[data-error="true"]:not(:empty) {
+      color: var(--signin-error) !important;
+      -webkit-text-fill-color: var(--signin-error) !important;
     }
     #authPanel .auth-feedback-slot { min-block-size: 2.7em; }
     #authPanel #authMessage {
@@ -142,7 +166,10 @@
       line-height: 1.35;
       overflow-wrap: anywhere;
     }
-    #authPanel :is(input,button,a):focus-visible { outline: 2px solid var(--signin-accent); outline-offset: 3px; }
+    html.owner-admin-page[data-theme][data-palette] #authPanel#authPanel :is(input,button,a):focus-visible {
+      outline: 2px solid var(--signin-accent) !important;
+      outline-offset: 3px;
+    }
     @media (min-width: 761px) {
       html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-brand { display: none !important; }
     }
