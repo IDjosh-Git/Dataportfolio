@@ -104,39 +104,58 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-actions { gap: 10px; flex-wrap: wrap; }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-portrait-panel {
   isolation: isolate;
-  border: 1px solid var(--public-surface-line, var(--site-line));
+  display: block;
+  align-self: start;
+  height: auto !important;
+  min-height: 0 !important;
+  max-width: 480px;
+  width: 100%;
+  justify-self: center;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--public-surface-line, var(--site-line)) !important;
   border-radius: clamp(16px, 2.5vw, 26px);
-  box-shadow: 0 16px 38px rgb(var(--site-shadow-rgb, 18 24 34) / .13);
+  background: var(--public-surface, var(--site-panel));
+  box-shadow: 0 14px 32px rgb(var(--site-shadow-rgb, 18 24 34) / .12);
 }
-html[data-public-page="profile"][data-theme][data-palette] #main-content #about #aboutPortraitImage {
-  object-position: center 23% !important;
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about #profilePortraitFrame {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame::after { content: none; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame #aboutPortraitImage {
+  inset: 0 auto 0 -5% !important;
+  width: 145% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center 18% !important;
   transform: none !important;
 }
-html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-portrait-art::after {
-  background: linear-gradient(to bottom, transparent 64%, rgb(8 14 24 / 76%) 100%);
-}
 html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitCaption {
-  inset-inline: clamp(10px, 1.6vw, 18px);
-  inset-block-end: clamp(10px, 1.6vw, 18px);
-  padding: clamp(12px, 2vw, 19px) !important;
-  background: rgb(255 255 255 / 20%) !important;
-  border: 1px solid rgb(255 255 255 / 32%) !important;
-  border-radius: 14px;
-  backdrop-filter: blur(14px) saturate(125%);
-  box-shadow: 0 6px 20px rgb(8 13 22 / 20%);
+  position: static !important;
+  margin: 0 !important;
+  padding: clamp(14px, 2vw, 22px) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--public-surface-line, var(--site-line)) !important;
+  border-radius: 0;
+  background: var(--public-surface, var(--site-panel)) !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
 }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitCaption :is(strong,[data-profile-title]) {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+  color: var(--public-surface-ink, var(--site-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
   background: none !important;
   border: 0 !important;
   padding: 0 !important;
   box-shadow: none !important;
-  text-shadow: 0 1px 3px #0b1320;
+  text-shadow: none;
 }
-html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitCaption strong {
-  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
-}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitCaption strong { font-size: clamp(1.24rem, 2.2vw, 1.7rem); }
 html[data-public-page="profile"] #aboutBioDialog #aboutBioFull {
   padding: clamp(18px, 4vw, 32px);
   line-height: 1.75;
