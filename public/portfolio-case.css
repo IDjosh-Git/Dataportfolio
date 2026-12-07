@@ -59,3 +59,43 @@ html[data-theme][data-palette] #caseMain #caseFacts .case-facts-grid {
   width: max-content;
   max-width: 100%;
 }
+
+/* Project evidence links fit their labels and wrap on narrow screens. */
+html[data-theme][data-palette] #caseMain #caseEvidence .case-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+html[data-theme][data-palette] #caseMain #caseEvidence .case-links .case-evidence-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 7px 6px 14px;
+  gap: 12px;
+  border: 1px solid var(--public-surface-line, var(--site-line)) !important;
+  border-radius: 12px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--public-surface-link, var(--site-accent)) 7%, transparent), transparent 80%), var(--public-surface, var(--site-panel)) !important;
+  color: var(--public-surface-link, var(--site-ink)) !important;
+  -webkit-text-fill-color: currentColor;
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+#caseEvidence .case-evidence-link__label { min-width: 0; overflow-wrap: anywhere; }
+#caseEvidence .case-evidence-link__arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: color-mix(in srgb,currentColor 11%,transparent);
+  font-size: 1rem;
+}
+#caseEvidence .case-evidence-link:hover .case-evidence-link__label { text-decoration: underline; text-underline-offset: 3px; }
+#caseEvidence .case-evidence-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

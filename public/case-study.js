@@ -136,8 +136,20 @@
   }
   $('caseNarrative').hidden=!description.childElementCount;
   const links=$('caseLinks');links.replaceChildren();
-  const actions=[[p.report_path?readURL(p.report_path):'', 'View report ↗'],[p.external_url||'', /^https:\/\/app\.powerbi\.com\//i.test(p.external_url || '') ? 'Open Power BI report ↗' : 'Open project site ↗']];
-  actions.forEach(([url,label])=>{const dest=hrefExternal(url);if(!dest)return;const link=create('a','case-action case-action-outline',label);link.href=dest;link.target='_blank';link.rel='noopener noreferrer';links.append(link)});
+  const actions=[[p.report_path?readURL(p.report_path):'', 'View report'],[p.external_url||'', /^https:\/\/app\.powerbi\.com\//i.test(p.external_url || '') ? 'Open Power BI report' : 'Open project site']];
+  for (const [url,label] of actions) {
+    const href=hrefExternal(url);
+    if (!href) continue;
+    const link=create('a','case-evidence-link');
+    const arrow=create('span','case-evidence-link__arrow','↗');
+    arrow.setAttribute('aria-hidden','true');
+    link.href=href;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.setAttribute('aria-label',label+' (opens in a new tab)');
+    link.append(create('span','case-evidence-link__label',label),arrow);
+    links.append(link);
+  }
   $('caseEvidence').hidden=!(evidenceNotes||links.childElementCount);
   const gallery=$('caseMediaGalleryList');gallery.replaceChildren();const previewImages=adminPreview&&Array.isArray(p.preview_gallery_urls)?p.preview_gallery_urls.filter(url=>typeof url==='string'&&url.startsWith('blob:'+location.origin+'/')).slice(0,12):[];for(const url of previewImages){const figure=create('figure'),image=create('img');image.src=url;image.alt='Unsaved PDF page preview';figure.append(image);gallery.append(figure);}const images=previewImages.length?[]:Array.isArray(p.media_gallery)?p.media_gallery.slice(0,24):[];for(const item of images){const path=typeof item==='string'?item:item?.path;if(!path||path.split('/').some(part=>!part||part==='.'||part==='..')||!/^gallery\/[a-zA-Z0-9_./-]+$/.test(path))continue;const figure=create('figure');const image=create('img');image.loading='lazy';image.alt='Project evidence image';image.src=readURL(path);figure.append(image);gallery.append(figure);} $('caseMediaGallery').hidden=!gallery.children.length;
   // Sidebar links match the visible sections: no broken anchors to unpublished material.
