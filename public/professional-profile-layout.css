@@ -127,6 +127,9 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
   max-height: none !important;
   border-radius: 0;
 }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about #profilePortraitFrame:has(#aboutPortraitImage[hidden]) {
+  aspect-ratio: 4 / 5;
+}
 html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame::after { content: none; }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame #aboutPortraitImage {
   position: static !important;
