@@ -422,3 +422,36 @@ test('sign-in card fits desktop and mobile in light and dark', async ({ page }) 
     }
   }
 });
+
+
+test('built case study styles keep sidebar, facts and evidence responsive', async ({ page }) => {
+  await page.route('**/case-study.html', async route => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    await route.fulfill({ response, body: html });
+  });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('http://127.0.0.1:4173/case-study.html');
+  await page.evaluate(() => {
+    Object.assign(document.documentElement.dataset, {theme: 'light', palette: 'teal'});
+    document.querySelector('#caseLoading').hidden = true;
+    document.querySelector('#caseDetail').hidden = false;
+    document.querySelector('#caseEvidence').hidden = false;
+    document.querySelector('#caseFactsList').innerHTML = '<div class="case-fact"><dt>Type</dt><dd>BI</dd></div><div class="case-fact"><dt>Tools</dt><dd>Power BI Desktop and Microsoft Excel</dd></div>';
+    document.querySelector('#caseLinks').innerHTML = '<a class="case-evidence-link" href="#"><span class="case-evidence-link__label">View report</span></a><a class="case-evidence-link" href="#"><span class="case-evidence-link__label">Open Power BI report</span></a>';
+  });
+  const sidebar = page.locator('.case-sidebar');
+  await expect(sidebar).toHaveCSS('border-top-left-radius', '18px');
+  await expect(sidebar).toHaveCSS('position', 'sticky');
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const selector of ['#caseFactsList', '#caseLinks']) {
+      const region = page.locator(selector);
+      await expect(region).toHaveCSS('display', 'flex');
+      const widths = await region.evaluate(node => [node, ...node.children].map(el => el.getBoundingClientRect().width));
+      expect(widths[1]).toBeLessThan(widths[2]);
+      expect(widths[2]).toBeLessThanOrEqual(widths[0]);
+    }
+  }
+  await expect(sidebar).toHaveCSS('position', 'static');
+});
