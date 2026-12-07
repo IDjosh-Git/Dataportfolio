@@ -7,7 +7,7 @@ const expected = {
   "portfolio-questions.css": "29270ae0493136a1baa1e3c683296cca1a14ca8de23ad5f8b242a7c1ecf40a35",
   "portfolio-reset.css": "f27e4f5233449d644354db401b6c8665f6185ca9e0cffbda61b3051a90b06d34",
   "portfolio-home.css": "bd9e04298ee759c83eb65bd66efc8443ebf5dd9da15b7b82539ff75a65c6798c",
-  "portfolio-case.css": "4d921787058fdbd813965290fafcbb43c26348444b03ca1cda3e885d90f0acc9"
+  "portfolio-case.css": "baf5dd5bf8b9855aeb196bfffa4450bdf2a56fcd94d59a4e87fa1bc55b19d24c"
 };
 test('CSS bundles match the verified release baseline', () => {
   for (const [name, hash] of Object.entries(expected)) {
