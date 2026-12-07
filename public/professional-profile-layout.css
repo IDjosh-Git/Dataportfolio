@@ -26,6 +26,8 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i
   box-sizing: border-box;
   min-width: 0;
   min-height: 0 !important;
+  grid-column: auto !important;
+  gap: clamp(14px, 2vw, 22px);
   padding: clamp(16px,2vw,25px) !important;
 }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .service-card-body {
