@@ -54,7 +54,7 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel {
   padding: clamp(18px,3vw,36px) !important;
 }
-html[data-public-page="profile"][data-theme][data-palette] #main-content #about #aboutBio {
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about :is(#aboutBio,#aboutBioPreview) {
   max-inline-size: 64ch;
   line-height: 1.7;
 }
@@ -99,8 +99,8 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
   align-items: flex-start;
   gap: clamp(12px, 1.7vw, 20px);
 }
-html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel :is(#aboutStoryHeading,.about-story-reading,.about-approach-highlight,.about-story-actions) { margin-block: 0 !important; }
-html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-reading #aboutBio { margin: 0; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel :is(#aboutStoryHeading,.about-story-reading,.about-bio-toggle,.about-approach-highlight,.about-story-actions) { margin-block: 0 !important; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-reading :is(#aboutBio,#aboutBioPreview) { margin: 0; }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-actions { gap: 10px; flex-wrap: wrap; }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-portrait-panel {
   isolation: isolate;
@@ -203,12 +203,10 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
   html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
-html[data-public-page="profile"][data-theme][data-palette] #main-content #about #aboutBio p {
-  margin: 0;
-  line-height: inherit;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
+
+html[data-public-page="profile"] #aboutBioDialog #aboutBioFull {
+  padding: clamp(18px, 4vw, 32px);
+  line-height: 1.75;
 }
-html[data-public-page="profile"][data-theme][data-palette] #main-content #about #aboutBio p + p {
-  margin-block-start: 1em;
-}
+html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p { margin: 0 0 1em; }
+html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p:last-child { margin-bottom: 0; }

@@ -457,30 +457,37 @@ test('built case study styles keep sidebar, facts and evidence responsive', asyn
 });
 
 
-test('professional bio contains all its content at desktop and mobile widths', async ({ page }) => {
+test('professional bio previews the first paragraph and opens the full biography', async ({ page }) => {
   await page.route('**/profile.html', async route => {
     const response = await route.fetch();
     const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     await route.fulfill({ response, body: html });
   });
   await page.goto('http://127.0.0.1:4173/profile.html');
-  await page.evaluate(() => {
+  const paragraphs = ['A complete opening paragraph describes the portfolio. '.repeat(6).trim(), 'A second paragraph gives more detail.'];
+  await page.evaluate(parts => {
     Object.assign(document.documentElement.dataset, { theme: 'light', palette: 'teal' });
-    const bio = document.querySelector('#aboutBio');
-    for (let index = 0; index < 6; index++) {
-      const paragraph = document.createElement('p');
-      paragraph.textContent = 'A complete published biography paragraph describes the work and how it helps users. '.repeat(3);
-      bio.append(paragraph);
-    }
-  });
+    document.documentElement.classList.add('page-ready');
+    document.querySelector('.about-story-panel').classList.remove('reveal');
+    document.querySelector('#aboutBio').textContent = parts.join('\n\n');
+  }, paragraphs);
+  await page.addScriptTag({ url: '/about-showcase.js' });
+  const card = page.locator('.about-story-panel');
+  const preview = page.locator('#aboutBioPreview');
+  const button = page.getByRole('button', { name: /Read full biography/ });
+  const dialog = page.locator('#aboutBioDialog');
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    const card = page.locator('.about-story-panel');
     await expect(card).toHaveCSS('contain', 'none');
-    const bounds = await card.evaluate(node => ({
-      bottom: node.getBoundingClientRect().bottom,
-      textBottom: node.querySelector('#aboutBio p:last-child').getBoundingClientRect().bottom
-    }));
-    expect(bounds.textBottom).toBeLessThan(bounds.bottom);
+    await expect(preview).toHaveText(paragraphs[0]);
+    await expect(page.locator('#aboutBio')).toBeHidden();
+    await expect(button).toBeVisible();
+    const fits = await card.evaluate(node => node.querySelector('#aboutBioPreview').getBoundingClientRect().bottom < node.getBoundingClientRect().bottom);
+    expect(fits).toBe(true);
+    await button.click({ force: true });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('#aboutBioFull p')).toHaveText(paragraphs);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
   }
 });
