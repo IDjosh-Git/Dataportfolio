@@ -165,7 +165,7 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #profil
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout {
   --bio-card-radius: clamp(16px, 2.5vw, 26px);
   --bio-card-edge: var(--public-surface-line, var(--site-line));
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important;
+  grid-template-columns: minmax(0, 1fr) min(34%, 420px) !important;
   grid-auto-rows: auto !important;
   align-items: start !important;
 }
@@ -210,3 +210,9 @@ html[data-public-page="profile"] #aboutBioDialog #aboutBioFull {
 }
 html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p { margin: 0 0 1em; }
 html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p:last-child { margin-bottom: 0; }
+
+@media (min-width: 801px) {
+  html[data-public-page="profile"][data-theme][data-palette] #main-content #about #publicAboutDetails {
+    margin-block-start: clamp(20px, 2vw, 30px) !important;
+  }
+}
