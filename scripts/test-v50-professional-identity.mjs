@@ -74,7 +74,9 @@ test('V50 keeps existing Gemini Studio AI routes and new project draft security 
 test('V50 About Me remains editorial and editable within the existing Studio, without duplicating a page',()=>{
   const profile=read('public/profile.html');
   const owner=read('public/owner.html');
-  assert.match(profile,/id="aboutBioToggle"/);
+  assert.match(profile,/<div id="aboutBio">/);
+  assert.match(profile,/bio\.replaceChildren\(/);
+  assert.doesNotMatch(profile,/id="aboutBioToggle"/);
   assert.match(profile,/id="aboutApproachHighlight"/);
   assert.match(owner,/owner-about\.js/);
   assert.match(owner,/id="panel-about"/);
