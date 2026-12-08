@@ -455,3 +455,32 @@ test('built case study styles keep sidebar, facts and evidence responsive', asyn
   }
   await expect(sidebar).toHaveCSS('position', 'static');
 });
+
+
+test('professional bio contains all its content at desktop and mobile widths', async ({ page }) => {
+  await page.route('**/profile.html', async route => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    await route.fulfill({ response, body: html });
+  });
+  await page.goto('http://127.0.0.1:4173/profile.html');
+  await page.evaluate(() => {
+    Object.assign(document.documentElement.dataset, { theme: 'light', palette: 'teal' });
+    const bio = document.querySelector('#aboutBio');
+    for (let index = 0; index < 6; index++) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = 'A complete published biography paragraph describes the work and how it helps users. '.repeat(3);
+      bio.append(paragraph);
+    }
+  });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const card = page.locator('.about-story-panel');
+    await expect(card).toHaveCSS('contain', 'none');
+    const bounds = await card.evaluate(node => ({
+      bottom: node.getBoundingClientRect().bottom,
+      textBottom: node.querySelector('#aboutBio p:last-child').getBoundingClientRect().bottom
+    }));
+    expect(bounds.textBottom).toBeLessThan(bounds.bottom);
+  }
+});

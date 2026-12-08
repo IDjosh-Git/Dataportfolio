@@ -179,6 +179,8 @@ html[data-public-page="profile"][data-theme][data-palette] #main-content #about 
   box-shadow: 0 10px 28px rgb(var(--site-shadow-rgb, 18 24 34) / .08);
 }
 html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout > .about-story-panel {
+  contain: none;
+  overflow: visible;
   justify-content: flex-start !important;
   padding: clamp(20px, 3.2vw, 42px) !important;
   background: var(--public-surface, var(--site-panel)) !important;
