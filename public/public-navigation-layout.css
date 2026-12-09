@@ -42,3 +42,32 @@ html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #sit
 html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) main :is(section,article,div)[id]:target {
   scroll-margin-block-start: 7rem !important;
 }
+
+/* Home header and hero */
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-shell {
+  background: var(--site-panel) !important;
+}
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) #siteHeader:not([data-past-top]) .nav-shell {
+  background: color-mix(in srgb, var(--site-panel) 90%, transparent) !important;
+  backdrop-filter: blur(12px);
+}
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body).navigation-menu-open #siteHeader .nav-shell {
+  background: var(--site-panel) !important;
+}
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #home.hero {
+  padding-block-start: clamp(34px, 4vw, 60px) !important;
+}
+@media (min-width: 1161px) {
+  html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-links a[href="/"][aria-current="page"] {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-links a[href="/"][aria-current="page"] .nav-link-title {
+    text-decoration: underline;
+    text-decoration-color: var(--site-accent);
+    text-underline-offset: .32em;
+  }
+}
+@media (max-width: 600px) {
+  html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #home.hero { padding-block-start: 30px !important; }
+}
