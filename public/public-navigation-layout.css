@@ -1,0 +1,44 @@
+/* Shared public navigation */
+html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-shell {
+  align-items: center;
+  border-color: color-mix(in srgb, var(--site-line) 64%, transparent) !important;
+  box-shadow: 0 8px 24px rgb(var(--site-shadow-rgb, 18 24 34) / .07) !important;
+}
+@media (min-width: 1161px) {
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-links {
+    align-items: center;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-links a:is([aria-current="page"],[aria-current="location"],.active) {
+    background: color-mix(in srgb, var(--site-accent) 11%, var(--site-panel)) !important;
+    box-shadow: none !important;
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-actions { align-items: center; }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-actions :is(.quick-nav-trigger,.public-mode-toggle) {
+    display: inline-grid !important;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    border-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-actions :is(.quick-nav-trigger,.public-mode-toggle):hover {
+    background: color-mix(in srgb, var(--site-accent) 10%, var(--site-panel)) !important;
+  }
+}
+@media (max-width: 1160px) {
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-actions :is(.quick-nav-trigger,.public-mode-toggle,.nav-contact) { display: none !important; }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .mobile-panel-footer > .public-mode-toggle {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    min-height: 44px;
+  }
+}
+html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) main :is(section,article,div)[id]:target {
+  scroll-margin-block-start: 7rem !important;
+}

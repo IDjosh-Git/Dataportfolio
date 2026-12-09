@@ -10,6 +10,17 @@
   const commandBtn = document.getElementById('wineQuickNav');
   const firstLink = panel.querySelector('a[href]');
   const mobileNavigation = window.matchMedia('(max-width: 1160px)');
+  const themeButton = menuBtn.closest('.nav-actions')?.querySelector('[data-theme-switch]');
+  const desktopThemeSlot = themeButton && document.createComment('Desktop appearance control');
+  if (desktopThemeSlot) themeButton.before(desktopThemeSlot);
+
+  function placeThemeButton() {
+    if (!themeButton || !searchBtn) return;
+    if (mobileNavigation.matches) searchBtn.before(themeButton);
+    else desktopThemeSlot.after(themeButton);
+  }
+  placeThemeButton();
+
   const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
 
   function setOpen(open, { focus = false } = {}) {
@@ -65,6 +76,7 @@
   // layer after the viewport switches back to desktop navigation.
   mobileNavigation.addEventListener('change', () => {
     if (!mobileNavigation.matches && isOpen()) setOpen(false);
+    placeThemeButton();
   });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) setOpen(false);
