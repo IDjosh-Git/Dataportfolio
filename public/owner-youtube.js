@@ -157,6 +157,7 @@
     $('youtubeVideoTitle').value=row?.title||'';
     $('youtubeVideoDescription').value=row?.description||'';
     $('youtubeVideoCategory').value=row?.category||'Tutorial';
+    $('youtubeVideoDuration').value=row?.duration??'';
     $('youtubeVideoOrder').value=row?.sort_order??100;
     $('youtubeVideoPublished').checked=row?.is_published??true;
     $('ownerVideoSubmit').textContent=row?'Save video changes':'Publish video';
@@ -190,7 +191,12 @@
     if(!videoId){status('youtubeVideoStatus','Enter a valid YouTube video, Shorts, or youtu.be link.',true);return;}
     const title=$('youtubeVideoTitle').value.trim();
     if(!title){status('youtubeVideoStatus','Please enter a video title.',true);return;}
-    const payload={youtube_id:videoId,title,description:$('youtubeVideoDescription').value.trim(),category:$('youtubeVideoCategory').value.trim()||'Tutorial',sort_order:Number($('youtubeVideoOrder').value)||0,is_published:$('youtubeVideoPublished').checked};
+    const duration=$('youtubeVideoDuration').value.trim();
+    if(duration && !/^(?:\d{1,2}:)?\d{1,2}:[0-5]\d$/.test(duration)){
+      status('youtubeVideoStatus','Enter a runtime such as 12:34 or 1:02:34.',true);
+      return;
+    }
+    const payload={youtube_id:videoId,title,duration:duration||null,description:$('youtubeVideoDescription').value.trim(),category:$('youtubeVideoCategory').value.trim()||'Tutorial',sort_order:Number($('youtubeVideoOrder').value)||0,is_published:$('youtubeVideoPublished').checked};
     const button=$('ownerVideoSubmit');button.disabled=true;status('youtubeVideoStatus','Checking video link…');
     try {
       // A preflight check gives useful feedback; the UNIQUE constraint still protects against races.

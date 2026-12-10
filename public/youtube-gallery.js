@@ -307,6 +307,7 @@
     visual.append(poster(video));
     const top = el('span', 'cinema-tile__top');
     top.append(el('span','cinema-chip',categoryText(video)));
+    if (video.duration) top.append(el('span','cinema-chip',video.duration));
     visual.append(top, playIcon('cinema-play--tile'));
     visual.addEventListener('click', () => play(video, index, visual));
     const copy = el('div', 'cinema-tile__copy');
@@ -458,7 +459,7 @@
     } else if (config.url && config.key && /^https:\/\//.test(config.url)) {
       const [profileResult, videoResult] = await Promise.allSettled([
         fetchJson('portfolio_profile?id=eq.main&select=youtube_channel_url'),
-        fetchJson('portfolio_videos?select=id,title,description,category,youtube_id,sort_order&is_published=eq.true&order=sort_order.asc,created_at.desc')
+        fetchJson('portfolio_videos?select=id,title,description,category,youtube_id,sort_order,duration&is_published=eq.true&order=sort_order.asc,created_at.desc')
       ]);
       if (profileResult.status === 'fulfilled') applyChannel(profileResult.value?.[0]?.youtube_channel_url || config.channelUrl);
       if (videoResult.status === 'fulfilled') rows = videoResult.value;
