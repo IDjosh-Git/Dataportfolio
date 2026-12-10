@@ -118,7 +118,7 @@ html[data-public-page="home"] #home #heroWorkspaceImage {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 html[data-public-page="home"] #home .hero-workspace-fill {
