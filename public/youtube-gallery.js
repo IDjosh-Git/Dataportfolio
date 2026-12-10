@@ -7,11 +7,10 @@
   const section = $('#youtube');
   const grid = $('#youtubeVideoGrid');
   const dialog = $('#cinemaDialog');
-  if (!section || !grid || !dialog) return;
+  const compact = section?.hasAttribute('data-compact-gallery');
+  if (!section || (!compact && (!grid || !dialog))) return;
 
   const config = window.PORTFOLIO_YOUTUBE || {};
-  const stage = $('#cinemaStage');
-  const soloNote = $('#cinemaSoloNote');
   const feature = $('#cinemaFeature');
   const countDisplay = $('#cinemaVideoCount');
   const filters = $('#youtubeFilters');
@@ -35,7 +34,7 @@
   const dialogPrev = $('#cinemaDialogPrev');
   const dialogNext = $('#cinemaDialogNext');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const scriptVersion = '2026.11.02-gallery-refined';
+  const scriptVersion = '2026.12.10-video-library';
   const ytWatch = id => `https://www.youtube.com/watch?v=${id}`;
   const ytPoster = (id, size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
   let videos = [];
@@ -106,7 +105,8 @@
         shortDescription: details?.[2] || safeText(item.description, 700),
         caseStudy: details?.[3],
         description: safeText(item.description, 700),
-        category: safeText(item.category, 60) || 'Tutorials'
+        category: safeText(item.category, 60) || 'Tutorials',
+        duration: /^(?:\d{1,2}:)?\d{1,2}:[0-5]\d$/.test(item.duration || '') ? item.duration : ''
       };
     }).filter(Boolean).sort((a, b) => Number(b.id === leadVideo) - Number(a.id === leadVideo));
   }
@@ -181,6 +181,15 @@
       ], {duration: 320, easing: 'cubic-bezier(.16,1,.3,1)'});
     }
   }
+  function playerFrame(video) {
+    const frame = el('iframe', 'cinema-dialog__iframe');
+    frame.title = `YouTube player: ${video.title}`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`;
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    return frame;
+  }
   function buildPlayer() {
     const video = visible[activeIndex];
     if (!video) return;
@@ -188,12 +197,7 @@
     const loading = el('div','cinema-dialog__loading','Preparing your video…');
     loading.setAttribute('role','status');
     screen.append(loading);
-    const frame = el('iframe', 'cinema-dialog__iframe');
-    frame.title = `YouTube player: ${video.title}`;
-    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`;
-    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    const frame = playerFrame(video);
     frame.addEventListener('load', () => { loading.remove(); }, {once:true});
     screen.append(frame);
     dialogTitle.textContent = video.title;
@@ -225,12 +229,12 @@
     opener = null;
     animatingClose = false;
   }
-  closeButton.addEventListener('click', closePlayer);
-  dialog.addEventListener('cancel', event => { event.preventDefault(); closePlayer(); });
-  dialog.addEventListener('click', event => { if (event.target === dialog) closePlayer(); });
-  dialogPrev.addEventListener('click', () => navigatePlayer(-1));
-  dialogNext.addEventListener('click', () => navigatePlayer(1));
-  dialog.addEventListener('keydown', event => {
+  closeButton?.addEventListener('click', closePlayer);
+  dialog?.addEventListener('cancel', event => { event.preventDefault(); closePlayer(); });
+  dialog?.addEventListener('click', event => { if (event.target === dialog) closePlayer(); });
+  dialogPrev?.addEventListener('click', () => navigatePlayer(-1));
+  dialogNext?.addEventListener('click', () => navigatePlayer(1));
+  dialog?.addEventListener('keydown', event => {
     if (event.target.closest('iframe')) return;
     if (event.key === 'ArrowLeft' && !event.altKey && !event.ctrlKey) {event.preventDefault();navigatePlayer(-1);}
     if (event.key === 'ArrowRight' && !event.altKey && !event.ctrlKey) {event.preventDefault();navigatePlayer(1);}
@@ -242,29 +246,56 @@
     link.href = '/case-study.html?id=' + encodeURIComponent(video.caseStudy);
     return link;
   }
-  function createFeature(video, index) {
-    const card = el('article', 'cinema-feature__card cinema-enter');
-    card.style.setProperty('--enter-delay', '70ms');
-    const button = el('button', 'cinema-feature__button');
-    button.type = 'button';
-    button.setAttribute('aria-label', `Play featured video: ${video.title}`);
-    const photo = poster(video, true);
-    const scrim = el('span', 'cinema-feature__scrim');
-    const top = el('span', 'cinema-feature__top');
-    top.append(el('span', 'cinema-chip cinema-chip--featured', 'Featured walkthrough'));
-    const content = el('span', 'cinema-feature__content');
-    const overline = el('span', 'cinema-feature__genre', `${categoryText(video)}   •   WATCH NOW`);
-    const title = el('span', 'cinema-feature__title', video.title);
-    const desc = el('span', 'cinema-feature__description', video.shortDescription);
-    const action = el('span', 'cinema-feature__action');
-    action.append(playIcon('cinema-play--hero'), el('span','cinema-feature__watch','Watch walkthrough'), el('span','cinema-feature__arrow','↗'));
-    content.append(overline, title, desc, action);
-    button.append(photo, scrim, top, content);
-    button.addEventListener('click', () => play(video, index, button));
-    card.append(button);
-    const caseLink = createCaseLink(video);
-    if (caseLink) card.append(caseLink);
-    return card;
+  function renderCompact() {
+    const playlist = $('#homePlaylist');
+    feature.replaceChildren();
+    playlist.replaceChildren();
+    $('#homePlaylistHeading').hidden = !videos.length;
+    status.hidden = Boolean(videos.length);
+    status.textContent = videos.length ? '' : loadFailed
+      ? 'The video library is temporarily unavailable.'
+      : 'No published videos yet.';
+    if (!videos.length) return;
+
+    const featured = videos[0];
+    const player = el('div', 'home-video-player');
+    const title = el('h3', 'home-video-title', featured.title);
+    const details = el('div', 'home-video-details');
+    const buttons = new Map();
+    const updateDetails = video => {
+      title.textContent = video.title;
+      details.replaceChildren(title);
+      const link = createCaseLink(video);
+      if (link) details.append(link);
+    };
+    const playInline = video => {
+      const restoreFocus = player.contains(document.activeElement);
+      const frame = playerFrame(video);
+      player.replaceChildren(frame);
+      if (restoreFocus) frame.focus({preventScroll: true});
+      updateDetails(video);
+      for (const [id, item] of buttons) item.setAttribute('aria-pressed', String(id === video.id));
+    };
+    const preview = el('button', 'home-video-preview');
+    preview.type = 'button';
+    preview.setAttribute('aria-label', `Play ${featured.title}`);
+    preview.append(poster(featured, true), playIcon());
+    preview.addEventListener('click', () => playInline(featured));
+    player.append(preview);
+    feature.append(player, details);
+    updateDetails(featured);
+
+    for (const video of videos.slice(0, 3)) {
+      const item = el('button', 'home-playlist-item');
+      item.type = 'button';
+      item.setAttribute('aria-pressed', String(video.id === featured.id));
+      const thumbnail = poster(video);
+      if (video.duration) thumbnail.append(el('span', 'home-playlist-duration', video.duration));
+      item.append(thumbnail, el('span', 'home-playlist-title', video.title));
+      item.addEventListener('click', () => playInline(video));
+      buttons.set(video.id, item);
+      playlist.append(item);
+    }
   }
   function createTile(video, index) {
     const article = el('article', 'cinema-tile cinema-enter');
@@ -332,36 +363,27 @@
     clearFilters.hidden = reason !== 'no-match';
   }
   function render() {
+    if (compact) { renderCompact(); return; }
     const query = (search.value || '').trim().toLocaleLowerCase();
     visible = videos.filter(v => (category === 'all' || v.category === category) && (!query || [v.title,v.description,v.shortDescription,v.category].some(s => s.toLocaleLowerCase().includes(query))));
     if (revealObserver) revealObserver.disconnect();
-    feature.replaceChildren(); grid.replaceChildren();
+    grid.replaceChildren();
     grid.scrollLeft = 0;
-    if (!visible.length) {
-      soloNote.hidden = true;
-      stage.hidden = true;
-      showEmpty(videos.length ? 'no-match' : 'empty');
-      setStatus(videos.length ? 'No videos found. Try another search or category.' : loadFailed ? 'Video library unavailable; use the YouTube channel link.' : 'No published videos yet');
-      updateFilmstrip();
-      return;
-    }
-    showEmpty(null);
-    soloNote.hidden = visible.length !== 1;
-    stage.hidden = false;
-    feature.append(createFeature(visible[0],0));
-    stage.classList.add('cinema-stage--solo');
+    showEmpty(visible.length ? null : videos.length ? 'no-match' : 'empty');
     const fragment = document.createDocumentFragment();
-    visible.slice(1).forEach((video,i) => fragment.append(createTile(video,i+1)));
+    visible.forEach((video, index) => fragment.append(createTile(video, index)));
     grid.append(fragment);
-    setStatus(`${visible.length} ${visible.length === 1 ? 'film' : 'films'} in this collection`);
+    setStatus(visible.length ? `${visible.length} ${visible.length === 1 ? 'video' : 'videos'} in this collection`
+      : videos.length ? 'No videos found. Try another search or category.'
+      : loadFailed ? 'Video library unavailable; use the YouTube channel link.' : 'No published videos yet');
     setupReveals();
     updateFilmstrip();
   }
-  clearFilters.addEventListener('click', () => {category = 'all';search.value='';drawFilters();render();search.focus();});
-  search.addEventListener('input', render);
+  clearFilters?.addEventListener('click', () => {category = 'all';search.value='';drawFilters();render();search.focus();});
+  search?.addEventListener('input', render);
 
   function setupReveals() {
-    const elements = [...stage.querySelectorAll('.cinema-enter'), ...grid.querySelectorAll('.cinema-enter')];
+    const elements = grid.querySelectorAll('.cinema-enter');
     if (reducedMotion.matches || !('IntersectionObserver' in window)) {
       elements.forEach(item=>item.classList.add('is-visible'));
       return;
@@ -406,15 +428,15 @@
     }
   }
   function scheduleFilmstrip() {if (!scrollQueued) {scrollQueued=true;requestAnimationFrame(updateFilmstrip);}}
-  grid.addEventListener('scroll',scheduleFilmstrip,{passive:true});
+  grid?.addEventListener('scroll',scheduleFilmstrip,{passive:true});
   function advance(direction) {grid.scrollBy({left:scrollStep()*direction,behavior:reducedMotion.matches?'auto':'smooth'});scheduleFilmstrip();}
-  prev.addEventListener('click',()=>advance(-1));
-  next.addEventListener('click',()=>advance(1));
-  grid.addEventListener('keydown',event=>{
+  prev?.addEventListener('click',()=>advance(-1));
+  next?.addEventListener('click',()=>advance(1));
+  grid?.addEventListener('keydown',event=>{
     if (event.target!==grid || view!=='filmstrip') return;
     if (event.key==='ArrowRight'||event.key==='ArrowLeft') {event.preventDefault();advance(event.key==='ArrowRight'?1:-1);}
   });
-  window.addEventListener('resize',scheduleFilmstrip,{passive:true});
+  if (grid) window.addEventListener('resize',scheduleFilmstrip,{passive:true});
 
   async function fetchJson(path) {
     const controller = new AbortController();
@@ -443,15 +465,15 @@
       else {loadFailed=true; console.warn('[YouTube showcase] Failed to load published videos:',videoResult.reason);}
     }
     videos = normalizeVideos(rows);
-    countDisplay.textContent = twoDigits(videos.length);
-    drawFilters();
+    if (countDisplay) countDisplay.textContent = twoDigits(videos.length);
+    if (filters) drawFilters();
     render();
     section.dataset.cinemaReady = 'true';
   }
   initialize().catch(error=>{
     loadFailed=true;
     console.warn('[YouTube showcase] Could not initialize:',error);
-    videos=[];drawFilters();render();section.dataset.cinemaReady='true';
+    videos=[];if (filters) drawFilters();render();section.dataset.cinemaReady='true';
   });
   window.PortfolioYouTube = Object.freeze({videoId,channelUrl,version:scriptVersion,refresh:initialize});
 })();

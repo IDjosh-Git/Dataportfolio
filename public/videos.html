@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-public-page="videos">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Library | Portfolio</title>
+<meta name="description" content="Browse analytics tutorials and dashboard walkthroughs.">
+<link rel="canonical" href="https://idjoshportfolio.vercel.app/videos.html">
+<script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='monochrome';</script>
+<script src="site-palette-bootstrap.js?v=public-contrast"></script>
+<link rel="stylesheet" href="portfolio-home.css?v=premium-data-insight-hero-20261205">
+<link rel="stylesheet" href="premium-five-themes.css?v=concise-insight-hero" data-premium-five-themes>
+<link rel="stylesheet" href="public-navigation-layout.css?v=compact-video-library">
+</head>
+<body>
+<main id="main-content">
+  <div class="container video-library-back"><a href="/#youtube">← Back to portfolio</a></div>
+<section aria-labelledby="youtubeHeading" class="youtube-section cinema-showcase" id="youtube" data-video-library>
+  <div class="cinema-aura cinema-aura--red" aria-hidden="true"></div>
+  <div class="cinema-aura cinema-aura--blue" aria-hidden="true"></div>
+  <div class="container cinema-shell">
+    <header class="cinema-heading">
+      <div class="cinema-heading__copy">
+        <h1 id="youtubeHeading">Video library</h1>
+        <p data-site-copy="youtube.subtitle">Practical tutorials in data analytics, dashboards and the tools behind better decisions.</p>
+      </div>
+      <div class="cinema-heading__aside">
+        <div class="cinema-heading__counter"><span id="cinemaVideoCount">00</span><span class="cinema-heading__counter-unit">FILMS<br>IN THE LIBRARY</span></div>
+        <a class="cinema-channel" data-youtube-channel hidden target="_blank" rel="noopener noreferrer" aria-label="Visit the portfolio YouTube channel in a new tab"><span class="cinema-channel__icon" aria-hidden="true">▶</span><span>Explore the channel</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <div class="cinema-library" id="cinemaLibrary">
+      <div class="cinema-tools">
+        <div class="cinema-filters" id="youtubeFilters" role="group" aria-label="Filter videos by category"></div>
+        <div class="cinema-tools__right">
+          <label class="cinema-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="sr-only">Search YouTube videos</span><input id="youtubeSearch" class="cinema-search" type="search" placeholder="Search the library" autocomplete="off"/></label>
+
+        </div>
+      </div>
+      <div class="cinema-library__subhead"><p id="youtubeStatus" class="cinema-status" role="status" aria-live="polite">Loading the collection…</p><span class="cinema-library__note">PRACTICAL LEARNING</span></div>
+      <div class="cinema-feed-wrap" id="youtubeCarousel"><div id="youtubeVideoGrid" class="cinema-feed" role="region" aria-label="YouTube video gallery" tabindex="0"></div></div>
+      <div class="cinema-filmstrip-footer" id="cinemaFilmstripControls" hidden><div class="cinema-filmstrip-hint">DRAG, SWIPE OR USE THE ARROWS TO EXPLORE <span aria-hidden="true">↔</span></div><div class="cinema-filmstrip-rail"><span id="cinemaProgressThumb"></span></div><div class="cinema-filmstrip-buttons"><span id="cinemaPosition" aria-live="off"></span><button class="cinema-round-button" type="button" id="youtubePrev" aria-label="Scroll video gallery left" aria-controls="youtubeVideoGrid">←</button><button class="cinema-round-button" type="button" id="youtubeNext" aria-label="Scroll video gallery right" aria-controls="youtubeVideoGrid">→</button></div></div>
+      <div class="cinema-empty" id="youtubeEmpty" hidden><span class="cinema-empty__symbol" aria-hidden="true">◉</span><span class="cinema-overline">THE NEXT FRAME IS COMING</span><h3 id="cinemaEmptyTitle">More stories are on their way.</h3><p id="cinemaEmptyMessage">Published videos will appear here automatically. In the meantime, explore the channel for more inspiration.</p><a data-youtube-channel hidden target="_blank" rel="noopener noreferrer">Go to YouTube ↗</a><button id="cinemaClearFilters" type="button" hidden>Clear filters</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<dialog id="cinemaDialog" class="cinema-dialog" aria-labelledby="cinemaDialogTitle" aria-describedby="cinemaDialogDescription">
+  <div class="cinema-dialog__panel">
+    <div class="cinema-dialog__bar"><span class="cinema-dialog__brand"><i></i> VIDEO PLAYER <span>/ YOUTUBE</span></span><button id="cinemaDialogClose" type="button" class="cinema-dialog__close" aria-label="Close video player">CLOSE <span aria-hidden="true">×</span></button></div>
+    <div class="cinema-dialog__screen" id="cinemaDialogScreen"></div>
+    <div class="cinema-dialog__details"><div><span id="cinemaDialogCategory" class="cinema-dialog__category"></span><h2 id="cinemaDialogTitle">Video</h2><p id="cinemaDialogDescription"></p></div><div class="cinema-dialog__actions"><a id="cinemaDialogYoutube" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a><div class="cinema-dialog__pager"><button type="button" id="cinemaDialogPrev" aria-label="Previous video">←</button><button type="button" id="cinemaDialogNext" aria-label="Next video">→</button></div></div></div>
+  </div>
+</dialog>
+<script>
+    window.PORTFOLIO_YOUTUBE = {
+      url: "https://hotysnqorkqbiconjskl.supabase.co",
+      key: "sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP"
+    };
+  </script>
+<script defer src="youtube-gallery.js?v=compact-video-library"></script>
+</body>
+</html>
