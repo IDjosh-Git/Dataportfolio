@@ -125,15 +125,6 @@ html[data-public-page="home"] #home .hero-workspace-backdrop img {
   }
   html[data-public-page="home"] #home .hero-workspace-backdrop img { object-position: 33% center; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html[data-public-page="home"] #home .hero-workspace-backdrop img {
-    animation: hero-workspace-zoom 5s ease-out both;
-  }
-}
-@keyframes hero-workspace-zoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.07); }
-}
 
 /* Give the featured summary more room while preserving the report image. */
 html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main#main-content #featured-work #featuredProjectCard > .featured-project-content {
@@ -400,4 +391,112 @@ footer.public-footer.compact-footer .footer-top-link { margin-inline-start: auto
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* The workspace moves independently of the readable workflow. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #home .hero-workspace-backdrop img {
+    transform-origin: 72% 52%;
+    transform: perspective(1100px) translate3d(var(--workspace-x, 0px), var(--workspace-y, 0px), 0)
+      rotateX(var(--workspace-rx, 0deg)) rotateY(var(--workspace-ry, 0deg)) scale(1.045);
+    transition: transform 480ms ease-out;
+  }
+  #home .hero-workspace-backdrop { perspective: 1100px; }
+  #home[data-workspace-motion] .hero-workspace-backdrop {
+    animation: workspace-entry 1350ms cubic-bezier(.2,.65,.25,1) both;
+  }
+  #home .hero-workspace-depth {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 76% 52%, rgb(255 255 255 / .16), transparent 44%);
+    transform: translate3d(var(--workspace-light-x, 0px), var(--workspace-light-y, 0px), 0);
+    transition: transform 480ms ease-out;
+  }
+}
+@keyframes workspace-entry {
+  from { transform: scale(1.028) translateX(5px); }
+  to { transform: none; }
+}
+
+#heroInsightWorkflow {
+  --flow-shadow: 18 21 33;
+  --flow-rim: rgb(255 255 255 / .65);
+  --flow-light: rgb(255 255 255 / .68);
+  --flow-card-shadow: inset 1px 1px 0 var(--flow-rim), 1px 3px 0 rgb(var(--flow-shadow) / .14),
+    3px 7px 10px -4px rgb(var(--flow-shadow) / .28), 10px 19px 29px -12px rgb(var(--flow-shadow) / .3);
+  --flow-lift-shadow: inset 1px 1px 0 var(--flow-rim), 1px 3px 0 rgb(var(--flow-shadow) / .16),
+    6px 12px 16px -5px rgb(var(--flow-shadow) / .32), 18px 29px 38px -13px rgb(var(--flow-shadow) / .36);
+}
+html[data-theme="dark"] #heroInsightWorkflow {
+  --flow-shadow: 0 0 0;
+  --flow-rim: rgb(255 255 255 / .19);
+  --flow-light: color-mix(in srgb, var(--insight-accent) 22%, transparent);
+}
+#heroInsightWorkflow::before {
+  inset: 9% -4% -8%;
+  background: rgb(var(--flow-shadow) / .35);
+  filter: blur(28px);
+  mask-image: none;
+  transform: translate(11px, 13px) scale(.93);
+}
+#heroInsightWorkflow::after {
+  inset: -12%;
+  background: radial-gradient(ellipse 45% 43% at 50% 73%, var(--flow-light), transparent);
+  animation: none;
+  opacity: .85;
+}
+#heroInsightWorkflow :is(.insight-stage, .insight-dashboard) {
+  animation: none;
+  box-shadow: var(--flow-card-shadow);
+}
+#heroInsightWorkflow .insight-dashboard {
+  position: relative;
+  z-index: 1;
+  transform: translateY(-2px);
+  box-shadow: var(--flow-lift-shadow);
+}
+#heroInsightWorkflow .insight-report-frame {
+  border: 1px solid var(--insight-line);
+  box-shadow: inset 0 2px 5px rgb(var(--flow-shadow) / .19);
+}
+#heroInsightWorkflow :is(.insight-diagram-accent, .insight-chart-trace, .insight-chart-point--end, .insight-float-label) {
+  animation: none;
+}
+#heroInsightWorkflow .insight-stage::after,
+#heroInsightWorkflow .insight-dashboard::after { animation: none; }
+#heroInsightWorkflow .insight-connector::after { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #heroInsightWorkflow[data-flow-started] .insight-stage--source { animation: flow-card-lift 700ms ease-in-out both; }
+  #heroInsightWorkflow[data-flow-started] .insight-stage--model { animation: flow-card-lift 700ms 760ms ease-in-out both; }
+  #heroInsightWorkflow[data-flow-started] .insight-dashboard { animation: flow-dashboard-lift 1120ms 1520ms ease-in-out both; }
+  #heroInsightWorkflow[data-flow-started]::after { animation: flow-light 2300ms ease-in-out both; }
+  #heroInsightWorkflow[data-flow-started] .insight-connector--model::after { animation: flow-dot-x 480ms 390ms linear both; }
+  #heroInsightWorkflow[data-flow-started] .insight-connector--dashboard::after { animation: flow-dot-y 480ms 1150ms linear both; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  #heroInsightWorkflow[data-flow-started] .insight-connector--model::after { animation-name: flow-dot-y; }
+}
+@keyframes flow-dot-x {
+  0% { left: 0; opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes flow-dot-y {
+  0% { top: 0; left: 50%; opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { top: 100%; left: 50%; opacity: 0; }
+}
+@keyframes flow-card-lift {
+  0%, 100% { transform: none; box-shadow: var(--flow-card-shadow); }
+  35%, 55% { transform: translateY(-4px) scale(1.035); box-shadow: var(--flow-lift-shadow); }
+}
+@keyframes flow-dashboard-lift {
+  0% { transform: none; box-shadow: var(--flow-card-shadow); }
+  35%, 68% { transform: translateY(-5px) scale(1.045); box-shadow: var(--flow-lift-shadow); }
+  100% { transform: translateY(-2px); box-shadow: var(--flow-lift-shadow); }
+}
+@keyframes flow-light {
+  0% { transform: translate(-18%, -25%); opacity: .72; }
+  38% { transform: translate(18%, -25%); opacity: .9; }
+  72%, 100% { transform: none; opacity: .85; }
 }
