@@ -15,6 +15,7 @@
     root.classList.add('public-nav-ready', 'page-ready');
     observeFeaturedWork();
     startHeroMotion();
+    startHomepageEntrances();
     if (!indicator) return;
     indicator.classList.add('is-complete');
     if (reduced()) { indicator.remove(); return; }
@@ -53,6 +54,25 @@
       scene.style.setProperty('--home-pan-x', ((event.clientX - bounds.left) / bounds.width - .5) * 24 + 'px');
       scene.style.setProperty('--home-pan-y', ((event.clientY - bounds.top) / bounds.height - .5) * 20 + 'px');
     }, {passive:true});
+  }
+  function startHomepageEntrances() {
+    if (root.dataset.publicPage !== 'home' || reduced()) return;
+    root.classList.add('home-entrances-ready');
+    if (typeof IntersectionObserver !== 'function') return;
+
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!reduced()) entry.target.classList.add('home-section-entrance');
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    for (const section of document.querySelectorAll('main > section:not(#home)')) {
+      const heading = section.querySelector('h2');
+      if (heading) observer.observe(heading);
+    }
+    document.querySelectorAll('#report-process .report-process-card').forEach(card => observer.observe(card));
   }
   function observeFeaturedWork() {
     const section = document.getElementById('featured-work');
