@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const home=readFileSync('public/index.html','utf8');
+const videos=readFileSync('public/videos.html','utf8');
 const owner=readFileSync('public/owner.html','utf8');
 
 function findAnchor(markup, marker){
@@ -37,8 +38,8 @@ test('V43 Studio sign-in and featured public links use the same tab',()=>{
   assert.doesNotMatch(owner,/link\.target='_blank';link\.rel='noopener noreferrer';\s*link\.textContent='View public/);
 });
 
-test('V43 external YouTube and report destinations retain their separate-tab behavior',()=>{
-  const youtube=findAnchor(home,'id="cinemaDialogYoutube"');
+test('External YouTube and Studio file previews retain separate tabs',()=>{
+  const youtube=findAnchor(videos,'id="cinemaDialogYoutube"');
   assert.match(youtube,/target="_blank"/);
   assert.match(owner,/link\.target = "_blank"/); // Current cover/report file views
 });

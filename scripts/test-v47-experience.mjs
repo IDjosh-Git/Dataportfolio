@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = f => fs.readFileSync(f,'utf8');
 const home=read('public/index.html');
+const videos=read('public/videos.html');
 const contact=read('public/contact.html');
 const faq=read('public/questions.html');
 const chat=read('public/portfolio-chat.js');
@@ -33,10 +34,12 @@ test('FAQ displays twelve curated original entries and preserves all sixty sourc
   assert.match(home,/>FAQ<\/a>/);
 });
 
-test('YouTube retains published data and player while presenting one responsive gallery',()=>{
+test('YouTube retains published data and player across the compact homepage and searchable library',()=>{
   assert.match(home,/id="cinemaFeature"/);
-  assert.match(home,/id="youtubeVideoGrid"/);
-  assert.match(home,/id="cinemaDialog"/);
+  assert.match(home,/id="homePlaylist"/);
+  assert.match(home,/href="\/videos\.html">View all videos/);
+  assert.match(videos,/id="youtubeVideoGrid"/);
+  assert.match(videos,/id="cinemaDialog"/);
   assert.doesNotMatch(home,/data-cinema-view="filmstrip"/);
   assert.match(gallery,/portfolio_videos\?select=/);
   assert.match(gallery,/img\.loading = 'lazy'/);
