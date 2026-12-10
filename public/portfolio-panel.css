@@ -1,0 +1,91 @@
+.ai-panel-backdrop[hidden], #aiWindow[hidden] { display: none !important; }
+.ai-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgb(9 15 24 / .54);
+}
+html body:not(.owner-body) #aiWindow { z-index: 1101 !important; }
+#aiWindow .ai-stream { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#aiWindow :is(.ai-window-head,.ai-compose,.ai-privacy) { flex: 0 0 auto; }
+#aiWindow .ai-prompt-list, #aiWindow .ai-evidence-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#aiWindow .ai-prompt-list { margin-block: 10px; }
+#aiWindow .ai-prompt-list button {
+  padding: 7px 11px;
+  border: 1px solid var(--site-line, #758195);
+  border-radius: 10px;
+  background: var(--site-panel, #fff);
+  color: var(--site-ink, #132136);
+  text-align: start;
+  cursor: pointer;
+}
+#aiWindow .ai-evidence { display: grid; gap: 9px; margin-block: 8px 12px; }
+#aiWindow .ai-project-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px;
+  border: 1px solid var(--site-line, #758195);
+  border-radius: 12px;
+}
+#aiWindow .ai-project-card img { width: 64px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; }
+#aiWindow .ai-project-card p { margin-block: 3px 6px; }
+#aiWindow .ai-evidence a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+#aiWindow .ai-project-card a + a { margin-inline-start: 10px; }
+@media (min-width: 761px) {
+  html:root body:not(.owner-body) #aiWindow {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: min(680px, calc(100vw - 40px)) !important;
+    height: min(730px, calc(100dvh - 48px)) !important;
+    max-height: calc(100dvh - 48px) !important;
+    transform: none !important;
+  }
+  body.ai-chat-open { overflow: hidden; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  #aiWindow:not([hidden]) { animation: portfolio-panel-open 200ms ease-out both; }
+  .ai-panel-backdrop:not([hidden]) { animation: portfolio-overlay-open 170ms ease-out both; }
+}
+@keyframes portfolio-panel-open {
+  from { opacity: 0; scale: .96; translate: 0 10px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes portfolio-overlay-open { from { opacity: 0; } to { opacity: 1; } }
+
+/* Case studies use a separate page stylesheet. */
+.case-study-page #aiLauncher {
+  position: fixed; inset: auto 18px 18px auto; z-index: 765;
+  display: flex; gap: 7px; align-items: center; padding: 10px 14px;
+  border: 1px solid var(--site-line, #758195); border-radius: 999px;
+  background: var(--site-panel, #fff); color: var(--site-ink, #132136); cursor: pointer;
+}
+.case-study-page #aiLauncher svg { width: 18px; fill: currentColor; }
+.case-study-page #aiWindow {
+  position: fixed; display: flex; flex-direction: column; overflow: hidden;
+  box-sizing: border-box; padding: 16px; border: 1px solid var(--site-line, #758195);
+  border-radius: 18px; background: var(--site-panel, #fff); color: var(--site-ink, #132136);
+  box-shadow: 0 20px 60px rgb(0 0 0 / .26);
+}
+.case-study-page #aiWindow .ai-window-head { display: flex; align-items: center; gap: 8px; }
+.case-study-page #aiWindow .ai-title { flex: 1; }
+.case-study-page #aiWindow .ai-stream { padding-block: 12px; }
+.case-study-page #aiWindow .ai-message { white-space: pre-wrap; padding: 8px 0; }
+.case-study-page #aiWindow .ai-source, .case-study-page #aiWindow .ai-privacy { font-size: .8rem; }
+.case-study-page #aiWindow .ai-compose { display: flex; gap: 8px; margin-block: 10px; }
+.case-study-page #aiWindow textarea { flex: 1; min-width: 0; resize: none; }
+.case-study-page #aiWindow button { cursor: pointer; }
+@media (max-width: 760px) {
+  .case-study-page.ai-chat-open { position: fixed; inset: var(--ai-page-scroll, 0px) 0 auto; width: 100%; }
+  .case-study-page #aiWindow {
+    inset: var(--ai-visible-top, 0px) 0 auto;
+    height: var(--ai-visible-height, 100dvh);
+    border-radius: 0;
+  }
+}

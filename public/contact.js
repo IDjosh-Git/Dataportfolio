@@ -19,15 +19,16 @@
  fallback('Checking direct email service…');
  fetch('/api/contact',{cache:'no-store',signal:AbortSignal.timeout(7000)}).then(r=>r.ok?r.json():null).then(data=>{
   enabled=Boolean(data?.enabled);siteKey=data?.turnstileSiteKey||'';
-  if(enabled){button.disabled=false;button.innerHTML=primary;message('Secure form ready. Submit to send directly from this website.');loadTurnstile(siteKey);}
+  if(enabled){button.disabled=false;button.innerHTML=primary;message('');loadTurnstile(siteKey);}
   else fallback();
  }).catch(()=>fallback());
+ const subject=()=>form.elements.subject.value.trim()||'Portfolio enquiry';
  function openEmailApp(){
   const email=document.querySelector('[data-profile-link="email"]')?.getAttribute('href')?.replace(/^mailto:/,'').split('?')[0]||'';
   if(!email){message('No recipient email is listed. Please use the contact icons.','error');return;}
-  const subject=form.elements.subject.value.trim(),body=`Hello,\n\n${form.elements.message.value.trim()}\n\nFrom: ${form.elements.name.value.trim()}\nReply email: ${form.elements.email.value.trim()}`;
+  const body=`Hello,\n\n${form.elements.message.value.trim()}\n\nFrom: ${form.elements.name.value.trim()}\nReply email: ${form.elements.email.value.trim()}`;
   // This opens a compose window; only the visitor can press Send in their mail app.
-  window.location.href=`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href=`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body)}`;
   message('Your email app should open with your message. Review it and press Send there; the website has not sent it.');
  }
  form.addEventListener('submit',async e=>{
@@ -37,7 +38,7 @@
   if(siteKey&&!token){message('Please complete the security check first.','error');return;}
   button.disabled=true;message('Sending your message…');
   try{
-   const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(12000),body:JSON.stringify({name:form.elements.name.value,email:form.elements.email.value,subject:form.elements.subject.value,message:form.elements.message.value,website:form.elements.website.value,startedAt,turnstileToken:token})});
+   const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(12000),body:JSON.stringify({name:form.elements.name.value,email:form.elements.email.value,subject:subject(),message:form.elements.message.value,website:form.elements.website.value,startedAt,turnstileToken:token})});
    const body=await response.json().catch(()=>({error:'Email service did not return a response.'}));
    if(!response.ok||!body.ok){message(body.error||'The message was not sent. You can use the email icon instead.','error');return;}
    form.reset();startedAt=Date.now();message('Your message was sent successfully. Thank you!','success');
