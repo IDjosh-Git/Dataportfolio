@@ -32,7 +32,7 @@ test('V48 case study has semantic optional sections and hides navigation to miss
  assert.match(render,/\$\('caseFacts'\)\.hidden = factsData\.length===0/);
  assert.match(render,/description\.append\(create\('h3','','Project-reported outcome'\)\)/);
  assert.doesNotMatch(render,/Independently verified business outcomes have not been provided/);
- assert.match(render,/rel='noopener noreferrer'/);
+ assert.match(render,/link\.href=href;\s*link\.target='_self';/);
 });
 
 test('V48 Studio edits all structured fields, previews them, confirms impact, and checks schema before upload',()=>{

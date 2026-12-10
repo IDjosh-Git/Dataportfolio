@@ -144,6 +144,7 @@
     const arrow=create('span','case-evidence-link__arrow','↗');
     arrow.setAttribute('aria-hidden','true');
     link.href=href;
+    link.target='_self';
     link.append(create('span','case-evidence-link__label',label),arrow);
     links.append(link);
   }
