@@ -71,3 +71,35 @@ html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-bod
 @media (max-width: 600px) {
   html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #home.hero { padding-block-start: 30px !important; }
 }
+
+/* The workspace is decorative; the live portfolio dashboard stays in front. */
+html[data-public-page="home"] #home .hero-right { position: relative; isolation: isolate; }
+html[data-public-page="home"] #home .hero-workspace-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: -18px -14px;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 28px;
+  opacity: .55;
+  mask-image: radial-gradient(ellipse at 62% 46%, #000 35%, transparent 78%);
+}
+html[data-public-page="home"][data-theme="dark"] #home .hero-workspace-backdrop { opacity: .43; }
+html[data-public-page="home"] #home .hero-workspace-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% center;
+}
+@media (max-width: 600px) {
+  html[data-public-page="home"] #home .hero-workspace-backdrop { inset: -10px 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-public-page="home"] #home .hero-workspace-backdrop img {
+    animation: hero-workspace-zoom 5s ease-out both;
+  }
+}
+@keyframes hero-workspace-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}

@@ -86,11 +86,11 @@
   'homepage.profileSupportingMode':6,'homepage.profileSupportingFact':120};
  const processFields={"homepage.reportProcess.title":90,"homepage.reportProcess.1.title":75,"homepage.reportProcess.1.body":240,"homepage.reportProcess.2.title":75,"homepage.reportProcess.2.body":240,"homepage.reportProcess.3.title":75,"homepage.reportProcess.3.body":240};
  const curatedKeys = ['projects.curated.1', 'projects.curated.2', 'projects.curated.3'];
- const keys=[...curatedKeys,'hero.title','hero.highlight','hero.subtitle','hero.workButton','hero.contactButton','homepage.featuredProjectId','homepage.featuredVisible',...profileKeys,...Object.keys(processFields)];
+ const keys=[...curatedKeys,'hero.title','hero.highlight','hero.subtitle','hero.backgroundImageUrl','hero.workButton','hero.contactButton','homepage.featuredProjectId','homepage.featuredVisible',...profileKeys,...Object.keys(processFields)];
  const defaults={
   ...Object.fromEntries(curatedKeys.map((key,index)=>[key,["5776436b-88a0-4c5a-a85b-b2e306d391dd","5460cdee-ef9e-44f2-9903-93f31f3551ee","30252fc8-9b3a-4329-a8ea-7cee72fb105f"][index]])),
   'hero.title':'Data Analyst & Power BI Developer','hero.highlight':'Clear reports for business decisions',
-  'hero.subtitle':'','hero.workButton':'View Projects ↗', 'hero.contactButton':'Contact Me',
+  'hero.subtitle':'','hero.backgroundImageUrl':'','hero.workButton':'View Projects ↗', 'hero.contactButton':'Contact Me',
   'homepage.featuredProjectId':'', 'homepage.featuredVisible':'show',
   ...{"homepage.reportProcess.title":"How I Build Reports","homepage.reportProcess.1.title":"Define the decision","homepage.reportProcess.1.body":"Start with the business question, who needs the answer, and what they need to decide.","homepage.reportProcess.2.title":"Build and validate the model","homepage.reportProcess.2.body":"Structure the data, write the DAX measures, and check the results against the source before relying on them.","homepage.reportProcess.3.title":"Design for the reader","homepage.reportProcess.3.body":"Put the key answer first, then give readers the comparisons and detail they need to investigate."},
   ...Object.fromEntries(profileKeys.map(key=>[key,key==='homepage.profileSupportingMode'?'auto':'']))
@@ -106,6 +106,12 @@
   if(!clean(obj['hero.title'],160)||!obj['hero.title'])throw Error('Enter a hero headline (up to 160 characters).');
   if(!clean(obj['hero.highlight'],160)||!obj['hero.highlight'])throw Error('Enter a hero subheading (up to 160 characters).');
   if(!clean(obj['hero.subtitle'],1200))throw Error('The introduction cannot exceed 1,200 characters.');
+  if (obj['hero.backgroundImageUrl']) {
+   try {
+    const image = new URL(obj['hero.backgroundImageUrl']);
+    if (!clean(obj['hero.backgroundImageUrl'],2048) || image.protocol !== 'https:' || image.username || image.password) throw Error();
+   } catch { throw Error('Enter a public HTTPS URL for the hero workspace image.'); }
+  }
   for(const key of ['hero.workButton','hero.contactButton'])if(!clean(obj[key],80)||!obj[key])throw Error('Both call-to-action buttons need a label (up to 80 characters).');
   for(const key of profileKeys)if(!clean(obj[key],profileLimits[key]))throw Error('Profile card text is too long or contains unsupported characters.');
   if(!['auto','custom','hidden'].includes(obj['homepage.profileSupportingMode']))throw Error('Select how the supporting line should appear.');
@@ -281,7 +287,7 @@
     const live=currentCopy(fresh);const original=currentCopy(lastProfile);
     for(const key of keys){if((live[key]??'')!==(original[key]??''))throw Error('Homepage was updated in another session. Reload before saving to avoid overwriting changes.');}
     const merged={...live};
-    for(const key of keys){if(key==='hero.subtitle'||key==='homepage.featuredProjectId'||profileKeys.includes(key)){if(chosen[key])merged[key]=chosen[key];else delete merged[key];}
+    for(const key of keys){if(key==='hero.subtitle'||key==='hero.backgroundImageUrl'||key==='homepage.featuredProjectId'||profileKeys.includes(key)){if(chosen[key])merged[key]=chosen[key];else delete merged[key];}
       else merged[key]=chosen[key];}
     const patch={site_copy:merged,updated_at:new Date().toISOString()};
     const query=client.from('portfolio_profile').update(patch).eq('id','main').eq('updated_at',fresh.updated_at).select('id,site_copy,updated_at').single();

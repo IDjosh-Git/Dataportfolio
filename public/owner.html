@@ -866,6 +866,7 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
                 <div class="home-intro-effective" id="homeIntroEffective" role="note"><div class="home-intro-effective-heading"><strong id="homeIntroSource">Current public introduction · checking published profile…</strong><button type="button" id="homeIntroCopy" class="home-intro-copy" title="Copy effective introduction to editor">Use this wording</button></div><p id="homeIntroEffectiveText">Sign in to view the published introduction.</p><small>Preview only; no changes are published.</small></div>
                 <label><span>Projects button label</span><input name="hero.workButton" required maxlength="80" /></label>
                 <label><span>Contact button label</span><input name="hero.contactButton" required maxlength="80" /></label>
+                <label class="full-width"><span>Hero workspace image URL</span><input name="hero.backgroundImageUrl" type="url" maxlength="2048" placeholder="https://example.com/workspace.webp" autocomplete="off" aria-describedby="heroWorkspaceImageHint" /><small id="heroWorkspaceImageHint">Use a public HTTPS link to a photo. Clear the field to restore the default workspace photo by Keith Pitts.</small></label>
               </div>
             </section>
             <section class="homepage-editor-section" id="homeEditorProfile" data-homepage-editor="profile" aria-labelledby="homeProfileCardHeading" hidden>
@@ -2129,7 +2130,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
 <script src="experience-years.js?v=f09c38c1c05c" defer></script>
 <script src="owner-experience-preview.js?v=83f6521ebedc" defer></script>
 <script src="hero-introduction.js?v=0ec90c8fa2bf" defer></script>
-<script src="owner-homepage-editor.js?v=featured-process-link" defer></script>
+<script src="owner-homepage-editor.js?v=hero-workspace" defer></script>
 <script src="owner-homepage-stats.js?v=codex-stats-20261123" defer></script>
 <script src="owner-services.js?v=174dea43b565" defer></script>
 <script src="portfolio-motion.js?v=8089df2a5b8c" defer></script>
