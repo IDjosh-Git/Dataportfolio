@@ -465,38 +465,75 @@ html[data-theme="dark"] #heroInsightWorkflow {
 #heroInsightWorkflow .insight-stage::after,
 #heroInsightWorkflow .insight-dashboard::after { animation: none; }
 #heroInsightWorkflow .insight-connector::after { animation: none; }
+
+/* Start each segment at the same point in the repeating workflow. */
 @media (prefers-reduced-motion: no-preference) {
-  #heroInsightWorkflow[data-flow-started] .insight-stage--source { animation: flow-card-lift 700ms ease-in-out both; }
-  #heroInsightWorkflow[data-flow-started] .insight-stage--model { animation: flow-card-lift 700ms 760ms ease-in-out both; }
-  #heroInsightWorkflow[data-flow-started] .insight-dashboard { animation: flow-dashboard-lift 1120ms 1520ms ease-in-out both; }
-  #heroInsightWorkflow[data-flow-started]::after { animation: flow-light 2300ms ease-in-out both; }
-  #heroInsightWorkflow[data-flow-started] .insight-connector--model::after { animation: flow-dot-x 480ms 390ms linear both; }
-  #heroInsightWorkflow[data-flow-started] .insight-connector--dashboard::after { animation: flow-dot-y 480ms 1150ms linear both; }
+  #heroInsightWorkflow[data-flow-started] { --flow-period: 4.8s; }
+  #heroInsightWorkflow[data-flow-started] .insight-stage--source {
+    animation: flow-card-lift var(--flow-period) ease-in-out infinite;
+  }
+  #heroInsightWorkflow[data-flow-started] .insight-stage--model {
+    animation: flow-model-lift var(--flow-period) ease-in-out infinite;
+  }
+  #heroInsightWorkflow[data-flow-started] .insight-dashboard {
+    animation: flow-dashboard-lift var(--flow-period) ease-in-out infinite;
+  }
+  #heroInsightWorkflow[data-flow-started]::after {
+    animation: flow-light var(--flow-period) ease-in-out infinite;
+  }
+  #heroInsightWorkflow[data-flow-started] .insight-connector::after {
+    z-index: 3;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--site-on-accent, white);
+    background: var(--insight-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--insight-accent) 27%, transparent),
+      0 0 12px var(--insight-accent);
+  }
+  #heroInsightWorkflow[data-flow-started] .insight-connector--model::after {
+    animation: flow-dot-x var(--flow-period) linear infinite;
+  }
+  #heroInsightWorkflow[data-flow-started] .insight-connector--dashboard::after {
+    animation: flow-dot-dashboard var(--flow-period) linear infinite;
+  }
 }
 @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
-  #heroInsightWorkflow[data-flow-started] .insight-connector--model::after { animation-name: flow-dot-y; }
+  #heroInsightWorkflow[data-flow-started] .insight-connector--model::after {
+    animation-name: flow-dot-model-vertical;
+  }
 }
 @keyframes flow-dot-x {
-  0% { left: 0; opacity: 0; }
-  10%, 90% { opacity: 1; }
-  100% { left: 100%; opacity: 0; }
+  0%, 8% { left: 0; opacity: 0; }
+  9% { opacity: 1; }
+  26% { left: 100%; opacity: 1; }
+  28%, 100% { left: 100%; opacity: 0; }
 }
-@keyframes flow-dot-y {
-  0% { top: 0; left: 50%; opacity: 0; }
-  10%, 90% { opacity: 1; }
-  100% { top: 100%; left: 50%; opacity: 0; }
+@keyframes flow-dot-model-vertical {
+  0%, 8% { top: 0; left: 50%; opacity: 0; }
+  9% { opacity: 1; }
+  26% { top: 100%; left: 50%; opacity: 1; }
+  28%, 100% { top: 100%; left: 50%; opacity: 0; }
+}
+@keyframes flow-dot-dashboard {
+  0%, 34% { top: 0; left: 50%; opacity: 0; }
+  35% { opacity: 1; }
+  51% { top: 100%; left: 50%; opacity: 1; }
+  53%, 100% { top: 100%; left: 50%; opacity: 0; }
 }
 @keyframes flow-card-lift {
-  0%, 100% { transform: none; box-shadow: var(--flow-card-shadow); }
-  35%, 55% { transform: translateY(-4px) scale(1.035); box-shadow: var(--flow-lift-shadow); }
+  0%, 19%, 100% { transform: none; box-shadow: var(--flow-card-shadow); }
+  5%, 10% { transform: translateY(-4px) scale(1.035); box-shadow: var(--flow-lift-shadow); }
+}
+@keyframes flow-model-lift {
+  0%, 22%, 47%, 100% { transform: none; box-shadow: var(--flow-card-shadow); }
+  28%, 36% { transform: translateY(-4px) scale(1.035); box-shadow: var(--flow-lift-shadow); }
 }
 @keyframes flow-dashboard-lift {
-  0% { transform: none; box-shadow: var(--flow-card-shadow); }
-  35%, 68% { transform: translateY(-5px) scale(1.045); box-shadow: var(--flow-lift-shadow); }
-  100% { transform: translateY(-2px); box-shadow: var(--flow-lift-shadow); }
+  0%, 47%, 79%, 100% { transform: translateY(-2px); box-shadow: var(--flow-lift-shadow); }
+  54%, 66% { transform: translateY(-5px) scale(1.045); box-shadow: var(--flow-lift-shadow); }
 }
 @keyframes flow-light {
-  0% { transform: translate(-18%, -25%); opacity: .72; }
-  38% { transform: translate(18%, -25%); opacity: .9; }
-  72%, 100% { transform: none; opacity: .85; }
+  0%, 100% { transform: translate(-18%, -25%); opacity: .72; }
+  29%, 36% { transform: translate(18%, -25%); opacity: .9; }
+  58%, 83% { transform: none; opacity: .85; }
 }
