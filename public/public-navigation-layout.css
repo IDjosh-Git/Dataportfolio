@@ -122,7 +122,7 @@ html[data-public-page="home"] #home .hero-workspace-backdrop img {
   html[data-public-page="home"] #home.hero > .hero-workspace-backdrop::after {
     background: linear-gradient(180deg, color-mix(in srgb, var(--workspace-shade) 97%, transparent), color-mix(in srgb, var(--workspace-shade) 88%, transparent) 43%, color-mix(in srgb, var(--workspace-shade) 45%, transparent) 75%, var(--workspace-shade));
   }
-  html[data-public-page="home"] #home .hero-workspace-backdrop img { object-position: 63% center; }
+  html[data-public-page="home"] #home .hero-workspace-backdrop img { object-position: 33% center; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html[data-public-page="home"] #home .hero-workspace-backdrop img {
@@ -132,4 +132,22 @@ html[data-public-page="home"] #home .hero-workspace-backdrop img {
 @keyframes hero-workspace-zoom {
   from { transform: scale(1); }
   to { transform: scale(1.07); }
+}
+
+/* Give the featured summary more room while preserving the report image. */
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main#main-content #featured-work #featuredProjectCard > .featured-project-content {
+  padding: clamp(16px, 2.1vw, 27px) !important;
+  gap: clamp(8px, 1vw, 14px) !important;
+}
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main#main-content #featured-work #featuredProjectCard h3 {
+  font-size: clamp(1.5rem, 2.8vw, 2.55rem) !important;
+  line-height: 1.1;
+}
+html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main#main-content #featured-work #featuredProjectCard [data-featured="summary"] {
+  margin-block: 0;
+  line-height: 1.55;
+}
+@media (min-width: 1161px) {
+  html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main#main-content #featured-work > .container { width: min(1480px, calc(100% - 64px)) !important; }
+  html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main#main-content #featured-work #featuredProjectCard { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) !important; }
 }
