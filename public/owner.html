@@ -1152,6 +1152,7 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
           <label class="full-width">Video title <input id="youtubeVideoTitle" required type="text" maxlength="160" placeholder="Power BI masterclass"></label>
           <label class="full-width">Description <textarea id="youtubeVideoDescription" rows="3" maxlength="700" placeholder="What will visitors learn?"></textarea></label>
           <label>Category <input id="youtubeVideoCategory" type="text" maxlength="80" value="Tutorial"></label>
+          <label>Runtime <input id="youtubeVideoDuration" type="text" maxlength="8" pattern="([0-9]{1,2}:)?[0-9]{1,2}:[0-5][0-9]" placeholder="12:34" aria-describedby="youtubeVideoDurationHelp"><small id="youtubeVideoDurationHelp">Optional. Use minutes:seconds or hours:minutes:seconds.</small></label>
           <label>Display order <input id="youtubeVideoOrder" type="number" min="0" max="9999" value="100"></label>
           <label class="full-width checkline"><input id="youtubeVideoPublished" type="checkbox" checked> Publish this video on my website</label>
           <div class="full-width form-actions"><button id="ownerVideoSubmit" class="btn btn-primary" type="submit">Publish video</button><button id="ownerCancelVideo" class="btn btn-secondary" type="button">Cancel</button></div>
@@ -2122,7 +2123,7 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="skills-taxonomy.js?v=6586ad2cc86d" defer></script>
   <script src="owner-certifications.js?v=a02e6dcaaa41" defer></script>
   <script src="owner-skills.js?v=existing-skill-migration-20261204" defer></script>
-  <script src="owner-youtube.js?v=75a86404dcf0" defer></script>
+  <script src="owner-youtube.js?v=video-runtime" defer></script>
   <script src="ui-enhancements.js?v=65d77deede98" defer></script>
   <script src="admin-mode-v55.js?v=0e046c34ca88" defer></script>
   <script src="owner-palette.js?v=stable-interactions" defer></script>
