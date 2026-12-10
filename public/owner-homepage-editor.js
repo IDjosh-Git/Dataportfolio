@@ -128,6 +128,26 @@
   if(window.AdminWorkspace?.withTimeout)return window.AdminWorkspace.withTimeout(request,10000,title);
   return Promise.race([request,new Promise((_,reject)=>setTimeout(()=>reject(Error(title+' timed out')),10000))]);
  }
+ async function prepareHeroImage(file){
+  const mb=1024*1024;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Choose a JPG, PNG or WebP image.');
+  if(file.size>30*mb)throw Error('The hero background image must be 30 MB or smaller.');
+  if(file.size<=5*mb)return file;
+
+  const bitmap=await createImageBitmap(file).catch(()=>{throw Error('Could not open this image. Choose a valid JPG, PNG or WebP file.');});
+  try{
+    const canvas=document.createElement('canvas');
+    const context=canvas.getContext('2d');
+    if(!context)throw Error('Could not prepare the hero background image.');
+    const scale=Math.min(1,2400/Math.max(bitmap.width,bitmap.height));
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.82));
+    if(!blob||blob.type!=='image/webp'||blob.size>5*mb)throw Error('Could not optimize this image for upload. Try exporting it as WebP.');
+    return new File([blob],'hero-background.webp',{type:blob.type});
+  }finally{bitmap.close();}
+ }
  async function ownerClient(){
   const client=window.supabaseClient;const config=window.PORTFOLIO_CONFIG;
   if(!client||!config)throw Error('Supabase configuration is unavailable.');
@@ -294,7 +314,7 @@
     if(selectedImage){
       if(uploadedImage?.file!==selectedImage){
         tell('Uploading hero background image…');
-        const path=await uploadToBucket(selectedImage,'profile');
+        const path=await uploadToBucket(await prepareHeroImage(selectedImage),'profile');
         const {data:publicImage}=client.storage.from('portfolio-media').getPublicUrl(path);
         uploadedImage={file:selectedImage,url:publicImage.publicUrl};
       }
