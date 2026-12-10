@@ -72,27 +72,41 @@ html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-bod
   html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) main #home.hero { padding-block-start: 30px !important; }
 }
 
-/* The workspace is decorative; the live portfolio dashboard stays in front. */
-html[data-public-page="home"] #home .hero-right { position: relative; isolation: isolate; }
-html[data-public-page="home"] #home .hero-workspace-backdrop {
+/* Full-bleed workspace photo, with independent shading for the hero copy. */
+html[data-public-page="home"] #home.hero { isolation: isolate; }
+html[data-public-page="home"] #home.hero > .hero-grid {
+  position: relative;
+  z-index: 1;
+}
+html[data-public-page="home"] #home.hero > .hero-workspace-backdrop {
   position: absolute;
-  z-index: -1;
-  inset: -18px -14px;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
-  border-radius: 28px;
-  opacity: .55;
-  mask-image: radial-gradient(ellipse at 62% 46%, #000 35%, transparent 78%);
+  --workspace-shade: var(--site-bg);
 }
-html[data-public-page="home"][data-theme="dark"] #home .hero-workspace-backdrop { opacity: .43; }
+html[data-public-page="home"] #home.hero > .hero-workspace-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--workspace-shade) 96%, transparent), color-mix(in srgb, var(--workspace-shade) 87%, transparent) 38%, color-mix(in srgb, var(--workspace-shade) 33%, transparent) 100%),
+    linear-gradient(0deg, var(--workspace-shade), transparent 24%);
+}
+html[data-public-page="home"][data-theme="dark"] #home.hero > .hero-workspace-backdrop {
+  --workspace-shade: color-mix(in srgb, var(--site-bg) 80%, black);
+}
 html[data-public-page="home"] #home .hero-workspace-backdrop img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 58% center;
 }
-@media (max-width: 600px) {
-  html[data-public-page="home"] #home .hero-workspace-backdrop { inset: -10px 0; }
+@media (max-width: 900px) {
+  html[data-public-page="home"] #home.hero > .hero-workspace-backdrop::after {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--workspace-shade) 97%, transparent), color-mix(in srgb, var(--workspace-shade) 88%, transparent) 43%, color-mix(in srgb, var(--workspace-shade) 45%, transparent) 75%, var(--workspace-shade));
+  }
+  html[data-public-page="home"] #home .hero-workspace-backdrop img { object-position: 63% center; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html[data-public-page="home"] #home .hero-workspace-backdrop img {
