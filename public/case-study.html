@@ -93,4 +93,26 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
 <script src="portfolio-motion.js?v=8089df2a5b8c" defer onerror="const reveal=()=>{document.documentElement.classList.add('public-nav-ready','page-ready');document.querySelector('.site-load-indicator')?.remove();};(window.PortfolioSitePalette?.ready || Promise.resolve()).then(reveal,reveal);"></script>
   <script src="premium-icons-v12.js?v=public-nav-icons-20261204" defer></script>
+<button aria-controls="aiWindow" aria-expanded="false" aria-label="Open portfolio assistant" class="ai-launcher" id="aiLauncher" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 2.5 14 9l6.5 3-6.5 3-2 6.5L9 15l-6.5-3L9 9z"></path><path d="m19 3 .6 2.4L22 6l-2.4.6L19 9l-.6-2.4L16 6l2.4-.6z"></path></svg>
+<span class="ai-launcher-label" data-site-copy="ai.launcherLabel">Ask my AI</span>
+</button>
+<section aria-label="Portfolio assistant" aria-modal="false" class="ai-window" hidden="" id="aiWindow" role="dialog" tabindex="-1">
+<div class="ai-window-head">
+<span aria-hidden="true" class="ai-orb">✳</span>
+<div class="ai-title"><strong data-site-copy="ai.chatTitle">Ask about this portfolio</strong><small class="ai-availability" id="aiMode" data-state="checking" role="status" aria-label="Checking AI availability" title="Checking AI availability"><span class="sr-only">Checking AI availability</span></small></div>
+<button aria-label="Clear conversation" class="ai-clear" id="aiClear" title="Clear conversation" type="button">↺</button>
+<button aria-label="Close assistant" class="ai-close" id="aiClose" type="button">✕</button>
+</div>
+<div aria-live="polite" aria-relevant="additions text" class="ai-stream" id="aiStream" role="log"></div>
+<form class="ai-compose" id="aiForm">
+<label class="sr-only" for="aiInput">Your question</label>
+<textarea id="aiInput" maxlength="800" placeholder="Ask about a project or skill…" required="" rows="1"></textarea>
+<button aria-label="Send message" class="ai-send" id="aiSend" type="submit">↗</button>
+</form>
+<small class="ai-privacy">AI answers use public portfolio information and general analytics knowledge. Please do not share sensitive information.</small>
+</section>
+<script defer src="/portfolio-ai-api.js?v=portfolio-panel"></script>
+<script defer src="/portfolio-ai-format.js?v=portfolio-panel"></script>
+<script defer src="/portfolio-chat.js?v=portfolio-panel"></script>
 </body></html>

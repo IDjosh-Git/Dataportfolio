@@ -22,6 +22,96 @@
   autoSizeQuestion(field);
  }
 
+ const panelStyles=document.createElement('link');
+ panelStyles.rel='stylesheet';
+ panelStyles.href='/portfolio-panel.css';
+ document.head.append(panelStyles);
+ const backdrop=document.createElement('div');
+ backdrop.className='ai-panel-backdrop';
+ backdrop.hidden=true;
+ backdrop.setAttribute('aria-hidden','true');
+ panel.before(backdrop);
+ backdrop.addEventListener('click',()=>hide());
+ const obscured=new Set();
+ let opener=null;
+ let conversation=0;
+ const onCaseStudy=location.pathname.endsWith('/case-study.html');
+ const starters=onCaseStudy
+  ? ['How was this report built?','Why were these KPIs chosen?','Compare this project with another case study.']
+  : ['Which project best demonstrates Power BI and DAX?','Show me a dashboard walkthrough.','What experience is relevant to a data analytics role?'];
+ function promptButtons(questions,label){
+  const group=document.createElement('div');
+  group.className='ai-prompt-list';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label',label);
+  for(const question of questions){
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=question;
+   button.addEventListener('click',()=>ask(question));
+   group.append(button);
+  }
+  return group;
+ }
+ function welcome(){
+  bubble(WELCOME_NOTE,'bot');
+  const suggestions=promptButtons(starters,'Starter questions');
+  suggestions.classList.add('ai-starter-questions');
+  stream.append(suggestions);
+ }
+ function evidenceLink(label,url){
+  const link=document.createElement('a');
+  link.textContent=label;
+  link.href=url;
+  return link;
+ }
+ function renderEvidence(reply,question,result={}){
+  const projects=(Array.isArray(result.projects)?result.projects:[]).filter(project=>
+   /^[0-9a-f-]{36}$/i.test(project.id)&&typeof project.title==='string').slice(0,2);
+  const evidence=document.createElement('div');
+  evidence.className='ai-evidence';
+  const links=[];
+  for(const project of projects){
+   const url='/case-study.html?id='+encodeURIComponent(project.id);
+   const card=document.createElement('article');card.className='ai-project-card';
+   if(project.thumbnail?.startsWith('https://')){
+    const image=document.createElement('img');
+    image.src=project.thumbnail;image.alt='';image.loading='lazy';image.decoding='async';
+    image.addEventListener('error',()=>image.remove(),{once:true});card.append(image);
+   }
+   const details=document.createElement('div');
+   const title=document.createElement('strong');title.textContent=project.title;details.append(title);
+   if(project.summary){const summary=document.createElement('p');summary.textContent=project.summary;details.append(summary);}
+   const caseStudy=evidenceLink('View case study',url);
+   caseStudy.setAttribute('aria-label','View case study: '+project.title);details.append(caseStudy);
+   if(/^[\w-]{11}$/.test(project.video||''))details.append(evidenceLink('Watch walkthrough','https://www.youtube.com/watch?v='+project.video));
+   card.append(details);evidence.append(card);
+   links.push(evidenceLink(project.title,url));
+  }
+  if(/\b(cv|r[eé]sum[eé]|experience|credentials|certification|background|skills)\b/i.test(question)){
+   links.push(evidenceLink('Professional profile','/profile.html'));
+   try{
+    const resume=new URL(result.resume||window.portfolioProfile?.cv_url||'');
+    if(resume.protocol==='https:'&&!resume.username&&!resume.password)
+     links.push(evidenceLink('View CV',resume.href));
+   }catch{}
+  }
+  if(/\b(contact|hire|collaborat\w*|work together|reach out|email|job opening)\b/i.test(question))
+   links.push(evidenceLink('Contact me','/contact.html'));
+  if(/\b(video|walkthrough|tutorial)\b/i.test(question))links.push(evidenceLink('Video library','/videos.html'));
+  if(links.length){
+   const sources=document.createElement('div');sources.className='ai-evidence-sources';
+   const title=document.createElement('strong');title.textContent=projects.length?'Sources':'Related pages';
+   sources.append(title,...links);evidence.append(sources);
+  }
+  if(projects.length){
+   const name=projects[0].title;
+   const questions=['What data model was used in '+name+'?','What decision did '+name+' help users make?']
+    .filter(prompt=>prompt!==question);
+   if(questions.length)evidence.append(promptButtons(questions,'Follow-up questions'));
+  }
+  if(evidence.childElementCount)reply.after(evidence);
+ }
  const WELCOME_NOTE='Welcome! Ask about projects, skills, or how to get in touch.';
  const history=[];
  let busy=false,enabled=false;
@@ -71,13 +161,19 @@
   stream.appendChild(n);
   stream.scrollTop=stream.scrollHeight;
  }
- function open(){
+ function open(event){
   if(!panel.hidden)return;
   savedScrollY=window.scrollY;
+  opener=event?.currentTarget||document.activeElement;
   panel.hidden=false;
+  backdrop.hidden=false;
+  for(const element of document.body.children){
+   if(element===panel||element===backdrop||element.inert||element.matches('script,style,link'))continue;
+   element.inert=true;obscured.add(element);
+  }
   if(smallScreen())document.body.style.setProperty('--ai-page-scroll',-savedScrollY+'px');
   document.body.classList.add('ai-chat-open');
-  panel.setAttribute('aria-modal',String(smallScreen()));
+  panel.setAttribute('aria-modal','true');
   launcher.setAttribute('aria-expanded','true');
   syncVisibleViewport();
   // Opening a mobile chat should not unexpectedly summon the keyboard.
@@ -87,23 +183,28 @@
   if(panel.hidden)return;
   input.blur();
   panel.hidden=true;
+  backdrop.hidden=true;
+  for(const element of obscured)element.inert=false;
+  obscured.clear();
+  panel.setAttribute('aria-modal','false');
   document.body.classList.remove('ai-chat-open');
   document.body.style.removeProperty('--ai-page-scroll');
   launcher.setAttribute('aria-expanded','false');
   syncVisibleViewport();
   if(smallScreen())window.scrollTo({top:savedScrollY,behavior:'instant'});
-  launcher.focus({preventScroll:true});
+  (opener?.isConnected?opener:launcher).focus({preventScroll:true});
+  opener=null;
  }
  window.visualViewport?.addEventListener('resize',syncVisibleViewport);
  window.visualViewport?.addEventListener('scroll',syncVisibleViewport);
  window.addEventListener('resize',syncVisibleViewport);
 
- launcher.addEventListener('click',()=>panel.hidden?open():hide());
+ launcher.addEventListener('click',event=>panel.hidden?open(event):hide());
  close?.addEventListener('click',hide);
  document.addEventListener('keydown',e=>{
   if(panel.hidden)return;
   if(e.key==='Escape'){e.preventDefault();hide();return;}
-  if(e.key==='Tab'&&smallScreen()){
+  if(e.key==='Tab'){
    const controls=[...panel.querySelectorAll('button:not([disabled]),textarea:not([disabled]),a[href]')]
     .filter(el=>!el.hidden&&el.getClientRects().length>0);
    if(!controls.length){e.preventDefault();panel.focus({preventScroll:true});return;}
@@ -116,9 +217,10 @@
   }
  });
  $('aiClear')?.addEventListener('click',()=>{
+  conversation++;
   history.length=0;
   stream.replaceChildren();
-  bubble(WELCOME_NOTE,'bot');
+  welcome();
  });
 
  const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
@@ -290,21 +392,25 @@
    note('Keep the question within 800 characters.');
    return;
   }
-  open();busy=true;send.disabled=true;input.disabled=true;input.value='';autoSizeQuestion(input);bubble(q,'user');
+  open();const turn=conversation;stream.querySelector('.ai-starter-questions')?.remove();busy=true;send.disabled=true;input.disabled=true;input.value='';autoSizeQuestion(input);bubble(q,'user');
   // Availability dot continues to show the last known service status.
   const reply=bubble('Thinking through that…','bot');reply.classList.add('pending');
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),31000);
   try{
    const result=await window.PortfolioAI.ask(q,history,controller.signal);
+   if(turn!==conversation)return;
    window.PortfolioAIFormatting.render(reply,result.answer);
+   renderEvidence(reply,q,result);
    note(result.portfolioUpdated?'Live AI answer · Grounded in published portfolio records':'Live AI answer · Public portfolio records temporarily unavailable; personal details may need confirmation');
    history.push({role:'user',content:q},{role:'assistant',content:result.answer});
    if(history.length>12)history.splice(0,history.length-12);
    setAvailability('active','AI service available');
   }catch(err){
    // Preserve the useful local knowledge base without presenting it as an AI response.
+   if(turn!==conversation)return;
    const answer=guide(q);
    window.PortfolioAIFormatting.render(reply,answer);
+   renderEvidence(reply,q);
    note('Portfolio knowledge-base answer · Free AI unavailable: '+(err?.message||'Please retry.'));
    setAvailability('inactive','AI service unavailable; portfolio guide available');
    if(!['not_configured','rate_limited','free_quota_exhausted','free_tier_unavailable','empty_question','too_long'].includes(err?.code)){
@@ -315,7 +421,8 @@
    // Do not send a fabricated local answer as if it were a prior AI turn.
   }finally{
    clearTimeout(timer);reply.classList.remove('pending');busy=false;send.disabled=false;
-   input.disabled=false;stream.scrollTop=stream.scrollHeight;input.focus({preventScroll:true});
+   input.disabled=false;stream.scrollTop=stream.scrollHeight;
+   if(!panel.hidden&&turn===conversation)input.focus({preventScroll:true});
   }
  }
 
@@ -328,7 +435,7 @@
  installAutoSizing(input);
  window.visualViewport?.addEventListener('resize',()=>autoSizeQuestion(input));
 
- bubble(WELCOME_NOTE,'bot');
+ welcome();
 
  // Never block the visitor while checking whether a private AI endpoint is deployed.
  setAvailability('checking','Checking AI availability');

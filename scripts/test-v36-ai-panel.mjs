@@ -30,13 +30,14 @@ test('AI composer tracks keyboard-visible viewport and restores background scrol
   assert.match(js,/window\.scrollTo\(\{top:savedScrollY,behavior:'instant'\}\)/);
   assert.match(js,/\(smallScreen\(\)\?panel:input\)\.focus/);
 });
-test('floating chat leaves its message log free of suggested-question chips',()=>{
+test('assistant mounts portfolio starter questions at runtime',()=>{
   assert.match(html,/id="aiStream" role="log"><\/div>/);
   assert.doesNotMatch(html,/id="aiSuggestionRow"/);
-  assert.doesNotMatch(js,/aiSuggestionRow/);
+  assert.match(js,/promptButtons\(starters,'Starter questions'\)/);
+  assert.match(js,/\.ai-starter-questions'\)\?\.remove\(\)/);
 });
-test('mobile full-screen dialog keeps keyboard focus within its controls',()=>{
-  assert.match(js,/e.key==='Tab'&&smallScreen\(\)/);
+test('desktop and mobile dialogs keep keyboard focus within their controls',()=>{
+  assert.match(js,/e.key==='Tab'/);
   assert.match(js,/document.activeElement===last/);
-  assert.match(js,/panel.setAttribute\('aria-modal',String\(smallScreen\(\)\)\)/);
+  assert.match(js,/panel.setAttribute\('aria-modal','true'\)/);
 });

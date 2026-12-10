@@ -10,7 +10,10 @@
   try {
    response=await fetch(endpoint,{
     method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',
-    body:JSON.stringify({message:question,history:history.slice(-6)}),signal
+    body:JSON.stringify({
+      message:question,history:history.slice(-6),
+      projectId:location.pathname.endsWith('/case-study.html')?new URLSearchParams(location.search).get('id'):null
+    }),signal
    });
   } catch(err) {
    if(signal?.aborted) throw Object.assign(new Error('The answer timed out. Please retry.'),{code:'timeout'});

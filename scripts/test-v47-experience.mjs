@@ -62,7 +62,9 @@ test('Contact uses one form with preserved validation, status and fallback handl
 });
 
 test('Mobile floating AI stays in a fixed position while an inline launcher remains available',()=>{
-  assert.match(contact,/data-ai-open class="v47-contact-ai-link"/);
+  assert.match(contact,/id="aiLauncher"/);
+  assert.doesNotMatch(contact,/data-ai-open class="v47-contact-ai-link"/);
+  assert.match(contact,/<select id="contactSubject" name="subject">\s*<option value="">/);
   assert.match(contact,/src="v47-contact-ai-guard\.js\?v=/);
   const guard=read('public/v47-contact-ai-guard.js');
   assert.match(guard,/IntersectionObserver/);

@@ -578,3 +578,32 @@ html[data-theme="dark"] #heroInsightWorkflow {
     padding-block-end: clamp(28px, 5vh, 62px) !important;
   }
 }
+
+
+/* Contact form comes first in the document and on narrow screens. */
+#contact .v47-contact-form-panel { grid-area: form; }
+#contact .v47-contact-intro { grid-area: methods; }
+html:root[data-theme][data-palette] body:not(.owner-body) main #contact .v47-contact-layout {
+  grid-template-areas: "methods form";
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important;
+  align-items: start;
+}
+#contact .contact-form select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--site-line);
+  border-radius: 10px;
+  background: var(--site-panel);
+  color: var(--site-ink);
+  font: inherit;
+}
+#contact .contact-status:empty { display: none; }
+@media (max-width: 900px) {
+  html:root[data-theme][data-palette] body:not(.owner-body) main #contact .v47-contact-layout {
+    grid-template-areas: "form" "methods";
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

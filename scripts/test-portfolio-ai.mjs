@@ -13,7 +13,7 @@ const post = (message, options={}) => new Request('https://idjoshportfolio.verce
 });
 const json = async r => ({status:r.status,data:await r.json()});
 const prof = {name:'Idowu Joshua',professional_title:'Data Analyst and Power BI Developer',skills:['Power BI'],about_services:['Dashboard design'],email:'published@example.com',certification:''};
-const project = {title:'Verified Sales Dashboard',summary:'YTD sales analysis',category:'dashboard',tools:['Power BI','DAX']};
+const project = {id:'12345678-1234-1234-1234-123456789abc',cover_path:'covers/sales.webp',title:'Verified Sales Dashboard',summary:'YTD sales analysis',category:'dashboard',tools:['Power BI','DAX']};
 const records = {profiles:0,projects:0,groq:0,paidCalls:0,payload:null};
 function stubAI(answer='The public project is Verified Sales Dashboard.') {
  records.profiles=records.projects=records.groq=records.paidCalls=0;records.payload=null;
@@ -41,6 +41,8 @@ test('existing server endpoint forwards grounded, stateless question and no sens
  const response=await json(await handleChat(post('Which project demonstrates sales?',{ip:'198.51.100.21'})));
  assert.equal(response.status,200);assert.equal(response.data.mode,'ai');assert.equal(response.data.portfolioUpdated,true);
  assert.match(response.data.answer,/Verified Sales Dashboard/);
+ assert.equal(response.data.projects[0].id,project.id);
+ assert.match(response.data.projects[0].thumbnail,/\/covers\/sales\.webp$/);
  assert.match(records.payload.messages[0].content,/Verified Sales Dashboard/);
  assert.match(records.payload.messages[0].content,/Power BI/);
  assert.ok(!records.payload.messages[0].content.includes('MY_PRIVATE_KEY'));
