@@ -372,25 +372,42 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #youtube[data-com
   line-height: 1.1;
 }
 
-/* Keep the main footer actions close to the contact headline. */
-html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-contact-band {
-  padding-block: clamp(16px, 2.2vw, 28px) !important;
+/* Align the contact band, portfolio links, and copyright row. */
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer { --footer-gutter: clamp(16px, 3vw, 38px); }
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer > .footer-contact-band {
+  box-sizing: border-box;
+  margin-block: clamp(16px, 2.3vw, 30px) clamp(14px, 2.1vw, 26px);
+  padding: clamp(28px, 4.4vw, 58px) var(--footer-gutter) !important;
   background: linear-gradient(115deg, var(--site-panel), color-mix(in srgb, var(--site-panel) 89%, var(--site-accent))) !important;
 }
-footer.public-footer.compact-footer > :is(.footer,.footer-bottom) {
-  display: flex;
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-contact-copy h2 { margin: 0 !important; }
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer > :is(.footer,.footer-bottom) {
+  box-sizing: border-box;
+  display: flex !important;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px 20px;
-  padding-block: 12px !important;
+  align-items: center !important;
+  gap: 12px 24px !important;
+  padding: clamp(16px, 2.4vw, 30px) var(--footer-gutter) !important;
 }
-footer.public-footer.compact-footer .footer-explore-list {
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer > .footer-bottom {
+  border-top: 1px solid color-mix(in srgb, var(--site-line) 75%, transparent) !important;
+  padding-block-end: clamp(22px, 3vw, 36px) !important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-top-link { margin-inline: auto 0 !important; }
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-tools { margin-inline-start: 0; }
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-links { display: block !important; }
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-brand { display: flex; flex-direction: column; gap: 4px; }
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-explore-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
+  gap: 4px clamp(12px, 2vw, 25px);
 }
-footer.public-footer.compact-footer .footer-top-link { margin-inline-start: auto; }
+html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-explore-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 
 @media (max-width: 700px) {
   html:root[data-theme][data-palette] body:not(.owner-body) main #youtube[data-compact-gallery] .home-video-layout {
