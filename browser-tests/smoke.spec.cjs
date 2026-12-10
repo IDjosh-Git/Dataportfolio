@@ -491,3 +491,22 @@ test('professional bio previews the first paragraph and opens the full biography
     await expect(dialog).toBeHidden();
   }
 });
+
+
+test('workspace photograph covers the full homepage hero on desktop and mobile', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('http://127.0.0.1:4173/');
+  const hero = page.locator('#home.hero');
+  const backdrop = hero.locator(':scope > .hero-workspace-backdrop');
+  const photo = backdrop.locator('img');
+  await expect.poll(() => photo.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(photo).toHaveCSS('animation-name', 'none');
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(async () => {
+      const [frame, layer] = await Promise.all([hero.boundingBox(), backdrop.boundingBox()]);
+      return frame && layer && ['x','y','width','height'].every(key => Math.abs(frame[key] - layer[key]) <= 2);
+    }).toBe(true);
+    await expect(photo).toHaveCSS('object-fit', 'cover');
+  }
+});
