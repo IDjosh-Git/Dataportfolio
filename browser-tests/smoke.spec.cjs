@@ -510,3 +510,21 @@ test('workspace photograph covers the full homepage hero on desktop and mobile',
     await expect(photo).toHaveCSS('object-fit', 'cover');
   }
 });
+
+
+test('homepage keeps a floating gradient header and hides only the desktop scrollbar', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('http://127.0.0.1:4173/');
+  const header = page.locator('#siteHeader');
+  const shell = header.locator('.nav-shell');
+  await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(shell).toHaveCSS('background-image', /linear-gradient/);
+  await expect(page.locator('html')).toHaveCSS('scrollbar-width', 'none');
+  await page.mouse.move(300, 650);
+  await page.mouse.wheel(0, 540);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(16);
+  await expect(header).toHaveAttribute('data-past-top', '');
+  await page.setViewportSize({ width: 390, height: 850 });
+  await expect(page.locator('html')).not.toHaveCSS('scrollbar-width', 'none');
+  await expect(header.locator('#menuBtn')).toBeVisible();
+});
