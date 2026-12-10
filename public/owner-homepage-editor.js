@@ -4,6 +4,9 @@
  const form=document.getElementById('homepageEditorForm');if(!form)return;
  const status=document.getElementById('homeEditorStatus');
  const save=document.getElementById('homeSaveBtn');
+ const imageFile=document.getElementById('heroWorkspaceImageFile');
+ const imageUrl=form.elements.namedItem('hero.backgroundImageUrl');
+ let uploadedImage=null;
  const select=document.getElementById('homeFeaturedProject');
  const hint=document.getElementById('homeFeaturedHint');
  const preview=document.getElementById('homeDraftPreview');
@@ -279,13 +282,25 @@
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(busy||!loaded)return;
   let chosen;try{chosen=values();}catch(error){tell(error.message,true);return;}
-  busy=true;save.disabled=true;showDirty();tell('Saving homepage settings…');
+  const selectedImage=imageFile.files[0];
+  busy=true;save.disabled=true;imageFile.disabled=true;imageUrl.disabled=true;
+  showDirty();tell('Saving homepage settings…');
   try{
     const client=await ownerClient();
     const {data:fresh,error:readError}=await withTimeout(client.from('portfolio_profile').select('id,site_copy,updated_at').eq('id','main').single(),'Checking latest homepage settings');
     if(readError||!fresh)throw readError||Error('Profile record was not found.');
     const live=currentCopy(fresh);const original=currentCopy(lastProfile);
     for(const key of keys){if((live[key]??'')!==(original[key]??''))throw Error('Homepage was updated in another session. Reload before saving to avoid overwriting changes.');}
+    if(selectedImage){
+      if(uploadedImage?.file!==selectedImage){
+        tell('Uploading hero background image…');
+        const path=await uploadToBucket(selectedImage,'profile');
+        const {data:publicImage}=client.storage.from('portfolio-media').getPublicUrl(path);
+        uploadedImage={file:selectedImage,url:publicImage.publicUrl};
+      }
+      chosen['hero.backgroundImageUrl']=uploadedImage.url;
+      tell('Publishing homepage settings…');
+    }
     const merged={...live};
     for(const key of keys){if(key==='hero.subtitle'||key==='hero.backgroundImageUrl'||key==='homepage.featuredProjectId'||profileKeys.includes(key)){if(chosen[key])merged[key]=chosen[key];else delete merged[key];}
       else merged[key]=chosen[key];}
@@ -295,6 +310,9 @@
     if(error||!data)throw error||Error('The homepage changed while saving. Reload and try again.');
     const saved=currentCopy(data);
     for(const key of keys)if((saved[key]??'')!==(chosen[key]??''))throw Error('Could not verify saved homepage data. Reload the editor.');
+    imageUrl.value=saved['hero.backgroundImageUrl']||'';
+    imageFile.value='';
+    uploadedImage=null;
     lastProfile={...lastProfile,...data};initial=chosen;dirty=false;updateSupportingEditor();showEffectiveIntro();
     if(window.currentProfile)window.currentProfile={...window.currentProfile,site_copy:saved,updated_at:data.updated_at};
     window.AdminUnsaved?.markSaved(form);
@@ -303,7 +321,7 @@
     updateOverview();tell('Homepage published. Save Quick stats separately.');
     preview.hidden=true;
   }catch(error){tell(error.message||'Save failed. No changes were confirmed.',true);}
-  finally{busy=false;save.disabled=!loaded;showDirty();}
+  finally{busy=false;save.disabled=!loaded;imageFile.disabled=false;imageUrl.disabled=false;showDirty();}
  });
  window.addEventListener('portfolio-admin-session-ready',()=>{loaded=false;load();});
  window.addEventListener('portfolio-content-published',e=>{if(e.detail?.kind==='profile'&&!dirty&&!busy){loaded=false;void load();}});
