@@ -377,10 +377,17 @@ html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.c
 html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer > .footer-contact-band {
   box-sizing: border-box;
   margin-block: clamp(16px, 2.3vw, 30px) clamp(14px, 2.1vw, 26px);
-  padding: clamp(28px, 4.4vw, 58px) var(--footer-gutter) !important;
+  padding: clamp(20px, 2.6vw, 34px) var(--footer-gutter) !important;
   background: linear-gradient(115deg, var(--site-panel), color-mix(in srgb, var(--site-panel) 89%, var(--site-accent))) !important;
 }
 html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-contact-copy h2 { margin: 0 !important; }
+@media (min-width: 901px) {
+  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-contact-copy h2 {
+    font-size: clamp(1.55rem, 2.65vw, 2.7rem) !important;
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+}
 html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer > :is(.footer,.footer-bottom) {
   box-sizing: border-box;
   display: flex !important;
