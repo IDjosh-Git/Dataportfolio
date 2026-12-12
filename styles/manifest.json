@@ -1,0 +1,71 @@
+{
+  "bundles": {
+    "portfolio-case.css": [
+      "case.css"
+    ],
+    "portfolio-home.css": [
+      "home.css"
+    ],
+    "portfolio-owner.css": [
+      "owner.css"
+    ],
+    "portfolio-questions.css": [
+      "questions.css"
+    ],
+    "portfolio-reset.css": [
+      "reset.css"
+    ]
+  },
+  "bundle_layers": {
+    "portfolio-case.css": [
+      "portfolio-v24-premium-system.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v48-project-impact.css",
+      "portfolio-v50-2-typography.css"
+    ],
+    "portfolio-home.css": [
+      "portfolio-v24-premium-system.css",
+      "portfolio-v32-gallery-refinement.css",
+      "portfolio-v33-profile-contact.css",
+      "portfolio-v36-ai-panel.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v50-2-typography.css"
+    ],
+    "portfolio-owner.css": [
+      "portfolio-v24-premium-system.css",
+      "portfolio-v40-studio-system.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v48-project-impact.css",
+      "portfolio-v49-ai-studio.css",
+      "portfolio-v55-theme-studio.css",
+      "portfolio-v58-6-theme-controls.css",
+      "portfolio-v58-8-premium-dropdowns.css",
+      "admin-theme-studio-current.css",
+      "portfolio-v50-2-typography.css",
+      "portfolio-v58-40-4-premium-theme-selector.css",
+      "portfolio-v58-40-5-premium-admin-shell.css",
+      "portfolio-v58-40-6-premium-components.css",
+      "portfolio-v58-40-7-9-admin-experience.css"
+    ],
+    "portfolio-questions.css": [
+      "portfolio-v24-premium-system.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v50-2-typography.css"
+    ],
+    "portfolio-reset.css": [
+      "portfolio-v24-premium-system.css",
+      "portfolio-v42-branding.css",
+      "portfolio-v45-calm-surfaces.css",
+      "portfolio-v47-responsive-experience.css",
+      "portfolio-v50-2-typography.css"
+    ]
+  }
+}

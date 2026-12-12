@@ -1,0 +1,59 @@
+/* V58.40.6 — unified premium admin components, no markup or event-handler changes. */
+html.owner-admin-page body.owner-body #adminPanel#adminPanel{
+ --v406-bg:#fff;--v406-card:#fff;--v406-soft:#f6f7f9;--v406-text:#151519;--v406-muted:#626873;
+ --v406-line:#e3e5e9;--v406-hover:#d3d7de;--v406-accent:#ff6600;--v406-focus:rgba(255,102,0,.22);
+ --v406-shadow:0 2px 5px rgba(15,18,25,.025),0 12px 35px rgba(15,18,25,.055);
+}
+html.owner-admin-page[data-admin-theme="dark"] body.owner-body #adminPanel#adminPanel,
+html.owner-admin-page[data-admin-mode="dark"] body.owner-body #adminPanel#adminPanel,
+html.owner-admin-page body.owner-body.admin-dark #adminPanel#adminPanel,
+html.owner-admin-page body.owner-body #adminPanel#adminPanel[data-admin-mode="dark"]{
+ --v406-bg:#0d0d0f;--v406-card:#1c1c20;--v406-soft:#242428;--v406-text:#f6f6f8;--v406-muted:#b3b4bc;
+ --v406-line:#38383e;--v406-hover:#58585e;--v406-focus:rgba(255,102,0,.28);
+ --v406-shadow:0 2px 6px rgba(0,0,0,.10),0 12px 36px rgba(0,0,0,.19);
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.owner-form,.studio-card,.owner-card,.manage-card,.studio-setting-card,.overview-case-study,.public-sync-audit,.project-editor-section,.admin-workspace-card,.studio-kpi,.studio-service-editor-card,.admin-recent-projects,.studio-command-bar,.studio-workspace-strip,.admin-overview-tip){
+ background:var(--v406-card)!important;color:var(--v406-text)!important;
+ border:1px solid var(--v406-line)!important;border-radius:18px!important;box-shadow:var(--v406-shadow)!important;
+ min-width:0;max-width:100%;box-sizing:border-box;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.studio-kpi,.studio-card,.manage-card,.studio-setting-card,.studio-service-editor-card){transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+@media(hover:hover){html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.studio-kpi,.studio-card,.manage-card,.studio-setting-card,.studio-service-editor-card):hover{border-color:var(--v406-hover)!important;box-shadow:0 8px 28px rgba(15,18,25,.10)!important}}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea){
+ background:var(--v406-soft)!important;color:var(--v406-text)!important;border:1px solid var(--v406-line)!important;
+ border-radius:12px!important;min-height:44px;max-width:100%;box-sizing:border-box;
+ transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(input,textarea)::placeholder{color:var(--v406-muted)!important;opacity:1}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(input,select,textarea):focus-visible{
+ outline:2px solid var(--v406-accent)!important;outline-offset:1px!important;border-color:var(--v406-accent)!important;
+ box-shadow:0 0 0 4px var(--v406-focus)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.btn,button[type="submit"],button[type="button"]){
+ border-radius:12px!important;min-height:42px;max-width:100%;font-weight:680;
+ transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.btn-primary,button.btn-primary){
+ background:#ff6600!important;color:#111!important;border:1px solid #ff6600!important;
+ box-shadow:0 5px 15px rgba(255,102,0,.16)!important;
+}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.btn-primary,button.btn-primary):not(:disabled):hover{background:#e85c00!important;border-color:#e85c00!important;color:#111!important;box-shadow:0 8px 22px rgba(255,102,0,.21)!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.btn-secondary,button.btn-secondary){background:var(--v406-soft)!important;color:var(--v406-text)!important;border:1px solid var(--v406-line)!important;box-shadow:none!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.btn-secondary,button.btn-secondary):not(:disabled):hover{border-color:var(--v406-hover)!important;background:var(--v406-card)!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(button,.btn):focus-visible{outline:3px solid var(--v406-accent)!important;outline-offset:3px!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(button,.btn):disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(table,.data-table){max-width:100%;border-collapse:separate;border-spacing:0}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(th,td){border-bottom:1px solid var(--v406-line);overflow-wrap:anywhere}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page th{color:var(--v406-muted);font-weight:750}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(fieldset,.owner-form,.project-editor-section){min-width:0}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(label,.status-text,[role="status"]){overflow-wrap:anywhere}
+@media(max-width:767px){
+ html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere}
+ html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.owner-form,.studio-card,.manage-card,.studio-setting-card,.project-editor-section,.studio-service-editor-card){border-radius:15px!important}
+ html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){min-width:0;max-width:100%;font-size:16px}
+ html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.form-actions,.owner-homepage-actions,.owner-stats-actions,.studio-services-actions){display:flex;flex-wrap:wrap;gap:10px;max-width:100%}
+ html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.form-actions,.owner-homepage-actions,.owner-stats-actions,.studio-services-actions) :is(.btn,button){flex:1 1 150px;min-height:46px}
+ html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.studio-kpi-grid,.studio-settings-grid,.manage-grid,.studio-service-editor-grid){min-width:0;max-width:100%}
+}
+@media(max-width:390px){html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.form-actions,.owner-homepage-actions,.owner-stats-actions,.studio-services-actions) :is(.btn,button){flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html.owner-admin-page body.owner-body #adminPanel#adminPanel .tab-page :is(.btn,button,input,select,textarea,.studio-kpi,.studio-card,.manage-card){transition:none!important;animation:none!important}}

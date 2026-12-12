@@ -1,0 +1,45 @@
+{
+  "name": "dataportfolio",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
+  },
+  "scripts": {
+    "build": "npm run preflight:vercel && npm run prepare:pdf && npm run repair:generated && npm run optimize:html && npm run check:optimized && npm run version:assets && npm run sync-site && npm run check:assets && npm run check:production && npm run audit:performance && npm run audit:runtime && npm run check && npm run check:routes",
+    "bundle:css": "node scripts/bundle-styles.mjs",
+    "version:assets": "node scripts/version-static-assets.mjs",
+    "sync-site": "node scripts/sync-site.mjs",
+    "check": "node scripts/check-runtime.mjs && node scripts/check-config.mjs && node --test scripts/test-*.mjs",
+    "test:ai": "node --test scripts/test-portfolio-ai.mjs",
+    "prepare:pdf": "node scripts/prepare-pdf-vendor.mjs",
+    "check:assets": "node scripts/check-static-assets.mjs",
+    "check:styles": "node scripts/check-style-manifest.mjs",
+    "check:production": "node scripts/check-production-readiness.mjs",
+    "check:environment": "node scripts/check-dependency-environment.mjs",
+    "verify:release": "npm run check:environment && npm run build",
+    "check:release-output": "node scripts/check-release-output.mjs",
+    "preflight:vercel": "node scripts/vercel-preflight.mjs",
+    "repair:generated": "node scripts/repair-generated-assets.mjs",
+    "audit:performance": "node scripts/audit-performance.mjs",
+    "optimize:html": "node scripts/optimize-html-images.mjs",
+    "check:optimized": "node scripts/verify-optimized-assets.mjs",
+    "audit:runtime": "node scripts/verify-runtime-performance.mjs",
+    "monitor:health": "node scripts/check-deployed-health.mjs",
+    "check:routes": "node --test scripts/check-public-routes.mjs",
+    "minify:js": "node scripts/minify-static-js.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.1.1",
+    "exceljs": "4.4.0",
+    "mammoth": "1.13.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1"
+  }
+}

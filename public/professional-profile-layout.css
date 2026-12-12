@@ -1,0 +1,218 @@
+/* Professional Profile layout. Loaded after the shared portfolio styles. */
+html[data-public-page="profile"][data-theme][data-palette] #main-content {
+  --profile-gutter: clamp(16px, 4vw, 52px);
+  --profile-content: min(1200px, calc(100% - 2 * var(--profile-gutter)));
+  --profile-section-space: clamp(32px, 6vw, 80px);
+  --profile-card-gap: clamp(12px, 1.8vw, 22px);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content :is(#what-i-do,#about) > :is(.container,.v58-page-intro) {
+  width: var(--profile-content) !important;
+  max-width: none !important;
+  margin-inline: auto;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .v58-page-intro {
+  box-sizing: border-box;
+  --profile-hero-accent: var(--public-surface-link, var(--site-accent));
+  padding: clamp(24px, 5vw, 62px) clamp(18px, 4vw, 48px) !important;
+  margin-block-end: clamp(24px, 4vw, 48px) !important;
+  border: 1px solid var(--public-surface-line, var(--site-line)) !important;
+  border-radius: clamp(16px, 2.4vw, 28px);
+  color: var(--public-surface-ink, var(--site-ink));
+  background:
+    radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--profile-hero-accent) 24%, transparent), transparent 64%),
+    linear-gradient(120deg, var(--public-surface, var(--site-panel)), color-mix(in srgb, var(--profile-hero-accent) 9%, var(--public-surface, var(--site-panel)))) !important;
+  box-shadow: 0 14px 36px rgb(var(--site-shadow-rgb, 18 24 34) / .09);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content :is(.v58-page-intro,.portfolio-offer-heading,.about-editorial-intro) p {
+  max-inline-size: 68ch;
+  line-height: 1.65;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  gap: var(--profile-card-gap) !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-item {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0 !important;
+  grid-column: auto !important;
+  gap: clamp(14px, 2vw, 22px);
+  padding: clamp(16px,2vw,25px) !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .service-card-body {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .service-description { overflow-wrap: anywhere; line-height: 1.55; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about {
+  padding-block: var(--profile-section-space) !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about :is(.about-feature-layout,.about-details-grid) {
+  gap: var(--profile-card-gap) !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel {
+  padding: clamp(18px,3vw,36px) !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about :is(#aboutBio,#aboutBioPreview) {
+  max-inline-size: 64ch;
+  line-height: 1.7;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about #capabilities { margin-block-start: var(--profile-section-space) !important; }
+@media (max-width: 1040px) {
+  html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 560px) {
+  html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-grid { grid-template-columns: minmax(0,1fr) !important; }
+}
+
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .portfolio-offer-heading { margin-block-end: clamp(18px, 3vw, 34px) !important; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-item {
+  display: grid !important;
+  grid-template-rows: auto 1fr auto;
+  align-content: start;
+  justify-content: stretch;
+  border: 1px solid var(--public-surface-line, var(--site-line)) !important;
+  border-radius: 18px !important;
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--public-surface-link, var(--site-accent)) 8%, transparent), transparent 62%) !important;
+  box-shadow: 0 12px 30px rgb(var(--site-shadow-rgb, 18 24 34) / .08);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-item .service-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-item .service-card-foot {
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--public-surface-line, var(--site-line));
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #what-i-do .offer-item:focus-visible {
+  outline: 2px solid var(--public-surface-link, var(--site-accent));
+  outline-offset: 3px;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-editorial-header { margin-block-end: clamp(18px, 3vw, 32px) !important; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout { align-items: start; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(12px, 1.7vw, 20px);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel :is(#aboutStoryHeading,.about-story-reading,.about-bio-toggle,.about-approach-highlight,.about-story-actions) { margin-block: 0 !important; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-reading :is(#aboutBio,#aboutBioPreview) { margin: 0; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-actions { gap: 10px; flex-wrap: wrap; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-portrait-panel {
+  isolation: isolate;
+  display: block;
+  align-self: start;
+  height: auto !important;
+  min-height: 0 !important;
+  max-width: none;
+  width: 100%;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--public-surface-line, var(--site-line)) !important;
+  border-radius: clamp(16px, 2.5vw, 26px);
+  background: var(--public-surface, var(--site-panel));
+  box-shadow: 0 14px 32px rgb(var(--site-shadow-rgb, 18 24 34) / .12);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about #profilePortraitFrame {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  aspect-ratio: auto;
+  max-height: none !important;
+  border-radius: 0;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about #profilePortraitFrame:has(#aboutPortraitImage[hidden]) {
+  aspect-ratio: 4 / 5;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame::after { content: none; }
+html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitFrame #aboutPortraitImage {
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitCaption {
+  position: static !important;
+  margin: 0 !important;
+  padding: clamp(14px, 2vw, 22px) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--public-surface-line, var(--site-line)) !important;
+  border-radius: 0;
+  background: var(--public-surface, var(--site-panel)) !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitCaption :is(strong,[data-profile-title]) {
+  color: var(--public-surface-ink, var(--site-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #profilePortraitCaption strong { font-size: clamp(1.24rem, 2.2vw, 1.7rem); }
+
+/* Align the bio and portrait at the top while their content sets each height. */
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout {
+  --bio-card-radius: clamp(16px, 2.5vw, 26px);
+  --bio-card-edge: var(--public-surface-line, var(--site-line));
+  grid-template-columns: minmax(0, 1fr) min(34%, 420px) !important;
+  grid-auto-rows: auto !important;
+  align-items: start !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout > :is(.about-story-panel, .about-portrait-panel) {
+  align-self: start !important;
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 0 !important;
+  border: 1px solid var(--bio-card-edge) !important;
+  border-radius: var(--bio-card-radius) !important;
+  box-shadow: 0 10px 28px rgb(var(--site-shadow-rgb, 18 24 34) / .08);
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout > .about-story-panel {
+  contain: none;
+  overflow: visible;
+  justify-content: flex-start !important;
+  padding: clamp(20px, 3.2vw, 42px) !important;
+  background: var(--public-surface, var(--site-panel)) !important;
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--public-surface-link, var(--site-accent)) 5%, transparent), transparent 68%) !important;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel #aboutStoryHeading {
+  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+  line-height: 1.15;
+}
+html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-story-panel #aboutApproachHighlight {
+  width: 100%;
+  padding: clamp(14px, 2vw, 20px) 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--bio-card-edge) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+@media (max-width: 800px) {
+  html[data-public-page="profile"][data-theme][data-palette] #main-content #about .about-feature-layout { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+
+html[data-public-page="profile"] #aboutBioDialog #aboutBioFull {
+  padding: clamp(18px, 4vw, 32px);
+  line-height: 1.75;
+}
+html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p { margin: 0 0 1em; }
+html[data-public-page="profile"] #aboutBioDialog #aboutBioFull p:last-child { margin-bottom: 0; }
+
+@media (min-width: 801px) {
+  html[data-public-page="profile"][data-theme][data-palette] #main-content #about #publicAboutDetails {
+    margin-block-start: clamp(20px, 2vw, 30px) !important;
+  }
+}

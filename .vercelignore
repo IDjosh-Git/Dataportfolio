@@ -1,0 +1,20 @@
+# Generated mirror for Netlify: Vercel serves public/.
+site/
+# Historical release notes, migrations, and visual review artifacts.
+docs/
+*.sql
+V*_*.png
+PORTFOLIO_V*_RELEASE_NOTES.md
+# Local configuration, development caches, and test artifacts.
+.env
+.env.local
+.env.*.local
+node_modules/
+.git/
+.pytest_cache/
+__pycache__/
+*.log
+# Offline Playwright review scripts are development-only.
+scripts/visual_*.py
+browser-tests/
+reports/
