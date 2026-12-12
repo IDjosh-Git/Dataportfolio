@@ -268,3 +268,53 @@ html[data-theme="dark"] #home .workflow-ux {
   .workflow-ux-card, .workflow-ux-card.is-active { transform: none; transition: none; }
   .workflow-ux-card.is-active::after { animation: none; }
 }
+
+/* Use the theme surface as the tint and reveal the backdrop only at the glass edges. */
+#home .workflow-ux {
+  --glass-rim: #ffffff9c;
+  --glass-reflection: #ffffff48;
+  --glass-inset: color-mix(in srgb, var(--workflow-surface) 94%, transparent);
+}
+html[data-theme="dark"] #home .workflow-ux {
+  --glass-rim: #d3e9ff78;
+  --glass-reflection: #d1e7ff22;
+}
+.workflow-ux-card {
+  --glass-opacity: 80%;
+  --glass-blur: 14px;
+  border-top-color: var(--glass-rim);
+}
+.workflow-ux-inputs > .workflow-ux-card:last-child {
+  --glass-opacity: 85%;
+  --glass-blur: 17px;
+}
+.workflow-ux-card--result {
+  --glass-opacity: 90%;
+  --glass-blur: 20px;
+}
+
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .workflow-ux-card {
+    background:
+      linear-gradient(153deg, var(--glass-reflection), transparent 40%),
+      radial-gradient(ellipse at 50% 43%, var(--insight-halo), transparent 73%),
+      linear-gradient(150deg,
+        color-mix(in srgb, var(--insight-light) var(--glass-opacity), transparent) 8%,
+        var(--glass-inset) 51%,
+        color-mix(in srgb, var(--workflow-accent) var(--insight-tint),
+          color-mix(in srgb, var(--workflow-surface) var(--glass-opacity), transparent)));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.18);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.18);
+  }
+  .workflow-ux-table {
+    background: var(--glass-inset);
+    border-radius: .4rem;
+    overflow: hidden;
+  }
+  .workflow-ux-star > span:not(.schema-fact) { background: var(--glass-inset); }
+}
+.workflow-ux-card::after {
+  background: conic-gradient(from var(--insight-border-angle), transparent 0 75%,
+    color-mix(in srgb,var(--workflow-accent) 74%,transparent) 89%,
+    var(--glass-rim) 96%, transparent 100%);
+}
