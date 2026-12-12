@@ -37,7 +37,7 @@ export async function handleFeaturedInsight(request){
   if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id||''))return response({error:'Invalid project'},400);
   try{
     const [projects,profiles]=await Promise.all([
-      publicRead('portfolio_projects?is_published=eq.true&select=id,title,case_study&order=sort_order.asc,created_at.asc'),
+      publicRead('portfolio_projects?is_published=eq.true&select=id,title,summary,description,case_study&order=sort_order.asc,created_at.asc'),
       publicRead('portfolio_profile?id=eq.main&select=site_copy')
     ]);
     const {project}=feature.resolve(projects,profiles[0]?.site_copy);

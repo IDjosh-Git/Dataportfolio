@@ -52,7 +52,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <link rel="stylesheet" href="premium-five-themes.css?v=concise-insight-hero" data-premium-five-themes>
 <link rel="stylesheet" href="public-navigation-layout.css?v=footer-single-line">
 <link rel="stylesheet" href="insight-walkthrough.css?v=73145a443885"/>
-<script defer src="portfolio-insight-evidence.js?v=916b30897ad8"></script>
+<script defer src="portfolio-insight-evidence.js?v=weekly-evidence-2"></script>
 <script defer src="insight-walkthrough.js?v=c5f6fca39e37"></script>
 </head>
 <body><div class="site-load-indicator" role="status" aria-label="Loading portfolio"><span class="site-load-brand" aria-hidden="true"><span class="site-load-brand-mark"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><span class="site-load-track"><i></i></span></span></div>
@@ -140,7 +140,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       <h2 id="heroWorkflowHeading">Data to Insight</h2>
       <div class="workflow-ux-inputs">
         <section class="workflow-ux-card">
-          <button type="button" data-workflow-stage aria-pressed="false">Raw Data</button>
+          <button type="button" id="heroInsightSourceLabel" data-workflow-stage aria-pressed="false">Raw Data</button>
           <p id="heroInsightSource" class="workflow-ux-detail" hidden></p>
           <table id="heroInsightSourceTable" class="workflow-ux-table" aria-label="Source fields in DealDeck Orders and OrderItems">
             <thead><tr><th scope="col">Source</th><th scope="col">Fields</th></tr></thead>
@@ -149,7 +149,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         </section>
         <span class="workflow-ux-link" aria-hidden="true"></span>
         <section class="workflow-ux-card">
-          <button type="button" data-workflow-stage aria-pressed="false">Data Model</button>
+          <button type="button" id="heroInsightModelLabel" data-workflow-stage aria-pressed="false">Data Model</button>
           <p id="heroInsightModelText" class="workflow-ux-detail" hidden></p>
           <ul id="heroInsightModelList" class="workflow-ux-model" aria-label="Selected DealDeck model relationships">
             <li><span>Orders</span><i aria-hidden="true">↔</i><span>Date</span></li>
@@ -1266,7 +1266,10 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         }
 
         const evidence = window.PortfolioInsightEvidence;
-        applyDetails(evidence?.select(evidence.evidence(project)) || {});
+        const stages = evidence?.stages(project);
+        document.getElementById('heroInsightSourceLabel').textContent = dealDeck ? 'Raw Data' : stages?.labels.source || 'Report Scope';
+        document.getElementById('heroInsightModelLabel').textContent = dealDeck ? 'Data Model' : stages?.labels.model || 'Analysis Design';
+        applyDetails(stages ? evidence.select(stages.excerpts) : {});
         fetch('/api/featured-insight?project=' + encodeURIComponent(project.id), {signal: AbortSignal.timeout(11000)})
           .then(result => result.ok ? result.json() : null)
           .then(details => {

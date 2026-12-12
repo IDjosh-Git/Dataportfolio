@@ -18,7 +18,7 @@ test('selects only published excerpts and leaves undocumented stages empty',()=>
     finding:'The online store accounted for 68% of sales.'
   });
   assert.deepEqual(evidence.select(evidence.evidence({case_study:{approach:'The report uses interactive charts.'}})),
-    {source:'',model:'',finding:''});
+    {source:'',model:'The report uses interactive charts.',finding:''});
 });
 test('public endpoint checks the featured ID and returns excerpts from the selected project',async()=>{
   const previous=global.fetch,oldKey=process.env.GEMINI_API_KEY;
@@ -36,4 +36,14 @@ test('public endpoint checks the featured ID and returns excerpts from the selec
     global.fetch=previous;
     if(oldKey!==undefined)process.env.GEMINI_API_KEY=oldKey;
   }
+});
+
+test('dashboard-only projects use scope and analysis labels with published observations',()=>{
+  const stages=evidence.stages({
+    summary:'Sales across 12 stores and 30 products.',
+    description:'Net sales were $543,962 and gross margin was 45.1%.',
+    case_study:{approach:'The report compares stores using four dashboard pages.'}
+  });
+  assert.deepEqual(stages.labels,{source:'Report Scope',model:'Analysis Design'});
+  assert.equal(evidence.select(stages.excerpts).finding,'Net sales were $543,962 and gross margin was 45.1%.');
 });
