@@ -56,7 +56,103 @@
       ? sales[1] + ' net sales · ' + margin[1] + ' gross margin'
       : compact(evidence || (dealDeck ? '68% of sales came from the online store.' : ''), 108);
   }
-  window.PortfolioInsightVisual = Object.freeze({render});
+  function rotatePreviews({title, previews}) {
+    const frame = document.getElementById('heroInsightPreview');
+    const status = document.getElementById('heroInsightReportStatus');
+    const toggle = document.getElementById('heroInsightRotation');
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const pending = [...new Set(previews)].map((url, index) => ({url, index}));
+    let current;
+    let timer;
+    let paused = false;
+    let finished = false;
+    let visible = !('IntersectionObserver' in window);
+    const observer = visible ? null : new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }, {threshold: .2});
+
+    function schedule() {
+      clearTimeout(timer);
+      const multiple = pending.length > 1 && !preference.matches;
+      toggle.hidden = !multiple;
+      if (!finished && current && multiple && visible && !paused && !document.hidden) {
+        timer = setTimeout(() => {
+          const next = (pending.findIndex(slide => slide.index === current.index) + 1) % pending.length;
+          load(pending[next], false);
+        }, 6500);
+      }
+    }
+
+    function load(slide, initial) {
+      if (!slide) {
+        status.hidden = Boolean(current);
+        status.textContent = current ? '' : 'Report preview unavailable';
+        return;
+      }
+      const image = new Image();
+      image.alt = title + ' dashboard screenshot ' + (slide.index + 1);
+      image.decoding = 'async';
+      image.onload = () => {
+        if (finished || (!initial && (!visible || paused || preference.matches || document.hidden))) {
+          if(!finished) schedule();
+          return;
+        }
+        const previous = frame.querySelector('img');
+        if (initial) frame.replaceChildren(image);
+        else {
+          frame.querySelectorAll('img').forEach(item => { if(item !== previous) item.remove(); });
+          if(previous) previous.setAttribute('aria-hidden', 'true');
+          image.className = 'workflow-ux-preview-incoming';
+          frame.append(image);
+          image.addEventListener('animationend', () => {
+            previous?.remove();
+            image.classList.remove('workflow-ux-preview-incoming');
+          }, {once:true});
+        }
+        current = slide;
+        frame.hidden = false;
+        status.hidden = true;
+        schedule();
+      };
+      image.onerror = () => {
+        if (finished) return;
+        const index = pending.indexOf(slide);
+        if (index >= 0) pending.splice(index, 1);
+        if (initial) load(pending[0], true);
+        else schedule();
+      };
+      image.src = slide.url;
+    }
+
+    function toggleRotation() {
+      paused = !paused;
+      toggle.textContent = paused ? 'Resume previews' : 'Pause previews';
+      schedule();
+    }
+    frame.replaceChildren();
+    frame.hidden = true;
+    status.hidden = false;
+    status.textContent = pending.length ? 'Loading project preview…' : 'Report preview unavailable';
+    toggle.hidden = true;
+    toggle.textContent = 'Pause previews';
+    toggle.addEventListener('click', toggleRotation);
+    document.addEventListener('visibilitychange', schedule);
+    preference.addEventListener('change', schedule);
+    observer?.observe(frame.parentElement);
+    load(pending[0], true);
+
+    return () => {
+      finished = true;
+      clearTimeout(timer);
+      observer?.disconnect();
+      toggle.removeEventListener('click', toggleRotation);
+      document.removeEventListener('visibilitychange', schedule);
+      preference.removeEventListener('change', schedule);
+    };
+  }
+
+  window.PortfolioInsightVisual = Object.freeze({render, rotatePreviews});
   const workflow = document.getElementById('heroInsightWorkflow');
   if (!workflow) return;
   const controls = [...workflow.querySelectorAll('[data-workflow-stage]')];
