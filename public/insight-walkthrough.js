@@ -59,12 +59,10 @@
   function rotatePreviews({title, previews}) {
     const frame = document.getElementById('heroInsightPreview');
     const status = document.getElementById('heroInsightReportStatus');
-    const toggle = document.getElementById('heroInsightRotation');
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     const pending = [...new Set(previews)].map((url, index) => ({url, index}));
     let current;
     let timer;
-    let paused = false;
     let finished = false;
     let visible = !('IntersectionObserver' in window);
     const observer = visible ? null : new IntersectionObserver(([entry]) => {
@@ -75,8 +73,7 @@
     function schedule() {
       clearTimeout(timer);
       const multiple = pending.length > 1 && !preference.matches;
-      toggle.hidden = !multiple;
-      if (!finished && current && multiple && visible && !paused && !document.hidden) {
+      if (!finished && current && multiple && visible && !document.hidden) {
         timer = setTimeout(() => {
           const next = (pending.findIndex(slide => slide.index === current.index) + 1) % pending.length;
           load(pending[next], false);
@@ -94,7 +91,7 @@
       image.alt = title + ' dashboard screenshot ' + (slide.index + 1);
       image.decoding = 'async';
       image.onload = () => {
-        if (finished || (!initial && (!visible || paused || preference.matches || document.hidden))) {
+        if (finished || (!initial && (!visible || preference.matches || document.hidden))) {
           if(!finished) schedule();
           return;
         }
@@ -125,18 +122,10 @@
       image.src = slide.url;
     }
 
-    function toggleRotation() {
-      paused = !paused;
-      toggle.textContent = paused ? 'Resume previews' : 'Pause previews';
-      schedule();
-    }
     frame.replaceChildren();
     frame.hidden = true;
     status.hidden = false;
     status.textContent = pending.length ? 'Loading project preview…' : 'Report preview unavailable';
-    toggle.hidden = true;
-    toggle.textContent = 'Pause previews';
-    toggle.addEventListener('click', toggleRotation);
     document.addEventListener('visibilitychange', schedule);
     preference.addEventListener('change', schedule);
     observer?.observe(frame.parentElement);
@@ -146,7 +135,6 @@
       finished = true;
       clearTimeout(timer);
       observer?.disconnect();
-      toggle.removeEventListener('click', toggleRotation);
       document.removeEventListener('visibilitychange', schedule);
       preference.removeEventListener('change', schedule);
     };

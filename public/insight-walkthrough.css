@@ -341,19 +341,6 @@ html[data-theme="dark"] #home .workflow-ux {
   from { opacity: 0; transform: scale(1.018); }
   to { opacity: 1; transform: scale(1); }
 }
-.workflow-ux-rotation {
-  display: block;
-  margin: .3rem 0 0 auto;
-  padding: .15rem .25rem;
-  font: inherit;
-  font-size: .72rem;
-  color: inherit;
-  border: 0;
-  background: transparent;
-  text-decoration: underline;
-  cursor: pointer;
-}
-.workflow-ux-rotation:focus-visible { outline: 2px solid var(--workflow-accent); }
 @media (prefers-reduced-motion: reduce) {
   .workflow-ux-preview-incoming { animation: none; }
 }
