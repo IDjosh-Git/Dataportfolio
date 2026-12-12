@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
-const pages={'index.html':['portfolio-home.css','unified-glass-loader.css','premium-five-themes.css','public-navigation-layout.css'],'owner.html':['portfolio-owner.css','unified-glass-loader.css','premium-five-themes.css'],'case-study.html':['portfolio-case.css','unified-glass-loader.css','premium-five-themes.css'],'questions.html':['portfolio-questions.css','unified-glass-loader.css','premium-five-themes.css'],'reset-password.html':['portfolio-reset.css','unified-glass-loader.css','premium-five-themes.css']};
+const pages={'index.html':['portfolio-home.css','unified-glass-loader.css','premium-five-themes.css','public-navigation-layout.css','insight-walkthrough.css'],'owner.html':['portfolio-owner.css','unified-glass-loader.css','premium-five-themes.css'],'case-study.html':['portfolio-case.css','unified-glass-loader.css','premium-five-themes.css'],'questions.html':['portfolio-questions.css','unified-glass-loader.css','premium-five-themes.css'],'reset-password.html':['portfolio-reset.css','unified-glass-loader.css','premium-five-themes.css']};
 let files=0;
 for(const file of [...walk('public'),...walk('api'),...walk('lib'),...walk('netlify')]){
  if(/\.(?:js|mjs)$/.test(file)){const result=spawnSync(process.execPath,['--check',file],{encoding:'utf8'});assert.equal(result.status,0,`${file}: ${result.stderr}`);files++;}
