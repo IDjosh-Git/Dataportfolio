@@ -52,6 +52,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <link rel="stylesheet" href="premium-five-themes.css?v=concise-insight-hero" data-premium-five-themes>
 <link rel="stylesheet" href="public-navigation-layout.css?v=footer-single-line">
 <link rel="stylesheet" href="insight-walkthrough.css?v=73145a443885"/>
+<script defer src="portfolio-insight-evidence.js?v=916b30897ad8"></script>
 <script defer src="insight-walkthrough.js?v=c5f6fca39e37"></script>
 </head>
 <body><div class="site-load-indicator" role="status" aria-label="Loading portfolio"><span class="site-load-brand" aria-hidden="true"><span class="site-load-brand-mark"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><span class="site-load-track"><i></i></span></span></div>
@@ -140,7 +141,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       <div class="workflow-ux-inputs">
         <section class="workflow-ux-card">
           <button type="button" data-workflow-stage aria-pressed="false">Raw Data</button>
-          <table class="workflow-ux-table" aria-label="Source fields in DealDeck Orders and OrderItems">
+          <p id="heroInsightSource" class="workflow-ux-detail" hidden></p>
+          <table id="heroInsightSourceTable" class="workflow-ux-table" aria-label="Source fields in DealDeck Orders and OrderItems">
             <thead><tr><th scope="col">Source</th><th scope="col">Fields</th></tr></thead>
             <tbody><tr><td>Orders</td><td>Date, channel, net sales</td></tr><tr><td>Order items</td><td>Product ID, customer ID</td></tr></tbody>
           </table>
@@ -148,7 +150,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         <span class="workflow-ux-link" aria-hidden="true"></span>
         <section class="workflow-ux-card">
           <button type="button" data-workflow-stage aria-pressed="false">Data Model</button>
-          <ul class="workflow-ux-model" aria-label="Selected DealDeck model relationships">
+          <p id="heroInsightModelText" class="workflow-ux-detail" hidden></p>
+          <ul id="heroInsightModelList" class="workflow-ux-model" aria-label="Selected DealDeck model relationships">
             <li><span>Orders</span><i aria-hidden="true">↔</i><span>Date</span></li>
             <li><span>Order items</span><i aria-hidden="true">↔</i><span>Products</span></li>
             <li><span>Order items</span><i aria-hidden="true">↔</i><span>Customers</span></li>
@@ -836,7 +839,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         if (Array.isArray(window.portfolioPublishedProjects)) {
           const featured=window.PortfolioFeatureSelection?.resolve(window.portfolioPublishedProjects,profile.site_copy);
           if(featured?.project){renderFeaturedProject(featured.project);setFeaturedMode(featured.mode);}
-          renderDealDeckInsight(window.portfolioPublishedProjects);
           const featureSection=document.getElementById('featured-work');
           if(featureSection)featureSection.style.display=featured?.project && profile.site_copy?.['homepage.featuredVisible']!=='hide'?'':'none';
         }
@@ -1218,7 +1220,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           primaryAction.href = "case-study.html?id=" + encodeURIComponent(String(project.id || ""));
         }
         const paths = featuredScreenshotPaths(project);
-
+        renderFeaturedInsight(project, title, paths);
         renderFeaturedGallery(card, project, title, paths);
       }
 
@@ -1232,31 +1234,49 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
       let heroInsightSignature = '';
       let heroInsightRequest;
-      function renderDealDeckInsight(projects) {
-        const project = projects?.find(item => item.id === 'e80638f6-e739-4a74-a29a-7966a99c11cb');
-        if (!project) return;
-        const title = String(project.title || 'DealDeck Sales Performance');
-        const paths = featuredScreenshotPaths(project);
-        const previews = [...paths.filter(path => path.startsWith('gallery/')), ...paths.filter(path => !path.startsWith('gallery/'))];
-        document.getElementById('heroInsightReportTitle').textContent = title;
-        renderHeroInsight(project, title, previews);
-      }
-
-      function renderHeroInsight(project, title, paths) {
-        const signature = JSON.stringify([project.id, title, paths]);
+      function renderFeaturedInsight(project, title, paths) {
+        const signature = JSON.stringify([project.id, title, project.case_study, paths]);
         if (heroInsightSignature === signature) return;
         heroInsightSignature = signature;
         const request = heroInsightRequest = {};
-        const link = document.getElementById('heroInsightImageLink');
+        const dealDeck = project.id === 'e80638f6-e739-4a74-a29a-7966a99c11cb';
+        const previewLink = document.getElementById('heroInsightImageLink');
         const status = document.getElementById('heroInsightReportStatus');
-        status.hidden = !paths.length || !link.hidden;
-        status.textContent = paths.length ? 'Loading report preview…' : '';
-        const previews = [...paths];
+        const source = document.getElementById('heroInsightSource');
+        const model = document.getElementById('heroInsightModelText');
+        const finding = document.getElementById('heroInsightOutcome');
+        document.getElementById('heroInsightReportTitle').textContent = title;
+        document.getElementById('heroInsightCaseStudy').href = 'case-study.html?id=' + encodeURIComponent(project.id);
+        document.getElementById('heroInsightSourceTable').hidden = !dealDeck;
+        document.getElementById('heroInsightModelList').hidden = !dealDeck;
+        previewLink.hidden = true;
+        previewLink.removeAttribute('href');
+        previewLink.querySelector('img')?.removeAttribute('src');
+        const previews = [...paths.filter(path => path.startsWith('gallery/')), ...paths.filter(path => !path.startsWith('gallery/'))];
+        status.hidden = !previews.length;
+        status.textContent = previews.length ? 'Loading project preview…' : '';
+
+        function applyDetails(details) {
+          source.hidden = dealDeck;
+          model.hidden = dealDeck;
+          source.textContent = details.source || 'Source details are not published for this project.';
+          model.textContent = details.model || 'Model details are not published for this project.';
+          finding.textContent = details.finding || (dealDeck ? '68% of sales came from the online store in the report through 9 August 2026.' : '');
+          finding.hidden = !finding.textContent;
+        }
+
+        const evidence = window.PortfolioInsightEvidence;
+        applyDetails(evidence?.select(evidence.evidence(project)) || {});
+        fetch('/api/featured-insight?project=' + encodeURIComponent(project.id), {signal: AbortSignal.timeout(11000)})
+          .then(result => result.ok ? result.json() : null)
+          .then(details => {
+            if (heroInsightRequest === request && details?.id === project.id) applyDetails(details);
+          }).catch(() => {});
 
         function loadPreview(index) {
           if (heroInsightRequest !== request) return;
           if (!previews.length) {
-            if (link.hidden) status.textContent = 'Report preview unavailable';
+            if (previewLink.hidden) status.textContent = 'Report preview unavailable';
             return;
           }
           const url = publicStorageUrl(previews[index]);
@@ -1266,16 +1286,16 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           image.decoding = 'async';
           image.onload = () => {
             if (heroInsightRequest !== request) return;
-            link.querySelector('img').replaceWith(image);
-            link.href = url;
-            link.hidden = false;
+            previewLink.querySelector('img').replaceWith(image);
+            previewLink.href = url;
+            previewLink.hidden = false;
             status.hidden = true;
 
           };
           image.onerror = () => {
             if (heroInsightRequest !== request) return;
             previews.splice(index, 1);
-            if (!link.hidden && previews.length < 2) return;
+            if (!previewLink.hidden && previews.length < 2) return;
             loadPreview(index < previews.length ? index : 0);
           };
           image.src = url;
@@ -1368,7 +1388,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           const featuredSection=document.getElementById('featured-work');
           if (featuredSection) featuredSection.style.display=spotlight.project && window.portfolioProfile?.site_copy?.['homepage.featuredVisible']!=='hide'?'':'none';
           if(spotlight.project) renderFeaturedProject(spotlight.project);
-          renderDealDeckInsight(window.portfolioPublishedProjects);
           setFeaturedMode(spotlight.mode);
           setMetricCounterValue(document.getElementById("heroProjectCount"), projects.length);
           if (!grid) return;
