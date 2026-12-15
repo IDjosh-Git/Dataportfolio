@@ -6741,9 +6741,9 @@ html[data-public-page] :is(.featured-project-actions,.project-actions,.v47-conta
 }
 html[data-public-page] :is(.hero-intro,.profile-meta,.featured-project-content,.public-footer) {overflow-wrap:anywhere;}
 @media(max-width:760px) {
-  html[data-public-page="contact"] #contact .v47-contact-layout {grid-template-columns:minmax(0,1fr)!important;}
-  html[data-public-page="contact"] #contact :is(.contact-form,.contact-panel) {min-width:0;max-width:100%;box-sizing:border-box;}
-  html[data-public-page="contact"] #contact :is(input,select,textarea) {font-size:16px!important;}
+  html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-contact-layout {grid-template-columns:minmax(0,1fr)!important;}
+  html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact :is(.contact-form,.contact-panel) {min-width:0;max-width:100%;box-sizing:border-box;}
+  html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact :is(input,select,textarea) {font-size:16px!important;}
   html[data-public-page="projects"] #projects .project-toolbar-top {flex-wrap:wrap;}
 }
 @media(max-width:440px) {
@@ -7177,3 +7177,37 @@ html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .wo
 @media(prefers-reduced-motion:reduce){
   html[data-public-page="projects"] #projects .filters{scroll-behavior:auto;}
 }
+
+
+/* Contact conversion polish: helpful guidance, clear touch targets, and keyboard focus. */
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-contact-layout{align-items:stretch;gap:clamp(22px,3vw,40px)}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .contact-panel{padding:clamp(22px,3.2vw,38px);border:1px solid var(--site-line-strong);border-radius:22px;background:var(--site-panel);box-shadow:0 18px 44px rgb(var(--site-shadow-rgb) / .08)}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .contact-form{display:grid;gap:18px}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .contact-form__intro{margin:0;font-size:clamp(1.35rem,2.1vw,1.8rem);line-height:1.2;letter-spacing:-.035em;color:var(--site-ink)}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .contact-message-prompt{margin:-9px 0 1px;max-width:58ch;color:var(--site-copy);font-size:.92rem;line-height:1.65}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .contact-message-hint{margin:-12px 0 0;color:var(--site-copy);font-size:.8rem;line-height:1.5}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .contact-form :is(input,select,textarea){min-height:48px;border-radius:12px}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .contact-form textarea{min-height:152px;resize:vertical}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact #contactForm :is(input,select,textarea):focus-visible{outline:3px solid color-mix(in srgb,var(--site-accent) 70%,transparent);outline-offset:2px}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact #contactForm #contactSubmit{min-height:50px;padding-inline:20px}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-contact-option{min-height:68px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-contact-option:focus-visible,
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-copy-email:focus-visible,
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact #contactForm #contactSubmit:focus-visible{outline:3px solid var(--site-accent);outline-offset:3px}
+html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-copy-email{min-height:44px}
+@media(hover:hover) and (pointer:fine){html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-contact-option:hover{transform:translateY(-2px);border-color:var(--site-accent);background:var(--site-panel-2)}}
+@media(max-width:760px){html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-contact-layout{gap:18px}html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .contact-panel{padding:22px 18px}html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact #contactForm .contact-submit-row{align-items:stretch}html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact #contactForm #contactSubmit{width:100%}}
+@media(prefers-reduced-motion:reduce){html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-contact-option{transition:none}html[data-theme][data-palette][data-public-page="contact"] body:not(.owner-body) main #contact .v47-contact-option:hover{transform:none}}
+
+/* Video library polish: legible discovery controls and predictable touch/keyboard use. */
+html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-tools{align-items:center;gap:14px}
+html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-filters{gap:8px;min-width:0}
+html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-filter{min-height:44px}
+html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-tools__right{min-width:min(100%,19rem)}
+html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-search-wrap{min-height:48px}
+html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-search{min-height:46px;font-size:16px}
+html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube :is(.cinema-filter,.cinema-search,.cinema-round-button,.cinema-tile__visual,.cinema-tile__title-button,.cinema-tile__watch,.cinema-tile__external,.cinema-channel):focus-visible{outline:3px solid var(--site-accent);outline-offset:3px}
+html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-tile__watch{min-height:44px}
+html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-tile__external{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:700px){html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-tools{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-tools__right{width:100%;min-width:0}html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-search-wrap{width:100%;box-sizing:border-box}html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:3px 3px 8px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch}html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-filter{flex:0 0 auto;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){html[data-theme][data-palette][data-public-page="videos"] body:not(.owner-body) main #youtube .cinema-filters{scroll-behavior:auto}}

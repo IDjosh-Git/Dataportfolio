@@ -43,7 +43,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-<link rel="stylesheet" href="portfolio-home.css?v=ddb080c08f24" />
+<link rel="stylesheet" href="portfolio-home.css?v=f0fbab1ea606" />
 
 <style id="public-first-paint">html.public-page-startup:not(.public-nav-ready) body > :not(.site-load-indicator){visibility:hidden!important}html.public-page-startup:not(.public-nav-ready) body{background:var(--startup-surface)!important}</style>
 <link rel="stylesheet" href="unified-glass-loader.css?v=e9b95f6fc8ed" data-unified-loader>
@@ -102,6 +102,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
   <div class="contact-panel v47-contact-form-panel reveal">
     <form class="contact-form" id="contactForm" novalidate="">
       <h2 class="contact-form__intro" data-site-copy="contactForm.title">Send a message</h2>
+      <p class="contact-message-prompt">A little context helps me respond usefully: share the challenge, outcome you’re aiming for, or tools involved.</p>
       <div class="contact-row"><label>Full name <input autocomplete="name" id="contactName" maxlength="90" name="name" placeholder="Your name" required=""/></label><label>Email address <input autocomplete="email" id="contactEmail" maxlength="254" name="email" placeholder="you@example.com" required="" type="email"/></label></div>
       <label>What are you reaching out about? (optional)
         <select id="contactSubject" name="subject">
@@ -112,7 +113,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           <option>Other</option>
         </select>
       </label>
-      <label>Your message <textarea id="contactMessage" maxlength="4000" minlength="10" name="message" placeholder="Tell me what you’d like to discuss." required="" rows="5"></textarea></label>
+      <label>Your message <textarea aria-describedby="contactMessageHint" id="contactMessage" maxlength="4000" minlength="10" name="message" placeholder="Tell me what you’d like to discuss." required="" rows="5"></textarea></label>
+      <p class="contact-message-hint" id="contactMessageHint">No need to write a formal brief—a few clear details are enough.</p>
       <label aria-hidden="true" class="contact-hp" tabindex="-1">Website <input autocomplete="off" id="contactWebsite" name="website" tabindex="-1"/></label>
       <div class="contact-captcha" hidden="" id="contactCaptcha"></div>
       <div class="contact-submit-row"><button class="btn btn-primary" id="contactSubmit" type="submit">Send message <svg aria-hidden="true" class="button-icon"><use href="#social-mail"></use></svg></button><p aria-live="polite" class="contact-status" id="contactStatus" role="status">Checking secure email availability…</p></div>
