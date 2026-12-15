@@ -158,6 +158,10 @@
     if(link.hidden)link.removeAttribute('aria-current');
     else caseNavEntries.push({link,section});
   }
+  for (const link of document.querySelectorAll('[data-case-story-step]')) {
+    const section=$(link.getAttribute('href')?.slice(1) || '');
+    link.hidden=!section||section.hidden;
+  }
   safeImage($('caseHeroMedia'),p);
   const other=projects.filter(q=>q.id!==p.id).slice(0,3);const list=$('caseRelatedList');list.replaceChildren();list.className='case-related-list';
   other.forEach((q,index)=>{const card=create('a');card.href='case-study.html?id='+encodeURIComponent(String(q.id));card.append(create('span','',String(index+1).padStart(2,'0')+' / '+(q.category||'PROJECT').toUpperCase()),create('strong','',q.title),create('span','','OPEN CASE STUDY ↗'));list.append(card)});
