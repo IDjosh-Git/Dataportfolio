@@ -7006,3 +7006,149 @@ html[data-palette][data-theme] body:not(.owner-body) main #home .hero-insight-fo
 @keyframes hero-insight-stage-pulse{0%,15%{border-color:color-mix(in srgb,var(--site-accent) 48%,var(--site-line));box-shadow:0 10px 28px color-mix(in srgb,var(--site-accent) 13%,transparent);background:color-mix(in srgb,var(--site-panel) 92%,var(--site-accent) 8%)}22%,100%{border-color:color-mix(in srgb,var(--site-line) 82%,transparent);box-shadow:0 8px 22px color-mix(in srgb,var(--site-shadow,#000) 7%,transparent);background:color-mix(in srgb,var(--site-panel) 86%,transparent)}}
 @keyframes hero-insight-stage-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){html[data-palette][data-theme] body:not(.owner-body) main #home .hero-insight-node,html[data-palette][data-theme] body:not(.owner-body) main #home .hero-insight-result,html[data-palette][data-theme] body:not(.owner-body) main #home .hero-insight-heading,html[data-palette][data-theme] body:not(.owner-body) main #home .hero-insight-flow,html[data-palette][data-theme] body:not(.owner-body) main #home .hero-insight-footer{animation:none!important}html[data-palette][data-theme] body:not(.owner-body) main #home .hero-insight-node{transition:none!important}}
+/* V59: clear, responsive home hero composition. All color choices follow the active site palette. */
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home.hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(66px, 8vw, 112px) clamp(72px, 8vw, 108px) !important;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 42% 58% at 88% 18%, color-mix(in srgb, var(--site-accent) 13%, transparent), transparent 78%),
+    radial-gradient(ellipse 34% 44% at 8% 100%, color-mix(in srgb, var(--site-accent-2) 8%, transparent), transparent 80%),
+    var(--site-bg) !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-grid {
+  width: min(1240px, calc(100% - 48px)) !important;
+  min-height: 0 !important;
+  grid-template-columns: minmax(0, 1.04fr) minmax(390px, .96fr) !important;
+  align-items: center;
+  gap: clamp(38px, 6vw, 88px) !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-intro {
+  min-width: 0;
+  max-width: 660px;
+  padding-block: clamp(12px, 2vw, 28px);
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-intro-kicker {
+  display: flex;
+  align-items: center;
+  margin: 0 0 clamp(20px, 2.5vw, 30px) !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-intro-kicker .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  max-width: 100%;
+  padding: 10px 15px !important;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 25%, var(--site-line)) !important;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--site-accent) 7%, var(--site-panel)) !important;
+  color: var(--site-ink) !important;
+  font-size: .68rem !important;
+  font-weight: 750;
+  letter-spacing: .12em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-intro-kicker .eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--site-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--site-accent) 16%, transparent);
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home h1 {
+  max-width: 13ch !important;
+  margin: 0 0 20px !important;
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif !important;
+  font-size: clamp(3.35rem, 6vw, 6rem) !important;
+  font-weight: 700 !important;
+  line-height: .99 !important;
+  letter-spacing: -.075em !important;
+  text-wrap: balance !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-subheading {
+  max-width: 30ch;
+  margin: 0 0 11px !important;
+  color: var(--site-accent) !important;
+  font-size: clamp(1.08rem, 1.8vw, 1.38rem) !important;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home #heroBio {
+  max-width: 54ch !important;
+  margin: 0 !important;
+  color: var(--site-muted) !important;
+  font-size: clamp(.96rem, 1.2vw, 1.08rem) !important;
+  line-height: 1.8 !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-actions {
+  gap: 12px !important;
+  margin-top: clamp(24px, 3vw, 34px) !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-actions .btn {
+  min-height: 51px !important;
+  padding-inline: 21px !important;
+  border-radius: 13px !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-right {
+  width: 100%;
+  min-width: 0;
+  max-width: 600px;
+  justify-self: end;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .insight-visual {
+  position: relative;
+  padding: clamp(12px, 1.7vw, 21px);
+  border: 1px solid color-mix(in srgb, var(--site-line) 72%, transparent);
+  border-radius: clamp(20px, 2.5vw, 30px);
+  background: color-mix(in srgb, var(--site-panel) 76%, transparent);
+  box-shadow: 0 32px 90px rgb(var(--site-shadow-rgb) / .19), inset 0 1px 0 color-mix(in srgb, var(--site-ink) 5%, transparent);
+  backdrop-filter: blur(14px);
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .insight-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12% -7% -10% 14%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--site-accent) 15%, transparent);
+  filter: blur(42px);
+  pointer-events: none;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .workflow-ux {
+  max-width: none;
+  border-radius: clamp(15px, 1.8vw, 22px);
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .workflow-ux h2 {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+@media (max-width: 980px) {
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-grid {
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 38px !important;
+  }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-intro { max-width: 690px; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-right { max-width: 650px; justify-self: center; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home h1 { max-width: 15ch !important; font-size: clamp(3.25rem, 8vw, 5.3rem) !important; }
+}
+@media (max-width: 600px) {
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home.hero { padding-block: 48px 64px !important; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-grid { width: calc(100% - 32px) !important; gap: 30px !important; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-intro { padding-block: 0; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-intro-kicker { margin-bottom: 19px !important; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home h1 { max-width: 12ch !important; font-size: clamp(2.75rem, 12vw, 4.4rem) !important; line-height: 1.02 !important; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-subheading { font-size: 1.08rem !important; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home #heroBio { font-size: .94rem !important; line-height: 1.72 !important; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-actions .btn { flex: 1 1 145px; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .insight-visual { padding: 9px; border-radius: 19px; }
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .workflow-ux { padding: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-actions .btn { transition: none !important; }
+}
