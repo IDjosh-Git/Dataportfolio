@@ -369,3 +369,181 @@ html[data-theme="dark"] #home .workflow-ux {
 .workflow-ux-star { font-weight: 650; }
 .workflow-ux-schema > small { font-size: .68rem; font-weight: 500; }
 .workflow-ux-outcome { font-variant-numeric: tabular-nums; }
+
+
+/* V60 — premium polish for the existing compact Data to Insight sequence. */
+#home #heroInsightWorkflow {
+  --insight-glow: color-mix(in srgb, var(--workflow-accent) 23%, transparent);
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--workflow-accent) 17%, var(--workflow-edge));
+  background:
+    radial-gradient(ellipse at 92% 5%, color-mix(in srgb, var(--workflow-accent) 8%, transparent), transparent 52%),
+    linear-gradient(155deg, color-mix(in srgb, var(--workflow-surface) 72%, transparent), transparent 78%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 9%, transparent),
+    0 14px 34px color-mix(in srgb, var(--insight-shadow) 44%, transparent);
+}
+#home #heroInsightWorkflow h2 {
+  display: flex;
+  align-items: center;
+  gap: .58rem;
+  min-width: 0;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  letter-spacing: -.025em;
+}
+#home #heroInsightWorkflow h2::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--workflow-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--workflow-accent) 13%, transparent),
+    0 0 12px var(--insight-glow);
+  animation: insight-signal-breathe 3.2s ease-in-out infinite;
+}
+#home #heroInsightWorkflow h2::after {
+  content: "LIVE WORKFLOW";
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin-left: auto;
+  padding: 0 .5rem;
+  border: 1px solid color-mix(in srgb, var(--workflow-accent) 20%, var(--workflow-edge));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--workflow-accent) 7%, var(--workflow-surface));
+  color: color-mix(in srgb, var(--workflow-ink) 74%, var(--workflow-accent));
+  font: 700 .56rem/1 Inter, system-ui, sans-serif;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+#home #heroInsightWorkflow .workflow-ux-card {
+  border-color: color-mix(in srgb, var(--workflow-accent) 24%, var(--workflow-edge));
+  border-radius: .9rem;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent),
+    0 3px 8px color-mix(in srgb, var(--insight-shadow) 62%, transparent),
+    0 var(--insight-depth) 26px -9px var(--insight-shadow);
+}
+#home #heroInsightWorkflow .workflow-ux-card [data-workflow-stage] {
+  justify-content: space-between;
+  gap: .45rem;
+  width: 100%;
+  border-bottom: 1px solid color-mix(in srgb, var(--workflow-edge) 72%, transparent);
+  letter-spacing: -.025em;
+}
+#home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-card:first-child [data-workflow-stage]::after,
+#home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-card:last-child [data-workflow-stage]::after,
+#home #heroInsightWorkflow #heroInsightReport > [data-workflow-stage]::after {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 27px;
+  height: 21px;
+  padding-inline: .32rem;
+  border: 1px solid color-mix(in srgb, var(--workflow-accent) 25%, var(--workflow-edge));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--workflow-accent) 8%, var(--workflow-surface));
+  color: color-mix(in srgb, var(--workflow-ink) 70%, var(--workflow-accent));
+  font: 750 .58rem/1 Inter, system-ui, sans-serif;
+  letter-spacing: .06em;
+}
+#home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-card:first-child [data-workflow-stage]::after { content: "01"; }
+#home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-card:last-child [data-workflow-stage]::after { content: "02"; }
+#home #heroInsightWorkflow #heroInsightReport > [data-workflow-stage]::after { content: "03"; }
+#home #heroInsightWorkflow .workflow-ux-card.is-active [data-workflow-stage]::after {
+  border-color: color-mix(in srgb, var(--workflow-accent) 70%, var(--workflow-edge));
+  background: color-mix(in srgb, var(--workflow-accent) 15%, var(--workflow-surface));
+  color: var(--workflow-ink);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--workflow-accent) 18%, transparent);
+}
+#home #heroInsightWorkflow .workflow-ux-link {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--workflow-wire), transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--workflow-accent) 24%, transparent);
+  outline: 0;
+}
+#home #heroInsightWorkflow .workflow-ux-link--result {
+  width: 2px;
+  height: var(--insight-down-gap);
+  background: linear-gradient(180deg, transparent, var(--workflow-wire), transparent);
+}
+#home #heroInsightWorkflow .workflow-ux-link.is-travelling::after {
+  opacity: 1;
+  width: 7px;
+  height: 7px;
+  background: var(--workflow-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--workflow-accent) 26%, transparent),
+    0 0 16px var(--workflow-accent);
+}
+#home #heroInsightWorkflow .workflow-ux-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--workflow-accent) 4%, transparent);
+}
+#home #heroInsightWorkflow .workflow-ux-schema > small {
+  color: color-mix(in srgb, var(--workflow-ink) 66%, transparent);
+  letter-spacing: .025em;
+}
+#home #heroInsightWorkflow .workflow-ux-preview {
+  border: 1px solid color-mix(in srgb, var(--workflow-accent) 20%, var(--workflow-edge));
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--insight-shadow) 46%, transparent);
+}
+#home #heroInsightWorkflow .workflow-ux-preview img {
+  transition: transform 600ms cubic-bezier(.2,.72,.24,1), filter 600ms ease;
+  filter: saturate(1.04) contrast(1.02);
+}
+#home #heroInsightWorkflow .workflow-ux-outcome {
+  padding: .62rem .72rem;
+  border-left: 2px solid var(--workflow-accent);
+  border-radius: 0 .55rem .55rem 0;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--workflow-accent) 11%, transparent), transparent 88%);
+  line-height: 1.5;
+}
+#home #heroInsightWorkflow .workflow-ux-outcome strong {
+  color: var(--workflow-ink);
+  text-wrap: pretty;
+}
+#home #heroInsightWorkflow .workflow-ux-case {
+  gap: .45rem;
+  padding: .1rem .78rem;
+  border: 1px solid color-mix(in srgb, var(--workflow-accent) 39%, var(--workflow-edge));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--workflow-accent) 10%, var(--workflow-surface));
+  color: var(--workflow-ink);
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+#home #heroInsightWorkflow .workflow-ux-case::after {
+  content: none;
+}
+#home #heroInsightWorkflow .workflow-ux-case:focus-visible {
+  outline: 3px solid var(--workflow-accent);
+  outline-offset: 3px;
+}
+@media (hover:hover) and (pointer:fine) {
+  #home #heroInsightWorkflow .workflow-ux-card:not(.is-active):hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--workflow-accent) 54%, var(--workflow-edge));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 17%, transparent),
+      0 8px 18px color-mix(in srgb, var(--insight-shadow) 68%, transparent),
+      0 0 18px color-mix(in srgb, var(--workflow-accent) 10%, transparent);
+  }
+  #home #heroInsightWorkflow .workflow-ux-preview:hover img { transform: scale(1.012); }
+  #home #heroInsightWorkflow .workflow-ux-case:hover {
+    transform: translateY(-1px);
+    border-color: var(--workflow-accent);
+    background: color-mix(in srgb, var(--workflow-accent) 17%, var(--workflow-surface));
+  }
+}
+@keyframes insight-signal-breathe {
+  0%,100% { opacity: .78; box-shadow: 0 0 0 4px color-mix(in srgb, var(--workflow-accent) 11%, transparent), 0 0 9px var(--insight-glow); }
+  50% { opacity: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--workflow-accent) 17%, transparent), 0 0 15px var(--insight-glow); }
+}
+@media (max-width:640px) {
+  #home #heroInsightWorkflow h2 { gap: .48rem; }
+  #home #heroInsightWorkflow h2::after { min-height: 20px; padding-inline: .4rem; font-size: .51rem; }
+  #home #heroInsightWorkflow .workflow-ux-card [data-workflow-stage] { min-height: 42px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #home #heroInsightWorkflow h2::before { animation: none; }
+  #home #heroInsightWorkflow :is(.workflow-ux-card,.workflow-ux-preview img,.workflow-ux-case) { transition: none; }
+  #home #heroInsightWorkflow .workflow-ux-preview:hover img,
+  #home #heroInsightWorkflow .workflow-ux-case:hover { transform: none; }
+}
