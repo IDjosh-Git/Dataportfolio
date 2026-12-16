@@ -549,7 +549,7 @@ html[data-theme="dark"] #home .workflow-ux {
 }
 
 
-/* V64 — compact the vertical flow and give each stage a deliberate width. */
+/* V65 — keep the vertical flow compact in both width and card height. */
 #home .insight-visual { width: min(100%, 34rem); }
 html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-right {
   width: 100% !important;
@@ -597,6 +597,7 @@ html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .in
     grid-row: 2;
     width: 74%;
     justify-self: center;
+    padding: .48rem .7rem;
   }
   #home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-link {
     display: block;
@@ -612,6 +613,7 @@ html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .in
     grid-row: 4;
     width: 88%;
     justify-self: center;
+    padding: .48rem .7rem;
   }
   #home #heroInsightWorkflow .workflow-ux-link--result {
     grid-column: 1;
@@ -627,12 +629,17 @@ html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .in
     grid-column: 1;
     grid-row: 6;
     width: 100%;
-    padding: clamp(.8rem, 1.2vw, 1.1rem);
+    padding: .58rem .78rem;
   }
-  #home #heroInsightWorkflow .workflow-ux-card [data-workflow-stage] { min-height: 40px; font-size: .92rem; }
-  #home #heroInsightWorkflow .workflow-ux-table { font-size: .78rem; }
-  #home #heroInsightWorkflow .workflow-ux-outcome { padding: .58rem .68rem; font-size: .82rem; }
-  #home #heroInsightWorkflow .workflow-ux-preview { max-height: 260px; }
+  #home #heroInsightWorkflow .workflow-ux-card [data-workflow-stage] { min-height: 34px; font-size: .9rem; }
+  #home #heroInsightWorkflow .workflow-ux-table { font-size: .75rem; line-height: 1.35; }
+  #home #heroInsightWorkflow .workflow-ux-table th,
+  #home #heroInsightWorkflow .workflow-ux-table td { padding: .16rem .28rem; }
+  #home #heroInsightWorkflow .workflow-ux-star { grid-template-rows: auto 8px auto 8px auto; }
+  #home #heroInsightWorkflow .workflow-ux-schema > small { margin-top: .22rem; }
+  #home #heroInsightWorkflow .workflow-ux-title { margin: .15rem 0 .42rem; }
+  #home #heroInsightWorkflow .workflow-ux-outcome { margin: .42rem 0; padding: .44rem .58rem; font-size: .8rem; }
+  #home #heroInsightWorkflow .workflow-ux-preview { max-height: 190px; }
   #home #heroInsightWorkflow .workflow-ux-preview img { object-fit: contain; }
 }
 

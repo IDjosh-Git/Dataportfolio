@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const html = fs.readFileSync('public/index.html', 'utf8');
 const css = fs.readFileSync('public/insight-walkthrough.css', 'utf8');
 const polish = css.slice(css.indexOf('/* V60'));
-const compactLayout = css.slice(css.indexOf('/* V64'));
+const compactLayout = css.slice(css.indexOf('/* V65'));
 
 test('the Data to Insight visual retains its same three compact interactive stages', () => {
   assert.equal((html.match(/data-workflow-stage/g) || []).length, 3);
@@ -47,6 +47,9 @@ test('Data to Insight uses a focused vertical flow with distinct stage widths an
   assert.match(compactLayout, /\.workflow-ux-inputs\s*>\s*\.workflow-ux-card:last-child\s*\{[^}]*width:\s*88%/s);
   assert.match(compactLayout, /\.workflow-ux-link--result\s*\{[^}]*grid-row:\s*5;/s);
   assert.match(compactLayout, /#heroInsightReport\s*\{[^}]*grid-row:\s*6;/s);
+  assert.match(compactLayout, /#heroInsightWorkflow \.workflow-ux-card \[data-workflow-stage\]\s*\{[^}]*min-height:\s*34px/);
+  assert.match(compactLayout, /#heroInsightWorkflow \.workflow-ux-star\s*\{\s*grid-template-rows:\s*auto 8px auto 8px auto/);
+  assert.match(compactLayout, /#heroInsightWorkflow \.workflow-ux-preview\s*\{\s*max-height:\s*190px/);
   assert.match(compactLayout, /#home \.insight-visual\s*\{[^}]*background:\s*transparent\s*!important[^}]*backdrop-filter:\s*none\s*!important/s);
   assert.match(compactLayout, /#home #heroInsightWorkflow\s*\{\s*background:\s*none\s*!important;\s*border:\s*0\s*!important;\s*border-radius:\s*0\s*!important;\s*box-shadow:\s*none\s*!important;/);
   assert.match(compactLayout, /#heroInsightWorkflow::before,\s*#home #heroInsightWorkflow::after\s*\{\s*content:\s*none;\s*display:\s*none;/);
