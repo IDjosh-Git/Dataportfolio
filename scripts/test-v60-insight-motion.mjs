@@ -8,6 +8,7 @@ const polish = css.slice(css.indexOf('/* V60'));
 const compactLayout = css.slice(css.indexOf('/* V65'));
 const heroLayout = css.slice(css.indexOf('/* V66'));
 const previewLayout = css.slice(css.indexOf('/* V67'));
+const pairedLayout = css.slice(css.indexOf('/* V68'));
 
 test('the Data to Insight visual retains its same three compact interactive stages', () => {
   assert.equal((html.match(/data-workflow-stage/g) || []).length, 3);
@@ -70,4 +71,13 @@ test('dashboard preview expands to the output-card width and preserves a respons
   assert.match(previewLayout, /#heroInsightPreview\s*\{[^}]*width:\s*100%;[^}]*aspect-ratio:\s*16 \/ 9/s);
   assert.match(previewLayout, /#heroInsightPreview img\s*\{[^}]*width:\s*100% !important;[^}]*object-fit:\s*cover/s);
   assert.match(previewLayout, /max-height:\s*none/);
+});
+
+test('raw data and semantic model sit side by side above the full-width insight stage', () => {
+  assert.match(pairedLayout, /grid-template-columns:\s*minmax\(0,\s*\.9fr\)\s*clamp\(18px,\s*3vw,\s*26px\)\s*minmax\(0,\s*1\.1fr\)/);
+  assert.match(pairedLayout, /workflow-ux-card:first-child\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*2;/s);
+  assert.match(pairedLayout, /workflow-ux-inputs\s*>\s*\.workflow-ux-link\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*2;[^}]*height:\s*2px/s);
+  assert.match(pairedLayout, /workflow-ux-card:last-child\s*\{[^}]*grid-column:\s*3;[^}]*grid-row:\s*2;/s);
+  assert.match(pairedLayout, /workflow-ux-link--result\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*3;/s);
+  assert.match(pairedLayout, /#heroInsightReport\s*\{[^}]*grid-column:\s*1 \/ -1;[^}]*grid-row:\s*4;/s);
 });
