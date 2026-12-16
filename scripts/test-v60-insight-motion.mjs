@@ -6,6 +6,8 @@ const html = fs.readFileSync('public/index.html', 'utf8');
 const css = fs.readFileSync('public/insight-walkthrough.css', 'utf8');
 const polish = css.slice(css.indexOf('/* V60'));
 const compactLayout = css.slice(css.indexOf('/* V65'));
+const heroLayout = css.slice(css.indexOf('/* V66'));
+const previewLayout = css.slice(css.indexOf('/* V67'));
 
 test('the Data to Insight visual retains its same three compact interactive stages', () => {
   assert.equal((html.match(/data-workflow-stage/g) || []).length, 3);
@@ -37,7 +39,7 @@ test('Data to Insight uses a focused vertical flow with distinct stage widths an
   assert.match(compactLayout, /\.insight-visual\s*\{\s*width:\s*min\(100%,\s*34rem\)/);
   assert.match(compactLayout, /max-width:\s*620px\s*!important/);
   assert.match(compactLayout, /max-width:\s*34rem/);
-  assert.match(compactLayout, /grid-template-columns:\s*minmax\(0,\s*\.78fr\)\s*minmax\(0,\s*1\.22fr\)/);
+  assert.match(compactLayout, /grid-template-columns:\s*minmax\(0,\s*1\.08fr\)\s*minmax\(0,\s*\.92fr\)/);
   assert.match(compactLayout, /@media\s*\(min-width:\s*641px\)/);
   assert.match(compactLayout, /\.workflow-ux-inputs\s*\{\s*display:\s*contents/);
   assert.match(compactLayout, /\.workflow-ux-inputs\s*>\s*\.workflow-ux-card:first-child\s*\{[^}]*grid-row:\s*2;/s);
@@ -53,4 +55,19 @@ test('Data to Insight uses a focused vertical flow with distinct stage widths an
   assert.match(compactLayout, /#home \.insight-visual\s*\{[^}]*background:\s*transparent\s*!important[^}]*backdrop-filter:\s*none\s*!important/s);
   assert.match(compactLayout, /#home #heroInsightWorkflow\s*\{\s*background:\s*none\s*!important;\s*border:\s*0\s*!important;\s*border-radius:\s*0\s*!important;\s*box-shadow:\s*none\s*!important;/);
   assert.match(compactLayout, /#heroInsightWorkflow::before,\s*#home #heroInsightWorkflow::after\s*\{\s*content:\s*none;\s*display:\s*none;/);
+});
+
+test('the full hero uses compact spacing and a more balanced headline-to-workflow grid', () => {
+  assert.match(heroLayout, /#home\.hero\s*\{\s*padding-block:\s*34px 44px/);
+  assert.match(heroLayout, /#home > \.container\.hero-grid\s*\{[^}]*min-height:\s*0\s*!important/);
+  assert.match(heroLayout, /grid-template-columns:\s*minmax\(0,\s*1\.08fr\)\s*minmax\(0,\s*\.92fr\)/);
+  assert.match(heroLayout, /hero-intro h1\s*\{[^}]*font-size:\s*clamp\(2\.7rem,\s*4\.25vw,\s*4\.25rem\)/s);
+  assert.match(heroLayout, /hero-actions\s*\{\s*margin-top:\s*18px/);
+});
+
+test('dashboard preview expands to the output-card width and preserves a responsive frame', () => {
+  assert.match(previewLayout, /#heroInsightReport \.workflow-ux-frame\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*none/s);
+  assert.match(previewLayout, /#heroInsightPreview\s*\{[^}]*width:\s*100%;[^}]*aspect-ratio:\s*16 \/ 9/s);
+  assert.match(previewLayout, /#heroInsightPreview img\s*\{[^}]*width:\s*100% !important;[^}]*object-fit:\s*cover/s);
+  assert.match(previewLayout, /max-height:\s*none/);
 });
