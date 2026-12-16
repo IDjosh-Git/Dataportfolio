@@ -1282,7 +1282,7 @@ async function uploadToBucket(file, folder) {
   const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}${extension(file.name)}`;
   const { error } = await supabaseClient.storage
     .from("portfolio-media")
-    .upload(path, file, { upsert: false });
+    .upload(path, file, { upsert: false, cacheControl: "86400" });
 
   if (error) throw error;
   return path;
