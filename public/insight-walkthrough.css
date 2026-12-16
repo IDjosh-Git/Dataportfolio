@@ -547,3 +547,95 @@ html[data-theme="dark"] #home .workflow-ux {
   #home #heroInsightWorkflow .workflow-ux-preview:hover img,
   #home #heroInsightWorkflow .workflow-ux-case:hover { transform: none; }
 }
+
+
+/* V61 — widen and flatten the hero workflow on desktop; keep the mobile stack. */
+#home .insight-visual { width: min(100%, 44rem); }
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-right {
+  width: 100% !important;
+  max-width: 720px !important;
+  justify-self: center !important;
+  margin-inline: auto !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .insight-visual {
+  width: min(100%, 44rem) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .insight-visual::before {
+  content: none !important;
+  display: none !important;
+}
+#home #heroInsightWorkflow {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#home #heroInsightWorkflow::before,
+#home #heroInsightWorkflow::after { content: none; display: none; }
+
+@media (min-width: 1200px) {
+  html[data-theme][data-palette] body:not(.owner-body) main#main-content #home > .container.hero-grid {
+    grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr) !important;
+    gap: clamp(22px, 2.6vw, 38px) !important;
+  }
+  #home #heroInsightWorkflow {
+    grid-template-columns:
+      minmax(0, 1fr) clamp(10px, 1.2vw, 18px)
+      minmax(0, 1fr) clamp(10px, 1.2vw, 18px)
+      minmax(0, 1.15fr);
+    column-gap: clamp(.25rem, .55vw, .5rem);
+    align-items: start;
+    padding: clamp(.7rem, 1vw, .9rem);
+  }
+  #home #heroInsightWorkflow h2 { grid-column: 1 / -1; }
+  #home #heroInsightWorkflow .workflow-ux-inputs { display: contents; }
+  #home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-card:first-child {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+  #home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-link {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+  #home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-card:last-child {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+  }
+  #home #heroInsightWorkflow .workflow-ux-link--result {
+    grid-column: 4;
+    grid-row: 2;
+    align-self: center;
+    width: 100%;
+    height: 2px;
+    margin: 0;
+    background: linear-gradient(90deg, transparent, var(--workflow-wire), transparent);
+  }
+  #home #heroInsightWorkflow .workflow-ux-link--result.is-travelling::after {
+    animation-name: workflow-travel-x;
+  }
+  #home #heroInsightWorkflow #heroInsightReport {
+    grid-column: 5;
+    grid-row: 2;
+    align-self: start;
+    padding: .65rem;
+  }
+  #home #heroInsightWorkflow .workflow-ux-card [data-workflow-stage] {
+    min-height: 40px;
+    font-size: .84rem;
+  }
+  #home #heroInsightWorkflow .workflow-ux-table { font-size: .7rem; }
+  #home #heroInsightWorkflow .workflow-ux-outcome {
+    padding: .5rem .58rem;
+    font-size: .76rem;
+  }
+}
