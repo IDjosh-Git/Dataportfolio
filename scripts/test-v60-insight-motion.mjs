@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const html = fs.readFileSync('public/index.html', 'utf8');
 const css = fs.readFileSync('public/insight-walkthrough.css', 'utf8');
 const polish = css.slice(css.indexOf('/* V60'));
-const compactLayout = css.slice(css.indexOf('/* V62'));
+const compactLayout = css.slice(css.indexOf('/* V63'));
 
 test('the Data to Insight visual retains its same three compact interactive stages', () => {
   assert.equal((html.match(/data-workflow-stage/g) || []).length, 3);
@@ -33,15 +33,18 @@ test('new motion and hover effects retain keyboard focus and reduced-motion supp
   assert.match(polish, /\.workflow-ux-card,\.workflow-ux-preview img,\.workflow-ux-case\)\s*\{\s*transition:\s*none/);
 });
 
-test('Data to Insight uses a wider vertical flow and drops the extra outer layer', () => {
-  assert.match(compactLayout, /\.insight-visual\s*\{\s*width:\s*min\(100%,\s*50rem\)/);
-  assert.match(compactLayout, /max-width:\s*800px\s*!important/);
+test('Data to Insight uses a focused vertical flow with distinct stage widths and no extra outer layer', () => {
+  assert.match(compactLayout, /\.insight-visual\s*\{\s*width:\s*min\(100%,\s*42rem\)/);
+  assert.match(compactLayout, /max-width:\s*720px\s*!important/);
+  assert.match(compactLayout, /max-width:\s*42rem/);
   assert.match(compactLayout, /grid-template-columns:\s*minmax\(0,\s*\.78fr\)\s*minmax\(0,\s*1\.22fr\)/);
   assert.match(compactLayout, /@media\s*\(min-width:\s*641px\)/);
   assert.match(compactLayout, /\.workflow-ux-inputs\s*\{\s*display:\s*contents/);
   assert.match(compactLayout, /\.workflow-ux-inputs\s*>\s*\.workflow-ux-card:first-child\s*\{[^}]*grid-row:\s*2;/s);
+  assert.match(compactLayout, /\.workflow-ux-inputs\s*>\s*\.workflow-ux-card:first-child\s*\{[^}]*width:\s*82%/s);
   assert.match(compactLayout, /\.workflow-ux-inputs\s*>\s*\.workflow-ux-link\s*\{[^}]*grid-row:\s*3;/s);
   assert.match(compactLayout, /\.workflow-ux-inputs\s*>\s*\.workflow-ux-card:last-child\s*\{[^}]*grid-row:\s*4;/s);
+  assert.match(compactLayout, /\.workflow-ux-inputs\s*>\s*\.workflow-ux-card:last-child\s*\{[^}]*width:\s*91%/s);
   assert.match(compactLayout, /\.workflow-ux-link--result\s*\{[^}]*grid-row:\s*5;/s);
   assert.match(compactLayout, /#heroInsightReport\s*\{[^}]*grid-row:\s*6;/s);
   assert.match(compactLayout, /#home \.insight-visual\s*\{[^}]*background:\s*transparent\s*!important[^}]*backdrop-filter:\s*none\s*!important/s);
