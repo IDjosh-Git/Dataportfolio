@@ -549,16 +549,16 @@ html[data-theme="dark"] #home .workflow-ux {
 }
 
 
-/* V63 — keep the vertical sequence focused, with a distinct width per stage. */
-#home .insight-visual { width: min(100%, 42rem); }
+/* V64 — compact the vertical flow and give each stage a deliberate width. */
+#home .insight-visual { width: min(100%, 34rem); }
 html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .hero-right {
   width: 100% !important;
-  max-width: 720px !important;
+  max-width: 620px !important;
   justify-self: center !important;
   margin-inline: auto !important;
 }
 html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .insight-visual {
-  width: min(100%, 42rem) !important;
+  width: min(100%, 34rem) !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -586,7 +586,7 @@ html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .in
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0;
     width: 100%;
-    max-width: 42rem;
+    max-width: 34rem;
     margin-inline: auto;
     padding: 0;
   }
@@ -595,7 +595,7 @@ html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .in
   #home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-card:first-child {
     grid-column: 1;
     grid-row: 2;
-    width: 82%;
+    width: 74%;
     justify-self: center;
   }
   #home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-link {
@@ -610,7 +610,7 @@ html[data-theme][data-palette] body:not(.owner-body) main#main-content #home .in
   #home #heroInsightWorkflow .workflow-ux-inputs > .workflow-ux-card:last-child {
     grid-column: 1;
     grid-row: 4;
-    width: 91%;
+    width: 88%;
     justify-self: center;
   }
   #home #heroInsightWorkflow .workflow-ux-link--result {
