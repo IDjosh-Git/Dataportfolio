@@ -1,0 +1,22 @@
+[build]
+  command = "npm run build"
+  publish = "site"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["pdfjs-dist", "mammoth", "exceljs", "pdf-lib", "yauzl"]
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Revalidate HTML on each visit; hashed local CSS/JS URLs allow safe asset updates.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"

@@ -1,0 +1,234 @@
+/* V50.2 — Shared typography contract. This layer is deliberately loaded last.
+   Text styling is consistent across palettes without changing theme colours,
+   surfaces, component geometry, or specialized icons/monospace content. */
+:root {
+  --type-body: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --type-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --type-hero: clamp(2.375rem, 5vw, 4.5rem);
+  --type-section: clamp(1.875rem, 3.25vw, 3rem);
+  --type-contact: clamp(2rem, 3.6vw, 3.25rem);
+  --type-card: clamp(1.125rem, 1.55vw, 1.5rem);
+  --type-reading: clamp(1rem, 1.14vw, 1.125rem);
+  --type-copy: 1rem;
+  --type-support: .875rem;
+  --type-eyebrow: .75rem;
+  --type-body-leading: 1.6;
+  --type-heading-leading: 1.12;
+}
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html[data-palette] body {
+  font-family: var(--type-body) !important;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+html[data-palette] body :is(h1,h2,h3,h4,h5,h6) {
+  font-family: var(--type-display) !important;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+html[data-palette] body :is(button,input,textarea,select,option) {
+  font-family: var(--type-body) !important;
+}
+html[data-palette] body :is(.brand-copy strong,.admin-rail-brand strong,.featured-project-content h3,.v50-skills-heading h3) {
+  font-family: var(--type-display) !important;
+}
+/* Shared public titles, body copy, and supporting text. */
+html[data-palette] body:not(.owner-body) main #home .hero-intro h1 {
+  font-family: var(--type-display) !important;
+  font-size: var(--type-hero) !important;
+  font-weight: 700 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.048em !important;
+  overflow-wrap: anywhere;
+}
+html[data-palette] body:not(.owner-body) main :is(
+  .section-head h2, .portfolio-offer-heading h2, #publicAboutTitle,
+  #youtubeHeading, #aiSectionHeading, #featuredWorkHeading
+) {
+  font-family: var(--type-display) !important;
+  font-size: var(--type-section) !important;
+  font-weight: 700 !important;
+  line-height: var(--type-heading-leading) !important;
+  letter-spacing: -.045em !important;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+html[data-palette] body:not(.owner-body) main #contact #contactHeading {
+  font-family: var(--type-display) !important;
+  font-size: var(--type-contact) !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.045em !important;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+html[data-palette] body:not(.owner-body) main :is(
+  #heroBio, #publicAboutIntro, #aboutBio, .about-story-reading p,
+  #contact .v47-contact-intro > p, .section-head > p,
+  .portfolio-offer-heading > p, .cinema-heading__copy > p
+) {
+  font-family: var(--type-body) !important;
+  font-size: var(--type-reading) !important;
+  font-weight: 400;
+  line-height: var(--type-body-leading) !important;
+  letter-spacing: 0 !important;
+  max-width: 66ch;
+}
+html[data-palette] body:not(.owner-body) main :is(
+  .project-body p, .project-card p, .offer-item .service-description,
+  .v50-capability-card p, .v50-technical-card p,
+  .profile-item small, .v50-certification-card p,
+  .youtube-card-copy p, .v47-contact-option small
+) {
+  font-family: var(--type-body) !important;
+  font-size: var(--type-support) !important;
+  line-height: 1.5 !important;
+}
+html[data-palette] body:not(.owner-body) main :is(
+  .project h3, .project-body h3, .v50-skills-heading h3,
+  .v50-credentials h3, .offer-item .service-card-body strong
+) {
+  font-family: var(--type-display) !important;
+  font-size: var(--type-card) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.025em !important;
+  overflow-wrap: break-word;
+}
+html[data-palette] body:not(.owner-body) :is(.nav-links a, .btn, .project-actions a, .project-toolbar button) {
+  font-family: var(--type-body) !important;
+  font-size: clamp(.875rem, .99vw, 1rem) !important;
+  line-height: 1.35 !important;
+}
+html[data-palette] body:not(.owner-body) :is(.eyebrow,.offer-eyebrow,.hero-intro-kicker,.cinema-overline) {
+  font-family: var(--type-body) !important;
+  font-size: var(--type-eyebrow) !important;
+  line-height: 1.35 !important;
+}
+/* Case study, FAQ and password pages use the same two-font system. */
+html[data-palette] body:not(.owner-body) :is(#caseTitle,.case-hero h1,.qa-hero h1,.reset-container h1) {
+  font-family: var(--type-display) !important;
+  font-size: var(--type-hero) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.045em !important;
+  overflow-wrap: break-word;
+}
+html[data-palette] body:not(.owner-body) :is(.case-section h2,.case-main h2,.case-next h2,.qa-section h2) {
+  font-family: var(--type-display) !important;
+  font-size: var(--type-section) !important;
+  line-height: var(--type-heading-leading) !important;
+  letter-spacing: -.035em !important;
+}
+html[data-palette] body:not(.owner-body) :is(.case-section p,.case-main p,.qa-answer p,.qa-intro p) {
+  font-family: var(--type-body) !important;
+  font-size: var(--type-copy) !important;
+  line-height: var(--type-body-leading) !important;
+}
+/* Studio form controls must remain legible, particularly on iOS devices. */
+html[data-palette] body.owner-body {
+  --studio-font: var(--type-body);
+  --studio-display: var(--type-display);
+  font-family: var(--type-body) !important;
+}
+html[data-palette] body.owner-body :is(#adminTitle, #loginTitle, #studioAppearanceTitle) {
+  font-family: var(--type-display) !important;
+  font-size: clamp(2rem,3.2vw,2.875rem) !important;
+  line-height: var(--type-heading-leading) !important;
+  letter-spacing: -.04em !important;
+}
+html[data-palette] body.owner-body #adminPanel .tab-page :is(
+  .admin-section-heading,.about-editor-intro,.skills-editor-intro,.headings-editor-intro,.section-head-light
+) h2 {
+  font-family: var(--type-display) !important;
+  font-size: clamp(1.75rem,2.5vw,2.25rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -.04em !important;
+}
+html[data-palette] body.owner-body #adminPanel :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select),
+html[data-palette] body.owner-body #authPanel :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select),
+html[data-palette] body.owner-body #studioAppearancePortal :is(input,select) {
+  font-family: var(--type-body) !important;
+  font-size: 1rem !important;
+  line-height: 1.45 !important;
+  min-width: 0;
+}
+html[data-palette] body.owner-body #adminPanel :is(.owner-form label, .about-editor-form label, .skills-editor-form label,
+  .studio-services-form label, .headings-editor-form label, .owner-youtube-form label, .owner-home-stats-form label,
+  .v50-certification-editor label) {
+  font-family: var(--type-body) !important;
+  font-size: .875rem !important;
+  line-height: 1.45 !important;
+}
+html[data-palette] body.owner-body #adminPanel :is(button,.btn),
+html[data-palette] body.owner-body #authPanel :is(button,.btn) {
+  font-family: var(--type-body) !important;
+  font-size: max(.875rem, 14px) !important;
+  line-height: 1.35 !important;
+}
+html[data-palette] body.owner-body #adminPanel :is(.admin-section-heading p,.about-editor-intro p,.skills-editor-intro p,
+  .field-hint,.field-help,.helper-text,.form-help,.form-hint,.studio-hint,.studio-field-hint) {
+  font-size: .875rem !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0 !important;
+}
+/* Small screens: readable without introducing the horizontal overflow that
+   earlier oversized typography caused in the navigation and project editor. */
+@media (max-width: 767px) {
+  :root {
+    --type-hero: clamp(2.25rem, 9.3vw, 2.75rem);
+    --type-section: clamp(1.75rem, 7.6vw, 2.125rem);
+    --type-contact: clamp(2rem, 8vw, 2.5rem);
+    --type-reading: 1rem;
+  }
+  html[data-palette] body:not(.owner-body) main #home .hero-intro h1 { line-height: 1.08 !important; }
+  html[data-palette] body:not(.owner-body) main .section-head h2 { max-width: 100%; }
+  html[data-palette] body.owner-body #adminPanel .tab-page :is(.admin-section-heading,.about-editor-intro,.skills-editor-intro) h2 {
+    font-size: clamp(1.625rem, 6.5vw, 2rem) !important;
+  }
+  html[data-palette] body.owner-body #adminPanel :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select) {
+    font-size: 16px !important;
+  }
+}
+/* Explicit section IDs beat older palette-specific font-size declarations.
+   These rules deliberately do not touch brand graphics, icons, or colour. */
+html[data-palette][data-theme] body:not(.owner-body) main #what-i-do #portfolioOfferHeading,
+html[data-palette][data-theme] body:not(.owner-body) main #about #publicAboutTitle,
+html[data-palette][data-theme] body:not(.owner-body) main #youtube #youtubeHeading,
+html[data-palette][data-theme] body:not(.owner-body) main #capabilities .section-head h2,
+html[data-palette][data-theme] body:not(.owner-body) main #profile .section-head h2,
+html[data-palette][data-theme] body:not(.owner-body) main #projects .section-head h2 {
+  font-family: var(--type-display) !important;
+  font-size: var(--type-section) !important;
+  line-height: var(--type-heading-leading) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.045em !important;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+html[data-palette][data-theme] body:not(.owner-body) main :is(
+  #home .eyebrow, #projects .eyebrow, #about .eyebrow,
+  #capabilities .eyebrow, #profile .eyebrow, #contact .eyebrow,
+  #youtube .cinema-overline
+) {
+  font-family: var(--type-body) !important;
+  font-size: var(--type-eyebrow) !important;
+  line-height: 1.35 !important;
+}
+html[data-palette][data-theme] body.owner-body #authPanel #loginForm :is(#loginEmail,#loginPassword) {
+  font-family: var(--type-body) !important;
+  font-size: 1rem !important;
+  line-height: 1.45 !important;
+}
+html[data-palette][data-theme] body.owner-body #adminPanel .studio-kpi .metric-label {
+  font-size: .8125rem !important;
+  line-height: 1.4 !important;
+}
+/* Small hero pill was previously forced to 9.44px in an older mobile rule. */
+html[data-palette][data-theme] body:not(.owner-body) main #home .hero-intro-kicker .eyebrow {
+  font-size: .75rem !important;
+  line-height: 1.35 !important;
+}
+html[data-palette][data-theme] body:not(.owner-body) main #about #publicAboutIntro {
+  font-size: var(--type-reading) !important;
+  line-height: var(--type-body-leading) !important;
+}

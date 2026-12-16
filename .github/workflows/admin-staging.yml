@@ -1,0 +1,28 @@
+name: Admin staging regression
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  admin-staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --include=dev --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false @playwright/test@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Test staging login without modifying data
+        env:
+          PORTFOLIO_STAGING_URL: ${{ vars.PORTFOLIO_STAGING_URL }}
+          PORTFOLIO_PRODUCTION_URL: ${{ vars.PORTFOLIO_PRODUCTION_URL }}
+          PORTFOLIO_TEST_EMAIL: ${{ secrets.PORTFOLIO_TEST_EMAIL }}
+          PORTFOLIO_TEST_PASSWORD: ${{ secrets.PORTFOLIO_TEST_PASSWORD }}
+        run: npx playwright test browser-tests/admin-staging.spec.cjs --reporter=line

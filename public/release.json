@@ -1,0 +1,5 @@
+{
+  "release": "2026.11.17.v54.1-plain-narrative",
+  "notes": "Release candidate. Live end-to-end verification is required before production promotion. Background sources and results expire after 24 hours; production worker callback must be configured for the final target.",
+  "changes": "Portfolio Studio redesign, cloud draft recovery, durable server AI jobs with private sources and section checkpoints, PDF gallery cleanup fix, and an in-page unpublished public preview."
+}
