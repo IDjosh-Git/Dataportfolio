@@ -28,23 +28,11 @@ test('analytics hero and light-mode action contrast', async ({ browser }) => {
       const page = await context.newPage();
       await page.route('**/rest/v1/portfolio_projects?**', route => route.fulfill({ json: [] }));
       await page.goto('http://127.0.0.1:4173/');
-      const hero = page.getByRole('img', { name: /illustrative analytics workflow/i });
-      await expect(hero).toBeVisible();
-      const stages = hero.locator('.insight-stage');
-      await expect(stages).toHaveCount(2);
-      const [source, model, dashboard] = await Promise.all([
-        stages.nth(0).boundingBox(),
-        stages.nth(1).boundingBox(),
-        hero.locator('.insight-dashboard').boundingBox(),
-      ]);
-      expect(dashboard.width).toBeGreaterThan(source.width);
-      expect(dashboard.x + dashboard.width).toBeLessThanOrEqual(width + 1);
-      if (width === 390) expect(model.y).toBeGreaterThan(source.y);
-      else expect(model.x).toBeGreaterThan(source.x);
-      await expect(hero.locator('.insight-connector--model')).toHaveCSS('position', 'relative');
-      expect(await hero.locator('.insight-connector--model').evaluate(el =>
-        getComputedStyle(el, '::after').animationName
-      )).toBe('none');
+      const hero = page.locator('#home.hero');
+      await expect(hero.locator('h1')).toBeVisible();
+      await expect(hero.locator('#heroInsightWorkflow')).toHaveCount(0);
+      await expect(hero.locator('#heroWorkspaceImage')).toHaveCSS('animation-name','none');
+      expect(await hero.evaluate(element => element.scrollWidth)).toBeLessThanOrEqual(width + 1);
 
       for (const route of ['/', '/contact.html']) {
         if (route !== '/') await page.goto('http://127.0.0.1:4173' + route);
@@ -65,26 +53,16 @@ test('analytics hero and light-mode action contrast', async ({ browser }) => {
   }
 });
 
-test('analytics motion loops automatically', async ({ browser }) => {
+test('workspace background is static even without reduced motion', async ({ browser }) => {
   for (const width of [390, 1366]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
     try {
       const page = await context.newPage();
-      await page.route('**/rest/v1/portfolio_projects?**', route => route.fulfill({ json: [] }));
       await page.goto('http://127.0.0.1:4173/');
-      const endpoint = page.locator('.insight-chart-point--end');
-      const connector = page.locator('.insight-connector--model');
-      await expect(endpoint).toHaveCSS('animation-iteration-count', 'infinite');
-      await expect(page.locator('.insight-float-label')).toHaveText(['Raw Data', 'Data Model', 'Dashboard']);
-      await expect(page.locator('[data-insight-count]')).toHaveText(['$128k', '24.6%']);
-      expect(await page.locator('.insight-dashboard').evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('insight-border-travel');
-      await expect(page.locator('.insight-chart-trace')).toHaveCSS('animation-iteration-count', 'infinite');
-      expect(await page.locator('.insight-workflow').evaluate(el => getComputedStyle(el, '::after').animationDuration)).toBe('6s');
-      expect(await connector.evaluate(el => getComputedStyle(el, '::after').animationIterationCount)).toBe('infinite');
-      await expect(endpoint).toHaveCSS('animation-play-state', 'running');
-    } finally {
-      await context.close();
-    }
+      await expect(page.locator('#heroInsightWorkflow')).toHaveCount(0);
+      await expect(page.locator('#heroWorkspaceImage')).toHaveCSS('animation-name','none');
+      await expect(page.locator('#heroWorkspaceImage')).toHaveCSS('transform','none');
+    } finally { await context.close(); }
   }
 });
 
@@ -111,27 +89,22 @@ test('featured report follows the homepage project and recovers from a broken sc
     body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3uoAAAAASUVORK5CYII=', 'base64'),
   }));
   await page.goto('http://127.0.0.1:4173/');
-  await expect(page.locator('#heroInsightReportTitle')).toHaveText(/Fleet report|Sales report/);
-  await expect(page.locator('#heroInsightWorkflow')).not.toContainText('featured report');
-  const current = await page.locator('#heroInsightReportTitle').textContent();
+  const card = page.locator('#featuredProjectCard');
+  const title = card.locator('[data-featured="title"]').first();
+  await expect(title).toHaveText(/Fleet report|Sales report/);
+  const current = await title.textContent();
   const selected = projects.find(project => project.title === current);
   expect(selected).toBeDefined();
-  await expect(page.locator('#featuredProjectCard [data-featured="title"]').first()).toHaveText(selected.title);
-  await expect(page.locator('#heroInsightWorkflow .insight-float-label')).toHaveText(['Raw Data', 'Data Model', 'Dashboard']);
-  await expect(page.locator('#heroInsightWorkflow')).not.toContainText(selected.case_study.objectives);
-  await expect(page.locator('#heroInsightWorkflow')).not.toContainText(selected.case_study.data_sources);
-  await expect(page.locator('#heroInsightImageLink')).toHaveAttribute('href', /gallery\/report-[ab]\.png$/);
-  await expect(page.locator('#heroInsightExample')).toBeHidden();
-  expect(await page.locator('#heroInsightWorkflow').evaluate(element => element.getBoundingClientRect().right)).toBeLessThanOrEqual(391);
-
-  await page.locator('#heroInsightImageLink').scrollIntoViewIfNeeded();
-  await expect(page.locator('#heroInsightImageLink')).toHaveAttribute('href', /gallery\/report-[ab]-second\.png$/, { timeout: 12000 });
-
+  await expect(page.locator('#heroInsightWorkflow')).toHaveCount(0);
+  await expect(card.locator('[data-featured="image"]')).toHaveAttribute('src', /gallery\/report-[ab]\.png$/);
+  await expect(page.locator('#homeSelectedGrid .editorial-project-card')).toHaveCount(1);
+  await card.locator('[data-gallery-step="1"]').click();
+  await expect(card.locator('[data-featured="image"]')).toHaveAttribute('src', /gallery\/report-[ab]-second\.png$/);
   const next = projects.find(project => project !== selected);
   copy = { 'homepage.featuredProjectId': next.id };
   await page.reload();
-  await expect(page.locator('#heroInsightReportTitle')).toHaveText(next.title);
-  await expect(page.locator('#heroInsightCaseStudy')).toHaveAttribute('href', 'case-study.html?id=' + next.id);
+  await expect(title).toHaveText(next.title);
+  await expect(card.locator('[data-featured="primary-action"]')).toHaveAttribute('href', 'case-study.html?id=' + next.id);
 });
 
 test('portfolio stats stay aligned on narrow screens', async ({ page }) => {
@@ -498,7 +471,7 @@ test('workspace photograph covers the full homepage hero on desktop and mobile',
   await page.goto('http://127.0.0.1:4173/');
   const hero = page.locator('#home.hero');
   const backdrop = hero.locator(':scope > .hero-workspace-backdrop');
-  const photo = backdrop.locator('img');
+  const photo = backdrop.locator('#heroWorkspaceImage');
   await expect.poll(() => photo.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await expect(photo).toHaveCSS('animation-name', 'none');
   for (const width of [1440, 390]) {

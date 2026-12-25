@@ -51,9 +51,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
 <link rel="stylesheet" href="premium-five-themes-home.css?v=444a970c7c83" data-premium-five-themes>
 <link rel="stylesheet" href="public-navigation-layout.css?v=147b0e933aa1">
-<link rel="stylesheet" href="insight-walkthrough.css?v=79a9b089017c"/>
-<script defer src="portfolio-insight-evidence.js?v=7e40fb7e17a5"></script>
-<script defer src="insight-walkthrough.js?v=472cfda01118"></script>
+
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/assets/pwa-icon-192.png"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -65,10 +63,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <div class="progress-bar" id="progressBar"></div>
 <header class="site-header" id="siteHeader">
 <div class="container">
-<div aria-label="Portfolio overview" class="header-topline">
-<span class="header-topline-left"><span aria-hidden="true" class="topline-symbol">✳</span><span>PERSONAL PORTFOLIO <span class="topline-separator">/</span> ANALYTICS &amp; BUSINESS INTELLIGENCE</span></span>
-<span class="header-topline-right"><span aria-hidden="true" class="topline-pulse"></span><span>Open to new opportunities</span><a href="#ai">Ask the portfolio assistant <span aria-hidden="true">↗</span></a></span>
-</div>
 <div class="nav-shell">
 <a aria-label="Go to homepage" class="brand" href="#home">
 <span aria-hidden="true" class="brand-mark"><img data-brand-logo alt="" hidden decoding="async" /><span class="brand-initials" data-brand-fallback aria-hidden="true"><span data-profile-initials>P</span><span class="brand-period">.</span></span></span>
@@ -76,7 +70,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 </a>
 <nav aria-label="Primary navigation" class="nav-links" data-viewport-navigation>
 <a href="/" aria-current="page"><span class="nav-link-title">Home</span></a>
-<a href="/profile.html"><span class="nav-link-title">Professional Profile</span></a>
+<a href="/profile.html"><span class="nav-link-title">Profile</span></a>
 <a href="/projects.html"><span class="nav-link-title">Projects</span></a>
 <a href="/certifications.html"><span class="nav-link-title">Certifications</span></a>
 <a href="/contact.html"><span class="nav-link-title">Contact</span></a>
@@ -85,14 +79,14 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <button class="public-mode-toggle" type="button" data-theme-switch aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light mode</span></button>
 <button aria-controls="wineCommand" aria-haspopup="dialog" aria-label="Search portfolio sections" class="quick-nav-trigger" id="wineQuickNav" title="Search sections (Ctrl+K or ⌘K)" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><span>Search</span><kbd>⌘ / Ctrl K</kbd></button>
 
-<a class="btn btn-primary btn-small nav-contact" href="#contact"><span data-site-copy="branding.navButton">Let's Talk</span><span aria-hidden="true" class="nav-contact-arrow">↗</span></a>
+<a class="btn btn-primary btn-small nav-contact" href="/contact.html"><span data-site-copy="branding.navButton">Let's Talk</span><span aria-hidden="true" class="nav-contact-arrow">↗</span></a>
 <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuBtn" type="button"><span aria-hidden="true" class="menu-icon"><i></i><i></i><i></i></span></button>
 </div>
 </div>
 <nav aria-label="Mobile navigation" class="mobile-panel" id="mobilePanel" data-viewport-navigation inert="">
 <div class="mobile-panel-heading"><div><span>EXPLORE THE PORTFOLIO</span><small>Navigate between pages</small></div><span class="mobile-panel-asterisk" aria-hidden="true">✳</span></div>
 <a href="/" aria-current="page"><span class="mobile-link-number" aria-hidden="true">01</span><span class="mobile-link-label">Home</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
-<a href="/profile.html"><span class="mobile-link-number" aria-hidden="true">02</span><span class="mobile-link-label">Professional Profile</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="/profile.html"><span class="mobile-link-number" aria-hidden="true">02</span><span class="mobile-link-label">Profile</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="/projects.html"><span class="mobile-link-number" aria-hidden="true">03</span><span class="mobile-link-label">Projects</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="/certifications.html"><span class="mobile-link-number" aria-hidden="true">04</span><span class="mobile-link-label">Certifications</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
 <a href="/contact.html"><span class="mobile-link-number" aria-hidden="true">05</span><span class="mobile-link-label">Contact</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
@@ -112,8 +106,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <p data-site-copy="hero.subtitle" id="heroBio">I build Power BI models and dashboards that help teams track performance, understand what changed, and decide where to act.</p>
 <a class="full-bio-link" data-site-copy="navigation.fullBio" hidden="" href="#about" id="fullBioLink">Read my full professional bio ↓</a>
 <div class="hero-actions">
-<a class="btn btn-primary" data-site-copy="hero.workButton" href="#projects">View Projects ↗</a>
-<a class="btn btn-secondary" data-site-copy="hero.contactButton" href="#contact">Contact Me</a>
+<a class="btn btn-primary" data-site-copy="hero.workButton" href="/projects.html">View Projects ↗</a>
+<a class="btn btn-secondary" data-site-copy="hero.contactButton" href="/contact.html">Contact Me</a>
 </div>
 <div class="home-quick-stats hero-stats-strip" role="list" aria-label="Portfolio quick statistics">
   <div class="home-stat" role="listitem">
@@ -139,46 +133,11 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
   </div>
 </div>
 </div>
-<div class="hero-right reveal">
-  <div class="insight-visual">
-    <section id="heroInsightWorkflow" class="workflow-ux" aria-labelledby="heroWorkflowHeading">
-      <h2 id="heroWorkflowHeading">Data to Insight</h2>
-      <div class="workflow-ux-inputs">
-        <section class="workflow-ux-card">
-          <button type="button" id="heroInsightSourceLabel" data-workflow-stage aria-pressed="false">Raw Data</button>
-          <table id="heroInsightSource" class="workflow-ux-table workflow-ux-scope" aria-label="Published report scope" hidden><thead><tr><th scope="col">Coverage</th><th scope="col">Value</th></tr></thead><tbody></tbody></table>
-          <table id="heroInsightSourceTable" class="workflow-ux-table" aria-label="Source fields in DealDeck Orders and OrderItems">
-            <thead><tr><th scope="col">Source</th><th scope="col">Fields</th></tr></thead>
-            <tbody><tr><td>Orders</td><td>Date, channel, net sales</td></tr><tr><td>Order items</td><td>Product ID, customer ID</td></tr></tbody>
-          </table>
-        </section>
-        <span class="workflow-ux-link" aria-hidden="true"></span>
-        <section class="workflow-ux-card">
-          <button type="button" data-workflow-stage aria-pressed="false">Semantic Model</button>
-          <div id="heroInsightModelText" class="workflow-ux-schema" aria-label="Semantic model relationships">
-            <div class="workflow-ux-star"><span class="schema-fact">Order items</span><span class="schema-east">Products</span><span class="schema-west">Customers</span></div>
-            <small>DealDeck · documented relationships</small>
-          </div>
-        </section>
-      </div>
-      <span class="workflow-ux-link workflow-ux-link--result" aria-hidden="true"></span>
-      <section class="workflow-ux-card workflow-ux-card--result" id="heroInsightReport">
-        <button type="button" data-workflow-stage aria-pressed="false">Dashboard &amp; Insight</button>
-        <strong class="workflow-ux-title" id="heroInsightReportTitle">DealDeck Sales Performance</strong>
-        <div class="workflow-ux-frame">
-          <span id="heroInsightReportStatus" class="workflow-ux-detail" hidden></span>
-          <div id="heroInsightPreview" class="workflow-ux-preview">
-            <img src="https://hotysnqorkqbiconjskl.supabase.co/storage/v1/object/public/portfolio-media/gallery/1795713320679-rkyopz.jpg" alt="DealDeck dashboard showing total sales, channel distribution and monthly sales trends" width="1300" height="745" decoding="async" loading="lazy" decoding="async"/>
-          </div>
-        </div>
-        <p class="workflow-ux-outcome" id="heroInsightOutcome"><strong>68% of sales came from the online store</strong> in the report through 9 August 2026.</p>
-        <a id="heroInsightCaseStudy" class="workflow-ux-case" href="case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb">View case study ↗</a>
-      </section>
-    </section>
-  </div>
+<div class="hero-right" hidden aria-hidden="true">
   <div class="hero-profile-data-bridge" aria-hidden="true">
     <img id="publicProfileImage" alt="" decoding="async" fetchpriority="high" loading="eager" hidden />
   </div>
+</div>
 </div>
 </section>
 
@@ -218,6 +177,13 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 </section>
 
 
+<section id="home-selected-work" class="editorial-selected-work" aria-labelledby="homeSelectedHeading" hidden>
+  <div class="container">
+    <div class="editorial-section-heading"><div><span class="eyebrow">SELECTED PROJECTS</span><h2 id="homeSelectedHeading">More of my work</h2></div><a href="/projects.html">Explore all projects ↗</a></div>
+    <div id="homeSelectedGrid" class="editorial-project-grid"></div>
+  </div>
+</section>
+
 <section id="report-process" aria-labelledby="reportProcessHeading">
   <div class="container">
     <h2 id="reportProcessHeading" data-report-process="homepage.reportProcess.title">How I Build Reports</h2>
@@ -237,6 +203,9 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
     </ol>
     <a class="btn btn-secondary" id="reportProcessLink" href="/projects.html"><span>Explore projects</span> <span aria-hidden="true">↗</span></a>
   </div>
+</section>
+<section id="home-credentials" class="editorial-credentials" aria-labelledby="homeCredentialsHeading">
+  <div class="container"><div><span class="eyebrow">PROFESSIONAL CREDENTIALS</span><h2 id="homeCredentialsHeading">Explore my expertise.</h2><p>Learn more about my professional background, skills and published certifications.</p></div><div class="editorial-credential-actions"><a class="btn btn-secondary" href="/profile.html">Professional profile ↗</a><a class="btn btn-secondary" href="/certifications.html">View certifications ↗</a></div></div>
 </section>
 <section aria-labelledby="youtubeHeading" class="youtube-section cinema-showcase" id="youtube" data-compact-gallery>
   <div class="container cinema-shell">
@@ -258,19 +227,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
   </div>
 </section>
 
-<section aria-labelledby="aiSectionHeading" class="ai-section v47-ai-section" id="ai">
-  <div class="container">
-    <div class="v47-ai-card reveal">
-      <div class="v47-ai-icon" aria-hidden="true">✳</div>
-      <div class="v47-ai-copy">
-        <span class="eyebrow" data-site-copy="ai.label">PORTFOLIO AI</span>
-        <h2 id="aiSectionHeading" data-site-copy="ai.title">Curious about <em>my work?</em></h2>
-        <p data-site-copy="ai.subtitle">Ask about published projects, skills, services or how we could work together. The assistant uses public portfolio information and can explain general analytics topics.</p>
-        <div class="v47-ai-actions"><button class="btn btn-primary" data-site-copy="ai.startButton" id="aiOpenSection" aria-controls="aiWindow" type="button">Ask the portfolio assistant ↗</button><a class="qa-directory-link" href="questions.html">Read frequently asked questions ↗</a></div>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 <footer class="public-footer compact-footer" aria-label="Portfolio footer">
   <div class="container footer-contact-band">
@@ -293,6 +249,10 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       </div>
     </nav>
   </div>
+  <div id="ai" class="container editorial-footer-assistant" aria-label="Portfolio assistance">
+  <button class="btn btn-secondary" data-site-copy="ai.startButton" id="aiOpenSection" aria-controls="aiWindow" type="button">Ask the portfolio assistant ↗</button>
+  <a class="qa-directory-link" href="questions.html">Read frequently asked questions ↗</a>
+</div>
   <div class="container footer-bottom">
     <span class="footer-copy">© <span id="copyrightYear">2026</span> <span data-profile-name>Loading…</span>. All rights reserved.</span>
     <a class="footer-top-link" data-site-copy="navigation.backToTop" href="#home">↑ Back to top</a>
@@ -841,6 +801,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         if (Array.isArray(window.portfolioPublishedProjects)) {
           const featured=window.PortfolioFeatureSelection?.resolve(window.portfolioPublishedProjects,profile.site_copy);
           if(featured?.project){renderFeaturedProject(featured.project);setFeaturedMode(featured.mode);}
+          renderHomeHighlights(window.portfolioPublishedProjects, featured?.project?.id);
           const featureSection=document.getElementById('featured-work');
           if(featureSection)featureSection.style.display=featured?.project && profile.site_copy?.['homepage.featuredVisible']!=='hide'?'':'none';
         }
@@ -1222,7 +1183,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           primaryAction.href = "case-study.html?id=" + encodeURIComponent(String(project.id || ""));
         }
         const paths = featuredScreenshotPaths(project);
-        renderFeaturedInsight(project, title, paths);
         renderFeaturedGallery(card, project, title, paths);
       }
 
@@ -1234,42 +1194,55 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         return [...new Set([project.cover_path, ...galleryPaths].filter(path => typeof path === 'string' && path))];
       }
 
-      let heroInsightSignature = '';
-      let heroInsightRequest;
-      let stopHeroPreviews;
-      function renderFeaturedInsight(project, title, paths) {
-        const signature = JSON.stringify([project.id, title, project.case_study, paths]);
-        if (heroInsightSignature === signature) return;
-        heroInsightSignature = signature;
-        const request = heroInsightRequest = {};
-        const dealDeck = project.id === 'e80638f6-e739-4a74-a29a-7966a99c11cb';
-        const source = document.getElementById('heroInsightSource');
-        const model = document.getElementById('heroInsightModelText');
-        const finding = document.getElementById('heroInsightOutcome');
-        document.getElementById('heroInsightReportTitle').textContent = title;
-        document.getElementById('heroInsightCaseStudy').href = 'case-study.html?id=' + encodeURIComponent(project.id);
-        document.getElementById('heroInsightSourceTable').hidden = !dealDeck;
-        stopHeroPreviews?.();
-        const gallery = paths.filter(path => path.startsWith('gallery/'));
-        const previews = (gallery.length ? gallery : paths).map(publicStorageUrl);
-
-        function applyDetails(details) {
-          source.hidden = dealDeck;
-          window.PortfolioInsightVisual?.render({project, details, source, model, finding, dealDeck});
-          finding.hidden = !finding.textContent;
-        }
-
-        const evidence = window.PortfolioInsightEvidence;
-        const stages = evidence?.stages(project);
-        document.getElementById('heroInsightSourceLabel').textContent = dealDeck ? 'Raw Data' : stages?.labels.source || 'Report Scope';
-        applyDetails(stages ? evidence.select(stages.excerpts) : {});
-        fetch('/api/featured-insight?project=' + encodeURIComponent(project.id), {signal: AbortSignal.timeout(11000)})
-          .then(result => result.ok ? result.json() : null)
-          .then(details => {
-            if (heroInsightRequest === request && details?.id === project.id) applyDetails(details);
-          }).catch(() => {});
-
-        stopHeroPreviews = window.PortfolioInsightVisual?.rotatePreviews({title, previews});
+      // Show only published projects returned by the existing feed; no duplicate featured project.
+      function renderHomeHighlights(projects, featuredId) {
+        const section = document.getElementById('home-selected-work');
+        const grid = document.getElementById('homeSelectedGrid');
+        if (!section || !grid) return;
+        const selected = (Array.isArray(projects) ? projects : [])
+          .filter(project => project && project.id && project.is_published === true && String(project.id) !== String(featuredId))
+          .slice(0, 3);
+        const cards = selected.map(project => {
+          const card = document.createElement('article');
+          card.className = 'editorial-project-card';
+          const link = document.createElement('a');
+          link.className = 'editorial-project-media';
+          link.href = '/case-study.html?id=' + encodeURIComponent(String(project.id));
+          const title = String(project.title || 'Published project');
+          link.setAttribute('aria-label', 'View case study: ' + title);
+          const fallback = document.createElement('span');
+          fallback.className = 'editorial-project-fallback';
+          fallback.textContent = title;
+          link.append(fallback);
+          const cover = featuredScreenshotPaths(project)[0];
+          if (cover) {
+            const image = document.createElement('img');
+            image.alt = title + ' dashboard preview';
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.addEventListener('load', () => { fallback.hidden = true; }, { once: true });
+            image.addEventListener('error', () => { image.remove(); fallback.hidden = false; }, { once: true });
+            link.append(image);
+            image.src = publicStorageUrl(cover);
+          }
+          const content = document.createElement('div');
+          content.className = 'editorial-project-content';
+          const category = document.createElement('span');
+          category.className = 'editorial-project-category';
+          category.textContent = String(project.category || 'Project');
+          const heading = document.createElement('h3');
+          const titleLink = document.createElement('a');
+          titleLink.href = link.href;
+          titleLink.textContent = title;
+          heading.append(titleLink);
+          const tools = document.createElement('p');
+          tools.textContent = Array.isArray(project.tools) ? project.tools.slice(0, 3).join(' · ') : '';
+          content.append(category, heading, tools);
+          card.append(link, content);
+          return card;
+        });
+        grid.replaceChildren(...cards);
+        section.hidden = !cards.length;
       }
 
       function renderFeaturedGallery(card, project, title, screenshotPaths) {
@@ -1357,6 +1330,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
           const featuredSection=document.getElementById('featured-work');
           if (featuredSection) featuredSection.style.display=spotlight.project && window.portfolioProfile?.site_copy?.['homepage.featuredVisible']!=='hide'?'':'none';
           if(spotlight.project) renderFeaturedProject(spotlight.project);
+          renderHomeHighlights(projects, spotlight.project?.id);
           setFeaturedMode(spotlight.mode);
           setMetricCounterValue(document.getElementById("heroProjectCount"), projects.length);
           if (!grid) return;
@@ -1648,51 +1622,13 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <script>
 (() => {
   const hero = document.getElementById('home');
-  const workflow = document.getElementById('heroInsightWorkflow');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');
-  if (!hero || !workflow) return;
+  if (!hero) return;
   const header = document.getElementById('siteHeader');
   if (header && 'ResizeObserver' in window) {
-    const updateHeaderHeight = () => {
-      hero.style.setProperty('--home-header-height', header.offsetHeight + 'px');
-    };
+    const updateHeaderHeight = () => hero.style.setProperty('--home-header-height', header.offsetHeight + 'px');
     new ResizeObserver(updateHeaderHeight).observe(header);
     updateHeaderHeight();
   }
-
-  const properties = ['--workspace-x', '--workspace-y', '--workspace-rx', '--workspace-ry',
-    '--workspace-light-x', '--workspace-light-y'];
-  const reset = () => properties.forEach(property => hero.style.removeProperty(property));
-  let frame = 0;
-  let pointer;
-  function updateWorkspace() {
-    frame = 0;
-    if (!pointer || !desktop.matches || reduceMotion.matches) return;
-    const bounds = hero.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    const clamp = value => Math.max(-1, Math.min(1, value));
-    const x = clamp((pointer.clientX - bounds.left) / bounds.width * 2 - 1);
-    const y = clamp((pointer.clientY - bounds.top) / bounds.height * 2 - 1);
-    const values = [x * 9 + 'px', y * 6 + 'px', -y * .7 + 'deg', x * .9 + 'deg',
-      x * 26 + 'px', y * 17 + 'px'];
-    properties.forEach((property, index) => hero.style.setProperty(property, values[index]));
-  }
-  function leave() {
-    pointer = null;
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    reset();
-  }
-  desktop.addEventListener('change', leave);
-  reduceMotion.addEventListener('change', leave);
-  if (desktop.matches && !reduceMotion.matches) hero.setAttribute('data-workspace-motion', '');
-  hero.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !desktop.matches || reduceMotion.matches) return;
-    pointer = event;
-    if (!frame) frame = requestAnimationFrame(updateWorkspace);
-  }, {passive: true});
-  hero.addEventListener('pointerleave', leave);
 })();
 </script>
 </body>

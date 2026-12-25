@@ -19,6 +19,6 @@ test('hero redesign is home-only while shared typography remains the final layer
   assert.match(heroCss, /@media \(max-width: 980px\)/);
   assert.match(heroCss, /@media \(max-width: 600px\)/);
   assert.match(heroCss, /prefers-reduced-motion: reduce/);
-  assert.match(home, /id="heroInsightWorkflow"/);
+  assert.doesNotMatch(home, /id="heroInsightWorkflow"/);
   assert.match(home, /id="heroBio"/);
 });
