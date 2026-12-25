@@ -71,5 +71,5 @@ test('hero copy and decorative controls stay responsive and usable', () => {
  assert.doesNotMatch(html,/data-home-motion-toggle|class="home-kinetic-scene"/);
  assert.match(html,/id="aiLauncher"/);
  assert.match(css,/@media\(max-width:680px\)/);
- assert.match(html,/href="#projects">View Projects/);
+ assert.match(html,/href="\/projects\.html">View Projects/);
 });
