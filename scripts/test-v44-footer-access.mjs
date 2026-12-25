@@ -36,7 +36,11 @@ test('V44 floating assistant stays fixed while browsing and docks without duplic
 test('floating AI launcher is icon-only and accessible on every public page where it exists',()=>{
  for(const page of ['index.html','profile.html','projects.html','certifications.html','contact.html','case-study.html']){
   const source=readFileSync('public/'+page,'utf8');
-  const button=source.match(/<button\\b[^>]*id="aiLauncher"[^>]*>[\\s\\S]*?<\\/button>/)?.[0];
+  const id=source.indexOf('id="aiLauncher"');
+  assert.ok(id>=0,page+' launcher missing');
+  const start=source.lastIndexOf('<button',id), end=source.indexOf('</button>',id);
+  assert.ok(start>=0 && end>id,page+' launcher markup invalid');
+  const button=source.slice(start,end+9);
   assert.ok(button,page+' launcher missing');
   assert.match(button,/aria-label="Open portfolio assistant"/);
   assert.match(button,/<svg aria-hidden="true"/);
