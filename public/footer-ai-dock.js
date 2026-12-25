@@ -17,8 +17,11 @@
  const dockStyles=['width','min-width','max-width','height','min-height','padding','border-radius','margin','display','grid-template-columns','justify-items','align-items'];
  function restoreFloatingStyles(){
   for(const name of [...dockStyles,'position','top','right','bottom','left'])launcher.style.removeProperty(name);
-  const label=launcher.querySelector('.ai-launcher-label');
-  if(label)label.style.removeProperty('display');
+  // Keep the floating launcher icon-only at every viewport width.
+  for(const [name,value] of Object.entries({
+   width:'46px',minWidth:'46px',maxWidth:'46px',height:'46px',minHeight:'46px',
+   padding:'0',display:'grid',gridTemplateColumns:'1fr',justifyItems:'center',alignItems:'center'
+  }))setStyle(name.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),value);
   const scrollbarGap=Math.max(0,window.innerWidth-document.documentElement.clientWidth);
   setStyle('position','fixed');
   setStyle('top','auto');
@@ -39,8 +42,7 @@
    width:'44px',minWidth:'44px',maxWidth:'44px',height:'44px',minHeight:'44px',
    padding:'0',borderRadius:'12px',margin:'0',display:'grid',gridTemplateColumns:'1fr',justifyItems:'center',alignItems:'center'
   }))setStyle(name.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),value);
-  const label=launcher.querySelector('.ai-launcher-label');
-  if(label)label.style.setProperty('display','none','important');
+
  }
  function scheduleDockPlacement(){
   if(frame)return;
