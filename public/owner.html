@@ -477,6 +477,18 @@ html.owner-admin-page[data-theme][data-palette][data-auth-mode] body.owner-body 
  color:var(--auth-surfaceLink)!important;-webkit-text-fill-color:var(--auth-surfaceLink)!important;background:transparent!important;opacity:1!important
 }
 </style>
+<style>
+/* Error feedback remains readable even when private admin mode differs from public appearance. */
+html.owner-admin-page[data-theme][data-palette][data-auth-mode] body.owner-body #authPanel#authPanel #authMessage:not(:empty){
+ background:var(--auth-surface)!important;background-image:none!important;color:var(--auth-surfaceText)!important;-webkit-text-fill-color:var(--auth-surfaceText)!important;opacity:1!important;border:1px solid var(--auth-surfaceLink)!important;border-radius:8px!important;padding:8px 10px!important;
+}
+html.owner-admin-page[data-theme][data-palette][data-auth-mode="light"] body.owner-body #authPanel#authPanel #authMessage[data-error="true"]:not(:empty){
+ background:#FFF4F2!important;color:#86291F!important;-webkit-text-fill-color:#86291F!important;border-color:#A74436!important;
+}
+html.owner-admin-page[data-theme][data-palette][data-auth-mode="dark"] body.owner-body #authPanel#authPanel #authMessage[data-error="true"]:not(:empty){
+ background:#33201E!important;color:#FFCCC5!important;-webkit-text-fill-color:#FFCCC5!important;border-color:#DF9388!important;
+}
+</style>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
