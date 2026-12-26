@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-editorial-route="questions">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -39,8 +39,9 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <meta name="twitter:description" content="Find answers about published projects, analytics services, skills and collaboration."/>
 <link rel="canonical" href="https://idjoshportfolio.vercel.app/questions.html"/>
 <link rel="stylesheet" href="premium-five-themes.css?v=444a970c7c83" data-premium-five-themes>
+<link rel="stylesheet" href="editorial-public-system.css">
 </head>
-<body class="qa-page"><div class="site-load-indicator" role="status" aria-live="polite" aria-label="Loading portfolio">
+<body class="qa-page"><span id="page-top" aria-hidden="true"></span><div class="site-load-indicator" role="status" aria-live="polite" aria-label="Loading portfolio">
   <span class="site-load-brand">
     <span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span>
     <span class="site-load-brand-caption">Loading portfolio</span>
@@ -48,16 +49,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
   </span>
 </div>
 <a class="sr-only" style="position:absolute;left:-9999px" href="#qaExplorer">Skip to questions</a>
-<header class="qa-header"><div class="qa-container qa-header-inner">
-  <a href="index.html" class="qa-brand" aria-label="Portfolio home"><span class="qa-brand-monogram" aria-hidden="true"><img data-brand-logo alt="" hidden decoding="async" /><span class="brand-initials" data-brand-fallback aria-hidden="true"><span data-public-initials>P</span><span class="brand-period">.</span></span></span><span><span data-public-name>Loading profile…</span><small>Data analytics portfolio</small></span></a>
-  <nav class="qa-header-actions" aria-label="Page navigation">
-    <span aria-current="page">FAQ</span>
-    <a href="index.html#projects">Projects</a>
-    <a href="index.html#ai" class="qa-small-hide">Portfolio assistant</a>
-    <a href="index.html#contact">Contact</a>
-    <button type="button" data-theme-switch aria-label="Switch colour mode" aria-pressed="false"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label class="qa-small-hide">Light mode</span></button>
-  </nav>
-</div></header>
+<header class="editorial-site-header editorial-secondary-header" aria-label="Portfolio header"><div class="editorial-shell-inner"><a class="editorial-brand" href="/" aria-label="Portfolio home"><span class="editorial-brand-mark"><img data-brand-logo alt="" hidden decoding="async"><span data-brand-fallback data-public-initials aria-hidden="true">P</span></span><span><strong data-public-name>Portfolio</strong><small>Data analytics portfolio</small></span></a><nav class="editorial-primary-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/profile.html">Profile</a><a href="/projects.html">Projects</a><a href="/certifications.html">Certifications</a><a href="/contact.html">Contact</a></nav><div class="editorial-nav-actions"><button type="button" class="editorial-icon-button" data-theme-switch aria-label="Switch colour mode" aria-pressed="false"><span data-theme-icon aria-hidden="true">☀</span></button><a class="editorial-primary-action" href="/contact.html">Let's Talk <span aria-hidden="true">↗</span></a><details class="editorial-mobile-nav"><summary aria-label="Open navigation"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/profile.html">Profile</a><a href="/projects.html">Projects</a><a href="/certifications.html">Certifications</a><a href="/contact.html">Contact</a><a href="/videos.html">Videos</a><a href="/questions.html">FAQ</a></nav></details></div></div></header>
 <main id="qaExplorer">
 <section class="qa-hero"><div class="qa-container">
   <div class="qa-breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Frequently asked questions</span></div>
@@ -76,7 +68,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
 <section class="qa-ai-section v47-faq-cta" aria-labelledby="qaAIHeading"><div class="qa-container"><div class="qa-ai-card"><div class="qa-ai-intro"><span class="qa-overline">NEED MORE DETAIL?</span><h2 id="qaAIHeading">Ask a specific question.</h2><p>The portfolio assistant can help you explore published work, or you can reach out directly about a project.</p></div><div class="v47-faq-cta-actions"><a class="v47-faq-main-link" href="index.html#ai">Open the portfolio assistant ↗</a><a href="index.html#contact">Get in touch ↗</a></div></div></div></section>
 </main>
-<footer class="qa-container qa-end"><span>© <span id="qaYear">2026</span> <span data-public-name>Loading profile…</span> · <span data-public-title>Loading professional title…</span></span><a href="index.html#ai">Portfolio assistant ↗</a></footer>
+<footer class="editorial-site-footer editorial-secondary-footer" aria-label="Portfolio footer"><div class="editorial-shell-inner editorial-footer-cta"><h2>Let's make the data mean something.</h2><a class="editorial-primary-action" href="/contact.html">Start a conversation ↗</a></div><div class="editorial-shell-inner editorial-footer-content"><div><strong data-public-name>Portfolio</strong><small data-public-title>Data analytics portfolio</small></div><nav aria-label="Footer navigation"><a href="/projects.html">Projects</a><a href="/videos.html">Videos</a><a href="/profile.html">Profile / CV</a><a href="/questions.html">FAQ</a></nav></div><div class="editorial-shell-inner editorial-footer-bottom"><span>© <span id="qaYear">2026</span> <span data-public-name>Portfolio</span>. All rights reserved.</span><a href="#page-top">↑ Back to top</a></div></footer>
 <script defer src="ui-enhancements.js?v=1b7aaf946126"></script>
 <script defer src="portfolio-ai-api.js?v=6ab812b171d9"></script>
 <script defer src="portfolio-ai-format.js?v=b71441069a52"></script>

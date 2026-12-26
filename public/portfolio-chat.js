@@ -25,7 +25,7 @@
  const panelStyles=document.createElement('link');
  panelStyles.rel='stylesheet';
  panelStyles.href='/portfolio-panel.css';
- document.head.append(panelStyles);
+ // Chat stylesheet is only needed when the panel is opened.
  const backdrop=document.createElement('div');
  backdrop.className='ai-panel-backdrop';
  backdrop.hidden=true;
@@ -163,6 +163,7 @@
  }
  function open(event){
   if(!panel.hidden)return;
+  if(!panelStyles.isConnected)document.head.append(panelStyles);
   void ensureAvailability();
   savedScrollY=window.scrollY;
   opener=event?.currentTarget||document.activeElement;

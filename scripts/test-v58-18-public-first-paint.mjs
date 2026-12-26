@@ -6,7 +6,7 @@ const names=['index.html','profile.html','projects.html','certifications.html','
 const links=['/','/profile.html','/projects.html','/certifications.html','/contact.html'];
 const expectedSections={
  'index.html':['home','featured-work','home-selected-work','report-process','home-credentials','youtube'],
- 'profile.html':['what-i-do','about'],
+ 'profile.html':['about','what-i-do'],
  'projects.html':['v58-page-intro','projects'],
  'certifications.html':['v58-page-intro','v50Credentials'],
  'contact.html':['v58-page-intro','contact']

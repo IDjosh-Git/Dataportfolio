@@ -125,10 +125,11 @@
     const img = el('img', 'cinema-poster__image');
     img.alt = '';
     img.decoding = 'async';
+    img.width = 480; img.height = 270;
     // Gallery is below the first viewport; defer thumbnails until near view.
     img.loading = 'lazy';
     img.fetchPriority = isHero ? 'auto' : 'low';
-    const variants = isHero ? ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault'] : ['sddefault', 'hqdefault', 'mqdefault'];
+    const variants = isHero ? ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault'] : ['mqdefault', 'hqdefault', 'sddefault'];
     let index = 0;
     let finished = false;
     const attemptNext = () => {

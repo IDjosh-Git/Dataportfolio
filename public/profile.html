@@ -56,15 +56,16 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <link rel="apple-touch-icon" href="/assets/pwa-josh-logo-192.png"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <script defer src="/pwa-install.js"></script>
+<link rel="stylesheet" href="editorial-public-system.css">
 </head>
 <body><div class="site-load-indicator" role="status" aria-label="Loading portfolio"><span class="site-load-brand" aria-hidden="true"><span class="site-load-brand-mark"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><span class="site-load-track"><i></i></span></span></div>
 <svg aria-hidden="true" class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs><symbol fill="none" id="social-github" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M9 19c-4.2 1.3-4.8-2-6.6-2.4M15 22v-3.9a3.4 3.4 0 0 0-.95-2.68c3.15-.35 6.45-1.56 6.45-6.95A5.4 5.4 0 0 0 19 4.8 5 5 0 0 0 18.91 1S17.72.64 15 3a13.6 13.6 0 0 0-7 0C5.28.64 4.09 1 4.09 1A5 5 0 0 0 4 4.8a5.4 5.4 0 0 0-1.5 3.67c0 5.36 3.27 6.6 6.41 6.95A3.4 3.4 0 0 0 8 18.1V22"></path></symbol><symbol fill="none" id="social-linkedin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="20" rx="3" width="20" x="2" y="2"></rect><path d="M7 10v7M7 7v.01M11 17v-7h3v1a3 3 0 0 1 5 2.4V17M11 13v-3"></path></symbol><symbol fill="none" id="social-whatsapp" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M4 17.4 2.5 22l5-1.4A9.3 9.3 0 1 0 4 17.4Z"></path><path d="M9 8c.4-.6.9-.3 1.1.1l.7 1.7-.7 1.1a8 8 0 0 0 3.1 3.1l1.1-.7 1.7.7c.5.2.7.8.2 1.2-.7.6-1.7 1.1-2.6.8C10 15 8 13 7.5 10c-.1-.8.7-1.6 1.5-2Z"></path></symbol><symbol fill="none" id="social-mail" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="14" rx="2" width="18.6" x="2.7" y="5"></rect><path d="m3 7 9 6 9-6"></path></symbol><symbol fill="none" id="social-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M7.5 2.8H5.1a2 2 0 0 0-2 2C3.1 14 10 21 19.2 21a2 2 0 0 0 2-2v-2.4l-5.1-2-2.3 2.2a15 15 0 0 1-6.5-6.5l2.2-2.3Z"></path></symbol><symbol fill="none" id="social-resume" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M6 2h9l4 4v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"></path><path d="M14 2v5h5M8 12h8M8 16h8"></path></symbol><symbol fill="none" id="social-external" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></symbol></defs></svg>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="progress-bar" id="progressBar"></div>
-<header class="site-header" id="siteHeader">
+<header class="site-header editorial-site-header" id="siteHeader">
 <div class="container">
 <div class="nav-shell">
-<a aria-label="Go to homepage" class="brand" href="#home">
+<a aria-label="Go to homepage" class="brand" href="/">
 <span aria-hidden="true" class="brand-mark"><img data-brand-logo alt="" hidden decoding="async" /><span class="brand-initials" data-brand-fallback aria-hidden="true"><span data-profile-initials>P</span><span class="brand-period">.</span></span></span>
 <span class="brand-copy"><strong data-profile-name="">Loading…</strong><small data-site-copy="branding.tagline">Data Analysis Portfolio</small></span>
 </a>
@@ -95,39 +96,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 </div>
 </header>
 <main id="main-content">
-<section class="portfolio-offer" aria-labelledby="portfolioOfferHeading" id="what-i-do">
-  <div class="v58-page-intro">
-<h1>Professional profile</h1>
-</div>
-<div class="container portfolio-offer-inner">
-    <div class="portfolio-offer-heading">
-      
-      <h2 id="portfolioOfferHeading">What I do<span class="service-title-dot">.</span></h2>
-    </div>
-    <div class="offer-grid" aria-label="Services and specialties">
-      <a class="offer-item offer-item--1" href="#projects">
-        <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18M10 10v11M14 15l2-2 2 2"/></svg></span></span>
-        <span class="service-card-body"><strong data-service-title="0">Power BI & Semantic Models</strong><span class="service-description" data-service-description="0">Build reusable Power BI models and define consistent measures for reporting across teams.</span></span>
-        <span class="service-card-foot"><span class="service-tags" data-service-tags="0"><span>Power BI</span><span>DAX</span><span>Power Query</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="offer-item offer-item--2" href="#projects">
-        <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span></span>
-        <span class="service-card-body"><strong data-service-title="1">Data Analytics & Storytelling</strong><span class="service-description" data-service-description="1">Use SQL and Excel to investigate trends, explain variances, and present findings in plain language.</span></span>
-        <span class="service-card-foot"><span class="service-tags" data-service-tags="1"><span>SQL</span><span>Python</span><span>Insights</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="offer-item offer-item--3" href="#projects">
-        <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-6 4 3 8-9"/><path d="M16 6h5v5M3 22h18"/></svg></span></span>
-        <span class="service-card-body"><strong data-service-title="2">Custom Dashboard Engineering</strong><span class="service-description" data-service-description="2">Design interactive dashboards around the KPIs and questions teams need to review.</span></span>
-        <span class="service-card-foot"><span class="service-tags" data-service-tags="2"><span>Dashboards</span><span>UX</span><span>KPIs</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="offer-item offer-item--4" href="/projects.html">
-        <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></span></span>
-        <span class="service-card-body"><strong data-service-title="3">Reporting Automation</strong><span class="service-description" data-service-description="3">Use Power Query and Excel to automate recurring preparation and make reports easier to refresh.</span></span>
-        <span class="service-card-foot"><span class="service-tags" data-service-tags="3"><span>ETL</span><span>Excel</span><span>Automation</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
-      </a>
-    </div>
-  </div>
-</section>
+
 
 
 <section class="section about-editorial" id="about" aria-labelledby="publicAboutTitle">
@@ -241,9 +210,42 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 </div>
 </div>
 </section>
+<section class="portfolio-offer" aria-labelledby="portfolioOfferHeading" id="what-i-do">
+  <div class="v58-page-intro">
+<h1>Professional profile</h1>
+</div>
+<div class="container portfolio-offer-inner">
+    <div class="portfolio-offer-heading">
+      
+      <h2 id="portfolioOfferHeading">What I do<span class="service-title-dot">.</span></h2>
+    </div>
+    <div class="offer-grid" aria-label="Services and specialties">
+      <a class="offer-item offer-item--1" href="#projects">
+        <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18M10 10v11M14 15l2-2 2 2"/></svg></span></span>
+        <span class="service-card-body"><strong data-service-title="0">Power BI & Semantic Models</strong><span class="service-description" data-service-description="0">Build reusable Power BI models and define consistent measures for reporting across teams.</span></span>
+        <span class="service-card-foot"><span class="service-tags" data-service-tags="0"><span>Power BI</span><span>DAX</span><span>Power Query</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="offer-item offer-item--2" href="#projects">
+        <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span></span>
+        <span class="service-card-body"><strong data-service-title="1">Data Analytics & Storytelling</strong><span class="service-description" data-service-description="1">Use SQL and Excel to investigate trends, explain variances, and present findings in plain language.</span></span>
+        <span class="service-card-foot"><span class="service-tags" data-service-tags="1"><span>SQL</span><span>Python</span><span>Insights</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="offer-item offer-item--3" href="#projects">
+        <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-6 4 3 8-9"/><path d="M16 6h5v5M3 22h18"/></svg></span></span>
+        <span class="service-card-body"><strong data-service-title="2">Custom Dashboard Engineering</strong><span class="service-description" data-service-description="2">Design interactive dashboards around the KPIs and questions teams need to review.</span></span>
+        <span class="service-card-foot"><span class="service-tags" data-service-tags="2"><span>Dashboards</span><span>UX</span><span>KPIs</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="offer-item offer-item--4" href="/projects.html">
+        <span class="service-card-top"><span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></span></span>
+        <span class="service-card-body"><strong data-service-title="3">Reporting Automation</strong><span class="service-description" data-service-description="3">Use Power Query and Excel to automate recurring preparation and make reports easier to refresh.</span></span>
+        <span class="service-card-foot"><span class="service-tags" data-service-tags="3"><span>ETL</span><span>Excel</span><span>Automation</span></span><span class="service-arrow" aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </div>
+</section>
 </main>
 <dialog id="aboutBioDialog" aria-labelledby="aboutBioDialogTitle"><div class="bio-dialog-inner"><header><div><h2 id="aboutBioDialogTitle">Professional biography</h2><p data-profile-name></p></div><form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form></header><div id="aboutBioFull" tabindex="0" role="region" aria-labelledby="aboutBioDialogTitle"></div></div></dialog>
-<footer class="public-footer compact-footer" aria-label="Portfolio footer">
+<footer class="public-footer compact-footer editorial-site-footer" aria-label="Portfolio footer">
   <div class="container footer-contact-band">
     <div class="footer-contact-copy">
       <h2>Let's make the data <em>mean something.</em></h2>

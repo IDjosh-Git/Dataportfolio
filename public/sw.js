@@ -1,8 +1,23 @@
 const PUBLIC_ROUTES = new Set(['/', '/index.html', '/profile.html', '/projects.html', '/certifications.html', '/contact.html']);
+const STATIC_CACHE = 'portfolio-delivery-v1';
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
+  // Content-hashed static assets are immutable and safe for repeat visits.
+  if (request.method === 'GET' && url.origin === self.location.origin && /^\/delivery\/[\w-]+-[a-f0-9]{16}\.(?:css|js|webp)$/.test(url.pathname) && !url.search) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      const existing = await cache.match(request);
+      if(existing)return existing;
+      const response = await fetch(request);
+      if(response.ok)await cache.put(request,response.clone());
+      const entries=await cache.keys();
+      if(entries.length>60)await Promise.all(entries.slice(0,entries.length-60).map(key=>cache.delete(key)));
+      return response;
+    })());
+    return;
+  }
   // Never cache or intercept private Studio, authentication, API, AI or third-party requests.
   if (request.method !== 'GET' || request.mode !== 'navigate' || url.origin !== self.location.origin || !PUBLIC_ROUTES.has(url.pathname) || url.search) return;
   event.respondWith(fetch(request).catch(() => new Response(

@@ -1,26 +1,91 @@
-/** Production delivery: remove only exactly repeated, unconditional top-level CSS rules.
- * Maintained CSS and its historical parity checks run before this delivery pass.
- * Never discard @media, @supports, @layer, @keyframes or ambiguous selectors.
- */
+/** V71 route-aware production delivery. Keep maintained source and source-level regression tests intact. */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
+import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {topLevelCss} from './optimize-theme-styles.mjs';
 export function dedupeDeliveryCss(source){
-  const seen=new Set();
-  return topLevelCss(source).reverse().filter(rule=>{
-    if(!rule.header||rule.header.startsWith('@'))return true;
-    const key=rule.source.trim();
-    if(seen.has(key))return false;
-    seen.add(key);
-    return true;
-  }).reverse().map(rule=>rule.source).join('');
+ const seen=new Set();return topLevelCss(source).reverse().filter(rule=>{if(!rule.header||rule.header.startsWith('@'))return true;const key=rule.source.trim();if(seen.has(key))return false;seen.add(key);return true;}).reverse().map(rule=>rule.source).join('');
 }
-if(process.argv[1] && path.basename(process.argv[1])==='optimize-delivery.mjs'){
-  for(const name of ['portfolio-home.css','portfolio-case.css','portfolio-questions.css']){
-    const file=path.join('public',name);
-    const source=fs.readFileSync(file,'utf8');
-    const optimized=dedupeDeliveryCss(source);
-    fs.writeFileSync(file,optimized);
-    console.log(name+': '+Buffer.byteLength(source)+' → '+Buffer.byteLength(optimized)+' bytes (exact duplicate rules only)');
-  }
+const pageIds={home:['home','featured-work','report-process','youtube','home-selected-work','home-credentials'],profile:['about','what-i-do','publicSkillsGrid','publicTechnicalTools','v57ProfileSections'],projects:['projects','publicProjectsGrid','solaraFeatured'],certifications:['v50Credentials','v50CredentialsFeatured','v50CredentialsExtra'],contact:['contact','contactForm'],videos:['youtube'],questions:['qaExplorer']};
+const allIds=new Set(Object.values(pageIds).flat());
+function splitSelectors(selector){
+ const result=[];let start=0,depth=0,quote='';
+ for(let i=0;i<selector.length;i++){const ch=selector[i];if(ch==='\\'){i++;continue;}if(quote){if(ch===quote)quote='';continue;}if(ch==='"'||ch==="'"){quote=ch;continue;}if(ch==='('||ch==='[')depth++;else if(ch===')'||ch===']')depth--;else if(ch===','&&depth===0){result.push(selector.slice(start,i));start=i+1;}}
+ result.push(selector.slice(start));return result;
 }
+function positiveIds(selector){
+ // IDs inside :not(), :is(), :has(), attributes or quoted strings are ambiguous; retain them.
+ let visible='',depth=0,quote='';
+ for(let i=0;i<selector.length;i++){const ch=selector[i];if(ch==='\\'){i++;continue;}if(quote){if(ch===quote)quote='';continue;}if(ch==='"'||ch==="'"){quote=ch;continue;}if(ch==='('||ch==='['){depth++;continue;}if(ch===')'||ch===']'){depth--;continue;}if(!depth)visible+=ch;}
+ return [...visible.matchAll(/#([a-zA-Z][\w-]*)/g)].map(m=>m[1]);
+}
+export function pruneRouteCss(source,route){
+ const available=new Set(pageIds[route]||[]);if(!pageIds[route])return source;
+ return topLevelCss(source).map(rule=>{
+  if(!rule.header)return rule.source;
+  const header=rule.header.trim();
+  const begin=rule.source.indexOf('{'),end=rule.source.lastIndexOf('}');if(begin<0||end<=begin)return rule.source;
+  if(/^@(?:media|supports)\b/i.test(header)){return rule.source.slice(0,begin+1)+pruneRouteCss(rule.source.slice(begin+1,end),route)+rule.source.slice(end);}
+  if(header.startsWith('@'))return rule.source;
+  const selectors=splitSelectors(header);
+  const retained=selectors.filter(selector=>!positiveIds(selector).some(id=>allIds.has(id)&&!available.has(id)));
+  if(retained.length===selectors.length)return rule.source;
+  if(!retained.length)return '';
+  return retained.join(',')+rule.source.slice(begin);
+ }).join('');
+}
+const routes={index:'home',profile:'profile',projects:'projects',certifications:'certifications',contact:'contact',videos:'videos',questions:'questions'};
+const mainPages=['index','profile','projects','certifications','contact'];
+const hash=content=>crypto.createHash('sha256').update(content).digest('hex').slice(0,16);
+const root='public', dir=path.join(root,'delivery');
+function writeHashed(stem,ext,content){const filename=stem+'-'+hash(content)+'.'+ext;fs.writeFileSync(path.join(dir,filename),content);return '/delivery/'+filename;}
+function getRuntime(html){return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes('const SUPABASE_URL')&&m[1].includes('window.PortfolioPublicData = Object.freeze'));}
+export function extractSharedRuntime(codes){
+ const names=['encodeStoragePath','escapeHtml','normalizeTitle','setText','setLink','visibleUrlLabel','iconMarkupForSkill','toolImageForSkill'];
+ const shared=[];const rewritten=[...codes];
+ for(const name of names){
+  const re=new RegExp('^      function '+name+'\\([^\\n]*\\) \\{[\\s\\S]*?^      \\}', 'm');
+  const matches=rewritten.map(code=>code.match(re)?.[0]);if(!matches[0]||!matches.every(x=>x===matches[0]))continue;
+  shared.push([name,matches[0]]);
+  for(let i=0;i<rewritten.length;i++)rewritten[i]=rewritten[i].replace(matches[i],'      function '+name+'(...args) { return window.PortfolioRuntimeUtils.'+name+'(...args); }');
+ }
+ const module='(()=>{\\n"use strict";\\n'+shared.map(x=>x[1]).join('\\n')+'\\nwindow.PortfolioRuntimeUtils=Object.freeze({'+shared.map(x=>x[0]).join(',')+'});\\n})();\\n';
+ return {module:module.replaceAll('\\n','\n'),rewritten,names:shared.map(x=>x[0])};
+}
+async function generateHeroImages(){
+ const image=await loadImage(fs.readFileSync(path.join(root,'assets/hero-analytics-workspace.webp')));const sources=[];
+ for(const width of [640,960]){const height=Math.round(width*image.height/image.width);const canvas=createCanvas(width,height);canvas.getContext('2d').drawImage(image,0,0,width,height);const bytes=canvas.toBuffer('image/webp');sources.push(writeHashed('hero-workspace-'+width,'webp',bytes)+' '+width+'w');}
+ return sources.join(', ') + ', /assets/hero-analytics-workspace.webp 1400w';
+}
+async function run(){
+ fs.mkdirSync(dir,{recursive:true});
+ const htmls=mainPages.map(page=>fs.readFileSync(path.join(root,page+'.html'),'utf8'));
+ const matches=htmls.map(getRuntime);if(matches.some(x=>!x))throw Error('Missing public runtime');
+ const {module,rewritten,names}=extractSharedRuntime(matches.map(m=>m[1]));
+ const shared=writeHashed('public-runtime-utils','js',module);
+ const report={routes:{},sharedRuntimeFunctions:names};
+ for(let i=0;i<mainPages.length;i++){
+  const page=mainPages[i],runtime=writeHashed('runtime-'+page,'js',rewritten[i]);
+  // External classic scripts preserve original parser-time execution and ordering.
+  const html=htmls[i].replace(matches[i][0],'<script src="'+shared+'"></script>\n<script src="'+runtime+'"></script>');
+  fs.writeFileSync(path.join(root,page+'.html'),html);
+  report.routes[page]={htmlBefore:Buffer.byteLength(htmls[i]),htmlAfter:Buffer.byteLength(html),runtimeBytes:Buffer.byteLength(rewritten[i])};
+ }
+ const src=await generateHeroImages();const index=path.join(root,'index.html');let home=fs.readFileSync(index,'utf8');
+ home=home.replace(/(<img id="heroWorkspaceImage"[^>]*?)(>)/,'$1 srcset="'+src+'" sizes="(max-width: 640px) 100vw, (max-width: 960px) 100vw, 1400px"$2');fs.writeFileSync(index,home);
+ for(const [page,route] of Object.entries(routes)){
+  const file=path.join(root,page+'.html');let html=fs.readFileSync(file,'utf8');
+  // Prune only positive, known page-exclusive IDs; keep ambiguous selectors and global rules.
+  html=html.replace(/href="(portfolio-home\.css|portfolio-questions\.css|premium-five-themes(?:-[\w-]+)?\.css)(?:\?[^"]*)?"/g,(full,asset)=>{
+   const original=fs.readFileSync(path.join(root,asset),'utf8');const result=pruneRouteCss(original,route);
+   if(result.length>=original.length)return full;
+   const url=writeHashed(asset.replace('.css','')+'-'+route,'css',result);
+   (report.routes[page]??={})[asset]={before:Buffer.byteLength(original),after:Buffer.byteLength(result)};
+   return 'href="'+url+'"';
+  });fs.writeFileSync(file,html);
+ }
+ fs.mkdirSync('reports',{recursive:true});fs.writeFileSync('reports/delivery-v71.json',JSON.stringify(report,null,2)+'\n');
+ console.log('V71 delivery report '+JSON.stringify(report));
+}
+if(process.argv[1]&&path.basename(process.argv[1])==='optimize-delivery.mjs')await run();
