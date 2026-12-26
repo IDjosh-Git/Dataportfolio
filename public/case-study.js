@@ -59,6 +59,14 @@
   document.title=p.title+' | Case study · '+(window.PortfolioPageIdentity?.currentName?.()||'Portfolio');
   const canonical=document.querySelector('link[rel=canonical]');
   if(canonical) {if(adminPreview) canonical.remove();else canonical.href='https://idjoshportfolio.vercel.app/case-study.html?id='+encodeURIComponent(String(p.id));}
+  if (!adminPreview) {
+    const description = String(p.summary || p.description || 'Project details and methodology.').replace(/\s+/g,' ').trim().slice(0,160);
+    for (const [selector,content] of [['meta[name="description"]',description],['meta[property="og:title"]',String(p.title)],['meta[property="og:description"]',description]]) {
+      let meta=document.querySelector(selector);
+      if (!meta) {meta=document.createElement('meta');const property=selector.includes('property=');meta.setAttribute(property?'property':'name',selector.match(/"([^"]+)"/)[1]);document.head.append(meta);}
+      meta.content=content;
+    }
+  }
   $('caseTitle').textContent=p.title;
   $('caseCategory').textContent=(p.category||'Analytics project').toUpperCase();
   $('caseSummary').textContent=clarify(p.summary||p.description||'Project details and methodology.');

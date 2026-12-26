@@ -1040,6 +1040,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       let publishedProjectsRefreshQueued = false;
 
       async function loadPublishedProjects() {
+        // Only pages with a project gallery or homepage highlights need the public project feed.
+        if (!document.getElementById("publicProjectsGrid") && !document.getElementById("featured-work")) return;
         if (publishedProjectsFetchInFlight) {
           publishedProjectsRefreshQueued = true;
           return;
@@ -1124,7 +1126,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
       let projectReturnRefreshTimer = null;
       function refreshProjectsWhenReturning() {
-        if (document.hidden) return;
+        // Shared refresh owns focus/visibility revalidation once installed.
+        if (document.hidden || window.PortfolioLiveRefresh) return;
         window.clearTimeout(projectReturnRefreshTimer);
         projectReturnRefreshTimer = window.setTimeout(function () {
           projectReturnRefreshTimer = null;
@@ -1314,10 +1317,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
     };
   </script>
 <script defer="" src="site-headings.js?v=ee416f637803"></script>
-<script defer="" src="youtube-gallery.js?v=3a93f4193d78"></script>
 <script defer="" src="ui-enhancements.js?v=1b7aaf946126"></script>
 
-<script defer src="solara-featured.js?v=527728aa5535"></script>
 <script defer="" src="wine-modern.js?v=7599235cdbb6"></script>
 <script defer src="navigation-premium-final.js?v=3bd9ebc716c4"></script>
 <script defer src="viewport-navigation-v9.js?v=028f0cfac560"></script>
@@ -1328,20 +1329,13 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <script defer src="v47-contact-ai-guard.js?v=dc94f4d41b15"></script>
 <script defer src="footer-ai-dock.js?v=65ed86700c22"></script>
 <script defer="" src="contact.js?v=a67c8bd3691e"></script>
-<script src="professional-profile-v57.js?v=c35448ad4c7f" defer></script>
-<script src="about-showcase.js?v=c1a351e8f709" defer></script>
-<script defer src="solara-exact-layout.js?v=395f6859c9ec"></script>
 <script>
 (() => {
   // Older skills editor notifications also use the shared, in-place refresh.
   window.addEventListener('storage', event => { if (event.key === 'portfolio-skills-updated') window.PortfolioPublicData?.profile(); });
 })();
-</script><script defer src="services-bento-motion.js?v=8a1aa390750f"></script>
-<script defer src="theme-personalities.js?v=7717630f45f0"></script>
+</script><script defer src="theme-personalities.js?v=7717630f45f0"></script>
 
-<script src="homepage-stats.js?v=0413a7686a15" defer></script>
-<script src="profile-card-motion.js?v=f19903873934" defer></script>
-<script src="home-kinetic.js?v=bcc7890217d6" defer></script>
 <script src="portfolio-motion.js?v=a4ab4bbf68d5" defer onerror="const reveal=()=>{document.documentElement.classList.add('public-nav-ready','page-ready');document.querySelector('.site-load-indicator')?.remove();};(window.PortfolioSitePalette?.ready || Promise.resolve()).then(reveal,reveal);"></script>
   <script src="portfolio-publishing.js?v=5c0510ff215c" defer></script>
   <script src="portfolio-live-refresh.js?v=c38adceeca52" defer></script>

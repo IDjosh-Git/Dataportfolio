@@ -723,3 +723,26 @@ html:root[data-public-page="projects"][data-theme][data-palette] body:not(.owner
   .editorial-section-heading,.editorial-credentials > .container { align-items:flex-start; flex-direction:column; }
 }
 @media(prefers-reduced-motion:reduce){ .editorial-project-card,.editorial-project-card * { animation:none!important; transition:none!important; } }
+
+/* V70: consistent editorial rhythm on the primary public routes. Keep palette and Studio controls intact. */
+html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) main#main-content > .v58-page-intro {
+  width:min(1280px,calc(100% - 64px))!important;margin-inline:auto!important;
+  padding-block:clamp(36px,5vw,72px) 24px!important;
+}
+html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) main#main-content > .v58-page-intro h1 {
+  font-family:Inter,system-ui,sans-serif!important;font-size:clamp(2.1rem,4vw,3.8rem)!important;
+  line-height:1.12!important;letter-spacing:-.045em!important;font-weight:700!important;
+}
+html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) main#main-content > .v58-page-intro p {max-width:65ch!important;line-height:1.65!important;}
+html:root[data-public-page="projects"][data-theme][data-palette] body:not(.owner-body) #solaraFeatured .solara-project-rail {display:none!important;}
+html:root[data-public-page="projects"][data-theme][data-palette] body:not(.owner-body) #solaraFeatured .solara-runway-shell {display:block!important;grid-template-columns:minmax(0,1fr)!important;}
+html:root[data-public-page="projects"][data-theme][data-palette] body:not(.owner-body) #projects .project-toolbar {
+  box-shadow:none!important;border-radius:12px!important;padding:clamp(14px,2vw,24px)!important;
+}
+html:root[data-public-page="profile"][data-theme][data-palette] body:not(.owner-body) main :is(.about-service-panel,.offer-item,.about-portrait-panel) {box-shadow:none!important;border-radius:12px!important;}
+html:root[data-public-page="certifications"][data-theme][data-palette] body:not(.owner-body) #v50Credentials :is(article,.cert-card) {box-shadow:none!important;border-radius:12px!important;}
+html:root[data-public-page="contact"][data-theme][data-palette] body:not(.owner-body) #contact :is(.contact-panel,.v47-contact-option) {box-shadow:none!important;border-radius:12px!important;}
+html:root[data-public-page="videos"][data-theme][data-palette] body:not(.owner-body) .cinema-aura {display:none!important;}
+@media(max-width:600px){
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) main#main-content > .v58-page-intro {width:calc(100% - 32px)!important;padding-block:28px 16px!important;}
+}

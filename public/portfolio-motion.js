@@ -89,7 +89,7 @@
   function ready() {
     const reveal = () => window.requestAnimationFrame(finish);
     const appearance = window.PortfolioSitePalette?.ready;
-    if (appearance && root.dataset.publicPage !== 'home') appearance.then(reveal, reveal);
+    if (appearance && root.dataset.publicPage !== 'home' && !window.PortfolioSitePalette?.hasCachedAppearance) appearance.then(reveal, reveal);
     else reveal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });

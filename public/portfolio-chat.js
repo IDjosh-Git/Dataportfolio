@@ -163,6 +163,7 @@
  }
  function open(event){
   if(!panel.hidden)return;
+  void ensureAvailability();
   savedScrollY=window.scrollY;
   opener=event?.currentTarget||document.activeElement;
   panel.hidden=false;
@@ -437,12 +438,18 @@
 
  welcome();
 
- // Never block the visitor while checking whether a private AI endpoint is deployed.
- setAvailability('checking','Checking AI availability');
- window.PortfolioAI.status().then(data=>{
-  const available=Boolean(data?.aiEnabled);
-  setAvailability(available?'active':'inactive',available?'AI service configured':'AI service not configured; portfolio guide available');
- }).catch(()=>{
-  setAvailability('inactive','AI status unavailable; portfolio guide available');
- });
+ // Defer the AI status network request until the visitor opens or uses the assistant.
+ let availabilityRequest;
+ function ensureAvailability(){
+  if(availabilityRequest)return availabilityRequest;
+  setAvailability('checking','Checking AI availability');
+  availabilityRequest=window.PortfolioAI.status().then(data=>{
+   const available=Boolean(data?.aiEnabled);
+   setAvailability(available?'active':'inactive',available?'AI service configured':'AI service not configured; portfolio guide available');
+  }).catch(()=>{
+   setAvailability('inactive','AI status unavailable; portfolio guide available');
+   availabilityRequest=undefined;
+  });
+  return availabilityRequest;
+ }
 })();

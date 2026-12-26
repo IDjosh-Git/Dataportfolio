@@ -6,7 +6,7 @@
   let lastRefresh = 0;
   let publicationPending = false;
   let busy = false;
-  const minimumGap = 1500;
+  const minimumGap = 30000;
   async function refresh(reason = 'return') {
     if (reason === 'published') publicationPending = true;
     if (document.hidden || busy) return;
@@ -36,5 +36,5 @@
   window.addEventListener('focus', () => {void refresh('return');});
   document.addEventListener('visibilitychange', () => {if (!document.hidden) void refresh('return');});
   // Other devices cannot use browser-local broadcasts, so check in an open tab.
-  window.setInterval(() => {if (!document.hidden) void refresh('poll');}, 75000);
+  window.setInterval(() => {if (!document.hidden) void refresh('poll');}, 120000);
 })();

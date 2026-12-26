@@ -169,7 +169,8 @@
     return true;
   }
   // Display mode lives inside existing site_copy JSON, so no extra DB column is needed.
-  async function refresh() {
+  let refreshInFlight;
+  async function refreshAppearance() {
     const controller = new AbortController();
     const deadline = setTimeout(() => controller.abort(), 4500);
     try {
@@ -196,6 +197,11 @@
       root.classList.remove('site-palette-pending');
     }
   }
+  function refresh() {
+    if (!refreshInFlight) refreshInFlight = refreshAppearance().finally(() => { refreshInFlight = undefined; });
+    return refreshInFlight;
+  }
+  let hasCachedAppearance = false;
   // Restore the last confirmed appearance synchronously, before CSS paints.
   // Revalidate it on every visit so published changes still take effect.
   try {
@@ -204,6 +210,9 @@
       root.dataset.palette = saved.palette;
       setThemeColours(saved.themeColours);
       setMode(saved.mode);
+      hasCachedAppearance = true;
+      // The verified appearance is sufficient for first paint; refresh in the background.
+      if (!root.classList.contains('owner-admin-page')) root.classList.remove('site-palette-pending');
     }
   } catch (_) {}
 
@@ -220,5 +229,5 @@
       .observe(root,{attributes:true,attributeFilter:['data-theme']});
   }
   const ready = refresh();
-  window.PortfolioSitePalette = Object.freeze({ready, normalize, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours}), resolvePalette, resolveTheme, setThemeColours, getThemeColours:()=>JSON.parse(JSON.stringify(themeColours))});
+  window.PortfolioSitePalette = Object.freeze({ready, hasCachedAppearance, normalize, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours}), resolvePalette, resolveTheme, setThemeColours, getThemeColours:()=>JSON.parse(JSON.stringify(themeColours))});
 })();
