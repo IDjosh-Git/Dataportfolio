@@ -66,16 +66,36 @@ const root='public', dir=path.join(root,'delivery');
 function writeHashed(stem,ext,content){const filename=stem+'-'+hash(content)+'.'+ext;fs.writeFileSync(path.join(dir,filename),content);return '/delivery/'+filename;}
 function getRuntime(html){return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes('const SUPABASE_URL')&&m[1].includes('window.PortfolioPublicData = Object.freeze'));}
 export function extractSharedRuntime(codes){
- const names=['encodeStoragePath','escapeHtml','normalizeTitle','setText','setLink','visibleUrlLabel','iconMarkupForSkill','toolImageForSkill'];
- const shared=[];const rewritten=[...codes];
- for(const name of names){
-  const re=new RegExp('^      function '+name+'\\([^\\n]*\\) \\{[\\s\\S]*?^      \\}', 'm');
+ const specs={
+  encodeStoragePath:[],escapeHtml:[],normalizeTitle:[],setText:[],setLink:[],visibleUrlLabel:[],
+  iconMarkupForSkill:[],toolImageForSkill:[],apiHeaders:['PUBLISHABLE_KEY'],publicStorageUrl:['SUPABASE_URL'],
+  setMetricCounterValue:['metricCounterStates','metricCounterObserver','prefersReducedStatMotion'],
+  updateProjectCountFromGrid:[],layoutPublicAboutCards:[],openCertificateViewer:[],
+  renderCertifications:[],polishProjectFooter:[],setProjectDetails:[],clarifyProjectSummary:[],
+  attachProjectImageFallback:[],syncProjectToolbar:['projectSearch'],updateScrollUI:['progressBar','toTop'],
+  loadPublicProfile:[],refreshProjectsWhenReturning:[]
+ };
+ const shared=[];const rewritten=[...codes];const dependencies=new Set();
+ for(const [name,deps] of Object.entries(specs)){
+  const re=new RegExp('^      (?:async )?function '+name+'\\([^\\n]*\\)\\s*\\{[\\s\\S]*?^      \\}', 'm');
   const matches=rewritten.map(code=>code.match(re)?.[0]);if(!matches[0]||!matches.every(x=>x===matches[0]))continue;
-  shared.push([name,matches[0]]);
-  for(let i=0;i<rewritten.length;i++)rewritten[i]=rewritten[i].replace(matches[i],'      function '+name+'(...args) { return window.PortfolioRuntimeUtils.'+name+'(...args); }');
+  let implementation=matches[0];
+  if(deps.length){deps.forEach(dep=>dependencies.add(dep));implementation=implementation.replace(/\{/, '{\n        const {'+deps.join(',')+'}=context;');}
+  // Profile refresh and return timers retain their original per-document mutable state.
+  if(name==='loadPublicProfile'){
+   for(const dep of ['profileLoading','profileRefreshQueued','applyProfile','SUPABASE_URL']){dependencies.add(dep);implementation=implementation.replace(new RegExp('\\b'+dep+'\\b','g'),'context.'+dep);}
+  }
+  if(name==='refreshProjectsWhenReturning'){
+   for(const dep of ['projectReturnRefreshTimer','loadPublishedProjects']){dependencies.add(dep);implementation=implementation.replace(new RegExp('\\b'+dep+'\\b','g'),'context.'+dep);}
+  }
+  shared.push([name,implementation]);
+  for(let i=0;i<rewritten.length;i++)rewritten[i]=rewritten[i].replace(matches[i],'      function '+name+'(...args) { return sharedRuntime.'+name+'(...args); }');
  }
- const module='(()=>{\\n"use strict";\\n'+shared.map(x=>x[1]).join('\\n')+'\\nwindow.PortfolioRuntimeUtils=Object.freeze({'+shared.map(x=>x[0]).join(',')+'});\\n})();\\n';
- return {module:module.replaceAll('\\n','\n'),rewritten,names:shared.map(x=>x[0])};
+ const mutable=new Set(['profileLoading','profileRefreshQueued','projectReturnRefreshTimer']);
+ const context=[...dependencies].map(dep=>'get '+dep+'(){return '+dep+';}'+(mutable.has(dep)?',set '+dep+'(value){'+dep+'=value;}':'')).join(',');
+ for(let i=0;i<rewritten.length;i++)rewritten[i]=rewritten[i].replace('(function () {','(function () {\n      const sharedRuntime = window.PortfolioRuntimeUtils.create({'+context+'});');
+ const module='(()=>{\n"use strict";\nwindow.PortfolioRuntimeUtils=Object.freeze({create(context){\n'+shared.map(x=>x[1]).join('\n')+'\nreturn Object.freeze({'+shared.map(x=>x[0]).join(',')+'});\n}});\n})();\n';
+ return {module,rewritten,names:shared.map(x=>x[0])};
 }
 async function generateHeroImages(){
  const image=await loadImage(fs.readFileSync(path.join(root,'assets/hero-analytics-workspace.webp')));const sources=[];
@@ -88,13 +108,13 @@ async function run(){
  const matches=htmls.map(getRuntime);if(matches.some(x=>!x))throw Error('Missing public runtime');
  const {module,rewritten,names}=extractSharedRuntime(matches.map(m=>m[1]));
  const shared=writeHashed('public-runtime-utils','js',module);
- const report={routes:{},sharedRuntimeFunctions:names};
+ const report={routes:{},sharedRuntimeFunctions:names,sharedRuntimeBytes:Buffer.byteLength(module)};
  for(let i=0;i<mainPages.length;i++){
   const page=mainPages[i],runtime=writeHashed('runtime-'+page,'js',rewritten[i]);
   // External classic scripts preserve original parser-time execution and ordering.
   const html=htmls[i].replace(matches[i][0],'<script src="'+shared+'"></script>\n<script src="'+runtime+'"></script>');
   fs.writeFileSync(path.join(root,page+'.html'),html);
-  report.routes[page]={htmlBefore:Buffer.byteLength(htmls[i]),htmlAfter:Buffer.byteLength(html),runtimeBytes:Buffer.byteLength(rewritten[i])};
+  report.routes[page]={htmlBefore:Buffer.byteLength(htmls[i]),htmlAfter:Buffer.byteLength(html),runtimeBytes:Buffer.byteLength(rewritten[i]),runtimeBefore:Buffer.byteLength(matches[i][1])};
  }
  const src=await generateHeroImages();const index=path.join(root,'index.html');let home=fs.readFileSync(index,'utf8');
  home=home.replace(/(<img id="heroWorkspaceImage"[^>]*?)(>)/,'$1 srcset="'+src+'" sizes="(max-width: 640px) 100vw, (max-width: 960px) 100vw, 1400px"$2');fs.writeFileSync(index,home);
@@ -109,6 +129,7 @@ async function run(){
    return 'href="'+url+'"';
   });fs.writeFileSync(file,html);
  }
+ fs.writeFileSync(path.join(root,'delivery-release.json'),JSON.stringify({commit:process.env.VERCEL_GIT_COMMIT_SHA||process.env.GITHUB_SHA||'local',version:'V72'})+'\n');
  fs.mkdirSync('reports',{recursive:true});fs.writeFileSync('reports/delivery-v71.json',JSON.stringify(report,null,2)+'\n');
  console.log('V71 delivery report '+JSON.stringify(report));
 }

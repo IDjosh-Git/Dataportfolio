@@ -1,0 +1,49 @@
+name: Production performance and visual audit
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install audit tools without modifying app dependencies
+        run: npm install --no-save --package-lock=false playwright@1.58.2 lighthouse@12
+      - run: npx playwright install --with-deps chromium
+      - name: Verify production release
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          node --input-type=module -e 'const origin="https://idjoshportfolio.vercel.app";for(let i=0;i<60;i++){try{const r=await fetch(origin+"/delivery-release.json?check="+Date.now(),{cache:"no-store"});if(r.ok&&(await r.json()).commit===process.env.EXPECTED_COMMIT){console.log("Verified production commit "+process.env.EXPECTED_COMMIT);process.exit(0)}}catch{}await new Promise(r=>setTimeout(r,10000))}throw Error("Expected commit not deployed");'
+      - name: Capture and inspect desktop and mobile public routes
+        run: node scripts/audit-live-production.mjs
+      - name: Run Lighthouse desktop and mobile
+        if: always()
+        run: |
+          mkdir -p reports/live-audit
+          export CHROME_PATH=$(node -e 'console.log(require("playwright").chromium.executablePath())')
+          for route in home projects; do
+            url="https://idjoshportfolio.vercel.app/"
+            if [ "$route" = projects ]; then url="${url}projects.html"; fi
+            npx lighthouse "$url" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="reports/live-audit/${route}-mobile.json"
+            npx lighthouse "$url" --quiet --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output-path="reports/live-audit/${route}-desktop.json"
+          done
+          node --input-type=module -e 'import fs from "node:fs";for(const n of fs.readdirSync("reports/live-audit").filter(x=>x.endsWith(".json")&&x!=="browser-summary.json")){const r=JSON.parse(fs.readFileSync("reports/live-audit/"+n));console.log(n,JSON.stringify({scores:Object.fromEntries(Object.entries(r.categories||{}).map(([k,v])=>[k,Math.round(v.score*100)])),LCP:r.audits?.["largest-contentful-paint"]?.numericValue,CLS:r.audits?.["cumulative-layout-shift"]?.numericValue,TBT:r.audits?.["total-blocking-time"]?.numericValue}))}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-performance-and-screenshots
+          path: reports/live-audit
+          if-no-files-found: warn

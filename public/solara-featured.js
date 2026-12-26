@@ -44,7 +44,7 @@
       a.id='featured-case-'+(i+1);a.dataset.caseId=String(p.id);
       a.setAttribute('aria-label','Read full case study: '+p.title);
       const imageShell=document.createElement('div');imageShell.className='solara-feature-picture';
-      if(p.cover_path){const img=new Image();img.loading=i===0?'eager':'lazy';img.decoding='async';img.alt='';img.src=pathURL(p.cover_path);img.onerror=()=>{img.remove();const fallback=document.createElement('span');fallback.className='solara-image-fallback';fallback.textContent=p.title;imageShell.append(fallback)};imageShell.append(img)}
+      if(p.cover_path){const img=new Image();img.loading=i===0?'eager':'lazy';img.decoding='async';img.alt='';if(window.PortfolioResponsiveMedia)window.PortfolioResponsiveMedia.set(img,pathURL(p.cover_path));else img.src=pathURL(p.cover_path);img.onerror=()=>{img.remove();const fallback=document.createElement('span');fallback.className='solara-image-fallback';fallback.textContent=p.title;imageShell.append(fallback)};imageShell.append(img)}
       else{const placeholder=document.createElement('span');placeholder.className='solara-image-fallback';placeholder.textContent=p.title;imageShell.append(placeholder)}
       const content=document.createElement('div');content.className='solara-feature-content';
       const num=document.createElement('span');num.className='solara-feature-index';num.textContent=pad(i)+' / '+pad(selected.length-1);

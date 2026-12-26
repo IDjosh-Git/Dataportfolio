@@ -76,7 +76,7 @@
    const card=document.createElement('article');card.className='ai-project-card';
    if(project.thumbnail?.startsWith('https://')){
     const image=document.createElement('img');
-    image.src=project.thumbnail;image.alt='';image.loading='lazy';image.decoding='async';
+    image.alt='';image.loading='lazy';image.decoding='async';if(window.PortfolioResponsiveMedia)window.PortfolioResponsiveMedia.set(image,project.thumbnail,{widths:[320,640],sizes:'120px'});else image.src=project.thumbnail;
     image.addEventListener('error',()=>image.remove(),{once:true});card.append(image);
    }
    const details=document.createElement('div');

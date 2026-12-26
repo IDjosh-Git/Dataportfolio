@@ -53,7 +53,8 @@
    container.hidden = true;
   };
   container.append(image);
-  image.src = src;
+  if (!adminPreview && project.cover_path) {const full=create('a','case-original-image','Open full-resolution dashboard ↗');full.href=src;full.target='_blank';full.rel='noopener noreferrer';container.append(full);}
+  if (!adminPreview && window.PortfolioResponsiveMedia) window.PortfolioResponsiveMedia.set(image, src, {widths:[640,960,1440],sizes:'(max-width: 760px) 94vw, 1000px'}); else image.src = src;
  }
  function showDetails(p,projects){
   document.title=p.title+' | Case study · '+(window.PortfolioPageIdentity?.currentName?.()||'Portfolio');
@@ -157,7 +158,7 @@
     links.append(link);
   }
   $('caseEvidence').hidden=!(evidenceNotes||links.childElementCount);
-  const gallery=$('caseMediaGalleryList');gallery.replaceChildren();const previewImages=adminPreview&&Array.isArray(p.preview_gallery_urls)?p.preview_gallery_urls.filter(url=>typeof url==='string'&&url.startsWith('blob:'+location.origin+'/')).slice(0,12):[];for(const url of previewImages){const figure=create('figure'),image=create('img');image.src=url;image.alt='Unsaved PDF page preview';figure.append(image);gallery.append(figure);}const images=previewImages.length?[]:Array.isArray(p.media_gallery)?p.media_gallery.slice(0,24):[];for(const item of images){const path=typeof item==='string'?item:item?.path;if(!path||path.split('/').some(part=>!part||part==='.'||part==='..')||!/^gallery\/[a-zA-Z0-9_./-]+$/.test(path))continue;const figure=create('figure');const image=create('img');image.loading='lazy';image.alt='Project evidence image';image.src=readURL(path);figure.append(image);gallery.append(figure);} $('caseMediaGallery').hidden=!gallery.children.length;
+  const gallery=$('caseMediaGalleryList');gallery.replaceChildren();const previewImages=adminPreview&&Array.isArray(p.preview_gallery_urls)?p.preview_gallery_urls.filter(url=>typeof url==='string'&&url.startsWith('blob:'+location.origin+'/')).slice(0,12):[];for(const url of previewImages){const figure=create('figure'),image=create('img');image.src=url;image.alt='Unsaved PDF page preview';figure.append(image);gallery.append(figure);}const images=previewImages.length?[]:Array.isArray(p.media_gallery)?p.media_gallery.slice(0,24):[];for(const item of images){const path=typeof item==='string'?item:item?.path;if(!path||path.split('/').some(part=>!part||part==='.'||part==='..')||!/^gallery\/[a-zA-Z0-9_./-]+$/.test(path))continue;const figure=create('figure');const image=create('img');image.loading='lazy';image.alt='Project evidence image';const original=readURL(path);if(window.PortfolioResponsiveMedia)window.PortfolioResponsiveMedia.set(image,original,{widths:[640,960,1440],sizes:'(max-width: 760px) 90vw, 900px'});else image.src=original;const full=create('a','case-original-image','Open full-resolution image ↗');full.href=original;full.target='_blank';full.rel='noopener noreferrer';figure.append(image,full);gallery.append(figure);} $('caseMediaGallery').hidden=!gallery.children.length;
   // Sidebar links match the visible sections: no broken anchors to unpublished material.
   caseNavEntries=[];
   for (const link of $('caseSectionNav').querySelectorAll('a[href^="#"]')) {

@@ -77,6 +77,15 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/delivery-release.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "functions": {
@@ -89,5 +98,32 @@
       "maxDuration": 60
     }
   },
-  "installCommand": "npm ci --include=dev"
+  "installCommand": "npm ci --include=dev",
+  "images": {
+    "sizes": [
+      320,
+      640,
+      960,
+      1440
+    ],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "hotysnqorkqbiconjskl.supabase.co",
+        "port": "",
+        "pathname": "^/storage/v1/object/public/portfolio-media/(covers|gallery)/.*\\.(png|jpg|jpeg|webp|avif)$",
+        "search": ""
+      }
+    ],
+    "minimumCacheTTL": 300,
+    "qualities": [
+      85
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "dangerouslyAllowSVG": false,
+    "contentSecurityPolicy": "script-src 'none'; frame-src 'none'; sandbox;",
+    "contentDispositionType": "inline"
+  }
 }
