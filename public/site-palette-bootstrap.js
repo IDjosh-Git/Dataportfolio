@@ -83,6 +83,18 @@
     const mode=resolvedMode(root.dataset.siteMode || root.dataset.theme);
     const palette=resolveTheme(root.dataset.themePreset || root.dataset.palette,{},mode);
     root.dataset.authMode=mode;
+    // Authentication field colours have a single source of truth. Inline important declarations
+    // prevent historical owner-theme and responsive selectors from overriding these tokens.
+    const panel=document.getElementById('authPanel');
+    if(panel){
+      const paint=(selector,values)=>panel.querySelectorAll(selector).forEach(node=>Object.entries(values).forEach(([key,value])=>node.style.setProperty(key,value,'important')));
+      paint('.auth-content',{'background-color':palette.surface,color:palette.surfaceText});
+      paint('.auth-field-wrap,.password-field',{'background-color':palette.surface,'background-image':'none',color:palette.surfaceText,'border-color':palette.surfaceLink});
+      paint('#loginEmail,#loginPassword',{'background-color':'transparent','background-image':'none',color:palette.surfaceText,'-webkit-text-fill-color':palette.surfaceText,opacity:'1',filter:'none','color-scheme':mode});
+      paint('#togglePassword,#requestPasswordReset,.owner-login-note a',{color:palette.surfaceLink,'-webkit-text-fill-color':palette.surfaceLink,opacity:'1'});
+      paint('#ownerSignIn',{'background-color':palette.primary,'background-image':'none',color:palette.onPrimary,'-webkit-text-fill-color':palette.onPrimary});
+      paint('#ownerSignIn span',{color:palette.onPrimary,'-webkit-text-fill-color':palette.onPrimary});
+    }
     for(const [key,value] of Object.entries(palette))root.style.setProperty('--auth-'+key,value);
     const meta=document.querySelector('meta[name="theme-color"]');
     if(meta && (root.classList.contains('owner-admin-page') && !document.getElementById('authPanel')?.classList.contains('hidden') || /reset-password\.html$/.test(location.pathname)))meta.content=palette.bg;
@@ -197,6 +209,7 @@
   const system = window.matchMedia?.('(prefers-color-scheme: light)');
   system?.addEventListener?.('change',()=>{if(root.dataset.siteMode==='system')setMode('system');});
   if(!root.dataset.themePreset)apply(root.dataset.palette || 'orange');
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paintAuthRoles,{once:true});
   const ready = refresh();
   window.PortfolioSitePalette = Object.freeze({ready, hasCachedAppearance, normalize, baseFor, registry, apply, applyMode, refresh, resolveTheme, resolveMode:resolvedMode});
 })();
