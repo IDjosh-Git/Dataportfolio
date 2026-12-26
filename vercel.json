@@ -125,5 +125,10 @@
     "dangerouslyAllowSVG": false,
     "contentSecurityPolicy": "script-src 'none'; frame-src 'none'; sandbox;",
     "contentDispositionType": "inline"
+  },
+  "git": {
+    "deploymentEnabled": {
+      "v74-validation": false
+    }
   }
 }

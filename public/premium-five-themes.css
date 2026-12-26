@@ -3578,3 +3578,7 @@ html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppea
   html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-palette-choice-grid .palette-choice strong { font-size: .75rem !important; }
   html.owner-admin-page[data-palette] body.owner-body :is(#adminPanel,#studioAppearancePortal) #ownerPaletteMenu .studio-palette-choice-grid .palette-choice small { font-size: .62rem !important; }
 }
+
+/* V74: expanded presets use semantic tokens; legacy palette selectors supply structural fallback only. */
+html[data-theme-preset][data-public-colours][data-theme] body:not(.owner-body){--site-bg:var(--resolved-bg)!important;--site-panel:var(--resolved-surface)!important;--site-ink:var(--resolved-surfaceText)!important;--site-accent:var(--resolved-link)!important;--site-on-accent:var(--resolved-onPrimary)!important;--site-copy:var(--resolved-text)!important;--site-muted:var(--resolved-surfaceText)!important;--site-line:color-mix(in srgb,var(--resolved-text) 22%,var(--resolved-bg))!important;--portfolio-action-fill:var(--resolved-primary)!important;--portfolio-action-ink:var(--resolved-onPrimary)!important;--public-accent:var(--resolved-brand)!important}
+html[data-theme-preset][data-public-colours][data-theme] body:not(.owner-body) :is(.editorial-primary-action,.btn-primary,.visitor-submit,.case-action-primary){background:var(--resolved-primary)!important;color:var(--resolved-onPrimary)!important;border-color:var(--resolved-primary)!important}

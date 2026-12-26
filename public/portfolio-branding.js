@@ -3,7 +3,7 @@
   'use strict';
   const MEDIA_BASE = 'https://hotysnqorkqbiconjskl.supabase.co/storage/v1/object/public/portfolio-media/';
   const KEY = 'branding.logoPath';
-  const themeFallback = () => `assets/portfolio-mark-${document.documentElement.dataset.palette || 'orange'}.svg`;
+  const themeFallback = () => `assets/portfolio-mark-${document.documentElement.dataset.themePreset || document.documentElement.dataset.palette || 'orange'}.svg`;
   let activePath = '';
   const CACHE_KEY = 'portfolio.loader.logoPath.v1';
   const validPath = value => typeof value === 'string' && /^branding\/[a-zA-Z0-9._/-]+\.(png|jpe?g|webp)$/i.test(value) && !value.includes('..');

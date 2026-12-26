@@ -7,8 +7,9 @@
   const modeChoices = [...document.querySelectorAll('[data-site-mode-choice]')];
   const modeTrack = document.querySelector('#adminPanel .admin-default-modes');
   if (!picker || !slot) return;
-  const allowed = ['orange', 'blue', 'mint', 'galactic', 'monochrome', 'teal'];
-  const labels = {orange:'Signature Orange',blue:'Executive Blue',mint:'Emerald Professional',galactic:'Royal Plum',monochrome:'Classic Black',teal:'Petrol Teal'};
+  const registry = window.PortfolioSitePalette?.registry || [];
+  const allowed = registry.map(item=>item.key);
+  const labels = Object.fromEntries(registry.map(item=>[item.key,item.label]));
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const backdrop = picker.querySelector('[data-palette-backdrop]');
@@ -18,7 +19,7 @@
   const closeButton = document.getElementById('studioAppearanceClose');
   if (!toggle || !menu || !themeSelect) return;
   let busy = false;
-  let publishedPalette = allowed.includes(root.dataset.palette) ? root.dataset.palette : 'orange';
+  let publishedPalette = allowed.includes(root.dataset.themePreset || root.dataset.palette) ? (root.dataset.themePreset || root.dataset.palette) : 'orange';
   let draftPalette = publishedPalette;
   const modeValue = value => ['light','dark','system'].includes(value) ? value : 'dark';
   const systemMode = () => window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -170,14 +171,15 @@
     const {data: row, error: readError} = await client.from('portfolio_profile')
       .select('site_copy,updated_at').eq('id', 'main').single();
     if (readError || !row) throw readError || Error('Website profile not found.');
-    const patch = {...currentCopy(row), 'appearance.mode': mode};
+    const patch = {...currentCopy(row), 'appearance.mode': mode, 'appearance.preset': palette};
+    const storagePalette = window.PortfolioSitePalette.baseFor(palette);
     // Retire legacy overrides on the next explicit theme publication; preserve unrelated settings.
     delete patch['appearance.themes'];
     const now = new Date().toISOString();
     const {data: saved, error: saveError} = await client.from('portfolio_profile')
-      .update({active_palette: palette, site_copy: patch, updated_at: now}).eq('id', 'main')
+      .update({active_palette: storagePalette, site_copy: patch, updated_at: now}).eq('id', 'main')
       .eq('updated_at', row.updated_at).select('active_palette,site_copy,updated_at').single();
-    if (saveError || saved?.active_palette !== palette || currentCopy(saved)['appearance.mode'] !== mode ||
+    if (saveError || saved?.active_palette !== storagePalette || currentCopy(saved)['appearance.preset'] !== palette || currentCopy(saved)['appearance.mode'] !== mode ||
         Object.hasOwn(currentCopy(saved), 'appearance.themes'))
       throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
   }
@@ -239,7 +241,7 @@
   function syncPublished(){
     if (busy) return;
     const hadDraft=dirty();
-    publishedPalette=normalize(root.dataset.palette);
+    publishedPalette=normalize(root.dataset.themePreset || root.dataset.palette);
     publishedMode=modeValue(root.dataset.siteMode);
     if(!hadDraft)resetDraft();else updateDraftUI();
   }
@@ -249,7 +251,7 @@
   paintMode(draftMode);
   updateDraftUI();
   window.PortfolioSitePalette?.ready.then(() => {
-    publishedPalette = normalize(root.dataset.palette);
+    publishedPalette = normalize(root.dataset.themePreset || root.dataset.palette);
     publishedMode = modeValue(root.dataset.siteMode);
     resetDraft();
   });

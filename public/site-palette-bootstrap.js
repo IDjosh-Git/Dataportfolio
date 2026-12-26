@@ -3,7 +3,9 @@
   // The selected palette belongs to the site, not to a visitor's browser.
   // Run in <head>, before the stylesheets can paint the wrong palette.
   const root = document.documentElement;
-  const valid = new Set(['orange','blue','mint','galactic','monochrome','teal']);
+  const registry = Object.freeze([{"key":"orange","label":"Signature Orange","group":"Original","base":"orange"},{"key":"blue","label":"Executive Blue","group":"Original","base":"blue"},{"key":"mint","label":"Emerald Professional","group":"Original","base":"mint"},{"key":"galactic","label":"Royal Plum","group":"Original","base":"galactic"},{"key":"monochrome","label":"Classic Black","group":"Original","base":"monochrome"},{"key":"teal","label":"Petrol Teal","group":"Original","base":"teal"},{"key":"midnight-navy","label":"Midnight Navy","group":"Corporate & executive","base":"blue"},{"key":"slate-professional","label":"Slate Professional","group":"Corporate & executive","base":"monochrome"},{"key":"oxford-burgundy","label":"Oxford Burgundy","group":"Corporate & executive","base":"galactic"},{"key":"graphite-gold","label":"Graphite Gold","group":"Corporate & executive","base":"monochrome"},{"key":"steel-blue","label":"Steel Blue","group":"Corporate & executive","base":"blue"},{"key":"deep-forest","label":"Deep Forest","group":"Corporate & executive","base":"mint"},{"key":"electric-indigo","label":"Electric Indigo","group":"Data & technology","base":"blue"},{"key":"azure-intelligence","label":"Azure Intelligence","group":"Data & technology","base":"blue"},{"key":"digital-violet","label":"Digital Violet","group":"Data & technology","base":"galactic"},{"key":"arctic-cyan","label":"Arctic Cyan","group":"Data & technology","base":"teal"},{"key":"ocean-analytics","label":"Ocean Analytics","group":"Data & technology","base":"teal"},{"key":"carbon-lime","label":"Carbon Lime","group":"Data & technology","base":"mint"},{"key":"champagne-bronze","label":"Champagne Bronze","group":"Premium & editorial","base":"orange"},{"key":"copper-edition","label":"Copper Edition","group":"Premium & editorial","base":"orange"},{"key":"terracotta","label":"Terracotta","group":"Premium & editorial","base":"orange"},{"key":"sage-minimal","label":"Sage Minimal","group":"Premium & editorial","base":"mint"},{"key":"rosewood","label":"Rosewood","group":"Premium & editorial","base":"galactic"},{"key":"sandstone","label":"Sandstone","group":"Premium & editorial","base":"monochrome"}]);
+  const valid = new Set(registry.map(item=>item.key));
+  const baseFor = key => registry.find(item=>item.key===normalize(key))?.base || 'orange';
   const aliases = Object.freeze({wine:'galactic',solara:'mint',agency:'blue',alpine:'blue',midnight:'blue'});
   const normalize = value => valid.has(value) ? value : (aliases[value] || 'orange');
   const appearanceKey = 'idowu-portfolio-published-appearance-v1';
@@ -18,7 +20,25 @@
     mint: { brand:'#52AF89', primary:'#176849', secondary:'#56A989', light:{background:'#F1F8F3',surface:'#FFFFFF',text:'#152F25'}, dark:{background:'#101B17',surface:'#1A2A23',text:'#EAF9F0'} },
     galactic: { brand:'#AC81DF', primary:'#6941A3', secondary:'#A987D4', light:{background:'#F8F4FB',surface:'#FFFFFF',text:'#2B1C3B'}, dark:{background:'#1A1424',surface:'#2A2036',text:'#F7EFFF'} },
     monochrome: { brand:'#858A94', primary:'#424854', secondary:'#838A96', light:{background:'#F4F5F7',surface:'#FFFFFF',text:'#1C2028'}, dark:{background:'#141619',surface:'#21252A',text:'#F4F5F7'} },
-    teal: { brand:'#46B2B8', primary:'#126671', secondary:'#56AEB4', light:{background:'#EEF8F8',surface:'#FFFFFF',text:'#142E33'}, dark:{background:'#101C20',surface:'#1A2A30',text:'#E8F8FA'} }
+    teal: { brand:'#46B2B8', primary:'#126671', secondary:'#56AEB4', light:{background:'#EEF8F8',surface:'#FFFFFF',text:'#142E33'}, dark:{background:'#101C20',surface:'#1A2A30',text:'#E8F8FA'} },
+    'midnight-navy': { brand:'#6B9BD2', primary:'#24456B', secondary:'#5B88BB', light:{background:'#F0F4FA',surface:'#FFFFFF',text:'#0E1726'}, dark:{background:'#0C131F',surface:'#101B2D',text:'#F5F7FA'} },
+    'slate-professional': { brand:'#94A3B8', primary:'#475569', secondary:'#8392A7', light:{background:'#F8FAFC',surface:'#FFFFFF',text:'#1A2332'}, dark:{background:'#131B26',surface:'#1E293B',text:'#F5F7FA'} },
+    'oxford-burgundy': { brand:'#C47A89', primary:'#782D46', secondary:'#B3697A', light:{background:'#FAF3F5',surface:'#FFFFFF',text:'#291820'}, dark:{background:'#1D141B',surface:'#301C26',text:'#F5F7FA'} },
+    'graphite-gold': { brand:'#D4AF37', primary:'#8B6914', secondary:'#C4A02F', light:{background:'#FAF7EE',surface:'#FFFFFF',text:'#1B1C1F'}, dark:{background:'#14161A',surface:'#202124',text:'#F5F7FA'} },
+    'steel-blue': { brand:'#7BA4BB', primary:'#356780', secondary:'#6C97AE', light:{background:'#F2F7FA',surface:'#FFFFFF',text:'#15252D'}, dark:{background:'#111C23',surface:'#192B35',text:'#F5F7FA'} },
+    'deep-forest': { brand:'#77A98B', primary:'#345F46', secondary:'#68997C', light:{background:'#F2F7F1',surface:'#FFFFFF',text:'#142219'}, dark:{background:'#101A17',surface:'#17281D',text:'#F5F7FA'} },
+    'electric-indigo': { brand:'#9295FA', primary:'#5145CD', secondary:'#8483F0', light:{background:'#F3F3FF',surface:'#FFFFFF',text:'#191B37'}, dark:{background:'#131629',surface:'#1D2041',text:'#F5F7FA'} },
+    'azure-intelligence': { brand:'#38BDF8', primary:'#0369A1', secondary:'#2CABE5', light:{background:'#F0F9FF',surface:'#FFFFFF',text:'#0E2232'}, dark:{background:'#0C1A26',surface:'#10283B',text:'#F5F7FA'} },
+    'digital-violet': { brand:'#A78BFA', primary:'#6D28D9', secondary:'#9A75F3', light:{background:'#F5F3FF',surface:'#FFFFFF',text:'#211736'}, dark:{background:'#181329',surface:'#271B40',text:'#F5F7FA'} },
+    'arctic-cyan': { brand:'#67E8F9', primary:'#0E7490', secondary:'#53CEE2', light:{background:'#ECFEFF',surface:'#FFFFFF',text:'#11262D'}, dark:{background:'#0E1D23',surface:'#142D35',text:'#F5F7FA'} },
+    'ocean-analytics': { brand:'#60A5FA', primary:'#155E75', secondary:'#5095DD', light:{background:'#EFF8FC',surface:'#FFFFFF',text:'#0F2532'}, dark:{background:'#0D1C26',surface:'#122B3B',text:'#F5F7FA'} },
+    'carbon-lime': { brand:'#A3E635', primary:'#4D7C0F', secondary:'#90CF2D', light:{background:'#F7FBEF',surface:'#FFFFFF',text:'#1B2116'}, dark:{background:'#141A15',surface:'#20271A',text:'#F5F7FA'} },
+    'champagne-bronze': { brand:'#C6A078', primary:'#926339', secondary:'#BB936A', light:{background:'#FBF6ED',surface:'#FFFFFF',text:'#291F1A'}, dark:{background:'#1D1917',surface:'#30251E',text:'#F5F7FA'} },
+    'copper-edition': { brand:'#D79A75', primary:'#A14E2D', secondary:'#CB8965', light:{background:'#FCF4EF',surface:'#FFFFFF',text:'#291B17'}, dark:{background:'#1D1616',surface:'#30201B',text:'#F5F7FA'} },
+    'terracotta': { brand:'#E19B87', primary:'#A34F3D', secondary:'#D38A77', light:{background:'#FFF5EF',surface:'#FFFFFF',text:'#2D1F1A'}, dark:{background:'#1F1818',surface:'#35241F',text:'#F5F7FA'} },
+    'sage-minimal': { brand:'#A3B59A', primary:'#536D4C', secondary:'#91A589', light:{background:'#F5F7F1',surface:'#FFFFFF',text:'#1F251E'}, dark:{background:'#171C1A',surface:'#242C23',text:'#F5F7FA'} },
+    'rosewood': { brand:'#C995A7', primary:'#874B66', secondary:'#BA8599', light:{background:'#FAF2F6',surface:'#FFFFFF',text:'#2D1E27'}, dark:{background:'#1F1720',surface:'#35232E',text:'#F5F7FA'} },
+    'sandstone': { brand:'#C4B39A', primary:'#78654B', secondary:'#B3A289', light:{background:'#F9F6F0',surface:'#FFFFFF',text:'#29251F'}, dark:{background:'#1D1C1A',surface:'#302B24',text:'#F5F7FA'} }
   });
 
   function resolvePalette(values, brand, mode) {
@@ -55,12 +75,20 @@
     mode=resolvedMode(mode);
     const paletteKey=normalize(key);
     const preset=presets[paletteKey];
-    const resolved=resolvePalette({...preset,primary:paletteKey==='teal'&&mode==='dark'?'#69D4D3':preset.primary},preset.brand,mode);
+    const resolved=resolvePalette({...preset,primary:mode==='dark'?(paletteKey==='teal'?'#69D4D3':baseFor(paletteKey)!==paletteKey?preset.brand:preset.primary):preset.primary},preset.brand,mode);
     return {...resolved,requestedText:preset[mode].text};
   }
 
+  function paintAuthRoles(){
+    const mode=resolvedMode(root.dataset.siteMode || root.dataset.theme);
+    const palette=resolveTheme(root.dataset.themePreset || root.dataset.palette,{},mode);
+    root.dataset.authMode=mode;
+    for(const [key,value] of Object.entries(palette))root.style.setProperty('--auth-'+key,value);
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta && (root.classList.contains('owner-admin-page') && !document.getElementById('authPanel')?.classList.contains('hidden') || /reset-password\.html$/.test(location.pathname)))meta.content=palette.bg;
+  }
   function paintRoles(mode) {
-    const key = normalize(root.dataset.palette);
+    const key = normalize(root.dataset.themePreset || root.dataset.palette);
     const { requestedText, ...palette } = resolveTheme(key, {}, mode);
     for(const [key,value] of Object.entries(palette)) root.style.setProperty('--resolved-'+key,value);
     return palette;
@@ -68,13 +96,15 @@
 
   function apply(palette) {
     palette = normalize(palette);
-    root.dataset.palette = palette;
+    root.dataset.themePreset = palette;
+    root.dataset.palette = baseFor(palette);
     root.removeAttribute('data-custom-accent');
     root.setAttribute('data-public-colours','');
     const mode = root.dataset.theme === 'light' ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
     const resolved = paintRoles(mode);
     if (meta) meta.content = resolved.bg;
+    paintAuthRoles();
     const icon = document.getElementById('themeFavicon');
     if (icon && icon.dataset.customLogo !== "true") icon.href = `assets/portfolio-mark-${palette}.svg`;
     window.dispatchEvent(new CustomEvent('portfolio-palette-change', { detail: { palette } }));
@@ -86,7 +116,7 @@
   function applyMode(mode, force = false) {
     if (!setMode(mode, force)) return false;
     try {
-      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode}));
+      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.themePreset || root.dataset.palette, mode}));
     } catch (_) {}
     return true;
   }
@@ -100,7 +130,7 @@
       root.dataset.theme = resolvedMode(mode);
       root.style.colorScheme = resolvedMode(mode);
     }
-    apply(root.dataset.palette);
+    apply(root.dataset.themePreset || root.dataset.palette);
     window.dispatchEvent(new CustomEvent('portfolio-site-mode-change', { detail: { mode, force } }));
     return true;
   }
@@ -119,7 +149,7 @@
       const saved = rows?.[0];
       if (saved) {
         const copy = saved.site_copy && typeof saved.site_copy==='object' && !Array.isArray(saved.site_copy) ? saved.site_copy : {};
-        apply(saved.active_palette);
+        apply(valid.has(copy['appearance.preset']) ? copy['appearance.preset'] : saved.active_palette);
         window.PortfolioBranding?.apply(saved);
         applyMode(modes.has(copy['appearance.mode']) ? copy['appearance.mode'] : 'dark');
       }
@@ -142,7 +172,8 @@
   try {
     const saved = JSON.parse(localStorage.getItem(appearanceKey));
     if (valid.has(saved?.palette) && modes.has(saved?.mode)) {
-      root.dataset.palette = saved.palette;
+      root.dataset.themePreset = saved.palette;
+      root.dataset.palette = baseFor(saved.palette);
       setMode(saved.mode);
       hasCachedAppearance = true;
       // The verified appearance is sufficient for first paint; refresh in the background.
@@ -158,12 +189,14 @@
       const meta=document.querySelector('meta[name="theme-color"]');
       if (meta && valid.has(root.dataset.palette)) {
         meta.content=resolved.bg;
+        paintAuthRoles();
       }
     })
       .observe(root,{attributes:true,attributeFilter:['data-theme']});
   }
   const system = window.matchMedia?.('(prefers-color-scheme: light)');
   system?.addEventListener?.('change',()=>{if(root.dataset.siteMode==='system')setMode('system');});
+  if(!root.dataset.themePreset)apply(root.dataset.palette || 'orange');
   const ready = refresh();
-  window.PortfolioSitePalette = Object.freeze({ready, hasCachedAppearance, normalize, apply, applyMode, refresh, resolveTheme});
+  window.PortfolioSitePalette = Object.freeze({ready, hasCachedAppearance, normalize, baseFor, registry, apply, applyMode, refresh, resolveTheme, resolveMode:resolvedMode});
 })();

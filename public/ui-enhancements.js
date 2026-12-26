@@ -29,12 +29,12 @@
   }
 
   function updateMetaColor() {
-    const palette = normalizedPalette(root.dataset.palette);
+    const palette = normalizedPalette(root.dataset.themePreset || root.dataset.palette);
     const theme = root.dataset.theme === 'light' ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
       const source = window.PortfolioSitePalette;
-      meta.content = source?.resolveTheme(palette, {}, theme).bg || metaByPalette[palette][theme];
+      meta.content = source?.resolveTheme(palette, {}, theme).bg || (metaByPalette[palette]||metaByPalette.orange)[theme];
     }
 
     // Keep the browser-tab mark in the same palette as the visible website logo.
@@ -88,7 +88,7 @@
   });
 
   window.addEventListener('portfolio-palette-change', (event) => {
-    root.dataset.palette = normalizedPalette(event.detail?.palette);
+    root.dataset.palette = window.PortfolioSitePalette?.baseFor(event.detail?.palette) || normalizedPalette(event.detail?.palette);
     updateMetaColor();
   });
 
