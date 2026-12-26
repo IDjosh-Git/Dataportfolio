@@ -15,7 +15,7 @@ test('four original header controls and action bindings remain available',()=>{
   assert.match(html,/data-palette-toggle/);
   for(const name of ['admin-toolbar-icon--sun','admin-toolbar-icon--moon']) assert.ok(html.includes(name),name);
   for(const name of ['admin-toolbar-icon','admin-view-site','admin-sign-out']) assert.ok(html.includes(name),name);
-  assert.match(html,/class="palette-toggle-label sr-only">Theme Studio/);
+  assert.match(html,/class="palette-toggle-label sr-only">Website Appearance/);
   assert.match(html,/aria-label="View public site"/);
   assert.match(html,/aria-label="Sign out of Portfolio Studio"/);
   assert.match(mode,/button\.dataset\.mode = mode/);

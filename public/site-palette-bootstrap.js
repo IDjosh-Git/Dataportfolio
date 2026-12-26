@@ -10,7 +10,8 @@
   const profileEndpoint = 'https://hotysnqorkqbiconjskl.supabase.co/rest/v1/portfolio_profile';
   const endpoint = `${profileEndpoint}?select=active_palette,site_copy&id=eq.main`;
   const publishableKey = 'sb_publishable_T_xSbZxYjmx-EA5ItbQ1VA_GhlURXmP';
-  const modes = new Set(['light', 'dark']);
+  const modes = new Set(['light', 'dark', 'system']);
+  const resolvedMode = mode => mode === 'system' ? (window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : mode === 'light' ? 'light' : 'dark';
   const presets = Object.freeze({
     orange: { brand:'#EA713E', primary:'#AE401E', secondary:'#D88256', light:{background:'#FBF7F3',surface:'#FFFFFF',text:'#2A1B17'}, dark:{background:'#171110',surface:'#251B18',text:'#FFF1EA'} },
     blue: { brand:'#6596EC', primary:'#2957AE', secondary:'#739CE3', light:{background:'#F3F7FD',surface:'#FFFFFF',text:'#142745'}, dark:{background:'#101827',surface:'#1A273C',text:'#EDF4FF'} },
@@ -19,61 +20,6 @@
     monochrome: { brand:'#858A94', primary:'#424854', secondary:'#838A96', light:{background:'#F4F5F7',surface:'#FFFFFF',text:'#1C2028'}, dark:{background:'#141619',surface:'#21252A',text:'#F4F5F7'} },
     teal: { brand:'#46B2B8', primary:'#126671', secondary:'#56AEB4', light:{background:'#EEF8F8',surface:'#FFFFFF',text:'#142E33'}, dark:{background:'#101C20',surface:'#1A2A30',text:'#E8F8FA'} }
   });
-
-  let accent = '';
-  let colours = {};
-  let themeColours = {};
-  const hex = value => typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value);
-  function setThemeColours(input) {
-    themeColours = Object.fromEntries([...valid].flatMap(key => {
-      const values = Object.fromEntries(['brand','primary','secondary','background','surface','text']
-        .filter(role=>hex(input?.[key]?.[role])).map(role=>[role,input[key][role].toUpperCase()]));
-      for (const mode of modes) {
-        const overrides = Object.fromEntries(['background','surface','text']
-          .filter(role => hex(input?.[key]?.[mode]?.[role]))
-          .map(role => [role,input[key][mode][role].toUpperCase()]));
-        if (Object.keys(overrides).length) values[mode] = overrides;
-      }
-      return Object.keys(values).length ? [[key,values]] : [];
-    }));
-  }
-  function setAccent(value) {
-    accent = typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value.toUpperCase() : '';
-    root.toggleAttribute('data-custom-accent', Boolean(accent));
-    if (!accent) return;
-    const rgb = accent.slice(1).match(/../g).map(channel => parseInt(channel,16));
-    const luminance = channels => channels.reduce((sum,channel,i) => {
-      const v = channel / 255;
-      return sum + [.2126,.7152,.0722][i] * (v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
-    },0);
-    function readable(surface, end) {
-      for(let step=0;step<=100;step++){
-        const color=rgb.map(channel=>Math.round(channel+(end-channel)*step/100));
-        const light=luminance(color);
-        if ((Math.max(light,surface)+.05)/(Math.min(light,surface)+.05)>=4.5) {
-          return '#'+color.map(channel=>channel.toString(16).padStart(2,'0')).join('');
-        }
-      }
-      return end===0?'#000000':'#ffffff';
-    }
-    root.style.setProperty('--custom-brand',accent);
-    root.style.setProperty('--custom-light',readable(.84,0));
-    root.style.setProperty('--custom-dark',readable(.045,255));
-    root.style.setProperty('--custom-on-brand',luminance(rgb)>.179?'#000000':'#ffffff');
-  }
-
-  function setColours(value) {
-    const keys = ['primary','secondary','background','surface','text'];
-    colours = {};
-    for (const key of keys) {
-      const valid = typeof value?.[key] === 'string' && /^#[0-9a-f]{6}$/i.test(value[key]);
-      if (valid) colours[key] = value[key].toUpperCase();
-      const property = '--palette-' + key;
-      if (valid) root.style.setProperty(property, colours[key]);
-      else root.style.removeProperty(property);
-    }
-    root.toggleAttribute('data-public-colours', Boolean(accent || Object.keys(colours).length));
-  }
 
   function resolvePalette(values, brand, mode) {
     const light = mode === 'light';
@@ -105,26 +51,17 @@
       surfaceLink:contrast(primary,surface)>=4.5?primary:ink(surface)
     };
   }
-  function resolveTheme(key, values = {}, mode = 'dark') {
-    const paletteKey = normalize(key);
-    const preset = presets[paletteKey];
-    const modeValues = { ...preset[mode] };
-    // Legacy overrides were shared across both modes.
-    for (const role of ['background', 'surface', 'text']) {
-      if (values[role]) delete modeValues[role];
-    }
-    const resolved = resolvePalette({
-      ...preset,
-      ...values,
-      primary: values.primary || values.brand || (paletteKey === 'teal' && mode === 'dark' ? '#69D4D3' : preset.primary),
-      [mode]: { ...modeValues, ...values[mode] }
-    }, values.brand || preset.brand, mode);
-    return { ...resolved, requestedText: values[mode]?.text || values.text || preset[mode].text };
+  function resolveTheme(key, _ignored = {}, mode = 'dark') {
+    mode=resolvedMode(mode);
+    const paletteKey=normalize(key);
+    const preset=presets[paletteKey];
+    const resolved=resolvePalette({...preset,primary:paletteKey==='teal'&&mode==='dark'?'#69D4D3':preset.primary},preset.brand,mode);
+    return {...resolved,requestedText:preset[mode].text};
   }
 
   function paintRoles(mode) {
     const key = normalize(root.dataset.palette);
-    const { requestedText, ...palette } = resolveTheme(key, themeColours[key], mode);
+    const { requestedText, ...palette } = resolveTheme(key, {}, mode);
     for(const [key,value] of Object.entries(palette)) root.style.setProperty('--resolved-'+key,value);
     return palette;
   }
@@ -132,8 +69,7 @@
   function apply(palette) {
     palette = normalize(palette);
     root.dataset.palette = palette;
-    setAccent(themeColours[palette]?.brand);
-    setColours(themeColours[palette]);
+    root.removeAttribute('data-custom-accent');
     root.setAttribute('data-public-colours','');
     const mode = root.dataset.theme === 'light' ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -150,7 +86,7 @@
   function applyMode(mode, force = false) {
     if (!setMode(mode, force)) return false;
     try {
-      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode, ...(Object.keys(themeColours).length ? {themeColours} : {})}));
+      localStorage.setItem(appearanceKey, JSON.stringify({palette:root.dataset.palette, mode}));
     } catch (_) {}
     return true;
   }
@@ -160,9 +96,9 @@
     root.dataset.siteMode = mode;
     let personal = null;
     try { personal = localStorage.getItem('idowu-portfolio-theme'); } catch (_) {}
-    if (force || !modes.has(personal)) {
-      root.dataset.theme = mode;
-      root.style.colorScheme = mode;
+    if (force || !['light','dark'].includes(personal)) {
+      root.dataset.theme = resolvedMode(mode);
+      root.style.colorScheme = resolvedMode(mode);
     }
     apply(root.dataset.palette);
     window.dispatchEvent(new CustomEvent('portfolio-site-mode-change', { detail: { mode, force } }));
@@ -183,7 +119,6 @@
       const saved = rows?.[0];
       if (saved) {
         const copy = saved.site_copy && typeof saved.site_copy==='object' && !Array.isArray(saved.site_copy) ? saved.site_copy : {};
-        setThemeColours(copy['appearance.themes']);
         apply(saved.active_palette);
         window.PortfolioBranding?.apply(saved);
         applyMode(modes.has(copy['appearance.mode']) ? copy['appearance.mode'] : 'dark');
@@ -208,7 +143,6 @@
     const saved = JSON.parse(localStorage.getItem(appearanceKey));
     if (valid.has(saved?.palette) && modes.has(saved?.mode)) {
       root.dataset.palette = saved.palette;
-      setThemeColours(saved.themeColours);
       setMode(saved.mode);
       hasCachedAppearance = true;
       // The verified appearance is sufficient for first paint; refresh in the background.
@@ -228,6 +162,8 @@
     })
       .observe(root,{attributes:true,attributeFilter:['data-theme']});
   }
+  const system = window.matchMedia?.('(prefers-color-scheme: light)');
+  system?.addEventListener?.('change',()=>{if(root.dataset.siteMode==='system')setMode('system');});
   const ready = refresh();
-  window.PortfolioSitePalette = Object.freeze({ready, hasCachedAppearance, normalize, apply, applyMode, refresh, setAccent, getAccent:()=>accent, setColours, getColours:()=>({...colours}), resolvePalette, resolveTheme, setThemeColours, getThemeColours:()=>JSON.parse(JSON.stringify(themeColours))});
+  window.PortfolioSitePalette = Object.freeze({ready, hasCachedAppearance, normalize, apply, applyMode, refresh, resolveTheme});
 })();

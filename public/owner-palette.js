@@ -9,159 +9,52 @@
   if (!picker || !slot) return;
   const allowed = ['orange', 'blue', 'mint', 'galactic', 'monochrome', 'teal'];
   const labels = {orange:'Signature Orange',blue:'Executive Blue',mint:'Emerald Professional',galactic:'Royal Plum',monochrome:'Classic Black',teal:'Petrol Teal'};
-  const darkMeta = Object.fromEntries(allowed.map(key => [key, '#0D0D0F']));
-  const lightMeta = Object.fromEntries(allowed.map(key => [key, '#FFFFFF']));
   const toggle = picker.querySelector('[data-palette-toggle]');
   const menu = picker.querySelector('[data-palette-menu]');
   const backdrop = picker.querySelector('[data-palette-backdrop]');
-  const choices = [...picker.querySelectorAll('[data-palette-choice]')];
+  const themeSelect = document.getElementById('studioThemeSelect');
+  const previewModes = [...menu.querySelectorAll('[data-preview-mode-choice]')];
+  const previewDevices = [...menu.querySelectorAll('[data-preview-device-choice]')];
   const closeButton = document.getElementById('studioAppearanceClose');
-  if (!toggle || !menu || !choices.length) return;
+  if (!toggle || !menu || !themeSelect) return;
   let busy = false;
   let publishedPalette = allowed.includes(root.dataset.palette) ? root.dataset.palette : 'orange';
   let draftPalette = publishedPalette;
-  let draftMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
+  const modeValue = value => ['light','dark','system'].includes(value) ? value : 'dark';
+  const systemMode = () => window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  let publishedMode = modeValue(root.dataset.siteMode);
+  let draftMode = publishedMode;
+  let previewMode = draftMode === 'system' ? systemMode() : draftMode;
+  let previewDevice = 'desktop';
   const applyButton = document.getElementById('studioApplyTheme');
   const resetButton = document.getElementById('studioResetDraft');
   const draftStatus = document.getElementById('studioDraftStatus');
   const previewFrame = document.querySelector('.v55-theme-preview');
-  const accents = {orange:'#FF6600',blue:'#173B70',mint:'#176B56',galactic:'#7545A0',monochrome:'#777777',teal:'#46B2B8'};
-  const colourInputs = [...menu.querySelectorAll('[data-theme-colour]')];
-  const restore = document.getElementById('studioRestoreTheme');
-  let publishedThemes = window.PortfolioSitePalette?.getThemeColours() || {};
-  let draftThemes = structuredClone(publishedThemes);
-  const modeRoles=new Set(['background','surface','text']);
-  const rolePicker = menu.querySelector('#studioRolePicker');
-  const pickerTitle = menu.querySelector('#studioRolePickerTitle');
-  const hexInput = menu.querySelector('#studioColourHex');
-  const hexHint = menu.querySelector('#studioColourHexHint');
-  const swatches = [...rolePicker.querySelectorAll('[data-studio-swatch]')];
-  const triggers = new Map([...menu.querySelectorAll('[data-edit-colour]')].map(button => [button.dataset.editColour, button]));
-  let activeColour = null;
-
-  function syncSwatches() {
-    const selected = activeColour?.value.toUpperCase() || '';
-    if (document.activeElement !== hexInput) hexInput.value = selected;
-    hexInput.disabled = busy;
-    for (const swatch of swatches) {
-      swatch.disabled = busy;
-      swatch.setAttribute('aria-pressed', String(swatch.dataset.studioSwatch === selected));
-    }
-  }
-  function closeRolePicker(restoreFocus = false) {
-    if (!activeColour) return;
-    const button = triggers.get(activeColour.dataset.themeColour);
-    button.setAttribute('aria-expanded', 'false');
-    rolePicker.hidden = true;
-    activeColour = null;
-    if (restoreFocus) button.focus({preventScroll:true});
-  }
-  for (const input of colourInputs) {
-    const button = triggers.get(input.dataset.themeColour);
-    button.addEventListener('click', () => {
-      if (activeColour === input) { closeRolePicker(); return; }
-      closeRolePicker();
-      activeColour = input;
-      button.closest('.studio-role-row').after(rolePicker);
-      pickerTitle.textContent = button.getAttribute('aria-label');
-      hexInput.value = input.value.toUpperCase();
-      hexInput.removeAttribute('aria-invalid');
-      hexHint.hidden = true;
-      rolePicker.hidden = false;
-      button.setAttribute('aria-expanded', 'true');
-      syncSwatches();
-      rolePicker.querySelector('button').focus({preventScroll:true});
-    });
-  }
-  function applyColour(value) {
-    if (!activeColour || busy) return;
-    activeColour.value = value;
-    activeColour.dispatchEvent(new Event('input', { bubbles: true }));
-  }
-  for (const swatch of swatches) {
-    swatch.addEventListener('click', () => {
-      applyColour(swatch.dataset.studioSwatch);
-      hexInput.value = swatch.dataset.studioSwatch;
-      hexInput.removeAttribute('aria-invalid');
-      hexHint.hidden = true;
-    });
-  }
-  hexInput.addEventListener('input', () => {
-    const digits = hexInput.value.trim().replace(/^#/, '');
-    const valid = /^[0-9a-f]{6}$/i.test(digits);
-    hexInput.setAttribute('aria-invalid', String(!valid));
-    hexHint.hidden = valid;
-    if (valid) applyColour('#' + digits);
-  });
-  rolePicker.querySelector('#studioRolePickerDone').addEventListener('click', () => closeRolePicker(true));
-  rolePicker.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      event.stopPropagation();
-      closeRolePicker(true);
-    }
-  });
-  let previewFrameRequest = 0;
-  function scheduleDraftUI() {
-    if (!previewFrameRequest) previewFrameRequest = requestAnimationFrame(updateDraftUI);
-  }
-  const customized = () => JSON.stringify(draftThemes) !== JSON.stringify(publishedThemes);
-  for (const input of colourInputs) {
-    input.addEventListener('input', () => {
-      if (busy) return;
-      const role=input.dataset.themeColour;
-      const theme=(draftThemes[draftPalette] ||= {});
-      const target=modeRoles.has(role)?(theme[draftMode] ||= {}):theme;
-      target[role]=input.value.toUpperCase();
-      scheduleDraftUI();
-    });
-  }
-  restore?.addEventListener('click', () => {
-    if (busy) return;
-    delete draftThemes[draftPalette];
-    updateDraftUI();
-  });
+  const dirty = () => draftPalette !== publishedPalette || draftMode !== publishedMode;
   function updateDraftUI() {
-    if (previewFrameRequest) cancelAnimationFrame(previewFrameRequest);
-    previewFrameRequest = 0;
-    const values = draftThemes[draftPalette] || {};
-    const brand = values.brand || accents[draftPalette];
-    const palette = window.PortfolioSitePalette?.resolveTheme(draftPalette,values,draftMode);
+    const palette = window.PortfolioSitePalette?.resolveTheme(draftPalette, {}, previewMode);
     if (palette) {
-      const defaults = {...palette,background:palette.bg};
-      for (const input of colourInputs) {
-        const role = input.dataset.themeColour;
-        input.value = (modeRoles.has(role) ? values[draftMode]?.[role] : values[role]) || defaults[role];
-        const button = triggers.get(role);
-        button.querySelector('.studio-colour-value').textContent = input.value.toUpperCase();
-        button.style.setProperty('--studio-role-value', input.value);
-        button.disabled = busy;
-        input.disabled = busy;
-      }
-      syncSwatches();
-      if (restore) restore.disabled = busy || !Object.keys(values).length;
       const paint = (selector,properties) => {
         const node=previewFrame?.querySelector(selector);
         if(node) for(const [key,value] of Object.entries(properties)) node.style.setProperty(key,value,'important');
       };
       paint('.v55-preview-frame',{background:palette.bg,color:palette.text});
-      paint('.v55-preview-nav',{'border-color':palette.secondary,color:palette.link,'box-shadow':'inset 0 -2px '+brand});
+      paint('.v55-preview-nav',{'border-color':palette.secondary,color:palette.link,'box-shadow':'inset 0 -2px '+palette.brand});
       paint('.v55-preview-content',{background:palette.surface,color:palette.surfaceText});
       paint('.v55-preview-cta',{background:palette.primary,color:palette.onPrimary,'border-color':palette.primary});
+      for(const [key,value] of Object.entries({surface:palette.surface,text:palette.surfaceText,link:palette.surfaceLink,border:palette.secondary}))previewFrame.style.setProperty('--studio-preview-'+key,value);
+      const swatches=document.getElementById('studioPresetSwatches');
+      swatches.replaceChildren(...['brand','primary','secondary','bg','surface','text'].map(role=>{
+        const span=document.createElement('span');span.style.background=palette[role];span.title=role+' '+palette[role];span.setAttribute('aria-label',span.title);return span;
+      }));
     }
-    const dirty = draftPalette !== publishedPalette || draftMode !== publishedMode || customized();
-    if (applyButton) { applyButton.disabled = busy || !dirty; applyButton.textContent = busy ? 'Publishing…' : 'Apply Theme'; }
-    if (resetButton) resetButton.disabled = busy || !dirty;
-    if (draftStatus) draftStatus.textContent = busy ? 'Publishing website theme…' : dirty ? 'Unsaved preview · not published' : 'Current published theme';
-    if (previewFrame) {
-      previewFrame.style.setProperty('--v5837-preview-accent', accents[draftPalette]);
-      previewFrame.dataset.previewMode = draftMode;
-      previewFrame.dataset.previewPalette = draftPalette;
-    }
+    for(const button of previewModes)button.setAttribute('aria-pressed',String(button.dataset.previewModeChoice===previewMode));
+    for(const button of previewDevices)button.setAttribute('aria-pressed',String(button.dataset.previewDeviceChoice===previewDevice));
+    if (applyButton) { applyButton.disabled = busy || !dirty(); applyButton.textContent = busy ? 'Publishing…' : 'Publish Theme'; }
+    if (resetButton) resetButton.disabled = busy || !dirty();
+    if (draftStatus) { draftStatus.textContent = busy ? 'Publishing website theme…' : dirty() ? 'Unsaved preview · not published' : 'Current published theme'; draftStatus.dataset.error='false'; }
+    if (previewFrame) {previewFrame.dataset.previewMode=previewMode;previewFrame.dataset.previewPalette=draftPalette;previewFrame.dataset.previewDevice=previewDevice;}
   }
-  let publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
-  let requestedMode = publishedMode;
-  let modeSaving = false;
-  let modeTouched = false;
   const normalize = value => ({wine:'galactic',solara:'mint',agency:'blue',alpine:'blue',midnight:'blue'}[value] || (allowed.includes(value) ? value : 'orange'));
   const currentCopy = row => row?.site_copy && typeof row.site_copy === 'object' && !Array.isArray(row.site_copy) ? row.site_copy : {};
 
@@ -173,11 +66,7 @@
   }
   function paintPalette(value) {
     const palette = normalize(value);
-    choices.forEach(choice => {
-      const active = choice.dataset.paletteChoice === palette;
-      choice.dataset.active = String(active);
-      choice.setAttribute('aria-checked', String(active));
-    });
+    themeSelect.value = palette;
     const label = toggle.querySelector('[data-palette-current]');
     if (label) label.textContent = labels[palette];
     const previewName = document.getElementById("v55PreviewPalette");
@@ -188,9 +77,8 @@
 
   }
   function paintMode(value) {
-    const mode = value === 'light' || value === 'dark' ? value : (root.dataset.siteMode === 'light' ? 'light' : 'dark');
+    const mode = modeValue(value);
     if (modeTrack) modeTrack.dataset.mode = mode;
-    menu.querySelector('#studioModeColourLegend').textContent = mode === 'light' ? 'Light mode colours' : 'Dark mode colours';
     modeChoices.forEach(button => {
       const selected = button.dataset.siteModeChoice === mode;
       button.dataset.active = String(selected);
@@ -211,7 +99,6 @@
     sheetHost.style.setProperty('--studio-sheet-bottom-offset', `${offset}px`);
   }
   function close() {
-    closeRolePicker();
     menu.hidden = true;
     if (backdrop) backdrop.hidden = true;
     document.body.classList.remove('admin-palette-open');
@@ -238,11 +125,11 @@
     menu.setAttribute('aria-modal', String(mobile));
     toggle.setAttribute('aria-expanded', 'true');
     updateMobileViewport();
-    (mobile ? closeButton : choices.find(choice => choice.dataset.active === 'true'))?.focus({preventScroll:true});
+    (mobile ? closeButton : themeSelect)?.focus({preventScroll:true});
   }
   function disable(disabled) {
     busy = disabled;
-    for (const btn of [toggle, ...choices]) btn.disabled = disabled;
+    for (const btn of [toggle, themeSelect, ...modeChoices, ...previewModes, ...previewDevices]) btn.disabled = disabled;
     toggle.setAttribute('aria-busy', String(disabled));
     if (modeTrack) modeTrack.setAttribute('aria-busy', String(disabled));
     updateDraftUI();
@@ -259,24 +146,22 @@
   }
   function stagePalette(palette) {
     if (busy || !allowed.includes(palette)) return;
-    closeRolePicker();
     draftPalette = palette;
     paintPalette(draftPalette);
     updateDraftUI();
   }
   function stageMode(mode) {
-    if (busy || !['dark', 'light'].includes(mode)) return;
-    closeRolePicker();
+    if (busy || !['dark', 'light', 'system'].includes(mode)) return;
     draftMode = mode;
+    previewMode = mode === 'system' ? systemMode() : mode;
     paintMode(mode);
     updateDraftUI();
   }
   function resetDraft() {
     if (busy) return;
-    closeRolePicker();
     draftPalette = publishedPalette;
-    draftThemes = structuredClone(publishedThemes);
     draftMode = publishedMode;
+    previewMode = draftMode === 'system' ? systemMode() : draftMode;
     paintPalette(draftPalette);
     paintMode(draftMode);
     updateDraftUI();
@@ -285,17 +170,19 @@
     const {data: row, error: readError} = await client.from('portfolio_profile')
       .select('site_copy,updated_at').eq('id', 'main').single();
     if (readError || !row) throw readError || Error('Website profile not found.');
-    const patch = {...currentCopy(row), 'appearance.mode': mode, 'appearance.themes': structuredClone(draftThemes)};
+    const patch = {...currentCopy(row), 'appearance.mode': mode};
+    // Retire legacy overrides on the next explicit theme publication; preserve unrelated settings.
+    delete patch['appearance.themes'];
     const now = new Date().toISOString();
     const {data: saved, error: saveError} = await client.from('portfolio_profile')
       .update({active_palette: palette, site_copy: patch, updated_at: now}).eq('id', 'main')
       .eq('updated_at', row.updated_at).select('active_palette,site_copy,updated_at').single();
     if (saveError || saved?.active_palette !== palette || currentCopy(saved)['appearance.mode'] !== mode ||
-        Object.entries(draftThemes).some(([theme,values])=>Object.entries(values).some(([role,value])=>JSON.stringify(currentCopy(saved)['appearance.themes']?.[theme]?.[role], value && typeof value==='object' ? Object.keys(value).sort() : undefined) !== JSON.stringify(value, value && typeof value==='object' ? Object.keys(value).sort() : undefined))))
+        Object.hasOwn(currentCopy(saved), 'appearance.themes'))
       throw saveError || Error('Website settings changed in another tab. Reload, then try again.');
   }
   async function applyDraft() {
-    if (busy || (draftPalette === publishedPalette && draftMode === publishedMode && !customized())) return;
+    if (busy || !dirty()) return;
     disable(true);
     let feedback;
     let failed = false;
@@ -305,9 +192,7 @@
       await persistAppearance(nextPalette, nextMode, client);
       publishedPalette = nextPalette;
       publishedMode = nextMode;
-      publishedThemes = structuredClone(draftThemes);
       paintPalette(draftPalette);
-      window.PortfolioSitePalette?.setThemeColours(publishedThemes);
       window.PortfolioSitePalette?.apply(publishedPalette);
       window.PortfolioSitePalette?.applyMode(publishedMode);
       root.dataset.siteMode = publishedMode;
@@ -336,10 +221,9 @@
     if (e.shiftKey && document.activeElement === first) {e.preventDefault();last.focus();}
     else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}
   });
-  choices.forEach(choice => choice.addEventListener('click', () => {
-    const palette = choice.dataset.paletteChoice;
-    stagePalette(palette);
-  }));
+  themeSelect.addEventListener('change', () => { const palette=themeSelect.value; stagePalette(palette); });
+  previewModes.forEach(button=>button.addEventListener('click',()=>{previewMode=button.dataset.previewModeChoice;updateDraftUI();}));
+  previewDevices.forEach(button=>button.addEventListener('click',()=>{previewDevice=button.dataset.previewDeviceChoice;updateDraftUI();}));
   modeChoices.forEach(button => button.addEventListener('click', () => stageMode(button.dataset.siteModeChoice)));
   applyButton?.addEventListener('click', () => void applyDraft());
   resetButton?.addEventListener('click', resetDraft);
@@ -349,21 +233,24 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !menu.hidden) { close(); toggle.focus({preventScroll:true}); }
-    if (['ArrowDown', 'ArrowUp'].includes(e.key) && choices.includes(document.activeElement)) {
-      e.preventDefault(); const i = choices.indexOf(document.activeElement);
-      choices[(i + (e.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length].focus();
-    }
     if (e.key === 'ArrowDown' && document.activeElement === toggle) { e.preventDefault(); open(); }
   });
-  window.addEventListener('portfolio-palette-change', e => { publishedPalette = normalize(e.detail?.palette); publishedThemes = window.PortfolioSitePalette?.getThemeColours() || {}; if (!busy) resetDraft(); });
-  window.addEventListener('portfolio-site-mode-change', () => { if (!busy) { publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark'; resetDraft(); } });
-  window.addEventListener('owner-theme-updated', () => { publishedPalette = normalize(root.dataset.palette); resetDraft(); });
+  // Ignore unrelated theme events while a draft is being edited.
+  function syncPublished(){
+    if (busy) return;
+    const hadDraft=dirty();
+    publishedPalette=normalize(root.dataset.palette);
+    publishedMode=modeValue(root.dataset.siteMode);
+    if(!hadDraft)resetDraft();else updateDraftUI();
+  }
+  window.addEventListener('portfolio-palette-change', syncPublished);
+  window.addEventListener('portfolio-site-mode-change', syncPublished);
   paintPalette(draftPalette);
   paintMode(draftMode);
   updateDraftUI();
   window.PortfolioSitePalette?.ready.then(() => {
     publishedPalette = normalize(root.dataset.palette);
-    publishedMode = root.dataset.siteMode === 'light' ? 'light' : 'dark';
+    publishedMode = modeValue(root.dataset.siteMode);
     resetDraft();
   });
 })();

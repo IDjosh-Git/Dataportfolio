@@ -16,6 +16,6 @@ test('no retired palette CSS selectors remain in shipped styles',()=>{
 });
 test('admin theme picker contains exactly the six approved palettes',()=>{
  const html=fs.readFileSync('public/owner.html','utf8');
- const choices=[...html.matchAll(/data-palette-choice="([^"]+)"/g)].map(m=>m[1]);
+ const choices=[...html.matchAll(/<option value="(orange|blue|mint|galactic|monochrome|teal)">/g)].map(m=>m[1]);
  assert.deepEqual(choices,names);
 });

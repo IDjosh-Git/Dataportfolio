@@ -229,70 +229,7 @@ test('published Petrol Teal survives the public theme toggle and reload', async 
 });
 
 
-test('theme studio stacks the live preview and keeps three columns without horizontal scrolling', async ({ page }) => {
-  // Render the shipped panel in a layout fixture. The admin session is not needed.
-  await page.route('**/owner.html', async route => {
-    const response = await route.fetch();
-    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
-    await route.fulfill({ response, body: html });
-  });
-  for (const width of [1200, 360]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('http://127.0.0.1:4173/owner.html');
-    await page.evaluate(width => {
-      const root = document.documentElement;
-      root.dataset.palette = 'teal';
-      root.dataset.theme = 'light';
-      root.dataset.adminMode = 'light';
-      root.dataset.studioStartup = 'ready';
-      const panel = document.querySelector('#ownerPaletteMenu');
-      const host = document.createElement('div');
-      host.id = width < 700 ? 'studioAppearancePortal' : 'adminPanel';
-      document.querySelector('#adminPanel').id = 'fixture-original-admin';
-      document.body.replaceChildren(host);
-      host.append(panel);
-      panel.hidden = false;
-      panel.style.setProperty('position', 'relative', 'important');
-      panel.style.setProperty('width', Math.min(width - 20, 760) + 'px', 'important');
-    }, width);
-    const geometry = await page.locator('#themeStudioWorkspace').evaluate(workspace => {
-      const preview = workspace.querySelector('.v55-theme-preview').getBoundingClientRect();
-      const palette = workspace.querySelector('#themeStudioPalettes');
-      const tiles = [...palette.children].map(tile => tile.getBoundingClientRect());
-      const scroll = workspace.closest('#themeStudioScroll');
-      const footer = scroll.parentElement.querySelector('#themeStudioFooter');
-      const footerTop = footer.getBoundingClientRect().top;
-      const scrollBottom = scroll.getBoundingClientRect().bottom;
-      const actions = footer.querySelector('.v5837-studio-actions');
-      scroll.scrollTop = scroll.scrollHeight;
-      const footerStayedPut = footer.getBoundingClientRect().top === footerTop;
-
-      return {
-        previewBottom: preview.bottom,
-        previewWidth: preview.width,
-        workspaceWidth: workspace.clientWidth,
-        firstTop: tiles[0].top,
-        columns: getComputedStyle(palette).gridTemplateColumns.split(' ').length,
-        secondRow: tiles[3].top > tiles[0].top && tiles[2].top === tiles[0].top,
-        footerSeparated: footerTop >= scrollBottom && !scroll.contains(footer),
-        footerStayedPut,
-        actionsInFlow: getComputedStyle(actions).position === 'static',
-        overflow: scroll.scrollWidth - scroll.clientWidth
-      };
-    });
-    expect(geometry.previewBottom).toBeLessThan(geometry.firstTop);
-    expect(geometry.previewWidth).toBeCloseTo(geometry.workspaceWidth, 0);
-    expect(geometry.columns).toBe(3);
-    expect(geometry.secondRow).toBe(true);
-    expect(geometry.overflow).toBeLessThanOrEqual(1);
-    expect(geometry.footerSeparated).toBe(true);
-    expect(geometry.footerStayedPut).toBe(true);
-    expect(geometry.actionsInFlow).toBe(true);
-  }
-});
-
-
-test('theme colour rows apply presets and custom hex to the selected role and mode', async ({ page }) => {
+test('website appearance has six presets, independent preview and three default modes', async ({ page }) => {
   await page.route('**/owner.html', async route => {
     const response = await route.fetch();
     const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
@@ -305,37 +242,25 @@ test('theme colour rows apply presets and custom hex to the selected role and mo
   await page.addScriptTag({ url: '/site-palette-bootstrap.js' });
   await page.evaluate(() => window.PortfolioSitePalette.ready);
   await page.addScriptTag({ url: '/owner-palette.js' });
-  await page.evaluate(() => {
-    document.querySelector('#adminAppearanceSlot [data-palette-toggle]').click();
-    document.querySelector('.studio-customize-theme').open = true;
-  });
+  await page.evaluate(() => document.querySelector('#adminAppearanceSlot [data-palette-toggle]').click());
   const editor = page.locator('#ownerPaletteMenu');
-  await expect(editor.locator('#studioSwatchRole')).toHaveCount(0);
-  const brand = editor.locator('[data-edit-colour="brand"]');
-  const background = editor.locator('[data-edit-colour="background"]');
-  const select = selector => editor.locator(selector).evaluate(button => button.click());
-
-  await brand.evaluate(button => button.click());
-  await expect(brand).toHaveAttribute('aria-expanded', 'true');
-  await select('[data-studio-swatch="#FFD600"]');
-  await expect(brand.locator('.studio-colour-value')).toHaveText('#FFD600');
-
-  await background.evaluate(button => button.click());
-  const hex = editor.locator('#studioColourHex');
-  await hex.evaluate(input => {
-    input.value = '#123456';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  await expect(background.locator('.studio-colour-value')).toHaveText('#123456');
-  await select('[data-site-mode-choice="dark"]');
-  await expect(editor.locator('#studioModeColourLegend')).toHaveText('Dark mode colours');
-  await expect(background.locator('.studio-colour-value')).not.toHaveText('#123456');
-  await expect(brand.locator('.studio-colour-value')).toHaveText('#FFD600');
-  await select('[data-site-mode-choice="light"]');
-  await expect(background.locator('.studio-colour-value')).toHaveText('#123456');
+  const select = editor.locator('#studioThemeSelect');
+  await expect(select.locator('option')).toHaveCount(6);
+  await expect(editor.locator('[data-theme-colour],#studioColourHex,.studio-customize-theme')).toHaveCount(0);
+  await expect(editor.locator('#studioApplyTheme')).toBeDisabled();
+  await editor.locator('[data-preview-mode-choice="dark"]').evaluate(b=>b.click());
+  await expect(editor.locator('.v55-theme-preview')).toHaveAttribute('data-preview-mode','dark');
+  await expect(editor.locator('[data-site-mode-choice="light"]')).toHaveAttribute('aria-pressed','true');
+  await expect(editor.locator('#studioApplyTheme')).toBeDisabled();
+  await select.evaluate(el=>{el.value='blue';el.dispatchEvent(new Event('change',{bubbles:true}));});
   await expect(editor.locator('#studioApplyTheme')).toBeEnabled();
+  await expect(page.locator('html')).toHaveAttribute('data-palette','teal');
+  await editor.locator('[data-site-mode-choice="system"]').evaluate(b=>b.click());
+  await expect(editor.locator('[data-site-mode-choice="system"]')).toHaveAttribute('aria-pressed','true');
+  await editor.locator('#studioResetDraft').evaluate(b=>b.click());
+  await expect(select).toHaveValue('teal');
+  await expect(editor.locator('#studioApplyTheme')).toBeDisabled();
 });
-
 
 test('sign-in card fits desktop and mobile in light and dark', async ({ page }) => {
   await page.route('**/owner.html', async route => {

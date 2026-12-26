@@ -34,7 +34,7 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
       const source = window.PortfolioSitePalette;
-      meta.content = source?.resolveTheme(palette, source.getThemeColours()[palette], theme).bg || metaByPalette[palette][theme];
+      meta.content = source?.resolveTheme(palette, {}, theme).bg || metaByPalette[palette][theme];
     }
 
     // Keep the browser-tab mark in the same palette as the visible website logo.
@@ -75,7 +75,7 @@
   // Visitors can override the shared default display mode on their own device.
   window.addEventListener('storage', (event) => {
     if (event.key === 'idowu-portfolio-theme') {
-      setTheme(event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : preferred());
+      setTheme(event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : (root.dataset.siteMode === 'light' || root.dataset.siteMode === 'dark' ? root.dataset.siteMode : preferred()));
     }
   });
 
@@ -83,7 +83,7 @@
     let personal = null;
     try { personal = localStorage.getItem('idowu-portfolio-theme'); } catch (_) {}
     if (event.detail?.force || (personal !== 'light' && personal !== 'dark')) {
-      setTheme(event.detail?.mode === 'light' ? 'light' : 'dark');
+      setTheme(event.detail?.mode === 'system' ? preferred() : event.detail?.mode === 'light' ? 'light' : 'dark');
     }
   });
 
