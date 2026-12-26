@@ -21,3 +21,8 @@ test('shared runtime extraction only hoists byte-identical utility implementatio
  assert.deepEqual(extractSharedRuntime([one,two]).names,[]);
  assert.deepEqual(extractSharedRuntime([one,one]).names,['normalizeTitle']);
 });
+
+ test('legacy malformed selectors remain intact while later valid rules are pruned',()=>{
+ const css='.bad) .x{color:red}#projects .x{color:blue}.keep{color:green}';
+ assert.equal(pruneRouteCss(css,'home'),'.bad) .x{color:red}.keep{color:green}');
+});

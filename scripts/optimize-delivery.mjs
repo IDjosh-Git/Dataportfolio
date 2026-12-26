@@ -3,9 +3,33 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
-import {topLevelCss} from './optimize-theme-styles.mjs';
+// CSS legacy layers include unmatched closing parentheses in invalid selectors.
+// Preserve those blocks verbatim, but recover at the next balanced rule boundary.
+function deliveryRules(source){
+ const rules=[];let start=0,depth=0,quote='',parens=0,header='',invalid=false,headerInvalid=false,begin=-1;
+ for(let i=0;i<source.length;i++){
+  const ch=source[i];if(ch==='\\'){i++;continue;}
+  if(quote){if(ch===quote)quote='';continue;}
+  if(ch==='"'||ch==="'"){quote=ch;continue;}
+  if(ch==='/'&&source[i+1]==='*'){const end=source.indexOf('*/',i+2);if(end<0)return [{source}];i=end+1;continue;}
+  if(ch==='(')parens++;
+  else if(ch===')'){if(parens)parens--;else invalid=true;}
+  if(parens)continue;
+  if(ch==='{'){
+   if(depth===0){header=source.slice(start,i).replace(/^(?:\s|\/\*[\s\S]*?\*\/)*/,'').trim();headerInvalid=invalid;begin=i-start;}
+   depth++;
+  }else if(ch==='}'){
+   depth--;if(depth<0)return [{source}];
+   if(depth===0){rules.push({source:source.slice(start,i+1),header:headerInvalid?undefined:header,begin});start=i+1;invalid=false;headerInvalid=false;}
+  }else if(ch===';'&&depth===0){rules.push({source:source.slice(start,i+1)});start=i+1;invalid=false;}
+ }
+ if(depth||parens||quote)return [{source}];
+ if(start<source.length)rules.push({source:source.slice(start)});
+ return rules;
+}
+
 export function dedupeDeliveryCss(source){
- const seen=new Set();return topLevelCss(source).reverse().filter(rule=>{if(!rule.header||rule.header.startsWith('@'))return true;const key=rule.source.trim();if(seen.has(key))return false;seen.add(key);return true;}).reverse().map(rule=>rule.source).join('');
+ const seen=new Set();return deliveryRules(source).reverse().filter(rule=>{if(!rule.header||rule.header.startsWith('@'))return true;const key=rule.source.trim();if(seen.has(key))return false;seen.add(key);return true;}).reverse().map(rule=>rule.source).join('');
 }
 const pageIds={home:['home','featured-work','report-process','youtube','home-selected-work','home-credentials'],profile:['about','what-i-do','publicSkillsGrid','publicTechnicalTools','v57ProfileSections'],projects:['projects','publicProjectsGrid','solaraFeatured'],certifications:['v50Credentials','v50CredentialsFeatured','v50CredentialsExtra'],contact:['contact','contactForm'],videos:['youtube'],questions:['qaExplorer']};
 const allIds=new Set(Object.values(pageIds).flat());
@@ -22,12 +46,12 @@ function positiveIds(selector){
 }
 export function pruneRouteCss(source,route){
  const available=new Set(pageIds[route]||[]);if(!pageIds[route])return source;
- return topLevelCss(source).map(rule=>{
+ return deliveryRules(source).map(rule=>{
   if(!rule.header)return rule.source;
   const header=rule.header.trim();
-  const begin=rule.source.indexOf('{'),end=rule.source.lastIndexOf('}');if(begin<0||end<=begin)return rule.source;
+  const begin=rule.begin,end=rule.source.lastIndexOf('}');if(begin<0||end<=begin)return rule.source;
   if(/^@(?:media|supports)\b/i.test(header)){return rule.source.slice(0,begin+1)+pruneRouteCss(rule.source.slice(begin+1,end),route)+rule.source.slice(end);}
-  if(header.startsWith('@'))return rule.source;
+  if(header.startsWith('@')||header.includes('\\'))return rule.source;
   const selectors=splitSelectors(header);
   const retained=selectors.filter(selector=>!positiveIds(selector).some(id=>allIds.has(id)&&!available.has(id)));
   if(retained.length===selectors.length)return rule.source;
@@ -78,7 +102,7 @@ async function run(){
   const file=path.join(root,page+'.html');let html=fs.readFileSync(file,'utf8');
   // Prune only positive, known page-exclusive IDs; keep ambiguous selectors and global rules.
   html=html.replace(/href="(portfolio-home\.css|portfolio-questions\.css|premium-five-themes(?:-[\w-]+)?\.css)(?:\?[^"]*)?"/g,(full,asset)=>{
-   const original=fs.readFileSync(path.join(root,asset),'utf8');const result=pruneRouteCss(original,route);
+   const original=fs.readFileSync(path.join(root,asset),'utf8');const result=pruneRouteCss(original,route).replace(/url\(\s*(["']?)(?!https?:|data:|\/|#)([a-zA-Z0-9_.-][^)"']*)\1\s*\)/gi, (full,quote,value)=>'url('+quote+'/'+value.replace(/^\.\//,'')+quote+')');
    if(result.length>=original.length)return full;
    const url=writeHashed(asset.replace('.css','')+'-'+route,'css',result);
    (report.routes[page]??={})[asset]={before:Buffer.byteLength(original),after:Buffer.byteLength(result)};
