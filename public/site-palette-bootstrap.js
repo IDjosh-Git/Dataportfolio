@@ -88,7 +88,9 @@
     const panel=document.getElementById('authPanel');
     if(panel){
       const paint=(selector,values)=>panel.querySelectorAll(selector).forEach(node=>{node.style.setProperty('transition','none','important');node.style.setProperty('animation','none','important');Object.entries(values).forEach(([key,value])=>node.style.setProperty(key,value,'important'));});
-      paint('.auth-content',{'background-color':palette.surface,color:palette.surfaceText});
+      paint('.auth-content',{'background-color':palette.surface,'background-image':'none',color:palette.surfaceText});
+      paint('#loginForm',{'background-color':'transparent','background-image':'none','box-shadow':'none','border':'0',color:palette.surfaceText});
+      paint('#loginForm label,#loginForm label span,.auth-form-help',{color:palette.surfaceText,'-webkit-text-fill-color':palette.surfaceText,'background-color':'transparent','box-shadow':'none'});
       paint('.auth-field-wrap,.password-field',{'background-color':palette.surface,'background-image':'none',color:palette.surfaceText,'border-color':palette.surfaceLink});
       paint('#loginEmail,#loginPassword',{'background-color':'transparent','background-image':'none',color:palette.surfaceText,'-webkit-text-fill-color':palette.surfaceText,opacity:'1',filter:'none','color-scheme':mode});
       paint('#togglePassword,#requestPasswordReset,.owner-login-note a',{color:palette.surfaceLink,'-webkit-text-fill-color':palette.surfaceLink,opacity:'1'});

@@ -500,6 +500,39 @@ html.owner-admin-page[data-auth-mode][data-theme][data-palette] body.owner-body 
  transition:none!important;animation:none!important;
 }
 </style>
+<style>
+/* V74.1: authentication is not an admin editor form. One continuous themed surface. */
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form {
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+ margin:20px 0 0!important;padding:0!important;min-width:0!important;width:100%!important;
+ background:transparent!important;background-image:none!important;color:var(--auth-surfaceText)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;
+ transition:none!important;animation:none!important;
+}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form::before,
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form::after{content:none!important;display:none!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form > :is(label,.auth-password-heading,.auth-form-help){
+ background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;padding:0!important;
+ color:var(--auth-surfaceText)!important;-webkit-text-fill-color:var(--auth-surfaceText)!important;
+}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form label{font:600 .86rem/1.4 Inter,system-ui,sans-serif!important;margin:0!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form label span{display:block;margin:0!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form .auth-password-heading{display:flex!important;align-items:center;justify-content:space-between;gap:6px;margin:2px 0 0!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form :is(.auth-field-wrap,.password-field){box-sizing:border-box;display:flex!important;align-items:center;gap:10px;min-height:52px!important;height:auto!important;padding:0 12px!important;margin:0!important;border-radius:10px!important;box-shadow:none!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form :is(#loginEmail,#loginPassword){box-sizing:border-box;min-height:50px!important;min-width:0!important;flex:1 1 0!important;padding:8px 0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form #ownerSignIn{margin:4px 0 0!important;min-height:50px!important;box-shadow:none!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel #loginForm.auth-login-form .auth-form-help{font-size:.78rem!important;line-height:1.5!important;margin:0!important;opacity:1!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel :is(.auth-brand,.owner-login-note){border-color:color-mix(in srgb,var(--auth-surfaceText) 20%,var(--auth-surface))!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .owner-login-mark{background:transparent!important;background-image:none!important;box-shadow:none!important}
+html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-feedback-slot{margin-top:10px!important;min-block-size:2.7em}
+@media(max-width:760px){
+ html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-content{padding:clamp(16px,5vw,24px)!important}
+ html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-content-heading h1{font-size:clamp(1.75rem,6.5vw,2.25rem)!important}
+ html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-content-heading p{font-size:.94rem!important;line-height:1.5!important}
+ html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .auth-brand{margin-bottom:18px!important}
+ html.owner-admin-page[data-theme][data-palette] body.owner-body #authPanel#authPanel .owner-login-note{margin-top:18px!important;padding-top:14px!important;gap:10px!important}
+}
+</style>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
@@ -521,7 +554,7 @@ html.owner-admin-page[data-auth-mode][data-theme][data-palette] body.owner-body 
           <h1 id="loginTitle">Welcome back<span class="auth-title-period">.</span></h1>
           <p>Manage your portfolio and published work.</p>
         </div>
-        <form id="loginForm" class="owner-form compact-form" aria-describedby="loginFormHelp">
+        <form id="loginForm" class="auth-login-form" aria-describedby="loginFormHelp">
           <label for="loginEmail"><span>Owner account</span></label>
           <div class="auth-field-wrap"><span class="auth-field-icon" aria-hidden="true">@</span><input id="loginEmail" name="email" type="email" value="esoterikjoshua@gmail.com" autocomplete="username" autocapitalize="none" spellcheck="false" readonly aria-label="Studio owner email address" /></div>
           <div class="auth-password-heading"><label for="loginPassword">Password</label><button type="button" class="owner-forgot" id="requestPasswordReset">Forgot password?</button></div>

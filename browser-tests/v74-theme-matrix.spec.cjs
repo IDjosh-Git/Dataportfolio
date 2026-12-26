@@ -8,17 +8,31 @@ test('all 24 sign-in presets render in light and dark at mobile and desktop widt
  await page.evaluate(async()=>{await window.PortfolioSitePalette.ready;document.documentElement.dataset.studioStartup='ready';});
  const keys=await page.evaluate(()=>window.PortfolioSitePalette.registry.map(x=>x.key));
  expect(keys).toHaveLength(24);
- for(const width of [320,390,1440]){
+ for(const width of [320,360,390,1440]){
   await page.setViewportSize({width,height:800});
   for(const key of keys)for(const mode of ['light','dark']){
    const result=await page.evaluate(({key,mode})=>{
     const api=window.PortfolioSitePalette;const root=document.documentElement;root.dataset.adminMode=mode==='light'?'dark':'light';api.apply(key);api.applyMode(mode,true);
     const box=document.querySelector('#authPanel');const input=document.querySelector('#loginPassword');const submit=document.querySelector('#ownerSignIn');const rect=box.getBoundingClientRect();const p=api.resolveTheme(key,{},mode);
     const rgb=x=>'rgb('+[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)).join(', ')+')';
-    const field=document.querySelector('#loginEmail'),wrap=field.closest('.auth-field-wrap');const fieldStyle=getComputedStyle(field);const fieldBg=getComputedStyle(wrap).backgroundColor;
-    return {fieldFg:fieldStyle.webkitTextFillColor||fieldStyle.color,expectedFg:rgb(p.surfaceText),fieldBg,right:rect.right,left:rect.left,width:root.scrollWidth,visible:input.getBoundingClientRect().height>0,mode:root.dataset.authMode,actual:getComputedStyle(submit).backgroundColor,expected:rgb(p.primary),form:getComputedStyle(document.querySelector('.auth-content')).backgroundColor,surface:rgb(p.surface)};
+    const login=document.querySelector('#loginForm'),loginStyle=getComputedStyle(login);const field=document.querySelector('#loginEmail'),wrap=field.closest('.auth-field-wrap');const fieldStyle=getComputedStyle(field);const fieldBg=getComputedStyle(wrap).backgroundColor;
+    return {loginBg:loginStyle.backgroundColor,loginImage:loginStyle.backgroundImage,loginShadow:loginStyle.boxShadow,helpFg:getComputedStyle(document.querySelector('#loginFormHelp')).color,fieldFg:fieldStyle.webkitTextFillColor||fieldStyle.color,expectedFg:rgb(p.surfaceText),fieldBg,right:rect.right,left:rect.left,width:root.scrollWidth,visible:input.getBoundingClientRect().height>0,mode:root.dataset.authMode,actual:getComputedStyle(submit).backgroundColor,expected:rgb(p.primary),form:getComputedStyle(document.querySelector('.auth-content')).backgroundColor,surface:rgb(p.surface)};
    },{key,mode});
-   expect(result.fieldFg,key+' '+mode+' input text').toBe(result.expectedFg);expect(result.fieldBg,key+' '+mode+' input surface').toBe(result.surface);expect(result.mode,key).toBe(mode);expect(result.actual,key).toBe(result.expected);expect(result.form,key).toBe(result.surface);expect(result.visible,key).toBe(true);expect(result.left,key).toBeGreaterThanOrEqual(-1);expect(result.right,key).toBeLessThanOrEqual(width+1);expect(result.width,key).toBeLessThanOrEqual(width+1);
+   expect(result.loginBg,key+' '+mode+' form surface').toBe('rgba(0, 0, 0, 0)');expect(result.loginImage,key+' '+mode+' form image').toBe('none');expect(result.loginShadow,key+' '+mode+' form shadow').toBe('none');expect(result.helpFg,key+' '+mode+' help text').toBe(result.expectedFg);expect(result.fieldFg,key+' '+mode+' input text').toBe(result.expectedFg);expect(result.fieldBg,key+' '+mode+' input surface').toBe(result.surface);expect(result.mode,key).toBe(mode);expect(result.actual,key).toBe(result.expected);expect(result.form,key).toBe(result.surface);expect(result.visible,key).toBe(true);expect(result.left,key).toBeGreaterThanOrEqual(-1);expect(result.right,key).toBeLessThanOrEqual(width+1);expect(result.width,key).toBeLessThanOrEqual(width+1);
   }
  }
+});
+
+test('real startup preserves light monochrome form surface with dark private admin preference',async({page})=>{
+ await page.setViewportSize({width:360,height:800});
+ await page.addInitScript(()=>{localStorage.setItem('portfolio-admin-appearance-v55','dark');localStorage.setItem('idowu-portfolio-published-appearance-v1',JSON.stringify({palette:'monochrome',mode:'light'}));});
+ await page.route('**/rest/v1/portfolio_profile?**',route=>route.fulfill({json:[{active_palette:'monochrome',site_copy:{'appearance.mode':'light'}}]}));
+ await page.goto('http://127.0.0.1:4173/owner.html');
+ await page.evaluate(()=>window.PortfolioSitePalette.ready);
+ await expect(page.locator('#loginForm')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await expect(page.locator('#loginForm')).toHaveCSS('background-image','none');
+ await expect(page.locator('#loginForm')).toHaveCSS('box-shadow','none');
+ await expect(page.locator('.auth-content')).toHaveCSS('background-color','rgb(255, 255, 255)');
+ await expect(page.locator('#loginEmail')).toHaveCSS('color','rgb(28, 32, 40)');
+ await expect(page.locator('#loginForm')).not.toHaveClass(/owner-form/);
 });
