@@ -494,6 +494,12 @@ html.owner-admin-page[data-auth-mode][data-theme][data-palette] body.owner-body 
 html.owner-admin-page[data-auth-mode][data-theme][data-palette] body.owner-body #authPanel#authPanel#authPanel #loginForm :is(#loginEmail,#loginPassword){background:transparent!important;color:var(--auth-surfaceText)!important;-webkit-text-fill-color:var(--auth-surfaceText)!important;opacity:1!important;}
 html.owner-admin-page[data-auth-mode][data-theme][data-palette] body.owner-body #authPanel#authPanel#authPanel #loginForm :is(#loginEmail,#loginPassword)::placeholder{color:var(--auth-surfaceText)!important;-webkit-text-fill-color:var(--auth-surfaceText)!important;opacity:1!important;}
 </style>
+<style>
+/* Switch all authentication foreground/background pairs in the same paint. */
+html.owner-admin-page[data-auth-mode][data-theme][data-palette] body.owner-body #authPanel#authPanel#authPanel :is(.auth-content,.auth-field-wrap,.password-field,#loginEmail,#loginPassword,#ownerSignIn,#togglePassword,#requestPasswordReset,#authMessage,.owner-login-note a){
+ transition:none!important;animation:none!important;
+}
+</style>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>

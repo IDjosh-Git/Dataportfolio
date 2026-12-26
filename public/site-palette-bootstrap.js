@@ -87,7 +87,7 @@
     // prevent historical owner-theme and responsive selectors from overriding these tokens.
     const panel=document.getElementById('authPanel');
     if(panel){
-      const paint=(selector,values)=>panel.querySelectorAll(selector).forEach(node=>Object.entries(values).forEach(([key,value])=>node.style.setProperty(key,value,'important')));
+      const paint=(selector,values)=>panel.querySelectorAll(selector).forEach(node=>{node.style.setProperty('transition','none','important');node.style.setProperty('animation','none','important');Object.entries(values).forEach(([key,value])=>node.style.setProperty(key,value,'important'));});
       paint('.auth-content',{'background-color':palette.surface,color:palette.surfaceText});
       paint('.auth-field-wrap,.password-field',{'background-color':palette.surface,'background-image':'none',color:palette.surfaceText,'border-color':palette.surfaceLink});
       paint('#loginEmail,#loginPassword',{'background-color':'transparent','background-image':'none',color:palette.surfaceText,'-webkit-text-fill-color':palette.surfaceText,opacity:'1',filter:'none','color-scheme':mode});
