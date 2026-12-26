@@ -462,6 +462,21 @@ html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:n
 @media(max-height:620px){html.owner-admin-page[data-theme][data-palette] body.owner-body:has(#authPanel:not(.hidden))>.owner-shell{align-items:flex-start;min-height:100svh!important}}
 #studioThemeSelect optgroup{font-weight:700}.studio-preset-count{font-size:11px;color:var(--ad-muted,#64748b)}
 </style>
+<style>
+/* Authentication controls must win over every legacy palette/admin-mode field override. */
+html.owner-admin-page[data-theme][data-palette][data-auth-mode] body.owner-body #authPanel#authPanel #loginForm :is(.auth-field-wrap,.password-field){
+ background:var(--auth-surface)!important;background-image:none!important;color:var(--auth-surfaceText)!important;border-color:var(--auth-surfaceLink)!important;opacity:1!important
+}
+html.owner-admin-page[data-theme][data-palette][data-auth-mode] body.owner-body #authPanel#authPanel #loginForm :is(#loginEmail,#loginPassword,#loginEmail[readonly]){
+ background:transparent!important;background-image:none!important;color:var(--auth-surfaceText)!important;-webkit-text-fill-color:var(--auth-surfaceText)!important;opacity:1!important;filter:none!important
+}
+html.owner-admin-page[data-theme][data-palette][data-auth-mode] body.owner-body #authPanel#authPanel #loginForm :is(#loginEmail,#loginPassword)::placeholder{
+ color:var(--auth-surfaceText)!important;-webkit-text-fill-color:var(--auth-surfaceText)!important;opacity:1!important
+}
+html.owner-admin-page[data-theme][data-palette][data-auth-mode] body.owner-body #authPanel#authPanel #loginForm :is(#togglePassword,#requestPasswordReset){
+ color:var(--auth-surfaceLink)!important;-webkit-text-fill-color:var(--auth-surfaceLink)!important;background:transparent!important;opacity:1!important
+}
+</style>
 </head>
 <body class="owner-body"><div class="site-load-indicator studio-startup" role="status" aria-live="polite" aria-label="Loading portfolio studio"><span class="site-load-brand"><span class="site-load-brand-mark" aria-hidden="true"><img class="site-load-josh-logo" src="assets/josh-loader-logo.webp" alt="" width="144" height="144" decoding="async" fetchpriority="high" /></span><span class="site-load-brand-caption">Loading portfolio</span><p class="studio-startup-message" id="studioStartupMessage">Preparing your workspace…</p><span class="site-load-track" aria-hidden="true"><i></i></span><a class="studio-startup-reload" href="owner.html">Reload Studio</a><noscript>Enable JavaScript to sign in to Studio.</noscript></span></div>
   <a class="skip-link" href="#adminMain">Skip to page content</a>
