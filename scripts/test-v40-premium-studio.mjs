@@ -17,8 +17,8 @@ test('one public-site navigation action per authentication state',()=>{
   assert.doesNotMatch(html,/id="studioClearCache"|id="studioSettingsTheme"/);
   assert.match(html,/View public portfolio/); // login-only, hidden after authentication
 });
-test('theme panel offers six presets and three public default modes',()=>{
-  assert.equal((html.match(/<option value="(?:orange|blue|mint|galactic|monochrome|teal)">/g)||[]).length,6);
+test('theme panel offers 24 presets and three public default modes',()=>{
+  assert.equal((html.match(/<select id="studioThemeSelect"[\s\S]*?<\/select>/)[0].match(/<option /g)||[]).length,24);
   assert.equal((html.match(/data-site-mode-choice=/g)||[]).length,3);
   assert.match(html,/data-site-mode-choice="light"/);
   assert.match(html,/data-site-mode-choice="dark"/);

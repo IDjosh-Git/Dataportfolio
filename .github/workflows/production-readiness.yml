@@ -3,7 +3,7 @@ name: Portfolio production readiness
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, v74-validation]
   workflow_dispatch:
 
 permissions:

@@ -229,7 +229,7 @@ test('published Petrol Teal survives the public theme toggle and reload', async 
 });
 
 
-test('website appearance has six presets, independent preview and three default modes', async ({ page }) => {
+test('website appearance has 24 presets, independent preview and three default modes', async ({ page }) => {
   await page.route('**/owner.html', async route => {
     const response = await route.fetch();
     const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
@@ -245,7 +245,7 @@ test('website appearance has six presets, independent preview and three default 
   await page.evaluate(() => document.querySelector('#adminAppearanceSlot [data-palette-toggle]').click());
   const editor = page.locator('#ownerPaletteMenu');
   const select = editor.locator('#studioThemeSelect');
-  await expect(select.locator('option')).toHaveCount(6);
+  await expect(select.locator('option')).toHaveCount(24);
   await expect(editor.locator('[data-theme-colour],#studioColourHex,.studio-customize-theme')).toHaveCount(0);
   await expect(editor.locator('#studioApplyTheme')).toBeDisabled();
   await editor.locator('[data-preview-mode-choice="dark"]').evaluate(b=>b.click());
@@ -271,14 +271,14 @@ test('sign-in card fits desktop and mobile in light and dark', async ({ page }) 
   for (const [width, mode] of [[1200, 'dark'], [1200, 'light'], [360, 'dark'], [360, 'light']]) {
     await page.setViewportSize({ width, height: 620 });
     await page.goto('http://127.0.0.1:4173/owner.html');
-    await page.evaluate(mode => Object.assign(document.documentElement.dataset, {
-      theme: mode, adminMode: mode, palette: 'teal', studioStartup: 'ready'
-    }), mode);
+    await page.route('**/rest/v1/portfolio_profile?**',route=>route.fulfill({json:[]}));
+    await page.addScriptTag({url:'/site-palette-bootstrap.js'});
+    await page.evaluate(async mode => {await window.PortfolioSitePalette.ready;Object.assign(document.documentElement.dataset,{theme:mode,adminMode:mode,studioStartup:'ready'});window.PortfolioSitePalette.apply('teal');window.PortfolioSitePalette.applyMode(mode,true);},mode);
     const card = page.locator('#authPanel');
     await expect(card.locator('#loginPassword')).toBeVisible();
     await expect(card.locator('#loginEmail')).toHaveAttribute('readonly', '');
     expect(await card.locator('.auth-feedback-slot').evaluate(node => node.getBoundingClientRect().height)).toBeGreaterThan(25);
-    await expect(card.locator('.auth-content')).toHaveCSS('background-color', mode === 'dark' ? 'rgb(26, 35, 48)' : 'rgb(255, 255, 255)');
+    await expect(card.locator('.auth-content')).toHaveCSS('background-color', mode === 'dark' ? 'rgb(26, 42, 48)' : 'rgb(255, 255, 255)');
     if (width < 761) await expect(card.locator('.signin-cover')).toBeHidden();
     else await expect(card.locator('.auth-brand')).toBeHidden();
     expect(await card.evaluate(node => node.getBoundingClientRect().right)).toBeLessThanOrEqual(width);

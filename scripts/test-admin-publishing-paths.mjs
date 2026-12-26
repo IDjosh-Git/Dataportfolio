@@ -36,7 +36,7 @@ test('Appearance is saved in one remote update',()=>{
  assert(owner.includes('id="adminAppearanceSlot"'));
  assert(!owner.includes('data-theme-switch'));
  assert(js.includes("'appearance.mode': mode"));
- assert(js.includes(".update({active_palette: palette, site_copy: patch, updated_at: now})"));
+ assert(js.includes(".update({active_palette: storagePalette, site_copy: patch, updated_at: now})"));
  assert(boot.includes("const endpoint = `${profileEndpoint}?select=active_palette,site_copy&id=eq.main`"));
  assert(!js.includes('active_theme_mode'));
 });
