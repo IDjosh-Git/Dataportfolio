@@ -48,6 +48,8 @@ async function verify(files){
 async function deploy(files){
  const token=process.env.CLOUDFLARE_API_TOKEN;
  if(!token)throw Error('Configure a scoped Cloudflare Workers Scripts Edit credential in a protected environment. No deployment attempted.');
+ // This legacy direct deployer must never replace an automation-managed manifest.
+ if(process.env.PORTFOLIO_LEGACY_STATIC_DEPLOY!=='1')throw Error('Legacy static deployment is disabled. Use Studio storage orchestration. Read docs/storage-automation.md.');
  const base='https://api.cloudflare.com/client/v4/accounts/'+account+'/workers';
  const request=async(url,method,body,auth=token)=>{
   const r=await fetch(url,{method,headers:{Authorization:'Bearer '+auth,...(body instanceof FormData?{}:{'Content-Type':'application/json'})},body:body instanceof FormData?body:JSON.stringify(body),signal:AbortSignal.timeout(60000)});

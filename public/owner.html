@@ -1145,7 +1145,8 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
       <section class="tab-page studio-settings" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" data-page="settings" hidden>
         <header class="admin-section-heading"><span class="eyebrow">WORKSPACE CONFIGURATION</span><h2>Site settings</h2><p>Manage appearance and connections.</p></header>
         <div class="studio-settings-grid">
-          <article class="studio-setting-card"><h3>Cloudflare public media</h3><p>Free static hosting for explicitly published media. Private files and draft AI documents stay in Supabase. Prepare a public replacement package for a published asset; deployment is a separate reviewed step.</p><p><a href="https://portfolio-media.esoterikjoshua-801.workers.dev/assets/hero-analytics-workspace.webp" target="_blank" rel="noopener noreferrer">Check media service</a></p><label>Published storage path <input id="cloudMediaPath" type="text" placeholder="gallery/example.png" maxlength="200" autocomplete="off"></label><label>Public replacement file <input id="cloudMediaFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf"></label><label><input id="cloudMediaConfirm" type="checkbox"> I confirm this file is intended for public distribution.</label><button id="cloudMediaPrepare" type="button" class="btn btn-secondary">Prepare publishing package</button><p id="cloudMediaStatus" role="status" aria-live="polite">No file selected.</p></article>
+          <article class="studio-setting-card" id="manualCloudMediaCard"><h3>Cloudflare public media</h3><p>Free static hosting for explicitly published media. Private files and draft AI documents stay in Supabase. Prepare a public replacement package for a published asset; deployment is a separate reviewed step.</p><p><a href="https://portfolio-media.esoterikjoshua-801.workers.dev/assets/hero-analytics-workspace.webp" target="_blank" rel="noopener noreferrer">Check media service</a></p><label>Published storage path <input id="cloudMediaPath" type="text" placeholder="gallery/example.png" maxlength="200" autocomplete="off"></label><label>Public replacement file <input id="cloudMediaFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf"></label><label><input id="cloudMediaConfirm" type="checkbox"> I confirm this file is intended for public distribution.</label><button id="cloudMediaPrepare" type="button" class="btn btn-secondary">Prepare publishing package</button><p id="cloudMediaStatus" role="status" aria-live="polite">No file selected.</p></article>
+          <article class="studio-setting-card" id="storageAutomationCard" hidden><h3>Automated storage</h3><p>Supabase manages project records. Approved public images and reports are backed up privately to Drive, then verified and delivered by Cloudflare. Private originals stay in Drive. No paid storage is activated.</p><p id="storageAutomationStatus" role="status" aria-live="polite">Checking integration configuration…</p><div id="storageAutomationConnection"><button class="btn btn-secondary" type="button" id="storageConnect" disabled>Connect Google Drive once</button> <button class="btn btn-secondary" type="button" id="storageDisconnect" disabled>Disconnect Google Drive</button> <button class="btn btn-secondary" type="button" id="storageRefresh">Refresh status</button></div><p><a href="https://drive.google.com/drive/folders/1kZ9-6MydxKAnik_aEe1lt7aVutpJfkVp" target="_blank" rel="noopener noreferrer">Open existing private archive</a> · <a href="https://one.google.com/storage" target="_blank" rel="noopener noreferrer">Check Google storage</a></p><fieldset id="storagePrivateActions" disabled><legend>Private files and backups</legend><label>Storage category <select id="storageCategory"><option value="originals">Original project files</option><option value="ai-sources">Private AI source documents (archive only)</option><option value="media-backups">Private media backups</option></select></label><label>Private file, maximum 50 MiB <input type="file" id="storagePrivateFile"></label><label><input type="checkbox" id="storagePrivateConsent"> I confirm this file belongs in my private Google Drive.</label><button class="btn btn-primary" type="button" id="storagePrivateUpload">Upload privately</button> <button class="btn btn-secondary" type="button" id="storageBackupNow">Create encrypted portfolio data backup</button> <button class="btn btn-secondary" type="button" id="storageLegacyMigrate">Migrate approved existing public media</button><p id="storageQuota"></p><ul id="storageFileList"></ul></fieldset><p>Google consent is required once, then refreshed automatically. The app creates its own private folders with restricted per-file access. Existing AI processing and private drafts are not transferred automatically. Removing a public reference does not revoke an already published static URL.</p></article>
           <article class="studio-setting-card" id="drivePrivateCard"><h3>Google Drive — private originals and backups</h3><p>Store original project files and backup archives in your own Drive, separately from public Cloudflare media. Google permissions remain restricted. No files are automatically transferred or shared. Studio uploads are created in your private My Drive root; move them to the archive folders in Drive if desired.</p><p><a href="https://drive.google.com/drive/folders/1kZ9-6MydxKAnik_aEe1lt7aVutpJfkVp" target="_blank" rel="noopener noreferrer">Open private archive</a> · <a href="https://one.google.com/storage" target="_blank" rel="noopener noreferrer">Check free storage</a></p><label>Google OAuth web client ID <input id="driveClientId" type="text" value="600882714798-4hk6oslq7chq9e96q583645d51uok3ku.apps.googleusercontent.com" readonly autocomplete="off" maxlength="200"></label><small>Client ID is public configuration, not a password. Use a Standard Tier Google Cloud project with no paid billing enabled.</small><button class="btn btn-secondary" id="drivePrepare" type="button">Prepare Drive connection</button> <button class="btn btn-secondary" id="driveAuthorize" type="button" disabled>Authorize Google Drive</button> <button class="btn btn-secondary" id="driveDisconnect" type="button" disabled>Disconnect session</button><p id="drivePrivateStatus" role="status" aria-live="polite">Not connected. You can still upload manually in Google Drive.</p><fieldset id="driveActions" disabled><legend>Private files</legend><label>Original or backup file (maximum 50 MiB)<input type="file" id="driveFile"></label><label><input type="checkbox" id="drivePrivateConfirm"> I confirm this file is intended for my private Google Drive.</label><button type="button" id="driveUpload" class="btn btn-primary">Upload privately</button> <button type="button" id="driveRefresh" class="btn btn-secondary">Refresh uploaded files</button><p id="driveQuota"></p><ul id="driveFileList"></ul></fieldset><p>AI draft processing still uses its existing protected Supabase source workflow. Drive files are not automatically sent to AI.</p></article>
           <article class="studio-setting-card"><h3>API connection</h3><p id="studioApiDetails">Checking configured backend…</p><span id="studioApiIndicator" class="studio-status">Unverified</span></article>
           <article class="studio-setting-card"><h3>Deployment</h3><p id="studioDeployDetails">Checking the server route. Content edits do not trigger a deployment.</p><span id="studioDeploySettingsStatus" class="studio-status">Checking route…</span></article>
@@ -1288,7 +1289,7 @@ function extension(fileName) {
   return parts.length > 1 ? "." + parts.pop().toLowerCase() : "";
 }
 
-async function uploadToBucket(file, folder) {
+async function uploadToBucket(file, folder, publicIntent = !["covers","reports","gallery"].includes(folder)) {
   if (!file) return null;
   if (folder === 'reports') {
     const allowed = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
@@ -1301,6 +1302,10 @@ async function uploadToBucket(file, folder) {
   if (folder === 'profile' || folder === 'covers' || folder === 'branding') {
     if (!['image/png','image/jpeg','image/webp'].includes(file.type)) throw new Error('Upload a JPG, PNG or WebP image.');
     if (file.size > (folder === 'branding' ? 2 : 5) * 1024 * 1024) throw new Error(folder === 'branding' ? 'Logo must be no larger than 2 MB.' : 'Image must be smaller than 5 MB.');
+  }
+  if (publicIntent && window.PortfolioStorageAutomation) {
+    const routed = await window.PortfolioStorageAutomation.publishPublic(file, folder);
+    if (routed) return routed;
   }
   const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}${extension(file.name)}`;
   const { error } = await supabaseClient.storage
@@ -1622,7 +1627,7 @@ function publicStorageUrl(path) {
 }
 
 async function removeStorageFiles(paths) {
-  const validPaths = (paths || []).filter(Boolean);
+  const validPaths = (paths || []).filter(path => path && !/^cdn\/[a-f0-9]{64}\.(png|jpg|webp|pdf)$/.test(path));
   if (!validPaths.length) return;
 
   const { error } = await supabaseClient.storage
@@ -1943,12 +1948,12 @@ $("projectForm").addEventListener("submit", async (event) => {
     if ($("removeCurrentReport").checked) reportPath = null;
 
     if (newCoverFile) {
-      coverPath = await uploadToBucket(newCoverFile, "covers");
+      coverPath = await uploadToBucket(newCoverFile, "covers", $("projectPublished").checked);
       newlyUploaded.push(coverPath);
     }
 
     if (newReportFile) {
-      reportPath = await uploadToBucket(newReportFile, "reports");
+      reportPath = await uploadToBucket(newReportFile, "reports", $("projectPublished").checked);
       newlyUploaded.push(reportPath);
     }
 
@@ -1957,7 +1962,7 @@ $("projectForm").addEventListener("submit", async (event) => {
     const existingGallery=isEditing&&Array.isArray(editingProject.media_gallery)?editingProject.media_gallery:[];
     let mediaGallery=existingGallery;
     const galleryFiles=pdfGallery?.files()||[];
-    if(galleryFiles.length){mediaGallery=[];for(const file of galleryFiles){const path=await uploadToBucket(file,'gallery');newlyUploaded.push(path);mediaGallery.push({path});}}
+    if(galleryFiles.length){mediaGallery=[];for(const file of galleryFiles){const path=await uploadToBucket(file,'gallery',$("projectPublished").checked);newlyUploaded.push(path);mediaGallery.push({path});}}
     const payload = {
       media_gallery:mediaGallery,
       client_review: name && quote && verified ? {name, role, company, quote, verified: true} : null,
@@ -2165,6 +2170,6 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="premium-icons-v12.js?v=88677eb0be82" defer></script>
   
   <script src="admin-background-ai.js?v=f32c7c4239d2" defer></script>
-<script src="admin-confirm.js?v=bad69baaf40a" defer></script><script src="admin-v58-40-7-9.js?v=4020bb71a022" defer></script><script src="admin-cloud-media.js"></script><script src="admin-private-drive.js"></script>
+<script src="admin-confirm.js?v=bad69baaf40a" defer></script><script src="admin-v58-40-7-9.js?v=4020bb71a022" defer></script><script src="admin-cloud-media.js"></script><script src="admin-private-drive.js"></script><script src="admin-storage-automation.js"></script>
 </body>
 </html>

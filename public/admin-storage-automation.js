@@ -1,0 +1,129 @@
+// Owner-authorized automatic storage routing. The only browser Google token is
+// a short-lived drive.file token for a single direct upload. No tokens persisted.
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),card=$('storageAutomationCard');
+if(!card)return;
+const production='https://idjoshportfolio.vercel.app',scope='https://www.googleapis.com/auth/drive.file';
+const clientId='600882714798-4hk6oslq7chq9e96q583645d51uok3ku.apps.googleusercontent.com';
+const ownerEmail='esoterikjoshua@gmail.com';
+const status=$('storageAutomationStatus'),actions=$('storagePrivateActions');
+let config=null,configInFlight=null,codeClient=null,googlePromise=null,busy=false,generation=0;
+const enabledOrigin=()=>location.origin===production;
+const visible=()=>!$('adminPanel')?.classList.contains('hidden')&&$('authPanel')?.classList.contains('hidden');
+function message(s){status.textContent=s;}
+function reset(){generation++;config=null;configInFlight=null;codeClient=null;actions.disabled=true;$('storageConnect').disabled=true;$('storageDisconnect').disabled=true;$('storageFileList').replaceChildren();$('storageQuota').textContent='';$('storagePrivateFile').value='';$('storagePrivateConsent').checked=false;card.hidden=true;}
+async function api(action,params={}){
+ if(!enabledOrigin()||!visible())throw Error('Open the verified production Portfolio Studio.');
+ const g=generation,{data,error}=await window.supabaseClient.auth.getSession();
+ const token=data?.session?.access_token;if(error||!token)throw Error('Sign into Studio first.');
+ const r=await fetch('/api/storage-orchestrator',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,'X-Requested-With':'DataPortfolioStudio'},body:JSON.stringify({action,...params}),cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(125000)});
+ const out=await r.json().catch(()=>({}));if(g!==generation||!visible())throw Error('Studio session ended.');
+ if(!r.ok||out.ok!==true)throw Error(out.error||'Storage operation is unavailable (HTTP '+r.status+').');return out;
+}
+function loadGoogle(){
+ if(window.google?.accounts?.oauth2?.initCodeClient)return Promise.resolve();
+ if(!googlePromise)googlePromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.referrerPolicy='strict-origin-when-cross-origin';
+  script.onload=()=>window.google?.accounts?.oauth2?.initCodeClient?resolve():reject(Error('Google consent is unavailable.'));
+  script.onerror=()=>{script.remove();reject(Error('Could not load Google authorization.'));};document.head.append(script);
+ }).catch(e=>{googlePromise=null;throw e;});return googlePromise;
+}
+async function setupConsent(){
+ if(codeClient)return;await loadGoogle();if(!visible())return;
+ const g=generation;
+ codeClient=window.google.accounts.oauth2.initCodeClient({client_id:clientId,scope,ux_mode:'popup',login_hint:ownerEmail,include_granted_scopes:false,select_account:true,
+ callback:async r=>{
+  if(g!==generation||!visible())return;
+  if(r.error||!r.code){message('Google permission was not granted.');return;}
+  await run(async()=>{await api('connect',{code:r.code});config=null;await refresh(true);message('Google Drive connected. Future sessions renew authorization automatically.');});
+ },error_callback:()=>{if(g===generation)message('Google consent window closed or blocked.');}});
+ $('storageConnect').disabled=false;
+}
+function renderList(out){
+ $('storageQuota').textContent='Available within the free Google allowance: '+(Number(out.remaining)/1024**3).toFixed(2)+' GiB (64 MiB safety reserve).';
+ const list=$('storageFileList');list.replaceChildren();
+ for(const f of out.files||[]){if(!/^[A-Za-z0-9_-]{10,200}$/.test(f.id))continue;const li=document.createElement('li'),a=document.createElement('a');a.href='https://drive.google.com/open?id='+encodeURIComponent(f.id);a.target='_blank';a.rel='noopener noreferrer';a.textContent=String(f.name||'Private file');li.append(a,document.createTextNode(' — '+Math.ceil(Number(f.size||0)/1024)+' KiB'));list.append(li);}
+}
+async function refresh(force=false){
+ if(!enabledOrigin()||!visible())return {enabled:false};
+ if(config&&!force)return config;
+ if(configInFlight)return configInFlight;
+ const g=generation;
+ configInFlight=(async()=>{
+  const next=await api('status');
+  if(g!==generation)return {enabled:false};
+  config=next;
+  card.hidden=!next.enabled;
+  // Never mix the old manual full-manifest publisher with automated publication.
+  $('manualCloudMediaCard').hidden=!!next.enabled;$('drivePrivateCard').hidden=!!next.enabled;
+  if(!next.enabled)return next;
+  $('storageBackupNow').disabled=!next.backup;
+  $('storageLegacyMigrate').disabled=!next.cloudflare;
+  $('storageDisconnect').disabled=!next.connected;
+  actions.disabled=true;$('storageConnect').disabled=true;
+  if(!next.google){message('Automation configured but secure Google credentials or encryption key are missing.');return next;}
+  if(!next.connected){message('Connect Google Drive once. Your later Studio sessions will refresh automatically.');await setupConsent();return next;}
+  try{const out=await api('list');renderList(out);actions.disabled=false;message('Google Drive automatically authenticated. '+(next.cloudflare?'Cloudflare publishing configured.':'Cloudflare credentials not configured.')+(next.scheduled?' Daily encrypted backups enabled.':''));}
+  catch(e){message(e.message);await setupConsent();}
+  return next;
+ })().finally(()=>{configInFlight=null;});return configInFlight;
+}
+async function run(fn){if(busy)return;busy=true;actions.disabled=true;$('storageRefresh').disabled=true;
+ try{await fn();}catch(e){message(e?.message||'Storage operation failed.');}
+ finally{busy=false;$('storageRefresh').disabled=false;actions.disabled=!(config?.connected&&visible());}
+}
+async function upload(file,intent,category,publicConfirmed=false){
+ if(!file||file.size<1||file.size>(intent==='public-media'?20:50)*1024*1024)throw Error('Invalid file size.');
+ const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+ const mime=file.type||'application/octet-stream';
+ const started=await api('drive-start',{file:{name:file.name.slice(0,200),mime,bytes:file.size,sha256,intent,category,publicConfirmed}});
+ if(!started.alreadyUploaded){
+  const u=new URL(started.sessionUrl);if(u.origin!=='https://www.googleapis.com'||u.pathname!=='/upload/drive/v3/files'||!u.searchParams.has('upload_id')||!started.accessToken)throw Error('Unexpected Google upload destination.');
+  const r=await fetch(u.href,{method:'PUT',headers:{Authorization:'Bearer '+started.accessToken,'Content-Type':mime},body:file,redirect:'error',cache:'no-store',signal:AbortSignal.timeout(180000)});
+  // Do not persist or display the provider access token or session URI.
+  if(!r.ok)throw Error('Google upload failed (HTTP '+r.status+'). No automatic retry; original file retained.');
+ }
+ await api('drive-finalize',{assetKey:started.assetKey});return started.assetKey;
+}
+async function optimize(file,folder){
+ if(!file.type.startsWith('image/')||file.size<250000||!window.createImageBitmap)return file;
+ let image;try{
+  image=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(image.width,image.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(image.width*scale));c.height=Math.max(1,Math.round(image.height*scale));c.getContext('2d').drawImage(image,0,0,c.width,c.height);
+  const type=folder==='gallery'?'image/jpeg':'image/webp',blob=await new Promise(ok=>c.toBlob(ok,type,0.86));
+  return blob?.type===type&&blob.size<file.size?new File([blob],file.name.replace(/\.[^.]+$/,type==='image/jpeg'?'.jpg':'.webp'),{type}):file;
+ }catch{return file;}finally{image?.close();}
+}
+async function publishPublic(file,folder){
+ const c=await refresh();if(!c.enabled)return '';
+ if(!c.google||!c.cloudflare||!c.connected)throw Error('Complete the one-time automated storage connection before publishing. No Supabase storage fallback was used.');
+ // The existing Studio form calls this only for explicit public saves, never for AI
+ // source files or draft project saves. Private Drive staging happens before CDN publication.
+ const optimized=await optimize(file,folder);
+ message('Backing up approved public media privately…');
+ const key=await upload(optimized,'public-media',folder,true);
+ message('Verifying and publishing public media on Cloudflare…');
+ const out=await api('publish',{assetKey:key,publicConfirmed:true});
+ if(!/^cdn\/[a-f0-9]{64}\.(png|jpg|webp|pdf)$/.test(out.reference||''))throw Error('Cloudflare returned an invalid reference.');
+ message('Public media verified. Saving the Supabase project reference.');return out.reference;
+}
+$('storageRefresh').addEventListener('click',()=>run(async()=>{config=null;await refresh(true);}));
+$('storageConnect').addEventListener('click',()=>{if(visible()&&codeClient)codeClient.requestCode();});
+$('storageDisconnect').addEventListener('click',()=>{if(window.confirm('Disconnect automatic Google authorization? Your Drive files will remain unchanged.'))void run(async()=>{await api('disconnect');config=null;codeClient=null;await refresh(true);message('Google Drive disconnected; files retained.');});});
+$('storagePrivateUpload').addEventListener('click',()=>run(async()=>{
+ const file=$('storagePrivateFile').files[0];if(!file||!$('storagePrivateConsent').checked)throw Error('Select a private file and confirm the storage destination.');
+ await upload(file,'private',$('storageCategory').value);$('storagePrivateFile').value='';$('storagePrivateConsent').checked=false;renderList(await api('list'));message('Private file uploaded, verified and registered in Supabase.');
+}));
+$('storageBackupNow').addEventListener('click',()=>run(async()=>{const out=await api('backup');renderList(await api('list'));message(out.alreadySaved?'Today’s encrypted portfolio data backup already exists.':'Encrypted portfolio data backup verified.');}));
+$('storageLegacyMigrate').addEventListener('click',()=>{if(!window.confirm('Migrate only the reviewed existing published cover and gallery images? Originals will remain in Supabase.'))return;void run(async()=>{
+ for(let i=0;i<50;i++){const out=await api('migrate-legacy',{publicConfirmed:true});message('Verified existing public media; '+out.remaining+' approved files remaining.');if(out.done){message('Approved legacy public media migration completed. Originals retained.');return;}}
+ message('Migration batch limit reached. Refresh and resume if needed.');
+});});
+window.PortfolioStorageAutomation=Object.freeze({publishPublic});
+window.addEventListener('portfolio-admin-session-ready',()=>{if(!busy)void refresh(true).catch(e=>{if(enabledOrigin()&&visible()){card.hidden=false;message(e.message);}});});
+$('logoutBtn')?.addEventListener('click',reset);
+new MutationObserver(()=>{if(!visible())reset();}).observe($('adminPanel'),{attributes:true,attributeFilter:['class']});
+window.addEventListener('pagehide',reset);
+if(visible()&&enabledOrigin())void refresh(true).catch(e=>{card.hidden=false;message(e.message);});
+})();

@@ -14,3 +14,6 @@ Use Supabase CLI or a trusted local PostgreSQL backup workflow after restoring a
 
 ## Boundaries
 No existing database, storage object, project, or permission is modified. Existing private AI source processing stays in Supabase; changing it requires separate secure worker integration and authenticated live testing. No automatic synchronization or cross-provider file migration is performed. Drive access is opt-in and needs your own OAuth configuration; connecting the ChatGPT Google Drive app is separate and may help manage backup folders but does not authorize DataPortfolio itself. Do not create API credentials in chat. Verify Google quota and storage before upload. 
+
+## Persistent automation
+For the new opt-in server-side OAuth and automated storage routing, follow [storage-automation.md](storage-automation.md). The browser-only legacy method remains available while automation is disabled.
