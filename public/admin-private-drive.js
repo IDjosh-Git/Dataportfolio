@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),card=$('drivePrivateCard');if(!card)return;
+const configuredClientId='600882714798-4hk6oslq7chq9e96q583645d51uok3ku.apps.googleusercontent.com',configuredOwner='esoterikjoshua@gmail.com';
 const scope='https://www.googleapis.com/auth/drive.file',base='https://www.googleapis.com/drive/v3',uploadBase='https://www.googleapis.com/upload/drive/v3/files',marker='dataportfolio-private-v1',max=50*1024*1024;
 const status=$('drivePrivateStatus'),actions=$('driveActions'),authorize=$('driveAuthorize'),disconnect=$('driveDisconnect'),prepare=$('drivePrepare');
 let token='',expires=0,client=null,generation=0,busy=false,loadPromise=null;
@@ -34,7 +35,8 @@ function renderFiles(files){
  for(const f of files){if(!safeId(f.id)||f.ownedByMe!==true||f.shared!==false)continue;const li=document.createElement('li'),a=document.createElement('a');a.href='https://drive.google.com/open?id='+encodeURIComponent(f.id);a.target='_blank';a.rel='noopener noreferrer';a.textContent=String(f.name||'Private file');li.append(a,document.createTextNode(' — '+Math.ceil(Number(f.size||0)/1024)+' KiB'));list.append(li);}
 }
 async function quota(){
- const r=await request(base+'/about?fields=storageQuota');const j=await r.json(),q=j.storageQuota;
+ const r=await request(base+'/about?fields=storageQuota,user(emailAddress)');const j=await r.json(),q=j.storageQuota;
+ if(String(j.user?.emailAddress||'').toLowerCase()!==configuredOwner){clear();throw Error('Select the Google account linked to this portfolio.');}
  if(!q||!/^\d+$/.test(q.limit||'')||!/^\d+$/.test(q.usage||''))throw Error('Free storage limit cannot be confirmed. Use Google Drive manually instead.');
  const remaining=Math.max(0,Number(q.limit)-Number(q.usage));$('driveQuota').textContent='Account storage available: '+(remaining/1024**3).toFixed(2)+' GiB (shared with Gmail and Photos).';return remaining;
 }
@@ -46,19 +48,19 @@ async function run(fn){if(busy)return;busy=true;actions.disabled=true;try{await 
 prepare.addEventListener('click',async()=>{
  if(busy)return;busy=true;prepare.disabled=true;clear();
  try{
-  await owner();const id=$('driveClientId').value.trim();if(!safeClientId(id))throw Error('Enter a valid Google OAuth web client ID.');
+  await owner();const id=configuredClientId;if(!safeClientId(id)||$('driveClientId').value.trim()!==id)throw Error('Google OAuth client configuration is invalid.');
   await loadGoogle();if(!visibleOwner())throw Error('Portfolio session ended.');
   const g=generation;
   client=window.google.accounts.oauth2.initTokenClient({client_id:id,scope,include_granted_scopes:false,callback:async r=>{
    if(g!==generation||!visibleOwner())return;
    if(r.error||!r.access_token||!String(r.scope||'').split(/\s+/).includes(scope)){clear();message('Google Drive permission was not granted.');return;}
    token=r.access_token;expires=Date.now()+Math.max(0,Math.min(3600,Number(r.expires_in)||0)-30)*1000;
-   try{await owner();if(g!==generation)return;actions.disabled=!active();disconnect.disabled=false;authorize.disabled=true;await quota();await list();}catch(e){clear();message(e.message);}
+   try{await owner();if(g!==generation)return;disconnect.disabled=false;authorize.disabled=true;await quota();await list();actions.disabled=!active();}catch(e){clear();message(e.message);}
   },error_callback:()=>{if(g===generation)message('Google authorization popup closed or blocked.');}});
   authorize.disabled=false;message('Ready. Authorize only your intended Google account.');
  }catch(e){message(e.message);}finally{busy=false;prepare.disabled=false;}
 });
-authorize.addEventListener('click',()=>{if(visibleOwner()&&client)client.requestAccessToken({prompt:'consent select_account'});});
+authorize.addEventListener('click',()=>{if(visibleOwner()&&client)client.requestAccessToken({prompt:'consent select_account',login_hint:configuredOwner});});
 disconnect.addEventListener('click',()=>{const old=token;clear();if(old)window.google?.accounts?.oauth2?.revoke(old,()=>{});message('Drive authorization cleared. Your files remain unchanged.');});
 $('driveRefresh').addEventListener('click',()=>run(async()=>{await quota();await list();}));
 $('driveUpload').addEventListener('click',()=>run(async()=>{
