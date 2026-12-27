@@ -69,3 +69,50 @@ test('new CDN references resolve only to the fixed content-addressed public orig
  assert.equal(c.resolve('cdn/'+'a'.repeat(64)+'.png'),c.origin+'/published/'+'a'.repeat(64)+'.png');
  for(const p of ['cdn/../private.png','cdn/evil.pdf','private/report.pdf','https://evil.example/x.png','cdn/'+'b'.repeat(64)+'.html'])assert.equal(c.resolve(p),'');dom.window.close();
 });
+
+test('backup encryption key must be distinct from refresh-token key',()=>{
+ assert.equal(configuration({...env,PORTFOLIO_BACKUP_KEY:key}).backup,false);
+ assert.equal(configuration({...env,PORTFOLIO_BACKUP_KEY:'cd'.repeat(32)}).backup,true);
+});
+test('legacy source HTTP 402 stops without contacting Google, Cloudflare or changing a record',async()=>{
+ const item=LEGACY_MEDIA[0];const touched=[];
+ const f=async(url,opts)=>{touched.push({url,method:opts.method});
+  if(url.includes('/auth/v1/user'))return rj(user);
+  if(url.includes('/rest/v1/portfolio_projects?'))return rj([{id:uid,cover_path:item.path,media_gallery:[],updated_at:'2026-01-01'}]);
+  if(url.includes('/storage/v1/object/public/portfolio-media/'))return rj({},402);
+  throw Error('Unexpected provider');
+ };
+ const r=await handleStorage(req('migrate-legacy',{publicConfirmed:true}),{env,fetcher:f});assert.equal(r.status,402);assert.equal(touched.length,3);assert.ok(touched.every(x=>!x.method||x.method==='GET'));
+});
+test('previously uploaded draft media can only be published from a matching stored project reference',async()=>{
+ const touched=[];const f=async(url)=>{touched.push(url);if(url.includes('/auth/v1/user'))return rj(user);if(url.includes('/rest/v1/portfolio_projects?'))return rj([{id:uid,cover_path:'covers/approved.png',media_gallery:[]}]);throw Error('Unexpected provider');};
+ let r=await handleStorage(req('publish-existing',{projectId:uid,path:'covers/other.png',category:'covers',publicConfirmed:true}),{env,fetcher:f});assert.equal(r.status,403);assert.equal(touched.length,2);
+ r=await handleStorage(req('publish-existing',{projectId:uid,path:'covers/../private.png',category:'covers',publicConfirmed:true}),{env,fetcher:f});assert.equal(r.status,400);
+});
+test('direct private upload is reserved, verified by Google SHA-256, and marked in Supabase',async()=>{
+ const sha='a'.repeat(64),fileId='generated123456',parent='folderparent123456',root='folderroot123456',assetKey='drive/private/originals/'+sha;
+ let stored=null,uploaded=false,mutations=0;
+ const folderInfo=id=>({id,mimeType:'application/vnd.google-apps.folder',ownedByMe:true,shared:false,trashed:false});
+ const fetcher=async(url,opts)=>{
+  const u=new URL(url);
+  if(u.pathname==='/auth/v1/user')return rj(user);
+  if(u.pathname==='/rest/v1/portfolio_storage_connections')return rj([{google_email:email,refresh_ciphertext:encrypt('synthetic-refresh',key,'portfolio-drive:'+uid)}]);
+  if(u.hostname==='oauth2.googleapis.com')return rj({access_token:'synthetic-access'});
+  if(u.pathname==='/drive/v3/about')return rj({user:{emailAddress:email},storageQuota:{limit:'16106127360',usage:'0'}});
+  if(u.pathname==='/drive/v3/files'&&(!opts.method||opts.method==='GET'))return rj({files:[folderInfo(u.searchParams.get('q').includes("value='root'")?root:parent)]});
+  if(u.pathname==='/drive/v3/files/generateIds')return rj({ids:[fileId]});
+  if(u.pathname==='/drive/v3/files/'+parent)return rj(folderInfo(parent));
+  if(u.pathname==='/rest/v1/portfolio_storage_assets'){
+    if(opts.method==='POST'){stored=JSON.parse(opts.body);mutations++;return rj([stored]);}
+    if(opts.method==='PATCH'){Object.assign(stored,JSON.parse(opts.body));mutations++;return rj([stored]);}
+    return rj(stored?[stored]:[]);
+  }
+  if(u.pathname==='/upload/drive/v3/files'){const p=JSON.parse(opts.body);assert.equal(p.parents[0],parent);assert.equal(p.appProperties.intent,'private');return new Response('',{status:200,headers:{Location:'https://www.googleapis.com/upload/drive/v3/files?upload_id=synthetic-session'}});}
+  if(u.pathname==='/drive/v3/files/'+fileId){if(!uploaded)return rj({},404);return rj({id:fileId,ownedByMe:true,shared:false,trashed:false,size:'12',sha256Checksum:sha,mimeType:'application/octet-stream',parents:[parent],appProperties:{portfolio:'dataportfolio-automation-v1',intent:'private'}});}
+  throw Error('Unexpected provider '+u.pathname);
+ };
+ const file={name:'original.pbix',mime:'application/octet-stream',bytes:12,sha256:sha,intent:'private',category:'originals'};
+ const begun=await handleStorage(req('drive-start',{file}),{env,fetcher});assert.equal(begun.status,200);const out=await begun.json();assert.equal(out.assetKey,assetKey);assert.equal(out.fileId,fileId);assert.equal(stored.verified,false);
+ uploaded=true;const finished=await handleStorage(req('drive-finalize',{assetKey}),{env,fetcher});assert.equal(finished.status,200);assert.equal(stored.verified,true);assert.equal(mutations,2);
+ const again=await handleStorage(req('drive-start',{file}),{env,fetcher});assert.equal(again.status,200);assert.equal((await again.json()).alreadyUploaded,true);assert.equal(mutations,2);
+});

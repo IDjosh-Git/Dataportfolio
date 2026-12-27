@@ -8,11 +8,13 @@ const production='https://idjoshportfolio.vercel.app',scope='https://www.googlea
 const clientId='600882714798-4hk6oslq7chq9e96q583645d51uok3ku.apps.googleusercontent.com';
 const ownerEmail='esoterikjoshua@gmail.com';
 const status=$('storageAutomationStatus'),actions=$('storagePrivateActions');
-let config=null,configInFlight=null,codeClient=null,googlePromise=null,busy=false,generation=0;
+let config=null,configInFlight=null,codeClient=null,googlePromise=null,busy=false,generation=0,driveReady=false;
 const enabledOrigin=()=>location.origin===production;
+const otherLiveOrigin=()=>location.protocol==='https:'&&location.hostname.endsWith('.vercel.app')&&!enabledOrigin();
+const hide=(el,hidden)=>{if(el){el.hidden=hidden;el.classList.toggle('hidden',hidden);}};
 const visible=()=>!$('adminPanel')?.classList.contains('hidden')&&$('authPanel')?.classList.contains('hidden');
 function message(s){status.textContent=s;}
-function reset(){generation++;config=null;configInFlight=null;codeClient=null;actions.disabled=true;$('storageConnect').disabled=true;$('storageDisconnect').disabled=true;$('storageFileList').replaceChildren();$('storageQuota').textContent='';$('storagePrivateFile').value='';$('storagePrivateConsent').checked=false;card.hidden=true;}
+function reset(){generation++;driveReady=false;config=null;configInFlight=null;codeClient=null;actions.disabled=true;$('storageConnect').disabled=true;$('storageDisconnect').disabled=true;$('storageFileList').replaceChildren();$('storageQuota').textContent='';$('storagePrivateFile').value='';$('storagePrivateConsent').checked=false;hide(card,true);}
 async function api(action,params={}){
  if(!enabledOrigin()||!visible())throw Error('Open the verified production Portfolio Studio.');
  const g=generation,{data,error}=await window.supabaseClient.auth.getSession();
@@ -54,9 +56,9 @@ async function refresh(force=false){
   const next=await api('status');
   if(g!==generation)return {enabled:false};
   config=next;
-  card.hidden=!next.enabled;
+  hide(card,!next.enabled);driveReady=false;
   // Never mix the old manual full-manifest publisher with automated publication.
-  $('manualCloudMediaCard').hidden=!!next.enabled;$('drivePrivateCard').hidden=!!next.enabled;
+  hide($('manualCloudMediaCard'),!!next.enabled);hide($('drivePrivateCard'),!!next.enabled);
   if(!next.enabled)return next;
   $('storageBackupNow').disabled=!next.backup;
   $('storageLegacyMigrate').disabled=!next.cloudflare;
@@ -64,14 +66,14 @@ async function refresh(force=false){
   actions.disabled=true;$('storageConnect').disabled=true;
   if(!next.google){message('Automation configured but secure Google credentials or encryption key are missing.');return next;}
   if(!next.connected){message('Connect Google Drive once. Your later Studio sessions will refresh automatically.');await setupConsent();return next;}
-  try{const out=await api('list');renderList(out);actions.disabled=false;message('Google Drive automatically authenticated. '+(next.cloudflare?'Cloudflare publishing configured.':'Cloudflare credentials not configured.')+(next.scheduled?' Daily encrypted backups enabled.':''));}
+  try{const out=await api('list');renderList(out);driveReady=true;actions.disabled=false;message('Google Drive automatically authenticated. '+(next.cloudflare?'Cloudflare publishing configured.':'Cloudflare credentials not configured.')+(next.scheduled?' Daily encrypted backups enabled.':''));}
   catch(e){message(e.message);await setupConsent();}
   return next;
  })().finally(()=>{configInFlight=null;});return configInFlight;
 }
 async function run(fn){if(busy)return;busy=true;actions.disabled=true;$('storageRefresh').disabled=true;
  try{await fn();}catch(e){message(e?.message||'Storage operation failed.');}
- finally{busy=false;$('storageRefresh').disabled=false;actions.disabled=!(config?.connected&&visible());}
+ finally{busy=false;$('storageRefresh').disabled=false;actions.disabled=!(driveReady&&visible());}
 }
 async function upload(file,intent,category,publicConfirmed=false){
  if(!file||file.size<1||file.size>(intent==='public-media'?20:50)*1024*1024)throw Error('Invalid file size.');
@@ -96,6 +98,7 @@ async function optimize(file,folder){
  }catch{return file;}finally{image?.close();}
 }
 async function publishPublic(file,folder){
+ if(otherLiveOrigin())throw Error('Publish media from '+production+' to keep storage routing secure.');
  const c=await refresh();if(!c.enabled)return '';
  if(!c.google||!c.cloudflare||!c.connected)throw Error('Complete the one-time automated storage connection before publishing. No Supabase storage fallback was used.');
  // The existing Studio form calls this only for explicit public saves, never for AI
@@ -120,10 +123,20 @@ $('storageLegacyMigrate').addEventListener('click',()=>{if(!window.confirm('Migr
  for(let i=0;i<50;i++){const out=await api('migrate-legacy',{publicConfirmed:true});message('Verified existing public media; '+out.remaining+' approved files remaining.');if(out.done){message('Approved legacy public media migration completed. Originals retained.');return;}}
  message('Migration batch limit reached. Refresh and resume if needed.');
 });});
-window.PortfolioStorageAutomation=Object.freeze({publishPublic});
-window.addEventListener('portfolio-admin-session-ready',()=>{if(!busy)void refresh(true).catch(e=>{if(enabledOrigin()&&visible()){card.hidden=false;message(e.message);}});});
+async function publishExisting(projectId,path,category){
+ if(!path||/^cdn\/[a-f0-9]{64}\.(png|jpg|webp|pdf)$/.test(path))return path;
+ if(otherLiveOrigin())throw Error('Publish from '+production+' to keep storage routing secure.');
+ const c=await refresh();if(!c.enabled)return path;
+ if(!c.google||!c.cloudflare||!c.connected)throw Error('Complete the one-time storage connection before publishing this draft.');
+ const out=await api('publish-existing',{projectId,path,category,publicConfirmed:true});
+ if(!/^cdn\/[a-f0-9]{64}\.(png|jpg|webp|pdf)$/.test(out.reference||''))throw Error('Existing public media could not be verified.');
+ return out.reference;
+}
+function retainOriginals(){return enabledOrigin()&&config?.enabled===true;}
+window.PortfolioStorageAutomation=Object.freeze({publishPublic,publishExisting,retainOriginals});
+window.addEventListener('portfolio-admin-session-ready',()=>{if(!busy)void refresh().catch(e=>{if(enabledOrigin()&&visible()){hide(card,false);message(e.message);}});});
 $('logoutBtn')?.addEventListener('click',reset);
 new MutationObserver(()=>{if(!visible())reset();}).observe($('adminPanel'),{attributes:true,attributeFilter:['class']});
 window.addEventListener('pagehide',reset);
-if(visible()&&enabledOrigin())void refresh(true).catch(e=>{card.hidden=false;message(e.message);});
+if(visible()&&enabledOrigin())void refresh().catch(e=>{hide(card,false);message(e.message);});
 })();
