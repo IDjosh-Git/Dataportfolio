@@ -1,0 +1,257 @@
+{
+  "origin": "https://hotysnqorkqbiconjskl.supabase.co",
+  "bucket": "portfolio-media",
+  "scope": "Published project covers and gallery images, verified public bucket on 2026-12-27",
+  "items": [
+    {
+      "path": "covers/1788525467486-5yn62o.png",
+      "bytes": 458498,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1794670888068-8wyloh.png",
+      "bytes": 1508542,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1794954784112-nbijen.png",
+      "bytes": 1197837,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1795006969437-5oxfz4.png",
+      "bytes": 305431,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1795210041895-bpzyx7.png",
+      "bytes": 51748,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1795713296161-7b3gv6.png",
+      "bytes": 586879,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1795737720058-n9dydr.png",
+      "bytes": 106618,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1795738514884-6gm7ip.png",
+      "bytes": 862833,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1795739007874-kquboz.png",
+      "bytes": 296569,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1795739305006-vz5n1j.png",
+      "bytes": 157655,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1795739982530-iqcga7.png",
+      "bytes": 1318628,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1796644992613-gxzq9k.png",
+      "bytes": 116919,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1796645143050-41vw26.png",
+      "bytes": 1036398,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1796645438972-zk7dc2.png",
+      "bytes": 204976,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1796645695372-ldtaj3.png",
+      "bytes": 294841,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1796646478629-wibqm4.png",
+      "bytes": 236997,
+      "mime": "image/png"
+    },
+    {
+      "path": "covers/1796647376966-u76b0c.png",
+      "bytes": 129831,
+      "mime": "image/png"
+    },
+    {
+      "path": "gallery/1794954802264-bo912v.jpg",
+      "bytes": 48162,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1794954803596-o3ypfb.jpg",
+      "bytes": 93121,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795006975631-4o5u4l.jpg",
+      "bytes": 125044,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795006976938-7ais9u.jpg",
+      "bytes": 109643,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795006978188-nqi4ei.jpg",
+      "bytes": 118389,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795713320679-rkyopz.jpg",
+      "bytes": 98430,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795737725896-w92el5.jpg",
+      "bytes": 72415,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795737726589-o07ww3.jpg",
+      "bytes": 75356,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795737727649-x52ei8.jpg",
+      "bytes": 109009,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795737728910-bc08j8.jpg",
+      "bytes": 72386,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795737730199-b7mrd5.jpg",
+      "bytes": 72824,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795737731423-sxr3hp.jpg",
+      "bytes": 70762,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795738521436-e7xpph.jpg",
+      "bytes": 89520,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795739014393-7jumqe.jpg",
+      "bytes": 48162,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795739015112-s5k7f6.jpg",
+      "bytes": 93121,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795739315361-i0zdd1.jpg",
+      "bytes": 45258,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795739316001-8u9eva.jpg",
+      "bytes": 130342,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795739317164-42s626.jpg",
+      "bytes": 119180,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795739318095-37fgda.jpg",
+      "bytes": 85852,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795740045223-gq8d2h.jpg",
+      "bytes": 128867,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795740046966-68td2f.jpg",
+      "bytes": 132487,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795740049032-6dcedw.jpg",
+      "bytes": 129970,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795740051292-v8qndp.jpg",
+      "bytes": 120258,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1795740052995-fb5huf.jpg",
+      "bytes": 126987,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1796389803701-lzi1t5.jpg",
+      "bytes": 116645,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1796389804508-crnkwu.jpg",
+      "bytes": 121003,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1796519145634-8jn7xa.jpg",
+      "bytes": 64443,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1796519147797-n4kh07.jpg",
+      "bytes": 85045,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1796519150814-fnitul.jpg",
+      "bytes": 82230,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1796519155825-ub4ynk.jpg",
+      "bytes": 86745,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1796519162486-237u1v.jpg",
+      "bytes": 79952,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1796645700427-0bgpsa.jpg",
+      "bytes": 84997,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "gallery/1796645701403-0ndkun.jpg",
+      "bytes": 101791,
+      "mime": "image/jpeg"
+    }
+  ]
+}

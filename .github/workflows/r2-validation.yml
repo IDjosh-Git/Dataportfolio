@@ -1,0 +1,16 @@
+name: R2 migration preparation checks
+on:
+  push:
+    branches: [r2-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test scripts/test-r2-storage-contract.mjs
+      - run: node scripts/r2-migrate-public.mjs
