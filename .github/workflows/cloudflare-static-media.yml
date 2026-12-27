@@ -14,6 +14,11 @@ jobs:
         with:
           persist-credentials: false
       - run: node scripts/cloudflare-static-media.mjs --verify
-      - name: Single Supabase access probe (no retry)
-        run: |
-          node --input-type=module -e 'import fs from "node:fs";const i=JSON.parse(fs.readFileSync("docs/cloudflare-public-allowlist.json","utf8"));const p=i.items[0].path;try{const r=await fetch(i.origin+"/storage/v1/object/public/portfolio-media/"+p.split("/").map(encodeURIComponent).join("/"),{method:"HEAD",redirect:"error",signal:AbortSignal.timeout(12000)});console.log("Supabase source HTTP "+r.status);}catch(e){console.log("Supabase source unreachable");}'
+      - name: Recover approved published media once
+        run: node scripts/recover-cloudflare-media.mjs
+      - name: Store verified public media packages for reviewed deployment
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-public-media
+          path: cloudflare-public-media/
+          retention-days: 3
