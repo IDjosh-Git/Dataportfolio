@@ -15,7 +15,7 @@
     return validPath(value) ? value : '';
   }
   function storageUrl(path) {
-    return MEDIA_BASE + path.split('/').map(encodeURIComponent).join('/');
+    return window.PortfolioCloudMedia?.resolve(path) || MEDIA_BASE + path.split('/').map(encodeURIComponent).join('/');
   }
   function setFavicon(url, type) {
     const icon = document.getElementById('themeFavicon');

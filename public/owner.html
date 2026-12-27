@@ -12,7 +12,8 @@
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#0d080c" />
   <script>try{const v=localStorage.getItem('idowu-portfolio-theme');document.documentElement.dataset.theme=(v==='light'||v==='dark')?v:'dark';}catch(_){document.documentElement.dataset.theme='dark';}document.documentElement.dataset.palette='orange';document.documentElement.classList.add('site-palette-pending');</script><style>html.site-palette-pending{color-scheme:light dark}</style><script src="site-palette-bootstrap.js?v=1708f62af87a" onerror="document.documentElement.classList.remove(\'site-palette-pending\')"></script>
-  <script src="portfolio-branding.js?v=5529f948f0c7"></script>
+  <script src="portfolio-cloud-media.js"></script>
+<script src="portfolio-branding.js?v=5529f948f0c7"></script>
   <script src="admin-startup.js?v=f2ed4efc1f6c" onerror="document.documentElement.dataset.studioStartup='failed';document.addEventListener('DOMContentLoaded',()=>{document.getElementById('studioStartupMessage').textContent='Studio could not finish loading. Check your connection and reload.';},{once:true});"></script>
   <link id="themeFavicon" rel="icon" href="assets/portfolio-mark-orange.svg" type="image/svg+xml" />
   
@@ -1144,6 +1145,7 @@ Previous role | Organisation | 2020–2023 | Key contribution"></textarea><small
       <section class="tab-page studio-settings" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" data-page="settings" hidden>
         <header class="admin-section-heading"><span class="eyebrow">WORKSPACE CONFIGURATION</span><h2>Site settings</h2><p>Manage appearance and connections.</p></header>
         <div class="studio-settings-grid">
+          <article class="studio-setting-card"><h3>Cloudflare public media</h3><p>Free static hosting for explicitly published media. Private files and draft AI documents stay in Supabase. Prepare a public replacement package for a published asset; deployment is a separate reviewed step.</p><p><a href="https://portfolio-media.esoterikjoshua-801.workers.dev/assets/hero-analytics-workspace.webp" target="_blank" rel="noopener noreferrer">Check media service</a></p><label>Published storage path <input id="cloudMediaPath" type="text" placeholder="gallery/example.png" maxlength="200" autocomplete="off"></label><label>Public replacement file <input id="cloudMediaFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf"></label><label><input id="cloudMediaConfirm" type="checkbox"> I confirm this file is intended for public distribution.</label><button id="cloudMediaPrepare" type="button" class="btn btn-secondary">Prepare publishing package</button><p id="cloudMediaStatus" role="status" aria-live="polite">No file selected.</p></article>
           <article class="studio-setting-card"><h3>API connection</h3><p id="studioApiDetails">Checking configured backend…</p><span id="studioApiIndicator" class="studio-status">Unverified</span></article>
           <article class="studio-setting-card"><h3>Deployment</h3><p id="studioDeployDetails">Checking the server route. Content edits do not trigger a deployment.</p><span id="studioDeploySettingsStatus" class="studio-status">Checking route…</span></article>
           <article class="studio-setting-card"><h3>Appearance</h3><p>Use the theme button in the Studio header to publish a colour palette.</p></article>
@@ -1609,7 +1611,7 @@ let loadedProjects = [];
 
 function publicStorageUrl(path) {
   if (!path) return "";
-  return supabaseClient.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl;
+  return window.PortfolioCloudMedia?.resolve(path) || supabaseClient.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl;
 }
 
 async function removeStorageFiles(paths) {
@@ -2156,5 +2158,6 @@ void checkSession().catch(err=>setStatus('authMessage','Session error: '+(err.me
   <script src="premium-icons-v12.js?v=88677eb0be82" defer></script>
   
   <script src="admin-background-ai.js?v=f32c7c4239d2" defer></script>
-<script src="admin-confirm.js?v=bad69baaf40a" defer></script><script src="admin-v58-40-7-9.js?v=4020bb71a022" defer></script></body>
+<script src="admin-confirm.js?v=bad69baaf40a" defer></script><script src="admin-v58-40-7-9.js?v=4020bb71a022" defer></script><script src="admin-cloud-media.js"></script>
+</body>
 </html>

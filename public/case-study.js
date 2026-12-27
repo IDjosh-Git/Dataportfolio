@@ -6,7 +6,7 @@
  const id=params.get('id')||'';
  const adminPreview=params.get('admin_preview')==='1';
  const $=q=>document.getElementById(q);
- const readURL=path=>api+'/storage/v1/object/public/portfolio-media/'+String(path).split('/').map(encodeURIComponent).join('/');
+ const readURL=path=>window.PortfolioCloudMedia?.resolve(path)||api+'/storage/v1/object/public/portfolio-media/'+String(path).split('/').map(encodeURIComponent).join('/');
  let caseNavEntries=[];
  let caseNavFrame=0;
  function updateCaseLocation(){

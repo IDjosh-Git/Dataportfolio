@@ -7,7 +7,7 @@
   const totalLabel = document.getElementById('solaraProjectTotal');
   const progress = document.getElementById('solaraRailProgress');
   const sourceURL = 'https://hotysnqorkqbiconjskl.supabase.co/storage/v1/object/public/portfolio-media/';
-  const pathURL = (path) => sourceURL + String(path).split('/').map(encodeURIComponent).join('/');
+  const pathURL = (path) => window.PortfolioCloudMedia?.resolve(path) || sourceURL + String(path).split('/').map(encodeURIComponent).join('/');
   let observer;
   let activeProjects = [];
   let lastSignature = "";

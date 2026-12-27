@@ -2,7 +2,7 @@ name: Browser smoke tests
 on:
   pull_request:
   push:
-    branches: [v74-validation, egress-validation]
+    branches: [v74-validation, egress-validation, static-media-validation]
   workflow_dispatch:
 permissions:
   contents: read

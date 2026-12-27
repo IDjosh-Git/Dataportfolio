@@ -1,0 +1,19 @@
+name: Cloudflare static media verification
+on:
+  push:
+    branches: [static-media-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/cloudflare-static-media.mjs --verify
+      - name: Single Supabase access probe (no retry)
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";const i=JSON.parse(fs.readFileSync("docs/cloudflare-public-allowlist.json","utf8"));const p=i.items[0].path;try{const r=await fetch(i.origin+"/storage/v1/object/public/portfolio-media/"+p.split("/").map(encodeURIComponent).join("/"),{method:"HEAD",redirect:"error",signal:AbortSignal.timeout(12000)});console.log("Supabase source HTTP "+r.status);}catch(e){console.log("Supabase source unreachable");}'

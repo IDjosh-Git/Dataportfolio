@@ -36,6 +36,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
 <meta content="Portfolio — Published work" name="twitter:title"/>
 <meta content="Explore published projects, professional experience, and contact information." name="twitter:description"/>
+<script src="portfolio-cloud-media.js"></script>
 <script src="portfolio-branding.js?v=5529f948f0c7"></script>
 <link href="assets/portfolio-mark-orange.svg" id="themeFavicon" rel="icon" type="image/svg+xml"/>
 
@@ -378,7 +379,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
       function publicStorageUrl(path) {
         if (!path) return "";
-        return SUPABASE_URL + "/storage/v1/object/public/portfolio-media/" + encodeStoragePath(path);
+        return window.PortfolioCloudMedia?.resolve(path) || SUPABASE_URL + "/storage/v1/object/public/portfolio-media/" + encodeStoragePath(path);
       }
 
       function escapeHtml(value) {
@@ -715,6 +716,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
       const workspaceImage = document.getElementById('heroWorkspaceImage');
       const workspaceFill = document.getElementById('heroWorkspaceFill');
+      window.PortfolioCloudMedia?.useSeedHero(workspaceImage);
       const defaultWorkspaceImage = workspaceImage?.src;
       const defaultWorkspaceSrcset = workspaceImage?.getAttribute('srcset') || '';
       workspaceImage?.addEventListener('load', () => {

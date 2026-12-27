@@ -129,7 +129,8 @@
   "git": {
     "deploymentEnabled": {
       "v74-validation": false,
-      "egress-validation": false
+      "egress-validation": false,
+      "static-media-validation": false
     }
   }
 }
