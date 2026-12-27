@@ -130,7 +130,8 @@
     "deploymentEnabled": {
       "v74-validation": false,
       "egress-validation": false,
-      "static-media-validation": false
+      "static-media-validation": false,
+      "drive-validation": false
     }
   }
 }
