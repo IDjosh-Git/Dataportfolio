@@ -86,6 +86,15 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/owner.html",
+      "headers": [
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
     }
   ],
   "functions": {
@@ -96,6 +105,12 @@
     "api/project-worker.mjs": {
       "includeFiles": "node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs",
       "maxDuration": 60
+    },
+    "api/storage-orchestrator.mjs": {
+      "maxDuration": 120
+    },
+    "api/storage-backup.mjs": {
+      "maxDuration": 120
     }
   },
   "installCommand": "npm ci --include=dev",
@@ -131,7 +146,14 @@
       "v74-validation": false,
       "egress-validation": false,
       "static-media-validation": false,
-      "drive-validation": false
+      "drive-validation": false,
+      "storage-automation-validation": false
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/storage-backup",
+      "schedule": "0 2 * * *"
+    }
+  ]
 }
