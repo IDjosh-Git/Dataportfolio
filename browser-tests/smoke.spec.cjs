@@ -1,9 +1,9 @@
-const { test, expect } = require('@playwright/test');
+const {test,expect,newFixtureContext} = require('./media-fixtures.cjs');
 const pages = ['/', '/projects.html', '/certifications.html', '/profile.html', '/contact.html', '/owner.html'];
 for (const route of pages) {
   test(`mobile and desktop smoke ${route}`, async ({ browser }) => {
     for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
-      const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+      const context = await newFixtureContext(browser, { viewport, reducedMotion: 'reduce' });
       const page = await context.newPage();
       const localErrors = [];
       page.on('pageerror', error => { if (!/network|fetch|supabase|unauthorized|authentication/i.test(error.message)) localErrors.push(error.message); });
@@ -23,7 +23,7 @@ for (const route of pages) {
 
 test('analytics hero and light-mode action contrast', async ({ browser }) => {
   for (const width of [390, 1366]) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
+    const context = await newFixtureContext(browser, { viewport: { width, height: 844 }, reducedMotion: 'reduce' });
     try {
       const page = await context.newPage();
       await page.route('**/rest/v1/portfolio_projects?**', route => route.fulfill({ json: [] }));
@@ -55,7 +55,7 @@ test('analytics hero and light-mode action contrast', async ({ browser }) => {
 
 test('workspace background is static even without reduced motion', async ({ browser }) => {
   for (const width of [390, 1366]) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
+    const context = await newFixtureContext(browser, { viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
     try {
       const page = await context.newPage();
       await page.goto('http://127.0.0.1:4173/');

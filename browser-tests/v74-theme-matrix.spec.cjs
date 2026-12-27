@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect,newFixtureContext}=require('./media-fixtures.cjs');
 test('all 24 sign-in presets render in light and dark at mobile and desktop widths',async({page})=>{
  test.setTimeout(180000);
  await page.route('**/owner.html',async route=>{const response=await route.fetch();const body=(await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');await route.fulfill({response,body});});

@@ -1,7 +1,6 @@
 name: Production performance and visual audit
 on:
-  push:
-    branches: [main]
+  # Full live screenshots and Lighthouse intentionally run only on request.
   workflow_dispatch:
 permissions:
   contents: read

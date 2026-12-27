@@ -2,7 +2,7 @@ name: Browser smoke tests
 on:
   pull_request:
   push:
-    branches: [v74-validation]
+    branches: [v74-validation, egress-validation]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,7 +35,7 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           node -e 'const u="http://127.0.0.1:4173/"; (async()=>{for(let i=0;i<30;i++){try{const r=await fetch(u);if(r.ok)process.exit(0)}catch{}await new Promise(r=>setTimeout(r,250))}process.exit(1)})()'
-          npx playwright test browser-tests/smoke.spec.cjs browser-tests/v74-theme-matrix.spec.cjs --reporter=line --workers=2
+          npx playwright test browser-tests/smoke.spec.cjs browser-tests/v74-theme-matrix.spec.cjs browser-tests/media-egress.spec.cjs --reporter=line --workers=2
       - name: Upload minification audit
         if: always()
         uses: actions/upload-artifact@v4

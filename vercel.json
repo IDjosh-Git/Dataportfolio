@@ -115,7 +115,7 @@
         "search": ""
       }
     ],
-    "minimumCacheTTL": 300,
+    "minimumCacheTTL": 86400,
     "qualities": [
       85
     ],
@@ -128,7 +128,8 @@
   },
   "git": {
     "deploymentEnabled": {
-      "v74-validation": false
+      "v74-validation": false,
+      "egress-validation": false
     }
   }
 }

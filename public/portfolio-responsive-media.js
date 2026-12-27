@@ -12,11 +12,17 @@
  function optimized(original,width){return '/_vercel/image?url='+encodeURIComponent(original)+'&w='+width+'&q=85';}
  function set(image,original,options={}){
   if(!image||!original)return;
+  const widths=(options.widths||[320,640,960]).filter(w=>allowed.includes(w));
+  const sizes=options.sizes||'(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 400px';
+  const signature=JSON.stringify([original,production,widths,sizes]);
+  if(image.dataset.mediaSignature===signature&&image.getAttribute('src')&&(!image.complete||image.naturalWidth>0))return;
+  image.dataset.mediaSignature=signature;
   const prior=active.get(image);if(prior)image.removeEventListener('error',prior,true);
+  if(!image.hasAttribute('decoding'))image.decoding='async';
+  if(!image.hasAttribute('loading'))image.loading='lazy';
   image.removeAttribute('srcset');image.removeAttribute('sizes');
   image.dataset.originalImage=original;
   if(!production||!eligible(original)){image.src=original;return;}
-  const widths=(options.widths||[320,640,960]).filter(w=>allowed.includes(w));
   if(!widths.length){image.src=original;return;}
   function fallback(event){
    // Allow the existing component's failure handler to run only if the original also fails.
@@ -25,7 +31,7 @@
    image.removeAttribute('srcset');image.removeAttribute('sizes');image.src=original;
   }
   active.set(image,fallback);image.addEventListener('error',fallback,true);
-  image.sizes=options.sizes||'(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 400px';
+  image.sizes=sizes;
   image.srcset=widths.map(w=>optimized(original,w)+' '+w+'w').join(', ');
   image.src=optimized(original,widths[0]);
  }
