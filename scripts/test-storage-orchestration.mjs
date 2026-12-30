@@ -116,3 +116,16 @@ test('direct private upload is reserved, verified by Google SHA-256, and marked 
  uploaded=true;const finished=await handleStorage(req('drive-finalize',{assetKey}),{env,fetcher});assert.equal(finished.status,200);assert.equal(stored.verified,true);assert.equal(mutations,2);
  const again=await handleStorage(req('drive-start',{file}),{env,fetcher});assert.equal(again.status,200);assert.equal((await again.json()).alreadyUploaded,true);assert.equal(mutations,2);
 });
+
+test('OAuth exchange reports only allowlisted Google error codes and never raw details',async()=>{
+ for(const [reason,http,expected] of [['invalid_client',401,'invalid_client'],['redirect_uri_mismatch',400,'redirect_uri_mismatch'],['unauthorized_client',400,'unauthorized_client'],['invalid_grant',400,'invalid_grant'],['synthetic-sensitive-data',400,'unclassified_error']]){
+  const fetcher=async(url)=>{if(url.includes('/auth/v1/user'))return rj(user);if(url==='https://oauth2.googleapis.com/token')return rj({error:reason,error_description:'synthetic-secret-never-display'},http);throw Error('unexpected provider');};
+  const res=await handleStorage(req('connect',{code:'synthetic-one-time-code'}),{env,fetcher});const out=await res.json();
+  assert.equal(res.status,reason==='invalid_grant'?409:502);assert.ok(out.error.includes('('+expected+', HTTP '+http+')'));assert.ok(!JSON.stringify(out).includes('synthetic-secret-never-display'));assert.ok(!JSON.stringify(out).includes('synthetic-sensitive-data'));
+ }
+});
+test('OAuth secret formatting errors stop before contacting the token endpoint',async()=>{
+ let requests=0;
+ const res=await handleStorage(req('connect',{code:'synthetic-one-time-code'}),{env:{...env,GOOGLE_OAUTH_CLIENT_SECRET:' synthetic-secret '},fetcher:async(url)=>{requests++;assert.ok(url.includes('/auth/v1/user'));return rj(user);}});
+ assert.equal(res.status,503);assert.equal(requests,1);const out=await res.json();assert.match(out.error,/surrounding whitespace/);assert.ok(!out.error.includes('synthetic-secret'));
+});
