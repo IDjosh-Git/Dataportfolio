@@ -442,6 +442,12 @@ test('mobile menu exposes one set of links and groups navigation tools below the
       await expect(current).toHaveAttribute('href', route);
       await expect(current).toBeFocused();
       expect(await current.evaluate(el => getComputedStyle(el, '::after').borderRightWidth)).toBe('2px');
+      const heights = await links.evaluateAll(items => items.map(el => el.getBoundingClientRect().height));
+      expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(1);
+      const backdrop = page.locator('.mobile-navigation-backdrop');
+      await expect(backdrop).toBeVisible();
+      await expect(backdrop).toHaveCSS('backdrop-filter', 'blur(7px)');
+      expect(await page.evaluate(() => document.elementFromPoint(3, innerHeight - 4)?.classList.contains('mobile-navigation-backdrop'))).toBe(true);
       const tools = menu.getByRole('group', { name: 'Navigation tools' });
       await expect(tools.getByRole('button', { name: 'Search portfolio sections' })).toBeVisible();
       await expect(tools.locator('[data-theme-switch]')).toBeVisible();
@@ -449,6 +455,14 @@ test('mobile menu exposes one set of links and groups navigation tools below the
       await page.keyboard.press('Escape');
       await expect(toggle).toBeFocused();
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(backdrop).toBeHidden();
+      if (route === '/profile.html') {
+        await toggle.click();
+        await page.mouse.click(3, 716);
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        await expect(backdrop).toBeHidden();
+        await expect(toggle).toBeFocused();
+      }
     }
   } finally {
     await context.close();

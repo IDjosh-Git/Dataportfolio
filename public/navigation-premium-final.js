@@ -9,6 +9,13 @@
   const searchBtn = panel.querySelector('.mobile-nav-search');
   const commandBtn = document.getElementById('wineQuickNav');
   const firstLink = panel.querySelector('a[href]');
+  const header = menuBtn.closest('#siteHeader');
+  const backdrop = document.createElement('div');
+  backdrop.className = 'mobile-navigation-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  backdrop.hidden = true;
+  document.body.append(backdrop);
+
   const mobileNavigation = window.matchMedia('(max-width: 1160px)');
   const themeButton = menuBtn.closest('.nav-actions')?.querySelector('[data-theme-switch]');
   const desktopThemeSlot = themeButton && document.createComment('Desktop appearance control');
@@ -27,6 +34,7 @@
     const next = Boolean(open) && mobileNavigation.matches;
     panel.classList.toggle('is-open', next);
     panel.inert = !next;
+    backdrop.hidden = !next;
     menuBtn.setAttribute('aria-expanded', String(next));
     menuBtn.setAttribute('aria-label', next ? 'Close menu' : 'Open menu');
     document.body.classList.toggle('navigation-menu-open', next);
@@ -34,7 +42,6 @@
   }
 
   if (document.documentElement.dataset.publicPage === 'home') {
-    const header = menuBtn.closest('#siteHeader');
     if (header) {
       const updateHeaderSurface = () => header.toggleAttribute('data-past-top', window.scrollY > 16);
       updateHeaderSurface();
@@ -58,8 +65,9 @@
     commandBtn?.click();
   });
 
+  backdrop.addEventListener('click', () => setOpen(false, { focus: true }));
   document.addEventListener('pointerdown', (event) => {
-    if (isOpen() && !event.target.closest('#siteHeader')) setOpen(false);
+    if (isOpen() && event.target !== backdrop && !event.target.closest('#siteHeader')) setOpen(false);
   });
 
   document.addEventListener('keydown', (event) => {
