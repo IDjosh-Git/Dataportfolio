@@ -1748,6 +1748,30 @@ function clearProjectEditMode() {
   $("reportHelp").textContent = "Upload the report file visitors should be able to open.";
 }
 
+function preferArchivedProjectFile(link, path) {
+  if (!/^(covers|reports)\//.test(path) || !window.PortfolioStorageAutomation?.readProjectFile) return;
+  link.addEventListener("click", async (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const preview = window.open("", "_blank");
+    if (!preview) return;
+    event.preventDefault();
+    preview.opener = null;
+    try {
+      const file = await window.PortfolioStorageAutomation.readProjectFile(path);
+      if (preview.closed) return;
+      if (file) {
+        const url = URL.createObjectURL(file);
+        preview.location.replace(url);
+        setTimeout(() => URL.revokeObjectURL(url), 5 * 60 * 1000);
+        return;
+      }
+    } catch (_) {
+      // Unarchived files and provider interruptions can use the retained source.
+    }
+    if (!preview.closed) preview.location.replace(link.href);
+  });
+}
+
 function showCurrentFiles(project) {
   const coverRow = $("currentCoverRow");
   const reportRow = $("currentReportRow");
@@ -1762,6 +1786,7 @@ function showCurrentFiles(project) {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "View current cover ↗";
+    if (!project.is_published) preferArchivedProjectFile(link, project.cover_path);
     coverRow.append(label, link);
   } else {
     coverRow.innerHTML = '<span class="muted-note">No cover image currently uploaded.</span>';
@@ -1775,6 +1800,7 @@ function showCurrentFiles(project) {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "Open current report ↗";
+    if (!project.is_published) preferArchivedProjectFile(link, project.report_path);
     reportRow.append(label, link);
   } else {
     reportRow.innerHTML = '<span class="muted-note">No report file currently uploaded.</span>';
