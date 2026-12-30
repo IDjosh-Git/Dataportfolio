@@ -16,6 +16,8 @@ test('30 unique presets, 60 accessible colour pairs, grouped dropdown and valid 
  assert.ok(select.includes('value="'+entry.key+'"'));assert.ok(fs.existsSync('public/assets/portfolio-mark-'+entry.key+'.svg'));
  for(const mode of ['light','dark']){
   const p=api.resolveTheme(entry.key,{},mode);for(const [fg,bg] of [['text','bg'],['surfaceText','surface'],['onPrimary','primary'],['link','bg'],['surfaceLink','surface']])assert.ok(contrast(p[fg],p[bg])>=4.5,entry.key+' '+mode+' '+fg);
+  assert.ok(contrast(p.primary,p.bg)>=3,entry.key+' '+mode+' action contrast');
+  assert.notEqual(p.bg,p.surface,entry.key+' '+mode+' surface distinction');
   api.apply(entry.key);api.applyMode(mode,true);
   assert.equal(w.document.documentElement.dataset.themePreset,entry.key);
   assert.equal(w.document.documentElement.dataset.palette,entry.base);
