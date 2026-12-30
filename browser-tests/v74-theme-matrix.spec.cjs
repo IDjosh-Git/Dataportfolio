@@ -36,3 +36,16 @@ test('real startup preserves light monochrome form surface with dark private adm
  await expect(page.locator('#loginEmail')).toHaveCSS('color','rgb(28, 32, 40)');
  await expect(page.locator('#loginForm')).not.toHaveClass(/owner-form/);
 });
+
+test('Settings control centre survives the production CSS build at six responsive widths',async({page})=>{
+ await page.route('**/owner.html',async route=>{const response=await route.fetch();const body=(await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');await route.fulfill({response,body});});
+ await page.route('**/rest/v1/portfolio_profile?**',route=>route.fulfill({json:[]}));
+ await page.goto('http://127.0.0.1:4173/owner.html');
+ await page.addScriptTag({url:'/site-palette-bootstrap.js'});
+ await page.evaluate(async()=>{await window.PortfolioSitePalette.ready;document.documentElement.dataset.studioStartup='ready';const $=id=>document.getElementById(id);$('authPanel').classList.add('hidden');$('adminPanel').classList.remove('hidden');for(const p of document.querySelectorAll('.tab-page')){p.hidden=p.id!=='panel-settings';p.classList.toggle('active',!p.hidden);}for(const id of ['manualCloudMediaCard','drivePrivateCard','storageConnect','storageDisconnect','storageRefresh','studioRefresh']){const e=$(id);if(e){e.hidden=true;e.classList.add('hidden');}}$('storageAutomationCard').hidden=false;$('storageAutomationCard').classList.remove('hidden');$('storagePrivateActions').disabled=false;});
+ for(const width of [320,360,390,768,1024,1440]){
+  await page.setViewportSize({width,height:900});
+  const result=await page.evaluate(()=>{const q=s=>document.querySelector(s),summary=q('#panel-settings .settings-summary'),card=q('#storageAutomationCard'),grid=q('#panel-settings .studio-settings-grid'),r=card.getBoundingClientRect(),g=grid.getBoundingClientRect();return {display:getComputedStyle(summary).display,columns:getComputedStyle(summary).gridTemplateColumns.split(' ').length,cardDisplay:getComputedStyle(summary.querySelector('article')).display,cardWidth:r.width,gridWidth:g.width,rootWidth:document.documentElement.scrollWidth,summaryWidth:summary.getBoundingClientRect().width,inputs:[...card.querySelectorAll('input:not([type=checkbox]),select')].map(x=>x.getBoundingClientRect().right)};});
+  expect(result.display).toBe('grid');expect(result.columns).toBe(width<=480?1:width<=780?2:3);expect(result.cardDisplay).toBe('flex');expect(Math.abs(result.cardWidth-result.gridWidth)).toBeLessThanOrEqual(2);expect(result.summaryWidth).toBeGreaterThan(0);expect(result.rootWidth).toBeLessThanOrEqual(width+1);expect(result.inputs.every(x=>x<=width+1)).toBe(true);
+ }
+});
