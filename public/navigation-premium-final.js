@@ -16,7 +16,7 @@
 
   function placeThemeButton() {
     if (!themeButton || !searchBtn) return;
-    if (mobileNavigation.matches) searchBtn.before(themeButton);
+    if (mobileNavigation.matches) searchBtn.after(themeButton);
     else desktopThemeSlot.after(themeButton);
   }
   placeThemeButton();
@@ -30,7 +30,7 @@
     menuBtn.setAttribute('aria-expanded', String(next));
     menuBtn.setAttribute('aria-label', next ? 'Close menu' : 'Open menu');
     document.body.classList.toggle('navigation-menu-open', next);
-    if (focus) (next ? (panel.querySelector('a[aria-current="location"]') || firstLink) : menuBtn)?.focus({ preventScroll: true });
+    if (focus) (next ? (panel.querySelector('a:is([aria-current="page"],[aria-current="location"])') || firstLink) : menuBtn)?.focus({ preventScroll: true });
   }
 
   if (document.documentElement.dataset.publicPage === 'home') {
