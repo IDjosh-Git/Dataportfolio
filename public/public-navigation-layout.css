@@ -33,10 +33,43 @@ html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #sit
 }
 @media (max-width: 1160px) {
   html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-actions :is(.quick-nav-trigger,.public-mode-toggle,.nav-contact) { display: none !important; }
-  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .mobile-panel-footer > .public-mode-toggle {
-    grid-column: 1 / -1;
-    width: 100% !important;
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a {
+    display: grid !important;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto !important;
     min-height: 44px;
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a:is([aria-current="page"],[aria-current="location"]) {
+    background: color-mix(in srgb, var(--site-accent) 13%, var(--site-panel)) !important;
+    border-color: color-mix(in srgb, var(--site-accent) 36%, var(--site-line)) !important;
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a:is([aria-current="page"],[aria-current="location"]) .mobile-link-arrow {
+    visibility: hidden;
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a:is([aria-current="page"],[aria-current="location"])::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    width: 7px;
+    height: 12px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel .mobile-panel-footer {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+    border-top: 1px solid var(--site-line);
+    padding-top: 10px;
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel .mobile-panel-footer > button {
+    grid-column: auto !important;
+    min-height: 44px;
+    min-width: 0;
+    width: 100% !important;
   }
 }
 html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) main :is(section,article,div)[id]:target {
