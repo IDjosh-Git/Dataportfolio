@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import fs from 'node:fs';import {JSDOM} from 'jsdom';
-import {encrypt,decrypt,publicAsset,validateManifest,configuration,handleStorage,handleStorageBackup} from '../lib/storage-orchestration.mjs';
+import {encrypt,decrypt,publicAsset,validateManifest,validatePendingManifest,configuration,handleStorage,handleStorageBackup} from '../lib/storage-orchestration.mjs';
 import {LEGACY_MEDIA} from '../lib/storage-legacy-allowlist.mjs';
 const key='ab'.repeat(32),uid='12345678-1234-4234-8234-123456789abc',email='esoterikjoshua@gmail.com',site='https://idjoshportfolio.vercel.app';
 const env={SUPABASE_URL:'https://hotysnqorkqbiconjskl.supabase.co',SUPABASE_ANON_KEY:'synthetic-key',STUDIO_OWNER_USER_ID:uid,STUDIO_OWNER_EMAIL:email,GOOGLE_OAUTH_CLIENT_SECRET:'mock-google-secret',PORTFOLIO_STORAGE_KEY:key,CLOUDFLARE_API_TOKEN:'mock-cf-secret',PORTFOLIO_STORAGE_AUTOMATION:'1'};
@@ -160,4 +160,12 @@ for(const scenario of ['normal','lost-response-after-commit','uncommitted-file']
   assert.equal(ops[0].file.name,'dataportfolio-storage-test.txt');assert.equal(ops[0].file.intent,'private');assert.equal(ops[0].file.publicConfirmed,false);
   assert.equal(ops[3].file.sha256,expected);assert.equal(ops[3].file.intent,'public-media');assert.equal(ops[3].file.publicConfirmed,true);assert.equal(ops[6].assetKey,'public-media');
  }finally{dom.window.close();}
+});
+
+test('pending CDN reconciliation requires exactly one new path and preserves each existing hash and size',()=>{
+ const seeds=[['/assets/hero-analytics-workspace.webp',89764,'image/webp'],['/assets/hero-workspace.webp',55960,'image/webp'],['/assets/josh-loader-logo.webp',27698,'image/webp'],['/assets/pwa-icon-192.png',18752,'image/png']].map(([path,size,mime],i)=>({path,size,mime,sha256:String(i+1).repeat(64),hash:String(i+1).repeat(32)}));
+ const f=publicAsset(Buffer.from('89504e470d0a1a0a','hex'),'image/png','covers'),next=[...seeds,{path:f.path,size:f.size,mime:f.mime,sha256:f.sha256,hash:f.hash}];
+ assert.deepEqual(validatePendingManifest(seeds,next),next);
+ assert.throws(()=>validatePendingManifest(seeds,seeds));
+ assert.throws(()=>validatePendingManifest(seeds,next.map((x,i)=>i===0?{...x,sha256:'a'.repeat(64)}:x)));
 });
