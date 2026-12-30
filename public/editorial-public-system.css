@@ -74,3 +74,44 @@ html:not(.owner-admin-page) body:not(.owner-body) :focus-visible{outline:3px sol
 @media(prefers-reduced-motion:reduce){.editorial-site-header *, .editorial-site-footer *{animation:none!important;transition:none!important;}}
 
 html[data-theme-preset][data-public-colours]:not(.owner-admin-page){--ed-bg:var(--resolved-bg)!important;--ed-panel:var(--resolved-surface)!important;--ed-text:var(--resolved-text)!important;--ed-accent:var(--resolved-primary)!important;--ed-ink:var(--resolved-onPrimary)!important;--ed-line:color-mix(in srgb,var(--resolved-text) 22%,var(--resolved-bg))!important}
+
+/* Compact footer layout on video, FAQ and case-study pages. */
+@media (max-width: 700px) {
+  html:not(.owner-admin-page) body:not(.owner-body) .editorial-secondary-footer .editorial-footer-cta {
+    padding-block: 16px !important;
+  }
+  .editorial-secondary-footer :is(.editorial-footer-cta,.editorial-footer-content) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .editorial-secondary-footer .editorial-footer-cta > a {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+  }
+  .editorial-secondary-footer .editorial-footer-content {
+    padding-block: 14px;
+  }
+  .editorial-secondary-footer .editorial-footer-content nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+  .editorial-secondary-footer .editorial-footer-content nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .editorial-secondary-footer .editorial-footer-bottom {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 4px 12px;
+    padding-block: 12px;
+  }
+  .editorial-secondary-footer .editorial-footer-bottom > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
