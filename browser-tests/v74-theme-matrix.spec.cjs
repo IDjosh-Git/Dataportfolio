@@ -72,7 +72,7 @@ test('mobile Website Appearance keeps Dark, Light and System on one row',async({
   await page.setViewportSize({width,height:800});
   const buttons=await page.locator('#ownerPaletteMenu [data-site-mode-choice]').evaluateAll(items=>items.map(item=>{
    const r=item.getBoundingClientRect();
-   return {mode:item.dataset.siteMode,top:r.top,left:r.left,right:r.right,height:r.height};
+   return {mode:item.dataset.siteModeChoice,top:r.top,left:r.left,right:r.right,height:r.height};
   }));
   expect(buttons.map(x=>x.mode)).toEqual(['dark','light','system']);
   expect(buttons.every(x=>x.top===buttons[0].top&&x.left>=0&&x.right<=width&&x.height>=44)).toBe(true);
