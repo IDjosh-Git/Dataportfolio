@@ -76,6 +76,7 @@
     window.addEventListener('portfolio-admin-session-ready',()=>void session());
     window.supabaseClient?.auth?.onAuthStateChange?.(()=>setTimeout(session,0));
     void Promise.allSettled([deployment(),session()]);
+    if(location.origin==='https://idjoshportfolio.vercel.app'){let checking=false,last=0;const refresh=async()=>{if(checking||document.hidden||Date.now()-last<60000)return;checking=true;last=Date.now();try{await Promise.allSettled([deployment(),session()]);}finally{checking=false;}};window.addEventListener('focus',()=>void refresh());window.addEventListener('online',()=>void refresh());document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});setInterval(()=>void refresh(),120000);}
     setTimeout(()=>{
       ['overviewAllProjects','overviewActiveSkills','overviewPendingReviews'].forEach(id=>{
         const el=$(id);if(el&&/^(?:Loading|—)$/i.test(el.textContent.trim()))unavailable(id,'Unavailable');

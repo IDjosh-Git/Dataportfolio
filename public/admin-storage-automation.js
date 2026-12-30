@@ -8,9 +8,9 @@ const production='https://idjoshportfolio.vercel.app',scope='https://www.googlea
 const clientId='600882714798-4hk6oslq7chq9e96q583645d51uok3ku.apps.googleusercontent.com';
 const ownerEmail='esoterikjoshua@gmail.com';
 const status=$('storageAutomationStatus'),actions=$('storagePrivateActions');
-let config=null,configInFlight=null,codeClient=null,googlePromise=null,busy=false,generation=0,driveReady=false;
+let config=null,configInFlight=null,codeClient=null,googlePromise=null,busy=false,generation=0,driveReady=false,maintenanceInFlight=false,lastRefresh=0,lastMaintenance=0;
 const enabledOrigin=()=>location.origin===production;
-const otherLiveOrigin=()=>location.protocol==='https:'&&location.hostname.endsWith('.vercel.app')&&!enabledOrigin();
+const otherLiveOrigin=()=>!enabledOrigin();
 const hide=(el,hidden)=>{if(el){el.hidden=hidden;el.classList.toggle('hidden',hidden);}};
 const visible=()=>!$('adminPanel')?.classList.contains('hidden')&&$('authPanel')?.classList.contains('hidden');
 function message(s){status.textContent=s;}
@@ -58,8 +58,9 @@ async function refresh(force=false){
   config=next;
   hide(card,!next.enabled);driveReady=false;
   // Never mix the old manual full-manifest publisher with automated publication.
-  hide($('manualCloudMediaCard'),!!next.enabled);hide($('drivePrivateCard'),!!next.enabled);
+  hide($('manualCloudMediaCard'),true);hide($('drivePrivateCard'),true);
   if(!next.enabled)return next;
+  renderMaintenance(next.maintenance,next.auto);
   $('storageBackupNow').disabled=!next.backup;
   $('storageLegacyMigrate').disabled=!next.cloudflare;
   $('storageLiveTest').disabled=!next.cloudflare;
@@ -72,7 +73,7 @@ async function refresh(force=false){
   return next;
  })().finally(()=>{configInFlight=null;});return configInFlight;
 }
-async function run(fn){if(busy)return;busy=true;actions.disabled=true;$('storageRefresh').disabled=true;
+async function run(fn){if(busy||maintenanceInFlight)return;busy=true;actions.disabled=true;$('storageRefresh').disabled=true;
  try{await fn();}catch(e){message(e?.message||'Storage operation failed.');}
  finally{busy=false;$('storageRefresh').disabled=false;actions.disabled=!(driveReady&&visible());}
 }
@@ -111,7 +112,7 @@ async function optimize(file,folder){
 }
 async function publishPublic(file,folder){
  if(otherLiveOrigin())throw Error('Publish media from '+production+' to keep storage routing secure.');
- const c=await refresh();if(!c.enabled)return '';
+ const c=await refresh();if(!c.enabled)throw Error('Production storage automation is unavailable; no Supabase fallback was used.');
  if(!c.google||!c.cloudflare||!c.connected)throw Error('Complete the one-time automated storage connection before publishing. No Supabase storage fallback was used.');
  // The existing Studio form calls this only for explicit public saves, never for AI
  // source files or draft project saves. Private Drive staging happens before CDN publication.
@@ -162,17 +163,41 @@ $('storageLegacyMigrate').addEventListener('click',()=>{if(!window.confirm('Migr
 async function publishExisting(projectId,path,category){
  if(!path||/^cdn\/[a-f0-9]{64}\.(png|jpg|webp|pdf)$/.test(path))return path;
  if(otherLiveOrigin())throw Error('Publish from '+production+' to keep storage routing secure.');
- const c=await refresh();if(!c.enabled)return path;
+ const c=await refresh();if(!c.enabled)throw Error('Production storage automation is unavailable.');
  if(!c.google||!c.cloudflare||!c.connected)throw Error('Complete the one-time storage connection before publishing this draft.');
  const out=await api('publish-existing',{projectId,path,category,publicConfirmed:true});
  if(!/^cdn\/[a-f0-9]{64}\.(png|jpg|webp|pdf)$/.test(out.reference||''))throw Error('Existing public media could not be verified.');
  return out.reference;
 }
-function retainOriginals(){return enabledOrigin()&&config?.enabled===true;}
-window.PortfolioStorageAutomation=Object.freeze({publishPublic,publishExisting,retainOriginals});
-window.addEventListener('portfolio-admin-session-ready',()=>{if(!busy)void refresh().catch(e=>{if(enabledOrigin()&&visible()){hide(card,false);message(e.message);}});});
+function retainOriginals(){return true;}
+function renderMaintenance(state,enabled){
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+ set('storageArchiveMetric',state?state.archive_verified+' / '+state.archive_total:'—');
+ set('storageBackupMetric',state?.last_backup||'Not yet verified');
+ set('storageMaintenanceMetric',enabled?(state?.last_error?'Retry scheduled':state?.lease_until&&Date.parse(state.lease_until)>Date.now()?'Working':'Automatic'):'Not configured');
+ set('storageMaintenanceDetails',state?.last_error|| (state?.last_run?'Last run: '+new Date(state.last_run).toLocaleString():'Checks and archiving run automatically.'));
+}
+async function autoRefresh(){
+ if(!enabledOrigin()||!visible()||document.hidden||busy||maintenanceInFlight||configInFlight)return;
+ const now=Date.now();if(now-lastRefresh<30000)return;lastRefresh=now;
+ try{
+  const c=await refresh(true);
+  if(c.auto&&c.connected&&driveReady&&now-lastMaintenance>=120000){
+   lastMaintenance=now;maintenanceInFlight=true;
+   try{await api('maintenance');await refresh(true);}finally{maintenanceInFlight=false;}
+  }
+ }catch(e){message(e?.message||'Automatic status check will retry.');}
+}
+window.PortfolioStorageAutomation=Object.freeze({publishPublic,publishExisting,retainOriginals,refresh:autoRefresh});
+if(enabledOrigin()){
+ window.addEventListener('focus',()=>void autoRefresh());
+ window.addEventListener('online',()=>void autoRefresh());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void autoRefresh();});
+ setInterval(()=>void autoRefresh(),120000);
+}
+window.addEventListener('portfolio-admin-session-ready',()=>{if(!busy&&enabledOrigin())void autoRefresh();});
 $('logoutBtn')?.addEventListener('click',reset);
 new MutationObserver(()=>{if(!visible())reset();}).observe($('adminPanel'),{attributes:true,attributeFilter:['class']});
 window.addEventListener('pagehide',reset);
-if(visible()&&enabledOrigin())void refresh().catch(e=>{hide(card,false);message(e.message);});
+if(visible()&&enabledOrigin())void autoRefresh();else if(!enabledOrigin()){hide($('manualCloudMediaCard'),true);hide($('drivePrivateCard'),true);}
 })();

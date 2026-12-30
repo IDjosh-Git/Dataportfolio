@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {cre
 import {encrypt,decrypt,publicAsset,validateManifest,validatePendingManifest,configuration,handleStorage,handleStorageBackup} from '../lib/storage-orchestration.mjs';
 import {LEGACY_MEDIA} from '../lib/storage-legacy-allowlist.mjs';
 const key='ab'.repeat(32),uid='12345678-1234-4234-8234-123456789abc',email='esoterikjoshua@gmail.com',site='https://idjoshportfolio.vercel.app';
-const env={SUPABASE_URL:'https://hotysnqorkqbiconjskl.supabase.co',SUPABASE_ANON_KEY:'synthetic-key',STUDIO_OWNER_USER_ID:uid,STUDIO_OWNER_EMAIL:email,GOOGLE_OAUTH_CLIENT_SECRET:'mock-google-secret',PORTFOLIO_STORAGE_KEY:key,CLOUDFLARE_API_TOKEN:'mock-cf-secret',PORTFOLIO_STORAGE_AUTOMATION:'1'};
+const env={VERCEL_ENV:'production',SUPABASE_URL:'https://hotysnqorkqbiconjskl.supabase.co',SUPABASE_ANON_KEY:'synthetic-key',STUDIO_OWNER_USER_ID:uid,STUDIO_OWNER_EMAIL:email,GOOGLE_OAUTH_CLIENT_SECRET:'mock-google-secret',PORTFOLIO_STORAGE_KEY:key,CLOUDFLARE_API_TOKEN:'mock-cf-secret',PORTFOLIO_STORAGE_AUTOMATION:'1'};
 const auth='Bearer '+('a'.repeat(40));
 const req=(action,params={},origin=site,bearer=auth)=>new Request(site+'/api/storage-orchestrator',{method:'POST',headers:{origin,'x-requested-with':'DataPortfolioStudio',authorization:bearer,'content-type':'application/json'},body:JSON.stringify({action,...params})});
 const rj=(d,status=200)=>Response.json(d,{status});
@@ -168,4 +168,23 @@ test('pending CDN reconciliation requires exactly one new path and preserves eac
  assert.deepEqual(validatePendingManifest(seeds,next),next);
  assert.throws(()=>validatePendingManifest(seeds,seeds));
  assert.throws(()=>validatePendingManifest(seeds,next.map((x,i)=>i===0?{...x,sha256:'a'.repeat(64)}:x)));
+});
+
+test('local and preview deployments never enable live storage even with copied flags',()=>{
+ assert.equal(configuration({...env,VERCEL_ENV:'development'}).enabled,false);
+ assert.equal(configuration({...env,VERCEL_ENV:'preview'}).enabled,false);
+ assert.equal(configuration({...env,VERCEL_ENV:undefined}).enabled,false);
+ assert.equal(configuration({...env,PORTFOLIO_AUTO_ARCHIVE:'1',PORTFOLIO_MAINTENANCE_KEY:'ef'.repeat(32)}).auto,true);
+});
+test('maintenance cannot execute locally, on a preview or without an authenticated production owner',async()=>{
+ const f=async()=>{throw Error('provider should not be contacted');};
+ for(const VERCEL_ENV of ['development','preview']){
+  const res=await handleStorage(req('maintenance'),{env:{...env,VERCEL_ENV},fetcher:f});assert.equal(res.status,503);
+  const cron=await handleStorageBackup(new Request(site+'/api/storage-backup',{headers:{authorization:'Bearer '+'z'.repeat(64)}}),{env:{...env,VERCEL_ENV,CRON_SECRET:'z'.repeat(64)},fetcher:f});assert.equal(cron.status,401);
+ }
+});
+test('settings show a responsive automation dashboard and avoid destructive automatic reloads',()=>{
+ const html=fs.readFileSync('public/owner.html','utf8'),css=fs.readFileSync('public/portfolio-owner.css','utf8'),refresh=fs.readFileSync('public/admin-settings-auto-refresh.js','utf8');
+ for(const id of ['storageArchiveMetric','storageBackupMetric','storageMaintenanceMetric','workspaceAutoRefreshStatus'])assert.ok(html.includes('id="'+id+'"'));
+ assert.match(css,/@media\(max-width:480px\)/);assert.match(refresh,/studioSaveDock/);assert.ok(!refresh.includes('location.reload'));
 });
