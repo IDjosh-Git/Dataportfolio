@@ -1,0 +1,26 @@
+name: Production storage and settings verification
+on:
+  push:
+    branches: [storage-automation-validation]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/verify-production-settings.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-settings-screenshots
+          path: reports/settings-verification/
+          if-no-files-found: warn
