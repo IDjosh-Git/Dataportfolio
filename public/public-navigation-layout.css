@@ -32,24 +32,41 @@ html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #sit
   }
 }
 @media (max-width: 1160px) {
+  html[data-public-page] body.navigation-menu-open #siteHeader {
+    z-index: 9001 !important;
+  }
+  html[data-public-page] body.navigation-menu-open > .mobile-navigation-backdrop:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgb(9 13 19 / .38);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
   html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-actions :is(.quick-nav-trigger,.public-mode-toggle,.nav-contact) { display: none !important; }
   html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a {
     display: grid !important;
     align-items: center;
     grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto !important;
     min-height: 44px;
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a .mobile-link-label {
+    grid-area: 1 / 1 !important;
+  }
+  html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a .mobile-link-arrow {
+    grid-area: 1 / 2 !important;
   }
   html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a:is([aria-current="page"],[aria-current="location"]) {
     background: color-mix(in srgb, var(--site-accent) 13%, var(--site-panel)) !important;
     border-color: color-mix(in srgb, var(--site-accent) 36%, var(--site-line)) !important;
   }
   html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a:is([aria-current="page"],[aria-current="location"]) .mobile-link-arrow {
-    visibility: hidden;
+    display: none !important;
   }
   html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader #mobilePanel > a:is([aria-current="page"],[aria-current="location"])::after {
     content: "";
-    grid-column: 2;
-    grid-row: 1;
+    grid-area: 1 / 2;
     align-self: center;
     justify-self: center;
     width: 7px;
