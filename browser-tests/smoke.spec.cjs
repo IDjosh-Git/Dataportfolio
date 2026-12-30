@@ -216,12 +216,12 @@ test('published Petrol Teal survives the public theme toggle and reload', async 
   const root = page.locator('html');
   await expect(root).toHaveAttribute('data-palette', 'teal');
   await expect(root).toHaveAttribute('data-theme', 'light');
-  await expect(root).toHaveCSS('background-color', 'rgb(238, 248, 248)');
+  await expect(root).toHaveCSS('background-color', 'rgb(238, 251, 250)');
   await page.locator('[data-theme-switch]:visible').first().click();
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await expect(root).toHaveAttribute('data-palette', 'teal');
-  await expect(root).toHaveCSS('background-color', 'rgb(16, 28, 32)');
-  await expect(root).toHaveCSS('--resolved-primary', '#69D4D3');
+  await expect(root).toHaveCSS('background-color', 'rgb(11, 24, 28)');
+  await expect(root).toHaveCSS('--resolved-primary', '#59E5E1');
   await expect(page.locator('#themeFavicon')).toHaveAttribute('href', /portfolio-mark-teal/);
   await page.reload();
   await expect(root).toHaveAttribute('data-theme', 'dark');
@@ -278,7 +278,7 @@ test('sign-in card fits desktop and mobile in light and dark', async ({ page }) 
     await expect(card.locator('#loginPassword')).toBeVisible();
     await expect(card.locator('#loginEmail')).toHaveAttribute('readonly', '');
     expect(await card.locator('.auth-feedback-slot').evaluate(node => node.getBoundingClientRect().height)).toBeGreaterThan(25);
-    await expect(card.locator('.auth-content')).toHaveCSS('background-color', mode === 'dark' ? 'rgb(26, 42, 48)' : 'rgb(255, 255, 255)');
+    await expect(card.locator('.auth-content')).toHaveCSS('background-color', mode === 'dark' ? 'rgb(18, 44, 49)' : 'rgb(255, 255, 255)');
     if (width < 761) await expect(card.locator('.signin-cover')).toBeHidden();
     else await expect(card.locator('.auth-brand')).toBeHidden();
     expect(await card.evaluate(node => node.getBoundingClientRect().right)).toBeLessThanOrEqual(width);

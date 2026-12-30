@@ -45,8 +45,21 @@
       paint('.v55-preview-cta',{background:palette.primary,color:palette.onPrimary,'border-color':palette.primary});
       for(const [key,value] of Object.entries({surface:palette.surface,text:palette.surfaceText,link:palette.surfaceLink,border:palette.secondary}))previewFrame.style.setProperty('--studio-preview-'+key,value);
       const swatches=document.getElementById('studioPresetSwatches');
-      swatches.replaceChildren(...['brand','primary','secondary','bg','surface','text'].map(role=>{
-        const span=document.createElement('span');span.style.background=palette[role];span.title=role+' '+palette[role];span.setAttribute('aria-label',span.title);return span;
+      const roles={brand:'Brand',primary:'Action',secondary:'Accent',bg:'Canvas',surface:'Surface',text:'Text'};
+      swatches.replaceChildren(...Object.entries(roles).map(([role,label])=>{
+        const tile=document.createElement('span');
+        tile.className='studio-preset-swatch';
+        tile.setAttribute('role','listitem');
+        const colour=document.createElement('span');
+        colour.className='studio-preset-swatch-colour';
+        colour.style.backgroundColor=palette[role];
+        colour.setAttribute('aria-hidden','true');
+        const name=document.createElement('small');
+        name.textContent=label;
+        const hex=document.createElement('code');
+        hex.textContent=palette[role].toUpperCase();
+        tile.append(colour,name,hex);
+        return tile;
       }));
     }
     for(const button of previewModes)button.setAttribute('aria-pressed',String(button.dataset.previewModeChoice===previewMode));

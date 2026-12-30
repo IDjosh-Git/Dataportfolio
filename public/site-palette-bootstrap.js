@@ -15,36 +15,36 @@
   const modes = new Set(['light', 'dark', 'system']);
   const resolvedMode = mode => mode === 'system' ? (window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : mode === 'light' ? 'light' : 'dark';
   const presets = Object.freeze({
-    orange: { brand:'#EA713E', primary:'#AE401E', secondary:'#D88256', light:{background:'#FBF7F3',surface:'#FFFFFF',text:'#2A1B17'}, dark:{background:'#171110',surface:'#251B18',text:'#FFF1EA'} },
-    blue: { brand:'#6596EC', primary:'#2957AE', secondary:'#739CE3', light:{background:'#F3F7FD',surface:'#FFFFFF',text:'#142745'}, dark:{background:'#101827',surface:'#1A273C',text:'#EDF4FF'} },
-    mint: { brand:'#52AF89', primary:'#176849', secondary:'#56A989', light:{background:'#F1F8F3',surface:'#FFFFFF',text:'#152F25'}, dark:{background:'#101B17',surface:'#1A2A23',text:'#EAF9F0'} },
-    galactic: { brand:'#AC81DF', primary:'#6941A3', secondary:'#A987D4', light:{background:'#F8F4FB',surface:'#FFFFFF',text:'#2B1C3B'}, dark:{background:'#1A1424',surface:'#2A2036',text:'#F7EFFF'} },
-    monochrome: { brand:'#858A94', primary:'#424854', secondary:'#838A96', light:{background:'#F4F5F7',surface:'#FFFFFF',text:'#1C2028'}, dark:{background:'#141619',surface:'#21252A',text:'#F4F5F7'} },
-    teal: { brand:'#46B2B8', primary:'#126671', secondary:'#56AEB4', light:{background:'#EEF8F8',surface:'#FFFFFF',text:'#142E33'}, dark:{background:'#101C20',surface:'#1A2A30',text:'#E8F8FA'} },
-    'midnight-navy': { brand:'#6B9BD2', primary:'#24456B', secondary:'#5B88BB', light:{background:'#F0F4FA',surface:'#FFFFFF',text:'#0E1726'}, dark:{background:'#0C131F',surface:'#101B2D',text:'#F5F7FA'} },
-    'slate-professional': { brand:'#94A3B8', primary:'#475569', secondary:'#8392A7', light:{background:'#F8FAFC',surface:'#FFFFFF',text:'#1A2332'}, dark:{background:'#131B26',surface:'#1E293B',text:'#F5F7FA'} },
-    'oxford-burgundy': { brand:'#C47A89', primary:'#782D46', secondary:'#B3697A', light:{background:'#FAF3F5',surface:'#FFFFFF',text:'#291820'}, dark:{background:'#1D141B',surface:'#301C26',text:'#F5F7FA'} },
-    'graphite-gold': { brand:'#D4AF37', primary:'#8B6914', secondary:'#C4A02F', light:{background:'#FAF7EE',surface:'#FFFFFF',text:'#1B1C1F'}, dark:{background:'#14161A',surface:'#202124',text:'#F5F7FA'} },
-    'steel-blue': { brand:'#7BA4BB', primary:'#356780', secondary:'#6C97AE', light:{background:'#F2F7FA',surface:'#FFFFFF',text:'#15252D'}, dark:{background:'#111C23',surface:'#192B35',text:'#F5F7FA'} },
-    'deep-forest': { brand:'#77A98B', primary:'#345F46', secondary:'#68997C', light:{background:'#F2F7F1',surface:'#FFFFFF',text:'#142219'}, dark:{background:'#101A17',surface:'#17281D',text:'#F5F7FA'} },
-    'electric-indigo': { brand:'#9295FA', primary:'#5145CD', secondary:'#8483F0', light:{background:'#F3F3FF',surface:'#FFFFFF',text:'#191B37'}, dark:{background:'#131629',surface:'#1D2041',text:'#F5F7FA'} },
-    'azure-intelligence': { brand:'#38BDF8', primary:'#0369A1', secondary:'#2CABE5', light:{background:'#F0F9FF',surface:'#FFFFFF',text:'#0E2232'}, dark:{background:'#0C1A26',surface:'#10283B',text:'#F5F7FA'} },
-    'digital-violet': { brand:'#A78BFA', primary:'#6D28D9', secondary:'#9A75F3', light:{background:'#F5F3FF',surface:'#FFFFFF',text:'#211736'}, dark:{background:'#181329',surface:'#271B40',text:'#F5F7FA'} },
-    'arctic-cyan': { brand:'#67E8F9', primary:'#0E7490', secondary:'#53CEE2', light:{background:'#ECFEFF',surface:'#FFFFFF',text:'#11262D'}, dark:{background:'#0E1D23',surface:'#142D35',text:'#F5F7FA'} },
-    'ocean-analytics': { brand:'#60A5FA', primary:'#155E75', secondary:'#5095DD', light:{background:'#EFF8FC',surface:'#FFFFFF',text:'#0F2532'}, dark:{background:'#0D1C26',surface:'#122B3B',text:'#F5F7FA'} },
-    'carbon-lime': { brand:'#A3E635', primary:'#4D7C0F', secondary:'#90CF2D', light:{background:'#F7FBEF',surface:'#FFFFFF',text:'#1B2116'}, dark:{background:'#141A15',surface:'#20271A',text:'#F5F7FA'} },
-    'champagne-bronze': { brand:'#C6A078', primary:'#926339', secondary:'#BB936A', light:{background:'#FBF6ED',surface:'#FFFFFF',text:'#291F1A'}, dark:{background:'#1D1917',surface:'#30251E',text:'#F5F7FA'} },
-    'copper-edition': { brand:'#D79A75', primary:'#A14E2D', secondary:'#CB8965', light:{background:'#FCF4EF',surface:'#FFFFFF',text:'#291B17'}, dark:{background:'#1D1616',surface:'#30201B',text:'#F5F7FA'} },
-    'terracotta': { brand:'#E19B87', primary:'#A34F3D', secondary:'#D38A77', light:{background:'#FFF5EF',surface:'#FFFFFF',text:'#2D1F1A'}, dark:{background:'#1F1818',surface:'#35241F',text:'#F5F7FA'} },
-    'sage-minimal': { brand:'#A3B59A', primary:'#536D4C', secondary:'#91A589', light:{background:'#F5F7F1',surface:'#FFFFFF',text:'#1F251E'}, dark:{background:'#171C1A',surface:'#242C23',text:'#F5F7FA'} },
-    'rosewood': { brand:'#C995A7', primary:'#874B66', secondary:'#BA8599', light:{background:'#FAF2F6',surface:'#FFFFFF',text:'#2D1E27'}, dark:{background:'#1F1720',surface:'#35232E',text:'#F5F7FA'} },
-    'sandstone': { brand:'#C4B39A', primary:'#78654B', secondary:'#B3A289', light:{background:'#F9F6F0',surface:'#FFFFFF',text:'#29251F'}, dark:{background:'#1D1C1A',surface:'#302B24',text:'#F5F7FA'} },
-    'ruby-ink': { brand:'#E9869C', primary:'#A62E52', secondary:'#D46A85', light:{background:'#FFF2F5',surface:'#FFFFFF',text:'#361524'}, dark:{background:'#221118',surface:'#3C1B29',text:'#FFE9F0'} },
-    'saffron': { brand:'#F5BE58', primary:'#92570A', secondary:'#DCA03D', light:{background:'#FFF8E8',surface:'#FFFFFF',text:'#2F220F'}, dark:{background:'#1E170D',surface:'#342713',text:'#FFF0CC'} },
-    'cobalt-ink': { brand:'#7799FF', primary:'#304FB4', secondary:'#6487F0', light:{background:'#F0F4FF',surface:'#FFFFFF',text:'#17244A'}, dark:{background:'#11182D',surface:'#1F2D50',text:'#E8EEFF'} },
-    'olive-stone': { brand:'#A9B879', primary:'#546031', secondary:'#97A665', light:{background:'#F6F7EC',surface:'#FFFFFF',text:'#242A18'}, dark:{background:'#1A1F13',surface:'#2A3320',text:'#EDF3DC'} },
-    'coral-reef': { brand:'#F38B77', primary:'#A94430', secondary:'#DE7866', light:{background:'#FFF2EC',surface:'#FFFFFF',text:'#382019'}, dark:{background:'#251612',surface:'#3A241C',text:'#FFECE3'} },
-    'lavender-haze': { brand:'#C1A7F1', primary:'#71549F', secondary:'#AE91DD', light:{background:'#F8F3FF',surface:'#FFFFFF',text:'#2D2141'}, dark:{background:'#20192E',surface:'#332647',text:'#F5EDFF'} }
+    orange: { brand:'#FF8758', primary:'#B94218', secondary:'#F9AE78', light:{background:'#FFF7F1',surface:'#FFFFFF',text:'#2A1B17'}, dark:{background:'#18100E',surface:'#2A1A15',text:'#FFF1EA'} },
+    blue: { brand:'#79ADFF', primary:'#2957AE', secondary:'#4CD7F1', light:{background:'#F3F7FF',surface:'#FFFFFF',text:'#142745'}, dark:{background:'#0C1424',surface:'#162640',text:'#EDF4FF'} },
+    mint: { brand:'#4EE1A3', primary:'#087151', secondary:'#83D9B4', light:{background:'#F1FBF6',surface:'#FFFFFF',text:'#152F25'}, dark:{background:'#091A15',surface:'#122C23',text:'#EAF9F0'} },
+    galactic: { brand:'#CFA1FF', primary:'#7940B0', secondary:'#E4ABF7', light:{background:'#FAF5FF',surface:'#FFFFFF',text:'#2B1C3B'}, dark:{background:'#1B112B',surface:'#2B1D3E',text:'#F7EFFF'} },
+    monochrome: { brand:'#E0E4EC', primary:'#343A46', secondary:'#9AA4B3', light:{background:'#F6F7FA',surface:'#FFFFFF',text:'#1C2028'}, dark:{background:'#101215',surface:'#20242B',text:'#F4F5F7'} },
+    teal: { brand:'#59E5E1', primary:'#086C73', secondary:'#87C6F0', light:{background:'#EEFBFA',surface:'#FFFFFF',text:'#142E33'}, dark:{background:'#0B181C',surface:'#122C31',text:'#E8F8FA'} },
+    'midnight-navy': { brand:'#87B5FF', primary:'#234A83', secondary:'#5FE0F8', light:{background:'#F2F6FF',surface:'#FFFFFF',text:'#0E1726'}, dark:{background:'#080F21',surface:'#12203B',text:'#F5F7FA'} },
+    'slate-professional': { brand:'#B3C5DC', primary:'#465770', secondary:'#84AACF', light:{background:'#F5F8FC',surface:'#FFFFFF',text:'#1A2332'}, dark:{background:'#101722',surface:'#1F2B3B',text:'#F5F7FA'} },
+    'oxford-burgundy': { brand:'#F397AE', primary:'#852846', secondary:'#D26B87', light:{background:'#FFF4F7',surface:'#FFFFFF',text:'#291820'}, dark:{background:'#230F19',surface:'#381C29',text:'#F5F7FA'} },
+    'graphite-gold': { brand:'#FFD467', primary:'#785505', secondary:'#DAA63A', light:{background:'#FFF9EB',surface:'#FFFFFF',text:'#1B1C1F'}, dark:{background:'#151517',surface:'#262527',text:'#F5F7FA'} },
+    'steel-blue': { brand:'#9ECDE5', primary:'#2C617E', secondary:'#6DA5C9', light:{background:'#F1F8FC',surface:'#FFFFFF',text:'#15252D'}, dark:{background:'#0B1A25',surface:'#192B39',text:'#F5F7FA'} },
+    'deep-forest': { brand:'#82D9A2', primary:'#236043', secondary:'#64AA82', light:{background:'#F0FAF2',surface:'#FFFFFF',text:'#142219'}, dark:{background:'#0C1B13',surface:'#183024',text:'#F5F7FA'} },
+    'electric-indigo': { brand:'#A1A9FF', primary:'#5042CC', secondary:'#7A79FF', light:{background:'#F5F3FF',surface:'#FFFFFF',text:'#191B37'}, dark:{background:'#121330',surface:'#22234A',text:'#F5F7FA'} },
+    'azure-intelligence': { brand:'#4FD0FF', primary:'#006AAB', secondary:'#64A5FF', light:{background:'#EFFAFF',surface:'#FFFFFF',text:'#0E2232'}, dark:{background:'#071A28',surface:'#102A40',text:'#F5F7FA'} },
+    'digital-violet': { brand:'#BC9BFF', primary:'#7327CF', secondary:'#E38CF7', light:{background:'#F9F4FF',surface:'#FFFFFF',text:'#211736'}, dark:{background:'#1C102E',surface:'#2E1B49',text:'#F5F7FA'} },
+    'arctic-cyan': { brand:'#8FF7FA', primary:'#087287', secondary:'#6CBBF1', light:{background:'#EFFEFE',surface:'#FFFFFF',text:'#11262D'}, dark:{background:'#0A1E25',surface:'#12323D',text:'#F5F7FA'} },
+    'ocean-analytics': { brand:'#56D8EF', primary:'#056484', secondary:'#528DFF', light:{background:'#EFF9FF',surface:'#FFFFFF',text:'#0F2532'}, dark:{background:'#081A2B',surface:'#132E46',text:'#F5F7FA'} },
+    'carbon-lime': { brand:'#C4FA52', primary:'#476D06', secondary:'#9FD83D', light:{background:'#F8FCEB',surface:'#FFFFFF',text:'#1B2116'}, dark:{background:'#151C0D',surface:'#242D16',text:'#F5F7FA'} },
+    'champagne-bronze': { brand:'#EBC298', primary:'#86572B', secondary:'#E4A977', light:{background:'#FFF8F0',surface:'#FFFFFF',text:'#291F1A'}, dark:{background:'#21150E',surface:'#33251C',text:'#F5F7FA'} },
+    'copper-edition': { brand:'#FFA779', primary:'#A44523', secondary:'#DC794F', light:{background:'#FFF3EB',surface:'#FFFFFF',text:'#291B17'}, dark:{background:'#22130E',surface:'#382116',text:'#F5F7FA'} },
+    'terracotta': { brand:'#FFA490', primary:'#A24237', secondary:'#CF705D', light:{background:'#FFF3EE',surface:'#FFFFFF',text:'#2D1F1A'}, dark:{background:'#271411',surface:'#3A251E',text:'#F5F7FA'} },
+    'sage-minimal': { brand:'#BDD7AE', primary:'#4D6943', secondary:'#84AB8B', light:{background:'#F5FAF1',surface:'#FFFFFF',text:'#1F251E'}, dark:{background:'#152117',surface:'#233429',text:'#F5F7FA'} },
+    'rosewood': { brand:'#EAA7C5', primary:'#8A3D68', secondary:'#C67DA9', light:{background:'#FFF4F9',surface:'#FFFFFF',text:'#2D1E27'}, dark:{background:'#231322',surface:'#38243A',text:'#F5F7FA'} },
+    'sandstone': { brand:'#EBD2AD', primary:'#755B3B', secondary:'#C5A57D', light:{background:'#FBF7F0',surface:'#FFFFFF',text:'#29251F'}, dark:{background:'#1D1813',surface:'#2F271E',text:'#F5F7FA'} },
+    'ruby-ink': { brand:'#FF82A5', primary:'#A52753', secondary:'#E76895', light:{background:'#FFF1F6',surface:'#FFFFFF',text:'#361524'}, dark:{background:'#230E1A',surface:'#3C1729',text:'#FFE9F0'} },
+    'saffron': { brand:'#FFD05A', primary:'#8C5204', secondary:'#FBB03B', light:{background:'#FFF9E9',surface:'#FFFFFF',text:'#2F220F'}, dark:{background:'#21170B',surface:'#352613',text:'#FFF0CC'} },
+    'cobalt-ink': { brand:'#8BA8FF', primary:'#304CC2', secondary:'#6286FF', light:{background:'#F1F4FF',surface:'#FFFFFF',text:'#17244A'}, dark:{background:'#101632',surface:'#202E57',text:'#E8EEFF'} },
+    'olive-stone': { brand:'#C1D38C', primary:'#51622B', secondary:'#8EA858', light:{background:'#F7FAEC',surface:'#FFFFFF',text:'#242A18'}, dark:{background:'#1B2110',surface:'#2B3520',text:'#EDF3DC'} },
+    'coral-reef': { brand:'#FF9A86', primary:'#A1382A', secondary:'#F17661', light:{background:'#FFF3F0',surface:'#FFFFFF',text:'#382019'}, dark:{background:'#271410',surface:'#3D231D',text:'#FFECE3'} },
+    'lavender-haze': { brand:'#D4B6FF', primary:'#744BAC', secondary:'#B497E8', light:{background:'#FAF4FF',surface:'#FFFFFF',text:'#2D2141'}, dark:{background:'#201631',surface:'#36264B',text:'#F5EDFF'} }
   });
 
   function resolvePalette(values, brand, mode) {
@@ -69,19 +69,20 @@
     const primary=values.primary || brand || (light?'#315CB4':'#94ADFA');
     const secondary=values.secondary || primary;
     const text=overrides.text || values.text;
+    const linkOn=background=>[primary,brand,secondary].find(colour=>colour&&contrast(colour,background)>=4.5)||ink(background);
     return {
       bg,surface,primary,secondary,brand:brand||primary,onPrimary:ink(primary),
       text:text&&contrast(text,bg)>=4.5?text:ink(bg),
       surfaceText:text&&contrast(text,surface)>=4.5?text:ink(surface),
-      link:contrast(primary,bg)>=4.5?primary:ink(bg),
-      surfaceLink:contrast(primary,surface)>=4.5?primary:ink(surface)
+      link:linkOn(bg),
+      surfaceLink:linkOn(surface)
     };
   }
   function resolveTheme(key, _ignored = {}, mode = 'dark') {
     mode=resolvedMode(mode);
     const paletteKey=normalize(key);
     const preset=presets[paletteKey];
-    const resolved=resolvePalette({...preset,primary:mode==='dark'?(paletteKey==='teal'?'#69D4D3':baseFor(paletteKey)!==paletteKey?preset.brand:preset.primary):preset.primary},preset.brand,mode);
+    const resolved=resolvePalette({...preset,primary:mode==='dark'?preset.brand:preset.primary},preset.brand,mode);
     return {...resolved,requestedText:preset[mode].text};
   }
 
