@@ -78,5 +78,6 @@ test('mobile Website Appearance keeps Dark, Light and System on one row',async({
   expect(buttons.every(x=>x.top===buttons[0].top&&x.left>=0&&x.right<=width&&x.height>=44)).toBe(true);
   expect(buttons[0].right).toBeLessThan(buttons[1].left);
   expect(buttons[1].right).toBeLessThan(buttons[2].left);
+  console.log('Website Appearance: three buttons fit on one row at '+width+'px');
  }
 });
