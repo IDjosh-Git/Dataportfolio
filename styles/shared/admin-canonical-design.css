@@ -1260,6 +1260,11 @@ html.owner-admin-page body.owner-body #adminPanel#adminPanel #panel-settings [hi
 html.owner-admin-page body.owner-body #adminPanel#adminPanel #panel-settings .settings-summary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel #panel-settings .settings-summary article{display:flex!important;flex-direction:column;gap:6px;color:var(--ad-ink,var(--admin-ink));box-shadow:none}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel #panel-settings .settings-summary article > *{display:block;min-width:0;overflow-wrap:anywhere}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel #panel-settings .settings-summary .settings-archive-progress{width:100%;height:10px;margin:2px 0 0;border:0;border-radius:999px;overflow:hidden;appearance:none;background:var(--ad-line,var(--admin-line));accent-color:var(--ad-accent,var(--admin-accent))}
+html.owner-admin-page body.owner-body #adminPanel#adminPanel #panel-settings .settings-summary .settings-archive-progress[hidden]{display:none}
+.settings-archive-progress::-webkit-progress-bar{background:transparent}
+.settings-archive-progress::-webkit-progress-value{background:var(--ad-accent,var(--admin-accent));border-radius:999px}
+.settings-archive-progress::-moz-progress-bar{background:var(--ad-accent,var(--admin-accent));border-radius:999px}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel #panel-settings .settings-status-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel #panel-settings .settings-maintenance-note{margin:0}
 html.owner-admin-page body.owner-body #adminPanel#adminPanel #panel-settings .studio-settings-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;gap:16px}
