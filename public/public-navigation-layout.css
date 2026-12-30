@@ -454,11 +454,46 @@ html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.c
     grid-template-columns: minmax(0, 1fr);
   }
   #youtube[data-compact-gallery] .home-video-sidebar { max-width: 280px; }
-  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-contact-band,
-  footer.public-footer.compact-footer > .footer {
-    display: flex;
+  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer :is(.footer-contact-band,.footer) {
+    display: flex !important;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding-block: 16px !important;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer :is(.footer-contact-action,.footer-links) {
+    width: 100% !important;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-contact-action {
+    box-sizing: border-box;
+    min-height: 44px;
+    justify-content: space-between;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-explore-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer > .footer-bottom {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center !important;
+    gap: 4px 12px !important;
+    padding-block: 12px !important;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-copy {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-top-link {
+    margin-inline: 0 !important;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+  }
+  html:root[data-theme][data-palette] body:not(.owner-body) footer.public-footer.compact-footer .footer-tools {
+    justify-self: end;
   }
 }
 
