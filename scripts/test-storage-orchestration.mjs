@@ -132,7 +132,7 @@ test('OAuth secret formatting errors stop before contacting the token endpoint',
 
 for(const scenario of ['normal','lost-response-after-commit','uncommitted-file'])test('owner live storage verification: '+scenario,async()=>{
  const owner=fs.readFileSync('public/owner.html','utf8'),card=owner.match(/<article class="studio-setting-card hidden" id="storageAutomationCard"[\s\S]*?<\/article>/)?.[0];assert.ok(card);
- const dom=new JSDOM('<div id="adminPanel"></div><div id="authPanel" class="hidden"></div>'+card,{url:site,runScripts:'outside-only'});
+ const dom=new JSDOM('<div id="adminPanel"></div><div id="authPanel" class="hidden"></div>'+card,{url:site,runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window,expected='0605fb401481c189764904132057c87a1f45b4ec78ee626bb5ae792a26aa8a79';
  Object.defineProperty(w.crypto,'subtle',{value:{digest:async(_,b)=>Uint8Array.from(createHash('sha256').update(Buffer.from(b)).digest()).buffer}});
  w.File=class{constructor(parts,name,{type}){this.name=name;this.type=type;this.bytes=Buffer.concat(parts.map(p=>Buffer.from(p)));this.size=this.bytes.length;}async arrayBuffer(){return Uint8Array.from(this.bytes).buffer;}};

@@ -40,7 +40,7 @@ async function setupConsent(){
   if(r.error||!r.code){message('Google permission was not granted.');return;}
   await run(async()=>{await api('connect',{code:r.code});config=null;await refresh(true);message('Google Drive connected. Future sessions renew authorization automatically.');});
  },error_callback:()=>{if(g===generation)message('Google consent window closed or blocked.');}});
- $('storageConnect').disabled=false;
+ $('storageConnect').disabled=false;hide($('storageConnect'),false);
 }
 function renderList(out){
  $('storageQuota').textContent='Available within the free Google allowance: '+(Number(out.remaining)/1024**3).toFixed(2)+' GiB (64 MiB safety reserve).';
@@ -65,7 +65,7 @@ async function refresh(force=false){
   $('storageLegacyMigrate').disabled=!next.cloudflare;
   $('storageLiveTest').disabled=!next.cloudflare;
   $('storageDisconnect').disabled=!next.connected;
-  actions.disabled=true;$('storageConnect').disabled=true;
+  actions.disabled=true;$('storageConnect').disabled=true;hide($('storageConnect'),true);
   if(!next.google){message('Automation configured but secure Google credentials or encryption key are missing.');return next;}
   if(!next.connected){message('Connect Google Drive once. Your later Studio sessions will refresh automatically.');await setupConsent();return next;}
   try{const out=await api('list');renderList(out);driveReady=true;actions.disabled=false;message('Google Drive automatically authenticated. '+(next.cloudflare?'Cloudflare publishing configured.':'Cloudflare credentials not configured.')+(next.scheduled?' Daily encrypted backups enabled.':''));}
