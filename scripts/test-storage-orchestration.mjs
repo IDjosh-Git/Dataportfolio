@@ -258,3 +258,31 @@ test('deployment checks the current host root route and recovers from a transien
   assert.equal(hits.length,3);
  }finally{w.close();}
 });
+
+test('owner can read a verified archived project attachment and changed bytes are rejected',async()=>{
+ const auto={...env,PORTFOLIO_AUTO_ARCHIVE:'1',PORTFOLIO_MAINTENANCE_KEY:'ef'.repeat(32)};
+ const path='reports/fixture.pdf',mime='application/pdf',bytes=Buffer.from('%PDF-1.7 test');
+ const source={bucket_id:'portfolio-media',name:path,bytes:bytes.length,mime,version:'fixture-version'};
+ const sha256=createHash('sha256').update(bytes).digest('hex');
+ const expectedKey='source/'+createHash('sha256').update(JSON.stringify([source.bucket_id,path,source.version,source.bytes,mime])).digest('hex');
+ const row={provider:'drive',verified:true,mime,bytes:bytes.length,sha256,drive_file_id:'driveFixtureId',parent_id:'privateFolderId',intent:'private'};
+ let corrupt=false,verified=true,owner=user;
+ const fetcher=async(url)=>{
+  if(url.includes('/auth/v1/user'))return rj(owner);
+  if(url.includes('/rpc/portfolio_storage_inventory'))return rj([source]);
+  if(url.includes('/portfolio_storage_assets?')){
+   assert.equal(new URL(url).searchParams.get('asset_key'),'eq.'+expectedKey);return rj([{...row,verified}]);
+  }
+  if(url.includes('/portfolio_storage_connections?'))return rj([{google_email:email,refresh_ciphertext:encrypt('fixture',key,'portfolio-drive:'+uid)}]);
+  if(url==='https://oauth2.googleapis.com/token')return rj({access_token:'mock-token'});
+  if(url.includes('/about?'))return rj({user:{emailAddress:email},storageQuota:{limit:'16106127360',usage:'0'}});
+  if(url.endsWith('?alt=media'))return new Response(corrupt?Buffer.alloc(bytes.length):bytes);
+  if(url.includes('/files/driveFixtureId?'))return rj({id:row.drive_file_id,ownedByMe:true,shared:false,trashed:false,size:row.bytes,mimeType:mime,sha256Checksum:sha256,parents:[row.parent_id],appProperties:{portfolio:'dataportfolio-automation-v1',intent:'private'}});
+  assert.fail('Unexpected provider request');
+ };
+ const run=()=>handleStorage(req('read-project-file',{path}),{env:auto,fetcher});
+ const result=await run();assert.equal(result.status,200);assert.equal(result.headers.get('cache-control'),'no-store');assert.deepEqual(Buffer.from(await result.arrayBuffer()),bytes);
+ corrupt=true;assert.equal((await run()).status,409);
+ verified=false;assert.equal((await run()).status,404);
+ owner={...user,id:'different-owner'};assert.equal((await run()).status,403);
+});
