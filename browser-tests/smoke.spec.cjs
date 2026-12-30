@@ -229,7 +229,7 @@ test('published Petrol Teal survives the public theme toggle and reload', async 
 });
 
 
-test('website appearance has 24 presets, independent preview and three default modes', async ({ page }) => {
+test('website appearance has 30 presets, independent preview and three default modes', async ({ page }) => {
   await page.route('**/owner.html', async route => {
     const response = await route.fetch();
     const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
@@ -245,7 +245,7 @@ test('website appearance has 24 presets, independent preview and three default m
   await page.evaluate(() => document.querySelector('#adminAppearanceSlot [data-palette-toggle]').click());
   const editor = page.locator('#ownerPaletteMenu');
   const select = editor.locator('#studioThemeSelect');
-  await expect(select.locator('option')).toHaveCount(24);
+  await expect(select.locator('option')).toHaveCount(30);
   await expect(editor.locator('[data-theme-colour],#studioColourHex,.studio-customize-theme')).toHaveCount(0);
   await expect(editor.locator('#studioApplyTheme')).toBeDisabled();
   await editor.locator('[data-preview-mode-choice="dark"]').evaluate(b=>b.click());
