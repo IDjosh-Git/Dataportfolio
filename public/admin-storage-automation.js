@@ -19,7 +19,7 @@ async function api(action,params={}){
  if(!enabledOrigin()||!visible())throw Error('Open the verified production Portfolio Studio.');
  const g=generation,{data,error}=await window.supabaseClient.auth.getSession();
  const token=data?.session?.access_token;if(error||!token)throw Error('Sign into Studio first.');
- const r=await fetch('/api/storage-orchestrator',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,'X-Requested-With':'DataPortfolioStudio'},body:JSON.stringify({action,...params}),cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(125000)});
+ let r;try{r=await fetch('/api/storage-orchestrator',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,'X-Requested-With':'DataPortfolioStudio'},body:JSON.stringify({action,...params}),cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(125000)});}catch{throw Error('Could not reach the storage server during '+action+'. Check the network and retry from Studio.');}
  const out=await r.json().catch(()=>({}));if(g!==generation||!visible())throw Error('Studio session ended.');
  if(!r.ok||out.ok!==true)throw Error(out.error||'Storage operation is unavailable (HTTP '+r.status+').');return out;
 }
@@ -81,13 +81,24 @@ async function upload(file,intent,category,publicConfirmed=false){
  const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
  const mime=file.type||'application/octet-stream';
  const started=await api('drive-start',{file:{name:file.name.slice(0,200),mime,bytes:file.size,sha256,intent,category,publicConfirmed}});
+ let transferIssue='';
  if(!started.alreadyUploaded){
   const u=new URL(started.sessionUrl);if(u.origin!=='https://www.googleapis.com'||u.pathname!=='/upload/drive/v3/files'||!u.searchParams.has('upload_id')||!started.accessToken)throw Error('Unexpected Google upload destination.');
-  const r=await fetch(u.href,{method:'PUT',headers:{Authorization:'Bearer '+started.accessToken,'Content-Type':mime},body:file,redirect:'error',cache:'no-store',signal:AbortSignal.timeout(180000)});
-  // Do not persist or display the provider access token or session URI.
-  if(!r.ok)throw Error('Google upload failed (HTTP '+r.status+'). No automatic retry; original file retained.');
+  try{
+   const r=await fetch(u.href,{method:'PUT',headers:{Authorization:'Bearer '+started.accessToken,'Content-Type':mime,'Content-Range':'bytes 0-'+(file.size-1)+'/'+file.size},body:file,redirect:'error',cache:'no-store',signal:AbortSignal.timeout(180000)});
+   if(!r.ok)transferIssue='Google upload response HTTP '+r.status+'.';
+  }catch{transferIssue='Google upload response was unavailable (network or cross-origin response restriction).';}
+  // A browser fetch rejection can happen after Drive commits the file. Never retransmit
+  // blindly and never infer success from the upload response. Verify the reserved ID,
+  // exact checksum, size, ownership, permissions and metadata via the authenticated API.
  }
- await api('drive-finalize',{assetKey:started.assetKey});return started.assetKey;
+ try{
+  const out=await api('drive-finalize',{assetKey:started.assetKey});
+  if(out.verified!==true||out.assetKey!==started.assetKey)throw Error('The backend did not confirm the reserved file.');
+ }catch(e){
+  throw Error((transferIssue?transferIssue+' ':'')+'Drive final verification failed: '+(e?.message||'Unknown error.')+' No automatic re-upload; the original and reservation were retained.');
+ }
+ return started.assetKey;
 }
 async function optimize(file,folder){
  if(!file.type.startsWith('image/')||file.size<250000||!window.createImageBitmap)return file;

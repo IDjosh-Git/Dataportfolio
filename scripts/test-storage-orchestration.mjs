@@ -107,7 +107,7 @@ test('direct private upload is reserved, verified by Google SHA-256, and marked 
     if(opts.method==='PATCH'){Object.assign(stored,JSON.parse(opts.body));mutations++;return rj([stored]);}
     return rj(stored?[stored]:[]);
   }
-  if(u.pathname==='/upload/drive/v3/files'){const p=JSON.parse(opts.body);assert.equal(p.parents[0],parent);assert.equal(p.appProperties.intent,'private');return new Response('',{status:200,headers:{Location:'https://www.googleapis.com/upload/drive/v3/files?upload_id=synthetic-session'}});}
+  if(u.pathname==='/upload/drive/v3/files'){assert.equal(opts.headers.Origin,site);const p=JSON.parse(opts.body);assert.equal(p.parents[0],parent);assert.equal(p.appProperties.intent,'private');return new Response('',{status:200,headers:{Location:'https://www.googleapis.com/upload/drive/v3/files?upload_id=synthetic-session'}});}
   if(u.pathname==='/drive/v3/files/'+fileId){if(!uploaded)return rj({},404);return rj({id:fileId,ownedByMe:true,shared:false,trashed:false,size:'12',sha256Checksum:sha,mimeType:'application/octet-stream',parents:[parent],appProperties:{portfolio:'dataportfolio-automation-v1',intent:'private'}});}
   throw Error('Unexpected provider '+u.pathname);
  };
@@ -130,7 +130,7 @@ test('OAuth secret formatting errors stop before contacting the token endpoint',
  assert.equal(res.status,503);assert.equal(requests,1);const out=await res.json();assert.match(out.error,/surrounding whitespace/);assert.ok(!out.error.includes('synthetic-secret'));
 });
 
-test('owner live storage verification uses synthetic files, explicit consent and existing verified routes',async()=>{
+for(const scenario of ['normal','lost-response-after-commit','uncommitted-file'])test('owner live storage verification: '+scenario,async()=>{
  const owner=fs.readFileSync('public/owner.html','utf8'),card=owner.match(/<article class="studio-setting-card hidden" id="storageAutomationCard"[\s\S]*?<\/article>/)?.[0];assert.ok(card);
  const dom=new JSDOM('<div id="adminPanel"></div><div id="authPanel" class="hidden"></div>'+card,{url:site,runScripts:'outside-only'});
  const w=dom.window,expected='0605fb401481c189764904132057c87a1f45b4ec78ee626bb5ae792a26aa8a79';
@@ -140,12 +140,12 @@ test('owner live storage verification uses synthetic files, explicit consent and
  w.supabaseClient={auth:{getSession:async()=>({data:{session:{access_token:'synthetic-session-token'}}})}};
  const requests=[];let accepted=false;w.confirm=()=>accepted;
  w.fetch=async(url,opts)=>{
-  if(url.startsWith('https://www.googleapis.com/upload/drive/v3/files?')){requests.push({action:'PUT',name:opts.body.name});return rj({});}
+  if(url.startsWith('https://www.googleapis.com/upload/drive/v3/files?')){requests.push({action:'PUT',name:opts.body.name});assert.equal(opts.headers['Content-Range'],'bytes 0-'+(opts.body.size-1)+'/'+opts.body.size);if(scenario!=='normal')throw new TypeError('Failed to fetch');return rj({});}
   assert.equal(url,'/api/storage-orchestrator');const p=JSON.parse(opts.body);requests.push(p);
   if(p.action==='status')return rj({ok:true,enabled:true,google:true,connected:true,cloudflare:true,backup:false});
   if(p.action==='list')return rj({ok:true,remaining:1024**3,files:[]});
   if(p.action==='drive-start')return rj({ok:true,assetKey:p.file.intent,sessionUrl:'https://www.googleapis.com/upload/drive/v3/files?upload_id=mock',accessToken:'mock-access'});
-  if(p.action==='drive-finalize')return rj({ok:true});
+  if(p.action==='drive-finalize')return scenario==='uncommitted-file'?rj({ok:false,error:'Google upload has not completed.'},404):rj({ok:true,verified:true,assetKey:p.assetKey});
   if(p.action==='publish')return rj({ok:true,reference:'cdn/'+expected+'.png',sha256:expected});
   throw Error('Unexpected operation');
  };
@@ -154,7 +154,7 @@ test('owner live storage verification uses synthetic files, explicit consent and
   w.eval(fs.readFileSync('public/admin-storage-automation.js','utf8'));await until(()=>!w.document.getElementById('storagePrivateActions').disabled);
   const button=w.document.getElementById('storageLiveTest');assert.equal(button.disabled,false);
   button.click();assert.equal(requests.filter(p=>p.action==='drive-start').length,0);
-  accepted=true;button.click();await until(()=>w.document.getElementById('storageLiveTestStatus').textContent.startsWith('Live storage verified:'));
+  accepted=true;button.click();if(scenario==='uncommitted-file'){await until(()=>w.document.getElementById('storageLiveTestStatus').textContent.startsWith('Live verification stopped:'));assert.match(w.document.getElementById('storageLiveTestStatus').textContent,/Drive final verification failed: Google upload has not completed/);assert.deepEqual(requests.filter(p=>!['status','list'].includes(p.action)).map(p=>p.action),['drive-start','PUT','drive-finalize']);return;}await until(()=>w.document.getElementById('storageLiveTestStatus').textContent.startsWith('Live storage verified:'));
   const ops=requests.filter(p=>!['status','list'].includes(p.action));
   assert.deepEqual(ops.map(p=>p.action),['drive-start','PUT','drive-finalize','drive-start','PUT','drive-finalize','publish']);
   assert.equal(ops[0].file.name,'dataportfolio-storage-test.txt');assert.equal(ops[0].file.intent,'private');assert.equal(ops[0].file.publicConfirmed,false);
