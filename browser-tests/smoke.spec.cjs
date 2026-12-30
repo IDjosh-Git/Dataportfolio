@@ -40,7 +40,7 @@ test('analytics hero and light-mode action contrast', async ({ browser }) => {
           document.documentElement.dataset.theme = 'light';
         });
         const selectors = route === '/'
-          ? ['.nav-contact', '.mobile-panel-footer > a']
+          ? ['.nav-contact']
           : ['#contactSubmit', '.v47-contact-option[data-profile-link="email"]', '.contact-fallback a'];
         for (const selector of selectors) {
           await expect(page.locator(selector)).toHaveCSS('color', 'rgb(255, 255, 255)');
@@ -425,4 +425,32 @@ test('homepage keeps a floating gradient header and hides only the desktop scrol
   await page.setViewportSize({ width: 390, height: 850 });
   await expect(page.locator('html')).not.toHaveCSS('scrollbar-width', 'none');
   await expect(header.locator('#menuBtn')).toBeVisible();
+});
+
+test('mobile menu exposes one set of links and groups navigation tools below them', async ({ browser }) => {
+  const context = await newFixtureContext(browser, { viewport: { width: 320, height: 720 }, reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage();
+    for (const route of ['/', '/profile.html', '/projects.html', '/certifications.html', '/contact.html']) {
+      await page.goto('http://127.0.0.1:4173' + route);
+      const toggle = page.locator('#menuBtn');
+      await toggle.click();
+      const menu = page.getByRole('navigation', { name: 'Mobile navigation' });
+      const links = menu.getByRole('link');
+      await expect(links).toHaveText([/Home/, /Profile/, /Projects/, /Certifications/, /Contact/]);
+      const current = menu.locator('a[aria-current="page"]');
+      await expect(current).toHaveAttribute('href', route);
+      await expect(current).toBeFocused();
+      expect(await current.evaluate(el => getComputedStyle(el, '::after').borderRightWidth)).toBe('2px');
+      const tools = menu.getByRole('group', { name: 'Navigation tools' });
+      await expect(tools.getByRole('button', { name: 'Search portfolio sections' })).toBeVisible();
+      await expect(tools.locator('[data-theme-switch]')).toBeVisible();
+      expect(await menu.evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(await menu.evaluate(el => el.clientWidth));
+      await page.keyboard.press('Escape');
+      await expect(toggle).toBeFocused();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    }
+  } finally {
+    await context.close();
+  }
 });
