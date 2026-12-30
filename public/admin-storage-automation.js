@@ -14,7 +14,7 @@ const otherLiveOrigin=()=>!enabledOrigin();
 const hide=(el,hidden)=>{if(el){el.hidden=hidden;el.classList.toggle('hidden',hidden);}};
 const visible=()=>!$('adminPanel')?.classList.contains('hidden')&&$('authPanel')?.classList.contains('hidden');
 function message(s){status.textContent=s;}
-function reset(){generation++;driveReady=false;config=null;configInFlight=null;codeClient=null;actions.disabled=true;$('storageConnect').disabled=true;$('storageDisconnect').disabled=true;$('storageFileList').replaceChildren();$('storageQuota').textContent='';$('storagePrivateFile').value='';$('storagePrivateConsent').checked=false;$('storageLiveTestStatus').textContent='';hide(card,true);}
+function reset(){generation++;driveReady=false;config=null;configInFlight=null;codeClient=null;actions.disabled=true;$('storageConnect').disabled=true;$('storageDisconnect').disabled=true;$('storageFileList').replaceChildren();$('storageQuota').textContent='';$('storagePrivateFile').value='';$('storagePrivateConsent').checked=false;$('storageLiveTestStatus').textContent='';renderMaintenance(null,false);hide(card,true);}
 async function api(action,params={}){
  if(!enabledOrigin()||!visible())throw Error('Open the verified production Portfolio Studio.');
  const g=generation,{data,error}=await window.supabaseClient.auth.getSession();
@@ -59,8 +59,8 @@ async function refresh(force=false){
   hide(card,!next.enabled);driveReady=false;
   // Never mix the old manual full-manifest publisher with automated publication.
   hide($('manualCloudMediaCard'),true);hide($('drivePrivateCard'),true);
-  if(!next.enabled)return next;
   renderMaintenance(next.maintenance,next.auto);
+  if(!next.enabled)return next;
   $('storageBackupNow').disabled=!next.backup;
   $('storageLegacyMigrate').disabled=!next.cloudflare;
   $('storageLiveTest').disabled=!next.cloudflare;
@@ -172,7 +172,20 @@ async function publishExisting(projectId,path,category){
 function retainOriginals(){return true;}
 function renderMaintenance(state,enabled){
  const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
- set('storageArchiveMetric',state?state.archive_verified+' / '+state.archive_total:'—');
+ const total=state?.archive_total,verified=state?.archive_verified;
+ const hasCount=enabled&&Number.isSafeInteger(total)&&Number.isSafeInteger(verified)&&total>0&&verified>=0&&verified<=total;
+ const percent=hasCount?Math.floor(verified*100/total):0;
+ const progress=$('storageArchiveProgress');
+ if(progress){progress.value=percent;progress.hidden=!hasCount;}
+ set('storageArchiveMetric',hasCount?verified+' of '+total+' verified · '+percent+'%':enabled?'—':'Unavailable');
+ const remaining=hasCount?total-verified:0;
+ const retries=Number.isSafeInteger(state?.archive_retry_count)?state.archive_retry_count:0;
+ const retryNote=retries>0?' · '+retries+(retries===1?' file scheduled for retry':' files scheduled for retry'):'';
+ const archiveStatus=hasCount
+  ? remaining===0?'Migration complete':remaining+(remaining===1?' file remaining':' files remaining')+retryNote
+  : !enabled?'Automatic migration is unavailable.':state?.last_run&&!state.last_error&&total===0?'No files to migrate.':'Waiting for archive status.';
+ const progressStatus=$('storageArchiveStatus');
+ if(progressStatus&&progressStatus.textContent!==archiveStatus)progressStatus.textContent=archiveStatus;
  set('storageBackupMetric',state?.last_backup||'Not yet verified');
  set('storageMaintenanceMetric',enabled?(state?.last_error?'Retry scheduled':state?.lease_until&&Date.parse(state.lease_until)>Date.now()?'Working':'Automatic'):'Not configured');
  set('storageMaintenanceDetails',state?.last_error|| (state?.last_run?'Last run: '+new Date(state.last_run).toLocaleString():'Checks and archiving run automatically.'));
