@@ -5,13 +5,13 @@ import {JSDOM} from 'jsdom';
 const source=fs.readFileSync('public/site-palette-bootstrap.js','utf8');
 const lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
-test('24 unique presets, 48 accessible colour pairs, grouped dropdown and valid icon assets',async()=>{
+test('30 unique presets, 60 accessible colour pairs, grouped dropdown and valid icon assets',async()=>{
  const {window:w}=new JSDOM('<html data-palette="orange" data-theme="dark"></html>',{url:'https://example.com',runScripts:'outside-only'});
  w.fetch=async()=>({ok:true,json:async()=>[]});w.matchMedia=()=>({matches:false,addEventListener(){}});
  try{
  w.eval(source);await w.PortfolioSitePalette.ready;const api=w.PortfolioSitePalette;
- assert.equal(api.registry.length,24);assert.equal(new Set(api.registry.map(r=>r.key)).size,24);
- const markup=fs.readFileSync('public/owner.html','utf8');const select=markup.match(/<select id="studioThemeSelect"[\s\S]*?<\/select>/)[0];assert.equal((select.match(/<optgroup /g)||[]).length,4);
+ assert.equal(api.registry.length,30);assert.equal(new Set(api.registry.map(r=>r.key)).size,30);
+ const markup=fs.readFileSync('public/owner.html','utf8');const select=markup.match(/<select id="studioThemeSelect"[\s\S]*?<\/select>/)[0];assert.equal((select.match(/<optgroup /g)||[]).length,5);
  for(const entry of api.registry){
  assert.ok(select.includes('value="'+entry.key+'"'));assert.ok(fs.existsSync('public/assets/portfolio-mark-'+entry.key+'.svg'));
  for(const mode of ['light','dark']){

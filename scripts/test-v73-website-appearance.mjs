@@ -7,7 +7,7 @@ const controller=fs.readFileSync('public/owner-palette.js','utf8');
 const bootstrap=fs.readFileSync('public/site-palette-bootstrap.js','utf8');
 test('predefined website appearance retires all editable colour controls',()=>{
  assert.match(html,/<select id="studioThemeSelect"/);
- assert.equal((html.match(/<select id="studioThemeSelect"[\s\S]*?<\/select>/)[0].match(/<option /g)||[]).length,24);
+ assert.equal((html.match(/<select id="studioThemeSelect"[\s\S]*?<\/select>/)[0].match(/<option /g)||[]).length,30);
  assert.doesNotMatch(html,/data-theme-colour=|data-edit-colour=|id="studioColourHex"|<details class="studio-customize-theme"/);
  assert.doesNotMatch(controller,/draftThemes|setThemeColours|closeRolePicker/);
  assert.match(controller,/delete patch\['appearance.themes'\]/);

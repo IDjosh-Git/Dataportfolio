@@ -188,3 +188,73 @@ test('settings show a responsive automation dashboard and avoid destructive auto
  for(const id of ['storageArchiveMetric','storageBackupMetric','storageMaintenanceMetric','workspaceAutoRefreshStatus'])assert.ok(html.includes('id="'+id+'"'));
  assert.match(css,/@media\(max-width:480px\)/);assert.match(refresh,/studioSaveDock/);assert.ok(!refresh.includes('location.reload'));
 });
+
+test('Drive migration shows verified counts, retries and completion, and resumes when a file enters the queue',async()=>{
+ const html=fs.readFileSync('public/owner.html','utf8');
+ const summary=html.match(/<div class="settings-summary"[\s\S]*?<\/div>/)?.[0];
+ const card=html.match(/<article class="studio-setting-card hidden" id="storageAutomationCard"[\s\S]*?<\/article>/)?.[0];
+ assert.ok(summary&&card);
+ const dom=new JSDOM('<div id="adminPanel"></div><div id="authPanel" class="hidden"></div>'+summary+card,{url:site,runScripts:'outside-only',pretendToBeVisual:true});
+ const w=dom.window,$=id=>w.document.getElementById(id);
+ let now=Date.now();
+ w.Date.now=()=>now;
+ let maintenance={archive_verified:499,archive_total:500,archive_retry_count:1};
+ w.supabaseClient={auth:{getSession:async()=>({data:{session:{access_token:'fixture'}}})}};
+ if(!w.AbortSignal.timeout)w.AbortSignal.timeout=()=>new w.AbortController().signal;
+ w.fetch=async(url,opts)=>{
+  assert.equal(url,'/api/storage-orchestrator');
+  const {action}=JSON.parse(opts.body);
+  if(action==='status')return rj({ok:true,enabled:true,auto:true,google:true,connected:true,maintenance});
+  if(action==='list')return rj({ok:true,remaining:1024**3,files:[{id:'syntheticFileId',name:'Example PDF'}]});
+  if(action==='maintenance')return rj({ok:true});
+  assert.fail('Unexpected storage action '+action);
+ };
+ try{
+  w.eval(fs.readFileSync('public/admin-storage-automation.js','utf8'));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal($('storageArchiveMetric').textContent,'499 of 500 verified · 99%');
+  assert.equal($('storageArchiveProgress').hidden,false);
+  assert.equal($('storageArchiveProgress').value,99);
+  assert.equal($('storageArchiveStatus').textContent,'1 file remaining · 1 file scheduled for retry');
+  assert.equal($('storageFileList').closest('details').open,false);
+
+  maintenance={archive_verified:500,archive_total:500,archive_retry_count:0};
+  now+=120000;
+  await w.PortfolioStorageAutomation.refresh();
+  assert.equal($('storageArchiveMetric').textContent,'500 of 500 verified · 100%');
+  assert.equal($('storageArchiveProgress').value,100);
+  assert.equal($('storageArchiveStatus').textContent,'Migration complete');
+
+  maintenance={archive_verified:500,archive_total:501,archive_retry_count:0};
+  now+=120000;
+  await w.PortfolioStorageAutomation.refresh();
+  assert.equal($('storageArchiveStatus').textContent,'1 file remaining');
+ }finally{w.close();}
+});
+
+test('deployment checks the current host root route and recovers from a transient failure',async()=>{
+ const dom=new JSDOM('<base href="/studio/"><div id="studioDeploySettingsStatus"></div><div id="studioDeployDetails"></div>',{url:site+'/studio/owner.html',runScripts:'outside-only'});
+ const w=dom.window,$=id=>w.document.getElementById(id),hits=[];
+ try{
+  w.fetch=async url=>{
+   hits.push(url.href);
+   if(hits.length===1)return rj({},503);
+   if(hits.length===2)return rj({status:'reachable'});
+   return new Response('Not found',{status:404});
+  };
+  const until=async(label)=>{
+   for(let i=0;i<120;i++){
+    if($('studioDeploySettingsStatus').textContent===label)return;
+    await new Promise(resolve=>setTimeout(resolve,10));
+   }
+   assert.fail('Deployment status did not become '+label);
+  };
+  w.eval(fs.readFileSync('public/admin-workspace-health.js','utf8'));
+  await until('Server route reachable');
+  assert.deepEqual(hits,[site+'/api/workspace-health',site+'/api/workspace-health']);
+  w.dispatchEvent(new w.Event('online'));
+  await until('Server route unverified');
+  assert.match($('studioDeployDetails').textContent,/HTTP 404/);
+  assert.equal(hits.length,3);
+ }finally{w.close();}
+});

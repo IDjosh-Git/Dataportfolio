@@ -35,9 +35,9 @@ test('V41 mobile sheet has a reachable close control and scrollable palette/mode
   assert.match(html, /id="studioAppearanceClose"/);
 });
 
-test('theme portal preserves 24 palettes and the published default-mode controls',()=>{
+test('theme portal preserves 30 palettes and the published default-mode controls',()=>{
   assert.match(ownerStyles, /:is\(#adminPanel,#studioAppearancePortal\) \.admin-default-modes \.admin-mode-icon/);
-  assert.equal((html.match(/<select id="studioThemeSelect"[\s\S]*?<\/select>/)[0].match(/<option /g)||[]).length,24);
+  assert.equal((html.match(/<select id="studioThemeSelect"[\s\S]*?<\/select>/)[0].match(/<option /g)||[]).length,30);
   assert.equal((html.match(/data-site-mode-choice=/g)||[]).length,3);
   assert.ok(js.includes("document.querySelectorAll('[data-site-mode-choice]')"));
 });
