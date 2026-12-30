@@ -30,7 +30,8 @@ test('FAQ displays twelve curated original entries and preserves all sixty sourc
   assert.match(qa,/window\.PortfolioQA=Object\.freeze\(\{questions,getAnswer,matchAnswer\}\)/);
   assert.doesNotMatch(faq,/id="qaAIForm"|id="qaAIQuestion"|id="qaAISubmit"/);
   assert.match(faq,/href="index\.html#ai"/);
-  assert.match(home,/Read frequently asked questions/);
+  const footer = home.match(/<footer class="[^"]*editorial-site-footer[^"]*"[\s\S]*?<\/footer>/)?.[0];
+  assert.equal((footer?.match(/href="\/?questions\.html"/g) || []).length, 1);
   assert.match(home,/>FAQ<\/a>/);
 });
 

@@ -454,3 +454,29 @@ test('mobile menu exposes one set of links and groups navigation tools below the
     await context.close();
   }
 });
+
+test('public footers keep a single FAQ link and compact mobile shortcuts', async ({ browser }) => {
+  const context = await newFixtureContext(browser, { viewport: { width: 320, height: 720 }, reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage();
+    for (const route of ['/', '/contact.html', '/videos.html', '/questions.html']) {
+      await page.goto('http://127.0.0.1:4173' + route);
+      const footer = page.getByRole('contentinfo', { name: 'Portfolio footer' });
+      await expect(footer.getByRole('link', { name: 'FAQ', exact: true })).toHaveCount(1);
+      await expect(footer.getByRole('link', { name: /Start a conversation/ })).toHaveCount(route === '/contact.html' ? 0 : 1);
+      const nav = footer.getByRole('navigation', { name: 'Footer navigation' });
+      await expect(nav.getByRole('link')).toHaveCount(4);
+      const positions = await nav.locator('a').evaluateAll(links => links.map(link => {
+        const rect = link.getBoundingClientRect();
+        return { top: rect.top, right: rect.right, height: rect.height };
+      }));
+      expect(positions[0].top).toBe(positions[1].top);
+      expect(positions[2].top).toBe(positions[3].top);
+      expect(positions[2].top).toBeGreaterThan(positions[0].top);
+      expect(positions.every(rect => rect.right <= 321 && rect.height >= 44)).toBe(true);
+      await expect(footer.getByRole('link', { name: /Back to top/ })).toBeVisible();
+    }
+  } finally {
+    await context.close();
+  }
+});
