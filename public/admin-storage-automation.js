@@ -14,7 +14,7 @@ const otherLiveOrigin=()=>location.protocol==='https:'&&location.hostname.endsWi
 const hide=(el,hidden)=>{if(el){el.hidden=hidden;el.classList.toggle('hidden',hidden);}};
 const visible=()=>!$('adminPanel')?.classList.contains('hidden')&&$('authPanel')?.classList.contains('hidden');
 function message(s){status.textContent=s;}
-function reset(){generation++;driveReady=false;config=null;configInFlight=null;codeClient=null;actions.disabled=true;$('storageConnect').disabled=true;$('storageDisconnect').disabled=true;$('storageFileList').replaceChildren();$('storageQuota').textContent='';$('storagePrivateFile').value='';$('storagePrivateConsent').checked=false;hide(card,true);}
+function reset(){generation++;driveReady=false;config=null;configInFlight=null;codeClient=null;actions.disabled=true;$('storageConnect').disabled=true;$('storageDisconnect').disabled=true;$('storageFileList').replaceChildren();$('storageQuota').textContent='';$('storagePrivateFile').value='';$('storagePrivateConsent').checked=false;$('storageLiveTestStatus').textContent='';hide(card,true);}
 async function api(action,params={}){
  if(!enabledOrigin()||!visible())throw Error('Open the verified production Portfolio Studio.');
  const g=generation,{data,error}=await window.supabaseClient.auth.getSession();
@@ -62,6 +62,7 @@ async function refresh(force=false){
   if(!next.enabled)return next;
   $('storageBackupNow').disabled=!next.backup;
   $('storageLegacyMigrate').disabled=!next.cloudflare;
+  $('storageLiveTest').disabled=!next.cloudflare;
   $('storageDisconnect').disabled=!next.connected;
   actions.disabled=true;$('storageConnect').disabled=true;
   if(!next.google){message('Automation configured but secure Google credentials or encryption key are missing.');return next;}
@@ -118,6 +119,30 @@ $('storagePrivateUpload').addEventListener('click',()=>run(async()=>{
  const file=$('storagePrivateFile').files[0];if(!file||!$('storagePrivateConsent').checked)throw Error('Select a private file and confirm the storage destination.');
  await upload(file,'private',$('storageCategory').value);$('storagePrivateFile').value='';$('storagePrivateConsent').checked=false;renderList(await api('list'));message('Private file uploaded, verified and registered in Supabase.');
 }));
+// Explicit owner-confirmed live smoke test. Synthetic, deterministic files only;
+// the public PNG is never referenced by a project. Retained for repeat verification.
+$('storageLiveTest').addEventListener('click',()=>{
+ if(busy||!driveReady||!config?.cloudflare)return;
+ if(!window.confirm('Verify live storage with two small synthetic test files? A private text file and a harmless public test PNG will be retained for repeat verification. No project records or existing files will be changed.'))return;
+ void run(async()=>{
+  const result=$('storageLiveTestStatus');
+  const report=s=>{result.textContent=s;message(s);};
+  try{
+   report('Verifying private Drive upload and Supabase metadata…');
+   const privateFile=new File(['DataPortfolio synthetic storage verification v1\n'],'dataportfolio-storage-test.txt',{type:'text/plain'});
+   await upload(privateFile,'private','originals');
+   report('Private file verified. Verifying public PNG backup and Cloudflare publication…');
+   const png=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGNUz5jIgA0wYRUdtBIA5V4BMG94/L4AAAAASUVORK5CYII='),ch=>ch.charCodeAt(0));
+   const image=new File([png],'dataportfolio-storage-test.png',{type:'image/png'});
+   const key=await upload(image,'public-media','covers',true);
+   const out=await api('publish',{assetKey:key,publicConfirmed:true});
+   const expected='0605fb401481c189764904132057c87a1f45b4ec78ee626bb5ae792a26aa8a79';
+   if(out.sha256!==expected||out.reference!=='cdn/'+expected+'.png')throw Error('Public test file verification did not match the expected hash.');
+   renderList(await api('list'));
+   report('Live storage verified: private Drive file, private PNG backup, Cloudflare byte-for-byte publication and Supabase metadata. No project content changed.');
+  }catch(e){result.textContent='Live verification stopped: '+(e?.message||'Unexpected error.');throw e;}
+ });
+});
 $('storageBackupNow').addEventListener('click',()=>run(async()=>{const out=await api('backup');renderList(await api('list'));message(out.alreadySaved?'Today’s encrypted portfolio data backup already exists.':'Encrypted portfolio data backup verified.');}));
 $('storageLegacyMigrate').addEventListener('click',()=>{if(!window.confirm('Migrate only the reviewed existing published cover and gallery images? Originals will remain in Supabase.'))return;void run(async()=>{
  for(let i=0;i<50;i++){const out=await api('migrate-legacy',{publicConfirmed:true});message('Verified existing public media; '+out.remaining+' approved files remaining.');if(out.done){message('Approved legacy public media migration completed. Originals retained.');return;}}
