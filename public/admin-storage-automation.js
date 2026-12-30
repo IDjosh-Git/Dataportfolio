@@ -201,7 +201,16 @@ async function autoRefresh(){
   }
  }catch(e){message(e?.message||'Automatic status check will retry.');}
 }
-window.PortfolioStorageAutomation=Object.freeze({publishPublic,publishExisting,retainOriginals,refresh:autoRefresh});
+async function readProjectFile(path){
+ if(!enabledOrigin()||!visible())return null;
+ const {data,error}=await window.supabaseClient.auth.getSession();
+ const token=data?.session?.access_token;
+ if(error||!token)return null;
+ const request=await fetch('/api/storage-orchestrator',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,'X-Requested-With':'DataPortfolioStudio'},body:JSON.stringify({action:'read-project-file',path}),cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(35000)});
+ if(!request.ok)return null;
+ return request.blob();
+}
+window.PortfolioStorageAutomation=Object.freeze({publishPublic,publishExisting,retainOriginals,readProjectFile,refresh:autoRefresh});
 if(enabledOrigin()){
  window.addEventListener('focus',()=>void autoRefresh());
  window.addEventListener('online',()=>void autoRefresh());
