@@ -152,7 +152,8 @@
       "navigation-validation": false,
       "premium-ai-validation": false,
       "release-refresh-validation": false,
-      "navigation-parity-validation": false
+      "navigation-parity-validation": false,
+      "menu-icon-validation": false
     }
   },
   "crons": [
