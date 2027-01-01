@@ -399,7 +399,12 @@
   const reply=bubble('Thinking through that…','bot');reply.classList.add('pending');
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),31000);
   try{
-   const result=await window.PortfolioAI.ask(q,history,controller.signal);
+   // Only public case-study titles may be included as question context.
+   const publicCase=onCaseStudy&&new URLSearchParams(location.search).get('admin_preview')!=='1'&&!document.getElementById('caseDetail')?.hidden;
+   const projectTitle=publicCase?document.getElementById('caseTitle')?.textContent?.trim().slice(0,120):'';
+   const prefix=projectTitle?'Current published case study: '+projectTitle+'\nQuestion: ':'';
+   const contextualQuestion=prefix&&prefix.length+q.length<=800?prefix+q:q;
+   const result=await window.PortfolioAI.ask(contextualQuestion,history,controller.signal);
    if(turn!==conversation)return;
    window.PortfolioAIFormatting.render(reply,result.answer);
    renderEvidence(reply,q,result);

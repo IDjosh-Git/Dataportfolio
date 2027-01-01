@@ -525,3 +525,40 @@ test('premium public surfaces and AI backdrop respond to both modes without blur
   await page.keyboard.press('Escape');
  }finally{await context.close();}
 });
+
+
+test('premium case study renders published evidence and responsive section navigation',async({browser})=>{
+ const context=await newFixtureContext(browser,{viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ const project={id:'e80638f6-e739-4a74-a29a-7966a99c11cb',title:'Fixture sales dashboard',summary:'A published dashboard summary.',category:'dashboard',tools:['Power BI','DAX'],cover_path:'covers/fixture.png',media_gallery:['gallery/fixture.png'],report_path:'reports/fixture.pdf',case_study:{problem:'Reporting was manual.',approach:'Built a semantic model.',impact:'Reduced manual reporting.',impact_verified:true}};
+ try{
+  await context.route('**/rest/v1/portfolio_projects?**',r=>r.fulfill({json:[project]}));
+  await context.route('**/rest/v1/portfolio_profile?**',r=>r.fulfill({json:[]}));
+  await context.route('**/rest/v1/project_public_reviews?**',r=>r.fulfill({json:[]}));
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:4173/case-study.html?id='+project.id);
+  await expect(page.locator('#caseTitle')).toHaveText(project.title);
+  await expect(page.locator('#caseOverview')).toBeHidden();
+  await expect(page.locator('#caseImpact')).toBeVisible();
+  await expect(page.locator('#caseHeroReport')).toBeVisible();
+  await expect(page.locator('#caseEvidence .case-report-preview')).toBeVisible();
+  await expect(page.locator('#caseHeroTools')).toContainText('Power BI');
+  await page.locator('#caseHeroMedia .case-media-open').click();
+  await expect(page.locator('#caseMediaDialog')).toBeVisible();
+  await expect(page.locator('#caseViewerCount')).toHaveText('1 / 2');
+  await page.locator('#caseViewerNext').click();
+  await expect(page.locator('#caseViewerCount')).toHaveText('2 / 2');
+  await page.locator('#caseViewerZoomIn').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#caseMediaDialog')).toBeHidden();
+  await expect(page.locator('#caseHeroMedia .case-media-open')).toBeFocused();
+  for(const mode of ['light','dark']){
+   await page.evaluate(mode=>window.PortfolioSitePalette.applyMode(mode,true),mode);
+   for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+    if(width<=900)await expect(page.locator('#caseSectionSelect')).toBeVisible();
+    else await expect(page.locator('#caseSectionNav')).toBeVisible();
+   }
+  }
+ }finally{await context.close();}
+});

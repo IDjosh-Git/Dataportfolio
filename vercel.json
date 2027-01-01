@@ -147,7 +147,8 @@
       "egress-validation": false,
       "static-media-validation": false,
       "drive-validation": false,
-      "storage-automation-validation": false
+      "storage-automation-validation": false,
+      "case-study-validation": false
     }
   },
   "crons": [
