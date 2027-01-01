@@ -105,3 +105,7 @@ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader
 /* Legacy hover transitions can produce route-dependent intermediate colours. */
 html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation],html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] *,html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] *::before,html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] *::after{transition:none!important;animation:none!important;}
 html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .menu-btn:not(:hover):not(:active){background:transparent!important;}
+
+/* The inner layout containers are not pills. Their radii must not inherit
+   case-study, question, or home-specific navigation treatments. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :is(.brand,.brand-copy,.nav-links,.nav-actions,.mobile-panel-footer){border-radius:0!important;}
