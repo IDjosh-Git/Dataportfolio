@@ -1284,7 +1284,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         const curated = curatedDefaults.map((id, index) => copy['projects.curated.' + (index + 1)] ?? id);
         const selectedTool=normFilter(projectTechnology.value||requestedTechnology);
         const liveById=new Map((window.portfolioPublishedProjects||[]).map(p=>[String(p.id),p]));
-        const showCurated=projectSort?.value==='default'&&filter==='all'&&!query&&!selectedTool;
+        const showCurated = projectSort?.value === 'default' && filter === 'all' && !query && !selectedTool;
         const rank = card => {
           const index = curated.indexOf(card.dataset.liveProjectId || card.dataset.projectId);
           return index === -1 ? curated.length : index;
@@ -1317,7 +1317,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         if (empty) empty.hidden = matches > 0;
         syncProjectToolbar();
       }
-      projectSearch.value=stateUrl.searchParams.get('q')||'';
+      projectSearch.value = new URLSearchParams(location.search).get("q") || '';
       if(['default','newest','title'].includes(stateUrl.searchParams.get('sort')))projectSort.value=stateUrl.searchParams.get('sort');
       selectCategory(initialCategory);
       if(requestedTechnology){projectTechnology.add(new Option(requestedTechnology,requestedTechnology));projectTechnology.value=requestedTechnology;}
@@ -1326,9 +1326,10 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       projectSort.addEventListener('change',applyProjectFilters);
       projectTechnology.addEventListener('change',()=>{requestedTechnology=projectTechnology.value;applyProjectFilters();});
       let projectSearchTimer;
-      projectSearch.addEventListener('input',()=>{clearTimeout(projectSearchTimer);projectSearchTimer=setTimeout(applyProjectFilters,75);});
+      projectSearch.addEventListener("input",()=>{clearTimeout(projectSearchTimer);projectSearchTimer=setTimeout(applyProjectFilters,75);});
       document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{selectCategory(btn.dataset.filter||'all');applyProjectFilters();}));
       function syncProjectToolbar(){
+        document.querySelectorAll('.filter-btn').forEach(button => button.setAttribute("aria-pressed", String(button.classList.contains("active"))));
         const category=activeCategory(),query=projectSearch.value.trim(),tool=projectTechnology.value||requestedTechnology;
         const filtered=category!=='all'||Boolean(query)||Boolean(tool)||projectSort.value!=='default';
         const reset=document.getElementById('projectResetInline');if(reset)reset.hidden=!filtered;
@@ -1344,7 +1345,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         const published=window.portfolioPublishedProjects;
         if(Array.isArray(published))document.querySelectorAll('.filter-btn').forEach(btn=>{const key=btn.dataset.filter;const count=published.filter(p=>key==='all'||normFilter(p.category)===key).length;let badge=btn.querySelector('.project-category-count');if(!badge){badge=document.createElement('span');badge.className='project-category-count';badge.setAttribute('aria-hidden','true');btn.append(' ',badge);}badge.textContent=String(count);});
       }
-      document.getElementById('projectSearchClear')?.addEventListener('click',()=>{projectSearch.value='';applyProjectFilters();projectSearch.focus();});
+      document.getElementById('projectSearchClear')?.addEventListener('click',()=>{projectSearch.value='';projectSearch.dispatchEvent(new Event("input", { bubbles: true }));projectSearch.focus();});
       document.getElementById('clearProjectSearch')?.addEventListener('click',resetProjectFilters);
       document.getElementById('projectResetInline')?.addEventListener('click',resetProjectFilters);
       window.addEventListener('portfolio-projects-loaded',refreshTechnologyOptions);
