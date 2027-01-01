@@ -30,7 +30,7 @@
    // Do not force-reload any authenticated workspace, even when a form is clean.
    if(!isVisible(id('authPanel'))||isVisible(id('adminPanel'))||win.AdminUnsaved?.hasUnsaved?.())return true;
   }
-  if(doc.body.classList.contains('ai-chat-open')||isVisible(id('aiWindow'))||isVisible(id('aiStop'))||id('aiInput')?.disabled||id('aiInput')?.value?.trim())return true;
+  if(win.PortfolioChatState?.isActive?.()||doc.body.classList.contains('ai-chat-open')||isVisible(id('aiWindow'))||isVisible(id('aiStop'))||id('aiInput')?.disabled||id('aiInput')?.value?.trim())return true;
   if(doc.body.classList.contains('navigation-menu-open')||doc.body.classList.contains('wine-dialog-open')||doc.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([hidden])'))return true;
   if([id('contactForm'),id('visitorReviewForm'),studio?id('loginForm'):null].some(editedForm))return true;
   if(doc.querySelector('#contactForm [type="submit"]:disabled,#visitorReviewForm [type="submit"]:disabled'))return true;

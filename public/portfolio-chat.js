@@ -48,19 +48,15 @@
  };
  const starters=promptSets[onCaseStudy?'case-study':route]||promptSets.home;
  if(privatePreview){launcher.hidden=true;return;}
- const aiStop=$('aiStop'),expand=$('aiExpand'),remember=$('aiRemember'),count=$('aiCharacterCount');
- const storageKey='portfolio-ai-history-v1:'+location.pathname+(onCaseStudy?'?id='+new URLSearchParams(location.search).get('id'):'');
- let activeRequest=null, optIn=false;
- try{optIn=localStorage.getItem('portfolio-ai-history-opt-in')==='yes';}catch{}
- if(remember)remember.checked=optIn;
- function persist(){try{if(optIn)localStorage.setItem(storageKey,JSON.stringify(history.slice(-12)));else localStorage.removeItem(storageKey);}catch{}}
- function updateCount(){if(count)count.textContent=input.value.length+' / 800';}
- input.addEventListener('input',updateCount);
- function setBusy(value){busy=value;send.disabled=value;input.disabled=value;if(aiStop)aiStop.hidden=!value;}
+ const aiStop=$('aiStop'),expand=$('aiExpand'),generationControls=$('aiGenerationControls');
+ let activeRequest=null;
+ // The conversation is now in memory only. Retire the previous opt-in store.
+ try{localStorage.removeItem('portfolio-ai-history-opt-in');for(const key of Object.keys(localStorage))if(key.startsWith('portfolio-ai-history-v1:'))localStorage.removeItem(key);}catch{}
+ function setBusy(value){busy=value;send.disabled=value;input.disabled=value;if(aiStop)aiStop.hidden=!value;if(generationControls)generationControls.hidden=!value;}
+ window.PortfolioChatState=Object.freeze({isActive:()=>busy||!panel.hidden||Boolean(input.value.trim())});
  function stopGeneration(){if(!activeRequest)return;activeRequest.stopped=true;activeRequest.controller.abort();activeRequest.reply.classList.remove('pending');activeRequest.reply.textContent='Generation stopped.';activeRequest=null;conversation++;setBusy(false);if(!panel.hidden)input.focus({preventScroll:true});}
  aiStop?.addEventListener('click',stopGeneration);
  expand?.addEventListener('click',()=>{const expanded=panel.classList.toggle('ai-expanded');expand.setAttribute('aria-pressed',String(expanded));expand.setAttribute('aria-label',expanded?'Restore assistant size':'Expand assistant');expand.title=expanded?'Restore assistant size':'Expand assistant';});
- remember?.addEventListener('change',()=>{optIn=remember.checked;try{if(optIn)localStorage.setItem('portfolio-ai-history-opt-in','yes');else{localStorage.removeItem('portfolio-ai-history-opt-in');for(const key of Object.keys(localStorage))if(key.startsWith('portfolio-ai-history-v1:'))localStorage.removeItem(key);}}catch{}persist();});
 
  function promptButtons(questions,label){
   const group=document.createElement('div');
@@ -155,7 +151,6 @@
   mode.dataset.state=state;
   mode.setAttribute('aria-label',label);
   mode.title=label;
-  const visible=$('aiStatusText');if(visible)visible.textContent=state==='active'?'AI available':state==='checking'?'Checking availability':'Portfolio guide available';
   const accessibleText=mode.querySelector('.sr-only');
   if(accessibleText)accessibleText.textContent=label;
  }
@@ -257,10 +252,11 @@
  });
  $('aiClear')?.addEventListener('click',()=>{
   stopGeneration();conversation++;
-  history.length=0;persist();
+  history.length=0;
   stream.replaceChildren();
-  input.value='';updateCount();autoSizeQuestion(input);
-  welcome();
+  input.value='';autoSizeQuestion(input);
+  welcome();stream.scrollTop=0;
+  if(!panel.hidden)(smallScreen()?panel:input).focus({preventScroll:true});
  });
 
  const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
@@ -432,7 +428,7 @@
    note('Keep the question within 800 characters.');
    return;
   }
-  open();const turn=conversation;stream.querySelector('.ai-starter-questions')?.remove();stream.querySelector('.ai-welcome')?.remove();setBusy(true);input.value='';updateCount();autoSizeQuestion(input);bubble(q,'user');
+  open();const turn=conversation;stream.querySelector('.ai-starter-questions')?.remove();stream.querySelector('.ai-welcome')?.remove();setBusy(true);input.value='';autoSizeQuestion(input);bubble(q,'user');
   // Availability dot continues to show the last known service status.
   const reply=bubble('Thinking through that…','bot');reply.classList.add('pending');
   const controller=new AbortController();const request={controller,reply,stopped:false};activeRequest=request;const timer=setTimeout(()=>controller.abort(),31000);
@@ -448,7 +444,7 @@
    renderEvidence(reply,q,result);responseActions(reply,result.answer,q);
    note(result.portfolioUpdated?'Live AI answer · Grounded in published portfolio records':'Live AI answer · Public portfolio records temporarily unavailable; personal details may need confirmation');
    history.push({role:'user',content:q},{role:'assistant',content:result.answer});
-   if(history.length>12)history.splice(0,history.length-12);persist();
+   if(history.length>12)history.splice(0,history.length-12);
    setAvailability('active','AI service available');
   }catch(err){
    // Preserve the useful local knowledge base without presenting it as an AI response.
@@ -481,10 +477,6 @@
  window.visualViewport?.addEventListener('resize',()=>autoSizeQuestion(input));
 
  welcome();
- if(optIn){try{
-  const stored=JSON.parse(localStorage.getItem(storageKey)||'[]');
-  if(Array.isArray(stored)){const valid=stored.slice(-12).filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&m.content.length<=24000);if(valid.length){stream.replaceChildren();history.push(...valid);for(const m of valid){const node=bubble(m.content,m.role==='user'?'user':'bot');if(m.role==='assistant')window.PortfolioAIFormatting.render(node,m.content);}}}
- }catch{}}
 
  // Defer the AI status network request until the visitor opens or uses the assistant.
  let availabilityRequest;

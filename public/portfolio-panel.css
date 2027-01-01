@@ -84,11 +84,8 @@ html:root[data-theme][data-palette] body:not(.owner-body) #aiWindow #aiInput{wid
 html:root[data-theme][data-palette] body:not(.owner-body) #aiWindow #aiSend{display:grid!important;place-items:center;width:46px!important;height:46px!important;min-height:46px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--ai-accent)!important;color:var(--resolved-onPrimary,var(--ed-ink))!important;-webkit-text-fill-color:currentColor!important;font-size:23px!important;}
 #aiWindow #aiSend:disabled{opacity:.5;cursor:default;}
 #aiWindow .ai-composer-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 12px 8px;font-size:11px;color:var(--ai-text);}
-#aiCharacterCount{margin-left:auto;font-variant-numeric:tabular-nums;}
 #aiStop{min-height:44px;border:1px solid var(--ai-line);border-radius:12px;background:var(--ai-surface);color:var(--ai-text);padding:6px 12px;cursor:pointer;}
 #aiWindow .ai-privacy{display:flex!important;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 2px 0!important;margin:0!important;font:400 11px/1.35 Inter,system-ui,sans-serif!important;color:var(--ai-text)!important;}
-#aiWindow .ai-privacy label{display:flex;align-items:center;gap:6px;min-height:26px;cursor:pointer;}
-#aiWindow .ai-privacy input{accent-color:var(--ai-accent);}
 body.ai-chat-open{overflow:hidden!important;}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){
  #aiWindow:not([hidden]){animation:portfolio-panel-open 200ms ease-out both;}
@@ -112,3 +109,16 @@ body.ai-chat-open{overflow:hidden!important;}
 }
 @media(max-width:380px){#aiWindow .ai-starter-questions{grid-template-columns:minmax(0,1fr);}#aiWindow .ai-welcome-mark{width:48px!important;height:48px!important;}}
 @media(prefers-reduced-motion:reduce){#aiWindow *,#aiLauncher,.ai-panel-backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+/* Quiet assistant chrome: icon-only service status, no history toggle or count.
+   Keep the stop control available only while an answer is being generated. */
+#aiWindow .ai-title .ai-status-row{min-height:9px;margin-top:5px;}
+#aiWindow #aiClear svg{width:21px;height:21px;fill:none;stroke:currentColor;}
+html:root[data-theme][data-palette] body:not(.owner-body) #aiWindow #aiClear:hover{
+ background:color-mix(in srgb,var(--ai-accent) 12%,var(--ai-surface))!important;
+ border-color:color-mix(in srgb,var(--ai-accent) 45%,var(--ai-line))!important;
+}
+#aiWindow #aiClear:active svg{transform:rotate(-35deg);}
+#aiWindow #aiGenerationControls{justify-content:flex-end;padding:0 10px 8px;}
+#aiWindow #aiGenerationControls[hidden]{display:none!important;}
+#aiWindow .ai-privacy{justify-content:center!important;text-align:center;line-height:1.45!important;padding-top:8px!important;}

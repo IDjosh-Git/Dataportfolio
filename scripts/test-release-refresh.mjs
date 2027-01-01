@@ -33,3 +33,12 @@ test('the production build embeds its release identity in public pages and Studi
  for(const page of ['index','profile','projects','certifications','contact','case-study','videos','questions','owner'])assert.match(fs.readFileSync('public/'+page+'.html','utf8'),/portfolio-release-refresh\.js/);
  assert.doesNotMatch(fs.readFileSync('public/reset-password.html','utf8'),/portfolio-release-refresh\.js/);
 });
+
+test('assistant removes extra controls and resets through a real icon button',()=>{
+ for(const p of ['index','profile','projects','certifications','contact','case-study','videos','questions']){
+  const html=fs.readFileSync('public/'+p+'.html','utf8');
+  assert.doesNotMatch(html,/id="(?:aiRemember|aiCharacterCount|aiStatusText)"/);
+  assert.match(html,/aria-label="Reset conversation" class="ai-clear" id="aiClear"/);
+  assert.match(html,/id="aiGenerationControls" hidden/);
+ }
+});

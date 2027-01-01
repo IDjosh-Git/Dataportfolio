@@ -642,18 +642,20 @@ test('premium assistant is shared across all routes and handles conversation act
   await page.locator('#aiExpand').click();
   await expect(page.locator('#aiWindow')).toHaveClass(/ai-expanded/);
   await page.locator('#aiExpand').click();
-  await page.locator('#aiRemember').check();
+  await expect(page.locator('#aiRemember,#aiCharacterCount,#aiStatusText')).toHaveCount(0);
   await page.locator('#aiInput').fill('What skills are published?');
   await page.locator('#aiSend').click();
   await expect(page.locator('#aiStream .ai-message.bot')).toContainText('Published answer');
   await expect(page.getByRole('button',{name:'Copy response'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Regenerate',exact:true})).toBeVisible();
   await page.reload();await page.locator('#aiLauncher').click();
-  await expect(page.locator('#aiStream .ai-message.bot')).toContainText('Published answer');
+  await expect(page.locator('#aiStream .ai-welcome')).toBeVisible();
   await page.locator('#aiInput').fill('Stop this request');await page.locator('#aiSend').click();
   await page.locator('#aiStop').click();await expect(page.locator('#aiStream')).toContainText('Generation stopped.');
   await page.locator('#aiClear').click();await expect(page.locator('#aiStream .ai-welcome')).toBeVisible();
-  await page.locator('#aiRemember').uncheck();
+  await expect(page.locator('#aiClear svg')).toBeVisible();
+  await expect(page.locator('#aiStream .ai-message')).toHaveCount(0);
+  await expect(page.locator('#aiGenerationControls')).toBeHidden();
   for(const mode of ['dark','light']){
    await page.evaluate(mode=>window.PortfolioSitePalette.applyMode(mode,true),mode);
    for(const width of [320,390,768,1440]){
@@ -665,6 +667,7 @@ test('premium assistant is shared across all routes and handles conversation act
   }
  }finally{await context.close();}
 });
+
 
 test('new deployment reloads automatically only when the public page is safe',async({browser})=>{
  test.setTimeout(45000);
