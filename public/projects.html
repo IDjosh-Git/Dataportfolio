@@ -116,25 +116,9 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
   <div class="solara-runway-shell"><aside class="solara-project-rail" aria-label="Featured project progress"><span class="solara-rail-label">SELECTED WORK</span><strong><span id="solaraActiveNumber">01</span> <span class="solara-rail-slash">/</span> <span id="solaraProjectTotal">04</span></strong><div class="solara-rail-progress" id="solaraRailProgress"></div><span class="solara-rail-hint">SCROLL TO EXPLORE ↓</span></aside><div class="solara-runway-list" id="solaraRunwayList"><p class="solara-loading">Loading featured projects…</p></div></div>
 </div>
 <div class="project-toolbar reveal" aria-label="Explore and filter portfolio projects">
-  <div class="project-toolbar-top">
-    <div class="project-toolbar-heading">
-      <strong>Filter projects</strong>
-    </div>
-    <span class="project-toolbar-monogram" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 17h7m-3.5-3.5v7"/></svg>
-    </span>
-  </div>
-  <div class="project-toolbar-controls">
-    <div class="project-filter-field">
-      <span class="project-control-caption" id="projectCategoryLabel">Categories</span>
-      <div class="filters" role="group" aria-labelledby="projectCategoryLabel">
-        <button type="button" class="filter-btn active" data-filter="all" data-site-copy="projectTools.all" aria-pressed="true">All projects</button>
-        <button type="button" class="filter-btn" data-filter="dashboard" data-site-copy="projectTools.dashboards" aria-pressed="false">Dashboards</button>
-        <button type="button" class="filter-btn" data-filter="analysis" data-site-copy="projectTools.analysis" aria-pressed="false">Analysis</button>
-        <button type="button" class="filter-btn" data-filter="report" data-site-copy="projectTools.reports" aria-pressed="false">Reports</button>
-      </div>
-    </div>
-    <div class="project-search-field">
+<div class="project-toolbar-top"><div class="project-toolbar-heading"><strong>Filter projects</strong><small style="display:block;margin-top:4px">Discover work by category, technology or keyword.</small></div></div>
+<div class="project-toolbar-controls">
+<div class="project-search-field">
       <span class="project-control-caption">Search library</span>
       <div class="project-search-wrap">
         <label class="project-search" for="projectSearch">
@@ -144,9 +128,20 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         <button type="button" id="projectSearchClear" class="project-search-clear" aria-label="Clear project search" hidden><span aria-hidden="true">×</span></button>
       </div>
     </div>
-  </div>
-</div>
-<div class="project-results-bar"><p aria-live="polite" class="project-result-count" id="projectResultCount" role="status"></p><div class="project-results-actions"><label class="project-sort">Sort <select id="projectSort" aria-label="Sort"><option value="default">Curated first</option><option value="newest">Newest first</option><option value="title">A–Z</option></select></label><button type="button" class="project-reset-inline" id="projectResetInline">Reset filters <span aria-hidden="true">↺</span></button></div></div>
+<div class="project-filter-field">
+      <span class="project-control-caption" id="projectCategoryLabel">Categories</span>
+      <div class="filters" role="group" aria-labelledby="projectCategoryLabel">
+        <button type="button" class="filter-btn active" data-filter="all" data-site-copy="projectTools.all" aria-pressed="true">All projects</button>
+        <button type="button" class="filter-btn" data-filter="dashboard" data-site-copy="projectTools.dashboards" aria-pressed="false">Dashboards</button>
+        <button type="button" class="filter-btn" data-filter="analysis" data-site-copy="projectTools.analysis" aria-pressed="false">Analysis</button>
+        <button type="button" class="filter-btn" data-filter="report" data-site-copy="projectTools.reports" aria-pressed="false">Reports</button>
+      </div>
+    </div>
+<div class="project-technology-field"><label class="project-control-caption" for="projectTechnology">Technology</label><select id="projectTechnology" aria-label="Technology"><option value="">All tools</option></select></div>
+<div class="project-sort-field"><label class="project-control-caption" for="projectSort">Sort by</label><select id="projectSort" aria-label="Sort"><option value="default">Curated first</option><option value="newest">Newest first</option><option value="title">A–Z</option></select></div>
+</div></div>
+<div id="projectActiveFilters" aria-label="Active filters" hidden></div>
+<div class="project-results-bar"><p aria-live="polite" class="project-result-count" id="projectResultCount" role="status"></p><div class="project-results-actions"><button type="button" class="project-reset-inline" id="projectResetInline">Reset filters <span aria-hidden="true">↺</span></button></div></div>
 <div class="project-empty" hidden="" id="projectEmpty">
 <span aria-hidden="true">⌕</span>
 <h3 data-site-copy="projectTools.emptyTitle">No projects found</h3><p data-site-copy="projectTools.emptyText">Try a different term or category.</p>
@@ -1256,6 +1251,29 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
       });
 
       const projectSort = document.getElementById('projectSort');
+      const projectTechnology=document.getElementById('projectTechnology');
+      const projectSearch=document.getElementById('projectSearch');
+      const stateUrl=new URL(location.href);
+      const initialCategory=['dashboard','analysis','report'].includes(stateUrl.searchParams.get('category'))?stateUrl.searchParams.get('category'):'all';
+      let requestedTechnology=stateUrl.searchParams.get('tool')||'';
+      const normFilter=value=>String(value||'').trim().toLocaleLowerCase();
+      const toolList=project=>Array.isArray(project?.tools)?project.tools.filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim()):[];
+      function activeCategory(){return document.querySelector('.filter-btn.active')?.dataset.filter||'all';}
+      function selectCategory(category){document.querySelectorAll('.filter-btn').forEach(b=>{const active=b.dataset.filter===category;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});}
+      function refreshTechnologyOptions(){
+        const rows=window.portfolioPublishedProjects;if(!Array.isArray(rows))return;
+        const tools=[...new Map(rows.flatMap(toolList).map(t=>[normFilter(t),t])).values()].sort((a,b)=>a.localeCompare(b));
+        const value=requestedTechnology||projectTechnology.value;
+        projectTechnology.replaceChildren(new Option('All tools',''),...tools.map(t=>new Option(t,t)));
+        if(value&&!tools.some(t=>normFilter(t)===normFilter(value)))projectTechnology.add(new Option(value,value));
+        projectTechnology.value=tools.find(t=>normFilter(t)===normFilter(value))||value;
+        requestedTechnology=projectTechnology.value;
+      }
+      function saveProjectFilters(){
+        const url=new URL(location.href),values={category:activeCategory()==='all'?'':activeCategory(),tool:projectTechnology.value||requestedTechnology,q:projectSearch.value.trim(),sort:projectSort.value==='default'?'':projectSort.value};
+        for(const [key,value] of Object.entries(values)){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);}
+        try{history.replaceState(history.state,'',url);}catch(_){}
+      }
       const curatedDefaults = ["5776436b-88a0-4c5a-a85b-b2e306d391dd","5460cdee-ef9e-44f2-9903-93f31f3551ee","30252fc8-9b3a-4329-a8ea-7cee72fb105f"];
       function filterProjects(filter) {
         const query = (document.getElementById('projectSearch')?.value || '').trim().toLocaleLowerCase();
@@ -1264,7 +1282,9 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         const cards = [...grid.querySelectorAll('.project')];
         const copy = window.portfolioProfile?.site_copy || {};
         const curated = curatedDefaults.map((id, index) => copy['projects.curated.' + (index + 1)] ?? id);
-        const showCurated = projectSort?.value === 'default' && filter === 'all' && !query;
+        const selectedTool=normFilter(projectTechnology.value||requestedTechnology);
+        const liveById=new Map((window.portfolioPublishedProjects||[]).map(p=>[String(p.id),p]));
+        const showCurated=projectSort?.value==='default'&&filter==='all'&&!query&&!selectedTool;
         const rank = card => {
           const index = curated.indexOf(card.dataset.liveProjectId || card.dataset.projectId);
           return index === -1 ? curated.length : index;
@@ -1284,7 +1304,8 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         for (const card of ordered) {
           const category = (card.dataset.category || '').toLowerCase();
           const content = ((card.textContent || '') + ' ' + (card.dataset.searchCopy || '')).toLocaleLowerCase();
-          const match = (filter === 'all' || filter === category) && (!query || content.includes(query));
+          const tools=toolList(liveById.get(String(card.dataset.liveProjectId||card.dataset.projectId))).map(normFilter);
+          const match=(filter==='all'||filter===category)&&(!query||query.split(/\s+/).every(word=>content.includes(word)))&&(!selectedTool||tools.includes(selectedTool));
           card.hidden = !match;
           card.style.display = match ? '' : 'none';
           card.classList.toggle('curated-project', match && showCurated && rank(card) < curated.length);
@@ -1294,61 +1315,39 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         if (count) count.textContent = matches + (matches === 1 ? ' project' : ' projects') + ' shown';
         const empty = document.getElementById('projectEmpty');
         if (empty) empty.hidden = matches > 0;
+        syncProjectToolbar();
       }
-      projectSort?.addEventListener('change', () => {
-        filterProjects(document.querySelector('.filter-btn.active')?.dataset.filter || 'all');
-      });
-      const projectSearch = document.getElementById("projectSearch");
-      if (projectSearch) projectSearch.value = new URLSearchParams(location.search).get("q") || "";
+      projectSearch.value=stateUrl.searchParams.get('q')||'';
+      if(['default','newest','title'].includes(stateUrl.searchParams.get('sort')))projectSort.value=stateUrl.searchParams.get('sort');
+      selectCategory(initialCategory);
+      if(requestedTechnology){projectTechnology.add(new Option(requestedTechnology,requestedTechnology));projectTechnology.value=requestedTechnology;}
+      function applyProjectFilters(){filterProjects(activeCategory());saveProjectFilters();}
+      function resetProjectFilters(){projectSearch.value='';projectTechnology.value='';requestedTechnology='';projectSort.value='default';selectCategory('all');applyProjectFilters();projectSearch.focus();}
+      projectSort.addEventListener('change',applyProjectFilters);
+      projectTechnology.addEventListener('change',()=>{requestedTechnology=projectTechnology.value;applyProjectFilters();});
       let projectSearchTimer;
-      projectSearch?.addEventListener("input", () => {
-        clearTimeout(projectSearchTimer);
-        projectSearchTimer = setTimeout(() => {
-          filterProjects(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
-        }, 75);
-      });
-      document.getElementById("clearProjectSearch")?.addEventListener("click", function () {
-        if (projectSearch) projectSearch.value = "";
-        const all = document.querySelector('.filter-btn[data-filter="all"]');
-        document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.toggle("active", b === all); });
-        filterProjects("all");
-        projectSearch?.focus();
-      });
-
-      document.querySelectorAll(".filter-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          filterProjects(btn.dataset.filter || "all");
-        });
-      });
-
-      // Consistent pressed state and a convenient accessible reset action.
-      function syncProjectToolbar() {
-        document.querySelectorAll(".filter-btn").forEach(function (button) {
-          button.setAttribute("aria-pressed", String(button.classList.contains("active")));
-        });
-        const reset = document.getElementById("projectResetInline");
-        const isFiltered = Boolean((projectSearch?.value || "").trim()) ||
-          !document.querySelector('.filter-btn[data-filter="all"]')?.classList.contains("active");
-        if (reset) reset.hidden = !isFiltered;
-        const clearSearch = document.getElementById("projectSearchClear");
-        if (clearSearch) clearSearch.hidden = !(projectSearch?.value || "").trim();
+      projectSearch.addEventListener('input',()=>{clearTimeout(projectSearchTimer);projectSearchTimer=setTimeout(applyProjectFilters,75);});
+      document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{selectCategory(btn.dataset.filter||'all');applyProjectFilters();}));
+      function syncProjectToolbar(){
+        const category=activeCategory(),query=projectSearch.value.trim(),tool=projectTechnology.value||requestedTechnology;
+        const filtered=category!=='all'||Boolean(query)||Boolean(tool)||projectSort.value!=='default';
+        const reset=document.getElementById('projectResetInline');if(reset)reset.hidden=!filtered;
+        const clear=document.getElementById('projectSearchClear');if(clear)clear.hidden=!query;
+        const chips=document.getElementById('projectActiveFilters');if(!chips)return;
+        chips.replaceChildren();
+        const add=(label,action)=>{const b=document.createElement('button');b.type='button';b.textContent=label+' ×';b.setAttribute('aria-label','Remove filter: '+label);b.addEventListener('click',()=>{action();applyProjectFilters();projectSearch.focus({preventScroll:true});});chips.append(b);};
+        if(category!=='all')add(({dashboard:'Dashboards',analysis:'Analysis',report:'Reports'})[category]||category,()=>selectCategory('all'));
+        if(tool)add(tool,()=>{projectTechnology.value='';requestedTechnology='';});
+        if(query)add(query,()=>{projectSearch.value='';});
+        if(projectSort.value!=='default')add(projectSort.selectedOptions[0].text,()=>{projectSort.value='default';});
+        chips.hidden=!chips.children.length;
+        const published=window.portfolioPublishedProjects;
+        if(Array.isArray(published))document.querySelectorAll('.filter-btn').forEach(btn=>{const key=btn.dataset.filter;const count=published.filter(p=>key==='all'||normFilter(p.category)===key).length;let badge=btn.querySelector('.project-category-count');if(!badge){badge=document.createElement('span');badge.className='project-category-count';badge.setAttribute('aria-hidden','true');btn.append(' ',badge);}badge.textContent=String(count);});
       }
-      document.getElementById("projectSearchClear")?.addEventListener("click", function () {
-        if (!projectSearch) return;
-        projectSearch.value = "";
-        projectSearch.dispatchEvent(new Event("input", { bubbles: true }));
-        projectSearch.focus();
-      });
-      document.getElementById("projectResetInline")?.addEventListener("click", function () {
-        document.getElementById("clearProjectSearch")?.click();
-      });
-      document.querySelectorAll(".filter-btn").forEach(function (button) {
-        button.addEventListener("click", syncProjectToolbar);
-      });
-      projectSearch?.addEventListener("input", syncProjectToolbar);
-      document.getElementById("clearProjectSearch")?.addEventListener("click", syncProjectToolbar);
+      document.getElementById('projectSearchClear')?.addEventListener('click',()=>{projectSearch.value='';applyProjectFilters();projectSearch.focus();});
+      document.getElementById('clearProjectSearch')?.addEventListener('click',resetProjectFilters);
+      document.getElementById('projectResetInline')?.addEventListener('click',resetProjectFilters);
+      window.addEventListener('portfolio-projects-loaded',refreshTechnologyOptions);
       syncProjectToolbar();
 
       // Mobile navigation is managed in navigation-premium-final.js.
@@ -1421,7 +1420,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 
       const copyrightYear = document.getElementById("copyrightYear");
       if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
-      filterProjects("all");
+      filterProjects(activeCategory());
       window.PortfolioPublicData = Object.freeze({
         refresh: () => Promise.allSettled([loadPublicProfile(), loadPublishedProjects()]),
         profile: loadPublicProfile, projects: loadPublishedProjects
