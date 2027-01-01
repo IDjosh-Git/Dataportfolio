@@ -658,7 +658,7 @@ test('premium discovery opens a responsive grid and searches published projects'
   }
  }finally{await context.close();}
 });
-test('project library supports deep links, technology filters, counts and reset',async({page})=>{
+test('project library supports deep links, technology filters and reset',async({page})=>{
  await page.route('**/rest/v1/portfolio_projects?**',r=>r.fulfill({json:[
   {id:'e80638f6-e739-4a74-a29a-7966a99c11cb',title:'Fleet sample',category:'dashboard',tools:['Power BI','SQL'],is_published:true},
   {id:'86aa3a68-34d0-4237-bdc8-6a3df4220050',title:'Analysis sample',category:'analysis',tools:['Python'],is_published:true}
@@ -666,7 +666,7 @@ test('project library supports deep links, technology filters, counts and reset'
  await page.setViewportSize({width:1440,height:900});await page.goto('http://127.0.0.1:4173/projects.html?category=dashboard&tool=SQL');
  const grid=page.locator('#publicProjectsGrid'),visible=grid.locator('.project:visible h3');
  await expect(visible).toHaveText(['Fleet sample']);await expect(page.locator('#projectTechnology')).toHaveValue('SQL');
- await expect(page.locator('[data-filter="dashboard"] .project-category-count')).toHaveText('1');
+ await expect(page.locator('#projectCategoryFilters .project-category-count')).toHaveCount(0);
  await expect(page.locator('#projectActiveFilters button')).toHaveCount(2);
  expect(await grid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(3);
  await page.locator('#projectResetInline').click();await expect(visible).toHaveCount(2);
@@ -675,6 +675,36 @@ test('project library supports deep links, technology filters, counts and reset'
  await page.getByRole('button',{name:'Remove filter: Python'}).click();await expect(visible).toHaveCount(2);
  await page.setViewportSize({width:390,height:850});expect(await grid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(2);
  await page.setViewportSize({width:320,height:850});expect(await grid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(1);
+});
+test('project category buttons remain readable, aligned and count-free across devices',async({browser})=>{
+ test.setTimeout(60000);
+ const context=await newFixtureContext(browser,{viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ try{
+  const fixture={name:'Idowu Joshua',professional_title:'Data Analyst',active_palette:'oxford-burgundy',site_copy:{'appearance.mode':'dark'}};
+  await context.route('**/rest/v1/portfolio_profile?**',r=>r.fulfill({json:[fixture]}));
+  await context.route('**/rest/v1/portfolio_projects?**',r=>r.fulfill({json:[{id:'e80638f6-e739-4a74-a29a-7966a99c11cb',title:'Fleet sample',category:'dashboard',tools:['Power BI'],is_published:true},{id:'86aa3a68-34d0-4237-bdc8-6a3df4220050',title:'Analysis sample',category:'analysis',tools:['Python'],is_published:true}]}));
+  const page=await context.newPage();await page.goto('http://127.0.0.1:4173/projects.html');
+  const group=page.locator('#projectCategoryFilters'),buttons=group.locator('button');
+  await expect(buttons).toHaveText(['All projects','Dashboards','Analysis','Reports']);
+  await expect(page.locator('#projectResultCount')).toHaveText('2 projects shown');
+  for(const mode of ['dark','light']){
+   await page.evaluate(async mode=>{await window.PortfolioSitePalette.ready;window.PortfolioSitePalette.applyMode(mode,true);await document.fonts.ready;},mode);
+   for(const width of [320,360,390,430,768,1024,1440,1920]){
+    await page.setViewportSize({width,height:900});
+    const geometry=await group.evaluate(el=>{
+     const box=el.getBoundingClientRect(),style=getComputedStyle(el),items=[...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect(),label=b.querySelector('span'),range=document.createRange();range.selectNodeContents(label);const text=[...range.getClientRects()];return {width:r.width,height:r.height,contained:r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1,labelFits:text.every(t=>t.left>=r.left+1&&t.right<=r.right-1&&t.top>=r.top&&t.bottom<=r.bottom),x:r.x,y:r.y};});
+     return {columns:style.gridTemplateColumns.split(' ').length,overflow:el.scrollWidth>el.clientWidth+1,items};
+    });
+    expect(geometry.columns,mode+' '+width).toBe(width<768?2:4);
+    expect(geometry.overflow,mode+' '+width).toBe(false);
+    for(const item of geometry.items){expect(item.contained&&item.labelFits,mode+' '+width).toBe(true);expect(item.height).toBeGreaterThanOrEqual(48);expect(Math.abs(item.width-geometry.items[0].width)).toBeLessThan(1.1);expect(Math.abs(item.height-geometry.items[0].height)).toBeLessThan(1.1);}
+    for(let i=0;i<geometry.items.length;i++)for(let j=i+1;j<geometry.items.length;j++){const a=geometry.items[i],b=geometry.items[j];expect(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1).toBe(true);}
+   }
+  }
+  await page.setViewportSize({width:390,height:850});await group.getByRole('button',{name:'Dashboards',exact:true}).click();await expect(group.getByRole('button',{name:'Dashboards',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.locator('#projectResultCount')).toHaveText('1 project shown');
+  await group.getByRole('button',{name:'All projects',exact:true}).click();await expect(page.locator('#projectResultCount')).toHaveText('2 projects shown');
+  await expect(group.locator('.project-category-count')).toHaveCount(0);
+ }finally{await context.close();}
 });
 test('mobile menu icon switches between hamburger and close on every public page',async({browser})=>{
  test.setTimeout(60000);
