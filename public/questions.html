@@ -39,6 +39,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <meta name="twitter:description" content="Find answers about published projects, analytics services, skills and collaboration."/>
 <link rel="canonical" href="https://idjoshportfolio.vercel.app/questions.html"/>
 <link rel="stylesheet" href="premium-five-themes.css?v=444a970c7c83" data-premium-five-themes>
+<link rel="stylesheet" href="public-navigation-layout.css">
 <link rel="stylesheet" href="editorial-public-system.css">
 <script src="/portfolio-responsive-media.js"></script>
 </head>
@@ -50,7 +51,38 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
   </span>
 </div>
 <a class="sr-only" style="position:absolute;left:-9999px" href="#qaExplorer">Skip to questions</a>
-<header class="editorial-site-header editorial-secondary-header" aria-label="Portfolio header"><div class="editorial-shell-inner"><a class="editorial-brand" href="/" aria-label="Portfolio home"><span class="editorial-brand-mark"><img data-brand-logo alt="" hidden decoding="async"><span data-brand-fallback data-public-initials aria-hidden="true">P</span></span><span><strong data-public-name>Portfolio</strong><small>Data analytics portfolio</small></span></a><nav class="editorial-primary-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/profile.html">Profile</a><a href="/projects.html">Projects</a><a href="/certifications.html">Certifications</a><a href="/contact.html">Contact</a></nav><div class="editorial-nav-actions"><button type="button" class="editorial-icon-button" data-theme-switch aria-label="Switch colour mode" aria-pressed="false"><span data-theme-icon aria-hidden="true">☀</span></button><a class="editorial-primary-action" href="/contact.html">Let's Talk <span aria-hidden="true">↗</span></a><details class="editorial-mobile-nav"><summary aria-label="Open navigation"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/profile.html">Profile</a><a href="/projects.html">Projects</a><a href="/certifications.html">Certifications</a><a href="/contact.html">Contact</a><a href="/videos.html">Videos</a><a href="/questions.html">FAQ</a></nav></details></div></div></header>
+<header class="site-header editorial-site-header" id="siteHeader" data-shared-navigation>
+<div class="container">
+<div class="nav-shell">
+<a aria-label="Go to homepage" class="brand" href="/">
+<span aria-hidden="true" class="brand-mark"><img data-brand-logo alt="" hidden decoding="async" /><span class="brand-initials" data-brand-fallback aria-hidden="true"><span data-profile-initials data-public-initials>P</span><span class="brand-period">.</span></span></span>
+<span class="brand-copy"><strong data-profile-name="" data-public-name>Portfolio</strong><small data-site-copy="branding.tagline">Data Analysis Portfolio</small></span>
+</a>
+<nav aria-label="Primary navigation" class="nav-links" data-viewport-navigation>
+<a href="/"><span class="nav-link-title">Home</span></a>
+<a href="/profile.html"><span class="nav-link-title">Profile</span></a>
+<a href="/projects.html"><span class="nav-link-title">Projects</span></a>
+<a href="/certifications.html"><span class="nav-link-title">Certifications</span></a>
+<a href="/contact.html"><span class="nav-link-title">Contact</span></a>
+</nav>
+<div class="nav-actions">
+<button class="public-mode-toggle" type="button" data-theme-switch aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light mode</span></button>
+<button aria-controls="wineCommand" aria-haspopup="dialog" aria-label="Search portfolio sections" class="quick-nav-trigger" id="wineQuickNav" title="Search sections (Ctrl+K or ⌘K)" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><span>Search</span><kbd>⌘ / Ctrl K</kbd></button>
+
+<a class="btn btn-primary btn-small nav-contact" href="/contact.html"><span data-site-copy="branding.navButton">Let's Talk</span><span aria-hidden="true" class="nav-contact-arrow">↗</span></a>
+<button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuBtn" type="button"><span aria-hidden="true" class="menu-icon"><i></i><i></i><i></i></span></button>
+</div>
+</div>
+<nav aria-label="Mobile navigation" class="mobile-panel" id="mobilePanel" data-viewport-navigation inert="">
+<a href="/"><span class="mobile-link-label">Home</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="/profile.html"><span class="mobile-link-label">Profile</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="/projects.html"><span class="mobile-link-label">Projects</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="/certifications.html"><span class="mobile-link-label">Certifications</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<a href="/contact.html"><span class="mobile-link-label">Contact</span><span aria-hidden="true" class="mobile-link-arrow">↗</span></a>
+<div class="mobile-panel-footer" role="group" aria-label="Navigation tools"><button type="button" class="mobile-nav-search" aria-label="Search portfolio sections">⌕ &nbsp; Search sections</button></div>
+</nav>
+</div>
+</header>
 <main id="qaExplorer">
 <section class="qa-hero"><div class="qa-container">
   <div class="qa-breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Frequently asked questions</span></div>
@@ -79,5 +111,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
 <script defer>document.addEventListener("DOMContentLoaded",()=>{const y=document.getElementById("qaYear");if(y)y.textContent=new Date().getFullYear()})</script>
 <script src="portfolio-motion.js?v=a4ab4bbf68d5" defer onerror="const reveal=()=>{document.documentElement.classList.add('public-nav-ready','page-ready');document.querySelector('.site-load-indicator')?.remove();};(window.PortfolioSitePalette?.ready || Promise.resolve()).then(reveal,reveal);"></script>
   <script src="premium-icons-v12.js?v=88677eb0be82" defer></script>
+<script defer src="wine-modern.js"></script>
+<script defer src="navigation-premium-final.js"></script>
 </body>
 </html>

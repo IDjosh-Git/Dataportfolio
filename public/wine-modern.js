@@ -11,7 +11,10 @@
     {id:'ai',label:'Portfolio assistant',hint:'Ask a question about my work',glyph:'✳'},
     {id:'process',label:'My process',hint:'How I deliver projects',glyph:'◎'},
     {id:'profile',label:'Professional profile',hint:'Skills, qualifications and industry experience',glyph:'◉'},
-    {id:'contact',label:'Contact',hint:'Get in touch about your project',glyph:'↗'}
+    {id:'contact',label:'Contact',hint:'Get in touch about your project',glyph:'↗'},
+    {id:'certifications',label:'Certifications',hint:'Professional qualifications',glyph:'◇'},
+    {id:'questions',label:'FAQ',hint:'Frequently asked questions',glyph:'?'},
+    {id:'videos',label:'Video library',hint:'Published analytics tutorials',glyph:'▷'}
   ];
   const openButton=document.getElementById('wineQuickNav');
   if (!openButton) return;
@@ -32,7 +35,7 @@
   }
   function show(){lastFocus=document.activeElement;panel.hidden=false;document.body.classList.add('wine-dialog-open');openButton.setAttribute('aria-expanded','true');input.value='';activeIndex=0;redraw();input.focus()}
   function hide(){panel.hidden=true;document.body.classList.remove('wine-dialog-open');openButton.setAttribute('aria-expanded','false');lastFocus?.focus?.()}
-  function go(id){hide();const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',`#${id}`);window.dispatchEvent(new Event('hashchange'))}}
+  function go(id){hide();const paths={home:'/',about:'/profile.html','what-i-do':'/profile.html',projects:'/projects.html',capabilities:'/profile.html',youtube:'/videos.html',videos:'/videos.html',questions:'/questions.html',ai:'/#ai',process:'/projects.html',profile:'/profile.html',contact:'/contact.html',certifications:'/certifications.html'};if(paths[id])location.assign(paths[id]);}
   openButton.setAttribute('aria-expanded','false');openButton.addEventListener('click',show);
   panel.querySelector('#wineCommandClose').addEventListener('click',hide);
   panel.addEventListener('click',e=>{if(e.target===panel)hide();const item=e.target.closest?.('.wine-command-item');if(item)go(item.dataset.id)});
