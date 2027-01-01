@@ -3,6 +3,9 @@
   'use strict';
   const menuBtn = document.getElementById('menuBtn');
   const panel = document.getElementById('mobilePanel');
+  const glyph = menuBtn?.querySelector('[data-menu-glyph] path');
+  const menuPath = 'M4 6h16 M4 12h16 M4 18h16';
+  const closePath = 'M6 6l12 12 M18 6L6 18';
   if (!menuBtn || !panel || menuBtn.dataset.navigationReady === 'true') return;
   menuBtn.dataset.navigationReady = 'true';
 
@@ -36,6 +39,7 @@
     panel.inert = !next;
     backdrop.hidden = !next;
     menuBtn.setAttribute('aria-expanded', String(next));
+    glyph?.setAttribute('d', next ? closePath : menuPath);
     menuBtn.setAttribute('aria-label', next ? 'Close menu' : 'Open menu');
     document.body.classList.toggle('navigation-menu-open', next);
     if (focus) (next ? (panel.querySelector('a:is([aria-current="page"],[aria-current="location"])') || firstLink) : menuBtn)?.focus({ preventScroll: true });

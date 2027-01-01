@@ -638,23 +638,20 @@ test('mobile menu icon switches between hamburger and close on every public page
  const context=await newFixtureContext(browser,{viewport:{width:390,height:850},reducedMotion:'reduce'});
  try{
   const page=await context.newPage();
-  const toggle=page.locator('#menuBtn'),bars=toggle.locator('.menu-icon i');
+  const toggle=page.locator('#menuBtn'),icon=toggle.locator('svg[data-menu-glyph]'),glyph=icon.locator('path');
   async function checkIcon(open){
    await expect(toggle).toHaveAttribute('aria-expanded',String(open));
    await expect(toggle).toHaveAccessibleName(open?'Close menu':'Open menu');
-   await expect(bars.nth(1)).toHaveCSS('opacity',open?'0':'1');
-   for(const n of [0,2]){
-    if(!open)await expect(bars.nth(n)).toHaveCSS('transform','none');
-    else {
-     const matrix=await bars.nth(n).evaluate(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return {a:m.a,b:m.b,f:m.f};});
-     expect(matrix.a).toBeCloseTo(Math.SQRT1_2,4);
-     expect(matrix.b).toBeCloseTo(n===0?Math.SQRT1_2:-Math.SQRT1_2,4);
-     expect(matrix.f).toBeCloseTo(n===0?6:-6,4);
-    }
-   }
+   await expect(icon).toBeVisible();
+   await expect(icon).toHaveCSS('width','22px');
+   await expect(icon).toHaveCSS('height','22px');
+   await expect(glyph).toHaveAttribute('d',open?'M6 6l12 12 M18 6L6 18':'M4 6h16 M4 12h16 M4 18h16');
+   await expect(glyph).not.toHaveCSS('stroke','none');
   }
   for(const route of ['/','/profile.html','/projects.html','/certifications.html','/contact.html','/case-study.html','/videos.html','/questions.html']){
    await page.goto('http://127.0.0.1:4173'+route);
+   await expect(page.locator('link[href*="public-navigation-component.css"]')).toHaveAttribute('href',/public-navigation-component\.css\?v=[a-f0-9]{12}/);
+   await expect(page.locator('script[src*="navigation-premium-final.js"]')).toHaveAttribute('src',/navigation-premium-final\.js\?v=[a-f0-9]{12}/);
    await expect(toggle).toBeVisible();
    await checkIcon(false);
    await toggle.click();await checkIcon(true);

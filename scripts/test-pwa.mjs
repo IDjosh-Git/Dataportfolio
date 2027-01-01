@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read = path => fs.readFileSync('public/'+path,'utf8');
 test('PWA manifest and public pages have valid installation assets',()=>{
  const m=JSON.parse(read('manifest.webmanifest'));assert.equal(m.display,'standalone');assert.equal(m.start_url,'/');
- for(const page of ["index.html","profile.html","projects.html","certifications.html","contact.html"]){assert.match(read(page), /href="\/manifest\.webmanifest"/);assert.match(read(page), /src="\/pwa-install\.js"/);}
+ for(const page of ["index.html","profile.html","projects.html","certifications.html","contact.html"]){assert.match(read(page), /href="\/manifest\.webmanifest"/);assert.match(read(page), /src="\/pwa-install\.js(?:\?v=[a-f0-9]{12})?"/);}
  for(const icon of m.icons){const data=fs.readFileSync('public'+icon.src);if(icon.type==='image/png'){const [w,h]=icon.sizes.split('x').map(Number);assert.equal(data.readUInt32BE(16),w);assert.equal(data.readUInt32BE(20),h);}}
 });
 test('PWA worker only intercepts public navigations and has an offline fallback',async()=>{

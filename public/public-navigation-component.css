@@ -122,12 +122,7 @@ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader
  html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-actions{width:239px!important;min-width:239px!important;max-width:239px!important;flex:0 0 239px!important;}
 }
 
-/* The menu glyph reflects the controller's single accessible state. All
-   close paths (toggle, Escape, backdrop, navigation, resize) restore it. */
-html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn .menu-icon{position:relative!important;display:block!important;width:18px!important;height:14px!important;min-height:14px!important;overflow:visible!important;}
-html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn .menu-icon i{position:absolute!important;left:0!important;right:auto!important;bottom:auto!important;top:0!important;margin:0!important;transform: none!important;transform-origin:center!important;opacity:1!important;visibility:visible!important;}
-html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn .menu-icon i:nth-child(2){top:6px!important;}
-html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn .menu-icon i:nth-child(3){top:12px!important;}
-html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn[aria-expanded="true"] .menu-icon i:nth-child(1){transform:translateY(6px) rotate(45deg)!important;}
-html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn[aria-expanded="true"] .menu-icon i:nth-child(2){opacity:0!important;}
-html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn[aria-expanded="true"] .menu-icon i:nth-child(3){transform:translateY(-6px) rotate(-45deg)!important;}
+/* Explicit SVG glyph: the controller changes the path, without depending on
+   CSS transforms, animation, or stale hamburger-bar styles. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn svg.menu-icon[data-menu-glyph]{display:block!important;position:static!important;box-sizing:border-box!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-width:22px!important;max-height:22px!important;overflow:visible!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;opacity:1!important;visibility:visible!important;transform:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn svg.menu-icon[data-menu-glyph] path{fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;opacity:1!important;visibility:visible!important;transform:none!important;}
