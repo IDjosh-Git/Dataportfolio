@@ -101,3 +101,7 @@ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader
 html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-mark.has-custom-logo .brand-initials{display:none!important;}
 /* Component baseline: prevent legacy pill/mark borders and shadows leaking into text. */
 html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :where(.brand-copy strong,.brand-copy small,.brand-initials,.brand-initials span,.nav-link-title,.mobile-link-label,.mobile-link-arrow,[data-theme-icon],[data-theme-label],.nav-contact span){border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:none!important;}
+
+/* Legacy hover transitions can produce route-dependent intermediate colours. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation],html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] *,html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] *::before,html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] *::after{transition:none!important;animation:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .menu-btn:not(:hover):not(:active){background:transparent!important;}
