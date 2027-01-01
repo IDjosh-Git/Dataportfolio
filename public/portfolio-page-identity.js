@@ -20,7 +20,7 @@
       const initials=(name.split(/\s+/).filter(Boolean).map(s=>s[0]).slice(0,2).join('').toUpperCase()||'P');
       for(const [selector,value] of [['[data-public-name]',name],['[data-public-title]',title],['[data-public-initials]',initials]])
         document.querySelectorAll(selector).forEach(element=>{element.textContent=value;});
-      for(const [selector,key] of [['[data-site-copy="branding.tagline"]','branding.tagline'],['[data-site-copy="branding.navButton"]','branding.navButton']]){const value=profile.site_copy?.[key];if(typeof value==='string'&&value.trim())document.querySelectorAll(selector).forEach(element=>{element.textContent=value.trim();});}
+      for(const [selector,key] of [['[data-site-copy="branding.tagline"]','branding.tagline'],['[data-site-copy="branding.navButton"]','branding.navButton']]){const value=profile.site_copy?.[key];document.querySelectorAll(selector).forEach(element=>{element.textContent=typeof value==='string'&&value.trim()?value.trim():key==='branding.tagline'?'Data Analysis Portfolio':"Let's Talk";});}
       if(document.body?.classList.contains('qa-page'))document.title='Questions & Answers | '+(name||'Portfolio');
       if(document.getElementById('caseTitle')?.textContent && document.getElementById('caseTitle').textContent!=='Loading project…')document.title=document.getElementById('caseTitle').textContent+' | Case study · '+(name||'Portfolio');
       return profile;

@@ -151,7 +151,8 @@
       "case-study-validation": false,
       "navigation-validation": false,
       "premium-ai-validation": false,
-      "release-refresh-validation": false
+      "release-refresh-validation": false,
+      "navigation-parity-validation": false
     }
   },
   "crons": [

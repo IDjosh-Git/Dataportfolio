@@ -1,0 +1,123 @@
+
+/* Public navigation component: neutralize the legacy route-specific cascade.
+   Every visual property comes from this file and the resolved public palette.
+   The shell is opaque so Home's hero cannot tint it differently from other routes. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation]{
+ --nav-bg:var(--resolved-surface,#172029);--nav-text:var(--resolved-text,#edf2f5);
+ --nav-accent:var(--resolved-link,var(--resolved-primary,#7193c7));--nav-primary:var(--resolved-primary,#7193c7);
+ --nav-on-primary:var(--resolved-onPrimary,#101820);--nav-border:color-mix(in srgb,var(--nav-text) 18%,var(--nav-bg));
+ --nav-hover:color-mix(in srgb,var(--nav-accent) 12%,var(--nav-bg));--nav-selected:color-mix(in srgb,var(--nav-accent) 15%,var(--nav-bg));
+ box-sizing:border-box!important;display:block!important;position:sticky!important;top:0!important;left:auto!important;right:auto!important;bottom:auto!important;
+ width:100%!important;height:88px!important;min-height:88px!important;max-height:none!important;max-width:none!important;
+ margin:0!important;padding:10px 0!important;overflow:visible!important;isolation:isolate;
+ background:transparent!important;border:0!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ transform:none!important;translate:none!important;opacity:1!important;z-index:700!important;pointer-events:none!important;
+ font:400 14px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:normal!important;text-align:left!important;color:var(--nav-text)!important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :where(div,nav,a,button,strong,small,span,i,kbd,img){
+ box-sizing:border-box!important;font:inherit!important;letter-spacing:normal!important;line-height:inherit!important;text-transform:none!important;
+ text-decoration:none!important;text-shadow:none!important;vertical-align:middle!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;
+ margin:0!important;outline-offset:3px;transform:none!important;translate:none!important;scale:none!important;rotate:none!important;
+ animation:none!important;filter:none!important;opacity:1!important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :where(div,nav,a,button,strong,small,span,i,kbd,img)::before,html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :where(div,nav,a,button,strong,small,span,i,kbd,img)::after{content:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] > .container{
+ display:block!important;position:relative!important;inset:auto!important;float:none!important;
+ width:min(1280px,calc(100% - 64px))!important;max-width:none!important;min-width:0!important;height:68px!important;min-height:0!important;
+ margin:0 auto!important;padding:0!important;overflow:visible!important;border:0!important;background:none!important;box-shadow:none!important;pointer-events:auto!important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-shell{
+ display:flex!important;position:relative!important;inset:auto!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:68px!important;min-height:68px!important;max-height:68px!important;
+ margin:0!important;padding:8px 18px!important;gap:16px!important;overflow:visible!important;border:1px solid var(--nav-border)!important;border-radius:36px!important;
+ background:linear-gradient(115deg,var(--nav-bg),color-mix(in srgb,var(--nav-accent) 6%,var(--nav-bg)))!important;
+ box-shadow:0 8px 26px rgb(0 0 0 / .14)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:none!important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation][data-past-top] .nav-shell{box-shadow:0 8px 26px rgb(0 0 0 / .14)!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand{
+ display:flex!important;position:static!important;align-items:center!important;justify-content:flex-start!important;flex:0 1 230px!important;
+ width:230px!important;min-width:0!important;max-width:230px!important;gap:10px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:hidden!important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-mark{
+ position:relative!important;display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;
+ border:1px solid var(--nav-border)!important;border-radius:12px!important;padding:0!important;overflow:hidden!important;
+ background:var(--nav-hover)!important;color:var(--nav-accent)!important;box-shadow:none!important;isolation:isolate!important;
+}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-mark img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-mark .brand-initials{display:flex!important;position:static!important;justify-content:center!important;align-items:center!important;gap:0!important;padding:0!important;color:var(--nav-accent)!important;font:750 20px/1 Inter,system-ui,sans-serif!important;letter-spacing:-.06em!important;background:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-mark .brand-initials span{font:inherit!important;color:inherit!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-mark.has-custom-logo [data-brand-fallback],html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] [hidden]{display:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-copy{position:static!important;display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;padding:0!important;overflow:hidden!important;background:none!important;text-align:left!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-copy strong,html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-copy small{display:block!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;color:var(--nav-text)!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-copy strong{font:700 14px/1.25 Inter,system-ui,sans-serif!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-copy small{font:500 11px/1.25 Inter,system-ui,sans-serif!important;margin-top:3px!important;color:color-mix(in srgb,var(--nav-text) 80%,var(--nav-bg))!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-links{display:flex!important;position:static!important;align-items:center!important;justify-content:center!important;flex:1 1 auto!important;gap:4px!important;min-width:0!important;width:auto!important;max-width:none!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-links > a{display:inline-flex!important;position:static!important;align-items:center!important;justify-content:center!important;flex:none!important;height:44px!important;min-height:44px!important;width:auto!important;min-width:0!important;padding:0 13px!important;border:1px solid transparent!important;border-radius:999px!important;background:none!important;box-shadow:none!important;white-space:nowrap!important;font:600 13px/1.25 Inter,system-ui,sans-serif!important;color:var(--nav-text)!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-links > a[aria-current],html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-links > a:hover{background:var(--nav-selected)!important;border-color:color-mix(in srgb,var(--nav-accent) 30%,var(--nav-border))!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-links > a span{font:inherit!important;color:inherit!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-actions{display:flex!important;position:static!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;gap:8px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :is(.quick-nav-trigger,.public-mode-toggle,.menu-btn){display:grid!important;position:static!important;place-items:center!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:0!important;border:1px solid var(--nav-border)!important;border-radius:50%!important;background:transparent!important;color:var(--nav-text)!important;box-shadow:none!important;cursor:pointer!important;visibility:visible!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :is(.quick-nav-trigger,.public-mode-toggle,.menu-btn):hover{background:var(--nav-hover)!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .quick-nav-trigger svg{display:block!important;width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .quick-nav-trigger :is(kbd,span),html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-actions [data-theme-label]{display:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] [data-theme-icon]{display:block!important;font:500 20px/1 system-ui,sans-serif!important;color:inherit!important;background:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-contact{display:inline-flex!important;position:static!important;align-items:center!important;justify-content:center!important;flex:none!important;gap:8px!important;height:44px!important;min-height:44px!important;max-width:200px!important;padding:0 16px!important;border:0!important;border-radius:999px!important;white-space:nowrap!important;overflow:hidden!important;font:700 13px/1.2 Inter,system-ui,sans-serif!important;background:var(--nav-primary)!important;color:var(--nav-on-primary)!important;box-shadow:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-contact span{font:inherit!important;color:inherit!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+html:root[data-theme="light"][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-contact{background:#342632!important;color:#fff!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .menu-btn{display:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .menu-icon{display:grid!important;gap:4px!important;width:18px!important;height:auto!important;background:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .menu-icon i{display:block!important;width:18px!important;height:2px!important;border:0!important;border-radius:2px!important;background:currentColor!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel{display:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :is(a,button):focus-visible{outline:2px solid var(--nav-accent)!important;outline-offset:3px!important;}
+html:root[data-theme][data-palette] body.navigation-menu-open #siteHeader#siteHeader[data-shared-navigation]{z-index:9001!important;}
+@media(max-width:1160px){
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation]{height:80px!important;min-height:80px!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] > .container{width:calc(100% - 32px)!important;height:60px!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-shell{height:60px!important;min-height:60px!important;max-height:60px!important;padding:7px 10px!important;gap:8px!important;border-radius:26px!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand{width:auto!important;flex:1 1 auto!important;max-width:none!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :is(.nav-links,.nav-actions .public-mode-toggle,.nav-actions .quick-nav-trigger,.nav-contact){display:none!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .menu-btn{display:grid!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel.is-open{
+  display:flex!important;position:absolute!important;inset:calc(100% + 8px) 0 auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;max-height:calc(100dvh - 94px)!important;
+  gap:6px!important;padding:10px!important;overflow:auto!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  background:var(--nav-bg)!important;border:1px solid var(--nav-border)!important;border-radius:26px!important;box-shadow:0 16px 48px rgb(0 0 0 / .22)!important;
+ }
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel > a{display:grid!important;position:static!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center!important;min-height:44px!important;height:44px!important;flex:none!important;padding:0 13px!important;border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;font:600 14px/1.25 Inter,system-ui,sans-serif!important;color:var(--nav-text)!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel > a[aria-current]{background:var(--nav-selected)!important;border-color:color-mix(in srgb,var(--nav-accent) 30%,var(--nav-border))!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel > a .mobile-link-label{grid-area:1 / 1!important;font:inherit!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel > a .mobile-link-arrow{display:block!important;grid-area:1 / 2!important;font:inherit!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel > a[aria-current] .mobile-link-arrow{display:none!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel > a[aria-current]::after{content:""!important;grid-area:1 / 2!important;align-self:center!important;justify-self:center!important;width:7px!important;height:12px!important;border:solid currentColor!important;border-width:0 2px 2px 0!important;transform:rotate(45deg)!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .mobile-panel-footer{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:10px 0 0!important;margin:0!important;border:0!important;border-top:1px solid var(--nav-border)!important;background:none!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .mobile-panel-footer > button{display:flex!important;position:static!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;max-width:none!important;min-width:0!important;height:44px!important;min-height:44px!important;max-height:none!important;flex:auto!important;padding:4px 6px!important;white-space:normal!important;border:1px solid var(--nav-border)!important;border-radius:14px!important;background:var(--nav-hover)!important;color:var(--nav-text)!important;font:600 12px/1.2 Inter,system-ui,sans-serif!important;box-shadow:none!important;cursor:pointer;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .mobile-panel-footer [data-theme-icon]{font:500 16px/1 system-ui,sans-serif!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .mobile-panel-footer [data-theme-label]{display:inline!important;font:inherit!important;}
+}
+@media(max-width:380px){html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] > .container{width:calc(100% - 24px)!important;}}
+
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-mark img[hidden]{display:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-mark:not(.has-custom-logo) .brand-initials{visibility:visible!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-mark.has-custom-logo .brand-initials{display:none!important;}
+/* Component baseline: prevent legacy pill/mark borders and shadows leaking into text. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :where(.brand-copy strong,.brand-copy small,.brand-initials,.brand-initials span,.nav-link-title,.mobile-link-label,.mobile-link-arrow,[data-theme-icon],[data-theme-label],.nav-contact span){border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:none!important;}
+
+/* Legacy hover transitions can produce route-dependent intermediate colours. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation],html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] *,html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] *::before,html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] *::after{transition:none!important;animation:none!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .menu-btn:not(:hover):not(:active){background:transparent!important;}
+
+/* The inner layout containers are not pills. Their radii must not inherit
+   case-study, question, or home-specific navigation treatments. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :is(.brand,.brand-copy,.nav-links,.nav-actions,.mobile-panel-footer){border-radius:0!important;}
+
+/* The label uses the full remaining brand column on every route. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-copy :is(strong,small){width:100%!important;max-width:100%!important;min-width:0!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+
+/* Deterministic desktop link and action tracks across route CSS bundles. */
+@media(min-width:1161px){
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-links > a{width:102px!important;min-width:102px!important;max-width:102px!important;flex:0 0 102px!important;padding-inline:6px!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-links > a:nth-child(4){width:126px!important;min-width:126px!important;max-width:126px!important;flex-basis:126px!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-contact{width:135px!important;min-width:135px!important;max-width:135px!important;flex:0 0 135px!important;}
+ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-actions{width:239px!important;min-width:239px!important;max-width:239px!important;flex:0 0 239px!important;}
+}
