@@ -642,18 +642,20 @@ test('premium assistant is shared across all routes and handles conversation act
   await page.locator('#aiExpand').click();
   await expect(page.locator('#aiWindow')).toHaveClass(/ai-expanded/);
   await page.locator('#aiExpand').click();
-  await page.locator('#aiRemember').check();
+  await expect(page.locator('#aiRemember,#aiCharacterCount,#aiStatusText')).toHaveCount(0);
   await page.locator('#aiInput').fill('What skills are published?');
   await page.locator('#aiSend').click();
   await expect(page.locator('#aiStream .ai-message.bot')).toContainText('Published answer');
   await expect(page.getByRole('button',{name:'Copy response'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Regenerate',exact:true})).toBeVisible();
   await page.reload();await page.locator('#aiLauncher').click();
-  await expect(page.locator('#aiStream .ai-message.bot')).toContainText('Published answer');
+  await expect(page.locator('#aiStream .ai-welcome')).toBeVisible();
   await page.locator('#aiInput').fill('Stop this request');await page.locator('#aiSend').click();
   await page.locator('#aiStop').click();await expect(page.locator('#aiStream')).toContainText('Generation stopped.');
   await page.locator('#aiClear').click();await expect(page.locator('#aiStream .ai-welcome')).toBeVisible();
-  await page.locator('#aiRemember').uncheck();
+  await expect(page.locator('#aiClear svg')).toBeVisible();
+  await expect(page.locator('#aiStream .ai-message')).toHaveCount(0);
+  await expect(page.locator('#aiGenerationControls')).toBeHidden();
   for(const mode of ['dark','light']){
    await page.evaluate(mode=>window.PortfolioSitePalette.applyMode(mode,true),mode);
    for(const width of [320,390,768,1440]){
@@ -663,5 +665,41 @@ test('premium assistant is shared across all routes and handles conversation act
     await expect(page.locator('#aiInput')).toBeVisible();
    }
   }
+ }finally{await context.close();}
+});
+
+
+test('new deployment reloads automatically only when the public page is safe',async({browser})=>{
+ test.setTimeout(45000);
+ const context=await newFixtureContext(browser,{viewport:{width:1366,height:900},reducedMotion:'reduce'});
+ try{
+  let release,requests=0;
+  await context.route('**/delivery-release.json',async r=>{
+   requests++;
+   if(!release)return r.fulfill({status:503,body:'unavailable'});
+   return r.fulfill({json:{releaseId:release},headers:{'Cache-Control':'no-store'}});
+  });
+  await context.route('**/api/portfolio-chat',r=>r.fulfill({json:{aiEnabled:true}}));
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:4173/');
+  const current=await page.locator('meta[name="portfolio-release-id"]').getAttribute('content');
+  expect(current).toMatch(/^[a-f0-9]{16,64}$/i);
+  release=current;
+  await page.locator('#aiLauncher').click();
+  release='a'.repeat(40);if(release===current)release='b'.repeat(40);
+  await page.waitForTimeout(5100);
+  await page.evaluate(()=>window.PortfolioReleaseRefresh.check());
+  await expect.poll(()=>page.evaluate(()=>window.PortfolioReleaseRefresh.pending())).toBe(release);
+  await expect(page.locator('#aiWindow')).toBeVisible();
+  // Close the modal; the safe idle window then triggers exactly one reload.
+  const navigation=page.waitForEvent('framenavigated',{predicate:f=>f===page.mainFrame(),timeout:18000});
+  await page.keyboard.press('Escape');
+  await navigation;
+  await expect(page.locator('#aiWindow')).toBeHidden();
+  expect(requests).toBeGreaterThan(1);
+  // Simulated stale document has the old embedded ID; the loop guard prevents another reload.
+  let navigations=0;page.on('framenavigated',f=>{if(f===page.mainFrame())navigations++;});
+  await page.waitForTimeout(6000);
+  expect(navigations).toBe(0);
  }finally{await context.close();}
 });

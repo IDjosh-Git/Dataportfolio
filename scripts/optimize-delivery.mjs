@@ -129,7 +129,18 @@ async function run(){
    return 'href="'+url+'"';
   });fs.writeFileSync(file,html);
  }
- fs.writeFileSync(path.join(root,'delivery-release.json'),JSON.stringify({commit:process.env.VERCEL_GIT_COMMIT_SHA||process.env.GITHUB_SHA||'local',version:'V72'})+'\n');
+ // Embed the actual deployed commit in every document, rather than learning a
+ // baseline from a network request that might already return a newer release.
+ const commit=process.env.VERCEL_GIT_COMMIT_SHA||process.env.GITHUB_SHA||'local';
+ const releasePages=[...mainPages,'case-study','videos','questions','owner'];
+ const identity=commit==='local'?hash(releasePages.map(page=>fs.readFileSync(path.join(root,page+'.html'),'utf8')).join('\n')+fs.readFileSync(path.join(root,'portfolio-release-refresh.js'),'utf8')):commit;
+ if(!/^[a-f0-9]{16,64}$/i.test(identity))throw Error('Invalid release identity');
+ for(const page of releasePages){
+  const file=path.join(root,page+'.html');
+  const html=fs.readFileSync(file,'utf8').replace(/<meta name="portfolio-release-id"[^>]*>\s*/g,'');
+  fs.writeFileSync(file,html.replace(/<\/head>/i,'<meta name="portfolio-release-id" content="'+identity+'">\n</head>'));
+ }
+ fs.writeFileSync(path.join(root,'delivery-release.json'),JSON.stringify({commit,releaseId:identity,version:'V72'})+'\n');
  fs.mkdirSync('reports',{recursive:true});fs.writeFileSync('reports/delivery-v71.json',JSON.stringify(report,null,2)+'\n');
  console.log('V71 delivery report '+JSON.stringify(report));
 }

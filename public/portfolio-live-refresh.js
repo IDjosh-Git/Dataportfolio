@@ -22,7 +22,8 @@
         window.PortfolioHomepageStats?.refresh?.(),
         window.PortfolioYouTube?.refresh?.(),
         window.PortfolioVisitorReviews?.refresh?.(),
-        window.PortfolioCaseStudy?.refresh?.()
+        window.PortfolioCaseStudy?.refresh?.(),
+        window.PortfolioPageIdentity?.refresh?.()
       ].filter(Boolean));
       window.dispatchEvent(new CustomEvent('portfolio-public-data-refreshed', {detail:{reason}}));
     } finally {
