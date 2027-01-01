@@ -220,7 +220,7 @@ test('published Petrol Teal survives the public theme toggle and reload', async 
   await page.locator('[data-theme-switch]:visible').first().click();
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await expect(root).toHaveAttribute('data-palette', 'teal');
-  await expect(root).toHaveCSS('background-color', 'rgb(11, 24, 28)');
+  await expect(root).toHaveCSS('background-color', 'rgb(5, 9, 13)');
   await expect(root).toHaveCSS('--resolved-primary', '#59E5E1');
   await expect(page.locator('#themeFavicon')).toHaveAttribute('href', /portfolio-mark-teal/);
   await page.reload();
@@ -278,7 +278,7 @@ test('sign-in card fits desktop and mobile in light and dark', async ({ page }) 
     await expect(card.locator('#loginPassword')).toBeVisible();
     await expect(card.locator('#loginEmail')).toHaveAttribute('readonly', '');
     expect(await card.locator('.auth-feedback-slot').evaluate(node => node.getBoundingClientRect().height)).toBeGreaterThan(25);
-    await expect(card.locator('.auth-content')).toHaveCSS('background-color', mode === 'dark' ? 'rgb(18, 44, 49)' : 'rgb(255, 255, 255)');
+    await expect(card.locator('.auth-content')).toHaveCSS('background-color', mode === 'dark' ? 'rgb(14, 28, 33)' : 'rgb(255, 255, 255)');
     if (width < 761) await expect(card.locator('.signin-cover')).toBeHidden();
     else await expect(card.locator('.auth-brand')).toBeHidden();
     expect(await card.evaluate(node => node.getBoundingClientRect().right)).toBeLessThanOrEqual(width);
@@ -551,6 +551,23 @@ test('premium case study renders published evidence and responsive section navig
   await page.keyboard.press('Escape');
   await expect(page.locator('#caseMediaDialog')).toBeHidden();
   await expect(page.locator('#caseHeroMedia .case-media-open')).toBeFocused();
+  // Exercise actual PDF.js decoding, rendering and navigation using a local
+  // synthetic report; no public storage reads or private project files.
+  const {PDFDocument}=require('pdf-lib');
+  const pdf=await PDFDocument.create();pdf.addPage([360,480]);pdf.addPage([360,480]);
+  const bytes=Buffer.from(await pdf.save());
+  await page.route('**/reports/fixture.pdf',r=>r.fulfill({status:200,contentType:'application/pdf',body:bytes,headers:{'Access-Control-Allow-Origin':'*'}}));
+  await page.locator('#caseEvidence .case-report-preview').click();
+  await expect(page.locator('#caseViewerCanvas')).toBeVisible({timeout:15000});
+  await expect(page.locator('#caseViewerStatus')).toHaveText('',{timeout:15000});
+  await expect(page.locator('#caseViewerCount')).toHaveText('1 / 2');
+  await page.locator('#caseViewerNext').click();
+  await expect(page.locator('#caseViewerCount')).toHaveText('2 / 2');
+  await expect(page.locator('#caseViewerStatus')).toHaveText('');
+  await page.locator('#caseViewerZoomIn').click();
+  await expect(page.locator('#caseViewerStatus')).toHaveText('');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#caseMediaDialog')).toBeHidden();
   for(const mode of ['light','dark']){
    await page.evaluate(mode=>window.PortfolioSitePalette.applyMode(mode,true),mode);
    for(const width of [320,390,768,1440]){
