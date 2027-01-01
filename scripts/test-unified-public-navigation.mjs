@@ -9,11 +9,14 @@ test('all public routes use the same header and controller without secondary nav
  }
 });
 
-test('shared mobile menu icon is derived from aria-expanded rather than duplicate state',()=>{
+test('shared mobile menu icon uses an explicit SVG path derived from aria-expanded',()=>{
  const css=fs.readFileSync('public/public-navigation-component.css','utf8');
  const js=fs.readFileSync('public/navigation-premium-final.js','utf8');
- assert.match(css,/#menuBtn\[aria-expanded="true"\] \.menu-icon i:nth-child\(1\)\{transform:translateY\(6px\) rotate\(45deg\)/);
- assert.match(css,/#menuBtn\[aria-expanded="true"\] \.menu-icon i:nth-child\(2\)\{opacity:0/);
- assert.match(css,/#menuBtn\[aria-expanded="true"\] \.menu-icon i:nth-child\(3\)\{transform:translateY\(-6px\) rotate\(-45deg\)/);
+ assert.match(css,/svg\.menu-icon\[data-menu-glyph\]/);
  assert.match(js,/menuBtn\.setAttribute\('aria-expanded', String\(next\)\)/);
+ assert.match(js,/glyph\?\.setAttribute\('d', next \? closePath : menuPath\)/);
+ for(const page of ['index','profile','projects','certifications','contact','case-study','videos','questions']){
+  const html=fs.readFileSync('public/'+page+'.html','utf8');
+  assert.match(html,/<svg[^>]+data-menu-glyph[^>]*><path d="M4 6h16 M4 12h16 M4 18h16"\/><\/svg>/);
+ }
 });
