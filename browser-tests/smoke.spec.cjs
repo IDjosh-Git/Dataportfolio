@@ -579,3 +579,39 @@ test('premium case study renders published evidence and responsive section navig
   }
  }finally{await context.close();}
 });
+
+
+test('shared navigation matches across all eight public pages in both modes and responsive widths',async({browser})=>{
+ const context=await newFixtureContext(browser,{viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ try{
+  const fixture={name:'Idowu Joshua',professional_title:'Data Analyst',active_palette:'teal',site_copy:{'appearance.mode':'dark','branding.tagline':'Data Analysis Portfolio','branding.navButton':"Let's Talk"}};
+  await context.route('**/rest/v1/portfolio_profile?**',r=>r.fulfill({json:[fixture]}));
+  await context.route('**/rest/v1/portfolio_projects?**',r=>r.fulfill({json:[{id:'e80638f6-e739-4a74-a29a-7966a99c11cb',title:'Fixture',summary:'Published project',category:'dashboard',tools:['Power BI']}]}));
+  const page=await context.newPage();
+  const routes=['/','/profile.html','/projects.html','/certifications.html','/contact.html','/case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb','/videos.html','/questions.html'];
+  for(const mode of ['dark','light']){
+   let desktop, mobile;
+   for(const route of routes){
+    await page.setViewportSize({width:1440,height:900});
+    await page.goto('http://127.0.0.1:4173'+route);
+    await page.evaluate(async mode=>{await window.PortfolioSitePalette.ready;window.PortfolioSitePalette.applyMode(mode,true);},mode);
+    const shell=page.locator('#siteHeader .nav-shell');
+    await expect(shell).toBeVisible();
+    const styles=()=>shell.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height),Math.round(r.x),Math.round(r.y),s.borderTopLeftRadius,s.backgroundImage];});
+    const d=await styles();if(!desktop)desktop=d;else expect(d,route+' desktop').toEqual(desktop);
+    await expect(page.locator('#siteHeader .nav-links a')).toHaveText(['Home','Profile','Projects','Certifications','Contact']);
+    await expect(page.locator('#siteHeader .quick-nav-trigger')).toBeVisible();
+    await page.setViewportSize({width:390,height:850});
+    const m=await styles();if(!mobile)mobile=m;else expect(m,route+' mobile').toEqual(mobile);
+    await page.locator('#menuBtn').click();
+    await expect(page.locator('#mobilePanel')).toBeVisible();
+    await expect(page.locator('#mobilePanel [data-theme-switch]')).toBeVisible();
+    await expect(page.locator('#mobilePanel .mobile-nav-search')).toBeVisible();
+    await page.locator('#mobilePanel .mobile-nav-search').click();
+    await expect(page.locator('#wineCommand')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#wineCommand')).toBeHidden();
+   }
+  }
+ }finally{await context.close();}
+});
