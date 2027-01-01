@@ -581,7 +581,8 @@ test('premium case study renders published evidence and responsive section navig
 });
 
 
-test('shared navigation matches across all eight public pages in both modes and responsive widths',async({browser})=>{
+test('shared navigation has identical rendered components across all eight routes',async({browser})=>{
+ test.setTimeout(120000);
  const context=await newFixtureContext(browser,{viewport:{width:1440,height:900},reducedMotion:'reduce'});
  try{
   const fixture={name:'Idowu Joshua',professional_title:'Data Analyst',active_palette:'teal',site_copy:{'appearance.mode':'dark','branding.tagline':'Data Analysis Portfolio','branding.navButton':"Let's Talk"}};
@@ -589,24 +590,40 @@ test('shared navigation matches across all eight public pages in both modes and 
   await context.route('**/rest/v1/portfolio_projects?**',r=>r.fulfill({json:[{id:'e80638f6-e739-4a74-a29a-7966a99c11cb',title:'Fixture',summary:'Published project',category:'dashboard',tools:['Power BI']}]}));
   const page=await context.newPage();
   const routes=['/','/profile.html','/projects.html','/certifications.html','/contact.html','/case-study.html?id=e80638f6-e739-4a74-a29a-7966a99c11cb','/videos.html','/questions.html'];
+  const desktopSelectors=['.nav-shell','.brand','.brand-mark','.brand-initials','.brand-copy strong','.brand-copy small','.nav-links','.nav-links a:nth-child(3)','.nav-actions','.quick-nav-trigger','.public-mode-toggle','.nav-contact'];
+  const mobileSelectors=['.nav-shell','.brand','.brand-mark','.brand-initials','.brand-copy strong','.brand-copy small','#menuBtn','#mobilePanel','.mobile-panel-footer','.mobile-nav-search','.mobile-panel-footer [data-theme-switch]','#mobilePanel a:nth-child(3)'];
+  async function snapshot(selectors){
+   return page.evaluate(selectors=>{
+    const root=document.querySelector('#siteHeader'),shell=root.querySelector('.nav-shell').getBoundingClientRect();
+    const properties=['display','position','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','color','backgroundColor','backgroundImage','borderTopWidth','borderTopStyle','borderTopColor','borderTopLeftRadius','boxShadow','paddingTop','paddingRight','paddingBottom','paddingLeft','opacity','transform','filter','backdropFilter'];
+    return selectors.map(selector=>{const el=root.querySelector(selector);if(!el)throw Error(selector);const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {selector,rect:[r.x-shell.x,r.y-shell.y,r.width,r.height].map(x=>Math.round(x)),css:properties.map(x=>s[x])};});
+   },selectors);
+  }
+  async function normalizeSelection(){
+   // Active-page identity is intentional; compare the same selected control to isolate styling.
+   await page.evaluate(()=>{document.querySelectorAll('#siteHeader nav a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));document.querySelectorAll('#siteHeader nav a[href="/projects.html"]').forEach(a=>a.setAttribute('aria-current','page'));document.activeElement?.blur();});
+   await page.mouse.move(1,899);
+  }
   for(const mode of ['dark','light']){
-   let desktop, mobile;
+   let desktop,mobile;
    for(const route of routes){
     await page.setViewportSize({width:1440,height:900});
     await page.goto('http://127.0.0.1:4173'+route);
-    await page.evaluate(async mode=>{await window.PortfolioSitePalette.ready;window.PortfolioSitePalette.applyMode(mode,true);},mode);
+    await page.evaluate(async mode=>{await window.PortfolioSitePalette.ready;window.PortfolioSitePalette.applyMode(mode,true);await document.fonts.ready;},mode);
     const shell=page.locator('#siteHeader .nav-shell');
     await expect(shell).toBeVisible();
-    const styles=()=>shell.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height),Math.round(r.x),Math.round(r.y),s.borderTopLeftRadius,s.backgroundImage];});
-    const d=await styles();if(!desktop)desktop=d;else expect(d,route+' desktop').toEqual(desktop);
+    await expect(page.locator('#siteHeader .brand-copy strong')).toHaveText('Idowu Joshua');
     await expect(page.locator('#siteHeader .nav-links a')).toHaveText(['Home','Profile','Projects','Certifications','Contact']);
-    await expect(page.locator('#siteHeader .quick-nav-trigger')).toBeVisible();
+    const expected=route.startsWith('/case-study')?'/projects.html':route;
+    if(!['/videos.html','/questions.html'].includes(route))await expect(page.locator('#siteHeader .nav-links a[aria-current]')).toHaveAttribute('href',expected);
+    await normalizeSelection();
+    const d=await snapshot(desktopSelectors);if(!desktop)desktop=d;else expect(d,route+' desktop '+mode).toEqual(desktop);
     await page.setViewportSize({width:390,height:850});
-    const m=await styles();if(!mobile)mobile=m;else expect(m,route+' mobile').toEqual(mobile);
     await page.locator('#menuBtn').click();
     await expect(page.locator('#mobilePanel')).toBeVisible();
+    await normalizeSelection();
+    const m=await snapshot(mobileSelectors);if(!mobile)mobile=m;else expect(m,route+' mobile '+mode).toEqual(mobile);
     await expect(page.locator('#mobilePanel [data-theme-switch]')).toBeVisible();
-    await expect(page.locator('#mobilePanel .mobile-nav-search')).toBeVisible();
     await page.locator('#mobilePanel .mobile-nav-search').click();
     await expect(page.locator('#wineCommand')).toBeVisible();
     await page.keyboard.press('Escape');
@@ -615,7 +632,6 @@ test('shared navigation matches across all eight public pages in both modes and 
   }
  }finally{await context.close();}
 });
-
 
 test('premium assistant is shared across all routes and handles conversation actions',async({browser})=>{
  const context=await newFixtureContext(browser,{viewport:{width:1440,height:900},reducedMotion:'reduce'});
