@@ -633,6 +633,49 @@ test('shared navigation has identical rendered components across all eight route
  }finally{await context.close();}
 });
 
+test('premium discovery opens a responsive grid and searches published projects',async({browser})=>{
+ test.setTimeout(60000);
+ const context=await newFixtureContext(browser,{viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ try{
+  await context.route('**/rest/v1/portfolio_projects?**',r=>r.fulfill({json:[{id:'e80638f6-e739-4a74-a29a-7966a99c11cb',title:'Fleet intelligence',category:'dashboard',tools:['Power BI','SQL'],summary:'Logistics performance',is_published:true},{id:'86aa3a68-34d0-4237-bdc8-6a3df4220050',title:'Private draft',category:'analysis',tools:['Python'],is_published:false}]}));
+  const page=await context.newPage();
+  for(const width of [1440,390,320]){
+   await page.setViewportSize({width,height:850});await page.goto('http://127.0.0.1:4173/');
+   const trigger=page.locator('#wineQuickNav'),dialog=page.locator('#wineCommand');
+   await expect(trigger).toBeVisible();await trigger.click();await expect(dialog).toBeVisible();
+   await expect(trigger).toHaveAttribute('aria-expanded','true');
+   await expect(trigger.locator('svg path')).toHaveAttribute('d','M6 6l12 12M18 6 6 18');
+   const grid=dialog.locator('.discovery-grid').first();
+   expect(await grid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(width>900?3:2);
+   expect(await dialog.locator('.discovery-panel').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+   await expect(dialog.getByRole('option',{name:/Fleet intelligence/})).toBeVisible();
+   await expect(dialog.getByRole('option',{name:/Private draft/})).toHaveCount(0);
+   const search=dialog.locator('#wineCommandInput');await search.fill('logistics');
+   await expect(dialog.getByRole('option',{name:/Fleet intelligence/})).toBeVisible();
+   await search.fill('zzzz-no-match');await expect(dialog.locator('.wine-command-empty')).toBeVisible();
+   await search.fill('SQL');await expect(dialog.getByRole('option',{name:/SQL Projects using this technology/})).toBeVisible();
+   await page.keyboard.press('Escape');await expect(dialog).toBeHidden();await expect(trigger).toHaveAttribute('aria-expanded','false');await expect(trigger).toBeFocused();
+  }
+ }finally{await context.close();}
+});
+test('project library supports deep links, technology filters, counts and reset',async({page})=>{
+ await page.route('**/rest/v1/portfolio_projects?**',r=>r.fulfill({json:[
+  {id:'e80638f6-e739-4a74-a29a-7966a99c11cb',title:'Fleet sample',category:'dashboard',tools:['Power BI','SQL'],is_published:true},
+  {id:'86aa3a68-34d0-4237-bdc8-6a3df4220050',title:'Analysis sample',category:'analysis',tools:['Python'],is_published:true}
+ ]}));
+ await page.setViewportSize({width:1440,height:900});await page.goto('http://127.0.0.1:4173/projects.html?category=dashboard&tool=SQL');
+ const grid=page.locator('#publicProjectsGrid'),visible=grid.locator('.project:visible h3');
+ await expect(visible).toHaveText(['Fleet sample']);await expect(page.locator('#projectTechnology')).toHaveValue('SQL');
+ await expect(page.locator('[data-filter="dashboard"] .project-category-count')).toHaveText('1');
+ await expect(page.locator('#projectActiveFilters button')).toHaveCount(2);
+ expect(await grid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(3);
+ await page.locator('#projectResetInline').click();await expect(visible).toHaveCount(2);
+ await page.locator('#projectTechnology').selectOption('Python');await expect(visible).toHaveText(['Analysis sample']);expect(page.url()).toContain('tool=Python');
+ await page.reload();await expect(visible).toHaveText(['Analysis sample']);
+ await page.getByRole('button',{name:'Remove filter: Python'}).click();await expect(visible).toHaveCount(2);
+ await page.setViewportSize({width:390,height:850});expect(await grid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(2);
+ await page.setViewportSize({width:320,height:850});expect(await grid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(1);
+});
 test('mobile menu icon switches between hamburger and close on every public page',async({browser})=>{
  test.setTimeout(60000);
  const context=await newFixtureContext(browser,{viewport:{width:390,height:850},reducedMotion:'reduce'});
