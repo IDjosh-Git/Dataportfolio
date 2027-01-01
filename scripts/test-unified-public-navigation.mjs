@@ -8,3 +8,12 @@ test('all public routes use the same header and controller without secondary nav
  assert.match(h,/href="\/public-navigation-component\.css/);
  }
 });
+
+test('shared mobile menu icon is derived from aria-expanded rather than duplicate state',()=>{
+ const css=fs.readFileSync('public/public-navigation-component.css','utf8');
+ const js=fs.readFileSync('public/navigation-premium-final.js','utf8');
+ assert.match(css,/#menuBtn\[aria-expanded="true"\] \.menu-icon i:nth-child\(1\)\{transform:translateY\(6px\) rotate\(45deg\)/);
+ assert.match(css,/#menuBtn\[aria-expanded="true"\] \.menu-icon i:nth-child\(2\)\{opacity:0/);
+ assert.match(css,/#menuBtn\[aria-expanded="true"\] \.menu-icon i:nth-child\(3\)\{transform:translateY\(-6px\) rotate\(-45deg\)/);
+ assert.match(js,/menuBtn\.setAttribute\('aria-expanded', String\(next\)\)/);
+});

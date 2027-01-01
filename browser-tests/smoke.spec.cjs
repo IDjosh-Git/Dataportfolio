@@ -633,6 +633,43 @@ test('shared navigation has identical rendered components across all eight route
  }finally{await context.close();}
 });
 
+test('mobile menu icon switches between hamburger and close on every public page',async({browser})=>{
+ test.setTimeout(60000);
+ const context=await newFixtureContext(browser,{viewport:{width:390,height:850},reducedMotion:'reduce'});
+ try{
+  const page=await context.newPage();
+  const toggle=page.locator('#menuBtn'),bars=toggle.locator('.menu-icon i');
+  async function checkIcon(open){
+   await expect(toggle).toHaveAttribute('aria-expanded',String(open));
+   await expect(toggle).toHaveAccessibleName(open?'Close menu':'Open menu');
+   await expect(bars.nth(1)).toHaveCSS('opacity',open?'0':'1');
+   for(const n of [0,2]){
+    if(!open)await expect(bars.nth(n)).toHaveCSS('transform','none');
+    else {
+     const matrix=await bars.nth(n).evaluate(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return {a:m.a,b:m.b,f:m.f};});
+     expect(matrix.a).toBeCloseTo(Math.SQRT1_2,4);
+     expect(matrix.b).toBeCloseTo(n===0?Math.SQRT1_2:-Math.SQRT1_2,4);
+     expect(matrix.f).toBeCloseTo(n===0?6:-6,4);
+    }
+   }
+  }
+  for(const route of ['/','/profile.html','/projects.html','/certifications.html','/contact.html','/case-study.html','/videos.html','/questions.html']){
+   await page.goto('http://127.0.0.1:4173'+route);
+   await expect(toggle).toBeVisible();
+   await checkIcon(false);
+   await toggle.click();await checkIcon(true);
+   await toggle.click();await checkIcon(false);
+   await toggle.click();await page.keyboard.press('Escape');await checkIcon(false);
+  }
+  await toggle.click();await checkIcon(true);
+  await page.mouse.click(3,846);await checkIcon(false);
+  await toggle.click();await checkIcon(true);
+  await page.setViewportSize({width:1440,height:900});
+  await expect(toggle).toHaveAttribute('aria-expanded','false');
+  await page.setViewportSize({width:390,height:850});await checkIcon(false);
+ }finally{await context.close();}
+});
+
 test('premium assistant is shared across all routes and handles conversation actions',async({browser})=>{
  const context=await newFixtureContext(browser,{viewport:{width:1440,height:900},reducedMotion:'reduce'});
  try{

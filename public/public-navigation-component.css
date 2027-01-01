@@ -121,3 +121,13 @@ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader
  html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-contact{width:135px!important;min-width:135px!important;max-width:135px!important;flex:0 0 135px!important;}
  html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .nav-actions{width:239px!important;min-width:239px!important;max-width:239px!important;flex:0 0 239px!important;}
 }
+
+/* The menu glyph reflects the controller's single accessible state. All
+   close paths (toggle, Escape, backdrop, navigation, resize) restore it. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn .menu-icon{position:relative!important;display:block!important;width:18px!important;height:14px!important;min-height:14px!important;overflow:visible!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn .menu-icon i{position:absolute!important;left:0!important;right:auto!important;bottom:auto!important;top:0!important;margin:0!important;transform: none!important;transform-origin:center!important;opacity:1!important;visibility:visible!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn .menu-icon i:nth-child(2){top:6px!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn .menu-icon i:nth-child(3){top:12px!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn[aria-expanded="true"] .menu-icon i:nth-child(1){transform:translateY(6px) rotate(45deg)!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn[aria-expanded="true"] .menu-icon i:nth-child(2){opacity:0!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #menuBtn[aria-expanded="true"] .menu-icon i:nth-child(3){transform:translateY(-6px) rotate(-45deg)!important;}
