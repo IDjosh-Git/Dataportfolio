@@ -494,3 +494,34 @@ test('public footers keep a single FAQ link and compact mobile shortcuts', async
     await context.close();
   }
 });
+
+
+test('premium public surfaces and AI backdrop respond to both modes without blurring the panel',async({browser})=>{
+ const context=await newFixtureContext(browser,{viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ try{
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:4173/');
+  await page.evaluate(async()=>{await window.PortfolioSitePalette.ready;window.PortfolioSitePalette.apply('monochrome');window.PortfolioSitePalette.applyMode('dark',true);});
+  const nav=page.locator('#siteHeader .nav-shell');
+  await expect(nav).toHaveCSS('border-top-left-radius','36px');
+  const launcher=page.locator('#aiLauncher');
+  const backdrop=page.locator('.ai-panel-backdrop');
+  const dialog=page.locator('#aiWindow');
+  for(const mode of ['dark','light']){
+   await page.evaluate(mode=>window.PortfolioSitePalette.applyMode(mode,true),mode);
+   await launcher.click();
+   await expect(backdrop).toBeVisible();
+   await expect(backdrop).toHaveCSS('backdrop-filter','blur(10px)');
+   await expect(dialog).toHaveCSS('filter','none');
+   await expect(dialog).toHaveAttribute('aria-modal','true');
+   await page.keyboard.press('Escape');
+   await expect(backdrop).toBeHidden();
+   await expect(launcher).toBeFocused();
+  }
+  await page.setViewportSize({width:390,height:850});
+  await expect(nav).toHaveCSS('border-top-left-radius','26px');
+  await page.locator('#menuBtn').click();
+  await expect(page.locator('#mobilePanel')).toHaveCSS('border-top-left-radius','26px');
+  await page.keyboard.press('Escape');
+ }finally{await context.close();}
+});

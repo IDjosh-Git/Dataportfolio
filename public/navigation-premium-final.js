@@ -41,13 +41,11 @@
     if (focus) (next ? (panel.querySelector('a:is([aria-current="page"],[aria-current="location"])') || firstLink) : menuBtn)?.focus({ preventScroll: true });
   }
 
-  if (document.documentElement.dataset.publicPage === 'home') {
-    if (header) {
-      const updateHeaderSurface = () => header.toggleAttribute('data-past-top', window.scrollY > 16);
-      updateHeaderSurface();
-      window.addEventListener('scroll', updateHeaderSurface, { passive: true });
-      window.addEventListener('pageshow', updateHeaderSurface);
-    }
+  if (header) {
+    const updateHeaderSurface = () => header.toggleAttribute('data-past-top', window.scrollY > 16);
+    updateHeaderSurface();
+    window.addEventListener('scroll', updateHeaderSurface, { passive: true });
+    window.addEventListener('pageshow', updateHeaderSurface);
   }
 
   setOpen(false);

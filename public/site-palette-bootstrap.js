@@ -64,8 +64,15 @@
         Math.round(parseInt(part,16)*.14+parseInt(base[index],16)*.86)
           .toString(16).padStart(2,'0')).join('');
     }
-    const bg=overrides.background || modeSurface(values.background,light?'#FFFFFF':'#0D0D0F');
-    const surface=overrides.surface || modeSurface(values.surface,light?'#F6F7F9':'#1C1C20');
+    // Obsidian dark canvases retain each preset's hue without tinting light mode.
+    // Calculate foreground contrast against the actual displayed surfaces.
+    const deepen = (colour, base, weight) => '#'+colour.slice(1).match(/../g).map((part,i)=>
+      Math.round(parseInt(part,16)*weight+parseInt(base.slice(1+i*2,3+i*2),16)*(1-weight))
+        .toString(16).padStart(2,'0')).join('').toUpperCase();
+    const rawBg=overrides.background || modeSurface(values.background,light?'#FFFFFF':'#0D0D0F');
+    const rawSurface=overrides.surface || modeSurface(values.surface,light?'#F6F7F9':'#1C1C20');
+    const bg=light?rawBg:deepen(rawBg,'#030407',.27);
+    const surface=light?rawSurface:deepen(rawSurface,'#090B10',.50);
     const primary=values.primary || brand || (light?'#315CB4':'#94ADFA');
     const secondary=values.secondary || primary;
     const text=overrides.text || values.text;

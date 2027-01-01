@@ -24,7 +24,7 @@
 
  const panelStyles=document.createElement('link');
  panelStyles.rel='stylesheet';
- panelStyles.href='/portfolio-panel.css';
+ panelStyles.href='/portfolio-panel.css?v=obsidian-1';
  // Chat stylesheet is only needed when the panel is opened.
  const backdrop=document.createElement('div');
  backdrop.className='ai-panel-backdrop';

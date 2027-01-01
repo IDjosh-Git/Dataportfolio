@@ -18,6 +18,7 @@ test('30 unique presets, 60 accessible colour pairs, grouped dropdown and valid 
   const p=api.resolveTheme(entry.key,{},mode);for(const [fg,bg] of [['text','bg'],['surfaceText','surface'],['onPrimary','primary'],['link','bg'],['surfaceLink','surface']])assert.ok(contrast(p[fg],p[bg])>=4.5,entry.key+' '+mode+' '+fg);
   assert.ok(contrast(p.primary,p.bg)>=3,entry.key+' '+mode+' action contrast');
   assert.notEqual(p.bg,p.surface,entry.key+' '+mode+' surface distinction');
+  if(mode==='dark'){assert.ok(lum(p.bg)<.012,entry.key+' near-black canvas');assert.ok(lum(p.surface)>lum(p.bg),entry.key+' elevated surface');}
   api.apply(entry.key);api.applyMode(mode,true);
   assert.equal(w.document.documentElement.dataset.themePreset,entry.key);
   assert.equal(w.document.documentElement.dataset.palette,entry.base);
@@ -29,4 +30,14 @@ test('new theme saves through backward-compatible profile field and existing app
  const {window:w}=new JSDOM('<html data-palette="orange" data-theme="dark"></html>',{url:'https://example.com',runScripts:'outside-only'});
  w.fetch=async()=>({ok:true,json:async()=>[{active_palette:'blue',site_copy:{'appearance.preset':'azure-intelligence','appearance.mode':'light'}}]});
  try{w.eval(source);await w.PortfolioSitePalette.ready;assert.equal(w.document.documentElement.dataset.themePreset,'azure-intelligence');assert.equal(w.document.documentElement.dataset.palette,'blue');assert.equal(JSON.parse(w.localStorage.getItem('idowu-portfolio-published-appearance-v1')).palette,'azure-intelligence');}finally{w.close();}
+});
+
+test('public modal blur and rounded navigation use a single shared surface contract',()=>{
+ const css=fs.readFileSync('public/editorial-public-system.css','utf8');
+ const old=fs.readFileSync('public/public-navigation-layout.css','utf8');
+ assert.match(css,/border-radius:36px!important/);
+ assert.match(css,/border-radius:26px!important/);
+ assert.match(css,/backdrop-filter:blur\(10px\)/);
+ assert.match(css,/z-index:12001!important/);
+ assert.doesNotMatch(old,/box-shadow:none!important; border-radius:12px!important/);
 });

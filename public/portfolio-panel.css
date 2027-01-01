@@ -1,11 +1,5 @@
 .ai-panel-backdrop[hidden], #aiWindow[hidden] { display: none !important; }
-.ai-panel-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  background: rgb(9 15 24 / .54);
-}
-html body:not(.owner-body) #aiWindow { z-index: 1101 !important; }
+/* Shared backdrop geometry, blur and modal stacking are in editorial-public-system.css. */
 #aiWindow .ai-stream { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 #aiWindow :is(.ai-window-head,.ai-compose,.ai-privacy) { flex: 0 0 auto; }
 #aiWindow .ai-prompt-list, #aiWindow .ai-evidence-sources {

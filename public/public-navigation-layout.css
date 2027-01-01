@@ -1,9 +1,4 @@
 /* Shared public navigation */
-html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-shell {
-  align-items: center;
-  border-color: color-mix(in srgb, var(--site-line) 64%, transparent) !important;
-  box-shadow: 0 8px 24px rgb(var(--site-shadow-rgb, 18 24 34) / .07) !important;
-}
 @media (min-width: 1161px) {
   html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-links {
     align-items: center;
@@ -102,21 +97,6 @@ html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-bod
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-shell {
-  --home-nav-surface: var(--resolved-surface, var(--site-panel));
-  --home-nav-accent: var(--site-accent);
-  --home-nav-tint: color-mix(in srgb, var(--home-nav-accent) 14%, var(--home-nav-surface));
-  --home-nav-density: 100%;
-  background: linear-gradient(115deg,
-    color-mix(in srgb, var(--home-nav-surface) var(--home-nav-density), transparent) 20%,
-    color-mix(in srgb, var(--home-nav-tint) var(--home-nav-density), transparent) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body):not(.navigation-menu-open) #siteHeader:not([data-past-top]) .nav-shell {
-  --home-nav-density: 94%;
-}
 @media (min-width: 1161px) {
   html:root[data-public-page="home"] { scrollbar-width: none; }
   html:root[data-public-page="home"]::-webkit-scrollbar { display: none; }
@@ -126,7 +106,7 @@ html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-bod
 }
 @media (min-width: 1161px) {
   html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-links a[href="/"][aria-current="page"] {
-    background: transparent !important;
+    background: color-mix(in srgb, var(--site-accent) 12%, var(--site-panel)) !important;
     box-shadow: none !important;
   }
   html:root[data-public-page="home"][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-links a[href="/"][aria-current="page"] .nav-link-title {
@@ -720,9 +700,6 @@ html:root[data-theme][data-palette] body:not(.owner-body) main #contact .v47-con
 
 /* Editorial refresh: public pages only. Preserve the five palette variables and owner editor. */
 html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .header-topline { display:none!important; }
-html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-shell {
-  box-shadow:none!important; border-radius:12px!important;
-}
 @media(min-width:1161px) {
   html:root[data-public-page]:not([data-public-page="contact"])[data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-links a[href="/contact.html"] { display:none!important; }
   html:root[data-public-page][data-theme][data-palette] body:not(.owner-body) #siteHeader .nav-links { gap:clamp(6px,1vw,18px)!important; }
