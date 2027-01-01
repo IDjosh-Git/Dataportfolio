@@ -33,8 +33,8 @@ test('V44 floating assistant stays fixed while browsing and docks without duplic
 });
 
 
-test('floating AI launcher is icon-only and accessible on every public page where it exists',()=>{
- for(const page of ['index.html','profile.html','projects.html','certifications.html','contact.html','case-study.html']){
+test('floating AI launcher is accessible and responsive on every public page',()=>{
+ for(const page of ['index.html','profile.html','projects.html','certifications.html','contact.html','case-study.html','videos.html','questions.html']){
   const source=readFileSync('public/'+page,'utf8');
   const id=source.indexOf('id="aiLauncher"');
   assert.ok(id>=0,page+' launcher missing');
@@ -44,10 +44,10 @@ test('floating AI launcher is icon-only and accessible on every public page wher
   assert.ok(button,page+' launcher missing');
   assert.match(button,/aria-label="Open portfolio assistant"/);
   assert.match(button,/<svg aria-hidden="true"/);
-  assert.doesNotMatch(button,/ai-launcher-label|Ask my AI|data-site-copy/);
-  assert.match(button,/width:46px!important/);
+  assert.match(button,/class="ai-launcher-label">Ask AI/);
+  assert.doesNotMatch(button,/style=/);
  }
- assert.match(dock,/width:'46px',minWidth:'46px',maxWidth:'46px',height:'46px'/);
+ assert.match(dock,/Shared CSS owns floating launcher dimensions/);
  assert.match(dock,/width:'44px',minWidth:'44px',maxWidth:'44px',height:'44px'/);
  assert.doesNotMatch(dock,/ai-launcher-label/);
 });

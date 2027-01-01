@@ -615,3 +615,53 @@ test('shared navigation matches across all eight public pages in both modes and 
   }
  }finally{await context.close();}
 });
+
+
+test('premium assistant is shared across all routes and handles conversation actions',async({browser})=>{
+ const context=await newFixtureContext(browser,{viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ try{
+  await context.route('**/api/portfolio-chat',async r=>{
+   if(r.request().method()==='GET')return r.fulfill({json:{aiEnabled:true}});
+   const q=r.request().postDataJSON().message;
+   if(q==='Stop this request'){await new Promise(resolve=>setTimeout(resolve,800));}
+   return r.fulfill({json:{answer:'**Published answer**\n\n- Evidence from the portfolio.',portfolioUpdated:true,projects:[]}}).catch(()=>{});
+  });
+  const page=await context.newPage();
+  for(const route of ['/','/profile.html','/projects.html','/certifications.html','/contact.html','/case-study.html','/videos.html','/questions.html']){
+   await page.goto('http://127.0.0.1:4173'+route);
+   await expect(page.locator('#aiLauncher')).toBeVisible();
+   await page.locator('#aiLauncher').click();
+   await expect(page.locator('#aiWindow')).toBeVisible();
+   await expect(page.locator('#aiWindow .ai-starter-questions button')).toHaveCount(4);
+   await expect(page.locator('#aiWindow .ai-welcome h2')).toHaveText('How can I help you?');
+   await page.keyboard.press('Escape');
+   await expect(page.locator('#aiWindow')).toBeHidden();
+  }
+  await page.goto('http://127.0.0.1:4173/');
+  await page.locator('#aiLauncher').click();
+  await page.locator('#aiExpand').click();
+  await expect(page.locator('#aiWindow')).toHaveClass(/ai-expanded/);
+  await page.locator('#aiExpand').click();
+  await page.locator('#aiRemember').check();
+  await page.locator('#aiInput').fill('What skills are published?');
+  await page.locator('#aiSend').click();
+  await expect(page.locator('#aiStream .ai-message.bot')).toContainText('Published answer');
+  await expect(page.getByRole('button',{name:'Copy response'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Regenerate',exact:true})).toBeVisible();
+  await page.reload();await page.locator('#aiLauncher').click();
+  await expect(page.locator('#aiStream .ai-message.bot')).toContainText('Published answer');
+  await page.locator('#aiInput').fill('Stop this request');await page.locator('#aiSend').click();
+  await page.locator('#aiStop').click();await expect(page.locator('#aiStream')).toContainText('Generation stopped.');
+  await page.locator('#aiClear').click();await expect(page.locator('#aiStream .ai-welcome')).toBeVisible();
+  await page.locator('#aiRemember').uncheck();
+  for(const mode of ['dark','light']){
+   await page.evaluate(mode=>window.PortfolioSitePalette.applyMode(mode,true),mode);
+   for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:850});
+    const size=await page.locator('#aiWindow').boundingBox();
+    expect(size.width).toBeLessThanOrEqual(width+1);
+    await expect(page.locator('#aiInput')).toBeVisible();
+   }
+  }
+ }finally{await context.close();}
+});

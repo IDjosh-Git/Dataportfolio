@@ -22,10 +22,7 @@
   autoSizeQuestion(field);
  }
 
- const panelStyles=document.createElement('link');
- panelStyles.rel='stylesheet';
- panelStyles.href='/portfolio-panel.css?v=obsidian-1';
- // Chat stylesheet is only needed when the panel is opened.
+ // Shared panel styles are loaded before the first interaction.
  const backdrop=document.createElement('div');
  backdrop.className='ai-panel-backdrop';
  backdrop.hidden=true;
@@ -36,25 +33,59 @@
  let opener=null;
  let conversation=0;
  const onCaseStudy=location.pathname.endsWith('/case-study.html');
- const starters=onCaseStudy
-  ? ['How was this report built?','Why were these KPIs chosen?','Compare this project with another case study.']
-  : ['Which project best demonstrates Power BI and DAX?','Show me a dashboard walkthrough.','What experience is relevant to a data analytics role?'];
+
+ const route=document.documentElement.dataset.publicPage||document.documentElement.dataset.editorialRoute||'home';
+ const privatePreview=onCaseStudy&&new URLSearchParams(location.search).get('admin_preview')==='1';
+ const promptSets={
+  home:[['Explore projects','Discover dashboards and insights','Which project best demonstrates Power BI and DAX?','▥'],['Technical expertise','Skills, tools and experience','What are the portfolio owner’s technical skills?','◇'],['Work together','Services and collaboration','What analytics services are available?','↗'],['Case studies','Project methodology and evidence','Show me a dashboard walkthrough.','▤']],
+  projects:[['Find a project','Explore relevant dashboards','Which published projects demonstrate Power BI and DAX?','▥'],['Compare projects','Understand different solutions','Compare published dashboard projects and their tools.','◇'],['Methods','Data models and analysis','What data modelling approaches are demonstrated?','▤'],['Walkthroughs','Explore report evidence','Show me a dashboard walkthrough.','▷']],
+  'case-study':[['Methodology','Understand the approach','How was this report built?','◇'],['Business metrics','Explore KPI selection','Why were these KPIs chosen?','▥'],['Results','Find published outcomes','What outcomes are documented for this project?','↗'],['Compare projects','Explore related case studies','Compare this project with another case study.','▤']],
+  profile:[['Experience','Professional background','What experience is relevant to a data analytics role?','▤'],['Technical skills','Tools and capabilities','What analytics tools and technical skills are demonstrated?','◇'],['Services','How we can work together','What analytics services are available?','↗'],['Evidence','Explore published work','Which projects demonstrate these skills?','▥']],
+  certifications:[['Credentials','Published qualifications','What professional certifications are published?','◇'],['Skills','Technical expertise','How do the published qualifications relate to analytics skills?','▥'],['Projects','Evidence of capabilities','Which projects demonstrate these skills?','▤'],['Profile','Professional experience','What is the portfolio owner’s professional background?','↗']],
+  contact:[['Services','Discuss analytics support','What analytics services are available?','◇'],['Collaboration','Explore potential engagements','How can I work with the portfolio owner?','↗'],['Project scope','Plan an analytics project','What information should I prepare before discussing a project?','▤'],['Experience','Explore relevant work','Which projects demonstrate dashboard development?','▥']],
+  videos:[['Walkthroughs','Explore published videos','Show me a dashboard walkthrough.','▷'],['Tutorials','Find analytics learning content','What analytics tutorials are available?','▤'],['Projects','Connect videos to work','Which projects have published walkthroughs?','▥'],['Tools','Explore technical skills','What tools does the portfolio demonstrate?','◇']],
+  questions:[['Portfolio','Learn about published work','What projects are published in the portfolio?','▥'],['Skills','Explore analytics expertise','What are the portfolio owner’s technical skills?','◇'],['Services','Common collaboration questions','What analytics services are available?','↗'],['Case studies','Methods and evidence','Show me a dashboard walkthrough.','▤']]
+ };
+ const starters=promptSets[onCaseStudy?'case-study':route]||promptSets.home;
+ if(privatePreview){launcher.hidden=true;return;}
+ const aiStop=$('aiStop'),expand=$('aiExpand'),remember=$('aiRemember'),count=$('aiCharacterCount');
+ const storageKey='portfolio-ai-history-v1:'+location.pathname+(onCaseStudy?'?id='+new URLSearchParams(location.search).get('id'):'');
+ let activeRequest=null, optIn=false;
+ try{optIn=localStorage.getItem('portfolio-ai-history-opt-in')==='yes';}catch{}
+ if(remember)remember.checked=optIn;
+ function persist(){try{if(optIn)localStorage.setItem(storageKey,JSON.stringify(history.slice(-12)));else localStorage.removeItem(storageKey);}catch{}}
+ function updateCount(){if(count)count.textContent=input.value.length+' / 800';}
+ input.addEventListener('input',updateCount);
+ function setBusy(value){busy=value;send.disabled=value;input.disabled=value;if(aiStop)aiStop.hidden=!value;}
+ function stopGeneration(){if(!activeRequest)return;activeRequest.stopped=true;activeRequest.controller.abort();activeRequest.reply.classList.remove('pending');activeRequest.reply.textContent='Generation stopped.';activeRequest=null;conversation++;setBusy(false);if(!panel.hidden)input.focus({preventScroll:true});}
+ aiStop?.addEventListener('click',stopGeneration);
+ expand?.addEventListener('click',()=>{const expanded=panel.classList.toggle('ai-expanded');expand.setAttribute('aria-pressed',String(expanded));expand.setAttribute('aria-label',expanded?'Restore assistant size':'Expand assistant');expand.title=expanded?'Restore assistant size':'Expand assistant';});
+ remember?.addEventListener('change',()=>{optIn=remember.checked;try{if(optIn)localStorage.setItem('portfolio-ai-history-opt-in','yes');else{localStorage.removeItem('portfolio-ai-history-opt-in');for(const key of Object.keys(localStorage))if(key.startsWith('portfolio-ai-history-v1:'))localStorage.removeItem(key);}}catch{}persist();});
+
  function promptButtons(questions,label){
   const group=document.createElement('div');
   group.className='ai-prompt-list';
   group.setAttribute('role','group');
   group.setAttribute('aria-label',label);
-  for(const question of questions){
+  for(const item of questions){
+   const question=Array.isArray(item)?item[2]:item;
    const button=document.createElement('button');
    button.type='button';
-   button.textContent=question;
+   if(Array.isArray(item)){
+    const icon=document.createElement('span');icon.className='ai-prompt-icon';icon.setAttribute('aria-hidden','true');icon.textContent=item[3];
+    const copy=document.createElement('span');const title=document.createElement('strong');title.textContent=item[0];const description=document.createElement('small');description.textContent=item[1];copy.append(title,description);button.append(icon,copy);
+   }else button.textContent=question;
    button.addEventListener('click',()=>ask(question));
    group.append(button);
   }
   return group;
  }
  function welcome(){
-  bubble(WELCOME_NOTE,'bot');
+  const intro=document.createElement('div');intro.className='ai-welcome';
+  const mark=document.createElement('span');mark.className='ai-welcome-mark';mark.setAttribute('aria-hidden','true');const symbol=launcher.querySelector('svg');if(symbol)mark.append(symbol.cloneNode(true));
+  const heading=document.createElement('h2');heading.textContent='How can I help you?';
+  const description=document.createElement('p');description.textContent=WELCOME_NOTE;
+  intro.append(mark,heading,description);stream.append(intro);
   const suggestions=promptButtons(starters,'Starter questions');
   suggestions.classList.add('ai-starter-questions');
   stream.append(suggestions);
@@ -124,6 +155,7 @@
   mode.dataset.state=state;
   mode.setAttribute('aria-label',label);
   mode.title=label;
+  const visible=$('aiStatusText');if(visible)visible.textContent=state==='active'?'AI available':state==='checking'?'Checking availability':'Portfolio guide available';
   const accessibleText=mode.querySelector('.sr-only');
   if(accessibleText)accessibleText.textContent=label;
  }
@@ -154,6 +186,12 @@
   stream.scrollTop=stream.scrollHeight;
   return n;
  }
+ function responseActions(reply,answer,question){
+  const actions=document.createElement('div');actions.className='ai-response-actions';
+  const copy=document.createElement('button');copy.type='button';copy.textContent='Copy';copy.setAttribute('aria-label','Copy response');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(answer);copy.textContent='Copied';}catch{copy.textContent='Copy unavailable';}});
+  const retry=document.createElement('button');retry.type='button';retry.textContent='Regenerate';retry.addEventListener('click',()=>{if(!busy)ask(question);});
+  actions.append(copy,retry);reply.after(actions);
+ }
  function note(message){
   const n=document.createElement('div');
   n.className='ai-source';
@@ -163,7 +201,6 @@
  }
  function open(event){
   if(!panel.hidden)return;
-  if(!panelStyles.isConnected)document.head.append(panelStyles);
   void ensureAvailability();
   savedScrollY=window.scrollY;
   opener=event?.currentTarget||document.activeElement;
@@ -207,7 +244,7 @@
   if(panel.hidden)return;
   if(e.key==='Escape'){e.preventDefault();hide();return;}
   if(e.key==='Tab'){
-   const controls=[...panel.querySelectorAll('button:not([disabled]),textarea:not([disabled]),a[href]')]
+   const controls=[...panel.querySelectorAll('button:not([disabled]),textarea:not([disabled]),input:not([disabled]),a[href]')]
     .filter(el=>!el.hidden&&el.getClientRects().length>0);
    if(!controls.length){e.preventDefault();panel.focus({preventScroll:true});return;}
    const first=controls[0],last=controls[controls.length-1];
@@ -219,9 +256,10 @@
   }
  });
  $('aiClear')?.addEventListener('click',()=>{
-  conversation++;
-  history.length=0;
+  stopGeneration();conversation++;
+  history.length=0;persist();
   stream.replaceChildren();
+  input.value='';updateCount();autoSizeQuestion(input);
   welcome();
  });
 
@@ -394,10 +432,10 @@
    note('Keep the question within 800 characters.');
    return;
   }
-  open();const turn=conversation;stream.querySelector('.ai-starter-questions')?.remove();busy=true;send.disabled=true;input.disabled=true;input.value='';autoSizeQuestion(input);bubble(q,'user');
+  open();const turn=conversation;stream.querySelector('.ai-starter-questions')?.remove();stream.querySelector('.ai-welcome')?.remove();setBusy(true);input.value='';updateCount();autoSizeQuestion(input);bubble(q,'user');
   // Availability dot continues to show the last known service status.
   const reply=bubble('Thinking through that…','bot');reply.classList.add('pending');
-  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),31000);
+  const controller=new AbortController();const request={controller,reply,stopped:false};activeRequest=request;const timer=setTimeout(()=>controller.abort(),31000);
   try{
    // Only public case-study titles may be included as question context.
    const publicCase=onCaseStudy&&new URLSearchParams(location.search).get('admin_preview')!=='1'&&!document.getElementById('caseDetail')?.hidden;
@@ -407,17 +445,17 @@
    const result=await window.PortfolioAI.ask(contextualQuestion,history,controller.signal);
    if(turn!==conversation)return;
    window.PortfolioAIFormatting.render(reply,result.answer);
-   renderEvidence(reply,q,result);
+   renderEvidence(reply,q,result);responseActions(reply,result.answer,q);
    note(result.portfolioUpdated?'Live AI answer · Grounded in published portfolio records':'Live AI answer · Public portfolio records temporarily unavailable; personal details may need confirmation');
    history.push({role:'user',content:q},{role:'assistant',content:result.answer});
-   if(history.length>12)history.splice(0,history.length-12);
+   if(history.length>12)history.splice(0,history.length-12);persist();
    setAvailability('active','AI service available');
   }catch(err){
    // Preserve the useful local knowledge base without presenting it as an AI response.
    if(turn!==conversation)return;
    const answer=guide(q);
    window.PortfolioAIFormatting.render(reply,answer);
-   renderEvidence(reply,q);
+   renderEvidence(reply,q);responseActions(reply,answer,q);
    note('Portfolio knowledge-base answer · Free AI unavailable: '+(err?.message||'Please retry.'));
    setAvailability('inactive','AI service unavailable; portfolio guide available');
    if(!['not_configured','rate_limited','free_quota_exhausted','free_tier_unavailable','empty_question','too_long'].includes(err?.code)){
@@ -427,9 +465,9 @@
    }
    // Do not send a fabricated local answer as if it were a prior AI turn.
   }finally{
-   clearTimeout(timer);reply.classList.remove('pending');busy=false;send.disabled=false;
-   input.disabled=false;stream.scrollTop=stream.scrollHeight;
-   if(!panel.hidden&&turn===conversation)input.focus({preventScroll:true});
+   clearTimeout(timer);reply.classList.remove('pending');
+   if(activeRequest===request){activeRequest=null;setBusy(false);stream.scrollTop=stream.scrollHeight;
+    if(!panel.hidden&&turn===conversation)input.focus({preventScroll:true});}
   }
  }
 
@@ -443,6 +481,10 @@
  window.visualViewport?.addEventListener('resize',()=>autoSizeQuestion(input));
 
  welcome();
+ if(optIn){try{
+  const stored=JSON.parse(localStorage.getItem(storageKey)||'[]');
+  if(Array.isArray(stored)){const valid=stored.slice(-12).filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&m.content.length<=24000);if(valid.length){stream.replaceChildren();history.push(...valid);for(const m of valid){const node=bubble(m.content,m.role==='user'?'user':'bot');if(m.role==='assistant')window.PortfolioAIFormatting.render(node,m.content);}}}
+ }catch{}}
 
  // Defer the AI status network request until the visitor opens or uses the assistant.
  let availabilityRequest;
