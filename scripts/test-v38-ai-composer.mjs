@@ -6,7 +6,7 @@ const js=readFileSync('public/portfolio-chat.js','utf8');
 const css=readFileSync('styles/shared/portfolio-v36-ai-panel.css','utf8');
 test('AI greeting is brief and reused after clearing history',()=>{
  assert.match(js,/WELCOME_NOTE='Welcome! Ask about projects, skills, or how to get in touch\.'/);
- assert.match(js,/function welcome\(\)\{\s*bubble\(WELCOME_NOTE,'bot'\)/);
+ assert.match(js,/function welcome\(\)\{[\s\S]*?description\.textContent=WELCOME_NOTE/);
  assert.equal((js.match(/\bwelcome\(\);/g)||[]).length,2);
  assert.doesNotMatch(js,/Welcome! Ask me about the portfolio owner’s work, projects/);
 });

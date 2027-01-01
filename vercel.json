@@ -149,7 +149,8 @@
       "drive-validation": false,
       "storage-automation-validation": false,
       "case-study-validation": false,
-      "navigation-validation": false
+      "navigation-validation": false,
+      "premium-ai-validation": false
     }
   },
   "crons": [

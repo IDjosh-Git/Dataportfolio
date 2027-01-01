@@ -17,11 +17,7 @@
  const dockStyles=['width','min-width','max-width','height','min-height','padding','border-radius','margin','display','grid-template-columns','justify-items','align-items'];
  function restoreFloatingStyles(){
   for(const name of [...dockStyles,'position','top','right','bottom','left'])launcher.style.removeProperty(name);
-  // Keep the floating launcher icon-only at every viewport width.
-  for(const [name,value] of Object.entries({
-   width:'46px',minWidth:'46px',maxWidth:'46px',height:'46px',minHeight:'46px',
-   padding:'0',display:'grid',gridTemplateColumns:'1fr',justifyItems:'center',alignItems:'center'
-  }))setStyle(name.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),value);
+  // Shared CSS owns floating launcher dimensions; dock geometry stays local.
   const scrollbarGap=Math.max(0,window.innerWidth-document.documentElement.clientWidth);
   setStyle('position','fixed');
   setStyle('top','auto');
