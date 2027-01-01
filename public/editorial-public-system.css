@@ -317,6 +317,13 @@ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader[data-share
  font:700 13px/1.2 Inter,system-ui,sans-serif!important;white-space:nowrap!important;border-radius:999px!important;background:var(--ed-accent)!important;color:var(--ed-ink)!important;
  -webkit-text-fill-color:var(--ed-ink)!important;border:0!important;box-shadow:none!important;text-decoration:none!important;
 }
+/* Preserve the established high-contrast action surface in light mode. */
+html:root[data-theme="light"][data-palette] body:not(.owner-body) #siteHeader[data-shared-navigation] .nav-contact{
+ background:#342632!important;color:#fff!important;-webkit-text-fill-color:currentColor!important;
+}
+html:root[data-theme="light"][data-palette] body:not(.owner-body) #siteHeader[data-shared-navigation] .nav-contact :is(span,svg){
+ color:inherit!important;-webkit-text-fill-color:currentColor!important;
+}
 html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader[data-shared-navigation] .menu-btn{display:none!important;}
 #siteHeader[data-shared-navigation] .menu-icon{display:grid;gap:4px;width:18px;}
 #siteHeader[data-shared-navigation] .menu-icon i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;}
