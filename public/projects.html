@@ -115,7 +115,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
   <div class="solara-runway-intro"><span class="solara-section-tag">01 / FEATURED WORK</span><h3>Selected case studies</h3><p>Explore a few highlighted projects, or browse the complete library below.</p></div>
   <div class="solara-runway-shell"><aside class="solara-project-rail" aria-label="Featured project progress"><span class="solara-rail-label">SELECTED WORK</span><strong><span id="solaraActiveNumber">01</span> <span class="solara-rail-slash">/</span> <span id="solaraProjectTotal">04</span></strong><div class="solara-rail-progress" id="solaraRailProgress"></div><span class="solara-rail-hint">SCROLL TO EXPLORE ↓</span></aside><div class="solara-runway-list" id="solaraRunwayList"><p class="solara-loading">Loading featured projects…</p></div></div>
 </div>
-<div class="project-toolbar reveal" aria-label="Explore and filter portfolio projects">
+<div class="project-toolbar reveal" id="projectLibraryFilters" aria-label="Explore and filter portfolio projects">
 <div class="project-toolbar-top"><div class="project-toolbar-heading"><strong>Filter projects</strong><small style="display:block;margin-top:4px">Discover work by category, technology or keyword.</small></div></div>
 <div class="project-toolbar-controls">
 <div class="project-search-field">
@@ -130,7 +130,7 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
     </div>
 <div class="project-filter-field">
       <span class="project-control-caption" id="projectCategoryLabel">Categories</span>
-      <div class="filters" role="group" aria-labelledby="projectCategoryLabel">
+      <div class="filters" id="projectCategoryFilters" role="group" aria-labelledby="projectCategoryLabel">
         <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span data-site-copy="projectTools.all">All projects</span></button>
         <button type="button" class="filter-btn" data-filter="dashboard" aria-pressed="false"><span data-site-copy="projectTools.dashboards">Dashboards</span></button>
         <button type="button" class="filter-btn" data-filter="analysis" aria-pressed="false"><span data-site-copy="projectTools.analysis">Analysis</span></button>
@@ -1342,8 +1342,6 @@ html.public-page-startup:not(.public-nav-ready) .site-load-indicator .site-load-
         if(query)add(query,()=>{projectSearch.value='';});
         if(projectSort.value!=='default')add(projectSort.selectedOptions[0].text,()=>{projectSort.value='default';});
         chips.hidden=!chips.children.length;
-        const published=window.portfolioPublishedProjects;
-        if(Array.isArray(published))document.querySelectorAll('.filter-btn').forEach(btn=>{const key=btn.dataset.filter;const count=published.filter(p=>key==='all'||normFilter(p.category)===key).length;let badge=btn.querySelector('.project-category-count');if(!badge){badge=document.createElement('span');badge.className='project-category-count';badge.setAttribute('aria-hidden','true');btn.append(' ',badge);}badge.textContent=String(count);});
       }
       document.getElementById('projectSearchClear')?.addEventListener('click',()=>{projectSearch.value='';projectSearch.dispatchEvent(new Event("input", { bubbles: true }));projectSearch.focus();});
       document.getElementById('clearProjectSearch')?.addEventListener('click',resetProjectFilters);

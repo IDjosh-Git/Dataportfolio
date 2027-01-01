@@ -155,7 +155,8 @@
       "navigation-parity-validation": false,
       "menu-icon-validation": false,
       "mobile-icon-cache-validation": false,
-      "premium-discovery-validation": false
+      "premium-discovery-validation": false,
+      "category-layout-validation": false
     }
   },
   "crons": [
