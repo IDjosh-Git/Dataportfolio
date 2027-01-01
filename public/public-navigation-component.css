@@ -109,3 +109,7 @@ html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader
 /* The inner layout containers are not pills. Their radii must not inherit
    case-study, question, or home-specific navigation treatments. */
 html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] :is(.brand,.brand-copy,.nav-links,.nav-actions,.mobile-panel-footer){border-radius:0!important;}
+
+/* The label uses the full remaining brand column on every route. */
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] .brand-copy :is(strong,small){width:100%!important;max-width:100%!important;min-width:0!important;}
+html:root[data-theme][data-palette] body:not(.owner-body) #siteHeader#siteHeader[data-shared-navigation] #mobilePanel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
